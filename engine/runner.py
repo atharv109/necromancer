@@ -186,40 +186,78 @@ def _revive_inner(package, log=None):
     def try_git_restart(cname_base):
         """Swap to the GitHub-tagged source (restart): events + state refresh.
 
-        Returns "ok", "notag", "still-notests"."""
+        Returns "ok", "notag", "still-notests", or "verified" paths inside."""
         nonlocal tree, snapshot, ctx, b_counts, b_first_error, b_install_ok, b_no_tests
         if state.get("restarted"):
             return "still-notests"
+
+        def _swap_and_rebaseline(source_fields):
+            """Shared: write run_started(source), swap /work/src, re-baseline."""
+            nonlocal tree, snapshot, ctx, b_counts, b_first_error, b_install_ok, b_no_tests
+            w.write("run_started", **source_fields)
+            if (work / "src_git").exists():
+                shutil.rmtree(work / "src")
+                (work / "src_git").rename(work / "src")
+            new_root = next((c for c in (work / "src").iterdir() if c.is_dir()), None)
+            if new_root is None:
+                raise RunAborted(f"{run_id}: no source root after git source swap")
+            tree = SourceTree(new_root)
+            snapshot = tree.checksums()
+            ctx = {"pristine_texts": {rel: tree.read(rel) for rel in tree.relpaths(".py")},
+                   "sdist_root": tree.root, "work": work, "cname": cname_base}
+            code2, out2 = sandbox.run_tests(work, cname_base + "-git-b")
+            b_counts = counts_of(out2)
+            b_no_tests = bool(NO_TESTS_RE.search(out2)) or code2 == 5
+            b_install_ok = code2 not in (32, 33, 124)
+            b_first_error = first_error_of(out2)
+            w.write("baseline", install_ok=b_install_ok,
+                    collected=sum(b_counts.values()), passed=b_counts["passed"],
+                    failed=b_counts["failed"], errors=b_counts["errors"],
+                    first_error=b_first_error)
+            state["restarted"] = True
+            state["git_ref"] = str(source_fields["source"]["ref"])
+            return "still-notests" if b_no_tests else "ok"
+
         try:
             gs = source.resolve_git_source(pkg_info or {}, package, work, cname_base + "-git")
         except sandbox.SandboxError as exc:
-            state["nogit"] = str(exc)
+            # verified-commit fallback: ONLY a commit whose non-test files match the
+            # sdist byte-for-byte may replace the "no tagged source" verdict.
+            before = source.sdist_before_date(pkg_info or {})
+            gh_urls = source.github_repo_urls(pkg_info or {})
+            sha = None
+            vfail = ""
+            if before and gh_urls:
+                # compare the PRISTINE tree: rules may already have patched
+                # /work/src, and a patched setup.py matches no repo commit.
+                pr = work / "pristine_src"
+                if pr.exists():
+                    shutil.rmtree(pr)
+                shutil.copytree(work / "src", pr)
+                tree_root = Path(ctx["sdist_root"])
+                try:
+                    for rel, text in ctx["pristine_texts"].items():
+                        dest = (pr / tree_root.name / rel).resolve()
+                        if not dest.is_relative_to((pr / tree_root.name).resolve()):
+                            continue
+                        dest.parent.mkdir(parents=True, exist_ok=True)
+                        dest.write_text(text, encoding="utf-8", newline="")
+                    sha = sandbox.verify_sdist_commit(
+                        sandbox.GIT_IMAGE, work, cname_base + "-verify",
+                        gh_urls[0], before)
+                except sandbox.SandboxError as vexc:
+                    sha = None
+                    vfail = "verified-source attempt failed: " + str(vexc)[:110]
+            if sha:
+                return _swap_and_rebaseline({
+                    "version": version, "python": "3.13",
+                    "source": {"kind": "git", "url": gh_urls[0], "ref": sha,
+                               "note": "verified against sdist"}})
+            state["nogit"] = (vfail + " | " + str(exc)).strip(" |") if vfail else str(exc)
             return "notag"
-        w.write("run_started", version=version, python="3.13",
-                source={"kind": "git", "url": gs["url"], "ref": gs["ref"]})
-        sandbox.clone_tagged_source(sandbox.GIT_IMAGE, work, cname_base + "-clone", gs["url"], gs["ref"])
-        shutil.rmtree(work / "src")
-        (work / "src_git").rename(work / "src")
-        new_root = next((c for c in (work / "src").iterdir() if c.is_dir()), None)
-        if new_root is None:
-            raise RunAborted(f"{run_id}: no source root after git clone")
-        tree = SourceTree(new_root)
-        snapshot = tree.checksums()
-        ctx = {"pristine_texts": {rel: tree.read(rel) for rel in tree.relpaths(".py")},
-               "sdist_root": tree.root, "work": work, "cname": cname_base}
-        code2, out2 = sandbox.run_tests(work, cname_base + "-git-b")
-        b_counts = counts_of(out2)
-        b_no_tests = bool(NO_TESTS_RE.search(out2)) or code2 == 5
-        b_install_ok = code2 not in (32, 33, 124)
-        b_first_error = first_error_of(out2)
-        w.write("baseline", install_ok=b_install_ok,
-                collected=sum(b_counts.values()), passed=b_counts["passed"],
-                failed=b_counts["failed"], errors=b_counts["errors"],
-                first_error=b_first_error)
-        log(f"[{run_id}] git restart baseline code={code2} {b_counts}")
-        state["restarted"] = True
-        state["git_ref"] = gs["ref"]
-        return "still-notests" if b_no_tests else "ok"
+        return _swap_and_rebaseline({
+            "version": version, "python": "3.13",
+            "source": {"kind": "git", "url": gs["url"], "ref": gs["ref"]}})
 
 
     code, out = sandbox.run_tests(

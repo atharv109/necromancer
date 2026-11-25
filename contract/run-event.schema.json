@@ -374,6 +374,11 @@
           "type": "string",
           "minLength": 1,
           "description": "PyPI version for sdist; exact tag or branch ref for git"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "provenance note, e.g. 'verified against sdist' for a commit sha matched byte-for-byte to the sdist"
         }
       }
     }

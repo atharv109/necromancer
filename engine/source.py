@@ -79,3 +79,15 @@ def resolve_git_source(info, pkg, work, cname):
         if ref:
             return {"url": repo_url, "ref": ref}
     raise SandboxError("no tagged source with tests")
+
+
+def sdist_before_date(info):
+    """The sdist release upload time, normalized for `git rev-list --before`."""
+    for u in (info or {}).get("urls", []):
+        if u.get("packagetype") == "sdist":
+            t = u.get("upload_time_iso_8601") or u.get("upload_time")
+            if t:
+                m = re.search(r"(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})", str(t))
+                if m:
+                    return m.group(1) + "T" + m.group(2) + "Z"
+    return None
