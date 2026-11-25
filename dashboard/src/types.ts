@@ -1,0 +1,98 @@
+export type PkgCategory = 'fixable' | 'env' | 'already_works' | 'no_tests'
+export type PkgStatus = 'dead' | 'reviving' | 'revived' | 'failed' | 'blocked'
+export type VerdictStatus = 'revived' | 'partial' | 'failed' | 'blocked'
+export type ErrorKind = 'build' | 'import' | 'test'
+
+export interface PackageInfo {
+  name: string
+  version: string
+  category: PkgCategory
+  status: PkgStatus
+  latest_run_id: string | null
+}
+
+export interface Counts {
+  passed: number
+  failed: number
+  errors: number
+}
+
+export type EventType =
+  | 'run_started'
+  | 'baseline'
+  | 'error_found'
+  | 'rule_applied'
+  | 'tests_run'
+  | 'verdict'
+
+export interface RunStartedEvent extends RunEventEnvelope {
+  type: 'run_started'
+  version: string
+  python: string
+}
+
+export interface BaselineEvent extends RunEventEnvelope {
+  type: 'baseline'
+  install_ok: boolean
+  collected: number
+  passed: number
+  failed: number
+  errors: number
+  first_error: string
+}
+
+export interface ErrorFoundEvent extends RunEventEnvelope {
+  type: 'error_found'
+  kind: ErrorKind
+  message: string
+  file: string
+  line: number
+}
+
+export interface RuleAppliedEvent extends RunEventEnvelope {
+  type: 'rule_applied'
+  rule_id: string
+  title: string
+  spec_path: string
+  files: string[]
+  diff: string
+}
+
+export interface TestsRunEvent extends RunEventEnvelope {
+  type: 'tests_run'
+  collected: number
+  passed: number
+  failed: number
+  errors: number
+  duration_s: number
+  output_tail: string[]
+}
+
+export interface VerdictEvent extends RunEventEnvelope {
+  type: 'verdict'
+  status: VerdictStatus
+  reason: string
+  before: Counts
+  after: Counts
+}
+
+export type RunEvent =
+  | RunStartedEvent
+  | BaselineEvent
+  | ErrorFoundEvent
+  | RuleAppliedEvent
+  | TestsRunEvent
+  | VerdictEvent
+
+
+
+
+export interface RunEventEnvelope {
+  ts: string
+  run_id: string
+  seq: number
+  pkg: string
+  type: EventType
+}
+
+
