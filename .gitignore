@@ -9,3 +9,6 @@ venv/
 
 # transient console transcript of probe runs
 probe/probe-run.stdout.txt
+.claude/
+runs/**/work/
+runs/**/logs/

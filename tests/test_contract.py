@@ -120,3 +120,38 @@ def test_latest_run_ids_resolve_and_verdicts_match_status():
             assert pkg["status"] == by_status[pkg["name"]]
         checked += 1
     assert checked == 3, "the three fixture runs must be referenced"
+
+
+# --- engine-written runs (contract also governs everything under runs/) ---
+
+RUNS_DIR = REPO / "runs"
+
+
+def engine_run_dirs():
+    if not RUNS_DIR.is_dir():
+        return []
+    return sorted(d for d in RUNS_DIR.iterdir()
+                  if d.is_dir() and (d / "events.jsonl").is_file())
+
+
+def test_engine_runs_conform_contract():
+    for run_dir in engine_run_dirs():
+        events = load_events(run_dir)
+        assert events
+        for event in events:
+            EVENT_VALIDATOR.validate(event)
+        assert [e["seq"] for e in events] == list(range(len(events)))
+        tss = [datetime.fromisoformat(e["ts"]) for e in events]
+        assert tss == sorted(tss) and len(set(tss)) == len(tss)
+        assert all(e["run_id"] == run_dir.name for e in events)
+        assert len({e["pkg"] for e in events}) == 1
+        assert events[-1]["type"] == "verdict"
+        verdicts = [e for e in events if e["type"] == "verdict"]
+        assert len(verdicts) == 1
+
+
+def test_engine_packages_json_conforms_contract():
+    path = RUNS_DIR / "packages.json"
+    if not path.exists():
+        pytest.skip("no engine packages.json yet")
+    PACKAGES_VALIDATOR.validate(json.loads(path.read_text(encoding="utf-8")))

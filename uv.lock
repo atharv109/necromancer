@@ -59,9 +59,12 @@ wheels = [
 [[package]]
 name = "necromancer"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 
 [package.dev-dependencies]
+dependencies = [
+    { name = "jsonschema" },
+]
 dev = [
     { name = "jsonschema" },
     { name = "pytest" },
@@ -70,6 +73,7 @@ dev = [
 [package.metadata]
 
 [package.metadata.requires-dev]
+dependencies = [{ name = "jsonschema", specifier = ">=4.23" }]
 dev = [
     { name = "jsonschema", specifier = ">=4.23" },
     { name = "pytest", specifier = ">=8.3" },
