@@ -1,0 +1,21 @@
+===STAGE=download===
+===DLFAIL===
+Collecting slimit
+  Downloading slimit-0.8.1.zip (88 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [1 lines of output]
+      Python 3.X support requires the 2to3 tool.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'slimit' when getting requirements to build wheel

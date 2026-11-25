@@ -1,0 +1,25 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===twill-3.4.0.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_save.py ______________________
+ImportError while importing test module '/tmp/stage/src/twill-3.4.0/tests/test_save.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_save.py:12: in <module>
+    from .server import BINARY_CONTENT
+tests/server.py:11: in <module>
+    from flask import (
+E   ModuleNotFoundError: No module named 'flask'
+=========================== short test summary info ============================
+ERROR tests/test_save.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 error in 0.21s
+===DONE===

@@ -1,0 +1,46 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===logbook-1.10.1.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===INSTALLFAIL===
+      writing src/Logbook.egg-info/PKG-INFO
+      writing dependency_links to src/Logbook.egg-info/dependency_links.txt
+      writing requirements to src/Logbook.egg-info/requires.txt
+      writing top-level names to src/Logbook.egg-info/top_level.txt
+      reading manifest file 'src/Logbook.egg-info/SOURCES.txt'
+      reading manifest template 'MANIFEST.in'
+      no previously-included directories found matching 'docs/_buildx'
+      warning: no previously-included files matching '*.pyc' found anywhere in distribution
+      warning: no previously-included files found matching '.gitignore'
+      warning: no previously-included files found matching '.readthedocs.yml'
+      adding license file 'LICENSE'
+      adding license file 'AUTHORS'
+      writing manifest file 'src/Logbook.egg-info/SOURCES.txt'
+      running build_ext
+      running build_rust
+      error: can't find Rust compiler
+      
+      If you are using an outdated pip version, it is possible a prebuilt wheel is available for this package but pip is not able to install from it. Installing from the wheel would avoid the need for a Rust compiler.
+      
+      To update pip, run:
+      
+          pip install --upgrade pip
+      
+      and then retry package installation.
+      
+      If you did intend to build this package from source, try installing a Rust compiler from your system package manager and ensure it is on the PATH during installation. Alternatively, rustup (available at https://rustup.rs) is the recommended way to download and update the Rust compiler toolchain.
+      
+      This package requires Rust >=1.83.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for Logbook
+Failed to build Logbook
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> Logbook

@@ -1,0 +1,17 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===paste-3.11.0.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+........................................................................ [ 37%]
+....................s...........................................s....... [ 74%]
+.................................................                        [100%]
+=============================== warnings summary ===============================
+paste/__init__.py:8
+  /tmp/stage/src/paste-3.11.0/paste/__init__.py:8: DeprecationWarning: Paste is not being actively maintained. Choose other options.
+    warnings.warn("Paste is not being actively maintained. Choose other options.",
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+191 passed, 2 skipped, 1 warning in 1.54s
+===DONE===

@@ -1,0 +1,12 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===sure-2.0.1.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+===DONE===
+ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]
+python -m pytest: error: unrecognized arguments: --cov=sure
+  inifile: /tmp/stage/src/sure-2.0.1/setup.cfg
+  rootdir: /tmp/stage/src/sure-2.0.1
+

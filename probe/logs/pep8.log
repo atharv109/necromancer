@@ -1,0 +1,37 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===pep8-1.7.1.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+F
+=================================== FAILURES ===================================
+_____________________ Pep8TestCase.test_checkers_testsuite _____________________
+
+self = <testsuite.test_all.Pep8TestCase testMethod=test_checkers_testsuite>
+
+    def test_checkers_testsuite(self):
+        init_tests(self._style)
+        report = self._style.check_files()
+>       self.assertFalse(report.total_errors,
+                         msg='%s failure(s)' % report.total_errors)
+E       AssertionError: 5 is not false : 5 failure(s)
+
+testsuite/test_all.py:36: AssertionError
+----------------------------- Captured stdout call -----------------------------
+/tmp/stage/src/pep8-1.7.1/testsuite/E10.py:1:1: error E101 not found
+/tmp/stage/src/pep8-1.7.1/testsuite/E10.py:1:1: error W191 not found
+/tmp/stage/src/pep8-1.7.1/testsuite/E10.py:5:33: E901:4:33 TabError: inconsistent use of tabs and spaces in indentation
+/tmp/stage/src/pep8-1.7.1/testsuite/E90.py:1:1: error E901 not found
+/tmp/stage/src/pep8-1.7.1/testsuite/E90.py:18:1: E901:7:1 TokenError: unexpected EOF in multi-line statement
+=============================== warnings summary ===============================
+pep8.py:110
+  /tmp/stage/src/pep8-1.7.1/pep8.py:110: FutureWarning: Possible nested set at position 1
+    EXTRANEOUS_WHITESPACE_REGEX = re.compile(r'[[({] | []}),;:]')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED testsuite/test_all.py::Pep8TestCase::test_checkers_testsuite - Asserti...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 warning in 0.21s
+===DONE===

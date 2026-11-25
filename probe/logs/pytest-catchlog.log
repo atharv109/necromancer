@@ -1,0 +1,108 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===pytest-catchlog-1.2.2.zip
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+F
+=================================== FAILURES ===================================
+_____________________________ test_nothing_logged ______________________________
+
+testdir = <Testdir local('/tmp/pytest-of-unknown/pytest-0/test_nothing_logged0')>
+
+    def test_nothing_logged(testdir):
+        testdir.makepyfile('''
+            import sys
+            import logging
+    
+            def test_foo():
+                sys.stdout.write('text going to stdout')
+                sys.stderr.write('text going to stderr')
+                assert False
+            ''')
+        result = testdir.runpytest()
+        assert result.ret == 1
+        result.stdout.fnmatch_lines(['*- Captured stdout call -*',
+                                     'text going to stdout'])
+        result.stdout.fnmatch_lines(['*- Captured stderr call -*',
+                                     'text going to stderr'])
+>       py.test.raises(Exception, result.stdout.fnmatch_lines,
+                       ['*- Captured *log call -*'])
+E       Failed: nomatch: '*- Captured *log call -*'
+E           and: '============================= test session starts =============================='
+E           and: 'platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0'
+E           and: 'rootdir: /tmp/pytest-of-unknown/pytest-0/test_nothing_logged0'
+E           and: 'plugins: catchlog-1.2.2'
+E           and: 'collected 1 item'
+E           and: ''
+E           and: 'test_nothing_logged.py F                                                 [100%]'
+E           and: ''
+E           and: '=================================== FAILURES ==================================='
+E           and: '___________________________________ test_foo ___________________________________'
+E           and: ''
+E           and: '    def test_foo():'
+E           and: "        sys.stdout.write('text going to stdout')"
+E           and: "        sys.stderr.write('text going to stderr')"
+E           and: '>       assert False'
+E           and: 'E       assert False'
+E           and: ''
+E           and: 'test_nothing_logged.py:7: AssertionError'
+E           and: '----------------------------- Captured stdout call -----------------------------'
+E           and: 'text going to stdout'
+E           and: '----------------------------- Captured stderr call -----------------------------'
+E           and: 'text going to stderr'
+E           and: '=============================== warnings summary ==============================='
+E           and: '../../../.local/lib/python3.13/site-packages/_pytest/config/__init__.py:595'
+E           and: '  /tmp/.local/lib/python3.13/site-packages/_pytest/config/__init__.py:595: PytestConfigWarning: pytest-catchlog plugin has been merged into the core, please remove it from your requirements.'
+E           and: '    warnings.warn('
+E           and: ''
+E           and: '-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html'
+E           and: '=========================== short test summary info ============================'
+E           and: 'FAILED test_nothing_logged.py::test_foo - assert False'
+E           and: '========================= 1 failed, 1 warning in 0.08s ========================='
+E       remains unmatched: '*- Captured *log call -*'
+
+/tmp/stage/src/pytest-catchlog-1.2.2/test_pytest_catchlog.py:26: Failed
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/pytest-of-unknown/pytest-0/test_nothing_logged0
+plugins: catchlog-1.2.2
+collected 1 item
+
+test_nothing_logged.py F                                                 [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_foo ___________________________________
+
+    def test_foo():
+        sys.stdout.write('text going to stdout')
+        sys.stderr.write('text going to stderr')
+>       assert False
+E       assert False
+
+test_nothing_logged.py:7: AssertionError
+----------------------------- Captured stdout call -----------------------------
+text going to stdout
+----------------------------- Captured stderr call -----------------------------
+text going to stderr
+=============================== warnings summary ===============================
+../../../.local/lib/python3.13/site-packages/_pytest/config/__init__.py:595
+  /tmp/.local/lib/python3.13/site-packages/_pytest/config/__init__.py:595: PytestConfigWarning: pytest-catchlog plugin has been merged into the core, please remove it from your requirements.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_nothing_logged.py::test_foo - assert False
+========================= 1 failed, 1 warning in 0.08s =========================
+=============================== warnings summary ===============================
+../../../.local/lib/python3.13/site-packages/_pytest/config/__init__.py:595
+  /tmp/.local/lib/python3.13/site-packages/_pytest/config/__init__.py:595: PytestConfigWarning: pytest-catchlog plugin has been merged into the core, please remove it from your requirements.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_pytest_catchlog.py::test_nothing_logged - Failed: nomatch: '*- Ca...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 warning in 0.15s
+===DONE===

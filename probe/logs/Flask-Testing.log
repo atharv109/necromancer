@@ -1,0 +1,44 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===Flask-Testing-0.8.1.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+F
+=================================== FAILURES ===================================
+________________________ TestTwill.test_make_twill_url _________________________
+
+self = <tests.test_twill.TestTwill testMethod=test_make_twill_url>
+
+    def test_make_twill_url(self):
+>       with Twill(self.app) as t:
+             ^^^^^^^^^^^^^^^
+
+tests/test_twill.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <flask_testing.Error object at 0x7945bdc07230>
+args = (<Flask 'tests.flask_app'>,), kwargs = {}
+
+    def __init__(self, *args, **kwargs):
+        msg = "'twill' package is required for %s" % (
+              self.__class__.__name__)
+>       raise ImportError(msg)
+E       ImportError: 'twill' package is required for Error
+
+flask_testing/__init__.py:26: ImportError
+=============================== warnings summary ===============================
+tests/test_twill.py:27
+  /tmp/stage/src/Flask-Testing-0.8.1/tests/test_twill.py:27: PytestCollectionWarning: cannot collect test class 'TestTwillDeprecated' because it has a __init__ constructor (from: tests/test_twill.py)
+    class TestTwillDeprecated(TwillTestCase):
+
+../../../../usr/local/lib/python3.13/unittest/result.py:24
+  /usr/local/lib/python3.13/unittest/result.py:24: PytestCollectionWarning: cannot collect test class 'TestResult' because it has a __init__ constructor (from: tests/test_utils.py)
+    class TestResult(object):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_twill.py::TestTwill::test_make_twill_url - ImportError: 'tw...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 warnings in 0.34s
+===DONE===

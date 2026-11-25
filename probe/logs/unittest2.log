@@ -1,0 +1,22 @@
+===STAGE=download===
+===DLFAIL===
+                                  ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-hb9jaznn/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 368, in _normalize_version
+          normalized = str(Version(version))
+                           ~~~~~~~^^^^^^^^^
+        File "/tmp/pip-build-env-hb9jaznn/overlay/lib/python3.13/site-packages/setuptools/_vendor/packaging/version.py", line 421, in __init__
+          raise InvalidVersion(f"Invalid version: {version!r}") from None
+      packaging.version.InvalidVersion: Invalid version: <__main__.late_version object at 0x71c6685eef90>
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> unittest2
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

@@ -6,3 +6,6 @@ __pycache__/
 venv/
 .DS_Store
 # NOTE: .kiro/ is intentionally NOT ignored — steering policy is part of the repo.
+
+# transient console transcript of probe runs
+probe/probe-run.stdout.txt

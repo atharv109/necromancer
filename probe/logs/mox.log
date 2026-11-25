@@ -1,0 +1,51 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===mox-0.5.3.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+
+==================================== ERRORS ====================================
+_________________________ ERROR collecting mox_test.py _________________________
+/tmp/.local/lib/python3.13/site-packages/_pytest/python.py:528: in importtestmodule
+    mod = import_path(
+/tmp/.local/lib/python3.13/site-packages/_pytest/pathlib.py:640: in import_path
+    importlib.import_module(module_name)
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:176: in exec_module
+    source_hash, co = _rewrite_test(fn, self.config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:339: in _rewrite_test
+    tree = ast.parse(source, filename=strfn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/ast.py:50: in parse
+    return compile(source, filename, mode, flags,
+E     File "/tmp/stage/src/mox-0.5.3/mox_test.py", line 1780
+E       except AttributeError, e:
+E              ^^^^^^^^^^^^^^^^^
+E   SyntaxError: multiple exception types must be parenthesized
+=============================== warnings summary ===============================
+mox_test.py:267
+  /tmp/stage/src/mox-0.5.3/mox_test.py:267: SyntaxWarning: invalid escape sequence '\s'
+    self.assert_(repr(mox.Regex(r"a\s+b")) == "<regular expression 'a\s+b'>")
+
+mox_test.py:272
+  /tmp/stage/src/mox-0.5.3/mox_test.py:272: SyntaxWarning: invalid escape sequence '\s'
+    "<regular expression 'a\s+b', flags=4>")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR mox_test.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+2 warnings, 1 error in 0.12s
+===DONE===
