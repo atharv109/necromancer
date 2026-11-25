@@ -12,7 +12,7 @@ import re
 
 RULE_ID = "MR-2026-003-pep440-version"
 TITLE = "non-PEP440 setup version -> nearest plain PEP 440 version"
-SPEC_PATH = ".kiro/specs/r003-pep440-version.md"
+SPEC_PATH = ".kiro/specs/r003-pep440-version/"
 
 _VER_LIT = r'([\'"])(\d+(?:\.\d+){1,3}(?:[._-]?[a-zA-Z0-9]+)*)\1'
 _INITIALIZER_RE = r"__version__\s*="

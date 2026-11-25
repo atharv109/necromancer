@@ -15,7 +15,7 @@ import shutil
 
 RULE_ID = "MR-2026-004-author-2to3"
 TITLE = "author-sanctioned use_2to3 -> stock 2to3 whole tree"
-SPEC_PATH = ".kiro/specs/r004-author-2to3.md"
+SPEC_PATH = ".kiro/specs/r004-author-2to3/"
 
 
 def matches(error_text):

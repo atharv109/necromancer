@@ -1,3 +1,10 @@
+
+
+
+
+---
+inclusion: always
+---
 # Migration Policy (binding for all Necromancer work)
 
 1. **Never modify a package's tests.** The package's original test suite is the
@@ -12,3 +19,6 @@
    passes.
 
 Violations of rule 1 invalidate the run event for that package.
+
+
+Exception: only when the package's ORIGINAL setup.py sets use_2to3=True, rule r004 may run the standard 2to3 converter over the whole source tree, tests included, because that is what the author's own install did. No hand edits to tests, ever. Such packages are reported as "revived (author's 2to3)".

@@ -11,7 +11,7 @@ Spec: .kiro/specs/r001-imp-to-importlib.md
 """
 RULE_ID = "MR-2026-001-imp-to-importlib"
 TITLE = "imp.load_source -> importlib spec_from_file_location"
-SPEC_PATH = ".kiro/specs/r001-imp-to-importlib.md"
+SPEC_PATH = ".kiro/specs/r001-imp-to-importlib/"
 
 
 _HELPER = '''import importlib

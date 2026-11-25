@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Block writes to test files",
+      "trigger": "PreToolUse",
+      "description": "PreToolUse gate: blocks any file write whose path is under tests/ or test/, or is named test_*.py, *_test.py, or conftest.py, and replies with the migration policy (rule 1).",
+      "matcher": "^(fs_write|str_replace|create_artifact|smart_relocate)$",
+      "action": {
+        "type": "command",
+        "command": "python .kiro/hooks/block-test-writes.py",
+        "timeout": 30
+      }
+    }
+  ]
+}

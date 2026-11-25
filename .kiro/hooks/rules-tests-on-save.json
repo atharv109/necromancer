@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests on rule save",
+      "trigger": "PostFileSave",
+      "description": "When a .py file under engine/rules/ is saved, run the pytest suite (uv run pytest tests -q).",
+      "matcher": "engine[/\\\\]rules[/\\\\].*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "uv run pytest tests -q",
+        "timeout": 300
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@ line; also codecc.open. Spec: .kiro/specs/r002-open-u-mode.md
 """
 RULE_ID = "MR-2026-002-open-u-mode"
 TITLE = "open(U) / open(rU) -> open(r)"
-SPEC_PATH = ".kiro/specs/r002-open-u-mode.md"
+SPEC_PATH = ".kiro/specs/r002-open-u-mode/"
 
 
 BS = chr(92)

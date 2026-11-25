@@ -12,7 +12,7 @@ import re
 
 RULE_ID = "MR-2026-005-collections-abc"
 TITLE = "ABCs moved off collections -> collections.abc"
-SPEC_PATH = ".kiro/specs/r005-collections-abc.md"
+SPEC_PATH = ".kiro/specs/r005-collections-abc/"
 
 _MOVED = ("Hashable", "Sized", "Callable", "Iterable", "Iterator",
           "Reversible", "Container", "ByteString", "Mapping",
