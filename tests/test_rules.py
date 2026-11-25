@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine.guard import SourceTree
 from engine.rules import RULES
 
-R1, R2, R3 = RULES
+R1, R2, R3, R5, R4 = RULES
 
 
 def tree(tmp_path, files):

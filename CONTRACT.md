@@ -61,3 +61,16 @@ without the engine: a `revived` run, a `failed` run, a `blocked` run, and a
 mode has something to play. `tests/test_contract.py` validates every fixture
 against the schemas and checks the `seq` / `ts` invariants
 (`uv run pytest` from the repo root).
+
+## Additive fields (sweep round)
+
+- `run_started` may carry `source: {kind: "sdist"|"git", url, ref}` — where the
+  package's source came from: the PyPI sdist (`ref` = its PyPI version) or a
+  git checkout from the project's GitHub repo, pinned to a tag matching the
+  release (`ref` = the exact tag; the engine never guesses at a commit). When
+  the engine starts from the sdist and later switches to the repo (sdist has
+  no tests), it appends a second `run_started` carrying the git `source`; it
+  is a restart marker, and the run re-baselines there.
+- `verdict` may carry `author_2to3: bool` (defaults to false when absent;
+  true when the run's revival chain included the r004-author-2to3 rule).
+  Additive: validators must accept events without these fields.

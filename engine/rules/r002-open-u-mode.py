@@ -18,7 +18,7 @@ def matches(error_text):
     return bool(re.search(r"invalid mode[: ]+['\"]?U['\"]?|invalid mode[: ]+['\"]?rU", error_text))
 
 
-def apply(src_dir):
+def apply(src_dir, ctx=None):
     import re
     changed = []
     for rel in src_dir.relpaths(".py"):

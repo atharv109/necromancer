@@ -11,6 +11,8 @@ from pathlib import Path
 
 IMAGE = "python:3.13-slim"
 PYTEST_IMAGE = "necro-base:3.13"
+GIT_IMAGE = "necro-git:3.13"
+TWOTO3_IMAGE = "python:3.12-slim"
 MEM = "2g"
 CPUS = "1"
 HOME = "/tmp"
@@ -97,20 +99,30 @@ def _container_cmd(image, work, name, script):
     ]
 
 
-def ensure_base_image():
-    """One-time pytest-preinstalled base image (necro-base:3.13)."""
-    probe = subprocess.run(["docker", "image", "inspect", PYTEST_IMAGE],
+def _build_image_if_missing(image_name, build_input):
+    probe = subprocess.run(["docker", "image", "inspect", image_name],
                            capture_output=True)
     if probe.returncode == 0:
         return
-    dockerfile = "FROM python:3.13-slim\nRUN pip install --no-cache-dir pytest\n"
-    proc = subprocess.run(
-        ["docker", "build", "--tag", PYTEST_IMAGE, "-"],
-        input=dockerfile, text=True, capture_output=True)
+    proc = subprocess.run(["docker", "build", "--tag", image_name, "-"],
+                          input=build_input, text=True, capture_output=True)
     if proc.returncode != 0:
-        raise SandboxError(f"base image build failed:\n{proc.stderr[-1500:]}")
+        raise SandboxError(f"image {image_name} build failed:\n{proc.stderr[-1500:]}")
 
 
+def ensure_base_image():
+    """One-time prep: pytest base image + git image + 2to3 image."""
+    base_line = "FROM python:3.13-slim"
+    pip_line = "RUN pip install --no-cache-dir pytest"
+    _build_image_if_missing(PYTEST_IMAGE, base_line + " \n" + pip_line)
+    apt_line = "RUN apt-get update && apt-get install -y --no-install-recommends git"
+    _build_image_if_missing(GIT_IMAGE, base_line + " \n" + apt_line)
+    probe = subprocess.run(["docker", "image", "inspect", TWOTO3_IMAGE],
+                           capture_output=True)
+    if probe.returncode != 0:
+        proc = subprocess.run(["docker", "pull", TWOTO3_IMAGE], capture_output=True)
+        if proc.returncode != 0:
+            raise SandboxError(f"2to3 image pull failed:\n{proc.stderr[-800:]}")
 def extract_sdist(pkg, work, name):
     """Download + unpack the latest sdist into work/src; returns version str."""
     script = SETUP_SCRIPT.replace("__PKG__", pkg)
@@ -138,3 +150,74 @@ def _strip_archive_ext(fname):
         if fname.endswith(ext):
             return fname[: -len(ext)]
     return fname
+
+
+LS_REMOTE_SCRIPT = r"""
+set -u
+git ls-remote REPOURL 2>/dev/null || true
+"""
+
+CLONE_SCRIPT = r"""
+set -u
+git clone --depth 1 --branch REF REPOURL /work/src_git 2>&1 || { echo "===CLONEFAIL==="; exit 40; }
+echo ===CLONED===
+"""
+
+TWOTO3_SCRIPT = r"""
+set -u
+find /work -name '*.py' -print0 | xargs -0 -r python -m lib2to3 -w -n --no-diffs
+echo ===TWOTO3_DONE===
+"""
+
+
+def list_remote_refs(image, work, name, repo_url):
+    """ls-remote inside the container; returns list of full ref names."""
+    script = LS_REMOTE_SCRIPT.replace("REPOURL", repo_url)
+    code, out = _run(_container_cmd(image, work, name, script), TEST_TIMEOUT_S, name)
+    refs = []
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) == 2 and "/" in parts[1] and not line.lower().startswith(("warning", "note")):
+            refs.append(parts[1])
+    return refs
+
+
+def clone_tagged_source(image, work, name, repo_url, ref):
+    """Clone the exact ref inside the container. Raises on failure."""
+    script = CLONE_SCRIPT.replace("REF", ref).replace("REPOURL", repo_url)
+    code, out = _run(_container_cmd(image, work, name, script), TEST_TIMEOUT_S, name)
+    if "===CLONED===" not in out:
+        raise SandboxError(f"git clone of {repo_url}@{ref} failed (exit {code}):" + NLCHAR + out[-800:])
+
+
+def run_2to3_over(src_dir, name):
+    """Run the stock 2to3 (python:3.12-slim) over the whole tree, in-container."""
+    code, out = _run(_container_cmd(TWOTO3_IMAGE, src_dir, name, TWOTO3_SCRIPT),
+                     TEST_TIMEOUT_S, name)
+    if "===TWOTO3_DONE===" not in out:
+        raise SandboxError(f"2to3 run failed (exit {code}):" + NLCHAR + out[-800:])
+
+
+PYPI_JSON_SCRIPT = r"""
+python - <<'PYEOF'
+import json, sys, urllib.request
+try:
+    info = json.load(urllib.request.urlopen("https://pypi.org/pypi/__PKG__/json", timeout=60))
+except Exception as exc:
+    print("===PYPIFAIL===", repr(exc))
+    sys.exit(50)
+print("===PYPIJSON===")
+print(json.dumps(info))
+PYEOF
+"""
+
+
+def fetch_pypi_json(work, name, pkg):
+    """PyPI metadata via the sandbox container (host may reset the connection)."""
+    import json as _json
+    script = PYPI_JSON_SCRIPT.replace("__PKG__", pkg)
+    code, out = _run(_container_cmd(IMAGE, work, name, script), TEST_TIMEOUT_S, name)
+    if code != 0 or "===PYPIJSON===" not in out:
+        raise SandboxError(f"PyPI metadata fetch failed (exit {code}): " + out[-600:])
+    body = out.split("===PYPIJSON===", 1)[1]
+    return _json.loads(body.strip())

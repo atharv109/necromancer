@@ -48,7 +48,7 @@ def matches(error_text):
         r"No module named 'imp'|module 'imp'", error_text))
 
 
-def apply(src_dir):
+def apply(src_dir, ctx=None):
     changed = []
     for rel in src_dir.relpaths(".py"):
         if src_dir.is_test(rel):

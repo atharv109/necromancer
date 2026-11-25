@@ -24,7 +24,7 @@ def _quoted_versions(text):
     return [m.group(2) for m in re.finditer(_VER_LIT, text)]
 
 
-def apply(src_dir):
+def apply(src_dir, ctx=None):
     for setup_rel in ("setup.py", "setup.cfg"):
         if not src_dir.exists(setup_rel):
             continue

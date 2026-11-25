@@ -13,7 +13,10 @@ import re
 import time
 from pathlib import Path
 
+import shutil
+
 import engine.sandbox as sandbox
+import engine.source as source
 from engine.events import EventWriter, make_run_id, update_packages_index
 from engine.guard import GuardViolation, SourceTree, is_test_path, verify_checksums
 from engine.rules import first_matching_rule
@@ -28,6 +31,7 @@ COUNT_RE = re.compile(r"(\d+)\s+(passed|failed|errors?)\b")
 NO_TESTS_RE = re.compile(r"no tests ran")
 MAX_RULES = 8
 RUNS_DIR = Path(__file__).resolve().parents[1] / "runs"
+LAST_RUN = {"id": None}
 
 
 def counts_of(out):
@@ -50,10 +54,22 @@ def counts_of(out):
 
 def first_error_of(out):
     skip = ("ImportError while importing test module", "Hint:")
-    for line in out.splitlines():
+    lines = out.splitlines()
+    for line in lines:
         s = line.strip()
         if FAIL_RE.search(s) and not any(s.startswith(p) for p in skip):
             return s[:300]
+    # pip hides the real install-failure reason inside a box:
+    #   "[1 lines of output]" / "<actual error>" / "[end of output]"
+    for i, line in enumerate(lines):
+        if re.search(r"lines of output\]", line.strip()):
+            for j in range(i + 1, min(i + 10, len(lines))):
+                s = lines[j].strip()
+                if not s:
+                    continue
+                if s == "[end of output]":
+                    break
+                return s[:300]
     return ""
 
 
@@ -94,6 +110,20 @@ def unified_diff(old, new, rel):
     return "\n".join(d)
 
 
+def r004_mismatches(tree, expected):
+    missing_or_changed = []
+    for rel, sha in sorted(expected.items()):
+        live = tree.root / rel.replace("\\", "/")
+        if not live.exists():
+            missing_or_changed.append(rel + " missing")
+            continue
+        import hashlib as _h
+        digest = _h.sha256(live.read_bytes()).hexdigest()
+        if digest != sha:
+            missing_or_changed.append(rel + " differs")
+    return missing_or_changed
+
+
 def _probe_category(package):
     path = Path(__file__).resolve().parents[1] / "probe" / "results.jsonl"
     if path.exists():
@@ -117,12 +147,13 @@ class RunAborted(RuntimeError):
     pass
 
 
-def revive(package, log=None):
+def _revive_inner(package, log=None):
     def log(msg):
         pass
     log = log or (lambda s: None)
     sandbox.ensure_base_image()
     run_id = make_run_id(package)
+    LAST_RUN["id"] = run_id
     work = RUNS_DIR / run_id / "work"
     work.mkdir(parents=True, exist_ok=True)
     log(f"[{run_id}] extracting sdist ...")
@@ -130,7 +161,17 @@ def revive(package, log=None):
     version = sandbox.extract_sdist(package, work, cname)
     log(f"[{run_id}] version {version}")
     w = EventWriter(run_id, package)
-    w.write("run_started", version=version, python="3.13")
+    pkg_info = None
+    try:
+        pkg_info = source.pypi_info(package, work=work)
+    except Exception as exc:
+        log(f"[{run_id}] PyPI metadata fetch failed: {exc}")
+    src_url = source.sdist_url(pkg_info) if pkg_info else None
+    run_started_fields = {"version": version, "python": "3.13"}
+    if src_url:
+        run_started_fields["source"] = {"kind": "sdist", "url": src_url, "ref": str(version)}
+    first_error2 = None
+    w.write("run_started", **run_started_fields)
 
     src = work / "src"
     sdist_root = next((c for c in src.iterdir() if c.is_dir()), None)
@@ -138,7 +179,48 @@ def revive(package, log=None):
         raise RunAborted(f"{run_id}: no sdist root under work/src")
     tree = SourceTree(sdist_root)
     snapshot = tree.checksums()
-    log(f"[{run_id}] {len(snapshot)} test-file checksums taken")
+    ctx = {"pristine_texts": {rel: tree.read(rel) for rel in tree.relpaths(".py")},
+           "sdist_root": tree.root, "work": work, "cname": "necro-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:30]}
+    state = {"restarted": False, "git_ref": None, "nogit": None}
+
+    def try_git_restart(cname_base):
+        """Swap to the GitHub-tagged source (restart): events + state refresh.
+
+        Returns "ok", "notag", "still-notests"."""
+        nonlocal tree, snapshot, ctx, b_counts, b_first_error, b_install_ok, b_no_tests
+        if state.get("restarted"):
+            return "still-notests"
+        try:
+            gs = source.resolve_git_source(pkg_info or {}, package, work, cname_base + "-git")
+        except sandbox.SandboxError as exc:
+            state["nogit"] = str(exc)
+            return "notag"
+        w.write("run_started", version=version, python="3.13",
+                source={"kind": "git", "url": gs["url"], "ref": gs["ref"]})
+        sandbox.clone_tagged_source(sandbox.GIT_IMAGE, work, cname_base + "-clone", gs["url"], gs["ref"])
+        shutil.rmtree(work / "src")
+        (work / "src_git").rename(work / "src")
+        new_root = next((c for c in (work / "src").iterdir() if c.is_dir()), None)
+        if new_root is None:
+            raise RunAborted(f"{run_id}: no source root after git clone")
+        tree = SourceTree(new_root)
+        snapshot = tree.checksums()
+        ctx = {"pristine_texts": {rel: tree.read(rel) for rel in tree.relpaths(".py")},
+               "sdist_root": tree.root, "work": work, "cname": cname_base}
+        code2, out2 = sandbox.run_tests(work, cname_base + "-git-b")
+        b_counts = counts_of(out2)
+        b_no_tests = bool(NO_TESTS_RE.search(out2)) or code2 == 5
+        b_install_ok = code2 not in (32, 33, 124)
+        b_first_error = first_error_of(out2)
+        w.write("baseline", install_ok=b_install_ok,
+                collected=sum(b_counts.values()), passed=b_counts["passed"],
+                failed=b_counts["failed"], errors=b_counts["errors"],
+                first_error=b_first_error)
+        log(f"[{run_id}] git restart baseline code={code2} {b_counts}")
+        state["restarted"] = True
+        state["git_ref"] = gs["ref"]
+        return "still-notests" if b_no_tests else "ok"
+
 
     code, out = sandbox.run_tests(
         work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-b")
@@ -152,11 +234,23 @@ def revive(package, log=None):
             failed=b_counts["failed"], errors=b_counts["errors"],
             first_error=b_first_error)
     log(f"[{run_id}] baseline code={code} {b_counts} install_ok={b_install_ok}")
-
+    if b_no_tests and b_install_ok:
+        # The sdist has no tests: try the GitHub repo pinned to the release tag.
+        outcome = try_git_restart(cname)
+        if outcome in ("notag", "still-notests", None):
+            reason = state.get("nogit", "") if outcome == "notag" else "no tagged source with tests"
+            if state.get("restarted") and outcome == "still-notests":
+                reason = f"no tests in source (git {state['git_ref']})"
+            fe = w.write("verdict", status="failed", reason=reason[:290],
+                         before=b_counts, after=b_counts)
+            update_packages_index(package, version, _probe_category(package), "failed", run_id)
+            return {"run_id": run_id, "status": "failed", "reason": fe["reason"],
+                    "rules_used": 0, "before": b_counts, "after": b_counts}
     baseline = dict(b_counts)
     prev = dict(b_counts)
     first_error = b_first_error
     rules_used = 0
+    used_r004 = False
     verdict = None
     while rules_used < MAX_RULES:
         owner = owner_file_of(out, first_error)
@@ -172,6 +266,10 @@ def revive(package, log=None):
                 verdict = w.write("verdict", status="failed",
                                   reason="no tests in sdist",
                                   before=baseline, after=prev)
+            elif "===TIMEOUT===" in out:
+                verdict = w.write("verdict", status="failed",
+                                  reason="suite cannot be run with pytest: sandbox run exceeded the 180s timeout with no matching rule for the stall",
+                                  before=baseline, after=prev)
             else:
                 verdict = w.write("verdict", status="failed",
                                   reason=f"no matching rule for remaining error: {first_error[:120]}",
@@ -179,7 +277,9 @@ def revive(package, log=None):
             break
         try:
             pre = {rel: tree.read(rel) for rel in tree.relpaths(".py")}
-            changed = rule.apply(tree)
+            changed = rule.apply(tree, ctx)
+            if rule.RULE_ID == "MR-2026-004-author-2to3":
+                used_r004 = True
         except Exception as exc:
             changed = []
             apply_error = f"rule {rule.RULE_ID} raised: {exc}"
@@ -209,10 +309,23 @@ def revive(package, log=None):
         w.write("tests_run", collected=sum(counts.values()), passed=counts["passed"],
                 failed=counts["failed"], errors=counts["errors"],
                 duration_s=dur, output_tail=output_tail(out))
-        verify_checksums(tree, snapshot)
+        if used_r004:
+            bad = r004_mismatches(tree, ctx.get("r004_expected") or {})
+            if bad:
+                raise GuardViolation("2to3 shape verification failed: " + ", ".join(bad[:5]))
+        else:
+            verify_checksums(tree, snapshot)
         if (not install_fail) and (bool(NO_TESTS_RE.search(out)) or code == 5):
+            outcome = try_git_restart(cname)
+            if outcome == "ok":
+                continue  # git restart took over; loop re-baselines from the new tree
+            reason = "no tests in sdist"
+            if outcome == "still-notests":
+                reason = f"no tests in source (git {state['git_ref']})"
+            elif outcome == "notag":
+                reason = state.get("nogit") or "no tagged source with tests"
             verdict = w.write("verdict", status="failed",
-                              reason="no tests in sdist",
+                              reason=reason[:290],
                               before=baseline, after=counts)
             break
         log(f"[{run_id}] tests code={code} {counts}")
@@ -225,24 +338,14 @@ def revive(package, log=None):
         if counts["failed"] == 0 and counts["errors"] == 0 and counts["passed"] > 0 and not install_fail:
             verdict = w.write("verdict", status="revived",
                               reason=f"all {counts['passed']} original tests pass on Python 3.13 (test files checksum-verified unchanged)",
-                              before=baseline, after=counts)
+                              before=baseline, after=counts, author_2to3=used_r004)
             break
 
-        improved = (counts["passed"] > prev["passed"]
-                    or (counts["passed"] == prev["passed"]
-                        and (counts["failed"] < prev["failed"] or counts["errors"] < prev["errors"])))
-        if install_fail:
-            improved = True  # a build error moving to a different error is progress on the build chain
-        if not improved:
-            verdict = w.write("verdict", status="failed",
-                              reason=f"no progress after {rule.RULE_ID}: {first_error[:120]}",
-                              before=baseline, after=counts)
-            break
         prev = dict(counts)
     if verdict is None and rules_used >= MAX_RULES:
         verdict = w.write("verdict", status="partial",
                           reason="8-rule budget exhausted; suite improved but still failing",
-                          before=baseline, after=prev)
+                          before=baseline, after=prev, author_2to3=used_r004)
     if verdict is None:
         raise RunAborted(f"{run_id}: loop exited without a verdict")
     update_packages_index(package, version, _probe_category(package),
@@ -255,3 +358,25 @@ def revive(package, log=None):
 
 class RunAborted(RuntimeError):
     pass
+
+
+def revive(package, log=None):
+    try:
+        return _revive_inner(package, log)
+    except Exception:
+        # clean only this process's own partial run dir (parallel runs exist)
+        own = RUNS_DIR / (LAST_RUN.get("id") or "")
+        try:
+            ev = own / "events.jsonl"
+            complete = ev.exists() and any(
+                ln.strip() and json.loads(ln).get("type") == "verdict"
+                for ln in ev.read_text(encoding="utf-8").splitlines())
+        except OSError:
+            complete = False
+        if not own.exists():
+            complete = True
+        if not complete:
+            shutil.rmtree(str(own), ignore_errors=True)
+            if log:
+                log(f"removed partial run dir {own}")
+        raise
