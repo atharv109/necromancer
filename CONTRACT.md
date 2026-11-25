@@ -1,5 +1,63 @@
 # Run event format
 
-(Placeholder — filled in next task. Will define the event schema the engine emits
-per revive run: package identity, migration rule applied, test outcome, and
-revived/not-revived verdict.)
+This is the only interface between the revive engine and the dashboard.
+Change it only by changing the JSON Schemas in `contract/`, the fixtures in
+`dashboard/fixtures/`, and `tests/test_contract.py` together.
+
+## Files
+
+- `runs/<run_id>/events.jsonl` — one revive run; one JSON object per line,
+  **append-only** (events are never rewritten or reordered once written).
+- `runs/packages.json` — a JSON array listing every known package.
+
+The dashboard reads **only** these files. Live streaming will be added later by
+tailing `events.jsonl`; this format must not change when that happens.
+
+## Event envelope (every event, all types)
+
+| field | type | meaning |
+|---|---|---|
+| `ts` | string | ISO 8601 UTC timestamp ending in `Z` (e.g. `2026-11-25T03:15:07Z`); **increases** across the file |
+| `run_id` | string | matches the directory name `runs/<run_id>/` |
+| `seq` | integer | position in the run: starts at `0`, increases by exactly 1 |
+| `pkg` | string | the package this run revives |
+| `type` | string | one of the event types below |
+
+## Event types and their extra fields
+
+```jsonc
+run_started  {version, python: "3.13"}
+baseline     {install_ok, collected, passed, failed, errors, first_error}
+error_found  {kind: "build"|"import"|"test", message, file, line}
+rule_applied {rule_id, title, spec_path, files, diff}
+tests_run    {collected, passed, failed, errors, duration_s, output_tail}
+verdict      {status: "revived"|"partial"|"failed"|"blocked", reason, before, after}
+```
+
+- `spec_path` points at the migration rule's spec under `.kiro/specs/`.
+- `diff` is unified-diff text; `files` lists the source files it touched
+  (never test files — see `.kiro/steering/migration-policy.md`).
+- `output_tail` is the last lines of pytest output (capped at 40).
+- `before` / `after` on `verdict` are `{passed, failed, errors}` counters.
+- `revived`: the package's **original, unedited** tests all pass.
+- `blocked`: a policy stops the run (e.g. the break is inside a test file).
+- `partial`: progress was made but not everything passes; `failed`: no revival
+  after the applied rules.
+
+## Machine-readable contract
+
+- `contract/run-event.schema.json` — JSON Schema (draft 2020-12), one event.
+- `contract/packages.schema.json` — JSON Schema for `packages.json`
+  (entries: `name`, `version`, `category` (probe category:
+  `fixable`/`env`/`already_works`/`no_tests`), `status`
+  (`dead`/`reviving`/`revived`/`failed`/`blocked`), `latest_run_id`
+  (`null` until a run exists)).
+
+## Fixtures
+
+`dashboard/fixtures/` holds fake-but-realistic data the dashboard can render
+without the engine: a `revived` run, a `failed` run, a `blocked` run, and a
+`packages.json`. Timestamps inside each run span about 40 seconds so replay
+mode has something to play. `tests/test_contract.py` validates every fixture
+against the schemas and checks the `seq` / `ts` invariants
+(`uv run pytest` from the repo root).

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "necromancer contract/packages.schema.json",
+  "title": "Necromancer packages index (runs/packages.json)",
+  "description": "A JSON array listing every known package. See CONTRACT.md for the plain-English contract.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["name", "version", "category", "status", "latest_run_id"],
+    "properties": {
+      "name": { "type": "string", "minLength": 1 },
+      "version": { "type": "string", "minLength": 1 },
+      "category": {
+        "type": "string",
+        "enum": ["fixable", "env", "already_works", "no_tests"],
+        "description": "Probe category from probe/results.jsonl."
+      },
+      "status": {
+        "type": "string",
+        "enum": ["dead", "reviving", "revived", "failed", "blocked"]
+      },
+      "latest_run_id": {
+        "oneOf": [
+          { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+          { "type": "null" }
+        ],
+        "description": "Directory name under runs/, or null until a run exists."
+      }
+    }
+  }
+}

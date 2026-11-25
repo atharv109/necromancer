@@ -1,0 +1,122 @@
+"""Validates dashboard fixtures against the contract schemas (CONTRACT.md).
+
+Contract surfaces checked here:
+  - every line of dashboard/fixtures/runs/<run_id>/events.jsonl validates
+    against contract/run-event.schema.json
+  - dashboard/fixtures/packages.json validates against
+    contract/packages.schema.json
+  - invariants the schemas cannot express: seq starts at 0 and grows by 1,
+    ts is strictly increasing, run_id matches its directory, final
+    verdict.status agrees with packages.json status
+"""
+import json
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+from jsonschema import Draft202012Validator
+
+REPO = Path(__file__).resolve().parents[1]
+CONTRACT = REPO / "contract"
+FIXTURES = REPO / "dashboard" / "fixtures"
+
+EVENT_SCHEMA = json.loads(
+    (CONTRACT / "run-event.schema.json").read_text(encoding="utf-8"))
+PACKAGES_SCHEMA = json.loads(
+    (CONTRACT / "packages.schema.json").read_text(encoding="utf-8"))
+EVENT_VALIDATOR = Draft202012Validator(EVENT_SCHEMA)
+PACKAGES_VALIDATOR = Draft202012Validator(PACKAGES_SCHEMA)
+
+
+def run_dirs():
+    runs = FIXTURES / "runs"
+    return sorted(d for d in runs.iterdir() if d.is_dir())
+
+
+def load_events(run_dir: Path) -> list[dict]:
+    path = run_dir / "events.jsonl"
+    lines = [ln for ln in path.read_text(encoding="utf-8").splitlines()
+             if ln.strip()]
+    return [json.loads(ln) for ln in lines]
+
+
+def test_schemas_are_draft202012():
+    assert EVENT_SCHEMA["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+    assert PACKAGES_SCHEMA["$schema"] == EVENT_SCHEMA["$schema"]
+
+
+def test_fixture_runs_exist():
+    assert len(run_dirs()) == 3
+
+
+@pytest.mark.parametrize("run_dir", run_dirs(), ids=lambda d: d.name)
+def test_events_conform_to_schema(run_dir: Path):
+    events = load_events(run_dir)
+    assert events, "an events.jsonl fixture must contain at least one event"
+    for event in events:
+        EVENT_VALIDATOR.validate(event)
+
+
+@pytest.mark.parametrize("run_dir", run_dirs(), ids=lambda d: d.name)
+def test_seq_starts_at_zero_and_increments_by_1(run_dir: Path):
+    seqs = [e["seq"] for e in load_events(run_dir)]
+    assert seqs == list(range(len(seqs)))
+
+
+@pytest.mark.parametrize("run_dir", run_dirs(), ids=lambda d: d.name)
+def test_ts_strictly_increasing_utc(run_dir: Path):
+    tss = [e["ts"] for e in load_events(run_dir)]
+    parsed = [datetime.fromisoformat(t) for t in tss]
+    assert parsed == sorted(parsed), "ts must increase"
+    assert len(set(parsed)) == len(parsed), "ts must strictly increase"
+    for raw, dt in zip(tss, parsed):
+        assert raw.endswith("Z"), f"ts must be UTC (Z suffix), got {raw}"
+        assert dt.tzinfo is not None
+
+
+@pytest.mark.parametrize("run_dir", run_dirs(), ids=lambda d: d.name)
+def test_envelope_matches_run_dir(run_dir: Path):
+    events = load_events(run_dir)
+    for e in events:
+        assert e["run_id"] == run_dir.name, "run_id must match the directory"
+    assert len({e["pkg"] for e in events}) == 1, "one package per run"
+    assert events[-1]["type"] == "verdict", "a run file ends with a verdict"
+
+
+def test_packages_json_conforms_to_schema():
+    PACKAGES_VALIDATOR.validate(json.loads(
+        (FIXTURES / "packages.json").read_text(encoding="utf-8")))
+
+
+def test_packages_cover_the_eight_expected_entries():
+    pkgs = json.loads((FIXTURES / "packages.json").read_text(encoding="utf-8"))
+    assert len(pkgs) == 8
+    assert len([p for p in pkgs if p["status"] == "dead"]) == 5
+    assert {p["name"] for p in pkgs} == {
+        "pathtools", "Flask-Cache", "unittest2",
+        "mox", "nose", "sure", "logbook", "slimit",
+    }
+
+
+def test_latest_run_ids_resolve_and_verdicts_match_status():
+    pkgs = json.loads((FIXTURES / "packages.json").read_text(encoding="utf-8"))
+    by_status = {
+        "pathtools": "revived", "Flask-Cache": "blocked",
+        "unittest2": "failed",
+    }
+    checked = 0
+    for pkg in pkgs:
+        if pkg["latest_run_id"] is None:
+            assert pkg["status"] == "dead", \
+                "a package with no run cannot have a non-dead status"
+            continue
+        run_dir = FIXTURES / "runs" / pkg["latest_run_id"]
+        assert run_dir.is_dir(), \
+            f"latest_run_id {pkg['latest_run_id']} has no fixture run"
+        verdicts = [e for e in load_events(run_dir) if e["type"] == "verdict"]
+        assert len(verdicts) == 1, "the last event of a run is its one verdict"
+        if pkg["name"] in by_status:
+            assert verdicts[0]["status"] == by_status[pkg["name"]]
+            assert pkg["status"] == by_status[pkg["name"]]
+        checked += 1
+    assert checked == 3, "the three fixture runs must be referenced"
