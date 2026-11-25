@@ -71,6 +71,11 @@ against the schemas and checks the `seq` / `ts` invariants
   the engine starts from the sdist and later switches to the repo (sdist has
   no tests), it appends a second `run_started` carrying the git `source`; it
   is a restart marker, and the run re-baselines there.
+- `source` may carry an optional `note` (e.g. `"verified against sdist"`): set
+  when `ref` names a commit sha chosen by matching the repo's newest commit at
+  or before the sdist release date whose non-test files equal the sdist byte
+  for byte (CRLF→LF normalized; `setup.cfg` compared as parsed INI with the
+  auto-stamped `[egg_info]` section dropped).
 - `verdict` may carry `author_2to3: bool` (defaults to false when absent;
   true when the run's revival chain included the r004-author-2to3 rule).
   Additive: validators must accept events without these fields.
