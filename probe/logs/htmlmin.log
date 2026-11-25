@@ -1,0 +1,22 @@
+===STAGE=download===
+===DLFAIL===
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-v1r4u1ek/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-v1r4u1ek/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 4, in <module>
+        File "/tmp/pip-download-xn3zky_0/htmlmin_6a68f41eb67e49009af07ea7409871d9/htmlmin/__init__.py", line 28, in <module>
+          from .main import minify, Minifier
+        File "/tmp/pip-download-xn3zky_0/htmlmin_6a68f41eb67e49009af07ea7409871d9/htmlmin/main.py", line 28, in <module>
+          import cgi
+      ModuleNotFoundError: No module named 'cgi'
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'htmlmin' when getting requirements to build wheel

@@ -1,0 +1,52 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===jieba3k-0.35.1.zip
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting test/test_file.py ______________________
+test/test_file.py:9: in <module>
+    content = open(url,"rb").read()
+              ^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '-q'
+=============================== warnings summary ===============================
+jieba/__init__.py:247
+  /tmp/stage/src/jieba3k-0.35.1/jieba/__init__.py:247: SyntaxWarning: invalid escape sequence '\.'
+    re_han, re_skip = re.compile("([\u4E00-\u9FA5a-zA-Z0-9+#&\._]+)", re.U), re.compile("(\r\n|\s)", re.U)
+
+jieba/__init__.py:247
+  /tmp/stage/src/jieba3k-0.35.1/jieba/__init__.py:247: SyntaxWarning: invalid escape sequence '\s'
+    re_han, re_skip = re.compile("([\u4E00-\u9FA5a-zA-Z0-9+#&\._]+)", re.U), re.compile("(\r\n|\s)", re.U)
+
+jieba/finalseg/__init__.py:91
+  /tmp/stage/src/jieba3k-0.35.1/jieba/finalseg/__init__.py:91: SyntaxWarning: invalid escape sequence '\d'
+    re_han, re_skip = re.compile("([\u4E00-\u9FA5]+)"), re.compile("(\d+\.\d+|[a-zA-Z0-9]+)")
+
+jieba/posseg/__init__.py:107
+  /tmp/stage/src/jieba3k-0.35.1/jieba/posseg/__init__.py:107: SyntaxWarning: invalid escape sequence '\.'
+    re_han, re_skip = re.compile("([\u4E00-\u9FA5]+)"), re.compile("([\.0-9]+|[a-zA-Z0-9]+)")
+
+jieba/posseg/__init__.py:108
+  /tmp/stage/src/jieba3k-0.35.1/jieba/posseg/__init__.py:108: SyntaxWarning: invalid escape sequence '\.'
+    re_eng, re_num = re.compile("[a-zA-Z0-9]+"), re.compile("[\.0-9]+")
+
+jieba/posseg/__init__.py:197
+  /tmp/stage/src/jieba3k-0.35.1/jieba/posseg/__init__.py:197: SyntaxWarning: invalid escape sequence '\.'
+    re_han, re_skip = re.compile("([\u4E00-\u9FA5a-zA-Z0-9+#&\._]+)"), re.compile("(\r\n|\s)")
+
+jieba/posseg/__init__.py:197
+  /tmp/stage/src/jieba3k-0.35.1/jieba/posseg/__init__.py:197: SyntaxWarning: invalid escape sequence '\s'
+    re_han, re_skip = re.compile("([\u4E00-\u9FA5a-zA-Z0-9+#&\._]+)"), re.compile("(\r\n|\s)")
+
+jieba/posseg/__init__.py:198
+  /tmp/stage/src/jieba3k-0.35.1/jieba/posseg/__init__.py:198: SyntaxWarning: invalid escape sequence '\.'
+    re_eng, re_num = re.compile("[a-zA-Z0-9]+"), re.compile("[\.0-9]+")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_file.py - FileNotFoundError: [Errno 2] No such file or direct...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+8 warnings, 1 error in 2.91s
+===DONE===

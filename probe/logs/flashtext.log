@@ -1,0 +1,24 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===flashtext-2.7.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+.F
+=================================== FAILURES ===================================
+__________________ TestKeywordExtractor.test_extract_keywords __________________
+
+self = <test.test_extractor.TestKeywordExtractor testMethod=test_extract_keywords>
+
+    def setUp(self):
+        logger.info("Starting...")
+>       with open('test/keyword_extractor_test_cases.json') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'test/keyword_extractor_test_cases.json'
+
+test/test_extractor.py:12: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test_extractor.py::TestKeywordExtractor::test_extract_keywords - ...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 passed in 0.04s
+===DONE===

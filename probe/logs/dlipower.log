@@ -1,0 +1,24 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===dlipower-1.0.176.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting test/test_dlipower.py ____________________
+ImportError while importing test module '/tmp/stage/src/dlipower-1.0.176/test/test_dlipower.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_dlipower.py:2: in <module>
+    from vcr_unittest import VCRTestCase
+E   ModuleNotFoundError: No module named 'vcr_unittest'
+=========================== short test summary info ============================
+ERROR test/test_dlipower.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.12s
+===DONE===
