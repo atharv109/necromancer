@@ -1,0 +1,11 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===kylinpy-2.8.4.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+===DONE===
+ImportError while loading conftest '/tmp/stage/src/kylinpy-2.8.4/tests/conftest.py'.
+tests/conftest.py:7: in <module>
+    from sqlalchemy.dialects import registry
+E   ModuleNotFoundError: No module named 'sqlalchemy'

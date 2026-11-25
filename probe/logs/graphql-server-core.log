@@ -1,0 +1,20 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===graphql-server-core-2.0.0.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_query.py _____________________
+tests/test_query.py:19: in <module>
+    from .schema import schema
+tests/schema.py:46: in <module>
+    "writeTest": GraphQLField(
+E   TypeError: GraphQLField.__init__() got an unexpected keyword argument 'type'. Did you mean 'type_'?
+=========================== short test summary info ============================
+ERROR tests/test_query.py - TypeError: GraphQLField.__init__() got an unexpec...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.03s
+===DONE===

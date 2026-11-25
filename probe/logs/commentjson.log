@@ -1,0 +1,33 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===commentjson-0.9.0.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+
+==================================== ERRORS ====================================
+____________ ERROR collecting commentjson/tests/test_commentjson.py ____________
+ImportError while importing test module '/tmp/stage/src/commentjson-0.9.0/commentjson/tests/test_commentjson.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+commentjson/tests/test_commentjson.py:10: in <module>
+    from six import iteritems
+E   ModuleNotFoundError: No module named 'six'
+=============================== warnings summary ===============================
+../../../.local/lib/python3.13/site-packages/lark/utils.py:171
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:171: DeprecationWarning: module 'sre_parse' is deprecated
+    import sre_parse
+
+../../../.local/lib/python3.13/site-packages/lark/utils.py:172
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:172: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR commentjson/tests/test_commentjson.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+2 warnings, 1 error in 0.06s
+===DONE===

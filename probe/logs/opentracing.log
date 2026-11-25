@@ -1,0 +1,11 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===opentracing-2.4.0.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+===DONE===
+ImportError while loading conftest '/tmp/stage/src/opentracing-2.4.0/tests/conftest.py'.
+tests/conftest.py:22: in <module>
+    import six
+E   ModuleNotFoundError: No module named 'six'
