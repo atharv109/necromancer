@@ -176,7 +176,7 @@ def _probe_category(package):
 def _classify_packages_status(verdict_status):
     mapping = {"revived": "revived", "failed": "failed",
                "blocked": "blocked", "partial": "reviving",
-               "reviving": "reviving"}
+               "reviving": "reviving", "already_works": "already_works"}
     return mapping.get(verdict_status, "failed")
 
 
@@ -346,6 +346,20 @@ def _revive_inner(package, log=None):
             update_packages_index(package, version, _probe_category(package), "failed", run_id)
             return {"run_id": run_id, "status": "failed", "reason": fe["reason"],
                     "rules_used": 0, "before": b_counts, "after": b_counts}
+    if (b_install_ok and not b_no_tests and b_counts["passed"] > 0
+            and b_counts["failed"] == 0 and b_counts["errors"] == 0):
+        # Nothing is broken: no first_error exists, so no rule can match and
+        # the rule loop would mis-record "no matching rule for remaining
+        # error: " on a package that is simply not dead (hit on mock-open).
+        # already_works is a contract verdict status (see run-event schema).
+        fe = w.write("verdict", status="already_works",
+                     reason="all %d original tests pass on Python 3.13 at baseline; package is not dead" % b_counts["passed"],
+                     before=b_counts, after=b_counts)
+        update_packages_index(package, version, _probe_category(package),
+                              "already_works", run_id)
+        return {"run_id": run_id, "status": "already_works",
+                "reason": fe["reason"], "rules_used": 0,
+                "before": b_counts, "after": b_counts}
     baseline = dict(b_counts)
     prev = dict(b_counts)
     first_error = b_first_error
