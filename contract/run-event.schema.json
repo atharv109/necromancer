@@ -335,6 +335,24 @@
             "type": "boolean",
             "default": false,
             "description": "true when the run's revival chain included r004-author-2to3; omittable, defaults to false"
+          },
+          "tests_modernized": {
+            "type": "boolean",
+            "default": false,
+            "description": "true when the test modernizer (t001) applied permitted transforms to the package's tests and the verified pristine re-application matched byte-for-byte; omittable, defaults to false"
+          },
+          "modernize_transforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alias_rename",
+                "two_to_three",
+                "moved_import",
+                "open_mode"
+              ]
+            },
+            "description": "transform categories that changed at least one test file, in registry order; omittable, defaults to empty"
           }
         }
       }
