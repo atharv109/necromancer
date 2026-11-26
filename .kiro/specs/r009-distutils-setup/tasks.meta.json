@@ -1,0 +1,247 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Define the rule's identity and the `IMPORT_MAP` data model": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726353851
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726360814
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726478328
+      }
+    ],
+    "1.2 Implement `matches(error_text)`": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726354021
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726480899
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726566301
+      }
+    ],
+    "1.3 Implement the `setup.py` rewrite in `apply(src_dir, ctx=None)`": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726354282
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726568948
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726658085
+      }
+    ],
+    "1.4 Implement the refuse-to-half-fix path and return the changed list": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726354379
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726660370
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726776823
+      }
+    ],
+    "2. Register the rule in the rule registry": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726354481
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726779585
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726850082
+      }
+    ],
+    "3. Checkpoint - rule file and registration": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726354551
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726853397
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726891382
+      }
+    ],
+    "4. Set up / extend the engine-side test package `tests/rules/`": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726354647
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726894725
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726940489
+      }
+    ],
+    "5.1 Test `matches()` true/false behavior": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726354749
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726945558
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726983809
+      }
+    ],
+    "5.2 Test the three `setup.py` import rewrites": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726354863
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726986314
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727034018
+      }
+    ],
+    "6.1 Test refusal for unmapped `setup.py` forms": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726354932
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727036682
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727072114
+      }
+    ],
+    "6.2 Test non-`setup.py` distutils use and missing `setup.py`": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726354988
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727074486
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727117409
+      }
+    ],
+    "7. Cover policy edges and the end-to-end anchor": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726355046
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727119964
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727183094
+      }
+    ],
+    "8. Final checkpoint - full suite": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726355093
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727186007
+      },
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727227913
+      }
+    ],
+    "1. Create the rule module `engine/rules/r009-distutils-setup.py`": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795726776935
+      }
+    ],
+    "5. Cover the matcher and the three import rewrites": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727034098
+      }
+    ],
+    "6. Cover refusal and scope": [
+      {
+        "executionId": "6b8fde8e-298f-4931-8bde-cbf23f0547b1",
+        "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
+        "timestamp": 1795727117472
+      }
+    ]
+  }
+}

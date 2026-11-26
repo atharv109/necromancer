@@ -159,6 +159,10 @@ def verify(
         )
 
     # 2. Count-invariance: test-function and assert-call counts unchanged.
+    # (Defensive redundancy behind byte-identity: an accept here can only be
+    # reached when byte_identity_ok, so counts_ok and literals_ok below are
+    # belt-and-braces alarms for a corrupted byte-identity check, not load
+    # bearing gates of their own. - Kiro's note)
     counts_ok = (
         analysis.test_function_count(reapplied)
         == analysis.test_function_count(modernized)
