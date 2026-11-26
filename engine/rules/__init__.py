@@ -7,7 +7,8 @@ from pathlib import Path
 _DIR = Path(__file__).resolve().parent
 
 RULE_FILES = ["r001-imp-to-importlib", "r002-open-u-mode", "r003-pep440-version",
-                   "r005-collections-abc", "r004-author-2to3"]
+                   "r005-collections-abc", "r004-author-2to3", "r007-flask-ext",
+                   "r006-pep594-modules"]
 
 
 def _load(fname):

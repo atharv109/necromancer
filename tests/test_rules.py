@@ -7,7 +7,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine.guard import SourceTree
 from engine.rules import RULES
 
-R1, R2, R3, R5, R4 = RULES
+def _by_rule_id(rule_id):
+    return next(r for r in RULES if r.RULE_ID == rule_id)
+
+
+R1 = _by_rule_id("MR-2026-001-imp-to-importlib")
+R2 = _by_rule_id("MR-2026-002-open-u-mode")
+R3 = _by_rule_id("MR-2026-003-pep440-version")
+R5 = _by_rule_id("MR-2026-005-collections-abc")
+R4 = _by_rule_id("MR-2026-004-author-2to3")
 
 
 def tree(tmp_path, files):

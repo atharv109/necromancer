@@ -4,7 +4,7 @@
     {
       "name": "Block writes to test files",
       "trigger": "PreToolUse",
-      "description": "PreToolUse gate: blocks any file write whose path is under tests/ or test/, or is named test_*.py, *_test.py, or conftest.py, and replies with the migration policy (rule 1).",
+      "description": "PreToolUse gate: blocks file writes to a PACKAGE's test files only -- test paths inside package work folders (runs/<id>/work/, probe/work/, container /work) -- and replies with the migration policy (rule 1). This repo's own tests/ (incl. tests/rules/) stays allowed.",
       "matcher": "^(fs_write|str_replace|create_artifact|smart_relocate)$",
       "action": {
         "type": "command",

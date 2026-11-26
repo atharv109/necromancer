@@ -18,8 +18,9 @@ rather than half-fixes any case the table does not cover unambiguously.
 
 ## Tasks
 
-- [ ] 1. Create the rule module `engine/rules/r006-pep594-modules.py`
-  - [-] 1.1 Define the rule's identity and the data models
+- [X] 1. Create the rule module `engine/rules/r006-pep594-modules.py`
+  - [X] 1.1 Define the rule's identity and the data models
+
     - Create `engine/rules/r006-pep594-modules.py` with a module docstring stating
       the rule's intent and scope (the PEP 594 removal set, with `imp` deliberately
       excluded because r001 owns it).
@@ -37,8 +38,8 @@ rather than half-fixes any case the table does not cover unambiguously.
       `imghdr` → backport `standard-imghdr`. A module with no entry (or an entry
       recording neither kind) falls through to the refuse path.
     - _Requirements: 2.1, 3.2, 3.3, 4.1_
+  - [X] 1.2 Implement `matches(error_text)`
 
-  - [~] 1.2 Implement `matches(error_text)`
     - Capture the quoted module from `No module named '<mod>'` with a regex such as
       `No module named '([^']+)'`, then membership-test the captured name against
       `PEP594_MODULES`.
@@ -46,8 +47,8 @@ rather than half-fixes any case the table does not cover unambiguously.
       false for an `imp` error (so r001 keeps ownership) and for any unrelated
       failure such as `invalid mode: 'U'`.
     - _Requirements: 1.1, 1.2, 1.3_
+  - [X] 1.3 Implement the stdlib-replacement path in `apply(src_dir, ctx=None)`
 
-  - [~] 1.3 Implement the stdlib-replacement path in `apply(src_dir, ctx=None)`
     - Iterate `src_dir.relpaths(".py")`; skip any path where `src_dir.is_test(rel)`
       is true so test files are never read for rewriting.
     - Read each remaining file via `src_dir.read(rel)`; if the text does not
@@ -62,8 +63,8 @@ rather than half-fixes any case the table does not cover unambiguously.
       `src_dir.write(rel, content)` and record `rel` in the changed-files list;
       when identical, do not write and leave the file byte-for-byte unchanged.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 5.1, 5.2, 6.1_
+  - [X] 1.4 Implement the backport path (metadata-only)
 
-  - [~] 1.4 Implement the backport path (metadata-only)
     - For a `Backport_Requirement` entry, change ONLY build metadata — locate the
       file among `setup.py`, `setup.cfg`, and `pyproject.toml` via
       `src_dir.exists(rel)` — and leave every source module untouched.
@@ -76,8 +77,8 @@ rather than half-fixes any case the table does not cover unambiguously.
     - Treat build metadata as non-test source so the same guarded write path
       applies.
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 6.2_
+  - [X] 1.5 Implement the refuse-to-half-fix path and return the changed list
 
-  - [~] 1.5 Implement the refuse-to-half-fix path and return the changed list
     - When the detected `PEP594_MODULES` member has neither a `Stdlib_Replacement`
       nor a `Backport_Requirement` in the `Mapping_Table`, make no change.
     - When the mapped change cannot be applied unambiguously (e.g. an unrecognized
@@ -87,7 +88,8 @@ rather than half-fixes any case the table does not cover unambiguously.
       changed).
     - _Requirements: 4.1, 4.2, 5.2_
 
-- [~] 2. Register the rule in the rule registry
+- [-] 2. Register the rule in the rule registry
+
   - Append `"r006-pep594-modules"` to the `RULE_FILES` list in
     `engine/rules/__init__.py`, matching how r001–r005 are registered (the
     registry loads each dashed filename via `importlib.util`).
@@ -95,12 +97,12 @@ rather than half-fixes any case the table does not cover unambiguously.
     ownership of the `imp` removal, and confirm the new entry is picked up by
     `RULES = [_load(f) for f in RULE_FILES]` so `first_matching_rule` can select it.
   - _Requirements: 1.1, 1.2_
-
 - [~] 3. Checkpoint - rule file and registration
+
   - Ensure the module imports cleanly via the registry and all tests pass, ask the
     user if questions arise.
-
 - [~] 4. Set up the engine-side test package `tests/rules/`
+
   - Create the directory `tests/rules/` with an empty `tests/rules/__init__.py` so
     pytest discovers it under the configured `testpaths = ["tests"]` (this is a
     deliberately new location; the current suite uses a flat `tests/test_rules.py`).
@@ -111,15 +113,17 @@ rather than half-fixes any case the table does not cover unambiguously.
     migration policy's "never edit tests" rule does not apply to this file.
   - _Requirements: 1.1_
 
-- [ ] 5. Cover the matcher and the stdlib-replacement rewrites
+- [x] 5. Cover the matcher and the stdlib-replacement rewrites
+
   - [~] 5.1 Test `matches()` true/false behavior
+
     - Assert `matches("ModuleNotFoundError: No module named '<mod>'")` is true for
       several `PEP594_MODULES` members (e.g. `cgi`, `imghdr`, `telnetlib`).
     - Assert `matches()` is false for an `imp` error and for an unrelated error such
       as `invalid mode: 'U'`.
     - _Requirements: 1.1, 1.2, 1.3_
-
   - [~] 5.2 Test the `cgi.escape` stdlib rewrites and import injection
+
     - Given source calling `cgi.escape(s)`, assert it becomes
       `html.escape(s, quote=False)`.
     - Given source calling `cgi.escape(s, quote=True)`, assert it becomes
@@ -127,35 +131,37 @@ rather than half-fixes any case the table does not cover unambiguously.
     - Assert `import html` is added to the rewritten file when the source lacked it,
       and that `apply` returns the file's relpath in the changed list.
     - _Requirements: 2.1, 2.2, 2.3, 2.4_
+- [x] 6. Cover the backport path
 
-- [ ] 6. Cover the backport path
   - [~] 6.1 Test backport added to build metadata and source left unchanged
+
     - Given a package whose `cgi` use selects the backport path, assert
       `legacy-cgi` is added to build metadata; given `imghdr`, assert
       `standard-imghdr` is added. Assert source modules are left unchanged and only
       the metadata relpath is returned in the changed list.
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
-
   - [~] 6.2 Test the backport no-op when the requirement is already present
+
     - Given build metadata that already lists the `Backport_Requirement`, assert a
       run leaves the metadata file unchanged and returns an empty changed list.
     - _Requirements: 3.5, 5.2_
+- [x] 7. Cover refusal, scope, and policy edges
 
-- [ ] 7. Cover refusal, scope, and policy edges
   - [~] 7.1 Test refusal for unmapped and ambiguous cases
+
     - Given a detected `PEP594_MODULES` member with no `Mapping_Table` entry, assert
       `apply` makes no change and returns an empty list.
     - Given an ambiguous case the rule cannot apply unambiguously, assert `apply`
       makes no change and returns an empty list.
     - _Requirements: 4.1, 4.2_
-
   - [~] 7.2 Test narrow scope and unchanged-file reporting
+
     - Given a source file whose only `cgi` reference is an unmapped API (or
       unrelated code alongside a mapped call), assert unrelated code is preserved
       exactly and a file left textually unchanged is reported as unchanged.
     - _Requirements: 5.1, 5.2_
-
   - [~] 7.3 Test that test files are skipped and writes go through the guard
+
     - Build a tree whose only mapped use lives in a test file (e.g.
       `tests/test_app.py` or `test_app.py`); assert `apply` returns an empty list
       and the test file is unchanged.

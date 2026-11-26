@@ -22,3 +22,6 @@ Violations of rule 1 invalidate the run event for that package.
 
 
 Exception: only when the package's ORIGINAL setup.py sets use_2to3=True, rule r004 may run the standard 2to3 converter over the whole source tree, tests included, because that is what the author's own install did. No hand edits to tests, ever. Such packages are reported as "revived (author's 2to3)".
+
+
+Scope: these rules protect the tests of the PACKAGES being revived (their unpacked or cloned source in the engine's work folders). They do NOT apply to this repository's own tests/ folder. Necromancer's own tests are normal code: update them when rules are added or changed.

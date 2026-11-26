@@ -16,8 +16,8 @@ rewrites and matcher are taken verbatim from `design.md`.
 
 ## Tasks
 
-- [ ] 1. Create the rule module `engine/rules/r007-flask-ext.py`
-  - [-] 1.1 Define the rule's identity and matcher
+- [x] 1. Create the rule module `engine/rules/r007-flask-ext.py`
+  - [x] 1.1 Define the rule's identity and matcher
     - Create `engine/rules/r007-flask-ext.py` with a module docstring stating the
       rule's intent and scope (two supported `flask.ext` import forms only).
     - Expose the module-level constants `RULE_ID = "MR-2026-007-flask-ext"`,
@@ -28,7 +28,7 @@ rewrites and matcher are taken verbatim from `design.md`.
       that phrase is present and `False` for any other failure.
     - _Requirements: 1.1, 1.2_
 
-  - [~] 1.2 Implement the two import rewrites in `apply(src_dir, ctx=None)`
+  - [x] 1.2 Implement the two import rewrites in `apply(src_dir, ctx=None)`
     - Iterate `src_dir.relpaths(".py")`; for each relpath, skip it when
       `src_dir.is_test(rel)` is true so test files are never read for rewriting.
     - Read each remaining file via `src_dir.read(rel)` and apply the `from`
@@ -42,7 +42,7 @@ rewrites and matcher are taken verbatim from `design.md`.
     - Rewrite only these two forms; attempt no other `flask.ext` handling.
     - _Requirements: 2.1, 2.2, 3.1, 3.2, 5.2_
 
-  - [~] 1.3 Write-on-change and return the changed-files list
+  - [x] 1.3 Write-on-change and return the changed-files list
     - When the transformed text differs from the text read, write it back through
       `src_dir.write(rel, text)` and append `rel` to the changed-files list.
     - When the transformed text is identical, do not write, leaving the file
@@ -50,7 +50,7 @@ rewrites and matcher are taken verbatim from `design.md`.
     - Return the accumulated list of changed relative paths.
     - _Requirements: 4.1, 5.1, 6.1, 6.2_
 
-- [~] 2. Register the rule in the rule registry
+- [x] 2. Register the rule in the rule registry
   - Append `"r007-flask-ext"` to the `RULE_FILES` list in
     `engine/rules/__init__.py`, matching how r001–r005 are registered (the
     registry loads each dashed filename via `importlib.util`).
@@ -58,11 +58,11 @@ rewrites and matcher are taken verbatim from `design.md`.
     so `first_matching_rule` can select it.
   - _Requirements: 1.1_
 
-- [~] 3. Checkpoint - rule file and registration
+- [x] 3. Checkpoint - rule file and registration
   - Ensure the module imports cleanly via the registry and all tests pass, ask the
     user if questions arise.
 
-- [~] 4. Set up the engine-side test package `tests/rules/`
+- [x] 4. Set up the engine-side test package `tests/rules/`
   - Create the directory `tests/rules/` with an empty `tests/rules/__init__.py`
     so pytest discovers it under the configured `testpaths = ["tests"]`.
   - Create `tests/rules/test_r007_flask_ext.py` with a `tree(tmp_path, files)`
@@ -72,7 +72,7 @@ rewrites and matcher are taken verbatim from `design.md`.
     migration policy's "never edit tests" rule does not apply to this file.
   - _Requirements: 1.1_
 
-- [ ] 5. Cover the matcher and the two rewrites
+- [x] 5. Cover the matcher and the two rewrites
   - [~] 5.1 Test `matches()` true/false behavior
     - Assert `matches("ModuleNotFoundError: No module named 'flask.ext'")` is true.
     - Assert `matches()` is false for unrelated errors (e.g. a `pkg_resources`
@@ -96,7 +96,7 @@ rewrites and matcher are taken verbatim from `design.md`.
       returns a list containing that file's relative path.
     - _Requirements: 4.1_
 
-- [ ] 6. Cover the no-op and policy edges
+- [x] 6. Cover the no-op and policy edges
   - [~] 6.1 Test a file with no flask.ext import is left unchanged
     - Given a source file with no `flask.ext` import, assert `apply` returns an
       empty list and the file text is byte-for-byte identical to the input.
