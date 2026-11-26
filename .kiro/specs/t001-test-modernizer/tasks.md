@@ -43,7 +43,7 @@ agent.
       `assertAlmostEquals`)
     - _Requirements: 3.1_
 
-  - [-]* 2.2 Write example test for the Alias_Table
+  - [x]* 2.2 Write example test for the Alias_Table
     - Assert all 15 mappings are present and exact; assert longest-first ordering
     - _Requirements: 3.1_
 
@@ -53,7 +53,7 @@ agent.
       `transforms.py` equal to the four category names
     - _Requirements: 2.1, 4.1_
 
-  - [-]* 2.4 Write example tests for the closed sets
+  - [x]* 2.4 Write example tests for the closed sets
     - Assert `TRANSFORM_NAMES` equals exactly the four category names (Req 2.1)
     - Assert `FIXER_SUBSET` equals exactly the eight fixer names (Req 4.1)
     - _Requirements: 2.1, 4.1_
@@ -69,7 +69,7 @@ agent.
       list/tuple/set/dict args) into a `Counter`
     - _Requirements: 7.1, 8.1_
 
-  - [-]* 3.2 Write property + example tests for analysis
+  - [x]* 3.2 Write property + example tests for analysis
     - **Feature: t001-test-modernizer, Property 3: Test-function and assert-call count invariance** (counting side)
     - **Validates: Requirements 3.3, 7.1, 7.4**
     - Add example tests for literal extraction incl. non-ASCII and nested literals
@@ -95,7 +95,7 @@ agent.
       unchanged, mirroring `r002`
     - _Requirements: 5.2, 5.3_
 
-  - [-]* 4.4 Write property tests for the host-only transforms
+  - [x]* 4.4 Write property tests for the host-only transforms
     - **Feature: t001-test-modernizer, Property 7: Alias rename preserves arguments** — **Validates: Requirements 3.2**
     - **Feature: t001-test-modernizer, Property 8: Moved-import rewrite correctness** — **Validates: Requirements 5.1**
     - **Feature: t001-test-modernizer, Property 9: Open-mode rewrite correctness** — **Validates: Requirements 5.2**
@@ -120,7 +120,7 @@ agent.
     - Wire `TwoToThree` into `transforms.py` delegating to this module
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 12.2_
 
-  - [-]* 5.3 Write edge + integration + smoke tests for the 2to3 path
+  - [x]* 5.3 Write edge + integration + smoke tests for the 2to3 path
     - EDGE: requesting a fixer outside `FIXER_SUBSET` raises and changes nothing (Req 4.4)
     - INTEGRATION (1–2 examples): one py2 snippet converted by the container, only subset fixers passed (Req 4.2); simulated container failure raises `ModernizeError` with no file change (Req 12.2)
     - SMOKE: the built command targets `python:3.12-slim`; no host `lib2to3` path exists (Req 4.3)
@@ -134,7 +134,7 @@ agent.
       changed at least one file; non-matching input returned verbatim
     - _Requirements: 2.1, 2.2, 2.3, 10.4_
 
-  - [ ]* 6.2 Write property tests for idempotence and attribution
+  - [x]* 6.2 Write property tests for idempotence and attribution
     - **Feature: t001-test-modernizer, Property 1: Transform idempotence** — **Validates: Requirements 2.3, 10.4, 11.1, 11.2**
     - **Feature: t001-test-modernizer, Property 10: Transform attribution** — **Validates: Requirements 2.2**
     - _Requirements: 2.2, 2.3, 10.4, 11.1, 11.2_
@@ -153,13 +153,13 @@ agent.
       writes
     - _Requirements: 6.1, 6.2, 6.3, 7.2, 7.3, 7.4, 8.2, 8.3_
 
-  - [ ]* 8.2 Write property tests for the Verifier
+  - [x]* 8.2 Write property tests for the Verifier
     - **Feature: t001-test-modernizer, Property 2: Verifier re-application determinism (byte-identity)** — **Validates: Requirements 6.1, 6.3**
     - **Feature: t001-test-modernizer, Property 4: Expected-literal multiset invariance** — **Validates: Requirements 2.4, 5.3, 8.1, 8.3**
     - **Feature: t001-test-modernizer, Property 3: Test-function and assert-call count invariance** (verify side) — **Validates: Requirements 7.1, 7.4**
     - _Requirements: 6.1, 6.3, 7.4, 8.3_
 
-  - [ ]* 8.3 Write property test for rejection + restoration (tampered candidates)
+  - [x]* 8.3 Write property test for rejection + restoration (tampered candidates)
     - **Feature: t001-test-modernizer, Property 5: Rejection and restoration on any violated invariant**
     - **Validates: Requirements 6.2, 7.2, 7.3, 8.2, 9.1, 9.2**
     - Generate tampered candidates (injected byte, dropped assertion, changed literal) to drive each rejection branch; assert reason names the failed check (Req 9.3)
@@ -184,7 +184,7 @@ agent.
       and do not weaken `engine/guard.py`
     - _Requirements: 1.4, 12.3_
 
-  - [ ]* 9.3 Write property + example tests for activation and write containment
+  - [x]* 9.3 Write property + example tests for activation and write containment
     - **Feature: t001-test-modernizer, Property 6: Write-set containment** — **Validates: Requirements 1.2, 1.3, 1.4**
     - EXAMPLE: unresolvable pristine set raises (Req 12.1); writes are UTF-8 round-trippable with non-ASCII content (Req 12.3)
     - _Requirements: 1.2, 1.3, 1.4, 12.1, 12.3_
@@ -201,7 +201,7 @@ agent.
       transform changed a file
     - _Requirements: 1.1, 1.2, 1.3, 9.2, 10.1, 10.2, 10.3, 10.4, 12.4_
 
-  - [ ]* 10.2 Write activation + verdict example tests against the local schema copy
+  - [x]* 10.2 Write activation + verdict example tests against the local schema copy
     - Place `run-event.local.schema.json` (schema copy incl. `tests_modernized`
       and `modernize_transforms`) under `tests/modernize/fixtures/`
     - ACTIVATION: tier runs exactly in `Blocked_By_Test`, not otherwise; non-test owner defers to source rules (Req 1.1, 1.2, 1.3)

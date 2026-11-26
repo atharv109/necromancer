@@ -46,7 +46,7 @@ def test_schemas_are_draft202012():
 
 
 def test_fixture_runs_exist():
-    assert len(run_dirs()) == 3
+    assert len(run_dirs()) == 4
 
 
 @pytest.mark.parametrize("run_dir", run_dirs(), ids=lambda d: d.name)
@@ -90,10 +90,10 @@ def test_packages_json_conforms_to_schema():
 
 def test_packages_cover_the_eight_expected_entries():
     pkgs = json.loads((FIXTURES / "packages.json").read_text(encoding="utf-8"))
-    assert len(pkgs) == 8
+    assert len(pkgs) == 9
     assert len([p for p in pkgs if p["status"] == "dead"]) == 5
     assert {p["name"] for p in pkgs} == {
-        "pathtools", "Flask-Cache", "unittest2",
+        "pathtools", "Flask-Cache", "unittest2", "metaphone",
         "mox", "nose", "sure", "logbook", "slimit",
     }
 
@@ -102,7 +102,7 @@ def test_latest_run_ids_resolve_and_verdicts_match_status():
     pkgs = json.loads((FIXTURES / "packages.json").read_text(encoding="utf-8"))
     by_status = {
         "pathtools": "revived", "Flask-Cache": "blocked",
-        "unittest2": "failed",
+        "unittest2": "failed", "metaphone": "revived",
     }
     checked = 0
     for pkg in pkgs:
@@ -119,7 +119,37 @@ def test_latest_run_ids_resolve_and_verdicts_match_status():
             assert verdicts[0]["status"] == by_status[pkg["name"]]
             assert pkg["status"] == by_status[pkg["name"]]
         checked += 1
-    assert checked == 3, "the three fixture runs must be referenced"
+    assert checked == 4, "all fixture runs referenced by packages.json count"
+
+
+def test_modernized_verdict_fields_validate():
+    """Additive (t001 task 13): verdicts MAY carry tests_modernized +
+    modernize_transforms; only the four registered category names pass."""
+    verdict = load_events(FIXTURES / "runs" / "2026-11-26-metaphone")[-1]
+    assert verdict["tests_modernized"] is True
+    assert verdict["modernize_transforms"] == ["alias_rename"]
+    EVENT_VALIDATOR.validate(verdict)
+
+
+def test_modernize_fields_are_additive():
+    """Events without the t001 fields (every pre-t001 fixture) still validate."""
+    for run_dir in run_dirs():
+        if run_dir.name == "2026-11-26-metaphone":
+            continue
+        for event in load_events(run_dir):
+            assert "tests_modernized" not in event
+            assert "modernize_transforms" not in event
+            EVENT_VALIDATOR.validate(event)
+
+
+def test_modernize_transforms_reject_unknown_category():
+    invalid = load_events(FIXTURES / "runs" / "2026-11-26-metaphone")[-1]
+    invalid = dict(invalid)
+    invalid["modernize_transforms"] = ["alias_rename", "made_up_category"]
+    with pytest.raises(Exception):
+        EVENT_VALIDATOR.validate(invalid)
+    invalid["modernize_transforms"] = []
+    EVENT_VALIDATOR.validate(invalid)
 
 
 # --- engine-written runs (contract also governs everything under runs/) ---

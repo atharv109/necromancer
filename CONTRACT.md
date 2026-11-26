@@ -31,7 +31,8 @@ baseline     {install_ok, collected, passed, failed, errors, first_error}
 error_found  {kind: "build"|"import"|"test", message, file, line}
 rule_applied {rule_id, title, spec_path, files, diff}
 tests_run    {collected, passed, failed, errors, duration_s, output_tail}
-verdict      {status: "revived"|"partial"|"failed"|"blocked"|"already_works", reason, before, after}
+verdict      {status: "revived"|"partial"|"failed"|"blocked"|"already_works", reason, before, after,
+              author_2to3?, tests_modernized?, modernize_transforms?}
 ```
 
 - `spec_path` points at the migration rule's spec under `.kiro/specs/`.
@@ -43,6 +44,12 @@ verdict      {status: "revived"|"partial"|"failed"|"blocked"|"already_works", re
 - `blocked`: a policy stops the run (e.g. the break is inside a test file).
 - `partial`: progress was made but not everything passes; `failed`: no revival
   after the applied rules.
+- `tests_modernized: true` + `modernize_transforms` (subset of
+  `alias_rename`, `two_to_three`, `moved_import`, `open_mode`): the test
+  modernizer (t001) transformed the tests, a verifier re-applied the same
+  transforms to the pristine tests byte-for-byte, and the modernized suite
+  passes; reported as "revived (tests modernized)". Omittable fields default
+  to false/empty; events without them stay valid.
 
 ## Machine-readable contract
 
