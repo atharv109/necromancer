@@ -67,14 +67,14 @@
     "version": "0.2.0",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-003340-flask-basicauth"
+    "latest_run_id": "2026-11-26-064114-flask-basicauth"
   },
   {
     "name": "Flask-Cache",
     "version": "0.13.1",
     "category": "fixable",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-003154-flask-cache"
+    "latest_run_id": "2026-11-26-064129-flask-cache"
   },
   {
     "name": "fusepy",
@@ -82,6 +82,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-015308-fusepy"
+  },
+  {
+    "name": "htmlmin",
+    "version": "0.1.12",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-26-063920-htmlmin"
   },
   {
     "name": "importlib",
