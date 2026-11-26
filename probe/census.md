@@ -1,8 +1,8 @@
-# Necromancer census v2 - outcome per package after real tests
+# Necromancer census v3 - outcome per package after real tests
 
 Outcome of the revive pipeline (probe evidence + engine runs; engine wins).
 already_passing packages are not dead and are excluded from revive targets.
-Regenerate: uv run python probe/census.py
+Regenerate: uv run python probe/census.py --title 3
 
 | outcome | count | packages |
 |---|---|---|

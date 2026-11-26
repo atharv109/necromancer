@@ -31,7 +31,7 @@ baseline     {install_ok, collected, passed, failed, errors, first_error}
 error_found  {kind: "build"|"import"|"test", message, file, line}
 rule_applied {rule_id, title, spec_path, files, diff}
 tests_run    {collected, passed, failed, errors, duration_s, output_tail}
-verdict      {status: "revived"|"partial"|"failed"|"blocked", reason, before, after}
+verdict      {status: "revived"|"partial"|"failed"|"blocked"|"already_works", reason, before, after}
 ```
 
 - `spec_path` points at the migration rule's spec under `.kiro/specs/`.
@@ -50,7 +50,7 @@ verdict      {status: "revived"|"partial"|"failed"|"blocked", reason, before, af
 - `contract/packages.schema.json` — JSON Schema for `packages.json`
   (entries: `name`, `version`, `category` (probe category:
   `fixable`/`env`/`already_works`/`no_tests`), `status`
-  (`dead`/`reviving`/`revived`/`failed`/`blocked`), `latest_run_id`
+  (`dead`/`reviving`/`revived`/`failed`/`blocked`/`already_works`), `latest_run_id`
   (`null` until a run exists)).
 
 ## Fixtures

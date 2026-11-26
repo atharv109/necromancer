@@ -3,6 +3,7 @@
 
 Usage: uv run python probe/census.py  ->  probe/census.md (family, count, packages)
 """
+import argparse
 import json
 import pathlib
 import re
@@ -139,6 +140,8 @@ def package_outcomes():
         status = verdict.get("status")
         if status == "revived":
             oc = "revived"
+        elif status == "already_works":
+            oc = "already_passing (excluded: not dead)"
         elif status == "partial":
             oc = "partial"
         elif status == "blocked":
@@ -172,17 +175,22 @@ def package_outcomes():
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--title", default="2",
+                    help="census version label in the output header")
+    args = ap.parse_args()
+    label = "v" + args.title
     outcomes = package_outcomes()
     buckets = {}
     for pkg, oc in outcomes.items():
         buckets.setdefault(oc, []).append(pkg)
     order = OUTCOME_ORDER + sorted(b for b in buckets if b not in OUTCOME_ORDER)
     lines = [
-        "# Necromancer census v2 - outcome per package after real tests",
+        "# Necromancer census " + label + " - outcome per package after real tests",
         "",
         "Outcome of the revive pipeline (probe evidence + engine runs; engine wins).",
         "already_passing packages are not dead and are excluded from revive targets.",
-        "Regenerate: uv run python probe/census.py",
+        "Regenerate: uv run python probe/census.py --title 3",
         "",
         "| outcome | count | packages |",
         "|---|---|---|",
