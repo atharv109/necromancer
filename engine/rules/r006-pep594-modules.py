@@ -114,23 +114,67 @@ _CGI_ESCAPE_QUOTE_TRUE_RE = re.compile(
 # replacement's required import must be injected (Req 2.4).
 _HTML_IMPORT_RE = re.compile(r"^\s*import\s+html\b", re.M)
 
+# `from cgi import escape` on its own line (the import form, Req 2.5). Only the
+# bare single-name import is recognized: a trailing alias (`as ...`) or a second
+# imported name (`from cgi import escape, parse`) does not match, so those shapes
+# fall through to the refuse path (Req 4.2) rather than being guessed at. Leading
+# indentation is tolerated but the capture spans exactly the one import line.
+_FROM_CGI_IMPORT_ESCAPE_RE = re.compile(
+    r"^([ \t]*)from[ \t]+cgi[ \t]+import[ \t]+escape[ \t]*$", re.M)
+
+# The module-level Escape_Shim that replaces a `from cgi import escape` line
+# (Req 2.5/2.6): a non-colliding alias import of html.escape plus a wrapper that
+# keeps the `escape` name bound and reproduces cgi.escape's quote=False default.
+_ESCAPE_SHIM = (
+    "from html import escape as _html_escape\n"
+    "\n"
+    "\n"
+    "def escape(s, quote=False):\n"
+    "    return _html_escape(s, quote=quote)"
+)
+
 
 def _rewrite_stdlib(text, entry):
     """Apply a Stdlib_Replacement entry to one file's text.
 
-    Only the mapped cgi.escape call shapes are rewritten (Req 2.1-2.3); the
-    quote=True form is handled before the no-quote form so the single-argument
-    pattern does not mis-capture a two-argument call. When a rewrite occurs and
-    the source lacks the replacement's import, that import is added (Req 2.4).
-    Returns the (possibly unchanged) text; callers compare against the original
-    to decide whether to write (Req 5.1/5.2).
+    The `cgi.escape` entry covers two independent source forms (Req 2):
+
+    - *Call-site form* (`import cgi` + `cgi.escape(...)`, Req 2.1-2.4): the mapped
+      call shapes are rewritten in place; the quote=True form is handled before
+      the no-quote form so the single-argument pattern does not mis-capture a
+      two-argument call. When a call rewrite occurs and the source lacks the
+      replacement's import, that import is added (Req 2.4).
+    - *Import form* (`from cgi import escape`, Req 2.5-2.6): the import line is
+      replaced by the Escape_Shim, which supplies its own `from html import escape
+      as _html_escape` import and a wrapper that keeps the `escape` name bound and
+      defaults `quote` to False.
+
+    Both forms may apply to the same file and are applied independently. Returns
+    the (possibly unchanged) text; callers compare against the original to decide
+    whether to write (Req 5.1/5.2).
     """
-    new = _CGI_ESCAPE_QUOTE_TRUE_RE.sub(r"html.escape(\1, quote=True)", text)
-    new = _CGI_ESCAPE_NOQUOTE_RE.sub(r"html.escape(\1, quote=False)", new)
+    new = text
+    # Import form first: replace the `from cgi import escape` line with the shim.
+    # The shim carries its own import, so the generic import_needed injection
+    # below is gated on an actual call-site rewrite, not the shim.
+    new = _FROM_CGI_IMPORT_ESCAPE_RE.sub(
+        lambda m: m.group(1) + _ESCAPE_SHIM, new)
+
+    # Call-site form: rewrite cgi.escape(...) calls.
+    after_calls = _CGI_ESCAPE_QUOTE_TRUE_RE.sub(
+        r"html.escape(\1, quote=True)", new)
+    after_calls = _CGI_ESCAPE_NOQUOTE_RE.sub(
+        r"html.escape(\1, quote=False)", after_calls)
+    calls_rewritten = after_calls != new
+    new = after_calls
+
     if new == text:
         return text
+    # The replacement module import is injected only when a call-site rewrite
+    # introduced an `html.escape(...)` call and the source lacks `import html`
+    # (Req 2.4). The import-form shim does not need it (it imports html itself).
     import_stmt = entry.get("import_needed")
-    if import_stmt and not _HTML_IMPORT_RE.search(new):
+    if calls_rewritten and import_stmt and not _HTML_IMPORT_RE.search(new):
         new = import_stmt + "\n" + new
     return new
 
@@ -353,9 +397,13 @@ def apply(src_dir, ctx=None):
             if entry.get("kind") != STDLIB_REPLACEMENT:
                 continue
             # Key "cgi.escape" -> module prefix "cgi"; skip files that never
-            # reference the removed module (Req 5.1).
+            # reference the removed module (Req 5.1). Both source forms are
+            # cheap-screened here: the call-site form shows up as `cgi.` and the
+            # import form as `from cgi` (the import-form rewrite handles the exact
+            # `from cgi import escape` line). A file matching neither is skipped so
+            # unrelated files stay byte-for-byte unchanged.
             module = key.split(".", 1)[0]
-            if module + "." not in text:
+            if (module + ".") not in text and ("from " + module) not in text:
                 continue
             # _rewrite_stdlib returns the text unchanged for any call shape it
             # does not recognize, so an ambiguous shape is refused here (Req 4.2).

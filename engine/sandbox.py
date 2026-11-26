@@ -213,7 +213,7 @@ def clone_tagged_source(image, work, name, repo_url, ref):
     script = CLONE_SCRIPT.replace("REF", ref).replace("REPOURL", repo_url)
     code, out = _run(_container_cmd(image, work, name, script), TEST_TIMEOUT_S, name)
     if "===CLONED===" not in out:
-        raise SandboxError(f"git clone of {repo_url}@{ref} failed (exit {code}):" + NLCHAR + out[-800:])
+        raise SandboxError(f"git clone of {repo_url}@{ref} failed (exit {code}):\n{out[-800:]}")
 
 
 VERIFY_SCRIPT = r"""
@@ -365,7 +365,42 @@ def run_2to3_over(src_dir, name):
     code, out = _run(_container_cmd(TWOTO3_IMAGE, src_dir, name, TWOTO3_SCRIPT),
                      TEST_TIMEOUT_S, name)
     if "===TWOTO3_DONE===" not in out:
-        raise SandboxError(f"2to3 run failed (exit {code}):" + NLCHAR + out[-800:])
+        raise SandboxError(f"2to3 run failed (exit {code}):\n{out[-800:]}")
+
+
+# 2to3 fixer names are a fixed closed set of short identifier tokens; reject
+# anything else before it can reach the shell command so no fixer name can
+# smuggle in flags or shell metacharacters.
+_FIXER_NAME_RE = re.compile(r"^[a-z0-9_]+$")
+
+TWOTO3_FIXERS_SCRIPT = r"""
+set -u
+find /work -name '*.py' -print0 | xargs -0 -r python -m lib2to3 -w -n --no-diffs FIXERFLAGS
+echo ===TWOTO3_DONE===
+"""
+
+
+def run_2to3_fixers(src_dir, fixers, name):
+    """Run 2to3 restricted to an explicit fixer subset, in-container.
+
+    Invokes ``python -m lib2to3 -w -n --no-diffs`` with ``-f <fixer>`` repeated
+    for each requested fixer and nothing else -- a restricted variant of
+    ``run_2to3_over`` that only enables the named fixers. Runs in a
+    python:3.12-slim container under the standard sandbox limits (uid 1000,
+    --memory 2g --cpus 1, HOME=/tmp, only ``src_dir`` mounted); the host never
+    runs the converter. Raises SandboxError if the container cannot run."""
+    fixers = list(fixers)
+    if not fixers:
+        raise SandboxError("run_2to3_fixers requires at least one fixer")
+    bad = [f for f in fixers if not _FIXER_NAME_RE.match(f)]
+    if bad:
+        raise SandboxError(f"invalid 2to3 fixer name(s): {bad!r}")
+    fixer_flags = " ".join(f"-f {fixer}" for fixer in fixers)
+    script = TWOTO3_FIXERS_SCRIPT.replace("FIXERFLAGS", fixer_flags)
+    code, out = _run(_container_cmd(TWOTO3_IMAGE, src_dir, name, script),
+                     TEST_TIMEOUT_S, name)
+    if "===TWOTO3_DONE===" not in out:
+        raise SandboxError(f"2to3 fixer run failed (exit {code}):\n{out[-800:]}")
 
 
 PYPI_JSON_SCRIPT = r"""

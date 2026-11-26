@@ -16,6 +16,23 @@ deliberately excluded here. For each covered module a data-driven mapping table
 records either a behavior-identical stdlib replacement or a maintained PyPI
 backport; the rule acts only when the table tells it how, and refuses otherwise.
 
+The `cgi.escape` stdlib replacement is a source rewrite, not a backport, and
+covers two source forms:
+
+- **Call-site form** (`import cgi` + `cgi.escape(...)`): the call is rewritten in
+  place to `html.escape(...)` with the `quote` argument preserved, adding
+  `import html` when the source lacks it.
+- **Import form** (`from cgi import escape`): the import line is replaced by the
+  Escape_Shim — a module-level `from html import escape as _html_escape` import
+  plus `def escape(s, quote=False): return _html_escape(s, quote=quote)` — which
+  keeps the `escape` name bound and reproduces `cgi.escape`'s `quote=False`
+  default.
+
+Both are source rewrites because a `cgi` import failure surfaces at build time:
+setup.py frequently imports the package while installing it, and the import must
+resolve before `install_requires` is applied — so a declared requirement cannot
+fix it, but rewriting the package's own source can.
+
 Register the rule by appending `"r006-pep594-modules"` to `RULE_FILES` in
 `engine/rules/__init__.py`.
 
@@ -67,13 +84,25 @@ on modules it has no mapping for and keeps ordering with r001 unambiguous.
    and move on (Req 5.1).
 4. Look up the module (and the specific API, where the table keys on it) in the
    `Mapping_Table`:
-   - **Stdlib replacement entry** — rewrite the mapped API to its
-     `Stdlib_Replacement` (Req 2.1). Worked `cgi.escape` cases:
-     - `cgi.escape(s)` with no `quote` argument → `html.escape(s, quote=False)`
-       (Req 2.2);
-     - `cgi.escape(s, quote=True)` → `html.escape(s, quote=True)` (Req 2.3).
-     When the replacement needs an import the source lacks (e.g. `import html`),
-     add that import to the rewritten file (Req 2.4).
+   - **Stdlib replacement entry** — replace the mapped API with its
+     `Stdlib_Replacement` (Req 2.1). The worked `cgi.escape` entry covers two
+     source forms, applied independently per file:
+     - *Call-site form:* `cgi.escape(s)` with no `quote` argument →
+       `html.escape(s, quote=False)` (Req 2.2); `cgi.escape(s, quote=True)` →
+       `html.escape(s, quote=True)` (Req 2.3). When this rewrite fires and the
+       source lacks `import html`, add it (Req 2.4).
+     - *Import form:* a `from cgi import escape` line is replaced by the
+       Escape_Shim (Req 2.5) — the import `from html import escape as
+       _html_escape` and the wrapper
+       `def escape(s, quote=False): return _html_escape(s, quote=quote)`. The shim
+       defaults `quote` to `False` to match `cgi.escape`, forwards the caller's
+       `quote` through to `_html_escape`, and leaves the `escape` name bound at
+       module scope so existing `escape(...)` call sites resolve unchanged
+       (Req 2.6). The `from cgi import escape` line is replaced rather than left
+       in place, so nothing still imports from `cgi`.
+
+     A file may use either form; both are recognized, and a file is rewritten if
+     either applies.
    - **Backport entry** — do not touch this source module; the change happens in
      build metadata only (see "Backport path" below, Req 3.4).
 5. If the resulting text differs from the original, write it back through the
@@ -129,7 +158,8 @@ Concrete shape (worked examples):
 
 | Key | Kind | Replacement / requirement | Import added | Notes |
 |---|---|---|---|---|
-| `cgi.escape` | `Stdlib_Replacement` | `html.escape(..., quote=...)` | `import html` when absent | `quote=False` default; `quote=True` preserved (Req 2.2/2.3/2.4) |
+| `cgi.escape` (call-site: `import cgi` + `cgi.escape(...)`) | `Stdlib_Replacement` | `html.escape(..., quote=...)` | `import html` when absent | in-place call rewrite; `quote=False` default, `quote=True` preserved (Req 2.2/2.3/2.4) |
+| `cgi.escape` (import: `from cgi import escape`) | `Stdlib_Replacement` | Escape_Shim (`from html import escape as _html_escape` + `def escape(s, quote=False): return _html_escape(s, quote=quote)`) | `from html import escape as _html_escape` | replaces the `from cgi import escape` line; `quote=False` default matches `cgi.escape`; `escape` name kept bound (Req 2.5/2.6) |
 | `cgi` (module) | `Backport_Requirement` | `legacy-cgi` | — | metadata-only (Req 3.2) |
 | `imghdr` | `Backport_Requirement` | `standard-imghdr` | — | metadata-only (Req 3.3) |
 
@@ -179,9 +209,16 @@ Testing is therefore example-based, mirroring `tests/test_rules.py`:
 - **Matching** — assert `matches` is true for each `PEP594_MODULES` error, false
   for `imp`, and false for an unrelated error such as `invalid mode: 'U'`
   (Req 1).
-- **Stdlib rewrite** — assert `cgi.escape(s)` → `html.escape(s, quote=False)` and
-  `cgi.escape(s, quote=True)` → `html.escape(s, quote=True)`, and that
-  `import html` is added when absent (Req 2).
+- **Stdlib rewrite (call-site form)** — assert `cgi.escape(s)` →
+  `html.escape(s, quote=False)` and `cgi.escape(s, quote=True)` →
+  `html.escape(s, quote=True)`, and that `import html` is added when absent
+  (Req 2.1-2.4).
+- **Stdlib rewrite (import form)** — assert `from cgi import escape` is replaced by
+  the Escape_Shim (the `from html import escape as _html_escape` import and the
+  `def escape(s, quote=False): return _html_escape(s, quote=quote)` wrapper), that
+  the `from cgi` import no longer appears, that the `escape` name stays bound, and
+  that the shim defaults `quote` to `False` and forwards a passed `quote` value
+  (Req 2.5-2.6).
 - **Backport metadata** — assert `cgi` adds `legacy-cgi` and `imghdr` adds
   `standard-imghdr` to build metadata, source is untouched, and a second run is a
   no-op (Req 3).
@@ -205,9 +242,12 @@ Testing is therefore example-based, mirroring `tests/test_rules.py`:
   entry are acted on; every other `PEP594_MODULES` member matches (so the rule is
   selected) yet refuses to change anything until its entry is added. `matches`
   returning true does not guarantee `apply` will change a file.
-- **Stdlib rewrites target the mapped APIs only.** `cgi.escape` call forms beyond
-  the two worked shapes (e.g. `quote` passed positionally or via a variable) are
-  not guaranteed to be recognized and should refuse rather than guess.
+- **Stdlib rewrites target the mapped APIs only.** The worked `cgi.escape` entry
+  covers two forms: the call-site form (`import cgi` + `cgi.escape(s)` /
+  `cgi.escape(s, quote=True)`) and the import form (`from cgi import escape`,
+  replaced by the Escape_Shim). Call shapes beyond these (e.g. `quote` passed
+  positionally or via a variable, or `escape` aliased on import) are not covered
+  and should refuse rather than guess.
 
 These edges are recorded as gaps in `tasks.md`; this design documents current
 intended behavior and does not widen scope to force a pass.

@@ -17,7 +17,9 @@ import shutil
 
 import engine.sandbox as sandbox
 import engine.source as source
-from engine.events import EventWriter, make_run_id, update_packages_index
+from engine import modernize
+from engine.events import (
+    EventWriter, _EVENT_SCHEMA, make_run_id, update_packages_index)
 from engine.guard import GuardViolation, SourceTree, is_test_path, verify_checksums
 from engine.rules import first_matching_rule
 
@@ -178,6 +180,29 @@ def _classify_packages_status(verdict_status):
     return mapping.get(verdict_status, "failed")
 
 
+def _contract_supports_modernize_fields():
+    """Whether contract/run-event.schema.json's verdict branch already declares
+    `tests_modernized` / `modernize_transforms`.
+
+    This is the Claude-Code-owned additive contract change (task 13). Until it
+    lands, the verdict branch's top-level `unevaluatedProperties: false` would
+    reject these two fields, so `EventWriter` cannot write them. We detect
+    support by inspecting the schema the writer validates against, and only pass
+    the new fields into `w.write("verdict", ...)` once the contract defines
+    them. The engine side is otherwise fully wired: the modernized verdict
+    becomes writable the moment task 13 extends the schema, with no further code
+    change here. The ModernizeResult is always carried in the returned value so
+    callers see the outcome regardless of the contract state.
+    """
+    for clause in _EVENT_SCHEMA.get("allOf", []):
+        then = clause.get("then", {})
+        props = then.get("properties", {})
+        if props.get("type", {}).get("const") == "verdict":
+            return ("tests_modernized" in props
+                    and "modernize_transforms" in props)
+    return False
+
+
 class RunAborted(RuntimeError):
     pass
 
@@ -330,7 +355,54 @@ def _revive_inner(package, log=None):
     while rules_used < MAX_RULES:
         owner = owner_file_of(out, first_error)
         if first_error and owner and is_test_path(owner.replace("\\", "/")):
-            log(f"[{run_id}] break inside test file -> blocked")
+            # Blocked_By_Test: the first unresolved error lives in a test file,
+            # so no source-only rule may touch it. The Test Modernizer tier is
+            # the one sanctioned exception. It gets the live SourceTree and the
+            # same ctx the rules use (pristine_texts / work / cname); it either
+            # accepts a bounded, Verifier-gated modernization or defers back to
+            # the existing blocked verdict below, unchanged (Req 1.1-1.3, 9.2).
+            log(f"[{run_id}] break inside test file -> try test modernizer")
+            result = modernize.try_modernize(tree, ctx)
+            if result.accepted and result.transforms_applied:
+                t0 = time.monotonic()
+                code, out = sandbox.run_tests(
+                    work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-mod")
+                dur = round(time.monotonic() - t0, 2)
+                (work / "modernize.log").write_text(out, encoding="utf-8", errors="replace")
+                counts = counts_of(out)
+                install_fail = code in (32, 33, 124)
+                w.write("tests_run", collected=sum(counts.values()),
+                        passed=counts["passed"], failed=counts["failed"],
+                        errors=counts["errors"], duration_s=dur,
+                        output_tail=output_tail(out), runner=runner_of(out))
+                modern_pass = (counts["failed"] == 0 and counts["errors"] == 0
+                               and counts["passed"] > 0 and not install_fail)
+                if modern_pass:
+                    log(f"[{run_id}] tests modernized -> revived {counts}")
+                    extra = {}
+                    if _contract_supports_modernize_fields():
+                        extra = {"tests_modernized": True,
+                                 "modernize_transforms": result.transforms_applied}
+                    verdict = w.write(
+                        "verdict", status="revived",
+                        reason=("all original tests pass on Python 3.13 after "
+                                "the test modernizer applied "
+                                + ", ".join(result.transforms_applied)
+                                + "; a verifier re-applied the same transforms to "
+                                "the pristine tests and got byte-identical files "
+                                "with the same test and assertion counts"),
+                        before=baseline, after=counts, **extra)
+                    verdict = dict(verdict)
+                    verdict["tests_modernized"] = True
+                    verdict["modernize_transforms"] = list(result.transforms_applied)
+                    verdict["report_status"] = "revived (tests modernized)"
+                    break
+                # Modernization accepted but the suite still fails: fall through
+                # to the existing blocked verdict, unchanged (Req 1.3 / design).
+                log(f"[{run_id}] modernized but still failing {counts} -> blocked")
+            # Rejected by the Verifier, or no transform changed a file, or the
+            # modernized suite still fails: the pristine tests are intact and
+            # tests_modernized stays false with modernize_transforms empty.
             verdict = w.write("verdict", status="blocked",
                               reason=f"the break is inside a test file ({owner}); migration policy forbids editing tests",
                               before=baseline, after=prev)
@@ -428,9 +500,17 @@ def _revive_inner(package, log=None):
     update_packages_index(package, version, _probe_category(package),
                           _classify_packages_status(verdict["status"]), run_id)
     log(f"[{run_id}] verdict {verdict['status']}; packages.json updated")
-    return {"run_id": run_id, "status": verdict["status"],
-            "reason": verdict["reason"], "rules_used": rules_used,
-            "before": baseline, "after": verdict["after"]}
+    tests_modernized = bool(verdict.get("tests_modernized"))
+    result = {"run_id": run_id, "status": verdict["status"],
+              "reason": verdict["reason"], "rules_used": rules_used,
+              "before": baseline, "after": verdict["after"],
+              "tests_modernized": tests_modernized,
+              "modernize_transforms": list(verdict.get("modernize_transforms") or [])}
+    if tests_modernized:
+        # Report string distinct from plain "revived" (Req 10.3); the run-event
+        # `status` stays the schema-valid "revived".
+        result["report_status"] = "revived (tests modernized)"
+    return result
 
 
 class RunAborted(RuntimeError):

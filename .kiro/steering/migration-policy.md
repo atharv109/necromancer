@@ -25,3 +25,6 @@ Exception: only when the package's ORIGINAL setup.py sets use_2to3=True, rule r0
 
 
 Scope: these rules protect the tests of the PACKAGES being revived (their unpacked or cloned source in the engine's work folders). They do NOT apply to this repository's own tests/ folder. Necromancer's own tests are normal code: update them when rules are added or changed.
+
+
+Test modernization tier: a package's tests may be changed ONLY by the fixed transforms listed in .kiro/specs/t001-test-modernizer/ (unittest alias renames, Python 2 syntax via named 2to3 fixers, moved-import renames, open 'U' mode). Never change an expected value, never remove, skip or loosen a test or assertion. A verifier re-applies the transforms to the pristine tests and must get byte-identical files, with the same count of tests and assertions. Such packages are reported as "revived (tests modernized)", never as plain "revived".

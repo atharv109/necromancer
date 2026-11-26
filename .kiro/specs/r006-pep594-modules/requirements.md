@@ -15,14 +15,30 @@ Python 3.13 with `ModuleNotFoundError`. r001 already handles the `imp` removal
 specifically; this rule (r006) covers the PEP 594 removal set listed above.
 
 For each removed module the rule prefers a direct, behavior-identical stdlib
-replacement from a data-driven mapping table (for example `cgi.escape(s)` →
-`html.escape(s, quote=False)`). Where no stdlib replacement exists, the rule adds
-the maintained PyPI backport to the package's install requirements as a
-metadata-only change (for example `legacy-cgi` for `cgi`, `standard-imghdr` for
-`imghdr`). When neither a known stdlib replacement nor a known backport exists for
-the detected module, the rule refuses to act rather than half-fixing. The rule
-edits only the package's own source and build metadata, never tests, and only when
-it can act unambiguously.
+replacement from a data-driven mapping table. The `cgi.escape` replacement covers
+two source forms, both supported:
+
+- **Call-site form** — `import cgi` followed by a `cgi.escape(...)` call: the call
+  is rewritten in place to `html.escape(...)`, preserving the `quote` argument
+  (`cgi.escape(s)` → `html.escape(s, quote=False)`, `cgi.escape(s, quote=True)` →
+  `html.escape(s, quote=True)`), with `import html` added when absent.
+- **Import form** — `from cgi import escape`: the import line is replaced by a
+  module-level shim, a `from html import escape as _html_escape` import plus a
+  `def escape(s, quote=False): return _html_escape(s, quote=quote)` wrapper, which
+  reproduces `cgi.escape`'s `quote=False` default while keeping the `escape` name
+  the source already imports.
+
+Where no stdlib replacement exists, the rule adds the maintained PyPI backport to
+the package's install requirements as a metadata-only change (for example
+`legacy-cgi` for `cgi`, `standard-imghdr` for `imghdr`). When neither a known
+stdlib replacement nor a known backport exists for the detected module, the rule
+refuses to act rather than half-fixing. The rule edits only the package's own
+source and build metadata, never tests, and only when it can act unambiguously.
+
+A source rewrite, not an `install_requires` addition, is what fixes a
+`from cgi import escape` failure, because setup.py frequently imports the package
+at build time: the import must resolve before any declared requirement is
+installed, so only rewriting the package's own source clears the build-time break.
 
 ## Glossary
 
@@ -33,8 +49,15 @@ it can act unambiguously.
 - **Mapping_Table**: The data-driven table keyed on the removed module (and the
   specific removed API) that records either a stdlib replacement or a PyPI backport
   requirement for each entry.
-- **Stdlib_Replacement**: A direct, behavior-identical standard-library call that
-  replaces a removed-module API (for example `html.escape` for `cgi.escape`).
+- **Stdlib_Replacement**: A direct, behavior-identical standard-library
+  substitute for a removed-module API. For `cgi.escape` the substitute takes one
+  of two forms depending on how the source uses it: an in-place call-site rewrite
+  to `html.escape` (call-site form), or the `Escape_Shim` (import form).
+- **Escape_Shim**: The module-level pair the rule inserts to replace a
+  `from cgi import escape` import — the import `from html import escape as
+  _html_escape` and the wrapper
+  `def escape(s, quote=False): return _html_escape(s, quote=quote)` — which keeps
+  the `escape` name bound and reproduces `cgi.escape`'s `quote=False` default.
 - **Backport_Requirement**: A maintained PyPI distribution that restores a removed
   module, added to the package's install requirements (for example `legacy-cgi`,
   `standard-imghdr`).
@@ -66,20 +89,29 @@ misfires on unrelated failures.
 
 ### Requirement 2: Prefer a direct stdlib replacement
 
-**User Story:** As a maintainer, I want removed-module APIs rewritten to their
-behavior-identical stdlib replacements, so that the package works on Python 3.13
-without a new dependency.
+**User Story:** As a maintainer, I want removed-module APIs replaced by their
+behavior-identical stdlib substitutes, so that the package works on Python 3.13
+without a new dependency — including at build time, before any declared
+requirement is installed.
 
 #### Acceptance Criteria
 
 1. WHEN source uses a removed-module API that has a Stdlib_Replacement in the
-   Mapping_Table THEN THE Rule SHALL rewrite that API to the Stdlib_Replacement.
-2. WHEN source calls `cgi.escape(s)` with no `quote` argument THEN THE Rule SHALL
-   rewrite it to `html.escape(s, quote=False)`.
-3. WHEN source calls `cgi.escape(s, quote=True)` THEN THE Rule SHALL rewrite it to
-   `html.escape(s, quote=True)`.
-4. WHERE a Stdlib_Replacement requires an import that the source lacks, THE Rule
-   SHALL add the replacement module import to the rewritten source file.
+   Mapping_Table THEN THE Rule SHALL replace that API with the Stdlib_Replacement.
+2. WHEN non-test source calls `cgi.escape(s)` with no `quote` argument THEN THE
+   Rule SHALL rewrite it to `html.escape(s, quote=False)`.
+3. WHEN non-test source calls `cgi.escape(s, quote=True)` THEN THE Rule SHALL
+   rewrite it to `html.escape(s, quote=True)`.
+4. WHERE the call-site rewrite requires an import that the source lacks (e.g.
+   `import html`), THE Rule SHALL add that import to the rewritten source file.
+5. WHEN non-test source contains `from cgi import escape` THEN THE Rule SHALL
+   replace that import line with the Escape_Shim: a module-level
+   `from html import escape as _html_escape` import and a
+   `def escape(s, quote=False): return _html_escape(s, quote=quote)` wrapper.
+6. THE Escape_Shim SHALL default `quote` to `False`, matching `cgi.escape`'s own
+   default, SHALL forward the caller's `quote` value through to `_html_escape`,
+   AND SHALL keep the `escape` name bound at module scope so existing references
+   to `escape` continue to resolve without further rewriting.
 
 ### Requirement 3: Otherwise add the maintained backport to build metadata
 
