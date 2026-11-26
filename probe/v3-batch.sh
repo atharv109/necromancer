@@ -12,5 +12,6 @@ run_one() {
   echo "done $pkg $(date +%H:%M:%S)" >> "$LOG"
 }
 export -f run_one
+export LOG
 tr -d '\r' < "$LIST" | xargs -P 4 -I {} bash -c 'run_one "$@"' _ {}
 echo "ALL DONE $(date +%H:%M:%S)" >> "$LOG"

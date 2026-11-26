@@ -1,0 +1,71 @@
+2026-11-26-173250-brownie: FAILED - no matching rule for remaining error: ImportError: Failed to import test module: brownie.datastructures
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 2} -> after {'passed': 0, 'failed': 0, 'errors': 2}
+ FAILED - r2026-11-26-173314-ukpostcodeparser: FAILED - no tests in source (git v1.1.2)
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+ 'failed': 0, 'errors': 0}
+mash 12:33:19
+2026-11-26-173320-ace: ALREADY_WORKS - all 31 original tests pass on Python 3.13 at baseline; package is not dead
+rules applied: 0; before {'passed': 31, 'failed': 0, 'errors': 0} -> after {'passed': 31, 'failed': 0, 'errors': 0}
+ack (most recent call last):
+  File "<stdin>", line 4, in <module>
+AssertionError: no sdist downloaded
+
+done altimeter 12:33:24
+2026-11-26-173325-attrdict: FAI2026-11-26-173336-bunit: FAILED - verified-source attempt failed: no commit matching the sdist (exit 43): he filter argument to control this behavior.
+<stdin>:77: DeprecationWa | no tagged source with tests
+rules applied: 0; before {2026-11-26-173338-2026-11-26-173344-clanvas: FAILED - verified-source attempt failed: no commit matching the sdist (exit 43): he filter argument to control this behavior.
+<stdin>:77: DeprecationWa | no tagged source with tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+ceback (most recent call last):
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+done detect-mask 12:34:19
+2026-11-26-173420-django-dbindexer: FAILED - no matching rule for remaining error: ImportError: Failed to import test module: dbindexer.tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 1} -> after {'passed': 0, 'failed': 0, 'errors': 1}
+done django-dbindexer 12:34:31
+2026-11-26-173431-easysnmp: FAInecro: aborted: Expecting ':' delimiter: line 1082 column 13 (char 24591)
+ssed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+done easysnmp 12:34:37
+2026-11-26-173438-j2026-11-26-173450-jprofile: FAILED - no tests in source (git 0.9.0)
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+assed': 0, 'failed': 0, 'errors': 1}
+done jmpy 12:35:25
+2026-11-26-173526-json2xls: FAILED - no tests in source (git 1.0.0)
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+llow-jsonapi-0.24.0/tests/conftest.py'.
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+s\athar\OneDrive\Desktop\necromancer-sweep\runs\2026-11-26-173548-mathinspector
+necro: aborted: sdist extraction failed (exit 1):
+===DLFAIL=== StopIteration()
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AssertionError: no sdist downloaded
+
+done mathinspector 12:35:49
+2026-11-26-173550-nile: FAILED - n2026-11-26-173553-nussl: FAILED - no matching rule for remaining error: Traceback (most recent call last):
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 02026-11-26-173558-odin-ai: FAILED - no matching rule for remaining error: 
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+'failed': 0, 'errors': 0}
+ applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+done photomosaic 12:36:31
+2026-11-26-173632-pycrc: FAILED - no matching rule for remaining error: raise ValueError("illegal environment variable name")
+rules applied: 0; before {'passed': 37, 'failed': 12, 'errors': 0} -> after {'passed': 37, 'failed': 12, 'errors': 0}
+qlite3 12:37:14
+2026-11-26-173715-pyth2026-11-26-173743-python-frozendict: ALREADY_WORKS - all 82 original tests pass on Python 3.13 at baseline; package is not dead
+rules applied: 0; before {'passed': 82, 'failed': 0, 'errors': 0} -> aftnecro: aborted: Expecting ':' delimiter: line 1082 column 13 (char 24591)
+6
+done pycrc 12:37:56
+necro: aborted: Expecting ':' delimiter: line 1082 column 13 (char 24591)
+uns\2026-11-26-173757-pytrader
+necro: aborted: sdist extraction failed (exit 1):
+===DLFAIL=== StopIteration()
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AssertionError: no sdist downloaded
+
+done pytrader 12:38:00
+necro: aborted: Expecting ':' delimiter: line 1082 column 13 (char 24591)
+done redshift 12:38:29
+necro: aborted: Expecting ':' delimiter: line 1082 column 13 (char 24591)
+done robotframework 12:41:11
+ALL DONE 12:41:11
