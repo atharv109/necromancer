@@ -1,0 +1,95 @@
+2026-11-26-193909-airwaveapiclient: BLOCKED - the break is inside a test file (_build/lib/airwaveapiclient/tests/test_airwaveapiclient.py); migration policy forbids editing tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 7} -> after {'passed': 0, 'failed': 0, 'errors': 7}
+26-193952-captc2026-11-26-193952-django-rest-auth: BLOCKED - the break is inside a test file (rest_auth/tests/test_api.py); migration policy forbids editing tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 2} -> after {'passed': 0, 'failed': 0, 'errors': 2}
+6-11-26-194010-djangore2026-11-26-194015-flask-basicau2026-11-26-194023-pylint-flask: BLOCKED - the break is inside a test file (test/test_func.py); migration policy forbids editing tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 1} -> after {'passed': 0, 'failed': 0, 'errors': 1}
+-bulk 14:40:32
+2026-11-26-194033-python-arpta2026-11-26-194047-sops: BLOCKED - the break is inside a test file (tests/test_sops.py); migration policy forbids editing tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 1} -> after {'passed': 0, 'failed': 0, 'errors': 1}
+hon-arptable 14:40:48
+2026-11-26-194049-street-ad<unknown>:12: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:13: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:140: SyntaxWarning: invalid escape sequence '\('
+<unknown>:142: SyntaxWarning: invalid escape sequence '\('
+<unknown>:144: SyntaxWarnin<unknown>:211: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:221: SyntaxWarning: invalid escape sequence '\['
+<unknown>:222: SyntaxWarning: invalid escape sequence '\['
+<unknown>:223: SyntaxWarning: invalid escape sequence '\['
+<unknown>:227: SyntaxWarning: invalid escape sequence '\['
+<unknown>:228: SyntaxWarning: invalid escape sequence '\['
+<unknown>:229: SyntaxWarning: invalid escape sequence '\['
+<unknown>:234: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:235: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:396: SyntaxWarning: invalid escape sequence '\('
+<unknown>:518: SyntaxWarning: invalid escape sequence '\('
+<unknown>:821: SyntaxWarning: invalid escape sequenc2026-11-26-194142-httplib2shim: FAILED - no matching rule for remaining error: E       AttributeError: module 'httplib2' has no attribute '_parse_www_authenticate'
+rules applied: 1; before {'passed': 30, 'failed': 29, 'errors': 0} -> after {'passed': 43, 'failed': 16, 'errors': 0}
+d escape sequence '\['
+<unknown>:227: SyntaxWarning: invalid escape sequence '\['
+<unknown>:228: SyntaxWarning: invalid escape sequence '\['
+<unknown>:229: SyntaxWarning: invalid escape sequence '\['
+<unknown>:234: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:235: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:396: SyntaxWarning: invalid escape sequence '\('
+<unknown>:518: SyntaxWarning: invalid escape sequence '\('
+<unknown>:821: SyntaxWarning: invalid escape sequence '\('
+<unknown>:928: SyntaxWarning: invalid escape sequence '\('
+<unknown>:211: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:221: SyntaxWarning: invalid escape sequence '\['
+<unknown>:222: SyntaxWarning: invalid escape sequence '\['
+<unknown>:223: SyntaxWarning: invalid escape sequence '\['
+<unknown>:227: SyntaxWarning: invalid escape sequence '\['
+<unknown>:228: SyntaxWarning: invalid escape sequence '\['
+<unknown>:229: SyntaxWarning: invalid escape sequence '\['
+<unknown>:234: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:235: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:396: SyntaxWarning: invalid escape sequence '\('
+<unknown>:518: SyntaxWarning: invalid escape sequence '\('
+<unknown>:821: SyntaxWarning: invalid escape sequence '\('
+<unknown>:928: SyntaxWarning: invalid escape sequence '\('
+<unknown>:211: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:221: SyntaxWarning: invalid escape sequence '\['
+<unknown>:222: SyntaxWarning: invalid escape sequence '\['
+<unknown>:223: SyntaxWarning: invalid escape sequence '\['
+<unknown>:227: SyntaxWa2026-11-26-194051-talon: BLOCKED - the break is inside a test file (tests/__init__.py); migration policy forbids editing tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 9} -> after {'passed': 0, 'failed': 0, 'errors': 9}
+errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 1}
+: invalid escape sequence '\('
+<unknown>:518: SyntaxWarning: invalid escape sequence '\('
+<unknown>:821: SyntaxWarning: invalid escape sequence '\('
+<unknown>:928: SyntaxWarning: invalid escape sequence '\('
+<unknown>:211: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:221: SyntaxWarning: invalid escape sequence '\['
+<unknown>:222: SyntaxWarning: invalid escape sequence '\['
+<unknown>:223: SyntaxWarning: invalid escape sequence '\['
+<unknown>:227: SyntaxWarning: invalid escape sequence '\['
+<unknown>:228: SyntaxWarning: invalid escape sequence '\['
+<unknown>:229: SyntaxWarning: invalid escape sequence '\['
+<unknown>:234: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:235: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:396: SyntaxWarning: invalid escape sequence '\('
+<unknown>:518: SyntaxWarning: invalid escape sequence '\('
+<unknown>:821: SyntaxWarning: invalid escape sequence '\('
+<unknown>:928: SyntaxWarning: invalid escape sequence '\('
+<unknown>:211: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:221: SyntaxWarning: invalid escape sequence '\['
+<unknown>:222: SyntaxWarning: invalid escape sequence '\['
+<unknown>:223: SyntaxWarning: invalid escape sequence '\['
+<unknown>:227: SyntaxWarning: invalid escape sequence '\['
+<unknown>:228: SyntaxWarning: invalid escape sequence '\['
+<unknown>:229: SyntaxWarning: invalid escape sequence '\['
+<unknown>:234: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:235: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:396: SyntaxWarning: invalid escape sequence '\('
+<unknown>:518: SyntaxWarning: invalid escape sequence '\('
+<unknown>:821: SyntaxWarning: invalid escape sequence '\('
+<unknown>:928: SyntaxWarning: invalid escape sequence '\('
+2026-11-26-194109-unittest2: BLOCKED - the break is inside a test file (unittest2/test/test_assertions.py); migration policy forbids editing tests
+rules applied: 2; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 21}
+ors': 7}
+done money 14:42:16
+done talon 14:42:18
+done unittest2 14:42:19
+done httplib2shim 14:42:24
+ALL DONE 14:42:24

@@ -27,6 +27,8 @@ FAIL_RE = re.compile(
     r"(ModuleNotFoundError|ImportError|AttributeError|SyntaxError"
     r"|ValueError|InvalidVersion|invalid mode|No module named)")
 FRAME_RE = re.compile(r"^(\S+\.py):\d+: in <module>")
+UT_FILE_RE = re.compile(r'^File "([^"]+\.py)", line \d+')
+SUMM_FRAME_RE = re.compile(r"^(\S+\.py):(\d+): ")
 COLLECT_ERR_RE = re.compile(r"ERROR collecting (\S+)")
 SUMMARY_RE = re.compile(r"\bin\s+\d+(?:\.\d+)?s\b")
 COUNT_RE = re.compile(r"(\d+)\s+(passed|failed|errors?)\b")
@@ -120,6 +122,23 @@ def owner_file_of(out, first_error):
     if idx:
         for i in range(idx - 1, -1, -1):
             m = FRAME_RE.match(lines[i])
+            if m:
+                return m.group(1)
+    # Runtime failures inside a test method carry no import frame: pytest's
+    # long-repr puts `<path>.py:<line>: <Error>` AFTER the E-lines (block
+    # terminator), the unittest runner puts `File "<path>", line N` before.
+    # Scan outward in both directions, nearest-first around the error line
+    # (t001's Blocked_By_Test covers runtime test breaks, e.g. an
+    # assertEquals AttributeError raised inside a test body).
+    for step in range(1, max(len(lines), 1)):
+        for pos in (idx - step, idx + step) if idx is not None else (step,):
+            if pos < 0 or pos >= len(lines):
+                continue
+            s = lines[pos].strip()
+            m = UT_FILE_RE.match(s)
+            if m:
+                return m.group(1)
+            m = SUMM_FRAME_RE.match(s)
             if m:
                 return m.group(1)
     cm = COLLECT_ERR_RE.search(out)

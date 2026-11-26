@@ -11,21 +11,21 @@
     "version": "0.2.6",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-125330-aiosocks"
+    "latest_run_id": "2026-11-26-193909-aiosocks"
   },
   {
     "name": "airwaveapiclient",
     "version": "0.1.11",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-123446-airwaveapiclient"
+    "latest_run_id": "2026-11-26-193909-airwaveapiclient"
   },
   {
     "name": "akamai-edgeauth",
     "version": "0.3.2",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-123718-akamai-edgeauth"
+    "latest_run_id": "2026-11-26-193909-akamai-edgeauth"
   },
   {
     "name": "android-backup",
@@ -109,7 +109,7 @@
     "version": "0.1.5",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-173337-captcha-solver"
+    "latest_run_id": "2026-11-26-193952-captcha-solver"
   },
   {
     "name": "cashaddress",
@@ -186,7 +186,7 @@
     "version": "0.49",
     "category": "env",
     "status": "failed",
-    "latest_run_id": "2026-11-26-173353-connexion-plus"
+    "latest_run_id": "2026-11-26-195037-connexion-plus"
   },
   {
     "name": "contexttimer",
@@ -305,7 +305,7 @@
     "version": "0.9.5",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-123428-django-rest-auth"
+    "latest_run_id": "2026-11-26-193952-django-rest-auth"
   },
   {
     "name": "django-settings-export",
@@ -326,7 +326,7 @@
     "version": "0.2.1",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-123546-djangorestframework-"
+    "latest_run_id": "2026-11-26-194010-djangorestframework-"
   },
   {
     "name": "dockerpty",
@@ -445,7 +445,7 @@
     "version": "0.2.0",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-064114-flask-basicauth"
+    "latest_run_id": "2026-11-26-194015-flask-basicauth"
   },
   {
     "name": "flask-bootstrap",
@@ -459,7 +459,7 @@
     "version": "0.13.1",
     "category": "fixable",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-064129-flask-cache"
+    "latest_run_id": "2026-11-26-194838-flask-cache"
   },
   {
     "name": "flask-sslify",
@@ -564,14 +564,14 @@
     "version": "0.1.12",
     "category": "env",
     "status": "failed",
-    "latest_run_id": "2026-11-26-063920-htmlmin"
+    "latest_run_id": "2026-11-26-194129-htmlmin"
   },
   {
     "name": "httplib2shim",
     "version": "0.0.3",
     "category": "env",
     "status": "failed",
-    "latest_run_id": "2026-11-26-124918-httplib2shim"
+    "latest_run_id": "2026-11-26-194142-httplib2shim"
   },
   {
     "name": "ignore",
@@ -607,6 +607,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173312-japaneseverbconjugat"
+  },
+  {
+    "name": "japaneseverbconjugator",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-26-194141-japaneseverbconjugat"
   },
   {
     "name": "japanize-matplotlib",
@@ -717,8 +724,8 @@
     "name": "metaphone",
     "version": "0.6",
     "category": "env",
-    "status": "failed",
-    "latest_run_id": "2026-11-26-020053-metaphone"
+    "status": "blocked",
+    "latest_run_id": "2026-11-26-194953-metaphone"
   },
   {
     "name": "millify",
@@ -753,7 +760,7 @@
     "version": "1.3.0",
     "category": "env",
     "status": "failed",
-    "latest_run_id": "2026-11-26-124750-money"
+    "latest_run_id": "2026-11-26-194205-money"
   },
   {
     "name": "mpyq",
@@ -795,7 +802,7 @@
     "version": "0.6.0",
     "category": "fixable",
     "status": "failed",
-    "latest_run_id": "2026-11-26-014859-nose-parameterized"
+    "latest_run_id": "2026-11-26-194151-nose-parameterized"
   },
   {
     "name": "numerize",
@@ -878,8 +885,8 @@
     "name": "phonetics",
     "version": "1.0.5",
     "category": "env",
-    "status": "failed",
-    "latest_run_id": "2026-11-26-003601-phonetics"
+    "status": "revived",
+    "latest_run_id": "2026-11-26-195016-phonetics"
   },
   {
     "name": "photomosaic",
@@ -1019,7 +1026,7 @@
     "version": "0.6",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-123116-pylint-flask"
+    "latest_run_id": "2026-11-26-194023-pylint-flask"
   },
   {
     "name": "pypdf4",
@@ -1117,7 +1124,7 @@
     "version": "0.0.2",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-124408-python-arptable"
+    "latest_run_id": "2026-11-26-194033-python-arptable"
   },
   {
     "name": "python-bitcoinrpc",
@@ -1299,7 +1306,7 @@
     "version": "1.18",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-124621-sops"
+    "latest_run_id": "2026-11-26-194047-sops"
   },
   {
     "name": "speaklater",
@@ -1341,7 +1348,7 @@
     "version": "0.4.0",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-125210-street-address"
+    "latest_run_id": "2026-11-26-194049-street-address"
   },
   {
     "name": "subprocess-run",
@@ -1383,7 +1390,7 @@
     "version": "1.4.4",
     "category": "env",
     "status": "blocked",
-    "latest_run_id": "2026-11-26-123017-talon"
+    "latest_run_id": "2026-11-26-194051-talon"
   },
   {
     "name": "teradata",
@@ -1419,6 +1426,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123227-ulid"
+  },
+  {
+    "name": "unittest2",
+    "version": "1.1.0",
+    "category": "fixable",
+    "status": "blocked",
+    "latest_run_id": "2026-11-26-194109-unittest2"
   },
   {
     "name": "uptime",
