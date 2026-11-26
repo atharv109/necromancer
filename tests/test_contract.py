@@ -155,3 +155,23 @@ def test_engine_packages_json_conforms_contract():
     if not path.exists():
         pytest.skip("no engine packages.json yet")
     PACKAGES_VALIDATOR.validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def test_events_with_runner_field_validate():
+    """Additive runner field (pytest|unittest) accepted on baseline + tests_run."""
+    import json
+    from tests.test_contract import EVENT_VALIDATOR  # reuse module-level validator
+    base = {"ts": "2026-11-25T10:00:00.000Z", "run_id": "runner-smoke",
+            "seq": 0, "pkg": "pkg", "type": "tests_run"}
+    EVENT_VALIDATOR.validate(dict(base, runner="pytest", collected=1, passed=1,
+                                  failed=0, errors=0, duration_s=0.1,
+                                  output_tail=["ok"]))
+    EVENT_VALIDATOR.validate(dict(base, type="baseline", runner="unittest",
+                                  install_ok=True, collected=1, passed=1, failed=0,
+                                  errors=0, first_error=""))
+    try:
+        EVENT_VALIDATOR.validate(dict(base, runner="nose"))
+    except Exception:
+        pass
+    else:
+        raise AssertionError("bad runner accepted")

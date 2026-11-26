@@ -122,6 +122,13 @@
           },
           "first_error": {
             "type": "string"
+          },
+          "runner": {
+            "type": "string",
+            "enum": [
+              "pytest",
+              "unittest"
+            ]
           }
         }
       }
@@ -272,6 +279,13 @@
             "items": {
               "type": "string"
             }
+          },
+          "runner": {
+            "type": "string",
+            "enum": [
+              "pytest",
+              "unittest"
+            ]
           }
         }
       }

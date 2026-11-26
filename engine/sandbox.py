@@ -63,10 +63,36 @@ TEST_SCRIPT = r"""
 set -u
 sd=$(find /work/src -mindepth 1 -maxdepth 1 -type d | head -n1)
 [ -n "$sd" ] || { echo "===NO_SDIST==="; exit 33; }
-pip install --user "$sd" > /tmp/pkg-install.log 2>&1 \
-  || { echo "===INSTALLFAIL==="; tail -n 40 /tmp/pkg-install.log; exit 32; }
+pip install --user "$sd" > /tmp/pkg-install.log 2>&1 || { echo "===INSTALLFAIL==="; tail -n 40 /tmp/pkg-install.log; exit 32; }
 cd "$sd"
 python -m pytest -q --color=no
+py=$?
+echo "===RUNNER===pytest"
+if [ "$py" -eq 5 ]; then
+  # pytest collected nothing: run the author's own tests via unittest.
+  # discover prints results on stderr; "Ran N tests" tells how many ran.
+  rm -f /tmp/ut1.log /tmp/ut2.log
+  python -m unittest discover -s . -t . -p "test*.py" > /dev/null 2> /tmp/ut1.log
+  ran1=$(grep -o "^Ran [0-9]*" /tmp/ut1.log | head -1)
+  if [ -n "$ran1" ] && [ "$ran1" != "Ran 0" ]; then
+    cat /tmp/ut1.log
+    echo "===PTN==test*.py"
+    echo "===RUNNER===unittest"
+  else
+    python -m unittest discover -s . -t . -p "*test*.py" > /dev/null 2> /tmp/ut2.log
+    ran2=$(grep -o "^Ran [0-9]*" /tmp/ut2.log | head -1)
+    if [ -n "$ran2" ] && [ "$ran2" != "Ran 0" ]; then
+      cat /tmp/ut1.log
+      cat /tmp/ut2.log
+      echo "===PTN==*test*.py"
+      echo "===RUNNER===unittest"
+    else
+      cat /tmp/ut1.log 2>/dev/null
+      cat /tmp/ut2.log 2>/dev/null
+      echo "===UTEMPTY=="
+    fi
+  fi
+fi
 echo ===DONE===
 """
 

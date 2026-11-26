@@ -76,6 +76,11 @@ against the schemas and checks the `seq` / `ts` invariants
   or before the sdist release date whose non-test files equal the sdist byte
   for byte (CRLF→LF normalized; `setup.cfg` compared as parsed INI with the
   auto-stamped `[egg_info]` section dropped).
+- `tests_run` and `baseline` may carry `runner: "pytest"|"unittest"` (default
+  "pytest"): which test runner produced the counts. When pytest collects 0 tests
+  (exit 5), the sandbox retries the author's own suite with
+  `python -m unittest discover` (patterns `test*.py` then `*test*.py`) from the
+  source root; test files are never modified by this.
 - `verdict` may carry `author_2to3: bool` (defaults to false when absent;
   true when the run's revival chain included the r004-author-2to3 rule).
   Additive: validators must accept events without these fields.

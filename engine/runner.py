@@ -49,7 +49,42 @@ def counts_of(out):
                 failed = v
             else:
                 errors = v
+    else:
+        # unittest discover fallback: "Ran N tests" + OK / FAILED (failures=a, errors=b)
+        ran = None
+        res = {}
+        for line in out.splitlines():
+            s = line.strip()
+            m = re.match(r"^Ran (\d+) tests?\b", s)
+            if m:
+                ran, res = int(m.group(1)), {}
+                continue
+            if ran is None:
+                continue
+            m = re.search(r"failures=(\d+)", s)
+            if m:
+                res["failed"] = int(m.group(1))
+            m = re.search(r"errors=(\d+)", s)
+            if m:
+                res["errors"] = int(m.group(1))
+            if s == "OK":
+                res["failed"] = res.get("failed", 0)
+                res["errors"] = 0
+        if ran is not None:
+            failed = res.get("failed", 0)
+            errors = res.get("errors", 0)
+            return {"passed": max(ran - failed - errors, 0), "failed": failed,
+                    "errors": errors}
     return {"passed": passed, "failed": failed, "errors": errors}
+
+
+def runner_of(out):
+    """Which test runner produced this output (===RUNNER=== marker; default pytest)."""
+    marker = None
+    for line in (out or "").splitlines():
+        if line.startswith("===RUNNER==="):
+            marker = line.removeprefix("===RUNNER===").strip()
+    return marker if marker in ("pytest", "unittest") else "pytest"
 
 
 def first_error_of(out):
@@ -207,13 +242,14 @@ def _revive_inner(package, log=None):
                    "sdist_root": tree.root, "work": work, "cname": cname_base}
             code2, out2 = sandbox.run_tests(work, cname_base + "-git-b")
             b_counts = counts_of(out2)
-            b_no_tests = bool(NO_TESTS_RE.search(out2)) or code2 == 5
+            b_no_tests = (bool(NO_TESTS_RE.search(out2)) or code2 == 5) and not (
+                runner_of(out2) == "unittest" and sum(b_counts.values()) > 0)
             b_install_ok = code2 not in (32, 33, 124)
             b_first_error = first_error_of(out2)
             w.write("baseline", install_ok=b_install_ok,
                     collected=sum(b_counts.values()), passed=b_counts["passed"],
                     failed=b_counts["failed"], errors=b_counts["errors"],
-                    first_error=b_first_error)
+                    first_error=b_first_error, runner=runner_of(out2))
             state["restarted"] = True
             state["git_ref"] = str(source_fields["source"]["ref"])
             return "still-notests" if b_no_tests else "ok"
@@ -264,13 +300,14 @@ def _revive_inner(package, log=None):
         work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-b")
     (work / "baseline.log").write_text(out, encoding="utf-8", errors="replace")
     b_counts = counts_of(out)
-    b_no_tests = bool(NO_TESTS_RE.search(out)) or code == 5
+    b_no_tests = (bool(NO_TESTS_RE.search(out)) or code == 5) and not (
+        runner_of(out) == "unittest" and sum(b_counts.values()) > 0)
     b_install_ok = code not in (32, 33, 124)
     b_first_error = first_error_of(out)
     w.write("baseline", install_ok=b_install_ok,
             collected=sum(b_counts.values()), passed=b_counts["passed"],
             failed=b_counts["failed"], errors=b_counts["errors"],
-            first_error=b_first_error)
+            first_error=b_first_error, runner=runner_of(out))
     log(f"[{run_id}] baseline code={code} {b_counts} install_ok={b_install_ok}")
     if b_no_tests and b_install_ok:
         # The sdist has no tests: try the GitHub repo pinned to the release tag.
@@ -346,14 +383,16 @@ def _revive_inner(package, log=None):
         install_fail = code in (32, 33, 124)
         w.write("tests_run", collected=sum(counts.values()), passed=counts["passed"],
                 failed=counts["failed"], errors=counts["errors"],
-                duration_s=dur, output_tail=output_tail(out))
+                duration_s=dur, output_tail=output_tail(out), runner=runner_of(out))
         if used_r004:
             bad = r004_mismatches(tree, ctx.get("r004_expected") or {})
             if bad:
                 raise GuardViolation("2to3 shape verification failed: " + ", ".join(bad[:5]))
         else:
             verify_checksums(tree, snapshot)
-        if (not install_fail) and (bool(NO_TESTS_RE.search(out)) or code == 5):
+        pytest_empty = bool(NO_TESTS_RE.search(out)) or code == 5
+        unittest_ran = runner_of(out) == "unittest" and sum(counts.values()) > 0
+        if (not install_fail) and pytest_empty and not unittest_ran:
             outcome = try_git_restart(cname)
             if outcome == "ok":
                 continue  # git restart took over; loop re-baselines from the new tree

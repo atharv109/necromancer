@@ -43,3 +43,47 @@ ModuleNotFoundError: No module named 'cgi'      (htmlmin)
 r001 covers `imp` specifically; no rule covers the rest of the PEP 594 removals (cgi,
 pipes, telnetlib, asyncore, ...). Fix shape: a data-driven import rewriter keyed on the
 PEP 594 removal table (module -> modern replacement), refusing half-fixes like r001 does.
+
+---
+
+# Census v2 additions (after the 108-package re-run with runner + verified-source fallback)
+
+## N1. Test-expectation drift (15 - largest failed family; NOT rule-fixable)
+
+Observed error message:
+```
+E   AssertionError: Output '%s does not start with %r'   (pep8: tests branch on which
+    exception Python 3.13 raises for a NUL byte)
+```
+Example packages: pep8 (E901 expectation), pytest-catchlog (setLevel), metaphone /
+phonetics (assertEquals), apkutils2, lime, jws (version-conditional expectations).
+Fix shape: none within policy - every fix would be an edit to the package's own test
+files, which the migration policy forbids. The engine already reports these honestly;
+r007 must refuse to touch these like the existing guard does.
+
+## N2. Test module imports a removed framework (new failure shape via the unittest fallback)
+
+Observed error message:
+```
+ImportError: Failed to import test module: nose_parameterized.test
+    File ".../nose_parameterized/test.py", line 5, in <module>
+        from nose.tools import assert_equal
+ModuleNotFoundError: No module named 'nose'
+```
+Example packages: nose-parameterized (tests import nose.tools); mox-like cases may
+appear as more unittest fallbacks engage.
+Fix shape: the tests run only when their test-only dependencies are importable at
+collection time. r006 covers source imports; the same mapping table could be extended
+to the pip install phase for test-only deps (install `nose`-era helpers from PyPI as
+build-context extras) - a metadata-only change that does not edit test files.
+
+## N3. Suite cannot run under pytest at all (stall; 2 packages)
+
+Observed error message:
+```
+suite cannot be run with pytest: sandbox run exceeded the 180s timeout with no matching rule for the stall
+```
+Example packages: nose (install/collect never completes within budget), python3-xlib.
+Fix shape: not a rule - an engine capability (a per-module collection timeout or
+running the author's own unittest runner first). The unittest-discover fallback
+(shipped this round) covers the collection-empty case but not yet the hang case.

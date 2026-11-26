@@ -114,40 +114,98 @@ def pkg_families():
     return fams
 
 
+OUTCOME_ORDER = [
+    "revived",
+    "partial",
+    "blocked",
+    "already_passing (excluded: not dead)",
+    "still_no_tests",
+]
+
+
+def package_outcomes():
+    """census v2: one outcome per package after real tests ran (or honestly, didn't)."""
+    outcomes = {}
+    for d in sorted((ROOT / "runs").glob("2026-*/")):
+        ef = d / "events.jsonl"
+        if not ef.exists():
+            continue
+        events = [json.loads(l) for l in ef.read_text(encoding="utf-8").splitlines() if l.strip()]
+        verdict = next((e for e in events if e["type"] == "verdict"), None)
+        if verdict is None:
+            continue
+        pkg = d.name.split("-", 4)[4]
+        reason = verdict.get("reason", "")
+        status = verdict.get("status")
+        if status == "revived":
+            oc = "revived"
+        elif status == "partial":
+            oc = "partial"
+        elif status == "blocked":
+            oc = "blocked"
+        elif "no tests" in reason or "no tagged source" in reason:
+            oc = "still_no_tests"
+        else:
+            baseline = next((e for e in events if e["type"] == "baseline"), {})
+            fam = classify(baseline.get("first_error") or reason)
+            oc = "failed (family: " + (fam or "test-expectation drift (no rule possible)") + ")"
+        outcomes[pkg] = oc
+    for res in sorted(PROBE.glob("results*.jsonl")):
+        for line in res.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            pkg = row.get("name")
+            if not isinstance(pkg, str) or pkg.lower() in {k.lower() for k in outcomes}:
+                continue
+            if row.get("category") == "already_works":
+                outcomes[pkg] = "already_passing (excluded: not dead)"
+                continue
+            fam = classify(row.get("first_error"))
+            if row.get("category") == "no_tests" and not row.get("first_error"):
+                outcomes.setdefault(pkg, "still_no_tests")
+            elif fam:
+                outcomes.setdefault(pkg, "failed (family: " + fam + ")")
+            elif not row.get("first_error"):
+                outcomes[pkg] = "still_no_tests"
+    return outcomes
+
+
 def main():
-    fams = pkg_families()
+    outcomes = package_outcomes()
+    buckets = {}
+    for pkg, oc in outcomes.items():
+        buckets.setdefault(oc, []).append(pkg)
+    order = OUTCOME_ORDER + sorted(b for b in buckets if b not in OUTCOME_ORDER)
     lines = [
-        "# Necromancer error census",
+        "# Necromancer census v2 - outcome per package after real tests",
         "",
-        "Grouped from probe/results*.jsonl and runs/*/events.jsonl (engine-run evidence wins).",
+        "Outcome of the revive pipeline (probe evidence + engine runs; engine wins).",
+        "already_passing packages are not dead and are excluded from revive targets.",
         "Regenerate: uv run python probe/census.py",
         "",
-        "| family | count | packages |",
+        "| outcome | count | packages |",
         "|---|---|---|",
     ]
-    famnames = [f for f in FAMILY_ORDER]
-    famnames += sorted(set(fams) - set(FAMILY_ORDER))
-    for fam in famnames:
-        pkgs = sorted(fams.get(fam, set()), key=str.lower)
-        # Windows case-insensitivity: dedupe names differing only in case
+    for oc in order:
+        pkgs = buckets.get(oc) or []
         seen, uniq = set(), []
-        for name in pkgs:
+        for name in sorted(pkgs, key=str.lower):
             k = name.lower()
             if k not in seen:
                 seen.add(k)
                 uniq.append(name)
-        pkgs = uniq
-        if not pkgs:
-            continue
-        lines.append("| " + fam + " | " + str(len(pkgs)) + " | " + ", ".join(pkgs) + " |")
-    total = sum(len(v) for v in fams.values())
+        if uniq:
+            lines.append("| " + oc + " | " + str(len(uniq)) + " | " + ", ".join(uniq) + " |")
+    total = sum(len({p.lower() for p in v}) for v in buckets.values())
     lines.append("")
     lines.append("Total: " + str(total) + " packages.")
     (PROBE / "census.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    for fam in famnames:
-        pkgs = sorted(fams.get(fam, set()), key=str.lower)
+
+    for oc in order:
+        pkgs = buckets.get(oc) or []
         if pkgs:
-            print(len(pkgs), fam, "->", ", ".join(pkgs))
+            print(len(pkgs), oc, "->", ", ".join(sorted(pkgs)[:8]) + (" ..." if len(pkgs) > 8 else ""))
 
 
 if __name__ == "__main__":
