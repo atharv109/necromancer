@@ -205,7 +205,11 @@ export function PackagePage() {
       {verdict !== null ? (
         <section className={`ribbon st-${verdict.status} rise`} key={`v-${verdict.seq}`}>
           {verdict.status === 'blocked' ? <Padlock className="ribbon-lock" /> : null}
-          <span className="ribbon-status">{verdict.status}</span>
+          <span className="ribbon-status">
+            {verdict.status === 'revived' && verdict.tests_modernized
+              ? 'revived (tests modernized)'
+              : verdict.status}
+          </span>
           <p className="ribbon-reason">{verdict.reason}</p>
           <span className="ribbon-counts mono">
             P {verdict.before.passed}→{verdict.after.passed} · F {verdict.before.failed}→

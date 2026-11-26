@@ -74,6 +74,8 @@ export interface VerdictEvent extends RunEventEnvelope {
   reason: string
   before: Counts
   after: Counts
+  tests_modernized?: boolean
+  modernize_transforms?: string[]
 }
 
 export type RunEvent =
