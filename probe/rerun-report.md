@@ -2,7 +2,7 @@
 
 | package | verdict | rules applied | transforms applied | tests passed before -> after |
 |---|---|---|---|---|
-| Flask-Cache | no verdict recorded | - | - | - |
+| Flask-Cache | blocked | - | - | 0 -> 0 |
 | aiosocks | blocked | - | - | 0 -> 0 |
 | airwaveapiclient | blocked | - | - | 0 -> 0 |
 | akamai-edgeauth | blocked | - | - | 0 -> 0 |

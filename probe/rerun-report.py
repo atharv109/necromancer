@@ -35,6 +35,7 @@ def main():
     wanted = [x.strip() for x in
               (ROOT / "probe" / "rerun-t13-list.txt").read_text(encoding="utf-8").splitlines()
               if x.strip()]
+    wanted_lower = {p.lower() for p in wanted}
     latest = {}
     for d in sorted((ROOT / "runs").glob("2026-*/"), reverse=True):
         ef = d / "events.jsonl"
@@ -44,7 +45,7 @@ def main():
         if verdict is None or not verdict.get("pkg"):
             continue
         key = verdict["pkg"].lower()
-        if key in wanted and key not in latest:
+        if key in wanted_lower and key not in latest:
             latest[key] = (d.name, baseline, verdict, rules)
 
     rows = []
