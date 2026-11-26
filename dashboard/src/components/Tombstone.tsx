@@ -8,6 +8,7 @@ const STATUS_PLATE: Record<PkgStatus, string> = {
   revived: 'REVIVED',
   failed: 'REVIVAL FAILED',
   blocked: 'RITUAL BLOCKED',
+  already_works: 'NEVER DIED',
 }
 
 function Crack() {

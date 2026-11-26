@@ -1,6 +1,6 @@
 export type PkgCategory = 'fixable' | 'env' | 'already_works' | 'no_tests'
-export type PkgStatus = 'dead' | 'reviving' | 'revived' | 'failed' | 'blocked'
-export type VerdictStatus = 'revived' | 'partial' | 'failed' | 'blocked'
+export type PkgStatus = 'dead' | 'reviving' | 'revived' | 'failed' | 'blocked' | 'already_works'
+export type VerdictStatus = 'revived' | 'partial' | 'failed' | 'blocked' | 'already_works'
 export type ErrorKind = 'build' | 'import' | 'test'
 
 export interface PackageInfo {
