@@ -23,4 +23,4 @@
 | japaneseverbconjugator | failed | - | - | 0 -> 0 |
 | httplib2shim | failed | MR-2026-005-collections-abc | - | 30 -> 43 |
 | nose-parameterized | failed | MR-2026-002-open-u-mode | - | 0 -> 0 |
-| money | failed | - | - | 0 -> 0 |
+| money | failed | MR-2026-009-distutils-setup | - | 0 -> 0 |
