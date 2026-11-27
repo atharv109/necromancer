@@ -31,28 +31,33 @@ try {
     deviceScaleFactor: 1,
   })
 
-  // 1) graveyard
+  // 1) graveyard over real data — wait until the grouped stones render
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' })
-  await page.waitForTimeout(2500)
-  await page.screenshot({ path: path.join(outDir, 'graveyard.png') })
-  console.log('shot: graveyard.png')
+  await page.waitForSelector('[data-group]', { timeout: 30_000 })
+  await page.waitForTimeout(2000)
+  await page.screenshot({ path: path.join(outDir, 'graveyard-real.png') })
+  console.log('shot: graveyard-real.png')
 
-  // 2) pathtools replay - wait until the whole 40s run has played at 2x
-  await page.goto(`${BASE}/pkg/pathtools?replay=2026-11-25-pathtools&speed=2`, {
-    waitUntil: 'networkidle',
-  })
-  await page.waitForSelector('[data-replay-state="complete"]', {
-    timeout: 45_000,
-  })
-  await page.waitForTimeout(1200)
-  await page.screenshot({ path: path.join(outDir, 'pathtools-replay.png') })
-  console.log('shot: pathtools-replay.png')
-
-  // 3) flask-cache, final blocked state
-  await page.goto(`${BASE}/pkg/Flask-Cache`, { waitUntil: 'networkidle' })
+  // 2) scoreboard
+  await page.goto(`${BASE}/score`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('.sc-bar-row', { timeout: 30_000 })
   await page.waitForTimeout(1500)
-  await page.screenshot({ path: path.join(outDir, 'flask-cache.png') })
-  console.log('shot: flask-cache.png')
+  await page.screenshot({ path: path.join(outDir, 'scoreboard-real.png') })
+  console.log('shot: scoreboard-real.png')
+
+  // 3) metaphone final state (failed run — the honest majority)
+  await page.goto(`${BASE}/pkg/metaphone`, { waitUntil: 'networkidle' })
+  await page.waitForTimeout(1500)
+  await page.screenshot({ path: path.join(outDir, 'detail-real.png') })
+  console.log('shot: detail-real.png')
+
+  // 4) phonetics — the one revived (tests modernized) run: fifth pane with
+  //    the reconstructed modernize diff
+  await page.goto(`${BASE}/pkg/phonetics`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('.pane-modernize', { timeout: 30_000 })
+  await page.waitForTimeout(1500)
+  await page.screenshot({ path: path.join(outDir, 'detail-real-modernize.png') })
+  console.log('shot: detail-real-modernize.png')
 
   console.log('done')
 } finally {

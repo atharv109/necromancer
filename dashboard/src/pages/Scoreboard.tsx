@@ -1,0 +1,168 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { loadPackages, loadVerdicts } from '../data'
+import type { PackageInfo, VerdictEvent } from '../types'
+import { Padlock } from '../components/Glyphs'
+
+/**
+ * /score — the tally. Headline with the total count of packages actually
+ * tested, one bar per outcome group (same grouping as the graveyard,
+ * including ALIVE counts for already_works), and a table of revived
+ * packages showing tests before -> after, linking to each package ledger.
+ */
+
+interface Row {
+  pkg: PackageInfo
+  verdict: VerdictEvent | null
+  group: string
+}
+
+const BAR_GROUPS: { key: string; word: string }[] = [
+  { key: 'revived (tests modernized)', word: 'revived (tests modernized)' },
+  { key: 'revived', word: 'revived' },
+  { key: 'partial', word: 'partial' },
+  { key: 'failed', word: 'failed' },
+  { key: 'blocked', word: 'blocked' },
+  { key: 'already_works', word: 'ALIVE (already works)' },
+  { key: 'reviving', word: 'reviving' },
+  { key: 'dead', word: 'dead (no ritual yet)' },
+  { key: 'no_tests', word: 'no tests shipped' },
+]
+
+function outcomeOf(pkg: PackageInfo, v: VerdictEvent | null): string {
+  if (pkg.category === 'no_tests') return 'no_tests'
+  const status = v?.status ?? pkg.status
+  if (status === 'revived') return v?.tests_modernized ? 'revived (tests modernized)' : 'revived'
+  if (
+    status === 'already_works' || status === 'partial' || status === 'failed' ||
+    status === 'blocked' || status === 'reviving'
+  ) return status
+  return 'dead'
+}
+
+export function Scoreboard() {
+  const [pkgs, setPkgs] = useState<PackageInfo[] | null>(null)
+  const [verdicts, setVerdicts] = useState<(VerdictEvent | null)[] | null>(null)
+  const [err, setErr] = useState<string | null>(null)
+
+  useEffect(() => {
+    let live = true
+    loadPackages()
+      .then((p) => {
+        if (live) setPkgs(p)
+        return loadVerdicts(p)
+      })
+      .then((v) => {
+        if (live) setVerdicts(v)
+      })
+      .catch((e: unknown) => {
+        if (live) setErr(e instanceof Error ? e.message : String(e))
+      })
+    return () => {
+      live = false
+    }
+  }, [])
+
+  useEffect(() => {
+    document.title = 'Necromancer — scoreboard'
+  }, [])
+
+  if (err !== null) {
+    return (
+      <div className="stage scoreboard sc-error">
+        <h1 className="gv-title">the ledger is torn</h1>
+        <p className="gv-sub">could not load packages.json: {err}</p>
+        <p className="gv-nav"><Link className="back-link" to="/">← back to the graveyard</Link></p>
+      </div>
+    )
+  }
+  if (pkgs === null || verdicts === null) {
+    return (
+      <div className="stage scoreboard sc-loading">
+        <h1 className="gv-title">tallying the graveyard…</h1>
+      </div>
+    )
+  }
+
+  const rows: Row[] = pkgs.map((p, i) => ({
+    pkg: p,
+    verdict: verdicts[i],
+    group: outcomeOf(p, verdicts[i]),
+  }))
+  const counts = new Map<string, number>()
+  for (const r of rows) counts.set(r.group, (counts.get(r.group) ?? 0) + 1)
+  const max = Math.max(...BAR_GROUPS.map((g) => counts.get(g.key) ?? 0), 1)
+
+  const revived = rows
+    .filter((r) => r.verdict?.status === 'revived')
+    .sort((a, b) => (b.verdict?.after.passed ?? 0) - (a.verdict?.after.passed ?? 0))
+
+  return (
+    <div className="stage scoreboard">
+      <div className="moon" aria-hidden="true" />
+      <header className="sc-header">
+        <p className="gv-eyebrow">Kiroween 2026 · python 3.13 revival engine — real runs</p>
+        <h1 className="gv-title sc-headline">{`${pkgs.length} abandoned PyPI packages tested on Python 3.13`}</h1>
+      </header>
+
+      <div className="sc-bars">
+        {BAR_GROUPS.map((g) => {
+          const n = counts.get(g.key) ?? 0
+          if (n === 0) return null
+          return (
+            <div className="sc-bar-row" key={g.key}>
+              <span className="sc-bar-word">
+                {g.key === 'blocked' ? <Padlock className="legend-lock" /> : null}
+                {g.word}
+              </span>
+              <div className="sc-bar-track">
+                <div
+                  className={`sc-bar-fill o-${g.key.split(' ')[0]}`}
+                  style={{ width: `${(n / max) * 100}%` }}
+                />
+              </div>
+              <span className="sc-bar-count mono">{n}</span>
+            </div>
+          )
+        })}
+      </div>
+
+      <section className="sc-revived">
+        <h2 className="sc-table-head">revived packages — tests before → after</h2>
+        <table className="sc-table">
+          <thead>
+            <tr>
+              <th scope="col">package</th>
+              <th scope="col">tests passed</th>
+              <th scope="col">note</th>
+            </tr>
+          </thead>
+          <tbody>
+            {revived.map((r) => (
+              <tr key={r.pkg.name}>
+                <td>
+                  <Link className="back-link" to={`/pkg/${r.pkg.name}`}>{r.pkg.name}</Link>
+                </td>
+                <td className="mono">
+                  {r.verdict?.before.passed} → {r.verdict?.after.passed}
+                </td>
+                <td className="sc-note">
+                  {r.verdict?.tests_modernized ? 'tests modernized (byte-identical re-application: pass)' : ''}
+                </td>
+              </tr>
+            ))}
+            {revived.length === 0 ? (
+              <tr>
+                <td colSpan={3} className="sc-note">no packages revived yet — the hill keeps its dead</td>
+              </tr>
+            ) : null}
+          </tbody>
+        </table>
+      </section>
+
+      <footer className="sc-footer">
+        <Link className="back-link" to="/">← back to the graveyard</Link>
+      </footer>
+    </div>
+  )
+}

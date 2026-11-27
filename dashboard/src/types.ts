@@ -24,6 +24,7 @@ export type EventType =
   | 'rule_applied'
   | 'tests_run'
   | 'verdict'
+  | 'test_dependency'
 
 export interface RunStartedEvent extends RunEventEnvelope {
   type: 'run_started'
@@ -78,6 +79,24 @@ export interface VerdictEvent extends RunEventEnvelope {
   modernize_transforms?: string[]
 }
 
+/** r010: a distribution installed into the test environment only */
+export interface TestDependencyEvent extends RunEventEnvelope {
+  type: 'test_dependency'
+  distribution: string
+  module: string
+  rule_id: string
+  test_file?: string
+}
+
+/** r010: a distribution installed into the test environment only */
+export interface TestDependencyEvent extends RunEventEnvelope {
+  type: 'test_dependency'
+  distribution: string
+  module: string
+  rule_id: string
+  test_file?: string
+}
+
 export type RunEvent =
   | RunStartedEvent
   | BaselineEvent
@@ -85,6 +104,8 @@ export type RunEvent =
   | RuleAppliedEvent
   | TestsRunEvent
   | VerdictEvent
+  | TestDependencyEvent
+  | TestDependencyEvent
 
 
 

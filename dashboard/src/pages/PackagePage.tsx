@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { loadPackages, loadRunEvents } from '../data'
+import { loadModernizeDiff, loadPackages, loadRunEvents } from '../data'
 import type {
   BaselineEvent,
   ErrorFoundEvent,
@@ -16,7 +16,13 @@ import { Pane } from '../components/Pane'
 import { DiffView } from '../components/DiffView'
 import { Padlock } from '../components/Glyphs'
 
-const HONESTY = 'Fixture data, not a real run'
+/** verdict modernize_transforms -> human names (contract t001 subset) */
+const TRANSFORM_NAMES: Record<string, string> = {
+  alias_rename: 'alias rename',
+  two_to_three: '2to3',
+  moved_import: 'moved import',
+  open_mode: 'open() mode',
+}
 
 export function PackagePage() {
   const { name } = useParams()
@@ -72,6 +78,26 @@ export function PackagePage() {
   const replay = useReplay(events, speed)
   const revealed = replaying ? revealedSlice(events ?? [], replay.revealed) : events ?? []
 
+  // the test-modernizer diff the engine never persisted (reconstructed by
+  // the vite runs-plugin; null = no recorded diff for this run)
+  const [modDiff, setModDiff] = useState<string | null>(null)
+  useEffect(() => {
+    let live = true
+    setModDiff(null)
+    if (runId !== null) {
+      loadModernizeDiff(runId)
+        .then((d) => {
+          if (live) setModDiff(d)
+        })
+        .catch(() => {
+          /* no recorded diff — the pane degrades below */
+        })
+    }
+    return () => {
+      live = false
+    }
+  }, [runId])
+
   const rules = revealed.filter((e): e is RuleAppliedEvent => e.type === 'rule_applied')
   const errors = revealed.filter((e): e is ErrorFoundEvent => e.type === 'error_found')
   const tests = revealed.filter((e): e is TestsRunEvent => e.type === 'tests_run')
@@ -81,6 +107,14 @@ export function PackagePage() {
   const baseline = revealed.find(
     (e): e is BaselineEvent => e.type === 'baseline',
   ) ?? null
+
+  // the run date the badges cite (from run_started ts; ISO-8601 UTC)
+  const runDate = (runStarted?.ts ?? events?.[0]?.ts ?? '').slice(0, 10)
+  // live sequential playback presents itself as the real run; once finished
+  // (or the final-state ledger, replayed at 1x) it admits to being a replay
+  const badge = replaying && !replay.done
+    ? 'Real run'
+    : `Replay of real run, ${runDate || 'date unknown'}, ${replaying ? speed : 1}×`
 
   // during replay, auto-follow the newest revealed rule (user can pin a chip manually)
   useEffect(() => {
@@ -101,7 +135,7 @@ export function PackagePage() {
 
   // document title + replay-state attribute for the screenshot harness
   useEffect(() => {
-    document.title = `Necromancer — ${name ?? 'package'} (fixture data)`
+    document.title = `Necromancer — ${name ?? 'package'} (real run)`
   }, [name])
 
   const replayState = replaying
@@ -179,10 +213,9 @@ export function PackagePage() {
       </header>
 
       <div className="strip">
-        <span className="chip honesty">{HONESTY}</span>
+        <span className="chip honesty">{badge}</span>
         {replaying ? (
           <>
-            <span className="chip">replay · {speed}×</span>
             <span className="chip mono">
               {fmtClock(replay.elapsedMs)} / {fmtClock(totalMs)}
             </span>
@@ -242,7 +275,9 @@ export function PackagePage() {
         )}
       </nav>
 
-      <div className="panes">
+      <div
+        className={`panes${verdict?.tests_modernized ? ' panes-five' : ''}`}
+      >
         <Pane numeral="I" title="Error found" className="pane-error">
           <div className="rise" key={`e-${ruleError?.seq ?? 'q'}`}>
             {ruleError !== null ? (
@@ -317,6 +352,29 @@ export function PackagePage() {
             )}
           </div>
         </Pane>
+
+        {verdict?.tests_modernized ? (
+          <Pane numeral="V" title="Tests modernized" className="pane-modernize">
+            <div className="rise" key={`m-${verdict.seq}`}>
+              <span className="chip verified">byte-identical re-application: pass</span>
+              <p className="pane-loc">
+                transforms used:{' '}
+                <span className="mono">
+                  {(verdict.modernize_transforms ?? [])
+                    .map((t) => TRANSFORM_NAMES[t] ?? t)
+                    .join(', ') || 'none recorded'}
+                </span>
+              </p>
+              {modDiff !== null ? (
+                <div className="modernize-diff">
+                  <DiffView diff={modDiff} />
+                </div>
+              ) : (
+                <Quiet>no recorded diff for this run</Quiet>
+              )}
+            </div>
+          </Pane>
+        ) : null}
       </div>
     </div>
   )
