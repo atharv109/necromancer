@@ -69,28 +69,38 @@ class Gate:
 
 
 class OomWatcher:
-    """Live `docker events` stream of OOM kills. A kill inside a container can
-    leave the container's exit code at 0, so exit codes alone miss it."""
+    """Live `docker events` stream. Records containers that were OOM killed (which
+    can leave the container's exit code at 0) or that died with exit 137 without
+    anyone asking docker to kill them (our own timeouts emit `kill` first)."""
 
     def __init__(self):
         self.names = []
+        self.killed = set()
         self.proc = None
         self.closed = False
         threading.Thread(target=self._run, daemon=True).start()
 
+    def feed(self, line):
+        action, name, code = (line.strip().split("|") + ["", ""])[:3]
+        if action == "kill":
+            self.killed.add(name)
+        elif action == "oom" or (action == "die" and code == "137" and name not in self.killed):
+            self.names.append(name)
+
     def _run(self):
         while not self.closed:
             self.proc = subprocess.Popen(
-                ["docker", "events", "--filter", "event=oom",
-                 "--format", "{{.Actor.Attributes.name}}"],
+                ["docker", "events", "--filter", "event=oom", "--filter", "event=die",
+                 "--filter", "event=kill", "--format",
+                 "{{.Action}}|{{.Actor.Attributes.name}}|{{.Actor.Attributes.exitCode}}"],
                 stdout=subprocess.PIPE, text=True)
             for line in self.proc.stdout:
-                self.names.append(line.strip())
+                self.feed(line)
             if not self.closed:
                 time.sleep(10)  # engine went away: reconnect
 
     def hit(self, start_index, match):
-        """True if a container selected by `match` was OOM killed since start_index."""
+        """True if a container selected by `match` was memory-killed since start_index."""
         time.sleep(1)  # the event can trail the container's exit
         return any(match(n) for n in self.names[start_index:])
 
