@@ -63,6 +63,7 @@ TEST_SCRIPT = r"""
 set -u
 sd=$(find /work/src -mindepth 1 -maxdepth 1 -type d | head -n1)
 [ -n "$sd" ] || { echo "===NO_SDIST==="; exit 33; }
+__TEST_DEPS_INSTALL__
 pip install --user "$sd" > /tmp/pkg-install.log 2>&1 || { echo "===INSTALLFAIL==="; tail -n 40 /tmp/pkg-install.log; exit 32; }
 cd "$sd"
 python -m pytest -q --color=no
@@ -163,11 +164,52 @@ def extract_sdist(pkg, work, name):
     raise SandboxError(f"sdist extraction failed (exit {code}):\n{out[-1200:]}")
 
 
-def run_tests(work, name, timeout_s=TEST_TIMEOUT_S):
+# A PyPI distribution name (optionally carrying an extras group and/or a PEP 440
+# version specifier) requested as a TEST-ENVIRONMENT dependency by a rule. The
+# requested requirement is interpolated into the in-container pip command, so it
+# is validated against this closed, conservative grammar before it can reach the
+# shell -- exactly as 2to3 fixer names are (see _FIXER_NAME_RE) -- so no
+# requirement string can smuggle in a flag or a shell metacharacter. The grammar
+# admits only: a leading distribution name (letters, digits, `.`, `_`, `-`), an
+# optional `[extra,extra]` extras group, and an optional version specifier built
+# from the PEP 440 operators and version tokens. Anything else is rejected.
+_TEST_DEP_RE = re.compile(
+    r"^[A-Za-z0-9][A-Za-z0-9._-]*"          # distribution name
+    r"(?:\[[A-Za-z0-9._,\s-]+\])?"           # optional extras group
+    r"(?:\s*(?:==|!=|~=|>=|<=|>|<|===)\s*[A-Za-z0-9._*+!-]+"
+    r"(?:\s*,\s*(?:==|!=|~=|>=|<=|>|<|===)\s*[A-Za-z0-9._*+!-]+)*)?$"
+)
+
+
+def run_tests(work, name, timeout_s=TEST_TIMEOUT_S, test_dependencies=None):
     """Install the (possibly rule-patched) sdist and run its pytest suite.
 
+    ``test_dependencies`` is an optional iterable of PyPI distribution
+    requirements to install into the TEST ENVIRONMENT ONLY before the package
+    itself is installed -- the channel r010 uses to satisfy a test-file import
+    without editing the frozen test suite or the package's `install_requires`.
+    Each requirement is validated against ``_TEST_DEP_RE`` and rejected (loudly)
+    if it is not a plain distribution name + optional extras + optional PEP 440
+    version specifier, so no requirement can smuggle a flag or shell
+    metacharacter into the in-container pip command. The install runs inside the
+    throwaway test container (never on the host), consistent with every other
+    install this module performs.
+
     Returns (exit_code, combined_output)."""
-    return _run(_container_cmd(PYTEST_IMAGE, work, name, TEST_SCRIPT),
+    deps = list(test_dependencies or [])
+    bad = [d for d in deps if not _TEST_DEP_RE.match(str(d).strip())]
+    if bad:
+        raise SandboxError(f"invalid test-environment dependency requirement(s): {bad!r}")
+    if deps:
+        quoted = " ".join('"%s"' % str(d).strip() for d in deps)
+        install_line = (
+            'pip install --user %s > /tmp/test-deps-install.log 2>&1 '
+            '|| { echo "===TESTDEPFAIL==="; tail -n 40 /tmp/test-deps-install.log; exit 34; }'
+            % quoted)
+    else:
+        install_line = ""
+    script = TEST_SCRIPT.replace("__TEST_DEPS_INSTALL__", install_line)
+    return _run(_container_cmd(PYTEST_IMAGE, work, name, script),
                 timeout_s, name)
 
 

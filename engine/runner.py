@@ -1,4 +1,4 @@
-"""Revive runner: baseline -> (error -> rule -> tests_run) loop -> verdict.
+﻿"""Revive runner: baseline -> (error -> rule -> tests_run) loop -> verdict.
 
 Loop semantics (per the user's spec): stop when all tests pass (revived), when
 the error is inside a test file (blocked), when no rule matches or a rule
@@ -34,6 +34,11 @@ SUMMARY_RE = re.compile(r"\bin\s+\d+(?:\.\d+)?s\b")
 COUNT_RE = re.compile(r"(\d+)\s+(passed|failed|errors?)\b")
 NO_TESTS_RE = re.compile(r"no tests ran")
 MAX_RULES = 8
+# Sandbox exit codes that mean the test environment never got far enough to run
+# the suite: 32 package install failed, 33 no sdist dir, 34 a requested
+# test-environment dependency failed to install (the r010 test-install channel),
+# 124 the run timed out. Any of these is an "install failure", not a test result.
+INSTALL_FAIL_CODES = (32, 33, 34, 124)
 RUNS_DIR = Path(__file__).resolve().parents[1] / "runs"
 LAST_RUN = {"id": None}
 
@@ -259,8 +264,35 @@ def _revive_inner(package, log=None):
     tree = SourceTree(sdist_root)
     snapshot = tree.checksums()
     ctx = {"pristine_texts": {rel: tree.read(rel) for rel in tree.relpaths(".py")},
-           "sdist_root": tree.root, "work": work, "cname": "necro-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:30]}
+           "sdist_root": tree.root, "work": work,
+           "cname": "necro-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:30],
+           # Test-environment install channel (r010). A rule whose fix is a
+           # test-ONLY dependency appends the mapped PyPI distribution here
+           # instead of editing install_requires or any package file; the
+           # runner drains it (drain_test_dependencies) into the set of
+           # distributions installed into the throwaway test container before
+           # the frozen suite is rerun, so the test import resolves without the
+           # test file or the package's declared dependencies being touched.
+           "test_dependencies": []}
+    # Distributions accumulated across the whole run from the ctx channel and
+    # passed to every subsequent sandbox.run_tests, so a test-only dependency a
+    # rule requested in one iteration stays installed for every later rerun.
+    test_env_deps: list[str] = []
     state = {"restarted": False, "git_ref": None, "nogit": None}
+
+    def drain_test_dependencies():
+        """Move any rule-requested test-env distributions from ctx into the
+        run-wide accumulator, de-duplicated, preserving request order.
+
+        Returns the accumulator so callers can pass it straight to
+        ``sandbox.run_tests(..., test_dependencies=...)``. The ctx list is the
+        one-way channel a rule writes; this drain is the only reader, so the
+        runner -- not any rule -- owns what ultimately reaches the sandbox."""
+        for dist in ctx.get("test_dependencies") or []:
+            if dist not in test_env_deps:
+                test_env_deps.append(dist)
+        ctx["test_dependencies"] = []
+        return test_env_deps
 
     def try_git_restart(cname_base):
         """Swap to the GitHub-tagged source (restart): events + state refresh.
@@ -283,12 +315,17 @@ def _revive_inner(package, log=None):
             tree = SourceTree(new_root)
             snapshot = tree.checksums()
             ctx = {"pristine_texts": {rel: tree.read(rel) for rel in tree.relpaths(".py")},
-                   "sdist_root": tree.root, "work": work, "cname": cname_base}
-            code2, out2 = sandbox.run_tests(work, cname_base + "-git-b")
+                   "sdist_root": tree.root, "work": work, "cname": cname_base,
+                   "test_dependencies": []}
+            # The git-tagged source is re-baselined from scratch, but any
+            # test-env dependency already requested on the sdist tree stays
+            # installed (the import it satisfies exists in the git tree too).
+            code2, out2 = sandbox.run_tests(
+                work, cname_base + "-git-b", test_dependencies=test_env_deps)
             b_counts = counts_of(out2)
             b_no_tests = (bool(NO_TESTS_RE.search(out2)) or code2 == 5) and not (
                 runner_of(out2) == "unittest" and sum(b_counts.values()) > 0)
-            b_install_ok = code2 not in (32, 33, 124)
+            b_install_ok = code2 not in INSTALL_FAIL_CODES
             b_first_error = first_error_of(out2)
             w.write("baseline", install_ok=b_install_ok,
                     collected=sum(b_counts.values()), passed=b_counts["passed"],
@@ -341,12 +378,13 @@ def _revive_inner(package, log=None):
 
 
     code, out = sandbox.run_tests(
-        work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-b")
+        work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-b",
+        test_dependencies=drain_test_dependencies())
     (work / "baseline.log").write_text(out, encoding="utf-8", errors="replace")
     b_counts = counts_of(out)
     b_no_tests = (bool(NO_TESTS_RE.search(out)) or code == 5) and not (
         runner_of(out) == "unittest" and sum(b_counts.values()) > 0)
-    b_install_ok = code not in (32, 33, 124)
+    b_install_ok = code not in INSTALL_FAIL_CODES
     b_first_error = first_error_of(out)
     w.write("baseline", install_ok=b_install_ok,
             collected=sum(b_counts.values()), passed=b_counts["passed"],
@@ -399,11 +437,12 @@ def _revive_inner(package, log=None):
             if result.accepted and result.transforms_applied:
                 t0 = time.monotonic()
                 code, out = sandbox.run_tests(
-                    work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-mod")
+                    work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-mod",
+                    test_dependencies=drain_test_dependencies())
                 dur = round(time.monotonic() - t0, 2)
                 (work / "modernize.log").write_text(out, encoding="utf-8", errors="replace")
                 counts = counts_of(out)
-                install_fail = code in (32, 33, 124)
+                install_fail = code in INSTALL_FAIL_CODES
                 w.write("tests_run", collected=sum(counts.values()),
                         passed=counts["passed"], failed=counts["failed"],
                         errors=counts["errors"], duration_s=dur,
@@ -455,6 +494,15 @@ def _revive_inner(package, log=None):
                                   reason=f"no matching rule for remaining error: {first_error[:120]}",
                                   before=baseline, after=prev)
             break
+        # Carry the current error text and its owning file to the rule through
+        # ctx. Rules whose apply() must re-parse the error that matches() saw
+        # (e.g. r010 resolving the missing module, and classifying the importing
+        # file) read ctx["first_error"]/ctx["owner_file"]; rules that work purely
+        # from the source tree ignore them. Refreshed every iteration so the text
+        # always reflects the error the selected rule is being asked to clear.
+        ctx["first_error"] = first_error
+        ctx["owner_file"] = owner
+        test_deps_before = len(ctx.get("test_dependencies") or [])
         try:
             pre = {rel: tree.read(rel) for rel in tree.relpaths(".py")}
             changed = rule.apply(tree, ctx)
@@ -466,26 +514,47 @@ def _revive_inner(package, log=None):
             verdict = w.write("verdict", status="failed", reason=apply_error[:290],
                               before=baseline, after=prev)
             break
-        if not changed:
+        # A rule makes progress either by editing a source file (non-empty
+        # `changed`) OR by requesting a test-environment-only dependency through
+        # the ctx channel (r010's test-import branch, which writes no file). A
+        # test-dep request is real progress: the drained dependency is installed
+        # into the test container below, so the rule is NOT "changed nothing".
+        requested_test_dep = (
+            len(ctx.get("test_dependencies") or []) > test_deps_before)
+        if not changed and not requested_test_dep:
             verdict = w.write("verdict", status="failed",
                               reason=f"rule {rule.RULE_ID} matched but changed nothing: {first_error[:100]}",
                               before=baseline, after=prev)
             break
 
-        w.write("rule_applied", rule_id=rule.RULE_ID, title=rule.TITLE,
-                spec_path=rule.SPEC_PATH, files=changed,
-                diff="\n\n".join(unified_diff(pre[rel], tree.read(rel), rel)
-                                  for rel in changed))
+        if changed:
+            # Source edit: record the rule_applied event with its file diff. A
+            # test-dep-only request edits no file, so it has no files/diff to put
+            # in a rule_applied event; recording that install as a run event is
+            # the additive-contract work in task 6.2 (not yet landed), so no
+            # event is emitted here -- the install itself still happens via the
+            # drain below. This is the explicit 6.1/6.2 seam, not a silent skip.
+            w.write("rule_applied", rule_id=rule.RULE_ID, title=rule.TITLE,
+                    spec_path=rule.SPEC_PATH, files=changed,
+                    diff="\n\n".join(unified_diff(pre[rel], tree.read(rel), rel)
+                                      for rel in changed))
+        else:
+            log(f"[{run_id}] {rule.RULE_ID} requested test-env dependency "
+                f"(no file change; recording event is task 6.2)")
         rules_used += 1
         log(f"[{run_id}] applied {rule.RULE_ID}")
 
+        # Drain any test-env dependency the rule just requested through the ctx
+        # channel into the run-wide set, so this rerun installs it into the test
+        # container before the frozen suite runs (r010's test-import branch).
         t0 = time.monotonic()
         code, out = sandbox.run_tests(
-            work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + f"-i{rules_used}")
+            work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + f"-i{rules_used}",
+            test_dependencies=drain_test_dependencies())
         dur = round(time.monotonic() - t0, 2)
         (work / f"iter{rules_used}.log").write_text(out, encoding="utf-8", errors="replace")
         counts = counts_of(out)
-        install_fail = code in (32, 33, 124)
+        install_fail = code in INSTALL_FAIL_CODES
         w.write("tests_run", collected=sum(counts.values()), passed=counts["passed"],
                 failed=counts["failed"], errors=counts["errors"],
                 duration_s=dur, output_tail=output_tail(out), runner=runner_of(out))

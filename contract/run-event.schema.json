@@ -39,6 +39,7 @@
         "error_found",
         "rule_applied",
         "tests_run",
+        "test_dependency",
         "verdict"
       ]
     }
@@ -286,6 +287,50 @@
               "pytest",
               "unittest"
             ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "test_dependency"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "distribution",
+          "module",
+          "rule_id"
+        ],
+        "properties": {
+          "type": {
+            "const": "test_dependency"
+          },
+          "distribution": {
+            "type": "string",
+            "minLength": 1,
+            "description": "PyPI distribution installed into the TEST environment ONLY (never added to install_requires, never written to any package file). May differ from the import name, e.g. yaml -> PyYAML."
+          },
+          "module": {
+            "type": "string",
+            "minLength": 1,
+            "description": "top-level import name whose ModuleNotFoundError was resolved by the test-env install, e.g. 'yaml'"
+          },
+          "rule_id": {
+            "type": "string",
+            "pattern": "^MR-[0-9]{4}-[a-z0-9-]+$",
+            "description": "the rule that requested the test-env install, e.g. MR-2026-010-missing-dependency"
+          },
+          "test_file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the test file whose import triggered the missing-module error; left byte-for-byte unchanged (never edited)"
           }
         }
       }

@@ -9,6 +9,7 @@ reconstructed from work/pristine_src vs work/src in the run dir.
 """
 import json
 import pathlib
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -32,8 +33,10 @@ def read_run(d):
 
 
 def main():
+    list_file = sys.argv[1] if len(sys.argv) > 1 \
+        else ROOT / "probe" / "rerun-t13-list.txt"
     wanted = [x.strip() for x in
-              (ROOT / "probe" / "rerun-t13-list.txt").read_text(encoding="utf-8").splitlines()
+              pathlib.Path(list_file).read_text(encoding="utf-8").splitlines()
               if x.strip()]
     wanted_lower = {p.lower() for p in wanted}
     latest = {}
@@ -69,7 +72,7 @@ def main():
                     + " | " + delta + " |")
 
     out = [
-        "# Re-run under t001 modernizer + r006 shim (task list probe/rerun-t13-list.txt)",
+        "# Re-run table (rule list: " + str(list_file) + ")",
         "",
         "| package | verdict | rules applied | transforms applied | tests passed before -> after |",
         "|---|---|---|---|---|",

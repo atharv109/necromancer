@@ -1,0 +1,253 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Define the rule's identity and the `MODULE_TO_DIST` data model": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745982938
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745988945
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795746239539
+      }
+    ],
+    "1.2 Implement `matches(error_text)`": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983021
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795746241728
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795746331616
+      }
+    ],
+    "2.1 Resolve the missing module and classify the importing file": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983146
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795746334195
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795746485020
+      }
+    ],
+    "2.2 Locate build metadata and append the mapped distribution to `install_requires`": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983226
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795746487249
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795746651927
+      }
+    ],
+    "2.3 Dedupe the source-import edit": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983319
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795746655071
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795747015611
+      }
+    ],
+    "3. Register the rule in the rule registry": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983377
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795747233371
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795747350180
+      }
+    ],
+    "4. Implement the Refuse_Path and return the changed list": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983462
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795747028310
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795747226172
+      }
+    ],
+    "5. Checkpoint - source path and registration": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983539
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795747354625
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795747780701
+      }
+    ],
+    "6.1 Add the `ctx` test-install channel the rule signals through": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983606
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795747784806
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795748546768
+      }
+    ],
+    "6.2 Add the additive run-event Test_Dependency recording": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983672
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795747787073
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795748549379
+      }
+    ],
+    "6.3 Wire the test-import branch in `apply`": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983738
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795748552794
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795748702388
+      }
+    ],
+    "7.1 Test `matches()` and the `MODULE_TO_DIST` table": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983805
+      },
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795748709113
+      }
+    ],
+    "7.2 Test the source-import `install_requires` edits across metadata formats": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983863
+      }
+    ],
+    "7.3 Test the test-import Test_Dependency outcome": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983934
+      }
+    ],
+    "7.4 Test the Refuse_Path and scope/policy": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745983996
+      }
+    ],
+    "8. Final checkpoint - full suite": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795745984066
+      }
+    ],
+    "1. Create the rule module `engine/rules/r010-missing-dependency.py`": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795746331684
+      }
+    ],
+    "2. Implement the source-import branch in `apply(src_dir, ctx=None)`": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795747021495
+      }
+    ],
+    "6. Implement the test-import branch (test-environment install + Test_Dependency plumbing)": [
+      {
+        "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795748702535
+      }
+    ]
+  }
+}

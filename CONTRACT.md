@@ -31,6 +31,7 @@ baseline     {install_ok, collected, passed, failed, errors, first_error}
 error_found  {kind: "build"|"import"|"test", message, file, line}
 rule_applied {rule_id, title, spec_path, files, diff}
 tests_run    {collected, passed, failed, errors, duration_s, output_tail}
+test_dependency {distribution, module, rule_id, test_file?}
 verdict      {status: "revived"|"partial"|"failed"|"blocked"|"already_works", reason, before, after,
               author_2to3?, tests_modernized?, modernize_transforms?}
 ```
@@ -39,6 +40,14 @@ verdict      {status: "revived"|"partial"|"failed"|"blocked"|"already_works", re
 - `diff` is unified-diff text; `files` lists the source files it touched
   (never test files — see `.kiro/steering/migration-policy.md`).
 - `output_tail` is the last lines of pytest output (capped at 40).
+- `test_dependency` records a PyPI `distribution` installed into the **test
+  environment only** to satisfy a `module` imported by a **test file**
+  (`test_file`, left byte-for-byte unchanged). It is distinct from
+  `install_requires`: no package file is written, so a test-only dependency
+  produces a `test_dependency` event and **no** `rule_applied` event. The
+  `distribution` may differ from the import `module` (e.g. `yaml` → `PyYAML`).
+  `rule_id` names the rule that requested the install
+  (`MR-2026-010-missing-dependency`). See `.kiro/specs/r010-missing-dependency/`.
 - `before` / `after` on `verdict` are `{passed, failed, errors}` counters.
 - `revived`: the package's **original, unedited** tests all pass.
 - `blocked`: a policy stops the run (e.g. the break is inside a test file).
@@ -91,3 +100,8 @@ against the schemas and checks the `seq` / `ts` invariants
 - `verdict` may carry `author_2to3: bool` (defaults to false when absent;
   true when the run's revival chain included the r004-author-2to3 rule).
   Additive: validators must accept events without these fields.
+- A new event `type` `test_dependency` (r010-missing-dependency) records a
+  distribution installed into the test environment only, distinct from
+  `install_requires`. Required extras: `distribution`, `module`, `rule_id`;
+  optional `test_file`. Additive: the `type` enum only grew, so every pre-r010
+  event still validates and no existing event gained a required field.
