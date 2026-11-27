@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import difflib
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -45,6 +46,13 @@ MAX_RULES = 8
 INSTALL_FAIL_CODES = (32, 33, 34, 124)
 RUNS_DIR = Path(__file__).resolve().parents[1] / "runs"
 LAST_RUN = {"id": None}
+
+
+def work_dir(run_id):
+    """Where a run unpacks and tests the package. NECRO_WORK_ROOT moves these
+    bulky, disposable trees out of the repo (batch runs: OneDrive sync locks)."""
+    root = os.environ.get("NECRO_WORK_ROOT")
+    return Path(root) / run_id if root else RUNS_DIR / run_id / "work"
 
 
 def counts_of(out):
@@ -287,7 +295,7 @@ def _revive_inner(package, log=None):
     sandbox.ensure_base_image()
     run_id = make_run_id(package)
     LAST_RUN["id"] = run_id
-    work = RUNS_DIR / run_id / "work"
+    work = work_dir(run_id)
     work.mkdir(parents=True, exist_ok=True)
     log(f"[{run_id}] extracting sdist ...")
     cname = "necro-setup-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40]

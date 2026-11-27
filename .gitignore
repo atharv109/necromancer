@@ -12,3 +12,7 @@ probe/probe-run.stdout.txt
 .claude/
 runs/**/work/
 runs/**/logs/
+
+# funnel: bulky state (the pool is committed gzipped)
+probe/funnel/pool.jsonl
+probe/funnel/*.log
