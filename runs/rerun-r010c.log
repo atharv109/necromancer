@@ -1,0 +1,26 @@
+2026-11-27-063156-connexion-plus: FAILED - rule MR-2026-006-pep594-modules matched but changed nothing: ModuleNotFoundError: No module named 'cgi'
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+done connexion-plus 01:32:08
+2026-11-27-063156-street-address: REVIVED - all 1 original tests pass on Python 3.13 (test files checksum-verified unchanged)
+rules applied: 1; before {'passed': 0, 'failed': 0, 'errors': 1} -> after {'passed': 1, 'failed': 0, 'errors': 0}
+done street-address 01:32:25
+2026-11-27-063209-polyglot: FAILED - rule MR-2026-010-missing-dependency matched but changed nothing: E   ModuleNotFoundError: No module named 'six'
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 1} -> after {'passed': 0, 'failed': 0, 'errors': 1}
+done polyglot 01:32:39
+2026-11-27-063240-money: BLOCKED - the break is inside a test file (src/money/tests/mixins.py); migration policy forbids editing tests
+rules applied: 1; before {'passed': 0, 'failed': 0, 'errors': 7} -> after {'passed': 0, 'failed': 0, 'errors': 2}
+done money 01:33:56
+2026-11-27-063226-pytoshop: FAILED - no matching rule for remaining error: raise ValueError(
+rules applied: 1; before {'passed': 0, 'failed': 0, 'errors': 9} -> after {'passed': 56, 'failed': 71, 'errors': 0}
+done pytoshop 01:34:40
+2026-11-27-063358-captcha-solver: BLOCKED - the break is inside a test file (test/test_solver.py); migration policy forbids editing tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 3} -> after {'passed': 0, 'failed': 0, 'errors': 3}
+done captcha-solver 01:34:43
+2026-11-27-063156-talon: FAILED - no matching rule for remaining error: E   ImportError: cannot import name 'joblib' from 'sklearn.externals' (/tmp/.local/lib/python3.13/site-packages/sklearn/
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 9} -> after {'passed': 0, 'failed': 0, 'errors': 9}
+done talon 01:34:47
+2026-11-27-063156-htmlmin: FAILED - verified-source attempt failed: no commit matching the sdist (exit 43): he filter argument to control this behavior.
+<stdin>:77: DeprecationWa | no tagged source with tests
+rules applied: 1; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+done htmlmin 01:34:50
+ALL DONE 01:34:50
