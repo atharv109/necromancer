@@ -1,0 +1,31 @@
+2026-11-27-055035-akamai-edgeauth: BLOCKED - the break is inside a test file (test/test_edgeauth.py); migration policy forbids editing tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 1} -> after {'passed': 0, 'failed': 0, 'errors': 1}
+done akamai-edgeauth 00:50:54
+2026-11-27-055034-captcha-solver: BLOCKED - the break is inside a test file (test/test_solver.py); migration policy forbids editing tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 3} -> after {'passed': 0, 'failed': 0, 'errors': 3}
+done captcha-solver 00:50:58
+2026-11-27-055035-street-address: BLOCKED - the break is inside a test file (streetaddress/streetaddress.py); migration policy forbids editing tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 1} -> after {'passed': 0, 'failed': 0, 'errors': 1}
+done street-address 00:51:00
+2026-11-27-055055-htmlmin: FAILED - rule MR-2026-006-pep594-modules matched but changed nothing: ModuleNotFoundError: No module named 'cgi'
+rules applied: 1; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+done htmlmin 00:51:03
+2026-11-27-055058-connexion-plus: FAILED - rule MR-2026-006-pep594-modules matched but changed nothing: ModuleNotFoundError: No module named 'cgi'
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+done connexion-plus 00:51:07
+2026-11-27-055107-polyglot: FAILED - rule MR-2026-010-missing-dependency matched but changed nothing: E   ModuleNotFoundError: No module named 'six'
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 1} -> after {'passed': 0, 'failed': 0, 'errors': 1}
+done polyglot 00:51:26
+2026-11-27-055100-money: BLOCKED - the break is inside a test file (src/money/tests/mixins.py); migration policy forbids editing tests
+rules applied: 1; before {'passed': 0, 'failed': 0, 'errors': 7} -> after {'passed': 0, 'failed': 0, 'errors': 5}
+done money 00:51:31
+2026-11-27-055104-ezodf: REVIVED - all 730 original tests pass on Python 3.13 (test files checksum-verified unchanged)
+rules applied: 1; before {'passed': 0, 'failed': 0, 'errors': 34} -> after {'passed': 730, 'failed': 0, 'errors': 0}
+done ezodf 00:51:47
+2026-11-27-055127-pytoshop: FAILED - rule MR-2026-010-missing-dependency matched but changed nothing: E   ModuleNotFoundError: No module named 'six'
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 9} -> after {'passed': 0, 'failed': 0, 'errors': 9}
+done pytoshop 00:51:56
+2026-11-27-055034-talon: BLOCKED - the break is inside a test file (tests/__init__.py); migration policy forbids editing tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 9} -> after {'passed': 0, 'failed': 0, 'errors': 9}
+done talon 00:52:16
+ALL DONE 00:52:16
