@@ -70,15 +70,18 @@ class Gate:
                 self.level = max(FLOOR, min(self.level, started_at - 1))
                 self.state.write_text(str(self.level), encoding="utf-8")
             changed = stop or self.level != before
-            line = "%s started_at=%d -> %s: %s" % (
+            summary = "%s started_at=%d -> %s" % (
                 time.strftime("%H:%M:%S"), started_at,
-                "STOP" if stop else "level %d" % self.level, " ".join(why.split())[:300])
+                "STOP" if stop else "level %d" % self.level)
+            # `why` can quote container output, which package code controls: it
+            # goes to the local log only, never into a message to an agent.
+            line = "%s: %s" % (summary, " ".join(why.split())[:300])
             with self.log.open("a", encoding="utf-8") as fh:
                 fh.write(line + "\n")
             print("INFRA " + line, flush=True)
             self.cv.notify_all()
         if changed:
-            self.notify("funnel guard %s" % line)
+            self.notify("funnel guard %s (details: %s)" % (summary, self.log))
 
 
 class OomWatcher:
