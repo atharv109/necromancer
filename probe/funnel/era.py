@@ -232,6 +232,9 @@ def run_one(mode, pool_row, test_row, gate, oom, level):
             row.update(counts, collected=total, runner=run_meta(out)["runner"],
                        worked=bool(total and counts["passed"] / total >= 0.80))
             row.setdefault("first_error", first_error_of(out)[:300])
+            if install_ok and not total:
+                # keep the evidence: "no tests" can also be a crashed runner
+                row["output_tail"] = [ln[:200] for ln in out.splitlines() if ln.strip()][-15:]
             if code == 124:
                 row["first_error"] = "timeout"
         else:
