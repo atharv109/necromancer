@@ -258,6 +258,21 @@ read their requirements from a file are revived instead of refused.
    computed at runtime or assembled from variables) OR the named file does not exist
    in the source tree THEN THE Rule SHALL take the Refuse_Path, make no change, AND
    report that no file was changed.
+4. WHEN `install_requires` is assigned a bare variable name (for example
+   `install_requires=requirements`) THEN THE Rule SHALL follow that variable to its
+   module-level assignment in `setup.py` and:
+   1. IF the variable's assignment is an inline `[ ... ]` list literal THEN THE Rule
+      SHALL append the mapped distribution to THAT list literal (deduped by name,
+      preserving every other line) AND report `setup.py` as changed.
+   2. IF the variable's value is computed (possibly through one further variable hop,
+      for example `requirements = filter(..., packages)` where `packages` reads a
+      requirements file) from a Requirements_File named by a LITERAL filename that
+      exists in the source tree THEN THE Rule SHALL append the mapped distribution to
+      that Requirements_File (deduped, one per line) AND report that file as changed.
+   3. OTHERWISE (the variable resolves to neither a locatable list literal nor a
+      reachable literal Requirements_File) THE Rule SHALL take the Refuse_Path, make
+      no change, AND report that no file was changed. The variable chase is bounded
+      and reads metadata statically; it never executes package code.
 ### Requirement 10: setup() with no install_requires gets one added
 **User Story:** As a maintainer, I want a `setup.py` that calls `setup(...)` without
 an `install_requires` to gain one carrying the mapped distribution, so that a source
@@ -292,3 +307,18 @@ to a blocked verdict.
    `test_file`, as already defined in the contract.
 4. IF r010 does not claim the test-file error THEN THE Runner SHALL fall through to
    the test modernizer exactly as today.
+5. WHEN, after installing a Test_Dependency and reruning the suite, the first
+   unresolved error is STILL a test-file `ModuleNotFoundError` whose top-level is a
+   mapped module THEN THE Runner SHALL install the next mapped distribution into the
+   test environment and rerun again, repeating until the suite passes, the error is
+   no longer a mapped test-file import, or no new distribution is requested. Each
+   installed distribution emits its own `test_dependency` event. (This revives a
+   package missing several undeclared test-only dependencies, e.g. `pynose` then
+   `mock`.)
+6. WHEN, after installing a Test_Dependency and reruning the suite, the first
+   unresolved error has moved OUT of the test files into PACKAGE SOURCE (the error's
+   owning file is not a test file) THEN THE Runner SHALL return to the normal rule
+   loop so a source rule (such as r010's `install_requires` path) can clear it,
+   rather than running the test modernizer or emitting a blocked verdict. The error
+   is recorded as a `rule_applied` when a source rule changes a file, exactly as a
+   first-iteration source error would be.

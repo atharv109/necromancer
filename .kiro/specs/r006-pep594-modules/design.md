@@ -103,8 +103,26 @@ on modules it has no mapping for and keeps ordering with r001 unambiguous.
 
      A file may use either form; both are recognized, and a file is rewritten if
      either applies.
+
+     *Dead `import cgi` removal* (Req 2.7/2.8): after the call-site rewrite, if a
+     bare `import cgi` statement is present and the `cgi` name no longer appears
+     anywhere in the file once that import line is removed (no surviving
+     `cgi.<attr>` access, no bare `cgi` reference), the `import cgi` line is
+     removed. The check is: drop the import line, then test the remaining text
+     with a word-bounded `\bcgi\b` — if it does not match, the import was dead and
+     stays removed; if it matches, the module is still used, the import is kept,
+     and the module falls to the backport path. This covers both a file whose only
+     `cgi.<attr>` use was `cgi.escape(...)` (now rewritten to `html.escape`) and a
+     file that imports `cgi` but never references it (a dead import, e.g. htmlmin
+     `main.py` line 28). Only the bare single-module `import cgi` form is removed;
+     an aliased (`import cgi as c`) or multi-module import is left for the refuse
+     path.
    - **Backport entry** — do not touch this source module; the change happens in
-     build metadata only (see "Backport path" below, Req 3.4).
+     build metadata only (see "Backport path" below, Req 3.4). Because the dead
+     `import cgi` removal above runs first and writes the source file, the backport
+     path's "does the package still import this module?" check sees no `import
+     cgi`/`from cgi` and correctly adds no backport for a file whose cgi use was
+     entirely `cgi.escape`.
 5. If the resulting text differs from the original, write it back through the
    guarded `src_dir.write(rel, content)` and record `rel` in the changed list;
    otherwise report the file as unchanged (Req 5.2).

@@ -69,6 +69,15 @@ unambiguously.
         keep the `escape` name bound so existing `escape(...)` call sites resolve
         unchanged; default the wrapper's `quote` to `False` to match `cgi.escape`
         and forward a passed `quote` value through to `_html_escape`.
+    - *Dead `import cgi` removal:* after rewriting the `cgi.escape(...)` calls,
+      remove a bare `import cgi` line when the `cgi` name no longer appears
+      anywhere in the file (drop the import line, then test the remainder with a
+      word-bounded `\bcgi\b`). This covers a file whose only `cgi.<attr>` use was
+      `cgi.escape(...)` and a file that imports `cgi` but never references it (a
+      dead import). When any `cgi` reference the rule cannot rewrite survives
+      (e.g. `cgi.parse_qs`), keep the import so the module falls to the backport
+      path. Only the bare single-module `import cgi` is removed; an aliased or
+      multi-module import is left for the refuse path.
     - The import form is a source rewrite, not an `install_requires` addition,
       because setup.py often imports the package at build time: the
       `from cgi import escape` must resolve before any declared requirement is
@@ -76,7 +85,7 @@ unambiguously.
     - When the transformed text differs from the text read, write it back through
       `src_dir.write(rel, content)` and record `rel` in the changed-files list;
       when identical, do not write and leave the file byte-for-byte unchanged.
-    - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 5.1, 5.2, 6.1_
+    - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 5.1, 5.2, 6.1_
 
   - [x] 1.4 Implement the backport path (metadata-only)
     - For a `Backport_Requirement` entry, change ONLY build metadata — locate the
@@ -148,7 +157,12 @@ unambiguously.
       shim defaults `quote` to `False` and forwards a passed `quote` value through
       to `_html_escape`.
     - Assert `apply` returns the file's relpath in the changed list for each form.
-    - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
+    - *Dead `import cgi` removal:* given `import cgi` + `cgi.escape(s)`, assert the
+      call is rewritten and `import cgi` is removed with no backport added; given a
+      bare `import cgi` with no cgi use at all, assert the dead import is removed;
+      given `import cgi` + `cgi.escape(s)` + `cgi.parse_qs(env)`, assert the escape
+      call is rewritten, `import cgi` is kept, and the backport is added.
+    - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8_
 
 - [ ] 6. Cover the backport path
   - [~] 6.1 Test backport added to build metadata and source left unchanged

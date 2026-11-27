@@ -497,68 +497,122 @@ def _revive_inner(package, log=None):
             # error does the modernizer run exactly as before (the else path).
             ctx["first_error"] = first_error
             ctx["owner_file"] = owner
-            test_rule = first_matching_rule(first_error, owner)
-            if (test_rule is not None
-                    and test_rule.RULE_ID == "MR-2026-010-missing-dependency"):
+            # r010 test-dependency loop. A single run may be missing SEVERAL
+            # undeclared test-only dependencies (e.g. talon needs `pynose` then
+            # `mock`): each install surfaces the next missing import at collection
+            # time. Keep installing mapped distributions while the first error
+            # still lives in a TEST file and r010 claims it, reruning the suite
+            # after each install. The loop stops when the suite passes (revived),
+            # when r010 no longer claims the error, when no new dependency was
+            # requested, or when an install fails. `installed_dists` accumulates
+            # the ones installed this branch for the revived reason text.
+            installed_dists: list[str] = []
+            td_counts = None
+            td_install_fail = False
+            td_outcome = None  # "revived" | "no-claim" | "no-progress" | "install-fail"
+            while True:
+                # Only a TEST-file missing-module error is a test-env install.
+                # Once the error has moved into package source (fix 3), stop the
+                # loop WITHOUT applying a rule here, so r010's SOURCE path runs in
+                # the main rule loop (and is recorded as a rule_applied) rather
+                # than being silently consumed as a would-be test dependency.
+                if not (owner and is_test_path(owner.replace("\\", "/"))):
+                    td_outcome = "no-claim"
+                    break
+                td_rule = first_matching_rule(first_error, owner)
+                if (td_rule is None
+                        or td_rule.RULE_ID != "MR-2026-010-missing-dependency"):
+                    td_outcome = "no-claim"
+                    break
                 module = _missing_module_top_level(first_error)
-                dist = test_rule.MODULE_TO_DIST.get(module) if module else None
+                dist = td_rule.MODULE_TO_DIST.get(module) if module else None
+                ctx["first_error"] = first_error
+                ctx["owner_file"] = owner
                 deps_before = len(ctx.get("test_dependencies") or [])
                 try:
-                    test_rule.apply(tree, ctx)
+                    td_rule.apply(tree, ctx)
                 except Exception as exc:
                     verdict = w.write(
                         "verdict", status="failed",
-                        reason=(f"rule {test_rule.RULE_ID} raised on a test-file "
+                        reason=(f"rule {td_rule.RULE_ID} raised on a test-file "
                                 f"import: {exc}")[:290],
                         before=baseline, after=prev)
                     break
                 requested = len(ctx.get("test_dependencies") or []) > deps_before
-                if requested and module and dist:
-                    # TEST ENVIRONMENT ONLY: the drained distribution is installed
-                    # into the throwaway test container; no package file is edited.
-                    w.write("test_dependency", module=module, distribution=dist,
-                            rule_id=test_rule.RULE_ID, test_file=owner)
-                    log(f"[{run_id}] r010 test-env dependency {module} -> {dist} "
-                        f"(test file {owner}); rerunning suite")
-                    t0 = time.monotonic()
-                    code, out = sandbox.run_tests(
-                        work,
-                        "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-td",
-                        test_dependencies=drain_test_dependencies())
-                    dur = round(time.monotonic() - t0, 2)
-                    (work / "test_dependency.log").write_text(
-                        out, encoding="utf-8", errors="replace")
-                    counts = counts_of(out)
-                    install_fail = code in INSTALL_FAIL_CODES
-                    w.write("tests_run", collected=sum(counts.values()),
-                            passed=counts["passed"], failed=counts["failed"],
-                            errors=counts["errors"], duration_s=dur,
-                            output_tail=output_tail(out), **run_meta(out))
-                    # The test file must be byte-for-byte unchanged (r010 wrote
-                    # no file); confirm before any revived verdict, exactly as
-                    # the main rule loop does after a source edit.
-                    verify_checksums(tree, snapshot)
-                    td_pass = (counts["failed"] == 0 and counts["errors"] == 0
-                               and counts["passed"] > 0 and not install_fail)
-                    if td_pass:
-                        log(f"[{run_id}] test-env dependency satisfied -> revived {counts}")
-                        verdict = w.write(
-                            "verdict", status="revived",
-                            reason=(f"all {counts['passed']} original tests pass on "
-                                    f"Python 3.13 after installing the undeclared "
-                                    f"test-only dependency {dist} (import {module}) "
-                                    f"into the test environment; no package file or "
-                                    f"test file was edited (test files "
-                                    f"checksum-verified unchanged)"),
-                            before=baseline, after=counts)
-                        break
-                    # The test-env install did not clear the suite: fall through
-                    # to the modernizer with the updated error, mirroring the
-                    # modernize-accepted-but-still-failing fall-through below.
-                    log(f"[{run_id}] test-env dependency installed but suite still "
-                        f"failing {counts} -> try test modernizer")
-                    first_error = first_error_of(out)
-                    owner = owner_file_of(out, first_error)
+                # Already installed and the import still fails: reinstalling the
+                # same distribution cannot help, so stop instead of looping.
+                if not (requested and module and dist) or dist in installed_dists:
+                    td_outcome = "no-progress"
+                    break
+                # TEST ENVIRONMENT ONLY: the drained distribution is installed
+                # into the throwaway test container; no package file is edited.
+                installed_dists.append(dist)
+                w.write("test_dependency", module=module, distribution=dist,
+                        rule_id=td_rule.RULE_ID, test_file=owner)
+                log(f"[{run_id}] r010 test-env dependency {module} -> {dist} "
+                    f"(test file {owner}); rerunning suite")
+                t0 = time.monotonic()
+                code, out = sandbox.run_tests(
+                    work,
+                    "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40]
+                    + f"-td{len(installed_dists)}",
+                    test_dependencies=drain_test_dependencies())
+                dur = round(time.monotonic() - t0, 2)
+                (work / f"test_dependency{len(installed_dists)}.log").write_text(
+                    out, encoding="utf-8", errors="replace")
+                td_counts = counts_of(out)
+                td_install_fail = code in INSTALL_FAIL_CODES
+                w.write("tests_run", collected=sum(td_counts.values()),
+                        passed=td_counts["passed"], failed=td_counts["failed"],
+                        errors=td_counts["errors"], duration_s=dur,
+                        output_tail=output_tail(out), **run_meta(out))
+                # The test file must be byte-for-byte unchanged (r010 wrote no
+                # file); confirm before any revived verdict, exactly as the main
+                # rule loop does after a source edit.
+                verify_checksums(tree, snapshot)
+                if td_install_fail:
+                    td_outcome = "install-fail"
+                    break
+                td_pass = (td_counts["failed"] == 0 and td_counts["errors"] == 0
+                           and td_counts["passed"] > 0)
+                if td_pass:
+                    td_outcome = "revived"
+                    break
+                # Suite still failing: recompute the first error. If it is a
+                # different test-file missing dependency r010 can map, the loop
+                # installs that one next (the talon pynose->mock case).
+                first_error = first_error_of(out)
+                owner = owner_file_of(out, first_error)
+            if verdict is not None:
+                # The loop wrote a failed verdict (rule raised); stop the run.
+                break
+            if td_outcome == "revived":
+                log(f"[{run_id}] test-env dependencies satisfied -> revived {td_counts}")
+                dists_text = ", ".join(installed_dists)
+                verdict = w.write(
+                    "verdict", status="revived",
+                    reason=(f"all {td_counts['passed']} original tests pass on "
+                            f"Python 3.13 after installing the undeclared test-only "
+                            f"dependenc{'y' if len(installed_dists) == 1 else 'ies'} "
+                            f"{dists_text} into the test environment; no package file "
+                            f"or test file was edited (test files checksum-verified "
+                            f"unchanged)"),
+                    before=baseline, after=td_counts)
+                break
+            # Fix 3: after the test-dependency install(s), the first unresolved
+            # error may have moved OUT of the test files into PACKAGE SOURCE
+            # (e.g. street-address: installing a test dep uncovers `six` missing
+            # in streetaddress/streetaddress.py). A source-owned error is not a
+            # Blocked_By_Test case -- a source rule (r010's install_requires path)
+            # can clear it -- so hand control back to the normal rule loop rather
+            # than running the modernizer or emitting blocked. `continue` restarts
+            # the outer while with the refreshed first_error/owner; the rule-not-
+            # firing guards below still apply if nothing matches.
+            if (installed_dists and first_error and owner
+                    and not is_test_path(owner.replace("\\", "/"))):
+                log(f"[{run_id}] test-env dependency install uncovered a "
+                    f"package-source error in {owner} -> back to the rule loop")
+                continue
             result = modernize.try_modernize(tree, ctx)
             write_modernize_diff(
                 RUNS_DIR / run_id,

@@ -1,0 +1,59 @@
+--- a/src-py2/money/tests/mixins.py
++++ b/src-py2/money/tests/mixins.py
+@@ -67,7 +67,7 @@
+     
+     def test_hashable(self):
+         money = self.MoneyClass('2.22', 'XXX')
+-        self.assertTrue(isinstance(money, collections.Hashable))
++        self.assertTrue(isinstance(money, collections.abc.Hashable))
+     
+     def test_hash_eq(self):
+         money = self.MoneyClass('2.22', 'XXX')
+@@ -96,25 +96,25 @@
+         self.money = self.MoneyClass('-1234.567', 'USD')
+     
+     def test_custom_format_padding(self):
+-        self.assertEqual(self.money.format('en_US', u'¤000000.00'), u'-$001234.57')
++        self.assertEqual(self.money.format('en_US', '¤000000.00'), '-$001234.57')
+     
+     def test_custom_format_custom_negative(self):
+-        self.assertEqual(self.money.format('en_US', u'¤#,##0.00;<¤#,##0.00>'), u'<$1,234.57>')
++        self.assertEqual(self.money.format('en_US', '¤#,##0.00;<¤#,##0.00>'), '<$1,234.57>')
+     
+     def test_custom_format_grouping(self):
+-        self.assertEqual(self.money.format('en_US', u'¤#,##0.00'), u'-$1,234.57')
+-        self.assertEqual(self.money.format('de_DE', u'#,##0.00 ¤'), u'-1.234,57 $')
+-        self.assertEqual(self.money.format('en_US', u'¤0.00'), u'-$1234.57')
+-        self.assertEqual(self.money.format('de_DE', u'0.00 ¤'), u'-1234,57 $')
++        self.assertEqual(self.money.format('en_US', '¤#,##0.00'), '-$1,234.57')
++        self.assertEqual(self.money.format('de_DE', '#,##0.00 ¤'), '-1.234,57 $')
++        self.assertEqual(self.money.format('en_US', '¤0.00'), '-$1234.57')
++        self.assertEqual(self.money.format('de_DE', '0.00 ¤'), '-1234,57 $')
+     
+     def test_custom_format_decimals(self):
+-        self.assertEqual(self.money.format('en_US', u'¤0.000', currency_digits=False), u'-$1234.567')
+-        self.assertEqual(self.money.format('en_US', u'¤0', currency_digits=False), u'-$1235')
++        self.assertEqual(self.money.format('en_US', '¤0.000', currency_digits=False), '-$1234.567')
++        self.assertEqual(self.money.format('en_US', '¤0', currency_digits=False), '-$1235')
+     
+     def test_auto_format_locales(self):
+-        self.assertEqual(self.money.format('en_US'), u'-$1,234.57')
+-        self.assertEqual(self.money.format('de_DE'), u'-1.234,57\xa0$')
+-        self.assertEqual(self.money.format('es_CO'), u'-US$\xa01.234,57')
++        self.assertEqual(self.money.format('en_US'), '-$1,234.57')
++        self.assertEqual(self.money.format('de_DE'), '-1.234,57\xa0$')
++        self.assertEqual(self.money.format('es_CO'), '-US$\xa01.234,57')
+     
+     def test_auto_format_locales_alias(self):
+         self.assertEqual(self.money.format('en'), self.money.format('en_US'))
+--- a/src/money/tests/mixins.py
++++ b/src/money/tests/mixins.py
+@@ -66,7 +66,7 @@
+     
+     def test_hashable(self):
+         money = self.MoneyClass('2.22', 'XXX')
+-        self.assertTrue(isinstance(money, collections.Hashable))
++        self.assertTrue(isinstance(money, collections.abc.Hashable))
+     
+     def test_hash_eq(self):
+         money = self.MoneyClass('2.22', 'XXX')

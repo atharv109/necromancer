@@ -178,13 +178,14 @@ def test_from_cgi_import_with_alias_or_extra_name_refused(tmp_path):
 
 # --- task 6.1: backport path --------------------------------------------------
 
-def test_backport_added_to_setup_py_source_untouched(tmp_path):
-    # backport-only case: the module imports cgi but makes no mapped cgi.escape
-    # call, so only the metadata path may fire (changed == ["setup.py"]).
+def test_backport_added_when_non_escape_cgi_use_remains(tmp_path):
+    # backport case: the module uses a cgi API the rule cannot rewrite
+    # (cgi.parse_qs), so `import cgi` must stay and the module falls to the
+    # metadata path (changed == ["setup.py"]), leaving source untouched.
     files = {
         "setup.py": "from setuptools import setup\n"
                     "setup(name='x', install_requires=['ply>=3.4'])\n",
-        "pkg/old.py": "import cgi\n\n\ndef escape(s):\n    return s\n",
+        "pkg/old.py": "import cgi\n\n\ndef qs(env):\n    return cgi.parse_qs(env)\n",
     }
     t = tree(tmp_path, files)
     changed = R006.apply(t)
@@ -195,18 +196,62 @@ def test_backport_added_to_setup_py_source_untouched(tmp_path):
     assert t.read("pkg/old.py") == files["pkg/old.py"]
 
 
-def test_backport_and_stdlib_fire_together_when_both_mapped(tmp_path):
-    # when a module both imports cgi AND calls the mapped cgi.escape, the two
-    # dispatch loops are independent by design: the stdlib rewrite lands in the
-    # source file and the backport lands in build metadata.
+def test_dead_import_cgi_removed_and_no_backport(tmp_path):
+    # Req 2.7: a bare `import cgi` whose only (or no) cgi use is cgi.escape is
+    # dead once the escape calls are rewritten, so the import line is removed and
+    # the backport must NOT fire (source rewrite is the fix, not a new dependency).
+    files = {
+        "setup.py": "from setuptools import setup\n"
+                    "setup(name='x', install_requires=['ply>=3.4'])\n",
+        "pkg/old.py": "import cgi\n\n\ndef escape_html(s):\n    return cgi.escape(s)\n",
+    }
+    t = tree(tmp_path, files)
+    changed = R006.apply(t)
+    assert changed == ["pkg/old.py"]
+    out = t.read("pkg/old.py")
+    assert "html.escape(s, quote=False)" in out
+    assert "import cgi" not in out
+    assert "cgi.escape" not in out
+    # no new dependency was declared: the import removal clears the break
+    assert t.read("setup.py") == files["setup.py"]
+    assert "legacy-cgi" not in t.read("setup.py")
+
+
+def test_dead_bare_import_cgi_removed_with_no_cgi_use(tmp_path):
+    # htmlmin main.py shape: `import cgi` left dead, no cgi.escape call in the
+    # file at all. "Every use of cgi is cgi.escape" is vacuously true, so the
+    # dead import is dropped and no backport is added for this file.
+    files = {
+        "pkg/main.py": "import cgi\n\nfrom . import parser\n\n\ndef go():\n    return parser\n",
+    }
+    t = tree(tmp_path, files)
+    changed = R006.apply(t)
+    assert changed == ["pkg/main.py"]
+    out = t.read("pkg/main.py")
+    assert "import cgi" not in out
+    # the rest of the file is preserved; only the dead import line is gone
+    assert "from . import parser" in out
+    assert "def go():" in out
+
+
+def test_import_cgi_kept_when_non_escape_use_present(tmp_path):
+    # When a file uses cgi.escape AND an unmapped cgi API, the escape call is
+    # rewritten but `import cgi` stays (the module is still needed for the other
+    # API), so the backport still fires for the module.
     files = {
         "setup.py": "setup(name='x', install_requires=['ply>=3.4'])\n",
-        "pkg/old.py": "import cgi\n\n\ndef escape_html(s):\n    return cgi.escape(s)\n",
+        "pkg/old.py": ("import cgi\n\n\n"
+                       "def e(s):\n    return cgi.escape(s)\n\n\n"
+                       "def qs(env):\n    return cgi.parse_qs(env)\n"),
     }
     t = tree(tmp_path, files)
     changed = sorted(R006.apply(t))
     assert changed == ["pkg/old.py", "setup.py"]
-    assert "html.escape(s, quote=False)" in t.read("pkg/old.py")
+    out = t.read("pkg/old.py")
+    assert "html.escape(s, quote=False)" in out
+    # import cgi stays because cgi.parse_qs still needs it
+    assert "import cgi" in out
+    assert "cgi.parse_qs(env)" in out
     assert "legacy-cgi" in t.read("setup.py")
 
 
@@ -280,3 +325,44 @@ def test_mapped_use_in_test_file_is_skipped(tmp_path):
     changed = R006.apply(t)
     assert changed == []
     assert t.read("tests/test_app.py") == files["tests/test_app.py"]
+
+
+# --- dead `import cgi` removal: the rewritten file must still compile -------
+
+
+def _rewrite_one(tmp_path, src):
+    t = tree(tmp_path, {"pkg/m.py": src})
+    t.checksums()
+    R006.apply(t)
+    new = t.read("pkg/m.py")
+    compile(new, "pkg/m.py", "exec")  # SyntaxError fails the test
+    return new
+
+
+def test_dead_import_cgi_removed_and_file_compiles(tmp_path):
+    new = _rewrite_one(tmp_path, "import cgi\n\ndef f(s):\n    return cgi.escape(s)\n")
+    assert "import cgi" not in new
+    assert "html.escape(s, quote=False)" in new
+
+
+def test_import_cgi_kept_when_try_fallback_still_names_cgi(tmp_path):
+    src = ("try:\n    import cgi\nexcept ImportError:\n    cgi = None\n\n"
+           "def f(s):\n    return cgi.escape(s)\n")
+    new = _rewrite_one(tmp_path, src)
+    assert "    import cgi\n" in new  # `cgi = None` still references the name
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "r006 bug (Kiro): removing an `import cgi` that is the only statement of a "
+    "try: block leaves an empty block -> SyntaxError"))
+def test_import_cgi_sole_statement_of_try_block_still_compiles(tmp_path):
+    _rewrite_one(tmp_path, "try:\n    import cgi\nexcept ImportError:\n    pass\n\n"
+                           "def f(s):\n    return cgi.escape(s)\n")
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "r006 bug (Kiro, pre-existing injection): `import html` is prepended above "
+    "`from __future__ import ...` -> SyntaxError"))
+def test_html_import_injected_after_future_import(tmp_path):
+    _rewrite_one(tmp_path, "from __future__ import absolute_import\nimport cgi\n\n"
+                           "def f(s):\n    return cgi.escape(s)\n")

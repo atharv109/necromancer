@@ -28,6 +28,15 @@ two source forms, both supported:
   reproduces `cgi.escape`'s `quote=False` default while keeping the `escape` name
   the source already imports.
 
+A bare `import cgi` statement is itself a build-time break on Python 3.13 even
+after its `cgi.escape(...)` calls have been rewritten, because the `cgi` module
+is gone. When every use of `cgi` in a file is `cgi.escape(...)` — including the
+degenerate case of a file that imports `cgi` but never references it (a dead
+import) — the rule removes the now-dead `import cgi` line after rewriting the
+escape calls, so no backport is needed for that file. When any other `cgi`
+reference remains (for example `cgi.parse_qs`), the import is kept and the module
+falls to the backport path.
+
 Where no stdlib replacement exists, the rule adds the maintained PyPI backport to
 the package's install requirements as a metadata-only change (for example
 `legacy-cgi` for `cgi`, `standard-imghdr` for `imghdr`). When neither a known
@@ -112,6 +121,16 @@ requirement is installed.
    default, SHALL forward the caller's `quote` value through to `_html_escape`,
    AND SHALL keep the `escape` name bound at module scope so existing references
    to `escape` continue to resolve without further rewriting.
+7. WHEN a non-test source file contains a bare `import cgi` statement AND every
+   remaining reference to the `cgi` name in that file (after the `cgi.escape(...)`
+   call-site rewrite) is nothing — that is, no `cgi.<attr>` access and no bare
+   `cgi` reference survive — THEN THE Rule SHALL remove the `import cgi` line AND
+   SHALL NOT add the `cgi` backport for that file. This covers a file whose only
+   `cgi.<attr>` use was `cgi.escape(...)` and a file that imports `cgi` but never
+   references it (a dead import).
+8. IF a non-test source file retains any `cgi` reference the rule cannot rewrite
+   (for example `cgi.parse_qs` or a bare `cgi` name) THEN THE Rule SHALL leave the
+   `import cgi` line in place AND the module SHALL fall to the backport path.
 
 ### Requirement 3: Otherwise add the maintained backport to build metadata
 

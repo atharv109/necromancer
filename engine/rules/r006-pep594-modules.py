@@ -133,6 +133,19 @@ _ESCAPE_SHIM = (
     "    return _html_escape(s, quote=quote)"
 )
 
+# A `import cgi` statement on its own line (plain, no alias and no second
+# imported module). Only this bare single-module form is removed when every
+# `cgi.` attribute use in the file is `cgi.escape`; an aliased or multi-module
+# import is left for the refuse path (Req 2.7).
+_IMPORT_CGI_RE = re.compile(r"^[ \t]*import[ \t]+cgi[ \t]*(?:#.*)?$", re.M)
+
+# Any reference to the `cgi` name as a whole word (attribute access `cgi.x`, a
+# bare `cgi` reference, etc.), used to decide whether `import cgi` has become
+# dead. After the import line itself is removed, if this still matches anywhere
+# the module is still referenced, so the import must be kept. The word boundary
+# keeps it from matching `cgitb`, `recgi`, and similar.
+_CGI_NAME_RE = re.compile(r"\bcgi\b")
+
 
 def _rewrite_stdlib(text, entry):
     """Apply a Stdlib_Replacement entry to one file's text.
@@ -148,6 +161,14 @@ def _rewrite_stdlib(text, entry):
       replaced by the Escape_Shim, which supplies its own `from html import escape
       as _html_escape` import and a wrapper that keeps the `escape` name bound and
       defaults `quote` to False.
+    - *Dead `import cgi` removal* (Req 2.7): a bare `import cgi` statement is a
+      build-time break on Python 3.13 even after its `cgi.escape(...)` calls are
+      rewritten, because the module itself is gone. When EVERY `cgi.<attr>` access
+      in the file is `cgi.escape` (including the degenerate case of no `cgi.`
+      access at all, e.g. an `import cgi` left dead), the rewritten file no longer
+      references the `cgi` module, so the now-dead `import cgi` line is removed.
+      If any other `cgi.<attr>` access remains (e.g. `cgi.parse_qs`), the import
+      is kept and the module falls to the backport path instead.
 
     Both forms may apply to the same file and are applied independently. Returns
     the (possibly unchanged) text; callers compare against the original to decide
@@ -168,6 +189,26 @@ def _rewrite_stdlib(text, entry):
     calls_rewritten = after_calls != new
     new = after_calls
 
+    # Dead `import cgi` removal (Req 2.7): decide BEFORE injecting `import html`
+    # so the two never tangle. `import cgi` is dropped only when every remaining
+    # `cgi.<attr>` access is `cgi.escape` -- after the call-site rewrite above
+    # the only accesses left on `cgi.` are shapes the rule could not rewrite
+    # (e.g. `cgi.parse_qs`, or an ambiguous `cgi.escape` call), so if any such
+    # access remains the module is still used and the import must stay (it then
+    # falls to the backport path). The capture of _CGI_ESCAPE_* above has already
+    # turned every rewritable `cgi.escape(...)` into `html.escape(...)`.
+    if _IMPORT_CGI_RE.search(new):
+        without_import = _drop_import_cgi_line(new)
+        # The import is dead only when the `cgi` name no longer appears anywhere
+        # once the import line is gone: no surviving `cgi.<attr>` access (an
+        # unmapped API or an ambiguous `cgi.escape` shape the call-site rewrite
+        # left behind) AND no bare `cgi` reference (e.g. `return cgi`). Every
+        # rewritable `cgi.escape(...)` was already turned into `html.escape`
+        # above, so a `cgi` token surviving here means the module is still used
+        # and the import must stay (the module then falls to the backport path).
+        if not _CGI_NAME_RE.search(without_import):
+            new = without_import
+
     if new == text:
         return text
     # The replacement module import is injected only when a call-site rewrite
@@ -177,6 +218,26 @@ def _rewrite_stdlib(text, entry):
     if calls_rewritten and import_stmt and not _HTML_IMPORT_RE.search(new):
         new = import_stmt + "\n" + new
     return new
+
+
+def _drop_import_cgi_line(text):
+    """Remove the first bare `import cgi` line, including its trailing newline.
+
+    Removes exactly the matched `import cgi` statement (one line) and the line
+    break that follows it, so no blank gap is left where the import was. Every
+    other line is preserved byte-for-byte.
+    """
+    match = _IMPORT_CGI_RE.search(text)
+    if match is None:
+        return text
+    start, end = match.start(), match.end()
+    # Swallow the single newline that terminates the import line, if present,
+    # so removing the import does not leave an empty line behind.
+    if end < len(text) and text[end] == "\n":
+        end += 1
+    elif end + 1 < len(text) and text[end:end + 2] == "\r\n":
+        end += 2
+    return text[:start] + text[end:]
 
 
 # Build_Metadata files, in the order the backport path probes them. Only one
@@ -397,13 +458,15 @@ def apply(src_dir, ctx=None):
             if entry.get("kind") != STDLIB_REPLACEMENT:
                 continue
             # Key "cgi.escape" -> module prefix "cgi"; skip files that never
-            # reference the removed module (Req 5.1). Both source forms are
-            # cheap-screened here: the call-site form shows up as `cgi.` and the
-            # import form as `from cgi` (the import-form rewrite handles the exact
-            # `from cgi import escape` line). A file matching neither is skipped so
-            # unrelated files stay byte-for-byte unchanged.
+            # reference the removed module (Req 5.1). Three source forms are
+            # cheap-screened here: the call-site form shows up as `cgi.`, the
+            # import form as `from cgi`, and a bare dead import as `import cgi`
+            # (removed by _rewrite_stdlib per Req 2.7). A file matching none is
+            # skipped so unrelated files stay byte-for-byte unchanged.
             module = key.split(".", 1)[0]
-            if (module + ".") not in text and ("from " + module) not in text:
+            if ((module + ".") not in text
+                    and ("from " + module) not in text
+                    and ("import " + module) not in text):
                 continue
             # _rewrite_stdlib returns the text unchanged for any call shape it
             # does not recognize, so an ambiguous shape is refused here (Req 4.2).

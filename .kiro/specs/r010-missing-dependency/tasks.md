@@ -258,6 +258,44 @@ remains the final checkpoint.
     and creates nothing. (Covered together with task 7.5's reconciliation of the two
     pre-seeded auto-create tests.)
   - _Requirements: 10.1, 10.2, 10.3, 5.4, 7.1_
+- [x] 14. Follow `install_requires=<variable>` to its assignment
+  - When `install_requires` is assigned a bare variable name (for example
+    `install_requires=requirements`), statically locate that variable's module-level
+    assignment in `setup.py` and dispatch: if the RHS is an inline `[ ... ]` list
+    literal, append the mapped distribution to THAT list literal (deduped, other
+    lines preserved) and report `setup.py` changed; if the RHS is computed (possibly
+    through one further variable hop, e.g. `requirements = filter(..., packages)`
+    where `packages` opens a literal requirements file) from a literal
+    `Requirements_File` that exists, append to that file (deduped, one per line) and
+    report it changed; otherwise refuse with an empty changed list. The chase is
+    bounded to two hops and reads metadata statically; never execute package code.
+  - Try the variable shape before the inline requirements-file scan in `apply`'s
+    computed branch, since the RHS is where the list literal or filename lives.
+  - Add tests in `tests/test_rules.py`: `install_requires=requirements` with
+    `requirements = [...]` (pytoshop) appends to the list literal; with the variable
+    computed from another variable that opens a literal `requirements.txt` (polyglot)
+    appends to that file; an already-present distribution is a no-op; an unresolvable
+    variable refuses.
+  - _Requirements: 9.4, 5.4, 7.1_
+- [x] 15. Install several test dependencies per run, and hand a source error back
+  to the rule loop (runner wiring, owned by this spec)
+  - In `engine/runner.py`, make the test-dependency route a loop: after each
+    test-env install and rerun, recompute the first error; while it is still a
+    test-file missing-module error r010 maps, install the next mapped distribution
+    and rerun again, emitting one `test_dependency` event per install. Stop on a
+    passing suite (revived), when r010 no longer claims the error, when no new
+    distribution is requested, or on an install failure (talon: `pynose` then
+    `mock`).
+  - When the post-install first error's owner is PACKAGE SOURCE (not a test file),
+    return to the normal rule loop (`continue`) rather than running the modernizer or
+    emitting blocked, so a source rule clears it and the runner records a
+    `rule_applied` (street-address: `six` in `streetaddress/streetaddress.py`). Never
+    apply a rule for a non-test owner inside the test-dependency loop.
+  - Add end-to-end tests in `tests/test_runner_flow.py`: a run missing two test-only
+    dependencies installs both and ends revived with two `test_dependency` events; a
+    run whose test-env install uncovers a package-source missing dependency ends
+    revived via a `rule_applied` (not blocked).
+  - _Requirements: 11.5, 11.6_
 ## Notes
 - Tasks contain no `*`-marked sub-tasks because `design.md` has no "Correctness
   Properties" section; the rule is a small, data-driven transformer, so its
@@ -292,7 +330,7 @@ remains the final checkpoint.
     { "id": 8, "tasks": ["6.3"] },
     { "id": 9, "tasks": ["9.1"] },
     { "id": 10, "tasks": ["9.2", "10"] },
-    { "id": 11, "tasks": ["11", "12", "13"] },
+    { "id": 11, "tasks": ["11", "12", "13", "14", "15"] },
     { "id": 12, "tasks": ["9.3", "7.1", "7.2", "7.3", "7.4", "7.5"] },
     { "id": 13, "tasks": ["8"] }
   ]

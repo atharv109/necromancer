@@ -86,6 +86,29 @@ how r010 is reached, and the first of them is a change this spec requires:
    Only if r010 does not claim the test-file error does the modernizer run as
    today (Req 11.4). The modernizer and the test-dependency route are disjoint: a
    missing test-only dependency is an install, not a test rewrite.
+
+   *Several test dependencies in one run (Req 11.5).* The test-dependency route is
+   a loop, not a single install. A run may be missing more than one undeclared
+   test-only dependency — each surfaces only after the previous one is installed
+   and collection advances (talon needs `pynose`, then `mock`). After each install
+   and rerun the runner recomputes the first error: while it is still a test-file
+   missing-module error r010 maps, the runner installs the next mapped distribution
+   and reruns again. Each installed distribution emits its own `test_dependency`
+   event. The loop stops when the suite passes (revived), when r010 no longer
+   claims the error, when no new distribution is requested, or when an install
+   fails. Only the owner of a TEST-file error drives an install; the loop never
+   applies a rule for a non-test owner (that is case 3).
+
+   *Error moves into package source (Req 11.6).* After a test-env install the next
+   unresolved error may no longer live in a test file but in PACKAGE SOURCE — for
+   example installing a test dependency lets collection reach a package module that
+   itself imports an undeclared `six` (street-address:
+   `streetaddress/streetaddress.py`). A source-owned error is not Blocked_By_Test:
+   a source rule can clear it. So when the post-install first error's owner is not a
+   test file, the runner returns to the normal rule loop (case 2) rather than
+   running the modernizer or emitting blocked. r010's source `install_requires`
+   path then adds the distribution and the runner records a `rule_applied`, exactly
+   as a first-iteration source error would.
 2. **Source-owned break.** For a non-test owner the runner proceeds to
    `first_matching_rule` as before, sets `ctx["first_error"]` and
    `ctx["owner_file"]`, and the matched rule runs. On the source path r010 edits
@@ -212,6 +235,25 @@ optional `owner_file` parameter does not change those entries (Req 8.1).
    literal (computed at runtime, assembled from variables), or the named file does
    not exist, the rule refuses (Req 9.3, Req 5.5) — it never executes the code to
    learn the filename.
+4a. **`install_requires=<variable>` (Req 9.4).** When `install_requires` is assigned
+   a bare variable name rather than an inline literal or inline call (for example
+   `install_requires=requirements`), the rule follows the variable to its
+   module-level assignment in `setup.py` via a static locator (`<name> = <RHS>`):
+   - *RHS is a `[ ... ]` list literal* (pytoshop's `requirements = [...]`): append
+     the mapped distribution to THAT list literal with the same formatter the inline
+     `install_requires=[...]` case uses, dedupe by name, write `setup.py`, report it
+     changed.
+   - *RHS is computed* (polyglot's `requirements = filter(..., packages)` where
+     `packages = set(open('requirements.txt').read().splitlines())`): scan the RHS
+     for a literal requirements filename named by an
+     `open`/`read`/`parse_requirements`/`Path` call; when the RHS instead references
+     another bare module-level variable, follow that one hop further (bounded to two
+     hops total so a chain cannot loop). If a literal requirements filename is
+     reachable and the file exists, append there as in case 4; otherwise refuse.
+   - *Neither* a locatable list literal nor a reachable literal requirements file ->
+     refuse (Req 9.4.3). The variable shape is tried before the inline
+     requirements-file scan because the RHS, not the inline expression, is where the
+     list or filename lives. All reads are static; no package code is executed.
 5. **No `install_requires` at all (Req 10).** When `setup.py` contains a
    `setup(...)` call with no `install_requires` keyword argument, the rule inserts a
    new `install_requires=["<dist>"]` keyword argument into that call, leaving every

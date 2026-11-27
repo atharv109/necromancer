@@ -412,6 +412,77 @@ def test_r010_refuses_missing_requirements_file(tmp_path):
     assert t.read("setup.py") == setup  # unchanged
 
 
+# --- r010-missing-dependency (Req 9.4: install_requires=<variable>) ---------
+
+
+def test_r010_variable_assigned_list_literal_appended(tmp_path):
+    # pytoshop shape: install_requires=requirements, where `requirements` is a
+    # module-level list literal. The mapped distribution is appended to THAT list
+    # literal, existing entries preserved, and setup.py is reported as changed.
+    setup = ("from setuptools import setup\n"
+             "requirements = [\n"
+             "    'cython',\n"
+             "]\n"
+             "setup(name='x',\n"
+             "      install_requires=requirements)\n")
+    t = tree(tmp_path, {"setup.py": setup, "pkg/mod.py": "import yaml\n"})
+    ctx = {"first_error": "ModuleNotFoundError: No module named 'yaml'",
+           "owner_file": "pkg/mod.py"}
+    assert R10.apply(t, ctx) == ["setup.py"]
+    new = t.read("setup.py")
+    assert "'cython'" in new  # existing entry preserved
+    assert '"PyYAML"' in new  # mapped value appended into the list literal
+    # the install_requires=requirements wiring is untouched
+    assert "install_requires=requirements" in new
+
+
+def test_r010_variable_list_literal_dedupe_leaves_unchanged(tmp_path):
+    # The variable's list literal already declares the mapped distribution (by
+    # name, ignoring version): no change, byte-for-byte unchanged.
+    setup = ("from setuptools import setup\n"
+             "requirements = ['cython', 'PyYAML>=5']\n"
+             "setup(name='x', install_requires=requirements)\n")
+    t = tree(tmp_path, {"setup.py": setup, "pkg/mod.py": "import yaml\n"})
+    ctx = {"first_error": "ModuleNotFoundError: No module named 'yaml'",
+           "owner_file": "pkg/mod.py"}
+    assert R10.apply(t, ctx) == []
+    assert t.read("setup.py") == setup
+
+
+def test_r010_variable_computed_from_requirements_file(tmp_path):
+    # polyglot shape: install_requires=requirements, where `requirements` is
+    # computed from another variable `packages` that opens a LITERAL
+    # requirements.txt. The chase follows one hop and appends to that file.
+    setup = ("from setuptools import setup\n"
+             "packages = set(open('requirements.txt', 'r').read().splitlines())\n"
+             "requirements = filter(lambda x: 'http' not in x, packages)\n"
+             "setup(name='x',\n"
+             "      install_requires=requirements)\n")
+    reqs = "numpy\nsix\n"
+    t = tree(tmp_path, {"setup.py": setup,
+                        "requirements.txt": reqs,
+                        "pkg/mod.py": "import yaml\n"})
+    ctx = {"first_error": "ModuleNotFoundError: No module named 'yaml'",
+           "owner_file": "pkg/mod.py"}
+    assert R10.apply(t, ctx) == ["requirements.txt"]
+    assert t.read("requirements.txt") == "numpy\nsix\nPyYAML\n"
+    assert t.read("setup.py") == setup  # setup.py untouched
+
+
+def test_r010_variable_unresolvable_refuses(tmp_path):
+    # install_requires=requirements where `requirements` is computed from a
+    # runtime value with no literal requirements filename and no list literal:
+    # the rule refuses, makes no change.
+    setup = ("from setuptools import setup\n"
+             "requirements = get_requirements()\n"
+             "setup(name='x', install_requires=requirements)\n")
+    t = tree(tmp_path, {"setup.py": setup, "pkg/mod.py": "import yaml\n"})
+    ctx = {"first_error": "ModuleNotFoundError: No module named 'yaml'",
+           "owner_file": "pkg/mod.py"}
+    assert R10.apply(t, ctx) == []
+    assert t.read("setup.py") == setup
+
+
 # --- r010-missing-dependency (task 13: setup() with no install_requires) ---
 
 

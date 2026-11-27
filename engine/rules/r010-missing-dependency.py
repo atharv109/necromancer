@@ -206,6 +206,45 @@ _SETUP_PY_INSTALL_REQUIRES_COMPUTED_RE = re.compile(
     r"install_requires\s*=\s*(?!\[)",
 )
 
+# setup.py: `install_requires=<NAME>` where the value is a bare variable name
+# (an identifier, not a `[` list literal and not an inline call). The capture
+# holds the variable name so the rule can follow it to its assignment elsewhere
+# in setup.py (Req 9.4). A trailing `.` / `(` / `[` after the name means the
+# value is an attribute access, call, or subscript rather than a plain variable,
+# so those shapes do not match here and take the existing inline/requirements
+# paths or the refuse path.
+_INSTALL_REQUIRES_VARIABLE_RE = re.compile(
+    r"install_requires\s*=\s*([A-Za-z_]\w*)\s*(?![\w.(\[])",
+)
+
+
+def _assignment_rhs(text, name):
+    """The right-hand side expression of the top-level `name = <RHS>` assignment.
+
+    Reads `setup.py` statically (Req 5.4): finds a module-level (column-0)
+    `name = ...` assignment and returns its RHS as text, spanning any lines the
+    expression wraps across until the next top-level statement or a blank line.
+    Returns the RHS string, or None when `name` has no such assignment. Never
+    executes code.
+    """
+    assign_re = re.compile(r"(?m)^%s\s*=\s*(.*)$" % re.escape(name))
+    m = assign_re.search(text)
+    if m is None:
+        return None
+    start = m.start(1)
+    lines = text[start:].splitlines(keepends=True)
+    collected = [lines[0]] if lines else []
+    # Continue while the following lines are indented (continuation of the
+    # expression) or the expression has an unclosed bracket; stop at the next
+    # column-0 statement or a blank line.
+    for line in lines[1:]:
+        if line.strip() == "":
+            break
+        if line[:1] not in (" ", "\t"):
+            break
+        collected.append(line)
+    return "".join(collected)
+
 # A literal requirements filename appearing in the vicinity of a computed
 # install_requires -- the argument to a `read`/`open`/`parse_requirements` helper
 # or a `Path(...)` wrapper. The filename must be a STRING LITERAL; a name/variable
@@ -503,6 +542,110 @@ def _requirements_filename_from_setup(text):
     return fname.group(1)
 
 
+def _install_requires_variable(text):
+    """The bare variable name `install_requires` is assigned, or None.
+
+    Recognizes the narrow `install_requires=<NAME>` shape (Req 9.4) where the
+    value is a plain identifier rather than an inline `[ ... ]` list literal or an
+    inline call/attribute/subscript expression. Returns the identifier, or None
+    when `install_requires` is not a bare variable (an inline list, a call such as
+    `open(...).read()`, an attribute access, or absent). Static read only.
+    """
+    m = _INSTALL_REQUIRES_VARIABLE_RE.search(text)
+    if m is None:
+        return None
+    return m.group(1)
+
+
+# A bare variable name appearing inside an expression (used to follow one hop
+# further when a requirements variable is itself computed from another variable,
+# e.g. `requirements = filter(..., packages)` referencing `packages`).
+_BARE_NAME_RE = re.compile(r"\b([A-Za-z_]\w*)\b")
+
+# Keywords/builtins the one-hop chase should not treat as a followable variable
+# assignment (they are never module-level requirement variables in practice).
+_CHASE_SKIP = frozenset({
+    "filter", "map", "set", "list", "open", "read", "parse_requirements",
+    "Path", "lambda", "x", "if", "in", "not", "for", "and", "or", "None",
+    "True", "False",
+})
+
+
+def _requirements_filename_via_variable(text, var_name, _depth=0):
+    """A literal requirements filename reachable from `var_name`'s assignment, or None.
+
+    Follows the `install_requires=<var>` variable to its module-level assignment
+    in setup.py and looks for a literal requirements filename named by an
+    `open`/`read`/`parse_requirements`/`Path` call in that assignment's RHS
+    (Req 9.4). When the RHS is itself computed from another bare variable (for
+    example `requirements = filter(lambda x: ..., packages)` where
+    `packages = set(open('requirements.txt').read().splitlines())`), the chase
+    follows that referenced variable one additional hop. The recursion is bounded
+    to two hops total so a cyclic or deep chain cannot loop. Returns the literal
+    filename, or None when none is statically reachable (the refuse signal,
+    Req 9.3). Never executes code.
+    """
+    if _depth > 2:
+        return None
+    rhs = _assignment_rhs(text, var_name)
+    if rhs is None:
+        return None
+    # A literal filename named directly in this assignment wins.
+    fname = _REQUIREMENTS_FILENAME_RE.search(rhs)
+    if fname is not None:
+        return fname.group(1)
+    # Otherwise chase each bare name referenced in the RHS one hop further.
+    for m in _BARE_NAME_RE.finditer(rhs):
+        ref = m.group(1)
+        if ref == var_name or ref in _CHASE_SKIP:
+            continue
+        found = _requirements_filename_via_variable(text, ref, _depth + 1)
+        if found is not None:
+            return found
+    return None
+
+
+def _append_variable_list_literal(text, var_name, dist):
+    """Append `"<dist>"` to a `var_name = [ ... ]` list-literal assignment in setup.py.
+
+    Implements the list-literal branch of Req 9.4: when `install_requires=<var>`
+    and `<var>` is assigned an inline `[ ... ]` list literal elsewhere in
+    setup.py, append the mapped distribution to THAT list literal, preserving
+    every other line byte-for-byte. Returns the edited text, or None when
+    `var_name` is not assigned a locatable `[ ... ]` list literal (the refuse
+    signal). The same `_append_list_element` formatter used for the inline
+    `install_requires=[...]` case is reused so the appended element blends with
+    the existing entries.
+    """
+    pattern = re.compile(
+        r"(?m)^(%s\s*=\s*\[)([^\]]*)(\])" % re.escape(var_name),
+        re.DOTALL,
+    )
+    return _append_list_element(text, pattern, dist)
+
+
+def _variable_list_declares(text, var_name, dist):
+    """Whether `dist` is already in the `var_name = [ ... ]` list literal.
+
+    Scans only that assignment's bracketed body (not the whole file) and compares
+    by distribution name, case-insensitively, ignoring any version/extras tail
+    (Req 3.3, 7.2). Returns False when the variable is not a list literal.
+    """
+    pattern = re.compile(
+        r"(?m)^(%s\s*=\s*\[)([^\]]*)(\])" % re.escape(var_name),
+        re.DOTALL,
+    )
+    match = pattern.search(text)
+    if match is None:
+        return False
+    want = dist.strip().lower()
+    for quoted in re.findall(r"""["']([^"']*)["']""", match.group(2)):
+        name = _dist_name(quoted)
+        if name is not None and name.lower() == want:
+            return True
+    return False
+
+
 def _requirements_file_declares(text, dist):
     """Whether `dist` is already a line in a requirements-file text.
 
@@ -580,6 +723,71 @@ def _add_dependency_to_requirements_file(src_dir, dist):
         return None
     src_dir.write(req_rel, new)
     return req_rel
+
+
+def _append_to_named_requirements_file(src_dir, req_name, dist):
+    """Append `dist` to the named requirements file in the source tree.
+
+    Shared by the direct computed path and the variable-chase path. Normalizes
+    the literal filename to the tree's relpath, refuses when the file is absent
+    or a test path (Req 9.3), dedupes by distribution name (Req 9.2), and writes
+    through the guarded `src_dir.write`. Returns the requirements file's relpath
+    on a real change, or None on refusal or an already-present no-op.
+    """
+    req_rel = req_name.replace("\\", "/")
+    if not src_dir.exists(req_rel) or src_dir.is_test(req_rel):
+        return None
+    req_text = src_dir.read(req_rel)
+    if _requirements_file_declares(req_text, dist):
+        return None
+    new = _append_requirements_line(req_text, dist)
+    if new == req_text:
+        return None
+    src_dir.write(req_rel, new)
+    return req_rel
+
+
+def _add_dependency_via_variable(src_dir, dist):
+    """Add `dist` by following `install_requires=<variable>` to its assignment.
+
+    Implements Req 9.4. When `setup.py` sets `install_requires` to a bare variable
+    name, follow that variable to its module-level assignment in setup.py:
+
+    - RHS is an inline `[ ... ]` list literal -> append the mapped distribution to
+      THAT list literal (deduped), write `setup.py`, and return `setup.py`.
+    - RHS (possibly via one further variable hop, e.g.
+      `requirements = filter(..., packages)` where `packages` opens a requirements
+      file) names a LITERAL requirements filename that exists in the tree ->
+      append the mapped distribution to that requirements file (deduped, one per
+      line) and return that file's relpath.
+    - otherwise -> refuse (return None): neither a locatable list literal nor a
+      reachable literal requirements filename.
+
+    Reads metadata statically and never executes package code (Req 5.4).
+    """
+    if not src_dir.exists("setup.py") or src_dir.is_test("setup.py"):
+        return None
+    setup_text = src_dir.read("setup.py")
+    var_name = _install_requires_variable(setup_text)
+    if var_name is None:
+        return None
+
+    # List-literal branch: the variable is assigned `[ ... ]`.
+    if _variable_list_declares(setup_text, var_name, dist):
+        return None  # already present -> no-op, byte-for-byte unchanged
+    new = _append_variable_list_literal(setup_text, var_name, dist)
+    if new is not None and new != setup_text:
+        src_dir.write("setup.py", new)
+        return "setup.py"
+
+    # Requirements-file branch: the variable (or one hop further) is computed
+    # from a literal requirements filename.
+    req_name = _requirements_filename_via_variable(setup_text, var_name)
+    if req_name is not None:
+        return _append_to_named_requirements_file(src_dir, req_name, dist)
+
+    # Neither branch applies -> refuse.
+    return None
 
 
 def _insert_install_requires(text, dist):
@@ -790,8 +998,22 @@ def apply(src_dir, ctx=None):
         if (_SETUP_PY_INSTALL_REQUIRES_COMPUTED_RE.search(setup_text) is not None
                 and _SETUP_PY_INSTALL_REQUIRES_RE.search(setup_text) is None):
             # install_requires is assigned a COMPUTED (non-inline-list) value --
-            # the requirements-file path owns this setup.py exclusively.
-            edited = _add_dependency_to_requirements_file(src_dir, dist)
+            # one of two mutually exclusive static shapes owns this setup.py.
+            #
+            # (a) `install_requires=<variable>` (Req 9.4): follow the variable to
+            #     its module-level assignment. If that assignment is a `[ ... ]`
+            #     list literal, append there; if it is (possibly via one hop)
+            #     computed from a literal requirements file, append to that file;
+            #     otherwise refuse.
+            # (b) `install_requires=open('requirements.txt')...` with the literal
+            #     filename named inline on the assignment: append to that file.
+            #
+            # The variable shape is tried first because its RHS, not the inline
+            # expression, is where a list literal or requirements filename lives.
+            if _install_requires_variable(setup_text) is not None:
+                edited = _add_dependency_via_variable(src_dir, dist)
+            else:
+                edited = _add_dependency_to_requirements_file(src_dir, dist)
             if edited is not None:
                 changed.append(edited)
             return changed

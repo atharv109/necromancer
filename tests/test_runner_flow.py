@@ -273,6 +273,114 @@ def test_revive_inner_reaches_r010_test_dependency_branch(tmp_path, monkeypatch)
     assert test_file.read_text(encoding="utf-8") == SIX_TEST_BODY
 
 
+def test_revive_inner_installs_several_test_dependencies(tmp_path, monkeypatch):
+    """Fix 2: a run missing SEVERAL undeclared test-only dependencies (the talon
+    pynose->mock case) installs them one after another. Baseline misses `nose`
+    (maps to pynose); after that install the suite misses `mock` in the test
+    file; after mock the suite passes. Two test_dependency events are emitted and
+    the verdict is revived."""
+    body = (
+        "import nose\nimport mock\n\n\n"
+        "def test_ok():\n    assert True\n"
+    )
+
+    def collect_err(mod):
+        return (
+            "===RUNNER===pytest\n"
+            f"tests/test_demo.py:1: in <module>\n    import {mod}\n"
+            f"E   ModuleNotFoundError: No module named '{mod}'\n"
+            f"ERROR collecting tests/test_demo.py\n1 error in 0.1s\n"
+        )
+
+    passing_out = ("===RUNNER===pytest\ntests/test_demo.py .\n1 passed in 0.05s\n")
+
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        deps = list(test_dependencies or [])
+        if "pynose" in deps and "mock" in deps:
+            return 0, passing_out
+        if "pynose" in deps:          # nose satisfied, mock still missing
+            return 1, collect_err("mock")
+        return 1, collect_err("nose")  # baseline: nose missing first
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, body)
+
+    result = runner._revive_inner("demo")
+    assert result["status"] == "revived", result
+
+    run_id = result["run_id"]
+    import json
+    rows = [json.loads(ln) for ln in (
+        tmp_path / "runs" / run_id / "events.jsonl").read_text(
+        encoding="utf-8").splitlines() if ln.strip()]
+    td = [r for r in rows if r["type"] == "test_dependency"]
+    assert [(r["module"], r["distribution"]) for r in td] == [
+        ("nose", "pynose"), ("mock", "mock")], td
+
+
+def test_revive_inner_test_dep_uncovers_source_error_returns_to_rule_loop(
+        tmp_path, monkeypatch):
+    """Fix 3: after a test-env install, the next error lives in PACKAGE SOURCE
+    (street-address: installing a test dep uncovers `six` missing in
+    streetaddress/streetaddress.py). That is not Blocked_By_Test, so the runner
+    returns to the normal rule loop; r010's source path adds `six` to
+    install_requires, and after that the suite passes -> revived with a
+    rule_applied event (not a blocked verdict)."""
+    body = (
+        "import mock\n\n\n"
+        "def test_ok():\n    assert True\n"
+    )
+
+    test_collect_err = (
+        "===RUNNER===pytest\n"
+        "tests/test_demo.py:1: in <module>\n    import mock\n"
+        "E   ModuleNotFoundError: No module named 'mock'\n"
+        "ERROR collecting tests/test_demo.py\n1 error in 0.1s\n"
+    )
+    # After mock is installed, collection reaches the package source import,
+    # which fails on undeclared `six` inside demo.py (package source, not a test).
+    source_collect_err = (
+        "===RUNNER===pytest\n"
+        "demo.py:1: in <module>\n    import six\n"
+        "E   ModuleNotFoundError: No module named 'six'\n"
+        "ERROR collecting tests/test_demo.py\n1 error in 0.1s\n"
+    )
+    passing_out = ("===RUNNER===pytest\ntests/test_demo.py .\n1 passed in 0.05s\n")
+
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        deps = list(test_dependencies or [])
+        # The source rule edits setup.py (install_requires=["six"]); detect that
+        # edit to decide the suite now passes (mirrors `six` being installed as a
+        # declared runtime dependency in the real build).
+        setup_txt = (work / "src" / "demo-1.0" / "setup.py").read_text(
+            encoding="utf-8")
+        if '"six"' in setup_txt or "'six'" in setup_txt:
+            return 0, passing_out
+        if "mock" in deps:
+            return 1, source_collect_err   # mock satisfied, source six missing
+        return 1, test_collect_err          # baseline: test-file mock missing
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, body)
+
+    result = runner._revive_inner("demo")
+    assert result["status"] == "revived", result
+
+    run_id = result["run_id"]
+    import json
+    rows = [json.loads(ln) for ln in (
+        tmp_path / "runs" / run_id / "events.jsonl").read_text(
+        encoding="utf-8").splitlines() if ln.strip()]
+    # The test-only dep (mock) was installed into the test env ...
+    td = [r for r in rows if r["type"] == "test_dependency"]
+    assert [(r["module"], r["distribution"]) for r in td] == [("mock", "mock")], td
+    # ... and the source `six` error was cleared by a source rule in the main
+    # loop (rule_applied), NOT a blocked verdict.
+    applied = [r for r in rows if r["type"] == "rule_applied"]
+    assert applied, rows
+    assert applied[-1]["rule_id"] == "MR-2026-010-missing-dependency"
+    verdict = [r for r in rows if r["type"] == "verdict"][-1]
+    assert verdict["status"] == "revived", verdict
+
+
 def test_revive_inner_falls_through_to_modernizer_when_r010_declines(
         tmp_path, monkeypatch):
     """A test-file break that r010 does NOT claim (an unmapped module) must not
@@ -348,3 +456,36 @@ def test_tests_run_and_baseline_with_runner_flags_validate(tmp_path, monkeypatch
     ev = w.write("tests_run", collected=1, passed=1, failed=0, errors=0,
                  duration_s=0.1, output_tail=["1 passed"], **meta)
     assert ev["runner_flags"] == ["--import-mode=importlib"]
+
+
+def test_revive_inner_stops_when_installed_dependency_does_not_clear_import(
+        tmp_path, monkeypatch):
+    """The installed distribution does not provide the import (the error is the
+    same `No module named 'six'` after installing six). The loop must stop
+    instead of reinstalling the same distribution forever."""
+    stuck_out = (
+        "===RUNNER===pytest\n"
+        'tests/test_demo.py:1: in <module>\n'
+        "    import six\n"
+        "E   ModuleNotFoundError: No module named 'six'\n"
+        "ERROR collecting tests/test_demo.py\n"
+        "1 error in 0.10s\n"
+    )
+    calls = []
+
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        calls.append(list(test_dependencies or []))
+        if len(calls) > 6:
+            raise AssertionError(f"test-dependency loop did not stop: {calls}")
+        return 1, stuck_out
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, SIX_TEST_BODY)
+    monkeypatch.setattr(runner.modernize, "try_modernize",
+                        lambda tree, ctx: runner.modernize.ModernizeResult(
+                            accepted=False, transforms_applied=[],
+                            reason="byte_identity", checks=None))
+
+    result = runner._revive_inner("demo")
+
+    assert result["status"] in ("blocked", "failed"), result
+    assert calls.count(["six"]) == 1, calls  # installed once, never repeated
