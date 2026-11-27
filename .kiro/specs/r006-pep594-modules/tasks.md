@@ -127,15 +127,15 @@ unambiguously.
     migration policy's "never edit tests" rule does not apply to this file.
   - _Requirements: 1.1_
 
-- [ ] 5. Cover the matcher and the stdlib-replacement rewrites
-  - [~] 5.1 Test `matches()` true/false behavior
+- [x] 5. Cover the matcher and the stdlib-replacement rewrites
+  - [x] 5.1 Test `matches()` true/false behavior
     - Assert `matches("ModuleNotFoundError: No module named '<mod>'")` is true for
       several `PEP594_MODULES` members (e.g. `cgi`, `imghdr`, `telnetlib`).
     - Assert `matches()` is false for an `imp` error and for an unrelated error such
       as `invalid mode: 'U'`.
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [~] 5.2 Test both `cgi.escape` stdlib rewrites
+  - [x] 5.2 Test both `cgi.escape` stdlib rewrites
     - *Call-site form:* given source calling `cgi.escape(s)`, assert it becomes
       `html.escape(s, quote=False)`; given `cgi.escape(s, quote=True)`, assert it
       becomes `html.escape(s, quote=True)`; assert `import html` is added when the

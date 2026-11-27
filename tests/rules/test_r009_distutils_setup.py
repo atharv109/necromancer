@@ -364,3 +364,151 @@ def test_money_end_to_end_rewrites_only_setup_py(tmp_path):
             assert o == n
     # money's frozen test suite is the untouched acceptance oracle.
     assert src.read("tests/test_money.py") == money_test
+
+# --- task 10: the setup.py side of the file-aware split with r010 -------------
+#
+# Task 9 made matches() file-aware: matches(error_text, owner_file=None). A
+# `No module named 'distutils'` error can be owned by setup.py (build time,
+# r009's side) or by package source / a test file (runtime, r010's side). These
+# tests pin the split on r009's matcher directly, then confirm the end-to-end
+# routing via first_matching_rule, and finally re-confirm that the non-distutils
+# behavior (the three rewrites and the refuse cases) is untouched by the split.
+
+from engine.rules import first_matching_rule
+
+R010 = next(r for r in RULES if r.RULE_ID == "MR-2026-010-missing-dependency")
+
+_DISTUTILS_ERROR = "ModuleNotFoundError: No module named 'distutils'"
+
+
+def test_matches_true_when_owner_is_setup_py():
+    # Req 6.2: a distutils error owned by setup.py at the source root is r009's
+    # side of the split -> matches is true.
+    assert R009.matches(_DISTUTILS_ERROR, owner_file="setup.py") is True
+
+
+def test_matches_false_when_owner_is_package_source():
+    # Req 6.3: a distutils error owned by package source (not setup.py) is
+    # r010's side -> r009 declines so r010 adds setuptools to install_requires.
+    assert R009.matches(_DISTUTILS_ERROR, owner_file="src/pkg.py") is False
+
+
+def test_matches_false_when_owner_is_test_file():
+    # Req 6.3: a distutils error owned by a test file routes to r010's
+    # test-dependency branch, so r009 declines.
+    assert R009.matches(_DISTUTILS_ERROR, owner_file="tests/test_x.py") is False
+
+
+def test_matches_preserves_claim_when_owner_unknown():
+    # Req 6.4: with no owner_file, r009 preserves the pre-split claim as the
+    # documented fallback so nothing regresses when the owner cannot be found.
+    assert R009.matches(_DISTUTILS_ERROR) is True
+    assert R009.matches(_DISTUTILS_ERROR, owner_file=None) is True
+
+
+def test_matches_false_owner_nested_setup_py_is_not_root():
+    # Req 6.2/6.3: only setup.py AT THE SOURCE ROOT is r009's side; a nested
+    # tools/setup.py is package source and routes to r010.
+    assert R009.matches(_DISTUTILS_ERROR, owner_file="tools/setup.py") is False
+
+
+# --- task 10: end-to-end routing through first_matching_rule ------------------
+
+def test_first_matching_rule_routes_setup_py_owner_to_r009():
+    # Req 6.1/6.2: the shared selection change forwards the owning file; a
+    # distutils error owned by setup.py selects r009 (the build-time rewrite).
+    rule = first_matching_rule(_DISTUTILS_ERROR, "setup.py")
+    assert rule is not None
+    assert rule.RULE_ID == R009.RULE_ID
+
+
+def test_first_matching_rule_routes_source_owner_to_r010():
+    # Req 6.3: a distutils error owned by package source (money's own module)
+    # selects r010, which adds setuptools to install_requires -- NOT r009.
+    rule = first_matching_rule(_DISTUTILS_ERROR, "src/money/money.py")
+    assert rule is not None
+    assert rule.RULE_ID == R010.RULE_ID
+
+
+def test_first_matching_rule_does_not_route_test_owner_to_r009():
+    # Req 6.3: a distutils error owned by a test file is NOT claimed by r009's
+    # source-path matcher, so first_matching_rule never selects r009 for it --
+    # it is left to r010's test-dependency branch, which is a handling path
+    # inside r010.apply (not a matches()-selection path), so no rule is selected
+    # by error text alone here.
+    rule = first_matching_rule(_DISTUTILS_ERROR, "tests/test_money.py")
+    assert rule is None or rule.RULE_ID != R009.RULE_ID
+
+
+# --- task 10: money-like end-to-end anchor across the split -------------------
+
+def test_money_split_setup_py_rewritten_by_r009_source_routes_to_r010(tmp_path):
+    # Req 6.2/6.3: money's setup.py `from distutils.core import setup` is r009's
+    # build-time rewrite, while its src/money/money.py
+    # `from distutils.version import StrictVersion` is a runtime import that
+    # routes to r010 (install_requires). The split is file-aware, so the
+    # setup.py-owned error selects r009 and the source-owned error selects r010.
+    setup_original = "from distutils.core import setup\n\nsetup(name='money')\n"
+    money_module = (
+        "from distutils.version import StrictVersion\n\n\n"
+        "class Money:\n    pass\n"
+    )
+    src = tree(
+        tmp_path,
+        {"setup.py": setup_original, "src/money/money.py": money_module},
+    )
+
+    # r009 owns and rewrites the setup.py side in place.
+    assert R009.matches(_DISTUTILS_ERROR, owner_file="setup.py") is True
+    changed = R009.apply(src)
+    assert changed == ["setup.py"]
+    assert src.read("setup.py") == setup_original.replace(
+        "from distutils.core import setup\n",
+        "from setuptools import setup\n",
+    )
+    # The runtime src/money/money.py distutils import is NOT r009's; it routes to
+    # r010, which handles the source case by adding setuptools to install_requires.
+    assert R009.matches(_DISTUTILS_ERROR, owner_file="src/money/money.py") is False
+    assert (
+        first_matching_rule(_DISTUTILS_ERROR, "src/money/money.py").RULE_ID
+        == R010.RULE_ID
+    )
+    # r009 only ever touches setup.py: the source module is left unchanged.
+    assert src.read("src/money/money.py") == money_module
+
+
+# --- task 10: non-distutils behavior is unchanged by the split ----------------
+#
+# The three mapped rewrites and the refuse cases are already covered above by the
+# task 5/6 tests; these focused checks re-confirm apply() still rewrites every
+# mapped form and still refuses an unmapped form after the matcher became
+# file-aware, so the split narrowed only matches(), not apply().
+
+def test_split_does_not_change_the_three_mapped_rewrites(tmp_path):
+    # Req 6.1/6.5: apply() is unchanged by the split -- all three mapped forms
+    # still rewrite to their setuptools equivalents, independent of owner_file.
+    cases = {
+        "from distutils.core import setup\n": "from setuptools import setup\n",
+        "from distutils.core import setup, Extension\n": (
+            "from setuptools import setup, Extension\n"
+        ),
+        "from distutils.extension import Extension\n": (
+            "from setuptools import Extension\n"
+        ),
+    }
+    for i, (before, after) in enumerate(cases.items()):
+        # A fresh subdir per case so each setup.py write is isolated.
+        src = tree(tmp_path / f"case{i}", {"setup.py": before})
+        changed = R009.apply(src)
+        assert changed == ["setup.py"]
+        assert src.read("setup.py") == after
+
+
+def test_split_does_not_change_refuse_cases(tmp_path):
+    # Req 6.1/6.5: apply() still refuses an unmapped setup.py distutils form
+    # (byte-for-byte unchanged, empty changed list) after the matcher split.
+    original = "import distutils\n"
+    src = tree(tmp_path, {"setup.py": original})
+    changed = R009.apply(src)
+    assert changed == []
+    assert src.read("setup.py") == original

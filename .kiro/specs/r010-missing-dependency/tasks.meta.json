@@ -198,6 +198,21 @@
         "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
         "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
         "timestamp": 1795748709113
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753280081
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755077224
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755450018
       }
     ],
     "7.2 Test the source-import `install_requires` edits across metadata formats": [
@@ -205,6 +220,21 @@
         "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
         "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
         "timestamp": 1795745983863
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753280486
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755081131
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755453459
       }
     ],
     "7.3 Test the test-import Test_Dependency outcome": [
@@ -212,6 +242,21 @@
         "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
         "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
         "timestamp": 1795745983934
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753281111
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755084578
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755456617
       }
     ],
     "7.4 Test the Refuse_Path and scope/policy": [
@@ -219,6 +264,21 @@
         "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
         "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
         "timestamp": 1795745983996
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753281734
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755087898
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755459816
       }
     ],
     "8. Final checkpoint - full suite": [
@@ -226,6 +286,21 @@
         "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
         "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
         "timestamp": 1795745984066
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753282982
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755470845
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755725474
       }
     ],
     "1. Create the rule module `engine/rules/r010-missing-dependency.py`": [
@@ -247,6 +322,156 @@
         "executionId": "6f7dbbff-c93e-4077-987d-36ce5ac5f787",
         "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
         "timestamp": 1795748702535
+      }
+    ],
+    "7.5 Reconcile the pre-seeded and redundant tests in `tests/test_rules.py`": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753282416
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755091047
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755463353
+      }
+    ],
+    "9.1 Make `first_matching_rule` pass the owning file to file-aware matchers": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753283524
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753297978
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753561667
+      }
+    ],
+    "9.2 Make `r010.matches` file-aware for its `distutils` entry": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753284105
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753687488
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753883573
+      }
+    ],
+    "9.3 Test the file-aware split in `tests/test_rules.py`": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753284649
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755094431
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755466946
+      }
+    ],
+    "10. Add the `distutils`→`setuptools` entry to `MODULE_TO_DIST`": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753285215
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753566798
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753684533
+      }
+    ],
+    "11. Reach the test-dependency branch end-to-end in the runner": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753285957
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753889008
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795754733575
+      }
+    ],
+    "12. Append the distribution to a computed-from-requirements-file source path": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753286425
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753891763
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795754736471
+      }
+    ],
+    "13. Insert `install_requires` when a `setup()` call has none": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795753286855
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795754739275
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755068962
+      }
+    ],
+    "7. Add example-based tests to `tests/test_rules.py`": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755463882
+      }
+    ],
+    "9. Shared file-aware matcher and runner wiring (owned by this spec)": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755467432
       }
     ]
   }

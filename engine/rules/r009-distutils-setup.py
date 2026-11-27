@@ -24,6 +24,8 @@ from __future__ import annotations
 
 import re
 
+from engine.guard import is_test_path
+
 RULE_ID = "MR-2026-009-distutils-setup"
 TITLE = ("distutils removed in Python 3.12 (PEP 632) -> setuptools equivalents "
          "in setup.py")
@@ -80,8 +82,8 @@ IMPORT_MAP = (
 _NO_MODULE_RE = re.compile(r"No module named '([^']+)'")
 
 
-def matches(error_text):
-    """Return True only for a missing-`distutils` build error.
+def matches(error_text, owner_file=None):
+    """Return True only for a missing-`distutils` build error owned by setup.py.
 
     Parse the quoted module name out of `No module named '<mod>'` and decide
     whether it is the `distutils` package or one of its submodules. The test is
@@ -90,21 +92,58 @@ def matches(error_text):
     unrelated name that merely begins with the letters `distutils` (hypothetically
     `distutilsfoo`) does not:
 
-    - `No module named 'distutils'` -> True (Req 1.1);
+    - `No module named 'distutils'` -> candidate (Req 1.1);
     - a submodule form such as `No module named 'distutils.core'` or
-      `No module named 'distutils.extension'` -> True (Req 1.2);
+      `No module named 'distutils.extension'` -> candidate (Req 1.2);
     - an `imp` error (`No module named 'imp'`), or any unrelated failure such as
       `invalid mode: 'U'`, or any error with no quoted module -> False (Req 1.3).
 
-    Matching is deliberately independent of which submodule failed: matches()
-    only decides this is a missing-`distutils` build error and claims it;
-    apply() then decides what it can actually rewrite.
+    A candidate `distutils` error is then gated on the owning file so r009 and
+    r010 split it (Req 6). The `distutils` error can be raised by `setup.py` at
+    build time (r009's side) or by package source at runtime (r010's side), so
+    the optional `owner_file` -- forwarded by the runner through the shared
+    `first_matching_rule(error_text, owner_file=None)` -- narrows the claim:
+
+    - `owner_file` is None -> True, preserving today's behavior as a documented
+      fallback so nothing regresses when the owner cannot be determined
+      (Req 6.4);
+    - the owner is `setup.py` at the source root (`owner == "setup.py"`) -> True;
+      r009 owns the build-time import it rewrites in place (Req 6.2);
+    - the owner is a test file (`is_test_path` true) -> False, leaving a test-file
+      distutils import to r010's test-dependency branch (Req 6.3);
+    - otherwise the owner is package source (non-setup.py, non-test) -> False,
+      leaving it to r010 which adds `setuptools` to `install_requires` (Req 6.3).
+
+    The owner path is normalized to forward slashes before the checks, so a
+    nested `tools/setup.py` is NOT the root `setup.py` and does not claim the
+    error. The second parameter is optional and additive: it only narrows the
+    `distutils` claim and does NOT change `apply`, which still edits only
+    `setup.py`. Matching is otherwise independent of which submodule failed:
+    matches() only decides this is a missing-`distutils` build error owned by
+    `setup.py` and claims it; apply() then decides what it can actually rewrite.
     """
     match = _NO_MODULE_RE.search(error_text)
     if match is None:
         return False
     module = match.group(1)
-    return module == "distutils" or module.startswith("distutils.")
+    if not (module == "distutils" or module.startswith("distutils.")):
+        return False
+
+    if owner_file is None:
+        # Documented fallback: owner unknown -> preserve the pre-split claim so
+        # nothing regresses when the owner cannot be determined (Req 6.4).
+        return True
+    owner = owner_file.replace("\\", "/")
+    if owner == "setup.py":
+        # setup.py at the source root is r009's side of the split (Req 6.2).
+        return True
+    if is_test_path(owner):
+        # A test-file distutils import goes to r010's test-dependency branch,
+        # not r009 (Req 6.3).
+        return False
+    # Package source (non-setup.py, non-test) -> r010's side of the split, which
+    # adds setuptools to install_requires (Req 6.3).
+    return False
 
 
 # The single file this rule ever touches. A `distutils` import failure surfaces

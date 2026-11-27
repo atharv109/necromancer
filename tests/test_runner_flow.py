@@ -1,0 +1,315 @@
+"""Runner-flow tests for the r010 test-dependency branch (spec r010 task 11).
+
+These are Docker-free, engine-side unit tests. They exercise the routing logic
+the runner uses to reach r010's test-dependency branch, the ctx channel r010
+signals through on a test-file owner, the contract-validity of the emitted
+`test_dependency` event, and -- by monkeypatching the Docker-backed sandbox and
+PyPI calls -- the end-to-end path through `_revive_inner` where a test-file
+import of an undeclared dependency is resolved by a TEST-ENVIRONMENT-ONLY
+install, the `test_dependency` event is emitted, the frozen test file is left
+byte-for-byte unchanged, and the run ends `revived`.
+
+What these tests DO cover (Docker-free):
+- first_matching_rule(first_error, owner=<test file>) selects r010 for a mapped
+  test-file module (`six`) and does NOT select r010 for a test-file `distutils`
+  import (r010 deliberately refuses that; task 9.2).
+- r010.apply populates ctx["test_dependencies"] for a test-file owner and writes
+  no file (empty changed list).
+- A `test_dependency` event carrying module/distribution/rule_id/test_file
+  validates against the contract schema through the real EventWriter.
+- The runner helper `_missing_module_top_level` reduces a dotted missing module
+  to its top-level segment.
+- End-to-end through `_revive_inner` with the sandbox + PyPI monkeypatched: the
+  routing reaches r010's branch, the drained distribution is passed to the rerun
+  via `test_dependencies`, the `test_dependency` event is written with the right
+  fields, the test file is unchanged, the verdict is `revived`, AND the
+  fall-through case where r010 does NOT claim the error runs the modernizer.
+
+What is LEFT to integration (needs real Docker, not covered here):
+- That `sandbox.run_tests(..., test_dependencies=[dist])` actually `pip install`s
+  the distribution into the throwaway container and that the real pytest suite
+  then imports the module. Here `sandbox.run_tests` is a scripted fake; the
+  install side effect is asserted only at the call-argument level (the drained
+  distribution list reaches the fake), not by running pip or pytest for real.
+"""
+
+from pathlib import Path
+
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import engine.runner as runner
+import engine.sandbox as sandbox
+import engine.source as source
+from engine.events import EventWriter
+from engine.guard import SourceTree
+from engine.rules import RULES, first_matching_rule
+
+
+def _by_rule_id(rule_id):
+    return next(r for r in RULES if r.RULE_ID == rule_id)
+
+
+R10 = _by_rule_id("MR-2026-010-missing-dependency")
+
+# A real pytest collection failure for a test file importing an undeclared dep.
+SIX_ERR = "ModuleNotFoundError: No module named 'six'"
+DISTUTILS_ERR = "ModuleNotFoundError: No module named 'distutils'"
+
+
+def tree(tmp_path, files):
+    for rel, text in files.items():
+        p = tmp_path / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    return SourceTree(tmp_path)
+
+
+# --------------------------------------------------------------------------- #
+# (a) routing: first_matching_rule with a test-file owner selects r010 for a
+#     mapped module and NOT for a test-file distutils import.
+# --------------------------------------------------------------------------- #
+
+def test_first_matching_rule_selects_r010_for_mapped_test_file_module():
+    rule = first_matching_rule(SIX_ERR, "tests/test_thing.py")
+    assert rule is not None
+    assert rule.RULE_ID == "MR-2026-010-missing-dependency"
+
+
+def test_first_matching_rule_does_not_select_r010_for_distutils_in_test_file():
+    # r010 deliberately refuses the distutils entry for a test-file owner (task
+    # 9.2), so it must NOT be the rule returned for distutils-in-test.
+    rule = first_matching_rule(DISTUTILS_ERR, "tests/test_thing.py")
+    assert rule is None or rule.RULE_ID != "MR-2026-010-missing-dependency"
+
+
+def test_r010_matches_mapped_module_ignores_test_owner():
+    # Membership alone decides the non-distutils entries; owner is ignored.
+    assert R10.matches(SIX_ERR, "tests/test_thing.py") is True
+    assert R10.matches(SIX_ERR, None) is True
+
+
+def test_r010_refuses_distutils_for_test_owner_but_claims_source():
+    assert R10.matches(DISTUTILS_ERR, "tests/test_x.py") is False
+    assert R10.matches(DISTUTILS_ERR, "src/pkg/mod.py") is True
+
+
+# --------------------------------------------------------------------------- #
+# (b) r010.apply populates ctx["test_dependencies"] for a test-file owner and
+#     writes no file.
+# --------------------------------------------------------------------------- #
+
+def test_r010_apply_populates_test_dependencies_for_test_owner(tmp_path):
+    t = tree(tmp_path, {
+        "setup.py": "from setuptools import setup\nsetup(name='x')\n",
+        "tests/test_thing.py": "import six\n\n\ndef test_ok():\n    assert six\n",
+    })
+    before = t.checksums()
+    ctx = {"first_error": SIX_ERR, "owner_file": "tests/test_thing.py",
+           "test_dependencies": []}
+    changed = R10.apply(t, ctx)
+    # No package file edited; the signal is carried purely by the ctx channel.
+    assert changed == []
+    assert ctx["test_dependencies"] == ["six"]
+    # Every file byte-for-byte unchanged (test file especially).
+    assert t.checksums() == before
+
+
+def test_r010_apply_maps_import_name_to_differing_distribution(tmp_path):
+    # yaml -> PyYAML: apply must record the distribution value, not the key.
+    t = tree(tmp_path, {
+        "tests/test_cfg.py": "import yaml\n\n\ndef test_ok():\n    assert yaml\n",
+    })
+    ctx = {"first_error": "ModuleNotFoundError: No module named 'yaml'",
+           "owner_file": "tests/test_cfg.py", "test_dependencies": []}
+    changed = R10.apply(t, ctx)
+    assert changed == []
+    assert ctx["test_dependencies"] == ["PyYAML"]
+
+
+# --------------------------------------------------------------------------- #
+# (c) the test_dependency event validates against the contract via EventWriter.
+# --------------------------------------------------------------------------- #
+
+def test_test_dependency_event_validates_against_contract(tmp_path, monkeypatch):
+    # Point the runs dir at tmp so EventWriter writes nothing permanent.
+    import engine.events as events
+    monkeypatch.setattr(events, "_RUNS", tmp_path)
+    w = EventWriter("2026-01-01-000000-demo", "demo")
+    w.write("run_started", version="1.0", python="3.13")
+    ev = w.write("test_dependency", module="six", distribution="six",
+                 rule_id="MR-2026-010-missing-dependency",
+                 test_file="tests/test_thing.py")
+    assert ev["type"] == "test_dependency"
+    assert ev["module"] == "six"
+    assert ev["distribution"] == "six"
+    assert ev["rule_id"] == "MR-2026-010-missing-dependency"
+    assert ev["test_file"] == "tests/test_thing.py"
+    # seq increments, ts present.
+    assert ev["seq"] == 1
+
+
+def test_test_dependency_event_with_differing_distribution(tmp_path, monkeypatch):
+    import engine.events as events
+    monkeypatch.setattr(events, "_RUNS", tmp_path)
+    w = EventWriter("2026-01-01-000001-demo", "demo")
+    ev = w.write("test_dependency", module="yaml", distribution="PyYAML",
+                 rule_id="MR-2026-010-missing-dependency",
+                 test_file="tests/test_cfg.py")
+    assert ev["distribution"] == "PyYAML"
+    assert ev["module"] == "yaml"
+
+
+# --------------------------------------------------------------------------- #
+# (d) the runner helper that derives the module field.
+# --------------------------------------------------------------------------- #
+
+def test_missing_module_top_level():
+    assert runner._missing_module_top_level(SIX_ERR) == "six"
+    assert runner._missing_module_top_level(
+        "No module named 'dateutil.parser'") == "dateutil"
+    assert runner._missing_module_top_level("invalid mode: 'U'") is None
+    assert runner._missing_module_top_level("") is None
+    assert runner._missing_module_top_level(None) is None
+
+
+# --------------------------------------------------------------------------- #
+# (e) end-to-end through _revive_inner with sandbox + PyPI monkeypatched.
+# --------------------------------------------------------------------------- #
+
+def _install_fake_sdist(work, test_body):
+    """Create a fake unpacked sdist under work/src/<root>/ for the runner."""
+    root = work / "src" / "demo-1.0"
+    (root / "tests").mkdir(parents=True, exist_ok=True)
+    (root / "setup.py").write_text(
+        "from setuptools import setup\nsetup(name='demo', version='1.0')\n",
+        encoding="utf-8")
+    (root / "demo.py").write_text("VALUE = 1\n", encoding="utf-8")
+    (root / "tests" / "test_demo.py").write_text(test_body, encoding="utf-8")
+    return root
+
+
+def _patch_sandbox_and_source(monkeypatch, tmp_path, run_tests_fn, test_body):
+    """Patch the Docker-backed + network calls _revive_inner makes."""
+    # Redirect the runs dir to tmp so nothing permanent is written.
+    monkeypatch.setattr(runner, "RUNS_DIR", tmp_path / "runs")
+    import engine.events as events
+    monkeypatch.setattr(events, "_RUNS", tmp_path / "runs")
+
+    monkeypatch.setattr(sandbox, "ensure_base_image", lambda: None)
+
+    def fake_extract_sdist(pkg, work, name):
+        _install_fake_sdist(work, test_body)
+        return "1.0"
+
+    monkeypatch.setattr(sandbox, "extract_sdist", fake_extract_sdist)
+    monkeypatch.setattr(source, "pypi_info", lambda *a, **k: {"urls": []})
+    monkeypatch.setattr(source, "sdist_url", lambda info: None)
+    monkeypatch.setattr(sandbox, "run_tests", run_tests_fn)
+
+
+SIX_TEST_BODY = (
+    "import six\n\n\n"
+    "def test_uses_six():\n"
+    "    assert six.PY3\n"
+)
+
+
+def test_revive_inner_reaches_r010_test_dependency_branch(tmp_path, monkeypatch):
+    """Baseline fails with `No module named 'six'` in the test file; r010 is
+    selected, apply requests the test-env install, the rerun (with the drained
+    distribution) passes, the `test_dependency` event is emitted, the test file
+    is unchanged, and the verdict is revived."""
+    calls = []
+
+    # Baseline: collection error importing six (undeclared test dep).
+    baseline_out = (
+        "===RUNNER===pytest\n"
+        'tests/test_demo.py:1: in <module>\n'
+        "    import six\n"
+        "E   ModuleNotFoundError: No module named 'six'\n"
+        "ERROR collecting tests/test_demo.py\n"
+        "1 error in 0.10s\n"
+    )
+    # Rerun after six is installed into the test env: the suite passes.
+    passing_out = (
+        "===RUNNER===pytest\n"
+        "tests/test_demo.py .\n"
+        "1 passed in 0.05s\n"
+    )
+
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        calls.append({"name": name,
+                      "test_dependencies": list(test_dependencies or [])})
+        # First call is the baseline (no deps yet); later calls have six.
+        if "six" in (test_dependencies or []):
+            return 0, passing_out
+        return 1, baseline_out
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, SIX_TEST_BODY)
+
+    result = runner._revive_inner("demo")
+
+    assert result["status"] == "revived", result
+    # The rerun that passed must have received the drained distribution.
+    assert any(c["test_dependencies"] == ["six"] for c in calls), calls
+
+    # The test_dependency event was emitted with the expected fields.
+    run_id = result["run_id"]
+    events_path = tmp_path / "runs" / run_id / "events.jsonl"
+    import json
+    rows = [json.loads(ln) for ln in events_path.read_text(
+        encoding="utf-8").splitlines() if ln.strip()]
+    td = [r for r in rows if r["type"] == "test_dependency"]
+    assert len(td) == 1, rows
+    assert td[0]["module"] == "six"
+    assert td[0]["distribution"] == "six"
+    assert td[0]["rule_id"] == "MR-2026-010-missing-dependency"
+    assert td[0]["test_file"].endswith("test_demo.py")
+
+    # The frozen test file was never edited.
+    test_file = tmp_path / "runs" / run_id / "work" / "src" / "demo-1.0" / "tests" / "test_demo.py"
+    assert test_file.read_text(encoding="utf-8") == SIX_TEST_BODY
+
+
+def test_revive_inner_falls_through_to_modernizer_when_r010_declines(
+        tmp_path, monkeypatch):
+    """A test-file break that r010 does NOT claim (an unmapped module) must not
+    emit a test_dependency event; the modernizer path runs instead and, with no
+    transform applicable, the run ends blocked. This guards that the r010 branch
+    is scoped to claimed errors only and leaves the existing modernizer path
+    intact as the else/fall-through."""
+    unmapped_body = (
+        "import numpy\n\n\n"
+        "def test_uses_numpy():\n"
+        "    assert numpy\n"
+    )
+    baseline_out = (
+        "===RUNNER===pytest\n"
+        'tests/test_demo.py:1: in <module>\n'
+        "    import numpy\n"
+        "E   ModuleNotFoundError: No module named 'numpy'\n"
+        "ERROR collecting tests/test_demo.py\n"
+        "1 error in 0.10s\n"
+    )
+
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        # numpy is unmapped; r010 never claims it, so no test-env install is ever
+        # requested and every run reports the same collection error.
+        return 1, baseline_out
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, unmapped_body)
+
+    result = runner._revive_inner("demo")
+
+    # numpy is not in MODULE_TO_DIST, so r010 declines; the modernizer has no
+    # applicable transform for a bare unmapped import -> blocked.
+    assert result["status"] == "blocked", result
+
+    run_id = result["run_id"]
+    events_path = tmp_path / "runs" / run_id / "events.jsonl"
+    import json
+    rows = [json.loads(ln) for ln in events_path.read_text(
+        encoding="utf-8").splitlines() if ln.strip()]
+    assert not [r for r in rows if r["type"] == "test_dependency"], rows

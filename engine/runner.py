@@ -33,6 +33,10 @@ COLLECT_ERR_RE = re.compile(r"ERROR collecting (\S+)")
 SUMMARY_RE = re.compile(r"\bin\s+\d+(?:\.\d+)?s\b")
 COUNT_RE = re.compile(r"(\d+)\s+(passed|failed|errors?)\b")
 NO_TESTS_RE = re.compile(r"no tests ran")
+# Captures the quoted module name out of a "No module named '<mod>'" error so
+# the r010 test-dependency branch can derive the top-level (first dotted)
+# segment it carries in the `test_dependency` event's `module` field.
+NO_MODULE_RE = re.compile(r"No module named '([^']+)'")
 MAX_RULES = 8
 # Sandbox exit codes that mean the test environment never got far enough to run
 # the suite: 32 package install failed, 33 no sdist dir, 34 a requested
@@ -85,6 +89,19 @@ def counts_of(out):
             return {"passed": max(ran - failed - errors, 0), "failed": failed,
                     "errors": errors}
     return {"passed": passed, "failed": failed, "errors": errors}
+
+
+def _missing_module_top_level(error_text):
+    """Top-level import name from a "No module named '<mod>'" error, or None.
+
+    Reduces the quoted module to its first dotted segment (so
+    `No module named 'dateutil.parser'` yields `dateutil`), matching how r010's
+    matcher and table lookup reduce the name. Returns None when the text does
+    not carry a quoted missing-module name."""
+    m = NO_MODULE_RE.search(error_text or "")
+    if m is None:
+        return None
+    return m.group(1).split(".", 1)[0]
 
 
 def runner_of(out):
@@ -433,6 +450,83 @@ def _revive_inner(package, log=None):
             # accepts a bounded, Verifier-gated modernization or defers back to
             # the existing blocked verdict below, unchanged (Req 1.1-1.3, 9.2).
             log(f"[{run_id}] break inside test file -> try test modernizer")
+            # r010 test-dependency branch (Req 11): before the modernizer runs,
+            # consult the file-aware registry WITH the test-file owner. r010
+            # claims a test-file missing-module error whose top-level is a
+            # MODULE_TO_DIST key (e.g. `six`, `yaml`), because that undeclared
+            # import is a test-ONLY dependency the author never declared -- not a
+            # test defect the modernizer should rewrite. (The distutils entry is
+            # deliberately NOT claimed in a test file; see r010.matches.) When
+            # r010 claims it, its apply() appends the mapped distribution to
+            # ctx["test_dependencies"] and writes no file; we drain that into a
+            # TEST-ENVIRONMENT-ONLY rerun and emit a `test_dependency` run event.
+            # The test file itself is never edited (the checksum verification
+            # below still holds). Only when r010 does NOT claim the test-file
+            # error does the modernizer run exactly as before (the else path).
+            ctx["first_error"] = first_error
+            ctx["owner_file"] = owner
+            test_rule = first_matching_rule(first_error, owner)
+            if (test_rule is not None
+                    and test_rule.RULE_ID == "MR-2026-010-missing-dependency"):
+                module = _missing_module_top_level(first_error)
+                dist = test_rule.MODULE_TO_DIST.get(module) if module else None
+                deps_before = len(ctx.get("test_dependencies") or [])
+                try:
+                    test_rule.apply(tree, ctx)
+                except Exception as exc:
+                    verdict = w.write(
+                        "verdict", status="failed",
+                        reason=(f"rule {test_rule.RULE_ID} raised on a test-file "
+                                f"import: {exc}")[:290],
+                        before=baseline, after=prev)
+                    break
+                requested = len(ctx.get("test_dependencies") or []) > deps_before
+                if requested and module and dist:
+                    # TEST ENVIRONMENT ONLY: the drained distribution is installed
+                    # into the throwaway test container; no package file is edited.
+                    w.write("test_dependency", module=module, distribution=dist,
+                            rule_id=test_rule.RULE_ID, test_file=owner)
+                    log(f"[{run_id}] r010 test-env dependency {module} -> {dist} "
+                        f"(test file {owner}); rerunning suite")
+                    t0 = time.monotonic()
+                    code, out = sandbox.run_tests(
+                        work,
+                        "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-td",
+                        test_dependencies=drain_test_dependencies())
+                    dur = round(time.monotonic() - t0, 2)
+                    (work / "test_dependency.log").write_text(
+                        out, encoding="utf-8", errors="replace")
+                    counts = counts_of(out)
+                    install_fail = code in INSTALL_FAIL_CODES
+                    w.write("tests_run", collected=sum(counts.values()),
+                            passed=counts["passed"], failed=counts["failed"],
+                            errors=counts["errors"], duration_s=dur,
+                            output_tail=output_tail(out), runner=runner_of(out))
+                    # The test file must be byte-for-byte unchanged (r010 wrote
+                    # no file); confirm before any revived verdict, exactly as
+                    # the main rule loop does after a source edit.
+                    verify_checksums(tree, snapshot)
+                    td_pass = (counts["failed"] == 0 and counts["errors"] == 0
+                               and counts["passed"] > 0 and not install_fail)
+                    if td_pass:
+                        log(f"[{run_id}] test-env dependency satisfied -> revived {counts}")
+                        verdict = w.write(
+                            "verdict", status="revived",
+                            reason=(f"all {counts['passed']} original tests pass on "
+                                    f"Python 3.13 after installing the undeclared "
+                                    f"test-only dependency {dist} (import {module}) "
+                                    f"into the test environment; no package file or "
+                                    f"test file was edited (test files "
+                                    f"checksum-verified unchanged)"),
+                            before=baseline, after=counts)
+                        break
+                    # The test-env install did not clear the suite: fall through
+                    # to the modernizer with the updated error, mirroring the
+                    # modernize-accepted-but-still-failing fall-through below.
+                    log(f"[{run_id}] test-env dependency installed but suite still "
+                        f"failing {counts} -> try test modernizer")
+                    first_error = first_error_of(out)
+                    owner = owner_file_of(out, first_error)
             result = modernize.try_modernize(tree, ctx)
             if result.accepted and result.transforms_applied:
                 t0 = time.monotonic()
@@ -479,7 +573,7 @@ def _revive_inner(package, log=None):
                               reason=f"the break is inside a test file ({owner}); migration policy forbids editing tests",
                               before=baseline, after=prev)
             break
-        rule = first_matching_rule(first_error)
+        rule = first_matching_rule(first_error, owner)
         if rule is None:
             if b_no_tests and b_install_ok:
                 verdict = w.write("verdict", status="failed",

@@ -242,6 +242,40 @@
         "chatSessionId": "sess_ee199e25-bde1-4d8f-bbef-6279274a1b5e",
         "timestamp": 1795727117472
       }
+    ],
+    "9. Make `r009.matches` file-aware (split the distutils error with r010)": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755729404
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755736603
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795756067396
+      }
+    ],
+    "10. Test the `setup.py` side of the split": [
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795755729729
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795756070495
+      },
+      {
+        "executionId": "46caefc4-e0fe-4637-8dac-b1e84051ccbb",
+        "chatSessionId": "sess_b91aac96-6838-4f87-9111-d135b42fd7ab",
+        "timestamp": 1795756290402
+      }
     ]
   }
 }

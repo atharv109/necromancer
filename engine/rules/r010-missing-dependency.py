@@ -34,6 +34,8 @@ from __future__ import annotations
 
 import re
 
+from engine.guard import is_test_path
+
 RULE_ID = "MR-2026-010-missing-dependency"
 TITLE = ("undeclared third-party import (ModuleNotFoundError) -> mapped PyPI "
          "distribution in install_requires, or a test-only env install")
@@ -59,6 +61,12 @@ MODULE_TO_DIST: dict[str, str] = {
     "simplejson": "simplejson",
     "lxml": "lxml",
     "requests": "requests",
+    # setuptools provides distutils on Python 3.12+ (the stdlib module was
+    # removed in 3.12), so an undeclared `distutils` import is cleared by
+    # declaring `setuptools`. This entry fires only on the package-source side
+    # of the split with r009; the file-aware matcher gating that scopes it to
+    # package-source owners is task 9.2, done separately.
+    "distutils": "setuptools",
 }
 
 
@@ -69,13 +77,15 @@ MODULE_TO_DIST: dict[str, str] = {
 _NO_MODULE_RE = re.compile(r"No module named '([^']+)'")
 
 
-def matches(error_text):
+def matches(error_text, owner_file=None):
     """Return True only for a missing-module error whose top-level is mapped.
 
     Parse the quoted module name out of `No module named '<mod>'`, reduce it to
     its top-level segment (the first dotted part), and return True only when that
-    top-level name is a key in MODULE_TO_DIST. Table membership is the whole
-    matching decision -- the mapped distribution name is never consulted here:
+    top-level name is a key in MODULE_TO_DIST. For the eight non-`distutils`
+    entries, table membership is the whole matching decision and the optional
+    `owner_file` is ignored (Req 8.1) -- the mapped distribution name is never
+    consulted here:
 
     - `No module named 'yaml'` -> True (Req 1.1, 1.3);
     - a submodule form such as `No module named 'dateutil.parser'` -> top-level
@@ -86,12 +96,50 @@ def matches(error_text):
       (Req 1.4);
     - any unrelated failure such as `invalid mode: 'U'`, or text that does not
       parse to a known top-level key -> False (Req 1.5).
+
+    The `distutils` entry is file-aware -- it shares the `No module named
+    'distutils'` error with r009, so selection is scoped by the owning file to
+    keep the two rules from competing regardless of registry order (Req 8). When
+    the top-level segment is `distutils`, membership alone is not enough:
+
+    - `owner_file` is None -> claim it, preserving the pre-split behavior as a
+      documented fallback so nothing regresses when the owner cannot be
+      determined (Req 8.4);
+    - the owner is `setup.py` at the source root -> False, leaving it to r009
+      (Req 8.3);
+    - the owner is a test file (`is_test_path` true) -> False on the source
+      path; the test-dependency branch handles a test-file distutils import
+      (Req 8.3);
+    - otherwise the owner is package source -> True (Req 8.2).
+
+    The owner path is normalized to forward slashes before the test-file check,
+    consistent with the rest of the rule.
     """
     match = _NO_MODULE_RE.search(error_text)
     if match is None:
         return False
     top_level = match.group(1).split(".", 1)[0]
-    return top_level in MODULE_TO_DIST
+    if top_level not in MODULE_TO_DIST:
+        return False
+
+    if top_level == "distutils":
+        if owner_file is None:
+            # Documented fallback: owner unknown -> preserve the pre-split claim
+            # so nothing regresses when the owner cannot be determined (Req 8.4).
+            return True
+        owner = owner_file.replace("\\", "/")
+        if owner == "setup.py":
+            # setup.py at the source root is r009's side of the split (Req 8.3).
+            return False
+        if is_test_path(owner):
+            # A test-file distutils import is out of r010's distutils SOURCE
+            # scope; the test-dependency branch handles it (Req 8.3).
+            return False
+        # Package source -> r010 claims the distutils entry (Req 8.2).
+        return True
+
+    # All other mapped modules match purely by table membership (Req 8.1).
+    return True
 
 
 def _resolve_distribution(ctx):
@@ -146,6 +194,39 @@ _PYPROJECT_DEPENDENCIES_RE = re.compile(
     r"(^[ \t]*dependencies\s*=\s*\[)([^\]]*)(\])",
     re.DOTALL | re.MULTILINE,
 )
+
+# setup.py: an `install_requires` assigned from a value COMPUTED from a
+# requirements file rather than a literal list. The pattern fires only when
+# `install_requires` is set (by keyword argument or a bare assignment) to an
+# expression whose right-hand side is not a `[` list literal -- a computed
+# value the rule cannot narrowly edit as an inline list. This is the signal to
+# try the requirements-file path (Req 9) or, if no literal filename can be found
+# statically, to refuse (Req 5.5, 9.3). It never executes any code.
+_SETUP_PY_INSTALL_REQUIRES_COMPUTED_RE = re.compile(
+    r"install_requires\s*=\s*(?!\[)",
+)
+
+# A literal requirements filename appearing in the vicinity of a computed
+# install_requires -- the argument to a `read`/`open`/`parse_requirements` helper
+# or a `Path(...)` wrapper. The filename must be a STRING LITERAL; a name/variable
+# argument never matches, so a runtime-computed filename takes the refuse path
+# (Req 9.3, 5.5). Common shapes:
+#   open('requirements.txt')          read('requirements.txt')
+#   parse_requirements('requirements.txt')
+#   Path('requirements.txt').read_text()
+# The capture group holds the literal filename between the quotes.
+_REQUIREMENTS_FILENAME_RE = re.compile(
+    r"""(?:open|read|parse_requirements|Path)\s*\(\s*['"]([^'"]+)['"]""",
+)
+
+# setup.py: the opening of the `setup(` call, used by the no-install_requires
+# path (Req 10) to insert a new `install_requires=["<dist>"]` keyword argument.
+# The pattern matches the `setup` name (optionally module-qualified, e.g.
+# `setuptools.setup`) immediately followed by its opening parenthesis, so the new
+# keyword argument can be inserted right after `setup(`. It is narrow: it anchors
+# on the call-open only and rewrites nothing but the inserted kwarg, leaving every
+# existing argument and line byte-identical. It never executes any code.
+_SETUP_CALL_OPEN_RE = re.compile(r"(\bsetup\s*\()")
 
 
 def _append_list_element(text, pattern, dist):
@@ -385,6 +466,189 @@ def _declares_distribution(text, rel, dist):
     return dist.strip().lower() in _declared_dist_names(text, rel)
 
 
+def _requirements_filename_from_setup(text):
+    """The literal requirements filename `install_requires` is computed from, or None.
+
+    Reads `setup.py` STATICALLY (Req 5.4) to recognize the narrow pattern where
+    `install_requires` is assigned not an inline `[ ... ]` list but a value
+    computed from a requirements file named by a LITERAL string -- for example
+    `install_requires = open('requirements.txt').read().splitlines()`,
+    `install_requires = read('requirements.txt')`,
+    `install_requires = parse_requirements('requirements.txt')`, or
+    `install_requires = Path('requirements.txt').read_text().splitlines()`.
+
+    Returns the literal filename when both (a) `install_requires` is assigned a
+    computed (non-list-literal) value and (b) a literal requirements filename
+    appears on that same logical assignment. Returns None otherwise -- including
+    when `install_requires` is a plain `[ ... ]` list literal (the inline-list
+    path owns that), when no `install_requires` assignment is present, or when the
+    computed value carries no literal filename (filename in a variable/computed at
+    runtime), which is the refuse path (Req 9.3, 5.5). The rule never executes the
+    code to learn the filename.
+    """
+    computed = _SETUP_PY_INSTALL_REQUIRES_COMPUTED_RE.search(text)
+    if computed is None:
+        return None
+    # Scan from the `install_requires =` assignment to the end of its statement
+    # for a literal requirements filename. A logical statement may span wrapped
+    # lines (e.g. `.read()\n.splitlines()`); limit the scan to the assignment's
+    # own expression by stopping at the next top-level `install_requires` or at a
+    # blank line, but in practice the filename sits immediately after the `=`.
+    region = text[computed.end():]
+    fname = _REQUIREMENTS_FILENAME_RE.search(region)
+    if fname is None:
+        # install_requires is computed but no literal filename is statically
+        # visible -> refuse (Req 9.3, 5.5).
+        return None
+    return fname.group(1)
+
+
+def _requirements_file_declares(text, dist):
+    """Whether `dist` is already a line in a requirements-file text.
+
+    Compares by distribution NAME, case-insensitively, ignoring any version
+    specifier or extras (Req 9.2): a `PyYAML>=5` or `pyyaml` line already present
+    counts as `PyYAML`, so the rule adds no duplicate and leaves the file
+    byte-for-byte unchanged. Blank lines and comment lines carry no distribution
+    name and never count.
+    """
+    want = dist.strip().lower()
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        name = _dist_name(stripped)
+        if name is not None and name.lower() == want:
+            return True
+    return False
+
+
+def _append_requirements_line(text, dist):
+    """Append a `<dist>` line to a requirements-file text, one per line.
+
+    Preserves the existing content exactly and adds the distribution on its own
+    line. If the file does not already end with a newline, a newline is inserted
+    before the appended line so entries stay one-per-line (Req 9.2). An empty file
+    gets just `<dist>` (no leading blank line).
+    """
+    if text == "":
+        return dist + "\n"
+    if text.endswith("\n"):
+        return text + dist + "\n"
+    return text + "\n" + dist + "\n"
+
+
+def _add_dependency_to_requirements_file(src_dir, dist):
+    """Append the mapped distribution to a requirements file setup.py reads from.
+
+    Implements the computed-from-requirements-file source path (Req 9). When
+    `setup.py` exists and computes `install_requires` from a requirements file
+    named by a LITERAL filename, and that file EXISTS in the source tree, append
+    the mapped distribution to that file (one requirement per line, deduped by
+    distribution name case-insensitively ignoring any version specifier), write it
+    through the guarded `src_dir.write`, and return that requirements file's
+    relpath. Returns None -- the refuse signal (Req 9.3, 5.5) -- when:
+
+    - there is no `setup.py`;
+    - `install_requires` is not computed from a requirements file (a plain inline
+      list, or no assignment at all) -- handled by the inline-list path instead;
+    - the referenced filename is not a literal (computed at runtime); or
+    - the named requirements file does not exist in the source tree.
+
+    When the distribution is already present in the requirements file, the file is
+    left byte-for-byte unchanged and None is returned (no change reported). The
+    rule reads metadata statically and never executes package code (Req 5.4).
+    """
+    if not src_dir.exists("setup.py") or src_dir.is_test("setup.py"):
+        return None
+    setup_text = src_dir.read("setup.py")
+    req_name = _requirements_filename_from_setup(setup_text)
+    if req_name is None:
+        return None
+    # Normalize to the tree's relpath convention; the literal is used as-is.
+    req_rel = req_name.replace("\\", "/")
+    if not src_dir.exists(req_rel) or src_dir.is_test(req_rel):
+        # The referenced requirements file does not exist (or is a test path) ->
+        # refuse rather than create or guess one (Req 9.3).
+        return None
+    req_text = src_dir.read(req_rel)
+    if _requirements_file_declares(req_text, dist):
+        # Dedupe (Req 9.2): already present -> leave byte-for-byte unchanged.
+        return None
+    new = _append_requirements_line(req_text, dist)
+    if new == req_text:
+        return None
+    src_dir.write(req_rel, new)
+    return req_rel
+
+
+def _insert_install_requires(text, dist):
+    """Insert a new `install_requires=["<dist>"]` keyword into the setup() call.
+
+    Implements the no-`install_requires` source path (Req 10.1). When `setup.py`
+    calls `setup(...)` with NO `install_requires` keyword argument, locate the
+    opening of that call and insert a fresh `install_requires=["<dist>"]` keyword
+    argument right after `setup(`, leaving every other argument and line
+    byte-identical (Req 7.1). The new kwarg is followed by `, ` so the first
+    existing argument stays a valid, comma-separated argument; when the call has
+    no arguments at all (`setup()`) the kwarg is inserted with no trailing comma.
+    Returns the edited text, or None when no `setup(` call can be located narrowly
+    (the refuse signal for this path). The caller guarantees there is no
+    `install_requires` keyword before calling this, so this never duplicates one.
+    """
+    match = _SETUP_CALL_OPEN_RE.search(text)
+    if match is None:
+        return None
+
+    insert_at = match.end()  # just past the opening `(`
+    element = 'install_requires=["%s"]' % dist
+
+    # Look at the first non-whitespace character after `setup(` to decide whether
+    # the call already has arguments (needing a separating comma) or is empty.
+    rest = text[insert_at:]
+    stripped = rest.lstrip(" \t\r\n")
+    if stripped.startswith(")"):
+        # Empty call `setup()` (possibly with whitespace): insert the single
+        # keyword argument with no trailing comma.
+        new_fragment = element
+    else:
+        # The call has at least one existing argument: insert the new keyword
+        # first, followed by `, ` so the existing arguments remain valid.
+        new_fragment = element + ", "
+
+    return text[:insert_at] + new_fragment + text[insert_at:]
+
+
+def _add_install_requires_to_setup_py(src_dir, dist):
+    """Insert a new `install_requires` keyword into a setup() call with none.
+
+    Implements Req 10 on the source path. When `setup.py` exists, is non-test
+    build source, declares NO `install_requires` keyword argument at all (neither
+    an inline list literal nor a computed assignment), and calls `setup(...)`,
+    insert a new `install_requires=["<dist>"]` keyword argument into that call,
+    write the edited file through the guarded `src_dir.write`, and return
+    `setup.py`. Returns None -- the refuse signal -- when there is no `setup.py`,
+    when `setup.py` already declares `install_requires` (that is the inline-list
+    or computed path's territory), or when no `setup(` call can be located. A
+    package with NO metadata file at all is handled by the caller (never creating
+    one). The rule reads metadata statically and never executes package code
+    (Req 5.4, 10.3).
+    """
+    if not src_dir.exists("setup.py") or src_dir.is_test("setup.py"):
+        return None
+    text = src_dir.read("setup.py")
+    # Only the genuine no-install_requires case belongs here: if an
+    # `install_requires` keyword exists in any form (inline list or computed),
+    # another path owns it and this one refuses so the three cases stay disjoint.
+    if "install_requires" in text:
+        return None
+    new = _insert_install_requires(text, dist)
+    if new is None or new == text:
+        return None
+    src_dir.write("setup.py", new)
+    return "setup.py"
+
+
 def _add_dependency_to_metadata(src_dir, dist):
     """Edit the first metadata file that declares an editable dependency list.
 
@@ -507,8 +771,55 @@ def apply(src_dir, ctx=None):
         return changed
 
     # Source-import branch: the import is package source, so `dist` belongs in
-    # install_requires. Locate the first build-metadata file that declares an
-    # editable dependency list and append the mapped distribution, preserving
+    # install_requires.
+    #
+    # Computed-from-requirements-file path (Req 9): when `setup.py` computes
+    # install_requires from a requirements file named by a LITERAL filename, that
+    # file -- not an inline list -- is where the declaration lives, so it owns the
+    # whole setup.py case. Detect that specific assignment shape statically
+    # (`install_requires` set to a non-list value carrying a literal requirements
+    # filename). When it is present, this path decides the outcome exclusively: if
+    # the literal filename resolves to an existing file, the distribution is
+    # appended there (deduped, one per line) and that file is reported changed; if
+    # the filename is not a literal or the named file does not exist, the rule
+    # REFUSES (empty changed list) rather than falling through to edit some other
+    # metadata region (Req 9.3, 5.5). The rule never executes the code to learn
+    # the filename (Req 5.4).
+    if src_dir.exists("setup.py") and not src_dir.is_test("setup.py"):
+        setup_text = src_dir.read("setup.py")
+        if (_SETUP_PY_INSTALL_REQUIRES_COMPUTED_RE.search(setup_text) is not None
+                and _SETUP_PY_INSTALL_REQUIRES_RE.search(setup_text) is None):
+            # install_requires is assigned a COMPUTED (non-inline-list) value --
+            # the requirements-file path owns this setup.py exclusively.
+            edited = _add_dependency_to_requirements_file(src_dir, dist)
+            if edited is not None:
+                changed.append(edited)
+            return changed
+
+    # No-install_requires path (Req 10): when setup.py calls setup(...) but
+    # declares NO `install_requires` keyword argument at all (neither an inline
+    # list nor a computed value -- the two cases above already returned when
+    # either was present), insert a fresh `install_requires=["<dist>"]` keyword
+    # argument into the setup() call, leaving every other argument and line
+    # byte-identical (Req 10.1, 10.2, 7.1). This supersedes the earlier "refuse
+    # when no install_requires declared" wording for the setup.py case
+    # specifically: a setup() call now gets one added. A package with NO metadata
+    # file at all is NOT handled here -- `_add_install_requires_to_setup_py`
+    # refuses when there is no setup.py, and the inline-list fallback below finds
+    # no file to edit, so the rule still refuses and creates nothing (Req 10.3).
+    # The three setup.py cases (inline list, computed-from-requirements, no
+    # install_requires) are mutually exclusive: this one fires only when the word
+    # `install_requires` is absent from setup.py entirely.
+    if src_dir.exists("setup.py") and not src_dir.is_test("setup.py"):
+        setup_text = src_dir.read("setup.py")
+        if "install_requires" not in setup_text:
+            edited = _add_install_requires_to_setup_py(src_dir, dist)
+            if edited is not None:
+                changed.append(edited)
+                return changed
+
+    # Inline-list path (Req 3): locate the first build-metadata file that declares
+    # an editable dependency list and append the mapped distribution, preserving
     # every other line (Req 3.1, 3.2, 7.1). When a file is edited it is written
     # through the guarded `src_dir.write` inside `_add_dependency_to_metadata`
     # and its relpath is the only thing recorded here (Req 3.4, 6.3). When no

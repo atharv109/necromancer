@@ -2,6 +2,7 @@
 directly, so each module is loaded via importlib.util in this registry)."""
 
 import importlib.util
+import inspect
 from pathlib import Path
 
 _DIR = Path(__file__).resolve().parent
@@ -23,10 +24,37 @@ def _load(fname):
 RULES = [_load(f) for f in RULE_FILES]
 
 
-def first_matching_rule(error_text):
+def _matcher_accepts_owner(matches):
+    """Whether a rule's matches() takes a second argument (the owning file).
+
+    File-aware matchers are declared as matches(error_text, owner_file); the
+    seven single-arg rules keep matches(error_text). We introspect the
+    signature so the extra argument is passed ONLY where it is accepted, which
+    keeps the change additive and backward compatible."""
+    try:
+        sig = inspect.signature(matches)
+    except (TypeError, ValueError):
+        return False
+    positional = 0
+    for param in sig.parameters.values():
+        if param.kind in (inspect.Parameter.VAR_POSITIONAL,
+                          inspect.Parameter.VAR_KEYWORD):
+            return True
+        if param.kind in (inspect.Parameter.POSITIONAL_ONLY,
+                          inspect.Parameter.POSITIONAL_OR_KEYWORD,
+                          inspect.Parameter.KEYWORD_ONLY):
+            positional += 1
+    return positional >= 2
+
+
+def first_matching_rule(error_text, owner_file=None):
     for rule in RULES:
         try:
-            if rule.matches(error_text):
+            if _matcher_accepts_owner(rule.matches):
+                matched = rule.matches(error_text, owner_file)
+            else:
+                matched = rule.matches(error_text)
+            if matched:
                 return rule
         except Exception:  # a broken rule never silently wins
             continue
