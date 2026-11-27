@@ -1,0 +1,23 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===PyMeta3-0.5.1.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+
+==================================== ERRORS ====================================
+________________ ERROR collecting examples/terml/test_terml.py _________________
+ImportError while importing test module '/tmp/stage/src/PyMeta3-0.5.1/examples/terml/test_terml.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+examples/terml/test_terml.py:1: in <module>
+    from twisted.trial import unittest
+E   ModuleNotFoundError: No module named 'twisted'
+=========================== short test summary info ============================
+ERROR examples/terml/test_terml.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 error in 0.04s
+===DONE===

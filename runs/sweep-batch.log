@@ -1,0 +1,30 @@
+2026-11-26-015954-celery-once: FAILED - verified-source attempt failed: no commit matching the sdist (exit 43): he filter argument to control this behavior.
+<stdin>:77: DeprecationWa | no tagged source with tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+ng error: ImportError: Failed to import test module: japanize_matplotlib
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 1} -> after {'passed': 0, 'failed': 0, 'e2026-11-26-020028-jose: FAILED - verified-source attempt failed: no commit matching the sdist (exit 43): he filter argument to control this behavior.
+<stdin>:77: DeprecationWa | no tagged source with tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after2026-11-26-020053-metaphone: FAILE2026-11-26-020101-mkdocs-ex2026-11-26-020110-openapi-codec: FAILED - no matching rule for remaining error: ImportError: Failed to import test module: openapi_codec
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 1} -> after {'passed': 0, 'failed': 0, 'errors': 1}
+taphone 21:01:14
+2026-11-26-020114-opuslib: FA2026-11-26-020125-python3-xlib: FAILED - no matching rule for remaining error: 
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+, 'errors': 1}
+done openapi-codec 21:01:31
+done opuslib 21:01:31
+2026-11-26-020132-pyu2f: FAILED - no tests in source (git v0.1.5)
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+
+done qualname 21:01:53
+2026-11-26-020154-sdnecro: aborted: [Errno 2] No such file or directory: 'C:\\Users\\athar\\OneDrive\\Desktop\\kiroween\\runs\\2026-11-26-020208-tzwhere\\events.jsonl'
+, 'errors': 0}
+done sdnotify 21:02:12
+2026-11-26-020212-uptime: FAILED - no tests in source (git 31c92aeae44c2188c448e65735b534f96de39c9e)
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+done uptime 21:02:40
+2026-11-26-020241-urlcanon: FAILED - verified-source attempt failed: no commit matching the sdist (exit 43): he filter argument to control this behavior.
+<stdin>:77: DeprecationWa | no tagged source with tests
+rules applied: 0; before {'passed': 0, 'failed': 0, 'errors': 0} -> after {'passed': 0, 'failed': 0, 'errors': 0}
+done urlcanon 21:05:57
+done tzwhere 21:16:10
+ALL DONE 21:16:10

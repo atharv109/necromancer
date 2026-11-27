@@ -1,0 +1,22 @@
+===STAGE=download===
+===DLFAIL===
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-el1f6f6v/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-el1f6f6v/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 6, in <module>
+        File "/tmp/pip-download-n6n107sl/xmlrunner_f025c03a76544d398860582a829943aa/xmlrunner/__init__.py", line 3, in <module>
+          from .xmlrunner import XMLTestRunner
+        File "/tmp/pip-download-n6n107sl/xmlrunner_f025c03a76544d398860582a829943aa/xmlrunner/xmlrunner.py", line 17, in <module>
+          from unittest import TestResult, _TextTestResult, TextTestRunner
+      ImportError: cannot import name '_TextTestResult' from 'unittest' (/usr/local/lib/python3.13/unittest/__init__.py). Did you mean: 'TextTestResult'?
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'xmlrunner' when getting requirements to build wheel

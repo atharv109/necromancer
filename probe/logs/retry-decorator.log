@@ -1,0 +1,15 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===retry_decorator-1.1.1.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+..                                                                       [100%]
+=============================== warnings summary ===============================
+tests/test_callback.py:35
+  /tmp/stage/src/retry_decorator-1.1.1/tests/test_callback.py:35: PytestCollectionWarning: cannot collect test class 'TestError' because it has a __init__ constructor (from: tests/test_callback.py)
+    class TestError(Exception):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 2.07s
+===DONE===

@@ -31,18 +31,34 @@ baseline     {install_ok, collected, passed, failed, errors, first_error}
 error_found  {kind: "build"|"import"|"test", message, file, line}
 rule_applied {rule_id, title, spec_path, files, diff}
 tests_run    {collected, passed, failed, errors, duration_s, output_tail}
-verdict      {status: "revived"|"partial"|"failed"|"blocked", reason, before, after}
+test_dependency {distribution, module, rule_id, test_file?}
+verdict      {status: "revived"|"partial"|"failed"|"blocked"|"already_works", reason, before, after,
+              author_2to3?, tests_modernized?, modernize_transforms?}
 ```
 
 - `spec_path` points at the migration rule's spec under `.kiro/specs/`.
 - `diff` is unified-diff text; `files` lists the source files it touched
   (never test files — see `.kiro/steering/migration-policy.md`).
 - `output_tail` is the last lines of pytest output (capped at 40).
+- `test_dependency` records a PyPI `distribution` installed into the **test
+  environment only** to satisfy a `module` imported by a **test file**
+  (`test_file`, left byte-for-byte unchanged). It is distinct from
+  `install_requires`: no package file is written, so a test-only dependency
+  produces a `test_dependency` event and **no** `rule_applied` event. The
+  `distribution` may differ from the import `module` (e.g. `yaml` → `PyYAML`).
+  `rule_id` names the rule that requested the install
+  (`MR-2026-010-missing-dependency`). See `.kiro/specs/r010-missing-dependency/`.
 - `before` / `after` on `verdict` are `{passed, failed, errors}` counters.
 - `revived`: the package's **original, unedited** tests all pass.
 - `blocked`: a policy stops the run (e.g. the break is inside a test file).
 - `partial`: progress was made but not everything passes; `failed`: no revival
   after the applied rules.
+- `tests_modernized: true` + `modernize_transforms` (subset of
+  `alias_rename`, `two_to_three`, `moved_import`, `open_mode`): the test
+  modernizer (t001) transformed the tests, a verifier re-applied the same
+  transforms to the pristine tests byte-for-byte, and the modernized suite
+  passes; reported as "revived (tests modernized)". Omittable fields default
+  to false/empty; events without them stay valid.
 
 ## Machine-readable contract
 
@@ -50,7 +66,7 @@ verdict      {status: "revived"|"partial"|"failed"|"blocked", reason, before, af
 - `contract/packages.schema.json` — JSON Schema for `packages.json`
   (entries: `name`, `version`, `category` (probe category:
   `fixable`/`env`/`already_works`/`no_tests`), `status`
-  (`dead`/`reviving`/`revived`/`failed`/`blocked`), `latest_run_id`
+  (`dead`/`reviving`/`revived`/`failed`/`blocked`/`already_works`), `latest_run_id`
   (`null` until a run exists)).
 
 ## Fixtures
@@ -61,3 +77,31 @@ without the engine: a `revived` run, a `failed` run, a `blocked` run, and a
 mode has something to play. `tests/test_contract.py` validates every fixture
 against the schemas and checks the `seq` / `ts` invariants
 (`uv run pytest` from the repo root).
+
+## Additive fields (sweep round)
+
+- `run_started` may carry `source: {kind: "sdist"|"git", url, ref}` — where the
+  package's source came from: the PyPI sdist (`ref` = its PyPI version) or a
+  git checkout from the project's GitHub repo, pinned to a tag matching the
+  release (`ref` = the exact tag; the engine never guesses at a commit). When
+  the engine starts from the sdist and later switches to the repo (sdist has
+  no tests), it appends a second `run_started` carrying the git `source`; it
+  is a restart marker, and the run re-baselines there.
+- `source` may carry an optional `note` (e.g. `"verified against sdist"`): set
+  when `ref` names a commit sha chosen by matching the repo's newest commit at
+  or before the sdist release date whose non-test files equal the sdist byte
+  for byte (CRLF→LF normalized; `setup.cfg` compared as parsed INI with the
+  auto-stamped `[egg_info]` section dropped).
+- `tests_run` and `baseline` may carry `runner: "pytest"|"unittest"` (default
+  "pytest"): which test runner produced the counts. When pytest collects 0 tests
+  (exit 5), the sandbox retries the author's own suite with
+  `python -m unittest discover` (patterns `test*.py` then `*test*.py`) from the
+  source root; test files are never modified by this.
+- `verdict` may carry `author_2to3: bool` (defaults to false when absent;
+  true when the run's revival chain included the r004-author-2to3 rule).
+  Additive: validators must accept events without these fields.
+- A new event `type` `test_dependency` (r010-missing-dependency) records a
+  distribution installed into the test environment only, distinct from
+  `install_requires`. Required extras: `distribution`, `module`, `rule_id`;
+  optional `test_file`. Additive: the `type` enum only grew, so every pre-r010
+  event still validates and no existing event gained a required field.

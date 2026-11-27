@@ -1,0 +1,24 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===Flask-BasicAuth-0.2.0.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting test_basicauth.py ______________________
+ImportError while importing test module '/tmp/stage/src/Flask-BasicAuth-0.2.0/test_basicauth.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_basicauth.py:5: in <module>
+    from flask.ext.basicauth import BasicAuth
+E   ModuleNotFoundError: No module named 'flask.ext'
+=========================== short test summary info ============================
+ERROR test_basicauth.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.33s
+===DONE===

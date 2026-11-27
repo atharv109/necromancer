@@ -1,0 +1,21 @@
+# Necromancer census v3 - outcome per package after real tests
+
+Outcome of the revive pipeline (probe evidence + engine runs; engine wins).
+already_passing packages are not dead and are excluded from revive targets.
+Regenerate: uv run python probe/census.py --title 3
+
+| outcome | count | packages |
+|---|---|---|
+| blocked | 13 | aiosocks, airwaveapiclient, akamai-edgeauth, django-rest-auth, djangorestframework-, flask-basicauth, flask-cache, pylint-flask, python-arptable, sops, street-address, talon, unittest2 |
+| already_passing (excluded: not dead) | 18 | cashaddress, clint, contextvars, csscompressor, func-timeout, ipaddr, mock-open, odfpy, paste, pure25519, pybars3, pyffx, pystache, retry-decorator, soundex, untokenize, webassets, zss |
+| still_no_tests | 188 | android-backup, apiclient, apkutils2, args, asyncoro, autograd-gamma, avro-gen, azure, azure-mgmt, azure-storage, bash, betterproto, bootstrapped, bson, callee, celery-once, cfgraph, classproperties, click-completion, cloudml-hypertune, configparser2, contexttimer, cov-core, cppclean, cssmin, dateformat, df2gspread, dictobj, distance, dj-static, django-crequest, django-crontab, django-modeladmin-re, django-settings-expo, django-slowtests, dockerpty, docx, durations, easydict, envparse, esprima, f5-icontrol-rest, faker-e164, feedfinder2, fernet, ffmpeg, flake8-cognitive-com, flake8-cognitive-complexity, flake8-junit-report, flameprof, flask-bootstrap, flask-graphql, Flask-OAuth, flask-script, flask-sslify, font-roboto, fpdf, functools32, fusepy, geohash2, glob2, gnupg, gputil, grapheme, graphlib, graphql-client, graphql-server-core, graphqlclient, grpc-google-logging-, grpc-google-pubsub-v, hammock, hkdf, idna-ssl, iso-639, jieba, jieba3k, jose, json2html, jsonpath-rw, jstyleson, julian, langid, lazyasd, logbook, logstash-formatter, lzstring, maxminddb-geolite2, memoized-property, millify, miscreant, mockredispy, mouseinfo, names, neovim, onetimepass, onvif-zeep, openlocationcode, packbits, patch, pathtools, pdfminer, phpserialize, pika-stubs, pipfile, pkcs7, progressbar, promise, protobuf3-to-dict, proxy-tools, ptable, py-ubjson, py3dbp, pyaes, pyandoc, pyDes, pygeotile, pygetwindow, pyhdb, pyhwp, pyinotify, pyinvoke, pypdf4, pyqrcode, pyrabbit, pyric, pyscrypt, pysingleton, pyspf, pytest-logging, pytest-timeouts, pytest-watch, python-baseconv, python-bitcoinrpc, python-speech-features, python-status, pyu2f, pyzk, qrcode-terminal, qualname, ratelimit, rdp, requests-oauth, rest-condition, reverse-geocoder, salesforce-bulk, sdnotify, sendgrid-python, simplegeneric, singleton-decorator, siphash, slacker, slackweb, slugify, snownlp, speaklater, sqltap, static3, str2bool, stringcase, subprocess-run, sure, surrogate, surt, tabula, tailer, timeout-decorator, tonyg-rfc3339, tree, twofish, tzwhere, ulid, ummalqura, unicodecsv, Unipath, uptime, urlcanon, validate-email, varint, visitor, webrtcvad, win-unicode-console, word2number, wordninja, workdays, www-authenticate, yolk3k, zipencrypt, zmq |
+| failed (family: break inside a test file (migration policy: blocked)) | 1 | mox |
+| failed (family: build errors (setup/metadata)) | 1 | slimit |
+| failed (family: collections ABC relocations) | 1 | httplib2shim |
+| failed (family: removed API attributes or namespaces) | 8 | dumbyaml, gcloud, infi-pyutils, metaphone, phonetics, pickle-mixin, pytest-catchlog, sqlalchemy-migrate |
+| failed (family: removed stdlib behavior (open U mode)) | 1 | nose-parameterized |
+| failed (family: removed stdlib module (PEP 594 / deprecated)) | 2 | htmlmin, money |
+| failed (family: suite cannot run under pytest (stall over 180s)) | 2 | nose, pretrainedmodels |
+| failed (family: test-expectation drift (no rule possible)) | 49 | awesome-slugify, backports-ssl, cloudshell-core, cronex, django-bootstrap-for, django-compat, expects, ezodf, flashtext, flex, fuzzy, hanziconv, ignore, importlib, japanize-matplotlib, jws, lazy-import, lime, mkdocs-exclude, mpyq, mysql-python, nanotime, numerize, openapi-codec, opuslib, pep8, polyglot, pycampbellcr1000, pyexecjs, pygrok, pyhs2, pylink, pysnowflake, pyspark-pandas, pytdx, pytelegraf, pytest-json, python-librsync, python-openid, python-speech-featur, python-terraform, python-vxi11, python3-xlib, pytoshop, seqeval, shortid, sseclient, teradata, webui |
+
+Total: 284 packages.

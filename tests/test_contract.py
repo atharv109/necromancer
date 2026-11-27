@@ -46,7 +46,7 @@ def test_schemas_are_draft202012():
 
 
 def test_fixture_runs_exist():
-    assert len(run_dirs()) == 3
+    assert len(run_dirs()) == 5
 
 
 @pytest.mark.parametrize("run_dir", run_dirs(), ids=lambda d: d.name)
@@ -90,10 +90,10 @@ def test_packages_json_conforms_to_schema():
 
 def test_packages_cover_the_eight_expected_entries():
     pkgs = json.loads((FIXTURES / "packages.json").read_text(encoding="utf-8"))
-    assert len(pkgs) == 8
-    assert len([p for p in pkgs if p["status"] == "dead"]) == 5
+    assert len(pkgs) == 9
+    assert len([p for p in pkgs if p["status"] == "dead"]) == 4
     assert {p["name"] for p in pkgs} == {
-        "pathtools", "Flask-Cache", "unittest2",
+        "pathtools", "Flask-Cache", "unittest2", "metaphone",
         "mox", "nose", "sure", "logbook", "slimit",
     }
 
@@ -102,7 +102,7 @@ def test_latest_run_ids_resolve_and_verdicts_match_status():
     pkgs = json.loads((FIXTURES / "packages.json").read_text(encoding="utf-8"))
     by_status = {
         "pathtools": "revived", "Flask-Cache": "blocked",
-        "unittest2": "failed",
+        "unittest2": "failed", "metaphone": "revived", "sure": "revived",
     }
     checked = 0
     for pkg in pkgs:
@@ -119,4 +119,143 @@ def test_latest_run_ids_resolve_and_verdicts_match_status():
             assert verdicts[0]["status"] == by_status[pkg["name"]]
             assert pkg["status"] == by_status[pkg["name"]]
         checked += 1
-    assert checked == 3, "the three fixture runs must be referenced"
+    assert checked == 5, "all fixture runs referenced by packages.json count"
+
+
+def test_modernized_verdict_fields_validate():
+    """Additive (t001 task 13): verdicts MAY carry tests_modernized +
+    modernize_transforms; only the four registered category names pass."""
+    verdict = load_events(FIXTURES / "runs" / "2026-11-26-metaphone")[-1]
+    assert verdict["tests_modernized"] is True
+    assert verdict["modernize_transforms"] == ["alias_rename"]
+    EVENT_VALIDATOR.validate(verdict)
+
+
+def test_modernize_fields_are_additive():
+    """Events without the t001 fields (every pre-t001 fixture) still validate."""
+    for run_dir in run_dirs():
+        if run_dir.name == "2026-11-26-metaphone":
+            continue
+        for event in load_events(run_dir):
+            assert "tests_modernized" not in event
+            assert "modernize_transforms" not in event
+            EVENT_VALIDATOR.validate(event)
+
+
+def test_modernize_transforms_reject_unknown_category():
+    invalid = load_events(FIXTURES / "runs" / "2026-11-26-metaphone")[-1]
+    invalid = dict(invalid)
+    invalid["modernize_transforms"] = ["alias_rename", "made_up_category"]
+    with pytest.raises(Exception):
+        EVENT_VALIDATOR.validate(invalid)
+    invalid["modernize_transforms"] = []
+    EVENT_VALIDATOR.validate(invalid)
+
+
+# --- engine-written runs (contract also governs everything under runs/) ---
+
+RUNS_DIR = REPO / "runs"
+
+
+def engine_run_dirs():
+    if not RUNS_DIR.is_dir():
+        return []
+    return sorted(d for d in RUNS_DIR.iterdir()
+                  if d.is_dir() and (d / "events.jsonl").is_file())
+
+
+def test_engine_runs_conform_contract():
+    for run_dir in engine_run_dirs():
+        events = load_events(run_dir)
+        assert events
+        for event in events:
+            EVENT_VALIDATOR.validate(event)
+        assert [e["seq"] for e in events] == list(range(len(events)))
+        tss = [datetime.fromisoformat(e["ts"]) for e in events]
+        assert tss == sorted(tss) and len(set(tss)) == len(tss)
+        assert all(e["run_id"] == run_dir.name for e in events)
+        assert len({e["pkg"] for e in events}) == 1
+        assert events[-1]["type"] == "verdict"
+        verdicts = [e for e in events if e["type"] == "verdict"]
+        assert len(verdicts) == 1
+
+
+def test_engine_packages_json_conforms_contract():
+    path = RUNS_DIR / "packages.json"
+    if not path.exists():
+        pytest.skip("no engine packages.json yet")
+    PACKAGES_VALIDATOR.validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def test_test_dependency_event_validates():
+    """Additive (r010 task 6.2): a test_dependency event records a distribution
+    installed into the TEST environment only, distinct from install_requires."""
+    event = next(
+        e for e in load_events(FIXTURES / "runs" / "2026-11-27-sure")
+        if e["type"] == "test_dependency")
+    assert event["distribution"] == "mock"
+    assert event["module"] == "mock"
+    assert event["rule_id"] == "MR-2026-010-missing-dependency"
+    assert event["test_file"] == "tests/test_assertions.py"
+    EVENT_VALIDATOR.validate(event)
+
+
+def test_test_dependency_distinct_from_install_requires():
+    """The test_dependency fixture run edits no package file: a test-only
+    dependency is never recorded as a rule_applied source edit."""
+    events = load_events(FIXTURES / "runs" / "2026-11-27-sure")
+    assert any(e["type"] == "test_dependency" for e in events)
+    assert not any(e["type"] == "rule_applied" for e in events), \
+        "a test-only dependency changes no package file, so no rule_applied"
+
+
+def test_test_dependency_event_is_additive():
+    """Pre-r010 fixtures carry no test_dependency event and still validate."""
+    for run_dir in run_dirs():
+        if run_dir.name == "2026-11-27-sure":
+            continue
+        for event in load_events(run_dir):
+            assert event["type"] != "test_dependency"
+            EVENT_VALIDATOR.validate(event)
+
+
+def test_test_dependency_event_requires_its_fields():
+    """distribution, module, and a well-formed rule_id are required; a bad
+    rule_id or a missing field is rejected."""
+    base = {"ts": "2026-11-27T09:10:27.000Z", "run_id": "td-smoke",
+            "seq": 0, "pkg": "sure", "type": "test_dependency"}
+    EVENT_VALIDATOR.validate(dict(base, distribution="PyYAML", module="yaml",
+                                  rule_id="MR-2026-010-missing-dependency"))
+    # test_file is optional
+    EVENT_VALIDATOR.validate(dict(base, distribution="PyYAML", module="yaml",
+                                  rule_id="MR-2026-010-missing-dependency",
+                                  test_file="tests/test_yaml.py"))
+    for bad in (
+        dict(base, module="yaml", rule_id="MR-2026-010-missing-dependency"),
+        dict(base, distribution="PyYAML",
+             rule_id="MR-2026-010-missing-dependency"),
+        dict(base, distribution="PyYAML", module="yaml"),
+        dict(base, distribution="PyYAML", module="yaml", rule_id="r010"),
+    ):
+        with pytest.raises(Exception):
+            EVENT_VALIDATOR.validate(bad)
+
+
+def test_events_with_runner_field_validate():
+    """Additive runner field (pytest|unittest) accepted on baseline + tests_run."""
+    import json
+    from tests.test_contract import EVENT_VALIDATOR  # reuse module-level validator
+    base = {"ts": "2026-11-25T10:00:00.000Z", "run_id": "runner-smoke",
+            "seq": 0, "pkg": "pkg", "type": "tests_run"}
+    EVENT_VALIDATOR.validate(dict(base, runner="pytest", collected=1, passed=1,
+                                  failed=0, errors=0, duration_s=0.1,
+                                  output_tail=["ok"]))
+    EVENT_VALIDATOR.validate(dict(base, type="baseline", runner="unittest",
+                                  install_ok=True, collected=1, passed=1, failed=0,
+                                  errors=0, first_error=""))
+    try:
+        EVENT_VALIDATOR.validate(dict(base, runner="nose"))
+    except Exception:
+        pass
+    else:
+        raise AssertionError("bad runner accepted")

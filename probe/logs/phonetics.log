@@ -1,0 +1,24 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===phonetics-1.0.5.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+F
+=================================== FAILURES ===================================
+_______________________ MetaphoneTestCase.test_cc_words ________________________
+
+self = <phonetics.tests.test_metaphone.MetaphoneTestCase testMethod=test_cc_words>
+
+    def test_cc_words(self):
+        result = phonetics.dmetaphone("accident")
+>       self.assertEquals(result, ("AKSTNT", ""))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MetaphoneTestCase' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+
+phonetics/tests/test_metaphone.py:194: AttributeError
+=========================== short test summary info ============================
+FAILED phonetics/tests/test_metaphone.py::MetaphoneTestCase::test_cc_words - ...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.05s
+===DONE===

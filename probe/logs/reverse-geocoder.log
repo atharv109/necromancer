@@ -1,0 +1,22 @@
+===STAGE=download===
+===DLFAIL===
+                        ERROR: Failed to build 'ninja' when installing backend dependencies for ninja
+                        [end of output]
+      
+                    note: This error originates from a subprocess, and is likely not a problem with pip.
+                  ERROR: Failed to build 'patchelf' when installing backend dependencies for patchelf
+                  [end of output]
+      
+              note: This error originates from a subprocess, and is likely not a problem with pip.
+            ERROR: Failed to build 'meson-python' when installing backend dependencies for meson-python
+            [end of output]
+      
+        note: This error originates from a subprocess, and is likely not a problem with pip.
+      ERROR: Failed to build 'numpy' when installing build dependencies for numpy
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'reverse-geocoder' when installing backend dependencies for reverse-geocoder

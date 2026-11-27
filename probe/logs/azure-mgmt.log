@@ -1,0 +1,22 @@
+===STAGE=download===
+===DLFAIL===
+      https://aka.ms/azsdk/python/all
+      
+      Here's a non-exhaustive list of common packages:
+      
+      -  azure-mgmt-compute (https://pypi.python.org/pypi/azure-mgmt-compute) : Management of Virtual Machines, etc.
+      -  azure-mgmt-network (https://pypi.python.org/pypi/azure-mgmt-network) : Management of Network interfaces, Public IP, etc.
+      -  azure-mgmt-storage (https://pypi.python.org/pypi/azure-mgmt-storage) : Management of storage accounts.
+      -  azure-mgmt-resource (https://pypi.python.org/pypi/azure-mgmt-resource) : Generic package about Azure Resource Management (ARM)
+      
+      A more comprehensive discussion of the rationale for this decision can be found in the following issue:
+      https://github.com/Azure/azure-sdk-for-python/issues/10646
+      
+      
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'azure-mgmt' when getting requirements to build wheel

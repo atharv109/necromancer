@@ -1,0 +1,91 @@
+"""Run-event writer: validates every event against the contract schema before
+appending it to runs/<run_id>/events.jsonl, and crashes loudly on mismatch
+(CONTRACT.md is the interface; nothing invalid may reach the dashboard)."""
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+REPO = Path(__file__).resolve().parents[1]
+_RUNS = REPO / "runs"
+_EVENT_SCHEMA = json.loads(
+    (REPO / "contract" / "run-event.schema.json").read_text(encoding="utf-8"))
+
+
+class ContractViolation(RuntimeError):
+    pass
+
+
+class EventWriter:
+    def __init__(self, run_id: str, pkg: str):
+        self.run_id = run_id
+        self.pkg = pkg
+        self.dir = _RUNS / run_id
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.path = self.dir / "events.jsonl"
+        self.seq = 0
+        self._validator = Draft202012Validator(_EVENT_SCHEMA)
+        self._last_ts: datetime | None = None
+
+    def write(self, type: str, **fields) -> dict:  # noqa: A002
+        now = datetime.now(timezone.utc)
+        if self._last_ts is not None and now <= self._last_ts:
+            now = self._last_ts + timedelta(microseconds=1)
+        self._last_ts = now
+        event = {
+            "ts": now.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z",
+            "run_id": self.run_id,
+            "seq": self.seq,
+            "pkg": self.pkg,
+            "type": type,
+            **fields,
+        }
+        errors = sorted(self._validator.iter_errors(event), key=lambda e: e.path)
+        if errors:
+            details = "; ".join(f"{list(e.path)}: {e.message}" for e in errors)
+            raise ContractViolation(
+                f"event does not satisfy the contract (type={type!r}): {details}\n"
+                f"event={json.dumps(event, ensure_ascii=False)[:2000]}")
+        with self.path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+        self.seq += 1
+        return event
+
+
+def update_packages_index(name: str, version: str, category: str,
+                          status: str, run_id: str | None) -> None:
+    """Upsert one entry in runs/packages.json (CONTRACT.md's package index)."""
+    path = _RUNS / "packages.json"
+    entries = []
+    if path.exists():
+        entries = json.loads(path.read_text(encoding="utf-8"))
+    entry = None
+    for e in entries:
+        if e.get("name") == name:
+            entry = e
+            break
+    if entry is None:
+        entry = {"name": name, "version": version, "category": category,
+                 "status": status, "latest_run_id": run_id}
+        entries.append(entry)
+    else:
+        if version:
+            entry["version"] = version
+        entry["category"] = category
+        entry["status"] = status
+        entry["latest_run_id"] = run_id
+    entries.sort(key=lambda e: e["name"].lower())
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        json.dump(entries, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+
+def make_run_id(pkg: str, moment: datetime | None = None) -> str:
+    moment = moment or datetime.now(timezone.utc)
+    safe = re.sub(r"-+", "-", "".join(
+        c if c.isalnum() else "-" for c in pkg.lower())).strip("-")
+    return f"{moment:%Y-%m-%d-%H%M%S}-{safe[:20]}"

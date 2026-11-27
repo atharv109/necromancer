@@ -1,0 +1,487 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Set up the modernize package skeleton and shared errors": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713756747
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713764618
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714248577
+      }
+    ],
+    "2.1 Implement the Alias_Table": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713756854
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714251567
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714338515
+      }
+    ],
+    "2.3 Define the Fixer_Subset and the Transform_Set name set": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713756954
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714252499
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714339835
+      }
+    ],
+    "3.1 Implement test-function count, assert-call count, and expected-literal multiset": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713757060
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714253589
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714340837
+      }
+    ],
+    "4.1 Implement the Alias_Rename transform": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713757143
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714345736
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714591284
+      }
+    ],
+    "4.2 Implement the Moved_Import transform": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713757221
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714346694
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714591605
+      }
+    ],
+    "4.3 Implement the Open_Mode transform": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713757345
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714348083
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714593807
+      }
+    ],
+    "5.1 Add the restricted 2to3 container invocation to the sandbox": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713757433
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714348782
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714594981
+      }
+    ],
+    "5.2 Implement the Two_To_Three transform with the fixer-subset guard": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713757512
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714598617
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714716756
+      }
+    ],
+    "6.1 Build the closed Transform_Set and `apply_all`": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713757623
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714719915
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714813154
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713757706
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714816005
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714838221
+      }
+    ],
+    "8.1 Implement independent re-application and the three checks": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713757795
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714841274
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714955676
+      }
+    ],
+    "9.1 Implement `try_modernize` orchestration": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713757909
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714958445
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795715098654
+      }
+    ],
+    "9.2 Implement the audited test-only write path": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713758000
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795715101146
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795715187455
+      }
+    ],
+    "10.1 Insert the Modernizer between Blocked_By_Test and the blocked verdict": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713758080
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795715190336
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795715318393
+      }
+    ],
+    "11. Add hypothesis to dev dependencies": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713758208
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795715321921
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795715359884
+      }
+    ],
+    "12. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713758290
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795715362368
+      },
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795716653225
+      }
+    ],
+    "13. [Claude Code] Additive contract/schema/fixtures change — OWNED EXTERNALLY, do NOT implement": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795713758376
+      }
+    ],
+    "2. Define the closed data tables (single sources of truth)": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714339927
+      }
+    ],
+    "3. Implement AST analysis helpers": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714340924
+      }
+    ],
+    "4. Implement the three host-only transforms": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714594093
+      }
+    ],
+    "5. Implement the 2to3 Docker runner and the Two_To_Three transform": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714716907
+      }
+    ],
+    "6. Assemble the Transform_Set registry and apply-all": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714813300
+      }
+    ],
+    "8. Implement the Verifier trust boundary": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795714955754
+      }
+    ],
+    "9. Implement the tier entry point and the test-only write path": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795715187545
+      }
+    ],
+    "10. Wire the tier into the runner and emit the modernized verdict": [
+      {
+        "executionId": "4b57de07-e57b-450f-afcf-336156a00ec8",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795715318495
+      }
+    ],
+    "2.2 Write example test for the Alias_Table": [
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795718314594
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795720518380
+      }
+    ],
+    "2.4 Write example tests for the closed sets": [
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795718343097
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795720514570
+      }
+    ],
+    "3.2 Write property + example tests for analysis": [
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795718343352
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795720517628
+      }
+    ],
+    "4.4 Write property tests for the host-only transforms": [
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795718343602
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795720518532
+      }
+    ],
+    "5.3 Write edge + integration + smoke tests for the 2to3 path": [
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795718343723
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795720518046
+      }
+    ],
+    "6.2 Write property tests for idempotence and attribution": [
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795720521560
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795721461807
+      }
+    ],
+    "8.2 Write property tests for the Verifier": [
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795720522989
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795721435412
+      }
+    ],
+    "8.3 Write property test for rejection + restoration (tampered candidates)": [
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795720523942
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795721508924
+      }
+    ],
+    "9.3 Write property + example tests for activation and write containment": [
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795720525345
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795721492603
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795721680279
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795721883919
+      }
+    ],
+    "10.2 Write activation + verdict example tests against the local schema copy": [
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795720526203
+      },
+      {
+        "executionId": "86f05122-9e9a-406a-9aa2-57449e58d4bc",
+        "chatSessionId": "sess_0f1b793d-cd5e-4414-a5b0-acf09840a0d9",
+        "timestamp": 1795721450033
+      }
+    ]
+  }
+}

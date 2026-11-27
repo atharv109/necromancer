@@ -1,0 +1,44 @@
+===STAGE=download===
+===SDIST-EXTRACT===
+===SDIST===python3-xlib-0.15.tar.gz
+===STAGE=install-pytest===
+===STAGE=install-pkg===
+===STAGE=pytest===
+..F
+=================================== FAILURES ===================================
+_____________________________ TestExpose.testPack0 _____________________________
+
+self = <test_events_be.TestExpose testMethod=testPack0>
+
+    def testPack0(self):
+        bin = event.Expose._fields.to_binary(*(), **self.evt_args_0)
+        try:
+>           assert bin == self.evt_bin_0
+E           AssertionError: assert b'\xfe\x00\xc...0\x00\x00\x00' == b'\xfe\x00\xd...0\x00\x00\x00'
+E             
+E             At index 2 diff: b'\xcc' != b'\xdb'
+E             Use -v to get more diff
+
+test/test_events_be.py:116: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+self = <test_events_be.TestExpose testMethod=testPack0>
+
+    def testPack0(self):
+        bin = event.Expose._fields.to_binary(*(), **self.evt_args_0)
+        try:
+            assert bin == self.evt_bin_0
+        except AssertionError:
+>           raise AssertionError(tohex(bin))
+E           AssertionError: '\xfe\x00\xcc\xdb' '\x64\x35\x5b\x52' \
+E                       '\x4e\x42\x28\x4d' '\x01\x67\xc6\x56' \
+E                       '\xd6\xea\x00\x00' '\x00\x00\x00\x00' \
+E                       '\x00\x00\x00\x00' '\x00\x00\x00\x00'
+
+test/test_events_be.py:118: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_events_be.py::TestExpose::testPack0 - AssertionError: '\xfe\...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed in 1.18s
+===DONE===

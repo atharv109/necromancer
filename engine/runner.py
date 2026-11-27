@@ -1,0 +1,641 @@
+﻿"""Revive runner: baseline -> (error -> rule -> tests_run) loop -> verdict.
+
+Loop semantics (per the user's spec): stop when all tests pass (revived), when
+the error is inside a test file (blocked), when no rule matches or a rule
+brings no progress (failed); keep applying rules while they make progress,
+max 8; budget exhausted with improvement still failing -> partial.
+"""
+from __future__ import annotations
+
+import difflib
+import json
+import re
+import time
+from pathlib import Path
+
+import shutil
+
+import engine.sandbox as sandbox
+import engine.source as source
+from engine import modernize
+from engine.events import (
+    EventWriter, _EVENT_SCHEMA, make_run_id, update_packages_index)
+from engine.guard import GuardViolation, SourceTree, is_test_path, verify_checksums
+from engine.rules import first_matching_rule
+
+FAIL_RE = re.compile(
+    r"(ModuleNotFoundError|ImportError|AttributeError|SyntaxError"
+    r"|ValueError|InvalidVersion|invalid mode|No module named)")
+FRAME_RE = re.compile(r"^(\S+\.py):\d+: in <module>")
+UT_FILE_RE = re.compile(r'^File "([^"]+\.py)", line \d+')
+SUMM_FRAME_RE = re.compile(r"^(\S+\.py):(\d+): ")
+COLLECT_ERR_RE = re.compile(r"ERROR collecting (\S+)")
+SUMMARY_RE = re.compile(r"\bin\s+\d+(?:\.\d+)?s\b")
+COUNT_RE = re.compile(r"(\d+)\s+(passed|failed|errors?)\b")
+NO_TESTS_RE = re.compile(r"no tests ran")
+MAX_RULES = 8
+# Sandbox exit codes that mean the test environment never got far enough to run
+# the suite: 32 package install failed, 33 no sdist dir, 34 a requested
+# test-environment dependency failed to install (the r010 test-install channel),
+# 124 the run timed out. Any of these is an "install failure", not a test result.
+INSTALL_FAIL_CODES = (32, 33, 34, 124)
+RUNS_DIR = Path(__file__).resolve().parents[1] / "runs"
+LAST_RUN = {"id": None}
+
+
+def counts_of(out):
+    passed = failed = errors = 0
+    last = None
+    for line in out.splitlines():
+        if SUMMARY_RE.search(line) and COUNT_RE.search(line):
+            last = line
+    if last:
+        for m in COUNT_RE.finditer(last):
+            v, k = int(m.group(1)), m.group(2).lower()
+            if k == "passed":
+                passed = v
+            elif k == "failed":
+                failed = v
+            else:
+                errors = v
+    else:
+        # unittest discover fallback: "Ran N tests" + OK / FAILED (failures=a, errors=b)
+        ran = None
+        res = {}
+        for line in out.splitlines():
+            s = line.strip()
+            m = re.match(r"^Ran (\d+) tests?\b", s)
+            if m:
+                ran, res = int(m.group(1)), {}
+                continue
+            if ran is None:
+                continue
+            m = re.search(r"failures=(\d+)", s)
+            if m:
+                res["failed"] = int(m.group(1))
+            m = re.search(r"errors=(\d+)", s)
+            if m:
+                res["errors"] = int(m.group(1))
+            if s == "OK":
+                res["failed"] = res.get("failed", 0)
+                res["errors"] = 0
+        if ran is not None:
+            failed = res.get("failed", 0)
+            errors = res.get("errors", 0)
+            return {"passed": max(ran - failed - errors, 0), "failed": failed,
+                    "errors": errors}
+    return {"passed": passed, "failed": failed, "errors": errors}
+
+
+def runner_of(out):
+    """Which test runner produced this output (===RUNNER=== marker; default pytest)."""
+    marker = None
+    for line in (out or "").splitlines():
+        if line.startswith("===RUNNER==="):
+            marker = line.removeprefix("===RUNNER===").strip()
+    return marker if marker in ("pytest", "unittest") else "pytest"
+
+
+def first_error_of(out):
+    skip = ("ImportError while importing test module", "Hint:")
+    lines = out.splitlines()
+    for line in lines:
+        s = line.strip()
+        if FAIL_RE.search(s) and not any(s.startswith(p) for p in skip):
+            return s[:300]
+    # pip hides the real install-failure reason inside a box:
+    #   "[1 lines of output]" / "<actual error>" / "[end of output]"
+    for i, line in enumerate(lines):
+        if re.search(r"lines of output\]", line.strip()):
+            for j in range(i + 1, min(i + 10, len(lines))):
+                s = lines[j].strip()
+                if not s:
+                    continue
+                if s == "[end of output]":
+                    break
+                return s[:300]
+    return ""
+
+
+def owner_file_of(out, first_error):
+    lines = out.splitlines()
+    idx = None
+    for i, line in enumerate(lines):
+        if first_error and line.strip().startswith(first_error[:60]):
+            idx = i
+            break
+    if idx:
+        for i in range(idx - 1, -1, -1):
+            m = FRAME_RE.match(lines[i])
+            if m:
+                return m.group(1)
+    # Runtime failures inside a test method carry no import frame: pytest's
+    # long-repr puts `<path>.py:<line>: <Error>` AFTER the E-lines (block
+    # terminator), the unittest runner puts `File "<path>", line N` before.
+    # Scan outward in both directions, nearest-first around the error line
+    # (t001's Blocked_By_Test covers runtime test breaks, e.g. an
+    # assertEquals AttributeError raised inside a test body).
+    for step in range(1, max(len(lines), 1)):
+        for pos in (idx - step, idx + step) if idx is not None else (step,):
+            if pos < 0 or pos >= len(lines):
+                continue
+            s = lines[pos].strip()
+            m = UT_FILE_RE.match(s)
+            if m:
+                return m.group(1)
+            m = SUMM_FRAME_RE.match(s)
+            if m:
+                return m.group(1)
+    cm = COLLECT_ERR_RE.search(out)
+    return cm.group(1) if cm else ""
+
+
+def output_tail(out, n=40):
+    lines = [ln.rstrip() for ln in out.splitlines() if ln.strip()]
+    return lines[-n:]
+
+
+def error_kind_of(out, text):
+    haystack = out or text
+    if re.search(r"INSTALLFAIL|InvalidVersion|Invalid version|metadata-generation-failed", haystack):
+        return "build"
+    if re.search(r"error during collection|ImportError|ModuleNotFoundError", haystack):
+        return "import"
+    return "test"
+
+
+def unified_diff(old, new, rel):
+    d = difflib.unified_diff(old.splitlines(), new.splitlines(),
+                             fromfile="a/" + rel, tofile="b/" + rel,
+                             lineterm="")
+    return "\n".join(d)
+
+
+def r004_mismatches(tree, expected):
+    missing_or_changed = []
+    for rel, sha in sorted(expected.items()):
+        live = tree.root / rel.replace("\\", "/")
+        if not live.exists():
+            missing_or_changed.append(rel + " missing")
+            continue
+        import hashlib as _h
+        digest = _h.sha256(live.read_bytes()).hexdigest()
+        if digest != sha:
+            missing_or_changed.append(rel + " differs")
+    return missing_or_changed
+
+
+def _probe_category(package):
+    path = Path(__file__).resolve().parents[1] / "probe" / "results.jsonl"
+    if path.exists():
+        for ln in path.read_text(encoding="utf-8").splitlines():
+            if not ln.strip():
+                continue
+            row = json.loads(ln)
+            if (row.get("name") or "").lower() == package.lower():
+                return row.get("category", "env")
+    return "env"
+
+
+def _classify_packages_status(verdict_status):
+    mapping = {"revived": "revived", "failed": "failed",
+               "blocked": "blocked", "partial": "reviving",
+               "reviving": "reviving", "already_works": "already_works"}
+    return mapping.get(verdict_status, "failed")
+
+
+def _contract_supports_modernize_fields():
+    """Whether contract/run-event.schema.json's verdict branch already declares
+    `tests_modernized` / `modernize_transforms`.
+
+    This is the Claude-Code-owned additive contract change (task 13). Until it
+    lands, the verdict branch's top-level `unevaluatedProperties: false` would
+    reject these two fields, so `EventWriter` cannot write them. We detect
+    support by inspecting the schema the writer validates against, and only pass
+    the new fields into `w.write("verdict", ...)` once the contract defines
+    them. The engine side is otherwise fully wired: the modernized verdict
+    becomes writable the moment task 13 extends the schema, with no further code
+    change here. The ModernizeResult is always carried in the returned value so
+    callers see the outcome regardless of the contract state.
+    """
+    for clause in _EVENT_SCHEMA.get("allOf", []):
+        then = clause.get("then", {})
+        props = then.get("properties", {})
+        if props.get("type", {}).get("const") == "verdict":
+            return ("tests_modernized" in props
+                    and "modernize_transforms" in props)
+    return False
+
+
+class RunAborted(RuntimeError):
+    pass
+
+
+def _revive_inner(package, log=None):
+    def log(msg):
+        pass
+    log = log or (lambda s: None)
+    sandbox.ensure_base_image()
+    run_id = make_run_id(package)
+    LAST_RUN["id"] = run_id
+    work = RUNS_DIR / run_id / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    log(f"[{run_id}] extracting sdist ...")
+    cname = "necro-setup-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40]
+    version = sandbox.extract_sdist(package, work, cname)
+    log(f"[{run_id}] version {version}")
+    w = EventWriter(run_id, package)
+    pkg_info = None
+    try:
+        pkg_info = source.pypi_info(package, work=work)
+    except Exception as exc:
+        log(f"[{run_id}] PyPI metadata fetch failed: {exc}")
+    src_url = source.sdist_url(pkg_info) if pkg_info else None
+    run_started_fields = {"version": version, "python": "3.13"}
+    if src_url:
+        run_started_fields["source"] = {"kind": "sdist", "url": src_url, "ref": str(version)}
+    first_error2 = None
+    w.write("run_started", **run_started_fields)
+
+    src = work / "src"
+    sdist_root = next((c for c in src.iterdir() if c.is_dir()), None)
+    if sdist_root is None:
+        raise RunAborted(f"{run_id}: no sdist root under work/src")
+    tree = SourceTree(sdist_root)
+    snapshot = tree.checksums()
+    ctx = {"pristine_texts": {rel: tree.read(rel) for rel in tree.relpaths(".py")},
+           "sdist_root": tree.root, "work": work,
+           "cname": "necro-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:30],
+           # Test-environment install channel (r010). A rule whose fix is a
+           # test-ONLY dependency appends the mapped PyPI distribution here
+           # instead of editing install_requires or any package file; the
+           # runner drains it (drain_test_dependencies) into the set of
+           # distributions installed into the throwaway test container before
+           # the frozen suite is rerun, so the test import resolves without the
+           # test file or the package's declared dependencies being touched.
+           "test_dependencies": []}
+    # Distributions accumulated across the whole run from the ctx channel and
+    # passed to every subsequent sandbox.run_tests, so a test-only dependency a
+    # rule requested in one iteration stays installed for every later rerun.
+    test_env_deps: list[str] = []
+    state = {"restarted": False, "git_ref": None, "nogit": None}
+
+    def drain_test_dependencies():
+        """Move any rule-requested test-env distributions from ctx into the
+        run-wide accumulator, de-duplicated, preserving request order.
+
+        Returns the accumulator so callers can pass it straight to
+        ``sandbox.run_tests(..., test_dependencies=...)``. The ctx list is the
+        one-way channel a rule writes; this drain is the only reader, so the
+        runner -- not any rule -- owns what ultimately reaches the sandbox."""
+        for dist in ctx.get("test_dependencies") or []:
+            if dist not in test_env_deps:
+                test_env_deps.append(dist)
+        ctx["test_dependencies"] = []
+        return test_env_deps
+
+    def try_git_restart(cname_base):
+        """Swap to the GitHub-tagged source (restart): events + state refresh.
+
+        Returns "ok", "notag", "still-notests", or "verified" paths inside."""
+        nonlocal tree, snapshot, ctx, b_counts, b_first_error, b_install_ok, b_no_tests
+        if state.get("restarted"):
+            return "still-notests"
+
+        def _swap_and_rebaseline(source_fields):
+            """Shared: write run_started(source), swap /work/src, re-baseline."""
+            nonlocal tree, snapshot, ctx, b_counts, b_first_error, b_install_ok, b_no_tests
+            w.write("run_started", **source_fields)
+            if (work / "src_git").exists():
+                shutil.rmtree(work / "src")
+                (work / "src_git").rename(work / "src")
+            new_root = next((c for c in (work / "src").iterdir() if c.is_dir()), None)
+            if new_root is None:
+                raise RunAborted(f"{run_id}: no source root after git source swap")
+            tree = SourceTree(new_root)
+            snapshot = tree.checksums()
+            ctx = {"pristine_texts": {rel: tree.read(rel) for rel in tree.relpaths(".py")},
+                   "sdist_root": tree.root, "work": work, "cname": cname_base,
+                   "test_dependencies": []}
+            # The git-tagged source is re-baselined from scratch, but any
+            # test-env dependency already requested on the sdist tree stays
+            # installed (the import it satisfies exists in the git tree too).
+            code2, out2 = sandbox.run_tests(
+                work, cname_base + "-git-b", test_dependencies=test_env_deps)
+            b_counts = counts_of(out2)
+            b_no_tests = (bool(NO_TESTS_RE.search(out2)) or code2 == 5) and not (
+                runner_of(out2) == "unittest" and sum(b_counts.values()) > 0)
+            b_install_ok = code2 not in INSTALL_FAIL_CODES
+            b_first_error = first_error_of(out2)
+            w.write("baseline", install_ok=b_install_ok,
+                    collected=sum(b_counts.values()), passed=b_counts["passed"],
+                    failed=b_counts["failed"], errors=b_counts["errors"],
+                    first_error=b_first_error, runner=runner_of(out2))
+            state["restarted"] = True
+            state["git_ref"] = str(source_fields["source"]["ref"])
+            return "still-notests" if b_no_tests else "ok"
+
+        try:
+            gs = source.resolve_git_source(pkg_info or {}, package, work, cname_base + "-git")
+        except sandbox.SandboxError as exc:
+            # verified-commit fallback: ONLY a commit whose non-test files match the
+            # sdist byte-for-byte may replace the "no tagged source" verdict.
+            before = source.sdist_before_date(pkg_info or {})
+            gh_urls = source.github_repo_urls(pkg_info or {})
+            sha = None
+            vfail = ""
+            if before and gh_urls:
+                # compare the PRISTINE tree: rules may already have patched
+                # /work/src, and a patched setup.py matches no repo commit.
+                pr = work / "pristine_src"
+                if pr.exists():
+                    shutil.rmtree(pr)
+                shutil.copytree(work / "src", pr)
+                tree_root = Path(ctx["sdist_root"])
+                try:
+                    for rel, text in ctx["pristine_texts"].items():
+                        dest = (pr / tree_root.name / rel).resolve()
+                        if not dest.is_relative_to((pr / tree_root.name).resolve()):
+                            continue
+                        dest.parent.mkdir(parents=True, exist_ok=True)
+                        dest.write_text(text, encoding="utf-8", newline="")
+                    sha = sandbox.verify_sdist_commit(
+                        sandbox.GIT_IMAGE, work, cname_base + "-verify",
+                        gh_urls[0], before)
+                except sandbox.SandboxError as vexc:
+                    sha = None
+                    vfail = "verified-source attempt failed: " + str(vexc)[:110]
+            if sha:
+                return _swap_and_rebaseline({
+                    "version": version, "python": "3.13",
+                    "source": {"kind": "git", "url": gh_urls[0], "ref": sha,
+                               "note": "verified against sdist"}})
+            state["nogit"] = (vfail + " | " + str(exc)).strip(" |") if vfail else str(exc)
+            return "notag"
+        return _swap_and_rebaseline({
+            "version": version, "python": "3.13",
+            "source": {"kind": "git", "url": gs["url"], "ref": gs["ref"]}})
+
+
+    code, out = sandbox.run_tests(
+        work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-b",
+        test_dependencies=drain_test_dependencies())
+    (work / "baseline.log").write_text(out, encoding="utf-8", errors="replace")
+    b_counts = counts_of(out)
+    b_no_tests = (bool(NO_TESTS_RE.search(out)) or code == 5) and not (
+        runner_of(out) == "unittest" and sum(b_counts.values()) > 0)
+    b_install_ok = code not in INSTALL_FAIL_CODES
+    b_first_error = first_error_of(out)
+    w.write("baseline", install_ok=b_install_ok,
+            collected=sum(b_counts.values()), passed=b_counts["passed"],
+            failed=b_counts["failed"], errors=b_counts["errors"],
+            first_error=b_first_error, runner=runner_of(out))
+    log(f"[{run_id}] baseline code={code} {b_counts} install_ok={b_install_ok}")
+    if b_no_tests and b_install_ok:
+        # The sdist has no tests: try the GitHub repo pinned to the release tag.
+        outcome = try_git_restart(cname)
+        if outcome in ("notag", "still-notests", None):
+            reason = state.get("nogit", "") if outcome == "notag" else "no tagged source with tests"
+            if state.get("restarted") and outcome == "still-notests":
+                reason = f"no tests in source (git {state['git_ref']})"
+            fe = w.write("verdict", status="failed", reason=reason[:290],
+                         before=b_counts, after=b_counts)
+            update_packages_index(package, version, _probe_category(package), "failed", run_id)
+            return {"run_id": run_id, "status": "failed", "reason": fe["reason"],
+                    "rules_used": 0, "before": b_counts, "after": b_counts}
+    if (b_install_ok and not b_no_tests and b_counts["passed"] > 0
+            and b_counts["failed"] == 0 and b_counts["errors"] == 0):
+        # Nothing is broken: no first_error exists, so no rule can match and
+        # the rule loop would mis-record "no matching rule for remaining
+        # error: " on a package that is simply not dead (hit on mock-open).
+        # already_works is a contract verdict status (see run-event schema).
+        fe = w.write("verdict", status="already_works",
+                     reason="all %d original tests pass on Python 3.13 at baseline; package is not dead" % b_counts["passed"],
+                     before=b_counts, after=b_counts)
+        update_packages_index(package, version, _probe_category(package),
+                              "already_works", run_id)
+        return {"run_id": run_id, "status": "already_works",
+                "reason": fe["reason"], "rules_used": 0,
+                "before": b_counts, "after": b_counts}
+    baseline = dict(b_counts)
+    prev = dict(b_counts)
+    first_error = b_first_error
+    rules_used = 0
+    used_r004 = False
+    verdict = None
+    while rules_used < MAX_RULES:
+        owner = owner_file_of(out, first_error)
+        if first_error and owner and is_test_path(owner.replace("\\", "/")):
+            # Blocked_By_Test: the first unresolved error lives in a test file,
+            # so no source-only rule may touch it. The Test Modernizer tier is
+            # the one sanctioned exception. It gets the live SourceTree and the
+            # same ctx the rules use (pristine_texts / work / cname); it either
+            # accepts a bounded, Verifier-gated modernization or defers back to
+            # the existing blocked verdict below, unchanged (Req 1.1-1.3, 9.2).
+            log(f"[{run_id}] break inside test file -> try test modernizer")
+            result = modernize.try_modernize(tree, ctx)
+            if result.accepted and result.transforms_applied:
+                t0 = time.monotonic()
+                code, out = sandbox.run_tests(
+                    work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + "-mod",
+                    test_dependencies=drain_test_dependencies())
+                dur = round(time.monotonic() - t0, 2)
+                (work / "modernize.log").write_text(out, encoding="utf-8", errors="replace")
+                counts = counts_of(out)
+                install_fail = code in INSTALL_FAIL_CODES
+                w.write("tests_run", collected=sum(counts.values()),
+                        passed=counts["passed"], failed=counts["failed"],
+                        errors=counts["errors"], duration_s=dur,
+                        output_tail=output_tail(out), runner=runner_of(out))
+                modern_pass = (counts["failed"] == 0 and counts["errors"] == 0
+                               and counts["passed"] > 0 and not install_fail)
+                if modern_pass:
+                    log(f"[{run_id}] tests modernized -> revived {counts}")
+                    extra = {}
+                    if _contract_supports_modernize_fields():
+                        extra = {"tests_modernized": True,
+                                 "modernize_transforms": result.transforms_applied}
+                    verdict = w.write(
+                        "verdict", status="revived",
+                        reason=("all original tests pass on Python 3.13 after "
+                                "the test modernizer applied "
+                                + ", ".join(result.transforms_applied)
+                                + "; a verifier re-applied the same transforms to "
+                                "the pristine tests and got byte-identical files "
+                                "with the same test and assertion counts"),
+                        before=baseline, after=counts, **extra)
+                    verdict = dict(verdict)
+                    verdict["tests_modernized"] = True
+                    verdict["modernize_transforms"] = list(result.transforms_applied)
+                    verdict["report_status"] = "revived (tests modernized)"
+                    break
+                # Modernization accepted but the suite still fails: fall through
+                # to the existing blocked verdict, unchanged (Req 1.3 / design).
+                log(f"[{run_id}] modernized but still failing {counts} -> blocked")
+            # Rejected by the Verifier, or no transform changed a file, or the
+            # modernized suite still fails: the pristine tests are intact and
+            # tests_modernized stays false with modernize_transforms empty.
+            verdict = w.write("verdict", status="blocked",
+                              reason=f"the break is inside a test file ({owner}); migration policy forbids editing tests",
+                              before=baseline, after=prev)
+            break
+        rule = first_matching_rule(first_error)
+        if rule is None:
+            if b_no_tests and b_install_ok:
+                verdict = w.write("verdict", status="failed",
+                                  reason="no tests in sdist",
+                                  before=baseline, after=prev)
+            elif "===TIMEOUT===" in out:
+                verdict = w.write("verdict", status="failed",
+                                  reason="suite cannot be run with pytest: sandbox run exceeded the 180s timeout with no matching rule for the stall",
+                                  before=baseline, after=prev)
+            else:
+                verdict = w.write("verdict", status="failed",
+                                  reason=f"no matching rule for remaining error: {first_error[:120]}",
+                                  before=baseline, after=prev)
+            break
+        # Carry the current error text and its owning file to the rule through
+        # ctx. Rules whose apply() must re-parse the error that matches() saw
+        # (e.g. r010 resolving the missing module, and classifying the importing
+        # file) read ctx["first_error"]/ctx["owner_file"]; rules that work purely
+        # from the source tree ignore them. Refreshed every iteration so the text
+        # always reflects the error the selected rule is being asked to clear.
+        ctx["first_error"] = first_error
+        ctx["owner_file"] = owner
+        test_deps_before = len(ctx.get("test_dependencies") or [])
+        try:
+            pre = {rel: tree.read(rel) for rel in tree.relpaths(".py")}
+            changed = rule.apply(tree, ctx)
+            if rule.RULE_ID == "MR-2026-004-author-2to3":
+                used_r004 = True
+        except Exception as exc:
+            changed = []
+            apply_error = f"rule {rule.RULE_ID} raised: {exc}"
+            verdict = w.write("verdict", status="failed", reason=apply_error[:290],
+                              before=baseline, after=prev)
+            break
+        # A rule makes progress either by editing a source file (non-empty
+        # `changed`) OR by requesting a test-environment-only dependency through
+        # the ctx channel (r010's test-import branch, which writes no file). A
+        # test-dep request is real progress: the drained dependency is installed
+        # into the test container below, so the rule is NOT "changed nothing".
+        requested_test_dep = (
+            len(ctx.get("test_dependencies") or []) > test_deps_before)
+        if not changed and not requested_test_dep:
+            verdict = w.write("verdict", status="failed",
+                              reason=f"rule {rule.RULE_ID} matched but changed nothing: {first_error[:100]}",
+                              before=baseline, after=prev)
+            break
+
+        if changed:
+            # Source edit: record the rule_applied event with its file diff. A
+            # test-dep-only request edits no file, so it has no files/diff to put
+            # in a rule_applied event; recording that install as a run event is
+            # the additive-contract work in task 6.2 (not yet landed), so no
+            # event is emitted here -- the install itself still happens via the
+            # drain below. This is the explicit 6.1/6.2 seam, not a silent skip.
+            w.write("rule_applied", rule_id=rule.RULE_ID, title=rule.TITLE,
+                    spec_path=rule.SPEC_PATH, files=changed,
+                    diff="\n\n".join(unified_diff(pre[rel], tree.read(rel), rel)
+                                      for rel in changed))
+        else:
+            log(f"[{run_id}] {rule.RULE_ID} requested test-env dependency "
+                f"(no file change; recording event is task 6.2)")
+        rules_used += 1
+        log(f"[{run_id}] applied {rule.RULE_ID}")
+
+        # Drain any test-env dependency the rule just requested through the ctx
+        # channel into the run-wide set, so this rerun installs it into the test
+        # container before the frozen suite runs (r010's test-import branch).
+        t0 = time.monotonic()
+        code, out = sandbox.run_tests(
+            work, "necro-test-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40] + f"-i{rules_used}",
+            test_dependencies=drain_test_dependencies())
+        dur = round(time.monotonic() - t0, 2)
+        (work / f"iter{rules_used}.log").write_text(out, encoding="utf-8", errors="replace")
+        counts = counts_of(out)
+        install_fail = code in INSTALL_FAIL_CODES
+        w.write("tests_run", collected=sum(counts.values()), passed=counts["passed"],
+                failed=counts["failed"], errors=counts["errors"],
+                duration_s=dur, output_tail=output_tail(out), runner=runner_of(out))
+        if used_r004:
+            bad = r004_mismatches(tree, ctx.get("r004_expected") or {})
+            if bad:
+                raise GuardViolation("2to3 shape verification failed: " + ", ".join(bad[:5]))
+        else:
+            verify_checksums(tree, snapshot)
+        pytest_empty = bool(NO_TESTS_RE.search(out)) or code == 5
+        unittest_ran = runner_of(out) == "unittest" and sum(counts.values()) > 0
+        if (not install_fail) and pytest_empty and not unittest_ran:
+            outcome = try_git_restart(cname)
+            if outcome == "ok":
+                continue  # git restart took over; loop re-baselines from the new tree
+            reason = "no tests in sdist"
+            if outcome == "still-notests":
+                reason = f"no tests in source (git {state['git_ref']})"
+            elif outcome == "notag":
+                reason = state.get("nogit") or "no tagged source with tests"
+            verdict = w.write("verdict", status="failed",
+                              reason=reason[:290],
+                              before=baseline, after=counts)
+            break
+        log(f"[{run_id}] tests code={code} {counts}")
+
+        if install_fail:
+            first_error = first_error_of((work / f"iter{rules_used}.log").read_text(encoding="utf-8", errors="replace"))
+        else:
+            first_error = first_error_of(out)
+
+        if counts["failed"] == 0 and counts["errors"] == 0 and counts["passed"] > 0 and not install_fail:
+            verdict = w.write("verdict", status="revived",
+                              reason=f"all {counts['passed']} original tests pass on Python 3.13 (test files checksum-verified unchanged)",
+                              before=baseline, after=counts, author_2to3=used_r004)
+            break
+
+        prev = dict(counts)
+    if verdict is None and rules_used >= MAX_RULES:
+        verdict = w.write("verdict", status="partial",
+                          reason="8-rule budget exhausted; suite improved but still failing",
+                          before=baseline, after=prev, author_2to3=used_r004)
+    if verdict is None:
+        raise RunAborted(f"{run_id}: loop exited without a verdict")
+    update_packages_index(package, version, _probe_category(package),
+                          _classify_packages_status(verdict["status"]), run_id)
+    log(f"[{run_id}] verdict {verdict['status']}; packages.json updated")
+    tests_modernized = bool(verdict.get("tests_modernized"))
+    result = {"run_id": run_id, "status": verdict["status"],
+              "reason": verdict["reason"], "rules_used": rules_used,
+              "before": baseline, "after": verdict["after"],
+              "tests_modernized": tests_modernized,
+              "modernize_transforms": list(verdict.get("modernize_transforms") or [])}
+    if tests_modernized:
+        # Report string distinct from plain "revived" (Req 10.3); the run-event
+        # `status` stays the schema-valid "revived".
+        result["report_status"] = "revived (tests modernized)"
+    return result
+
+
+class RunAborted(RuntimeError):
+    pass
+
+
+def revive(package, log=None):
+    try:
+        return _revive_inner(package, log)
+    except Exception:
+        # clean only this process's own partial run dir (parallel runs exist)
+        own = RUNS_DIR / (LAST_RUN.get("id") or "")
+        try:
+            ev = own / "events.jsonl"
+            complete = ev.exists() and any(
+                ln.strip() and json.loads(ln).get("type") == "verdict"
+                for ln in ev.read_text(encoding="utf-8").splitlines())
+        except OSError:
+            complete = False
+        if not own.exists():
+            complete = True
+        if not complete:
+            shutil.rmtree(str(own), ignore_errors=True)
+            if log:
+                log(f"removed partial run dir {own}")
+        raise
