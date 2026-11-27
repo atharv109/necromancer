@@ -27,9 +27,9 @@ from concurrent.futures import ThreadPoolExecutor
 from common import CACHE, HERE, Transient, append_jsonl, disk_low, read_jsonl
 from engine import sandbox
 from engine.runner import counts_of, first_error_of, run_meta
+from guard import DOCKER_RE, START, Gate, OomWatcher, wait_for_docker
 
 IMAGE = "necro-era:3.8"
-WORKERS = 4
 TIMEOUT_S = 600
 PREFIX = "necro-era-"
 
@@ -123,21 +123,8 @@ NETWORK_RE = re.compile(
     r"error sending request|Failed to fetch|Connection reset|connection closed|"
     r"Temporary failure in name resolution|operation timed out|dns error", re.I)
 
-DOCKER_RE = re.compile(
-    r"dockerDesktopLinuxEngine|error waiting for container|Cannot connect to the Docker daemon|"
-    r"docker daemon is not running|^docker: (Error|request returned)", re.I | re.M)
-
 _active = set()
 _stop = threading.Event()
-
-
-def wait_for_docker(limit_s=900):
-    """Block while the Docker engine is down (it crashed once mid-run)."""
-    t0 = time.monotonic()
-    while subprocess.run(["docker", "info"], capture_output=True).returncode:
-        if time.monotonic() - t0 > limit_s:
-            raise Transient("docker engine unavailable for %d s" % limit_s)
-        time.sleep(15)
 
 
 def install_error(lines):
@@ -185,7 +172,7 @@ def source_url(pool_row, test_row):
     return url, url.rsplit("/", 1)[-1]
 
 
-def run_one(mode, pool_row, test_row):
+def run_one(mode, pool_row, test_row, gate, oom, level):
     name = pool_row["name"]
     cname = PREFIX + hashlib.sha1((mode + name).encode()).hexdigest()[:16]
     work = CACHE / "era" / cname
@@ -203,6 +190,7 @@ def run_one(mode, pool_row, test_row):
                 .replace("__NAME__", re.sub(r"[-_.]+", "-", name).lower()))
         script = script.replace("__URL__", repr(url)).replace("__FNAME__", repr(fname))
         wait_for_docker()
+        mark = len(oom.names)
         _active.add(cname)
         t0 = time.monotonic()
         try:
@@ -212,13 +200,22 @@ def run_one(mode, pool_row, test_row):
             _active.discard(cname)
         if _stop.is_set():
             raise Transient("killed by disk guard")
+        finished = "===DONE===" in out or "===MODULES===" in out
+        infra = None
+        if code == 125 or (code not in (0, 124) and not finished and DOCKER_RE.search(out)):
+            infra = "%s %s: docker error: %s" % (mode, name, out[-200:])
+        elif code == 137:
+            infra = "%s %s: exit 137" % (mode, name)
+        elif oom.hit(mark, lambda n: n == cname):
+            infra = "%s %s: OOM kill" % (mode, name)
+        if infra:
+            gate.infra(level, infra)
+            raise Transient(infra)
         if code == 30:
             raise Transient("source download: " + out[-200:])
         if code == 31:
             return dict(base, install_ok=False, worked=False, candidate=False,
                         first_error="source file gone (404)")
-        if code == 125 or (code != 0 and DOCKER_RE.search(out)):
-            raise Transient("docker error: " + out[-200:])
         cut = re.search(r"^===CUTOFF===(\S+) (\S+)", out, re.M)
         install_ok = cut is not None and "===INSTALLFAIL===" not in out
         if not install_ok and NETWORK_RE.search(out):
@@ -228,16 +225,15 @@ def run_one(mode, pool_row, test_row):
                    cutoff=cut.group(1) if cut else None, build=cut.group(2) if cut else None)
         if not install_ok:
             tail = [ln.strip() for ln in out.splitlines() if ln.strip()]
-            row["first_error"] = ("timeout" if code == 124 else "oom (exit 137)" if code == 137
-                                  else install_error(tail))[:300]
+            row["first_error"] = ("timeout" if code == 124 else install_error(tail))[:300]
         if mode == "era":
             counts = counts_of(out) if install_ok else {"passed": 0, "failed": 0, "errors": 0}
             total = sum(counts.values())
             row.update(counts, collected=total, runner=run_meta(out)["runner"],
                        worked=bool(total and counts["passed"] / total >= 0.80))
             row.setdefault("first_error", first_error_of(out)[:300])
-            if code in (124, 137):
-                row["first_error"] = "timeout" if code == 124 else "oom (exit 137)"
+            if code == 124:
+                row["first_error"] = "timeout"
         else:
             m = re.search(r"^===MODULES===(.*)$", out, re.M)
             info = json.loads(m.group(1)) if m else {"modules": [], "errors": {}}
@@ -258,7 +254,7 @@ def disk_watchdog():
         time.sleep(5)
 
 
-def main(mode, limit=None, workers=WORKERS):
+def main(mode, limit=None):
     sandbox._build_image_if_missing(IMAGE, "FROM python:3.8-slim\nRUN pip install --no-cache-dir uv\n")
     pool = {r["name"]: r for r in read_jsonl(HERE / "pool.jsonl")}
     wanted = ("sdist", "repo") if mode == "era" else ("none",)
@@ -272,32 +268,42 @@ def main(mode, limit=None, workers=WORKERS):
     todo = todo[:limit]
     print("%s: %d to run, %d already recorded" % (mode, len(todo), len(seen)), flush=True)
     threading.Thread(target=disk_watchdog, daemon=True).start()
+    gate, oom = Gate(), OomWatcher()
     done = []
 
     def one(test_row):
         if _stop.is_set():
             return
+        level = gate.acquire()
+        if level is None:
+            return
         name = test_row["name"]
         try:
-            row = run_one(mode, pool[name], test_row)
+            row = run_one(mode, pool[name], test_row, gate, oom, level)
         except Exception as exc:
             append_jsonl(HERE / ("%s-transient.jsonl" % mode),
                          {"name": name, "error": str(exc)[:300]})
         else:
             append_jsonl(out_path, row)
             done.append(row)
+        finally:
+            gate.release()
         if len(done) % 25 == 0:
             key = "worked" if mode == "era" else "candidate"
             print("recorded=%d %s=%d" % (len(done), key, sum(bool(r.get(key)) for r in done)), flush=True)
 
-    with ThreadPoolExecutor(workers) as ex:
+    with ThreadPoolExecutor(START) as ex:
         list(ex.map(one, todo))
+    oom.close()
     if _stop.is_set() and disk_low():
         sys.exit(3)
+    if gate.stopped.is_set():
+        _stop.set()
+        print("STOP: infra failure repeated at 2 containers; recorded=%d" % len(done), flush=True)
+        sys.exit(4)
     _stop.set()
     print("DONE %s recorded=%d" % (mode, len(done)), flush=True)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None,
-         int(sys.argv[3]) if len(sys.argv) > 3 else WORKERS)
+    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None)
