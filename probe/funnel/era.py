@@ -77,7 +77,7 @@ try_install() {
   fi && echo "===CUTOFF===$1 $2"
 }
 { __ATTEMPTS__; } || { echo "===INSTALLFAIL==="; tail -n 80 /tmp/pkg-install.log; exit 32; }
-uv pip install --exclude-newer "__PYTEST_CUT__T23:59:59Z" pytest setuptools wheel > /tmp/pytest-install.log 2>&1 ||
+uv pip install --exclude-newer "__PYTEST_CUT__T23:59:59Z" --reinstall-package setuptools pytest setuptools wheel > /tmp/pytest-install.log 2>&1 ||
   { echo "===INSTALLFAIL==="; tail -n 30 /tmp/pytest-install.log; exit 32; }
 """
 
@@ -227,6 +227,9 @@ def run_one(mode, pool_row, test_row, gate, oom, level):
             tail = [ln.strip() for ln in out.splitlines() if ln.strip()]
             row["first_error"] = ("timeout" if code == 124 else install_error(tail))[:300]
         if mode == "era":
+            # pytest < 5.3 ends with "in 0.98 seconds"; the engine's counts_of only
+            # knows the modern "in 0.98s" summary, so normalize before counting.
+            out = re.sub(r"\bin (\d+(?:\.\d+)?) seconds\b", r"in \1s", out)
             counts = counts_of(out) if install_ok else {"passed": 0, "failed": 0, "errors": 0}
             total = sum(counts.values())
             row.update(counts, collected=total, runner=run_meta(out)["runner"],
