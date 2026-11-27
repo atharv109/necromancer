@@ -3,12 +3,10 @@ import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import fs from 'node:fs'
-import { computeModernizeDiff } from './scripts/modernize-diff.mjs'
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 /** src/data.ts: DATA_DIR = '../runs' → the browser fetches /runs/**. */
 const runsDir = path.join(projectRoot, '..', 'runs')
-const modernizeCacheDir = path.join(projectRoot, 'data', 'modernize')
 
 const MIME: Record<string, string> = {
   '.json': 'application/json',
@@ -18,8 +16,8 @@ const MIME: Record<string, string> = {
 
 /**
  * Serves the engine's real output at /runs/** in dev, and on build copies
- * packages.json + every run's events.jsonl + any reconstructable
- * modernize.diff into dist/runs/, so `DATA_DIR = '../runs'` (src/data.ts)
+ * packages.json + every run's events.jsonl + the engine-written
+ * modernize.diff (when the run has one) into dist/runs/, so `DATA_DIR = '../runs'` (src/data.ts)
  * resolves the same way under `npm run dev` and `npm run preview`.
  *
  * (Previously a sibling plugin served dashboard/fixtures/** for the fixture
@@ -38,16 +36,6 @@ function runsPlugin(): Plugin {
     configureServer(server: ViteDevServer) {
       server.middlewares.use('/runs', (req, res, next) => {
         const rel = decodeURIComponent((req.url ?? '/').split('?')[0])
-        // /runs/<run_id>/modernize.diff is reconstructed on demand
-        const m = /^\/([^/]+)\/modernize\.diff$/.exec(rel)
-        if (m) {
-          const diff = computeModernizeDiff(runsDir, m[1], modernizeCacheDir)
-          if (diff !== null) {
-            res.setHeader('Content-Type', MIME['.diff'])
-            res.end(diff)
-            return
-          }
-        }
         const full = path.resolve(runsDir, '.' + path.posix.normalize(rel))
         if (!full.startsWith(runsDir + path.sep) && full !== runsDir) {
           next()
@@ -75,9 +63,9 @@ function runsPlugin(): Plugin {
         } catch {
           continue // not a run directory (packages.json copied above)
         }
-        const diff = computeModernizeDiff(runsDir, runId, modernizeCacheDir)
-        if (diff !== null) {
-          fs.writeFileSync(path.join(out, runId, 'modernize.diff'), diff)
+        const diff = path.join(runsDir, runId, 'modernize.diff')
+        if (fs.existsSync(diff)) {
+          fs.copyFileSync(diff, path.join(out, runId, 'modernize.diff'))
         }
       }
     },

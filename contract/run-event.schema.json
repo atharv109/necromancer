@@ -130,6 +130,14 @@
               "pytest",
               "unittest"
             ]
+          },
+          "runner_flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "extra pytest flags the sandbox retried with (e.g. --import-mode=importlib after an import file mismatch); omittable, defaults to empty"
           }
         }
       }
@@ -287,6 +295,14 @@
               "pytest",
               "unittest"
             ]
+          },
+          "runner_flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "extra pytest flags the sandbox retried with (e.g. --import-mode=importlib after an import file mismatch); omittable, defaults to empty"
           }
         }
       }

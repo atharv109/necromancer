@@ -415,3 +415,44 @@ def test_verdict_with_non_array_modernize_transforms_is_rejected():
     """Req 12.4 — a non-array ``modernize_transforms`` is rejected."""
     event = _verdict_event(tests_modernized=True, modernize_transforms="alias_rename")
     assert not _validates(event)
+
+
+# ===========================================================================
+# PERSISTED DIFF — runs/<run_id>/modernize.diff is written whenever it runs
+# ===========================================================================
+def test_accepted_modernization_persists_unified_diff(stub_sandbox, monkeypatch):
+    run_tests = _ScriptedRunTests([
+        (1, _BASELINE_TEST_OWNED),
+        (0, _RUN_PASSING),
+    ])
+    monkeypatch.setattr(sandbox, "run_tests", run_tests)
+
+    def _accept(tree, ctx):
+        rel = "tests/test_mod.py"
+        modernize._write_test_files(
+            tree, {rel: tree.read(rel).replace("assertEquals", "assertEqual")})
+        return _accepted_result(["alias_rename"])
+
+    monkeypatch.setattr(modernize, "try_modernize", _accept)
+
+    result = runner.revive("pkg")
+    diff = (runner.RUNS_DIR / result["run_id"] / "modernize.diff").read_text(
+        encoding="utf-8")
+    assert "--- a/tests/test_mod.py\n+++ b/tests/test_mod.py\n" in diff
+    assert "-        self.assertEquals(1, 1)\n" in diff
+    assert "+        self.assertEqual(1, 1)\n" in diff
+    assert "pkg/core.py" not in diff  # test files only
+
+
+def test_rejected_modernization_persists_empty_diff(stub_sandbox, monkeypatch):
+    # Rejection restores the pristine tests, so the persisted diff is empty:
+    # the modernizer ran, nothing was kept.
+    monkeypatch.setattr(sandbox, "run_tests",
+                        _ScriptedRunTests([(1, _BASELINE_TEST_OWNED)]))
+    monkeypatch.setattr(modernize, "try_modernize",
+                        lambda tree, ctx: _rejected_result("byte_identity"))
+
+    result = runner.revive("pkg")
+    path = runner.RUNS_DIR / result["run_id"] / "modernize.diff"
+    assert path.exists()
+    assert path.read_text(encoding="utf-8") == ""

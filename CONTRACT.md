@@ -97,6 +97,12 @@ against the schemas and checks the `seq` / `ts` invariants
   (exit 5), the sandbox retries the author's own suite with
   `python -m unittest discover` (patterns `test*.py` then `*test*.py`) from the
   source root; test files are never modified by this.
+- `tests_run` and `baseline` may carry `runner_flags: string[]` (defaults to
+  empty when absent): extra pytest flags the sandbox retried with. When pytest
+  fails with `import file mismatch` (the same test module found in the source
+  tree and in the installed package), the sandbox re-runs once with
+  `--import-mode=importlib` and records it here. This changes how tests are
+  discovered, never the tests themselves.
 - `verdict` may carry `author_2to3: bool` (defaults to false when absent;
   true when the run's revival chain included the r004-author-2to3 rule).
   Additive: validators must accept events without these fields.

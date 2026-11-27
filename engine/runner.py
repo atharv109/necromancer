@@ -113,6 +113,38 @@ def runner_of(out):
     return marker if marker in ("pytest", "unittest") else "pytest"
 
 
+def runner_flags_of(out):
+    """Extra pytest flags the sandbox retried with (===PYTEST_FLAGS=== marker)."""
+    flags = []
+    for line in (out or "").splitlines():
+        if line.startswith("===PYTEST_FLAGS==="):
+            flags.extend(line.removeprefix("===PYTEST_FLAGS===").split())
+    return flags
+
+
+def run_meta(out):
+    """`runner` plus `runner_flags` (only when the sandbox retried with flags)."""
+    meta = {"runner": runner_of(out)}
+    flags = runner_flags_of(out)
+    if flags:
+        meta["runner_flags"] = flags
+    return meta
+
+
+def write_modernize_diff(run_dir, pristine_tests, tree):
+    """Write run_dir/modernize.diff: pristine vs on-disk test files, unified diff.
+
+    After try_modernize the tree holds the accepted modernized tests, or the
+    restored pristine bytes on rejection (an empty diff: nothing was kept)."""
+    parts = []
+    for rel in sorted(pristine_tests):
+        old = pristine_tests[rel].splitlines(keepends=True)
+        new = tree.read(rel).splitlines(keepends=True)
+        parts.extend(difflib.unified_diff(old, new, f"a/{rel}", f"b/{rel}"))
+    text = "".join(p if p.endswith("\n") else p + "\n" for p in parts)
+    (run_dir / "modernize.diff").write_text(text, encoding="utf-8")
+
+
 def first_error_of(out):
     skip = ("ImportError while importing test module", "Hint:")
     lines = out.splitlines()
@@ -347,7 +379,7 @@ def _revive_inner(package, log=None):
             w.write("baseline", install_ok=b_install_ok,
                     collected=sum(b_counts.values()), passed=b_counts["passed"],
                     failed=b_counts["failed"], errors=b_counts["errors"],
-                    first_error=b_first_error, runner=runner_of(out2))
+                    first_error=b_first_error, **run_meta(out2))
             state["restarted"] = True
             state["git_ref"] = str(source_fields["source"]["ref"])
             return "still-notests" if b_no_tests else "ok"
@@ -406,7 +438,7 @@ def _revive_inner(package, log=None):
     w.write("baseline", install_ok=b_install_ok,
             collected=sum(b_counts.values()), passed=b_counts["passed"],
             failed=b_counts["failed"], errors=b_counts["errors"],
-            first_error=b_first_error, runner=runner_of(out))
+            first_error=b_first_error, **run_meta(out))
     log(f"[{run_id}] baseline code={code} {b_counts} install_ok={b_install_ok}")
     if b_no_tests and b_install_ok:
         # The sdist has no tests: try the GitHub repo pinned to the release tag.
@@ -501,7 +533,7 @@ def _revive_inner(package, log=None):
                     w.write("tests_run", collected=sum(counts.values()),
                             passed=counts["passed"], failed=counts["failed"],
                             errors=counts["errors"], duration_s=dur,
-                            output_tail=output_tail(out), runner=runner_of(out))
+                            output_tail=output_tail(out), **run_meta(out))
                     # The test file must be byte-for-byte unchanged (r010 wrote
                     # no file); confirm before any revived verdict, exactly as
                     # the main rule loop does after a source edit.
@@ -528,6 +560,11 @@ def _revive_inner(package, log=None):
                     first_error = first_error_of(out)
                     owner = owner_file_of(out, first_error)
             result = modernize.try_modernize(tree, ctx)
+            write_modernize_diff(
+                RUNS_DIR / run_id,
+                {rel: text for rel, text in ctx["pristine_texts"].items()
+                 if tree.is_test(rel)},
+                tree)
             if result.accepted and result.transforms_applied:
                 t0 = time.monotonic()
                 code, out = sandbox.run_tests(
@@ -540,7 +577,7 @@ def _revive_inner(package, log=None):
                 w.write("tests_run", collected=sum(counts.values()),
                         passed=counts["passed"], failed=counts["failed"],
                         errors=counts["errors"], duration_s=dur,
-                        output_tail=output_tail(out), runner=runner_of(out))
+                        output_tail=output_tail(out), **run_meta(out))
                 modern_pass = (counts["failed"] == 0 and counts["errors"] == 0
                                and counts["passed"] > 0 and not install_fail)
                 if modern_pass:
@@ -651,7 +688,7 @@ def _revive_inner(package, log=None):
         install_fail = code in INSTALL_FAIL_CODES
         w.write("tests_run", collected=sum(counts.values()), passed=counts["passed"],
                 failed=counts["failed"], errors=counts["errors"],
-                duration_s=dur, output_tail=output_tail(out), runner=runner_of(out))
+                duration_s=dur, output_tail=output_tail(out), **run_meta(out))
         if used_r004:
             bad = r004_mismatches(tree, ctx.get("r004_expected") or {})
             if bad:

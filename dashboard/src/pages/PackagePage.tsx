@@ -78,8 +78,8 @@ export function PackagePage() {
   const replay = useReplay(events, speed)
   const revealed = replaying ? revealedSlice(events ?? [], replay.revealed) : events ?? []
 
-  // the test-modernizer diff the engine never persisted (reconstructed by
-  // the vite runs-plugin; null = no recorded diff for this run)
+  // the test-modernizer diff the engine persists at runs/<run_id>/modernize.diff
+  // (served by the vite runs-plugin; null = no recorded diff for this run)
   const [modDiff, setModDiff] = useState<string | null>(null)
   useEffect(() => {
     let live = true

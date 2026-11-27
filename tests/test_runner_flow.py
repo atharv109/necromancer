@@ -313,3 +313,38 @@ def test_revive_inner_falls_through_to_modernizer_when_r010_declines(
     rows = [json.loads(ln) for ln in events_path.read_text(
         encoding="utf-8").splitlines() if ln.strip()]
     assert not [r for r in rows if r["type"] == "test_dependency"], rows
+
+
+# --------------------------------------------------------------------------- #
+# pytest import-mode retry: the sandbox marker becomes runner_flags.
+# --------------------------------------------------------------------------- #
+
+def test_runner_flags_parsed_from_sandbox_marker():
+    out = ("1 passed in 0.1s\n===PYTEST_FLAGS===--import-mode=importlib\n"
+           "===RUNNER===pytest\n")
+    assert runner.runner_flags_of(out) == ["--import-mode=importlib"]
+    assert runner.run_meta(out) == {
+        "runner": "pytest", "runner_flags": ["--import-mode=importlib"]}
+
+
+def test_run_meta_omits_runner_flags_without_retry():
+    assert runner.run_meta("1 passed in 0.1s\n===RUNNER===pytest\n") == {
+        "runner": "pytest"}
+
+
+def test_sandbox_script_retries_import_file_mismatch_once_with_importlib():
+    script = sandbox.TEST_SCRIPT
+    assert 'grep -q "import file mismatch"' in script
+    assert script.count("--import-mode=importlib") == 2  # the rerun + its marker
+
+
+def test_tests_run_and_baseline_with_runner_flags_validate(tmp_path, monkeypatch):
+    import engine.events as events
+    monkeypatch.setattr(events, "_RUNS", tmp_path)
+    w = EventWriter("2026-01-01-000002-demo", "demo")
+    meta = runner.run_meta("===PYTEST_FLAGS===--import-mode=importlib\n")
+    w.write("baseline", install_ok=True, collected=1, passed=1, failed=0,
+            errors=0, first_error="", **meta)
+    ev = w.write("tests_run", collected=1, passed=1, failed=0, errors=0,
+                 duration_s=0.1, output_tail=["1 passed"], **meta)
+    assert ev["runner_flags"] == ["--import-mode=importlib"]

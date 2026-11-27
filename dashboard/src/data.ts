@@ -31,7 +31,7 @@ export async function loadRunEvents(runId: string): Promise<RunEvent[]> {
     .map((line) => JSON.parse(line) as RunEvent)
 }
 
-/** The test-modernizer diff the engine never persisted; null = not recorded. */
+/** The engine-written runs/<run_id>/modernize.diff; null = not recorded. */
 export async function loadModernizeDiff(runId: string): Promise<string | null> {
   const res = await fetch(`${DATA_DIR}/${runId}/modernize.diff`)
   if (!res.ok) return null
