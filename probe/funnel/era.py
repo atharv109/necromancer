@@ -305,7 +305,7 @@ def main(mode, limit=None):
         sys.exit(3)
     if gate.stopped.is_set():
         _stop.set()
-        print("STOP: infra failure repeated at 2 containers; recorded=%d" % len(done), flush=True)
+        print("STOP: infra failure repeated at 1 container; recorded=%d" % len(done), flush=True)
         sys.exit(4)
     _stop.set()
     print("DONE %s recorded=%d" % (mode, len(done)), flush=True)

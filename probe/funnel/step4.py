@@ -233,7 +233,7 @@ def main(limit=None):
         list(ex.map(one, todo))
     oom.close()
     if gate.stopped.is_set():
-        print("STOP: infra failure repeated at 2 containers; recorded=%d" % len(done), flush=True)
+        print("STOP: infra failure repeated at 1 container; recorded=%d" % len(done), flush=True)
         sys.exit(4)
     if paused.is_set():
         print("PAUSE: free space under 1.5 GB; recorded=%d" % len(done), flush=True)

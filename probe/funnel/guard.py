@@ -1,8 +1,9 @@
 """Lead's memory guard, shared by steps 3 and 4.
 
-Run 3 containers. On any exit 137 / OOM kill / Docker daemon error drop to 2;
-if it happens again to a run that started at 2, stop. The level is saved, so a
-restart does not go back to 3. Infra errors are never package results.
+Up to 3 containers. Each exit 137 / OOM kill / Docker daemon error drops one
+level (3 -> 2 -> 1) and the run continues; the same on a run that started at 1
+stops it. The level is saved, so a restart does not go back up, and the lead is
+told of every change. Infra errors are never package results.
 """
 import re
 import subprocess
@@ -12,7 +13,8 @@ import time
 from common import CACHE, Transient
 
 START = 3
-FLOOR = 2
+FLOOR = 1
+LEAD = "t41"
 STATE = CACHE / "concurrency.txt"
 LOG = CACHE / "infra-events.log"
 
@@ -25,10 +27,17 @@ DOCKER_RE = re.compile(
     re.I | re.M)
 
 
+def tell_lead(message):
+    try:
+        subprocess.run(["hc", "send", LEAD, message], capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        pass  # the lead may be gone; the infra log is the record
+
+
 class Gate:
-    def __init__(self, state=STATE, log=LOG):
-        self.state, self.log = state, log
-        self.level = FLOOR if state.exists() else START
+    def __init__(self, state=STATE, log=LOG, notify=tell_lead):
+        self.state, self.log, self.notify = state, log, notify
+        self.level = int(state.read_text(encoding="utf-8")) if state.exists() else START
         self.active = 0
         self.stopped = threading.Event()
         self.cv = threading.Condition()
@@ -54,18 +63,22 @@ class Gate:
         same level, so it lowers the level once."""
         with self.cv:
             stop = started_at <= FLOOR
+            before = self.level
             if stop:
                 self.stopped.set()
             else:
-                self.level = FLOOR
-                self.state.write_text(str(FLOOR), encoding="utf-8")
+                self.level = max(FLOOR, min(self.level, started_at - 1))
+                self.state.write_text(str(self.level), encoding="utf-8")
+            changed = stop or self.level != before
             line = "%s started_at=%d -> %s: %s" % (
-                time.strftime("%H:%M:%S"), started_at, "STOP" if stop else "level 2",
-                " ".join(why.split())[:300])
+                time.strftime("%H:%M:%S"), started_at,
+                "STOP" if stop else "level %d" % self.level, " ".join(why.split())[:300])
             with self.log.open("a", encoding="utf-8") as fh:
                 fh.write(line + "\n")
             print("INFRA " + line, flush=True)
             self.cv.notify_all()
+        if changed:
+            self.notify("funnel guard %s" % line)
 
 
 class OomWatcher:
