@@ -1,0 +1,26 @@
+{"dropped_count": 0, "module_name": "tornadostreamform"}
+{"call": "tornadostreamform.bandwidthmonitor.format_any(0, \"B\")", "index": 1, "kind": "value", "result": "'  0.00  B'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_any(1500, \"B/sec\")", "index": 2, "kind": "value", "result": "'  1.50 kB/sec'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_any(-5.0, \"B\")", "index": 3, "kind": "value", "result": "'  0.00  B'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_any(1e12, \"B\")", "index": 4, "kind": "value", "result": "'  1.00 TB'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_any(2.5e-11, \"B\")", "index": 5, "kind": "value", "result": "'  0.00  B'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_any(123456789, \"\")", "index": 6, "kind": "value", "result": "'123.46 M'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_any(3.0, \"é\")", "index": 7, "kind": "value", "result": "'  3.00  é'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_any(None, \"B\")", "index": 8, "kind": "raised", "result": "TypeError: '<' not supported between instances of 'NoneType' and 'float'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_any(\"abc\", \"B\")", "index": 9, "kind": "raised", "result": "TypeError: '<' not supported between instances of 'str' and 'float'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_speed(0)", "index": 10, "kind": "value", "result": "'  0.00  B/sec'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_speed(1024)", "index": 11, "kind": "value", "result": "'  1.02 kB/sec'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_speed(999)", "index": 12, "kind": "value", "result": "'999.00  B/sec'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_speed(1e18)", "index": 13, "kind": "value", "result": "'  1.00 EB/sec'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_speed(1e30)", "index": 14, "kind": "raised", "result": "IndexError: string index out of range"}
+{"call": "tornadostreamform.bandwidthmonitor.format_size(0.5)", "index": 15, "kind": "value", "result": "'  0.50  B'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_size(2048)", "index": 16, "kind": "value", "result": "'  2.05 kB'"}
+{"call": "tornadostreamform.bandwidthmonitor.format_size(-1)", "index": 17, "kind": "value", "result": "'  0.00  B'"}
+{"call": "tornadostreamform.bandwidthmonitor.BandwidthMonitor(100).get_remaining_time(10.0)", "index": 18, "kind": "value", "result": "10.0"}
+{"call": "tornadostreamform.bandwidthmonitor.BandwidthMonitor(0).get_remaining_time()", "index": 19, "kind": "value", "result": "None"}
+{"call": "tornadostreamform.bandwidthmonitor.BandwidthMonitor(500).get_remaining_time(0.0)", "index": 20, "kind": "value", "result": "None"}
+{"call": "tornadostreamform.bandwidthmonitor.BandwidthMonitor(500).get_remaining_time(-3)", "index": 21, "kind": "value", "result": "None"}
+{"call": "tornadostreamform.bandwidthmonitor.BandwidthMonitor(1000).get_avg_speed()", "index": 22, "kind": "value", "result": "None"}
+{"call": "tornadostreamform.bandwidthmonitor.BandwidthMonitor(1000).get_avg_speed(3)", "index": 23, "kind": "value", "result": "None"}
+{"call": "tornadostreamform.bandwidthmonitor.BandwidthMonitor(None).get_remaining_time(50)", "index": 24, "kind": "raised", "result": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"}
+{"call": "tornadostreamform.bandwidthmonitor.BandwidthMonitor(2048).get_remaining_time(1e6)", "index": 25, "kind": "value", "result": "0.002048"}

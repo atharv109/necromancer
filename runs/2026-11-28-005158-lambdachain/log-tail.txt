@@ -1,0 +1,40 @@
+........................................................................ [ 21%]
+........................................................................ [ 42%]
+........................................................................ [ 63%]
+........................................................................ [ 85%]
+................................................xx                       [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/python.py:144
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: test/test_lambda_identifier.py::test_comparison_operators, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+../../../usr/local/lib/python3.13/site-packages/_pytest/python.py:144
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: test/test_lambda_identifier.py::test_double, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+../../../usr/local/lib/python3.13/site-packages/_pytest/python.py:144
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: test/test_lambda_identifier.py::test_rdouble, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+../../../usr/local/lib/python3.13/site-packages/_pytest/python.py:144
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: test/test_lambda_identifier.py::test_and, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+../../../usr/local/lib/python3.13/site-packages/_pytest/python.py:144
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: test/test_lambda_identifier.py::test_or, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+336 passed, 2 xfailed, 5 warnings in 1.51s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,1 @@
+Skipped: the package import reads a VERSION file and runs a git subprocess; its only other API is the ADS1115 sensor driver, which needs a hardware config file.

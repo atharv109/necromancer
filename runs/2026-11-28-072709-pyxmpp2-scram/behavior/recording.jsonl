@@ -1,0 +1,31 @@
+{"dropped_count": 0, "module_name": "pyxmpp2_scram"}
+{"call": "pyxmpp2_scram.SCRAMOperations.Normalize(\"abc\")", "index": 1, "kind": "value", "result": "b'abc'"}
+{"call": "pyxmpp2_scram.SCRAMOperations.Normalize(\"héllo\")", "index": 2, "kind": "value", "result": "b'h\\xc3\\xa9llo'"}
+{"call": "pyxmpp2_scram.SCRAMOperations.Normalize(\"\")", "index": 3, "kind": "value", "result": "b''"}
+{"call": "pyxmpp2_scram.SCRAMOperations.Normalize(\"pass word 1\")", "index": 4, "kind": "value", "result": "b'pass word 1'"}
+{"call": "pyxmpp2_scram.SCRAMOperations.Normalize(5)", "index": 5, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'encode'"}
+{"call": "pyxmpp2_scram.SCRAMOperations.Normalize(None)", "index": 6, "kind": "raised", "result": "AttributeError: 'NoneType' object has no attribute 'encode'"}
+{"call": "pyxmpp2_scram.SCRAMOperations.escape(\"a,b=c\")", "index": 7, "kind": "raised", "result": "TypeError: replace() argument 1 must be str, not bytes"}
+{"call": "pyxmpp2_scram.SCRAMOperations.escape(\"\")", "index": 8, "kind": "raised", "result": "TypeError: replace() argument 1 must be str, not bytes"}
+{"call": "pyxmpp2_scram.SCRAMOperations.escape(\"=,=,\")", "index": 9, "kind": "raised", "result": "TypeError: replace() argument 1 must be str, not bytes"}
+{"call": "pyxmpp2_scram.SCRAMOperations.unescape(\"a=2Cb=3Dc\")", "index": 10, "kind": "raised", "result": "TypeError: replace() argument 1 must be str, not bytes"}
+{"call": "pyxmpp2_scram.SCRAMOperations.unescape(\"plain\")", "index": 11, "kind": "raised", "result": "TypeError: replace() argument 1 must be str, not bytes"}
+{"call": "pyxmpp2_scram.SCRAMOperations.XOR(\"ab\", \"cd\")", "index": 12, "kind": "raised", "result": "TypeError: unsupported operand type(s) for ^: 'str' and 'str'"}
+{"call": "pyxmpp2_scram.SCRAMOperations.XOR(\"abc\", \"a\")", "index": 13, "kind": "raised", "result": "TypeError: unsupported operand type(s) for ^: 'str' and 'str'"}
+{"call": "pyxmpp2_scram.SCRAMOperations.XOR(None, None)", "index": 14, "kind": "raised", "result": "TypeError: 'NoneType' object is not iterable"}
+{"call": "pyxmpp2_scram.SCRAMOperations(\"SHA-256\").H(\"abc\")", "index": 15, "kind": "raised", "result": "TypeError: Unicode-objects must be encoded before hashing"}
+{"call": "pyxmpp2_scram.SCRAMOperations(\"SHA-1\").H(\"\")", "index": 16, "kind": "raised", "result": "TypeError: Unicode-objects must be encoded before hashing"}
+{"call": "pyxmpp2_scram.SCRAMOperations(\"MD-5\").H(\"abc\")", "index": 17, "kind": "raised", "result": "TypeError: Unicode-objects must be encoded before hashing"}
+{"call": "pyxmpp2_scram.SCRAMOperations(\"SHA-512\").HMAC(\"key\", \"msg\")", "index": 18, "kind": "raised", "result": "TypeError: key: expected bytes or bytearray, but got 'str'"}
+{"call": "pyxmpp2_scram.SCRAMOperations(\"SHA-224\").Hi(\"pw\", \"salt\", 1)", "index": 19, "kind": "raised", "result": "TypeError: can only concatenate str (not \"bytes\") to str"}
+{"call": "pyxmpp2_scram.SCRAMOperations(\"SHA-256\").Hi(\"pw\", \"salt\", 4)", "index": 20, "kind": "raised", "result": "TypeError: can only concatenate str (not \"bytes\") to str"}
+{"call": "pyxmpp2_scram.SCRAMOperations(\"SHA-1\").Hi(\"pw\", \"salt\", 0)", "index": 21, "kind": "raised", "result": "TypeError: can only concatenate str (not \"bytes\") to str"}
+{"call": "pyxmpp2_scram.SCRAMOperations(\"SHA-999\").H(\"x\")", "index": 22, "kind": "raised", "result": "KeyError: 'SHA-999'"}
+{"call": "pyxmpp2_scram.SCRAMClientAuthenticator.are_properties_sufficient({\"username\": \"u\", \"password\": \"p\"})", "index": 23, "kind": "value", "result": "True"}
+{"call": "pyxmpp2_scram.SCRAMClientAuthenticator.are_properties_sufficient({\"username\": \"u\"})", "index": 24, "kind": "value", "result": "False"}
+{"call": "pyxmpp2_scram.SCRAMClientAuthenticator(\"SHA-256\", False).challenge(\"garbage\")", "index": 25, "kind": "raised", "result": "TypeError: cannot use a bytes pattern on a string-like object"}
+{"call": "pyxmpp2_scram.SCRAMClientAuthenticator(\"SHA-256\", False).challenge(\"\")", "index": 26, "kind": "raised", "result": "BadChallengeException: Empty challenge"}
+{"call": "pyxmpp2_scram.SCRAMClientAuthenticator(\"SHA-256\", False).challenge(\"r=abc,s=c2FsdA==,i=4096\")", "index": 27, "kind": "raised", "result": "TypeError: cannot use a bytes pattern on a string-like object"}
+{"call": "pyxmpp2_scram.ScramException(\"boom\")", "index": 28, "kind": "value", "result": "ScramException('boom')"}
+{"call": "pyxmpp2_scram.BadChallengeException(\"bad\")", "index": 29, "kind": "value", "result": "BadChallengeException('bad')"}
+{"call": "pyxmpp2_scram.ServerScramError(42)", "index": 30, "kind": "value", "result": "ServerScramError(42)"}

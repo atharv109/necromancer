@@ -1,0 +1,1 @@
+Azure Blob Storage client: every public method does network I/O against Azure, and core.py uses names it never imports (patch, azure, Path, zipfile).

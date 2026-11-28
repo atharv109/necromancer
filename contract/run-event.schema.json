@@ -139,6 +139,14 @@
               "minLength": 1
             },
             "description": "extra pytest flags the sandbox retried with (e.g. --import-mode=importlib after an import file mismatch); omittable, defaults to empty"
+          },
+          "failing_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "IDs of failing/erroring tests (pytest node IDs, or unittest module.Class.method); omittable, defaults to empty"
           }
         }
       }
@@ -304,6 +312,14 @@
               "minLength": 1
             },
             "description": "extra pytest flags the sandbox retried with (e.g. --import-mode=importlib after an import file mismatch); omittable, defaults to empty"
+          },
+          "failing_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "IDs of failing/erroring tests (pytest node IDs, or unittest module.Class.method); omittable, defaults to empty"
           }
         }
       }
@@ -463,6 +479,19 @@
               ]
             },
             "description": "transform categories that changed at least one test file, in registry order; omittable, defaults to empty"
+          },
+          "restored_to_era": {
+            "type": "boolean",
+            "default": false,
+            "description": "only on failed/partial verdicts of a run given an era baseline: true when no test fails now that did not already fail on Python 3.8 in the release era (status is unchanged); omittable, absent when no era baseline was given"
+          },
+          "error_tail": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string"
+            },
+            "description": "last output lines when no error line could be extracted for the reason; omittable"
           },
           "behavior_matched": {
             "type": "boolean",

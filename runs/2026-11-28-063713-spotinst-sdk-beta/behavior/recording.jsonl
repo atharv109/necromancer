@@ -1,0 +1,24 @@
+{"dropped_count": 0, "module_name": "spotinst_sdk"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").camel_to_underscore(\"elastigroupName\")", "index": 1, "kind": "value", "result": "'elastigroup_name'"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").camel_to_underscore(\"ABC\")", "index": 2, "kind": "value", "result": "'_a_b_c'"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").camel_to_underscore(\"\")", "index": 3, "kind": "value", "result": "''"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").camel_to_underscore(\"already_snake\")", "index": 4, "kind": "value", "result": "'already_snake'"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").camel_to_underscore(\"üñíCödé\")", "index": 5, "kind": "value", "result": "'üñí_cödé'"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").underscore_to_camel(\"max_size_value\")", "index": 6, "kind": "value", "result": "'maxSizeValue'"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").underscore_to_camel(\"_leading\")", "index": 7, "kind": "value", "result": "'Leading'"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").underscore_to_camel(\"no_under_\")", "index": 8, "kind": "value", "result": "'noUnder_'"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").underscore_to_camel(\"plain\")", "index": 9, "kind": "value", "result": "'plain'"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").underscore_to_camel(123)", "index": 10, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").exclude_missing({\"a\": 1, \"b\": {\"c\": 2}, \"d\": [1, 2]})", "index": 11, "kind": "value", "result": "{'a': 1, 'b': {'c': 2}, 'd': [1, 2]}"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").exclude_missing({})", "index": 12, "kind": "value", "result": "{}"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").exclude_missing([1, 2])", "index": 13, "kind": "raised", "result": "AttributeError: 'list' object has no attribute 'items'"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").is_sequence([1, 2])", "index": 14, "kind": "value", "result": "True"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").is_sequence(\"abc\")", "index": 15, "kind": "value", "result": "True"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").is_sequence(None)", "index": 16, "kind": "value", "result": "False"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").build_query_params_with_input({\"fromDate\": \"2020\"})", "index": 17, "kind": "value", "result": "{'accountId': 'acc123', 'fromDate': '2020'}"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", \"acc123\").build_query_params_with_input(None)", "index": 18, "kind": "value", "result": "{'accountId': 'acc123'}"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\", None).build_query_params_with_input({\"x\": 1})", "index": 19, "kind": "value", "result": "{'x': 1}"}
+{"call": "spotinst_sdk.SpotinstClient(\"tok\").camel_to_underscore(\"noAccountSet\")", "index": 20, "kind": "value", "result": "'no_account_set'"}
+{"call": "spotinst_sdk.SpotinstClient.merge_two_dicts({\"a\": 1}, {\"b\": 2})", "index": 21, "kind": "value", "result": "{'a': 1, 'b': 2}"}
+{"call": "spotinst_sdk.SpotinstClient.merge_two_dicts({}, {})", "index": 22, "kind": "value", "result": "{}"}
+{"call": "spotinst_sdk.SpotinstClient.merge_two_dicts({\"k\": [1, 2]}, {\"k\": None})", "index": 23, "kind": "value", "result": "{'k': None}"}

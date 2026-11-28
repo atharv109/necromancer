@@ -1,0 +1,26 @@
+{"dropped_count": 0, "module_name": "retic"}
+{"call": "retic.services.general.json.jsonify({\"name\": \"Zoë\", \"n\": [1, 2.5, None, True]})", "index": 1, "kind": "value", "result": "'{\"name\": \"Zo\\\\u00eb\", \"n\": [1, 2.5, null, true]}'"}
+{"call": "retic.services.general.json.jsonify({})", "index": 2, "kind": "value", "result": "''"}
+{"call": "retic.services.general.json.jsonify(\"plain string\")", "index": 3, "kind": "value", "result": "'plain string'"}
+{"call": "retic.services.general.json.jsonify(None)", "index": 4, "kind": "value", "result": "''"}
+{"call": "retic.services.general.json.jsonify({\"nested\": {\"a\": {\"b\": [1, 2, {\"c\": \"d\"}]}}})", "index": 5, "kind": "value", "result": "'{\"nested\": {\"a\": {\"b\": [1, 2, {\"c\": \"d\"}]}}}'"}
+{"call": "retic.services.general.json.parse('{\"a\": [1, 2.5, null, true]}')", "index": 6, "kind": "value", "result": "{'a': [1, 2.5, None, True]}"}
+{"call": "retic.services.general.json.parse(\"[]\")", "index": 7, "kind": "value", "result": "[]"}
+{"call": "retic.services.general.json.parse('\"unicode ☃\"')", "index": 8, "kind": "value", "result": "'unicode ☃'"}
+{"call": "retic.services.general.json.parse(\"12345678901234567890\")", "index": 9, "kind": "value", "result": "12345678901234567890"}
+{"call": "retic.services.general.json.parse(\"NaN\")", "index": 10, "kind": "value", "result": "nan"}
+{"call": "retic.services.general.urls.urlencode(\"a b&c=d/é?\")", "index": 11, "kind": "value", "result": "'a+b%26c%3Dd%2F%C3%A9%3F'"}
+{"call": "retic.services.general.urls.urlencode(\"\")", "index": 12, "kind": "value", "result": "''"}
+{"call": "retic.services.general.urls.urlencode(\"plain\")", "index": 13, "kind": "value", "result": "'plain'"}
+{"call": "retic.services.general.urls.slugify(\"Some Article's Title--\")", "index": 14, "kind": "value", "result": "'some-articles-title'"}
+{"call": "retic.services.general.urls.slugify(\"  Hello   World.  \")", "index": 15, "kind": "value", "result": "'hello-world'"}
+{"call": "retic.services.general.urls.slugify(\"Café del Mar / Ünïcode\")", "index": 16, "kind": "value", "result": "'cafe-del-mar-unicode'"}
+{"call": "retic.services.general.urls.slugify(\"\")", "index": 17, "kind": "value", "result": "''"}
+{"call": "retic.services.general.urls.slugify(12345)", "index": 18, "kind": "value", "result": "'12345'"}
+{"call": "retic.services.general.urls.slugify(\"a_b-c.d/e\")", "index": 19, "kind": "value", "result": "'a-b-c-d-e'"}
+{"call": "retic.services.general.urls.slugify(\"日本語 text\")", "index": 20, "kind": "value", "result": "'-text'"}
+{"call": "retic.services.validations.validate_obligate_fields({\"name\": \"x\", \"age\": None})", "index": 21, "kind": "value", "result": "{'error': 'age', 'valid': False}"}
+{"call": "retic.services.validations.validate_obligate_fields({\"name\": \"\", \"tags\": []})", "index": 22, "kind": "value", "result": "{'error': 'name', 'valid': False}"}
+{"call": "retic.services.validations.validate_obligate_fields({\"name\": \"ok\", \"tags\": [\"a\"]})", "index": 23, "kind": "value", "result": "{'error': None, 'valid': True}"}
+{"call": "retic.services.validations.validate_obligate_fields({})", "index": 24, "kind": "raised", "result": "ValueError: error: A value for fields is necessary."}
+{"call": "retic.services.validations.validate_obligate_fields(None)", "index": 25, "kind": "raised", "result": "ValueError: error: A value for fields is necessary."}

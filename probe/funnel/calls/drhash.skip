@@ -1,0 +1,1 @@
+WeightedMinHash methods need a scipy sparse matrix as input, which literal arguments cannot build, and the module needs numpy and scipy.

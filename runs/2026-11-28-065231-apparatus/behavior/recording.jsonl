@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "apparatus"}
+{"call": "apparatus.utils.merge({}, {})", "index": 1, "kind": "value", "result": "{}"}
+{"call": "apparatus.utils.merge({\"a\": 1}, {\"b\": 2})", "index": 2, "kind": "value", "result": "{'a': 1, 'b': 2}"}
+{"call": "apparatus.utils.merge({\"a\": {\"x\": 1}}, {\"a\": {\"y\": 2}})", "index": 3, "kind": "value", "result": "{'a': {'x': 1, 'y': 2}}"}
+{"call": "apparatus.utils.merge({\"a\": 1}, {\"a\": 2})", "index": 4, "kind": "value", "result": "{'a': 2}"}
+{"call": "apparatus.utils.merge({\"a\": [1, 2]}, {\"a\": [3]})", "index": 5, "kind": "value", "result": "{'a': [3]}"}
+{"call": "apparatus.utils.merge(\"scalar\", {\"k\": None})", "index": 6, "kind": "value", "result": "{'k': None}"}
+{"call": "apparatus.utils.merge({\"deep\": {\"deeper\": {\"v\": True}}}, {\"deep\": {\"deeper\": {\"w\": 0.5}}})", "index": 7, "kind": "value", "result": "{'deep': {'deeper': {'v': True, 'w': 0.5}}}"}
+{"call": "apparatus.utils.merge({\"ünï\": \"ß\"}, {\"数\": 1})", "index": 8, "kind": "value", "result": "{'ünï': 'ß', '数': 1}"}
+{"call": "apparatus.utils.merge({}, {\"a\": {\"b\": {\"c\": [1, {\"d\": None}]}}})", "index": 9, "kind": "value", "result": "{'a': {'b': {'c': [1, {'d': None}]}}}"}
+{"call": "apparatus.utils.maybe(None, \"key\")", "index": 10, "kind": "value", "result": "None"}
+{"call": "apparatus.utils.maybe({\"key\": 1}, \"key\")", "index": 11, "kind": "value", "result": "1"}
+{"call": "apparatus.utils.maybe({\"key\": 1}, \"missing\")", "index": 12, "kind": "value", "result": "None"}
+{"call": "apparatus.utils.maybe([1, 2], 0)", "index": 13, "kind": "raised", "result": "AttributeError: 'list' object has no attribute 'get'"}
+{"call": "apparatus.config.core.Config()", "index": 14, "kind": "value", "result": "Config(repository=None, kubernetes=None)"}
+{"call": "apparatus.config.core.Config(repository={\"config\": \"repo.yml\"})", "index": 15, "kind": "value", "result": "Config(repository=Repository(config='repo.yml'), kubernetes=None)"}
+{"call": "apparatus.config.core.Config(kubernetes={\"config\": None}, repository=None)", "index": 16, "kind": "value", "result": "Config(repository=None, kubernetes=Kubernetes(config=None))"}
+{"call": "apparatus.config.core.Config(kubernetes={})", "index": 17, "kind": "value", "result": "Config(repository=None, kubernetes=Kubernetes(config=None))"}
+{"call": "apparatus.config.core.Repository(config=\"x/{env}.yml\")", "index": 18, "kind": "value", "result": "Repository(config='x/{env}.yml')"}
+{"call": "apparatus.config.core.Kubernetes()", "index": 19, "kind": "value", "result": "Kubernetes(config=None)"}
+{"call": "apparatus.config.core.Kubernetes(config=\"kube.yaml\")", "index": 20, "kind": "value", "result": "Kubernetes(config='kube.yaml')"}
+{"call": "apparatus.exceptions.GenericError(\"boom\")", "index": 21, "kind": "value", "result": "GenericError('boom')"}
+{"call": "apparatus.exceptions.GenericError()", "index": 22, "kind": "value", "result": "GenericError()"}

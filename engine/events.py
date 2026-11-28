@@ -4,7 +4,10 @@ appending it to runs/<run_id>/events.jsonl, and crashes loudly on mismatch
 from __future__ import annotations
 
 import json
+import os
 import re
+import time
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -32,6 +35,8 @@ class EventWriter:
         self._last_ts: datetime | None = None
 
     def write(self, type: str, **fields) -> dict:  # noqa: A002
+        # ts is written to the millisecond, so compare and bump at that grain:
+        # two events in the same millisecond must still print increasing ts.
         now = datetime.now(timezone.utc)
         # The stored `ts` is millisecond-resolution, so compare and advance at
         # that same resolution: truncate to whole milliseconds, then bump by a
@@ -63,10 +68,51 @@ class EventWriter:
         return event
 
 
+@contextmanager
+def _locked(path: Path, stale_s: float = 60.0):
+    """Cross-process lock: only one process can create ``<path>.lock``. A lock
+    older than ``stale_s`` belongs to a killed run and is taken over."""
+    lock = path.with_name(path.name + ".lock")
+    while True:
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+            break
+        except (FileExistsError, PermissionError):
+            # PermissionError: Windows, while the holder's unlink is pending
+            try:
+                if time.time() - lock.stat().st_mtime > stale_s:
+                    lock.unlink()
+            except OSError:
+                pass
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def _replace(src: Path, dst: Path, attempts: int = 50) -> None:
+    """os.replace, retried while a reader or file sync holds ``dst`` open."""
+    for attempt in range(attempts):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(0.1)
+
+
 def update_packages_index(name: str, version: str, category: str,
                           status: str, run_id: str | None) -> None:
     """Upsert one entry in runs/packages.json (CONTRACT.md's package index)."""
     path = _RUNS / "packages.json"
+    with _locked(path):
+        _upsert(path, name, version, category, status, run_id)
+
+
+def _upsert(path: Path, name: str, version: str, category: str,
+            status: str, run_id: str | None) -> None:
     entries = []
     if path.exists():
         entries = json.loads(path.read_text(encoding="utf-8"))
@@ -86,9 +132,11 @@ def update_packages_index(name: str, version: str, category: str,
         entry["status"] = status
         entry["latest_run_id"] = run_id
     entries.sort(key=lambda e: e["name"].lower())
-    with path.open("w", encoding="utf-8", newline="") as fh:
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as fh:
         json.dump(entries, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
+    _replace(tmp, path)
 
 
 def make_run_id(pkg: str, moment: datetime | None = None) -> str:

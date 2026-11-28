@@ -1,0 +1,28 @@
+{"dropped_count": 0, "module_name": "sfsidb"}
+{"call": "sfsidb.create_motion_name(\"test1\", \"ACCX-UB1-L2C-M\")", "index": 1, "kind": "value", "result": "'test1-ACCX-UB1-L2C-M-'"}
+{"call": "sfsidb.create_motion_name(\"\", \"\", \"\")", "index": 2, "kind": "value", "result": "'--'"}
+{"call": "sfsidb.create_motion_name(\"Ünïcode-テスト\", \"PPT-FFS-L2T-M\", \"csv\")", "index": 3, "kind": "value", "result": "'Ünïcode-テスト-PPT-FFS-L2T-M-csv'"}
+{"call": "sfsidb.create_motion_name(\"t\", \"DISPY-UB1-S-M\", code_suffix=\"v2\")", "index": 4, "kind": "value", "result": "'t-DISPY-UB1-S-M-v2'"}
+{"call": "sfsidb.create_motion_name(12, None)", "index": 5, "kind": "value", "result": "'12-None-'"}
+{"call": "sfsidb.sensor_code_to_name(\"ACCX-UB1-L2C-M\")", "index": 6, "kind": "value", "result": "'Horizontal acceleration'"}
+{"call": "sfsidb.sensor_code_to_name(\"PPT-FFS-L2T-M\", \"sensor\")", "index": 7, "kind": "value", "result": "'Pore pressure'"}
+{"call": "sfsidb.sensor_code_to_name(\"ACCY-FFS-S-M\", \"xloc\")", "index": 8, "kind": "value", "result": "'Free-field (South)'"}
+{"call": "sfsidb.sensor_code_to_name(\"DISPY-UB1-L2C-M\", \"yloc\")", "index": 9, "kind": "value", "result": "'Centre Layer 2'"}
+{"call": "sfsidb.sensor_code_to_name(\"DISPX-UB1-S-M\", part=\"xloc\")", "index": 10, "kind": "value", "result": "'Under building'"}
+{"call": "sfsidb.sensor_code_to_name(\"XYZ-UB1-S-M\")", "index": 11, "kind": "raised", "result": "KeyError: 'XYZ'"}
+{"call": "sfsidb.sensor_code_to_name(\"ACCX-UB1-S-M\", \"unknown\")", "index": 12, "kind": "value", "result": "None"}
+{"call": "sfsidb.sensor_code_to_name(\"ACCX-UB1-S\")", "index": 13, "kind": "raised", "result": "ValueError: not enough values to unpack (expected 4, got 3)"}
+{"call": "sfsidb.get_sensor_code_by_number({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\"}}}, \"ACC\", 1)", "index": 14, "kind": "value", "result": "'ACC-UB1-S-M'"}
+{"call": "sfsidb.get_sensor_code_by_number({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\", \"Orientation\": \"Y\"}}}, \"ACC\", 1)", "index": 15, "kind": "value", "result": "'ACCY-UB1-S-M'"}
+{"call": "sfsidb.get_sensor_code_by_number({\"ACC\": {1: {\"X-CODE\": \"UB1\"}}}, \"ACC\", 1, True)", "index": 16, "kind": "value", "result": "None"}
+{"call": "sfsidb.get_sensor_code_by_number({\"ACC\": {1: {\"X-CODE\": \"UB1\"}}}, \"ACC\", 1)", "index": 17, "kind": "raised", "result": "KeyError: 'Y-CODE'"}
+{"call": "sfsidb.get_sensor_code_by_number({\"PPT\": {}}, \"PPT\", 5, quiet=True)", "index": 18, "kind": "value", "result": "None"}
+{"call": "sfsidb.get_mtype_and_number_from_code({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\", \"y\": 0.0}, 2: {\"X-CODE\": \"FFS\", \"Y-CODE\": \"L2C\", \"Z-CODE\": \"M\", \"y\": -2.5, \"Orientation\": \"X\"}}}, \"ACC-UB1-S-M\")", "index": 19, "kind": "value", "result": "('ACC', 1)"}
+{"call": "sfsidb.get_mtype_and_number_from_code({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\", \"y\": 0.0}, 2: {\"X-CODE\": \"FFS\", \"Y-CODE\": \"L2C\", \"Z-CODE\": \"M\", \"y\": -2.5, \"Orientation\": \"X\"}}}, \"ACCX-FFS-L2C-M\")", "index": 20, "kind": "value", "result": "('ACC', 2)"}
+{"call": "sfsidb.get_mtype_and_number_from_code({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\", \"y\": 0.0}, 2: {\"X-CODE\": \"FFS\", \"Y-CODE\": \"L2C\", \"Z-CODE\": \"M\", \"y\": -2.5, \"Orientation\": \"X\"}}}, \"ACCX-NOPE-S-M\")", "index": 21, "kind": "value", "result": "(None, None)"}
+{"call": "sfsidb.get_all_sensor_codes({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\", \"y\": 0.0}, 2: {\"X-CODE\": \"FFS\", \"Y-CODE\": \"L2C\", \"Z-CODE\": \"M\", \"y\": -2.5, \"Orientation\": \"X\"}}}, \"ACC-*-S-*\")", "index": 22, "kind": "value", "result": "['ACC-UB1-S-M']"}
+{"call": "sfsidb.get_all_sensor_codes({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\", \"y\": 0.0}, 2: {\"X-CODE\": \"FFS\", \"Y-CODE\": \"L2C\", \"Z-CODE\": \"M\", \"y\": -2.5, \"Orientation\": \"X\"}}}, \"*-*-*-*\")", "index": 23, "kind": "value", "result": "['ACC-UB1-S-M', 'ACCX-FFS-L2C-M']"}
+{"call": "sfsidb.get_surface_height({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\", \"y\": 0.0}, 2: {\"X-CODE\": \"FFS\", \"Y-CODE\": \"L2C\", \"Z-CODE\": \"M\", \"y\": -2.5, \"Orientation\": \"X\"}}})", "index": 24, "kind": "value", "result": "0.0"}
+{"call": "sfsidb.get_depth_by_code({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\", \"y\": 0.0}, 2: {\"X-CODE\": \"FFS\", \"Y-CODE\": \"L2C\", \"Z-CODE\": \"M\", \"y\": -2.5, \"Orientation\": \"X\"}}}, \"ACC-UB1-S-M\")", "index": 25, "kind": "value", "result": "0.0"}
+{"call": "sfsidb.get_depth_by_code({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\", \"y\": 0.0}, 2: {\"X-CODE\": \"FFS\", \"Y-CODE\": \"L2C\", \"Z-CODE\": \"M\", \"y\": -2.5, \"Orientation\": \"X\"}}}, \"ACCX-FFS-L2C-M\")", "index": 26, "kind": "value", "result": "2.5"}
+{"call": "sfsidb.get_depth_by_code({\"ACC\": {1: {\"X-CODE\": \"UB1\", \"Y-CODE\": \"S\", \"Z-CODE\": \"M\", \"y\": 0.0}}}, \"PPT-UB1-S-M\")", "index": 27, "kind": "raised", "result": "KeyError: 'PPT'"}

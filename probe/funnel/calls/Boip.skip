@@ -1,0 +1,1 @@
+Boip: __init__ only holds __version__; the public API in operation.py reads and writes template files and YAML settings on disk.

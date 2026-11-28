@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "pyitcast"}
+{"call": "pyitcast.transformer_utils.subsequent_mask(1)", "index": 1, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.subsequent_mask(3)", "index": 2, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.subsequent_mask(5)", "index": 3, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.subsequent_mask(0)", "index": 4, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.subsequent_mask(16)", "index": 5, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.subsequent_mask(\"3\")", "index": 6, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(512, 2, 4000, None).rate(1)", "index": 7, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(512, 2, 4000, None).rate(0)", "index": 8, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(512, 2, 4000, None).rate(100)", "index": 9, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(512, 2, 4000, None).rate(4000)", "index": 10, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(512, 2, 4000, None).rate(10000)", "index": 11, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(64, 1, 100, None).rate(step=50)", "index": 12, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(64, 1.5, 10, None).rate(1.5)", "index": 13, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(128, 2, 10, None).rate(-1)", "index": 14, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(128, 0, 10, None).rate(7)", "index": 15, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(256, 2, 1000, None).rate(1000000)", "index": 16, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(256, 2, 1000, None).rate()", "index": 17, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(8, 2, 4, None).rate(\"10\")", "index": 18, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(16, 3, 8, None).rate(2)", "index": 19, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(32, 2, 8, None).rate(3)", "index": 20, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(1, 1, 1, None).rate(1)", "index": 21, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}
+{"call": "pyitcast.transformer_utils.NoamOpt(2, 2, 2, None).rate(2)", "index": 22, "kind": "raised", "result": "AttributeError: module 'pyitcast' has no attribute 'transformer_utils'"}

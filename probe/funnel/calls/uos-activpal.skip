@@ -1,0 +1,1 @@
+Only pure-ish API takes numpy arrays (extract_metadata, extract_accelerometer_data) or reads activPAL files; no literal-only calls.

@@ -1,0 +1,1 @@
+OLS, ridge and metrics functions operate on numpy arrays (they call X.T and np.dot); literal-only arguments cannot build arrays, and the ridge and metrics functions are numba-jitted, so every call would raise.

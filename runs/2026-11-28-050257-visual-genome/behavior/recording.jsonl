@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "visual_genome"}
+{"call": "visual_genome.utils.parse_synset([])", "index": 1, "kind": "value", "result": "None"}
+{"call": "visual_genome.utils.parse_synset([{\"synset_name\": \"dog.n.01\", \"synset_definition\": \"a domestic dog\"}])", "index": 2, "kind": "value", "result": "dog.n.01 - a domestic dog"}
+{"call": "visual_genome.utils.parse_synset([{\"synset_name\": \"cat\", \"synset_definition\": \"\"}, {\"synset_name\": \"x\", \"synset_definition\": \"y\"}])", "index": 3, "kind": "value", "result": "cat - "}
+{"call": "visual_genome.utils.parse_synset([{\"synset_name\": \"\", \"synset_definition\": \"unicode ü\"}])", "index": 4, "kind": "value", "result": " - unicode ü"}
+{"call": "visual_genome.utils.parse_synset([{\"synset_name\": \"a\"}])", "index": 5, "kind": "raised", "result": "KeyError: 'synset_definition'"}
+{"call": "visual_genome.utils.parse_synset(None)", "index": 6, "kind": "raised", "result": "TypeError: object of type 'NoneType' has no len()"}
+{"call": "visual_genome.utils.parse_image_data({\"id\": 1, \"url\": \"img/1.jpg\", \"width\": 800, \"height\": 600, \"coco_id\": 5, \"flickr_id\": 9})", "index": 7, "kind": "value", "result": "id: 1, coco_id: 5, flickr_id: 9, width: 800, url: img/1.jpg"}
+{"call": "visual_genome.utils.parse_image_data({\"image_id\": 2, \"url\": \"img/2.jpg\", \"width\": 10, \"height\": 20, \"coco_id\": None, \"flickr_id\": None})", "index": 8, "kind": "value", "result": "id: 2, coco_id: -1, flickr_id: -1, width: 10, url: img/2.jpg"}
+{"call": "visual_genome.utils.parse_image_data({\"id\": 3, \"url\": \"img/3.jpg\", \"width\": 1, \"height\": 1, \"coco_id\": 0, \"flickr_id\": None})", "index": 9, "kind": "value", "result": "id: 3, coco_id: 0, flickr_id: -1, width: 1, url: img/3.jpg"}
+{"call": "visual_genome.utils.parse_image_data({\"url\": \"img/4.jpg\"})", "index": 10, "kind": "raised", "result": "KeyError: 'image_id'"}
+{"call": "visual_genome.models.Image(1, \"img/5.jpg\", 640, 480, None, 77)", "index": 11, "kind": "value", "result": "id: 1, coco_id: -1, flickr_id: 77, width: 640, url: img/5.jpg"}
+{"call": "visual_genome.models.Image(-1, \"img/6.jpg\", 0, 0, 3, None)", "index": 12, "kind": "value", "result": "id: -1, coco_id: 3, flickr_id: -1, width: 0, url: img/6.jpg"}
+{"call": "visual_genome.models.Image(10, \"img/10.jpg\", 100, 100, None, None)", "index": 13, "kind": "value", "result": "id: 10, coco_id: -1, flickr_id: -1, width: 100, url: img/10.jpg"}
+{"call": "visual_genome.models.Synset(\"ball.n.01\", \"a round object\")", "index": 14, "kind": "value", "result": "ball.n.01 - a round object"}
+{"call": "visual_genome.models.Synset(\"\", \"\")", "index": 15, "kind": "value", "result": " - "}
+{"call": "visual_genome.models.Synset(\"ünï\", \"çode\")", "index": 16, "kind": "value", "result": "ünï - çode"}
+{"call": "visual_genome.models.Object(4, 10, 20, 30, 40, [\"cat\", \"kitten\"], [])", "index": 17, "kind": "value", "result": "cat"}
+{"call": "visual_genome.models.Object(5, 0, 0, 0, 0, [], [])", "index": 18, "kind": "value", "result": "None"}
+{"call": "visual_genome.models.Relationship(6, 4, \"on\", 5, None)", "index": 19, "kind": "value", "result": "6: 4 on 5"}
+{"call": "visual_genome.models.Relationship(7, 1, \"\", 2, None)", "index": 20, "kind": "value", "result": "7: 1  2"}
+{"call": "visual_genome.models.Attribute(8, None, \"old\", None)", "index": 21, "kind": "value", "result": "8: None is old"}
+{"call": "visual_genome.models.Attribute(9, 4, \"white\", None)", "index": 22, "kind": "value", "result": "9: 4 is white"}

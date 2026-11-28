@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "jsonpath_kv"}
+{"call": "jsonpath_kv.jsonvalue.get({\"a\": 1, \"b\": {\"a\": 2}}, \"a\")", "index": 1, "kind": "value", "result": "[1, 2]"}
+{"call": "jsonpath_kv.jsonvalue.get('{\"name\": \"x\", \"tags\": [{\"name\": \"y\"}]}', \"name\")", "index": 2, "kind": "value", "result": "[1, 2, 'x', 'y']"}
+{"call": "jsonpath_kv.jsonvalue.get({\"k\": [1, 2, {\"id\": 5}]}, \"id\")", "index": 3, "kind": "value", "result": "[1, 2, 'x', 'y', 5]"}
+{"call": "jsonpath_kv.jsonvalue.get({\"deep\": {\"deeper\": {\"target\": \"found\"}}}, \"target\")", "index": 4, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found']"}
+{"call": "jsonpath_kv.jsonvalue.get({}, \"missing\")", "index": 5, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found']"}
+{"call": "jsonpath_kv.jsonvalue.get(\"not json\", \"a\")", "index": 6, "kind": "raised", "result": "ValueError: No JSON object could be decoded"}
+{"call": "jsonpath_kv.jsonvalue.get(\"[1, 2, 3]\", \"a\")", "index": 7, "kind": "raised", "result": "AttributeError: 'list' object has no attribute 'items'"}
+{"call": "jsonpath_kv.jsonvalue.get(12, \"a\")", "index": 8, "kind": "raised", "result": "ValueError: No JSON object could be decoded"}
+{"call": "jsonpath_kv.jsonvalue.get(None, \"a\")", "index": 9, "kind": "raised", "result": "ValueError: No JSON object could be decoded"}
+{"call": "jsonpath_kv.jsonvalue.get([{\"a\": 1}], \"a\")", "index": 10, "kind": "raised", "result": "ValueError: No JSON object could be decoded"}
+{"call": "jsonpath_kv.jsonvalue.get({\"a\": None}, \"a\")", "index": 11, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None]"}
+{"call": "jsonpath_kv.jsonvalue.get({\"ü\": \"unicode ✓\", \"ü2\": {\"ü\": \"x\"}}, \"ü\")", "index": 12, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None, 'unicode ✓', 'x']"}
+{"call": "jsonpath_kv.jsonvalue.get({\"a\": -1.5e10, \"b\": [True, False]}, \"a\")", "index": 13, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None, 'unicode ✓', 'x', -15000000000.0]"}
+{"call": "jsonpath_kv.jsonvalue.get({\"items\": [{\"x\": 1}, {\"x\": 2}, {\"x\": 3}]}, \"x\")", "index": 14, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None, 'unicode ✓', 'x', -15000000000.0, 1, 2, 3]"}
+{"call": "jsonpath_kv.jsonvalue.get({\"a\": {\"a\": {\"a\": 1}}}, \"a\")", "index": 15, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None, 'unicode ✓', 'x', -15000000000.0, 1, 2, 3, {'a': {'a': 1}}]"}
+{"call": "jsonpath_kv.jsonvalue.get('{\"a\": \"{\\\\\"a\\\\\": 9}\"}', \"a\")", "index": 16, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None, 'unicode ✓', 'x', -15000000000.0, 1, 2, 3, {'a': {'a': 1}}, '{\"a\": 9}']"}
+{"call": "jsonpath_kv.jsonvalue.get({\"a\": \"plain\"}, \"a\")", "index": 17, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None, 'unicode ✓', 'x', -15000000000.0, 1, 2, 3, {'a': {'a': 1}}, '{\"a\": 9}', 'plain']"}
+{"call": "jsonpath_kv.jsonvalue.get({\"list\": [\"x\", \"y\"]}, \"list\")", "index": 18, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None, 'unicode ✓', 'x', -15000000000.0, 1, 2, 3, {'a': {'a': 1}}, '{\"a\": 9}', 'plain', ['x', 'y']]"}
+{"call": "jsonpath_kv.jsonvalue.get({\"a\": 1}, 5)", "index": 19, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None, 'unicode ✓', 'x', -15000000000.0, 1, 2, 3, {'a': {'a': 1}}, '{\"a\": 9}', 'plain', ['x', 'y']]"}
+{"call": "jsonpath_kv.jsonvalue.get({\"a\": 1}, None)", "index": 20, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None, 'unicode ✓', 'x', -15000000000.0, 1, 2, 3, {'a': {'a': 1}}, '{\"a\": 9}', 'plain', ['x', 'y']]"}
+{"call": "jsonpath_kv.jsonvalue.get({\"a\": 1}, \"\")", "index": 21, "kind": "value", "result": "[1, 2, 'x', 'y', 5, 'found', None, 'unicode ✓', 'x', -15000000000.0, 1, 2, 3, {'a': {'a': 1}}, '{\"a\": 9}', 'plain', ['x', 'y']]"}

@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "crawler_tool"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1024, 5).hash(\"hello\")", "index": 1, "kind": "value", "result": "479"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1024, 5).hash(\"\")", "index": 2, "kind": "value", "result": "0"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1024, 7).hash(\"abc\")", "index": 3, "kind": "value", "result": "947"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1024, 11).hash(\"中文字符\")", "index": 4, "kind": "value", "result": "746"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1024, 13).hash(\"Ünïcödé\")", "index": 5, "kind": "value", "result": "17"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(2147483648, 31).hash(\"a long string of text used to exercise the rolling hash over many characters\")", "index": 6, "kind": "value", "result": "1215013555"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(2147483648, 37).hash(\"0123456789\")", "index": 7, "kind": "value", "result": "823806949"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(97, 61).hash(\"bloom\")", "index": 8, "kind": "value", "result": "64"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1, 5).hash(\"anything\")", "index": 9, "kind": "value", "result": "0"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(0, 5).hash(\"zero cap\")", "index": 10, "kind": "value", "result": "39905938"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(-16, 7).hash(\"negative cap\")", "index": 11, "kind": "value", "result": "1069067643944"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1000, 0).hash(\"zero seed\")", "index": 12, "kind": "value", "result": "897"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1000, -3).hash(\"negative seed\")", "index": 13, "kind": "value", "result": "486"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1024, 5).hash(12345)", "index": 14, "kind": "raised", "result": "TypeError: object of type 'int' has no len()"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1024, 5).hash(None)", "index": 15, "kind": "raised", "result": "TypeError: object of type 'NoneType' has no len()"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1024, 5).hash([\"a\", \"b\"])", "index": 16, "kind": "value", "result": "680"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(1024, 5).hash(\"tab\\tnew\\nline\")", "index": 17, "kind": "value", "result": "861"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(4096, 2.5).hash(\"float seed\")", "index": 18, "kind": "raised", "result": "TypeError: unsupported operand type(s) for &: 'int' and 'float'"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(4096, 61).hash(\"https://example.org/page?q=1\")", "index": 19, "kind": "value", "result": "2419"}
+{"call": "crawler_tool.bloomfilter.SimpleHash(4096, 61).hash(\"😀 emoji\")", "index": 20, "kind": "raised", "result": "UnicodeEncodeError: 'utf-8' codec can't encode characters in position 52-53: surrogates not allowed"}

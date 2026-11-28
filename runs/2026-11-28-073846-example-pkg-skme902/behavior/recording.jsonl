@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "example_package"}
+{"call": "example_package.example.add_one(0)", "index": 1, "kind": "value", "result": "1"}
+{"call": "example_package.example.add_one(1)", "index": 2, "kind": "value", "result": "2"}
+{"call": "example_package.example.add_one(-1)", "index": 3, "kind": "value", "result": "0"}
+{"call": "example_package.example.add_one(2.5)", "index": 4, "kind": "value", "result": "3.5"}
+{"call": "example_package.example.add_one(-0.0)", "index": 5, "kind": "value", "result": "1.0"}
+{"call": "example_package.example.add_one(1e308)", "index": 6, "kind": "value", "result": "1e+308"}
+{"call": "example_package.example.add_one(12345678901234567890)", "index": 7, "kind": "value", "result": "12345678901234567891"}
+{"call": "example_package.example.add_one(-9999999999)", "index": 8, "kind": "value", "result": "-9999999998"}
+{"call": "example_package.example.add_one(True)", "index": 9, "kind": "value", "result": "2"}
+{"call": "example_package.example.add_one(False)", "index": 10, "kind": "value", "result": "1"}
+{"call": "example_package.example.add_one(None)", "index": 11, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"}
+{"call": "example_package.example.add_one(\"1\")", "index": 12, "kind": "raised", "result": "TypeError: can only concatenate str (not \"int\") to str"}
+{"call": "example_package.example.add_one(\"héllo\")", "index": 13, "kind": "raised", "result": "TypeError: can only concatenate str (not \"int\") to str"}
+{"call": "example_package.example.add_one([1, 2])", "index": 14, "kind": "raised", "result": "TypeError: can only concatenate list (not \"int\") to list"}
+{"call": "example_package.example.add_one((1,))", "index": 15, "kind": "raised", "result": "TypeError: can only concatenate tuple (not \"int\") to tuple"}
+{"call": "example_package.example.add_one({\"a\": 1})", "index": 16, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'dict' and 'int'"}
+{"call": "example_package.example.add_one({1, 2})", "index": 17, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'set' and 'int'"}
+{"call": "example_package.example.add_one(0.1)", "index": 18, "kind": "value", "result": "1.1"}
+{"call": "example_package.example.add_one(3)", "index": 19, "kind": "value", "result": "4"}
+{"call": "example_package.example.add_one(100)", "index": 20, "kind": "value", "result": "101"}
+{"call": "example_package.example.add_one(-2.5)", "index": 21, "kind": "value", "result": "-1.5"}
+{"call": "example_package.example.add_one(7)", "index": 22, "kind": "value", "result": "8"}

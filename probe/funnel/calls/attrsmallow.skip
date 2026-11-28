@@ -1,0 +1,1 @@
+attrsmallow's BaseModel methods (keys, values, to_dict, load) only work on attrs subclasses, which a call script cannot define; the remaining calls construct objects whose reprs are not stable.

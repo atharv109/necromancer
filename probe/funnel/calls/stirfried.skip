@@ -1,0 +1,1 @@
+Only __version__ in __init__; server.py is Celery/socket.io/Starlette service wiring that loads a 'settings' module at import and sends tasks to a broker, no pure API.

@@ -1,0 +1,1 @@
+Every public function does I/O: get_public_ip fetches https://ident.me, get_private_ip does DNS/hostname lookup and prints, dump_in_file writes a file, main calls all three.

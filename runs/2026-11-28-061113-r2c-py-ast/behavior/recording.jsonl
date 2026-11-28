@@ -1,0 +1,27 @@
+{"dropped_count": 0, "module_name": "r2c_py_ast"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"json\").is_imported(\"json\")", "index": 1, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"json\").is_imported(\"os\")", "index": 2, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"\").is_imported(\"\")", "index": 3, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"os\").is_imported(3)", "index": 4, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(None).is_imported(None)", "index": 5, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"pkg.sub\").is_imported(\"pkg.sub\")", "index": 6, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"módulo\").is_imported(\"日本\")", "index": 7, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"json\").is_method_of(\"loads\", \"json\")", "index": 8, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"json\").is_method_of(\"dumps\", \"os\")", "index": 9, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"json\").is_method_of(\"\", \"\")", "index": 10, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"json\").is_method_of([\"a\", \"b\"], \"json\")", "index": 11, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"json\").is_method_alias_of(\"loads\", \"loads\", \"json\")", "index": 12, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"json\").is_method_alias_of(\"l\", \"loads\", \"json\")", "index": 13, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"os\").is_method_alias_of(\"\", \"path\", \"os\")", "index": 14, "kind": "value", "result": "True"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"x\").method_names()", "index": 15, "kind": "value", "result": "{}"}
+{"call": "r2c_py_ast.import_aliasing_visitor.MethodVisitor(\"os\").get_symbol_value_nodes(\"x\")", "index": 16, "kind": "raised", "result": "AttributeError: 'MethodVisitor' object has no attribute 'get_symbol_value_nodes'"}
+{"call": "r2c_py_ast.dumb_scope_visitor.DumbScopeVisitor(\"os\").is_imported(\"os\")", "index": 17, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.dumb_scope_visitor.DumbScopeVisitor(\"os\").is_method_of(\"path\", \"os\")", "index": 18, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.dumb_scope_visitor.DumbScopeVisitor(\"os\").is_method_alias_of(\"p\", \"path\", \"os\")", "index": 19, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.dumb_scope_visitor.DumbScopeVisitor(\"\").is_imported(\"\")", "index": 20, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.dumb_scope_visitor.DumbScopeVisitor(\"m\").get_symbol_value_nodes(\"unknown\")", "index": 21, "kind": "value", "result": "[]"}
+{"call": "r2c_py_ast.dumb_scope_visitor.DumbScopeVisitor(\"m\").get_symbol_value_nodes(\"\")", "index": 22, "kind": "value", "result": "[]"}
+{"call": "r2c_py_ast.dumb_scope_visitor.DumbScopeVisitor(\"m\").method_names()", "index": 23, "kind": "value", "result": "{}"}
+{"call": "r2c_py_ast.dumb_scope_visitor.DumbScopeVisitor(-1).is_imported(-1)", "index": 24, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.dumb_scope_visitor.DumbScopeVisitor([\"a\", \"b\"]).is_method_of(\"c\", \"d\")", "index": 25, "kind": "value", "result": "False"}
+{"call": "r2c_py_ast.dumb_scope_visitor.DumbScopeVisitor(\"pkg\").is_imported(\"pkg\")", "index": 26, "kind": "value", "result": "False"}

@@ -1,0 +1,1 @@
+Public API (CasbinManager, IOAdapter, current_enforcer) needs a Flask app, request context and a casbin enforcer; it imports flask's removed _request_ctx_stack, so there is no pure API to call.

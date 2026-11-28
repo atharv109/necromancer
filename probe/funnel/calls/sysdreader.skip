@@ -1,0 +1,1 @@
+No pure API: __init__.py is empty and the only class, JournalReader, shells out to journalctl and writes output files for a service.

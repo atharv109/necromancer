@@ -1,0 +1,1 @@
+retropath2-wrapper: run() launches a KNIME subprocess and the module imports brs_utils and the Unix-only resource module, so it cannot run here.

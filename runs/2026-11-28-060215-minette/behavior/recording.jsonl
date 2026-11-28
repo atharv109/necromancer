@@ -1,0 +1,14 @@
+{"dropped_count": 9, "module_name": "minette"}
+{"call": "minette.Context(\"console\", \"u1\").reset(True)", "index": 4, "kind": "value", "result": "None"}
+{"call": "minette.Context().reset()", "index": 5, "kind": "value", "result": "None"}
+{"call": "minette.Context().set_error(\"boom\", \"info\")", "index": 6, "kind": "value", "result": "None"}
+{"call": "minette.Topic().is_changed()", "index": 7, "kind": "raised", "result": "TypeError: 'bool' object is not callable"}
+{"call": "minette.PerformanceInfo().append(\"step 1\")", "index": 8, "kind": "value", "result": "None"}
+{"call": "minette.PerformanceInfo().append(\"\")", "index": 9, "kind": "value", "result": "None"}
+{"call": "minette.PerformanceInfo().append(\"ünïcode 日本語\")", "index": 10, "kind": "value", "result": "None"}
+{"call": "minette.Group(\"g1\", \"room\")", "index": 11, "kind": "value", "result": "<Group at 0xADDR>\n{\n  \"id\": \"g1\",\n  \"type\": \"room\"\n}"}
+{"call": "minette.Group()", "index": 12, "kind": "value", "result": "<Group at 0xADDR>\n{\n  \"id\": null,\n  \"type\": null\n}"}
+{"call": "minette.Group(-1, 1000000)", "index": 13, "kind": "value", "result": "<Group at 0xADDR>\n{\n  \"id\": -1,\n  \"type\": 1000000\n}"}
+{"call": "minette.Payload(content_type=\"image\", content=\"https://example.com/a.png\", headers={\"a\": 1})", "index": 14, "kind": "value", "result": "<Payload at 0xADDR>\n{\n  \"content_type\": \"image\",\n  \"content\": \"https://example.com/a.png\",\n  \"headers\": {\n    \"a\": 1\n  },\n  \"url\": null,\n  \"thumb\": null\n}"}
+{"call": "minette.Payload(content_type=\"text\", content=None)", "index": 15, "kind": "value", "result": "<Payload at 0xADDR>\n{\n  \"content_type\": \"text\",\n  \"content\": null,\n  \"headers\": {},\n  \"url\": null,\n  \"thumb\": null\n}"}
+{"call": "minette.WordNode.create(\"Tokyo\", [\"名詞\", \"固有名詞\"])", "index": 22, "kind": "value", "result": "None"}

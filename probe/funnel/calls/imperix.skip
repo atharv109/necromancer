@@ -1,0 +1,1 @@
+Importing the package runs requests.get to ipinfo.io at import time (NodeLink.py), and the protocol parsers only accept bytes or PacketType values, which literals cannot supply.

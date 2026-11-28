@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "roommates"}
+{"call": "roommates.split({\"ann\": 10, \"ben\": 20})", "index": 1, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"ann\": 10, \"ben\": 10})", "index": 2, "kind": "raised", "result": "ValueError: max() arg is an empty sequence"}
+{"call": "roommates.split({\"ann\": 30, \"ben\": 0, \"cy\": 0})", "index": 3, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"ann\": 1.5, \"ben\": 2.25})", "index": 4, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"Zoë\": 100, \"李\": 5})", "index": 5, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"a\": -10, \"b\": 10})", "index": 6, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"a\": 1000000, \"b\": 1})", "index": 7, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"a\": 10, \"b\": 20}, {\"a\": 5, \"c\": 15})", "index": 8, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"a\": 10, \"b\": 20}, {\"a\": 5, \"c\": 15}, {\"b\": 0, \"c\": 9})", "index": 9, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"solo\": 42})", "index": 10, "kind": "raised", "result": "ValueError: max() arg is an empty sequence"}
+{"call": "roommates.split({\"a\": True, \"b\": 3})", "index": 11, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"a\": 3.5, \"b\": 0.25, \"c\": 0.25})", "index": 12, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"a\": 0, \"b\": 0})", "index": 13, "kind": "raised", "result": "ValueError: max() arg is an empty sequence"}
+{"call": "roommates.split({\"x\": -2.5, \"y\": 2.5})", "index": 14, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"alpha\": 7, \"beta\": 1, \"gamma\": 4, \"delta\": 0})", "index": 15, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"a\": 10}, {})", "index": 16, "kind": "raised", "result": "ZeroDivisionError: division by zero"}
+{"call": "roommates.split({})", "index": 17, "kind": "raised", "result": "ZeroDivisionError: division by zero"}
+{"call": "roommates.split({\"a\": 10, \"b\": 20}, {\"a\": 10, \"b\": 20})", "index": 18, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"a\": 1.0, \"b\": 1000000.5, \"c\": -999.75})", "index": 19, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"long name with spaces\": 12, \"x\": 4})", "index": 20, "kind": "value", "result": "None"}
+{"call": "roommates.split({\"a\": 10, \"b\": 20}, {\"b\": 7.5, \"a\": 0})", "index": 21, "kind": "value", "result": "None"}

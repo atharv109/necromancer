@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "joshbasiccalculator"}
+{"call": "joshbasiccalculator.add_numbers(1, 2)", "index": 1, "kind": "value", "result": "3"}
+{"call": "joshbasiccalculator.add_numbers(-2.5, 0.25)", "index": 2, "kind": "value", "result": "-2.25"}
+{"call": "joshbasiccalculator.add_numbers(0, 0)", "index": 3, "kind": "value", "result": "0"}
+{"call": "joshbasiccalculator.add_numbers(1000000000000, 999999999999)", "index": 4, "kind": "value", "result": "1999999999999"}
+{"call": "joshbasiccalculator.add_numbers(\"ab\", \"cd\")", "index": 5, "kind": "value", "result": "'abcd'"}
+{"call": "joshbasiccalculator.add_numbers(\"héllo\", \"wörld\")", "index": 6, "kind": "value", "result": "'héllowörld'"}
+{"call": "joshbasiccalculator.add_numbers([1, 2], [3])", "index": 7, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "joshbasiccalculator.add_numbers(None, 1)", "index": 8, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"}
+{"call": "joshbasiccalculator.add_numbers(True, 2)", "index": 9, "kind": "value", "result": "3"}
+{"call": "joshbasiccalculator.subtract_numbers(10, 4)", "index": 10, "kind": "value", "result": "6"}
+{"call": "joshbasiccalculator.subtract_numbers(3.5, 10)", "index": 11, "kind": "value", "result": "-6.5"}
+{"call": "joshbasiccalculator.subtract_numbers(-7, -7)", "index": 12, "kind": "value", "result": "0"}
+{"call": "joshbasiccalculator.subtract_numbers(\"a\", \"b\")", "index": 13, "kind": "raised", "result": "TypeError: unsupported operand type(s) for -: 'str' and 'str'"}
+{"call": "joshbasiccalculator.multiply_numbers(6, 7)", "index": 14, "kind": "value", "result": "42"}
+{"call": "joshbasiccalculator.multiply_numbers(-2, 0.5)", "index": 15, "kind": "value", "result": "-1.0"}
+{"call": "joshbasiccalculator.multiply_numbers(\"ab\", 3)", "index": 16, "kind": "value", "result": "'ababab'"}
+{"call": "joshbasiccalculator.multiply_numbers([1, 2], 2)", "index": 17, "kind": "value", "result": "[1, 2, 1, 2]"}
+{"call": "joshbasiccalculator.multiply_numbers(1.5, \"x\")", "index": 18, "kind": "raised", "result": "TypeError: can't multiply sequence by non-int of type 'float'"}
+{"call": "joshbasiccalculator.divide_numbers(9, 3)", "index": 19, "kind": "value", "result": "3.0"}
+{"call": "joshbasiccalculator.divide_numbers(7, 2)", "index": 20, "kind": "value", "result": "3.5"}
+{"call": "joshbasiccalculator.divide_numbers(-7, 2)", "index": 21, "kind": "value", "result": "-3.5"}
+{"call": "joshbasiccalculator.divide_numbers(1, 0)", "index": 22, "kind": "raised", "result": "ZeroDivisionError: division by zero"}
+{"call": "joshbasiccalculator.divide_numbers(0.0, 4)", "index": 23, "kind": "value", "result": "0.0"}
+{"call": "joshbasiccalculator.divide_numbers(\"abc\", 2)", "index": 24, "kind": "raised", "result": "TypeError: unsupported operand type(s) for /: 'str' and 'int'"}

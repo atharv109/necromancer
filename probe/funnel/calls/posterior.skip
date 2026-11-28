@@ -1,0 +1,1 @@
+Only set_random is reachable on Python 3.13 (its submodules import collections.Hashable and collections.Callable, removed in 3.10), and it returns None, so there are no value-returning calls to record.

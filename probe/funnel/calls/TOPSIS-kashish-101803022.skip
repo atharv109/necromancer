@@ -1,0 +1,1 @@
+The only function topsis() reads and writes CSV files by path, and the module calls topsis(sys.argv[...]) at import time, so importing it fails without argv.

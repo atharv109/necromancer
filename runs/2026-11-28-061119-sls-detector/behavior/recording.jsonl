@@ -1,0 +1,24 @@
+{"dropped_count": 0, "module_name": "sls"}
+{"call": "sls.enum36.Enum(\"Color\", \"RED GREEN BLUE\")", "index": 1, "kind": "value", "result": "<enum 'Color'>"}
+{"call": "sls.enum36.Enum(\"Color\", \"RED,GREEN,BLUE\", start=0)", "index": 2, "kind": "value", "result": "<enum 'Color'>"}
+{"call": "sls.enum36.Enum(\"Shape\", [\"SQUARE\", \"CIRCLE\"])", "index": 3, "kind": "value", "result": "<enum 'Shape'>"}
+{"call": "sls.enum36.Enum(\"Num\", [(\"ONE\", 1), (\"TWO\", 2), (\"THREE\", 3)])", "index": 4, "kind": "value", "result": "<enum 'Num'>"}
+{"call": "sls.enum36.Enum(\"Num\", [(\"ONE\", 1), (\"UNO\", 1)])", "index": 5, "kind": "value", "result": "<enum 'Num'>"}
+{"call": "sls.enum36.Enum(\"Empty\", \"\")", "index": 6, "kind": "value", "result": "<enum 'Empty'>"}
+{"call": "sls.enum36.Enum(\"Empty\", [])", "index": 7, "kind": "value", "result": "<enum 'Empty'>"}
+{"call": "sls.enum36.Enum(\"Mapped\", {\"A\": 10, \"B\": 20})", "index": 8, "kind": "value", "result": "<enum 'Mapped'>"}
+{"call": "sls.enum36.Enum(\"Dup\", \"A A\")", "index": 9, "kind": "raised", "result": "TypeError: Attempted to reuse key: 'A'"}
+{"call": "sls.enum36.Enum(\"Bad\", \"mro\")", "index": 10, "kind": "raised", "result": "ValueError: Invalid enum member name: mro"}
+{"call": "sls.enum36.Enum(\"Off\", \"A B C\", start=-3)", "index": 11, "kind": "value", "result": "<enum 'Off'>"}
+{"call": "sls.enum36.Enum(\"Off\", \"A B C\", start=2.5)", "index": 12, "kind": "value", "result": "<enum 'Off'>"}
+{"call": "sls.enum36.Enum(\"Named\", \"X Y\", module=\"custom.mod\")", "index": 13, "kind": "value", "result": "<enum 'Named'>"}
+{"call": "sls.enum36.Enum(\"Named\", \"X Y\", qualname=\"Outer.Named\")", "index": 14, "kind": "value", "result": "<enum 'Named'>"}
+{"call": "sls.enum36.Enum(\"Num\", 42)", "index": 15, "kind": "raised", "result": "TypeError: 'int' object is not iterable"}
+{"call": "sls.enum36.Enum(\"Pairs\", [(\"A\", 1), \"B\"])", "index": 16, "kind": "raised", "result": "TypeError: list indices must be integers or slices, not str"}
+{"call": "sls.enum36.IntEnum(\"Level\", \"LOW MID HIGH\", start=10)", "index": 17, "kind": "value", "result": "<enum 'Level'>"}
+{"call": "sls.enum36.IntEnum(\"Level\", \"LOW MID HIGH\")", "index": 18, "kind": "value", "result": "<enum 'Level'>"}
+{"call": "sls.enum36.Flag(\"Perm\", \"R W X\")", "index": 19, "kind": "value", "result": "<enum 'Perm'>"}
+{"call": "sls.enum36.Flag(\"Perm\", \"R W X\", start=1)", "index": 20, "kind": "value", "result": "<enum 'Perm'>"}
+{"call": "sls.enum36.IntFlag(\"Bits\", \"A B C\", start=2)", "index": 21, "kind": "value", "result": "<enum 'Bits'>"}
+{"call": "sls.enum36.IntFlag(\"Bits\", [\"P\", \"Q\"])", "index": 22, "kind": "value", "result": "<enum 'Bits'>"}
+{"call": "sls.enum36.Enum(\"Greek\", \"ALPHA BETA GAMMA\", start=-1)", "index": 23, "kind": "value", "result": "<enum 'Greek'>"}

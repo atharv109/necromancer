@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "elasticsearch"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps({\"a\": 1, \"b\": [1, 2.5, None, True]})", "index": 1, "kind": "value", "result": "'{\"a\": 1, \"b\": [1, 2.5, null, true]}'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps(\"already a string\")", "index": 2, "kind": "value", "result": "'already a string'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps([])", "index": 3, "kind": "value", "result": "'[]'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps({})", "index": 4, "kind": "value", "result": "'{}'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps({\"unicode\": \"héllo wörld 日本\"})", "index": 5, "kind": "value", "result": "'{\"unicode\": \"héllo wörld 日本\"}'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps({\"nested\": {\"x\": [1, {\"y\": None}]}})", "index": 6, "kind": "value", "result": "'{\"nested\": {\"x\": [1, {\"y\": null}]}}'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps([1, -2, 3.25, -0.5])", "index": 7, "kind": "value", "result": "'[1, -2, 3.25, -0.5]'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps(1000000000000000)", "index": 8, "kind": "value", "result": "'1000000000000000'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps(None)", "index": 9, "kind": "value", "result": "'null'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps(True)", "index": 10, "kind": "value", "result": "'true'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps({1, 2})", "index": 11, "kind": "raised", "result": "SerializationError: ({1, 2}, TypeError(\"Unable to serialize {1, 2} (type: <class 'set'>)\"))"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps(3.5)", "index": 12, "kind": "value", "result": "'3.5'"}
+{"call": "elasticsearch.serializer.JSONSerializer().dumps({\"k\": \"ünïcode\"})", "index": 13, "kind": "value", "result": "'{\"k\": \"ünïcode\"}'"}
+{"call": "elasticsearch.serializer.JSONSerializer().loads('{\"a\": [1, 2, null]}')", "index": 14, "kind": "value", "result": "{'a': [1, 2, None]}"}
+{"call": "elasticsearch.serializer.JSONSerializer().loads('\"text\"')", "index": 15, "kind": "value", "result": "'text'"}
+{"call": "elasticsearch.serializer.JSONSerializer().loads('[true, false]')", "index": 16, "kind": "value", "result": "[True, False]"}
+{"call": "elasticsearch.serializer.JSONSerializer().loads('not json')", "index": 17, "kind": "raised", "result": "SerializationError: ('not json', JSONDecodeError('Expecting value: line 1 column 1 (char 0)'))"}
+{"call": "elasticsearch.serializer.JSONSerializer().loads(\"\")", "index": 18, "kind": "raised", "result": "SerializationError: ('', JSONDecodeError('Expecting value: line 1 column 1 (char 0)'))"}
+{"call": "elasticsearch.serializer.JSONSerializer().loads(42)", "index": 19, "kind": "raised", "result": "SerializationError: (42, TypeError('the JSON object must be str, bytes or bytearray, not int'))"}
+{"call": "elasticsearch.serializer.JSONSerializer().loads(\"[1, 2\")", "index": 20, "kind": "raised", "result": "SerializationError: ('[1, 2', JSONDecodeError(\"Expecting ',' delimiter: line 1 column 6 (char 5)\"))"}
+{"call": "elasticsearch.serializer.TextSerializer().dumps(\"plain text\")", "index": 21, "kind": "value", "result": "'plain text'"}
+{"call": "elasticsearch.serializer.TextSerializer().dumps(5)", "index": 22, "kind": "raised", "result": "SerializationError: Cannot serialize 5 into text."}
+{"call": "elasticsearch.serializer.TextSerializer().loads(\"abc\")", "index": 23, "kind": "value", "result": "'abc'"}
+{"call": "elasticsearch.serializer.TextSerializer().loads(\"\")", "index": 24, "kind": "value", "result": "''"}

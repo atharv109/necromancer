@@ -1,0 +1,1 @@
+Public APIs are collector/pipeline objects that only run inside an async HTTP Robot session (aiohttp); no value-returning pure call.

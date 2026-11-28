@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "shree_validator"}
+{"call": "shree_validator.verifyPhoneNumber(\"123456789\")", "index": 1, "kind": "value", "result": "True"}
+{"call": "shree_validator.verifyPhoneNumber(\"12345678\")", "index": 2, "kind": "value", "result": "False"}
+{"call": "shree_validator.verifyPhoneNumber(\"1234567890\")", "index": 3, "kind": "value", "result": "False"}
+{"call": "shree_validator.verifyPhoneNumber(\"\")", "index": 4, "kind": "value", "result": "False"}
+{"call": "shree_validator.verifyPhoneNumber(\"ünïcødé\")", "index": 5, "kind": "value", "result": "False"}
+{"call": "shree_validator.verifyPhoneNumber(\"123 456 78\")", "index": 6, "kind": "value", "result": "False"}
+{"call": "shree_validator.verifyPhoneNumber(123456789)", "index": 7, "kind": "raised", "result": "TypeError: object of type 'int' has no len()"}
+{"call": "shree_validator.verifyPhoneNumber(None)", "index": 8, "kind": "raised", "result": "TypeError: object of type 'NoneType' has no len()"}
+{"call": "shree_validator.verifyPhoneNumber([\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"])", "index": 9, "kind": "value", "result": "True"}
+{"call": "shree_validator.verifyPhoneNumber(\"aaaaaaaaa\")", "index": 10, "kind": "value", "result": "True"}
+{"call": "shree_validator.getPhoneNumber(\"in123456789\")", "index": 11, "kind": "value", "result": "'+91123456789'"}
+{"call": "shree_validator.getPhoneNumber(\"IN123456789\")", "index": 12, "kind": "value", "result": "'+91123456789'"}
+{"call": "shree_validator.getPhoneNumber(\"us123456789\")", "index": 13, "kind": "value", "result": "'+1123456789'"}
+{"call": "shree_validator.getPhoneNumber(\"ie987654321\")", "index": 14, "kind": "value", "result": "'+353987654321'"}
+{"call": "shree_validator.getPhoneNumber(\"in12345\")", "index": 15, "kind": "value", "result": "'in12345'"}
+{"call": "shree_validator.getPhoneNumber(\"in1234567890\")", "index": 16, "kind": "value", "result": "'in1234567890'"}
+{"call": "shree_validator.getPhoneNumber(\"fr123456789\")", "index": 17, "kind": "value", "result": "'fr123456789'"}
+{"call": "shree_validator.getPhoneNumber(\"\")", "index": 18, "kind": "value", "result": "''"}
+{"call": "shree_validator.getPhoneNumber(\"in\")", "index": 19, "kind": "value", "result": "'in'"}
+{"call": "shree_validator.getPhoneNumber(\"ünïcødé12345\")", "index": 20, "kind": "value", "result": "'ünïcødé12345'"}
+{"call": "shree_validator.getPhoneNumber(\"in123456789in\")", "index": 21, "kind": "value", "result": "'in123456789in'"}
+{"call": "shree_validator.getPhoneNumber(9876543210)", "index": 22, "kind": "raised", "result": "TypeError: 'int' object is not subscriptable"}
+{"call": "shree_validator.getPhoneNumber(None)", "index": 23, "kind": "raised", "result": "TypeError: 'NoneType' object is not subscriptable"}
+{"call": "shree_validator.getPhoneNumber([\"in\", \"123456789\"])", "index": 24, "kind": "value", "result": "['in', '123456789']"}

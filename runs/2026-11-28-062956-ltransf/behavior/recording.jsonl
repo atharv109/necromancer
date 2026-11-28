@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "ltransf"}
+{"call": "ltransf.LaplaceOf(\"3*t+2\")", "index": 1, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"t\")", "index": 2, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"\")", "index": 3, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"5\")", "index": 4, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"-t\")", "index": 5, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"t*t*t\")", "index": 6, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"2*t+3*t^2-1\")", "index": 7, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"ü*t\")", "index": 8, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"1000000*t\")", "index": 9, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"   t  \")", "index": 10, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"t+t+t\")", "index": 11, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(42)", "index": 12, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(None)", "index": 13, "kind": "value", "result": "<ltransf.laplace.laplaceof.LaplaceOf object at 0xADDR>"}
+{"call": "ltransf.LaplaceOf(\"3*t+2\").evaluate()", "index": 14, "kind": "value", "result": "None"}
+{"call": "ltransf.LaplaceOf(\"t-1\").evaluate()", "index": 15, "kind": "value", "result": "None"}
+{"call": "ltransf.LaplaceOf(\"t**3\").evaluate()", "index": 16, "kind": "raised", "result": "AttributeError: 'NoneType' object has no attribute 'prevToken'"}
+{"call": "ltransf.lexer.lexer.Lexer(\"3*t+2\").getTokens()", "index": 17, "kind": "value", "result": "[<LexicalToken INT : 3 >, <LexicalToken MULTI : * >, <LexicalToken SYMBOL : t >, <LexicalToken PLUS : + >, <LexicalToken INT : 2 >]"}
+{"call": "ltransf.lexer.lexer.Lexer(\"t*t-1\").getTokens()", "index": 18, "kind": "value", "result": "[<LexicalToken SYMBOL : t >, <LexicalToken MULTI : * >, <LexicalToken SYMBOL : t >, <LexicalToken MINUS : - >, <LexicalToken INT : 1 >]"}
+{"call": "ltransf.lexer.lexer.Lexer(\"\").getTokens()", "index": 19, "kind": "value", "result": "[]"}
+{"call": "ltransf.lexer.lexer.Lexer(\"12.5*t\").getTokens()", "index": 20, "kind": "value", "result": "[<LexicalToken FLOAT : 12.5 >, <LexicalToken MULTI : * >, <LexicalToken SYMBOL : t >]"}
+{"call": "ltransf.lexer.lexer.Lexer(7).getTokens()", "index": 21, "kind": "raised", "result": "TypeError: object of type 'int' has no len()"}
+{"call": "ltransf.definitions.symbol.Symbol(\"t\")", "index": 22, "kind": "value", "result": "<Symbol: t>"}
+{"call": "ltransf.definitions.symbol.Symbol(\"\")", "index": 23, "kind": "value", "result": "<Symbol: >"}
+{"call": "ltransf.definitions.symbol.Symbol(\"s\")", "index": 24, "kind": "value", "result": "<Symbol: s>"}

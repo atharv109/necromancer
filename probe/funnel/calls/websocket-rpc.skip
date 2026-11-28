@@ -1,0 +1,1 @@
+Public API is websocket RPC plumbing: the only callable constructor needs a live websocket, and the other methods are async I/O.

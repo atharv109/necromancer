@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import difflib
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -21,6 +22,7 @@ from engine import modernize
 from engine.events import (
     EventWriter, _EVENT_SCHEMA, make_run_id, update_packages_index)
 from engine.guard import GuardViolation, SourceTree, is_test_path, verify_checksums
+from engine.restore import restored_to_era
 from engine.rules import first_matching_rule
 
 FAIL_RE = re.compile(
@@ -45,6 +47,13 @@ MAX_RULES = 8
 INSTALL_FAIL_CODES = (32, 33, 34, 124)
 RUNS_DIR = Path(__file__).resolve().parents[1] / "runs"
 LAST_RUN = {"id": None}
+
+
+def work_dir(run_id):
+    """Where a run unpacks and tests the package. NECRO_WORK_ROOT moves these
+    bulky, disposable trees out of the repo (batch runs: OneDrive sync locks)."""
+    root = os.environ.get("NECRO_WORK_ROOT")
+    return Path(root) / run_id if root else RUNS_DIR / run_id / "work"
 
 
 def counts_of(out):
@@ -122,12 +131,44 @@ def runner_flags_of(out):
     return flags
 
 
+PYTEST_SUMMARY_HDR_RE = re.compile(r"^=+ short test summary info =+$")
+PYTEST_BAD_RE = re.compile(r"^(?:FAILED|FAIL|ERROR) (\S+)")  # pytest < 5.4: FAIL
+UT_BAD_RE = re.compile(r"^(?:FAIL|ERROR): (\S+) \(([\w.]+)\)$")
+
+
+def failing_ids_of(out):
+    """Failing/erroring test IDs, in output order, deduplicated.
+
+    pytest: node IDs from the short test summary (`FAILED path::name - msg`).
+    unittest: `module.Class.method`; 3.8 prints `name (module.Class)` and 3.11+
+    `name (module.Class.name)`, both normalize to the same ID."""
+    ids, in_summary = [], False
+    for line in (out or "").splitlines():
+        s = line.rstrip()
+        if PYTEST_SUMMARY_HDR_RE.match(s):
+            in_summary = True
+            continue
+        m = PYTEST_BAD_RE.match(s) if in_summary else None
+        if m:
+            ids.append(m.group(1))
+            continue
+        m = UT_BAD_RE.match(s)
+        if m:
+            name, where = m.groups()
+            ids.append(where if where.endswith("." + name) else where + "." + name)
+    return list(dict.fromkeys(ids))
+
+
 def run_meta(out):
-    """`runner` plus `runner_flags` (only when the sandbox retried with flags)."""
+    """`runner`, plus `runner_flags` (only when the sandbox retried with flags)
+    and `failing_ids` (only when some test failed or errored)."""
     meta = {"runner": runner_of(out)}
     flags = runner_flags_of(out)
     if flags:
         meta["runner_flags"] = flags
+    ids = failing_ids_of(out)
+    if ids:
+        meta["failing_ids"] = ids
     return meta
 
 
@@ -163,6 +204,33 @@ def first_error_of(out):
                 if s == "[end of output]":
                     break
                 return s[:300]
+    return ""
+
+
+PIP_ERROR_RE = re.compile(r"^ERROR: (?!pip's dependency resolver)")
+
+
+def reason_error_of(out):
+    """The error line a verdict reason shows. first_error_of only knows the
+    errors rules match on; fall back to pip's last ERROR line on an install
+    failure, then the first pytest short-summary / unittest FAIL line. Empty
+    when nothing is recognizable (the caller stores the output tail)."""
+    err = first_error_of(out)
+    if err:
+        return err
+    lines = [ln.strip() for ln in (out or "").splitlines()]
+    if "===INSTALLFAIL===" in lines:
+        pip = [ln for ln in lines if PIP_ERROR_RE.match(ln)]
+        if pip:
+            return pip[-1][:300]
+    in_summary = False
+    for s in lines:
+        if PYTEST_SUMMARY_HDR_RE.match(s):
+            in_summary = True
+        elif in_summary and PYTEST_BAD_RE.match(s):
+            return s[:300]
+        elif UT_BAD_RE.match(s):
+            return s[:300]
     return ""
 
 
@@ -280,20 +348,39 @@ class RunAborted(RuntimeError):
     pass
 
 
-def _revive_inner(package, log=None, calls=None):
+def _revive_inner(package, log=None, era=None, calls=None):
     def log(msg):
         pass
     log = log or (lambda s: None)
     sandbox.ensure_base_image()
     run_id = make_run_id(package)
     LAST_RUN["id"] = run_id
-    work = RUNS_DIR / run_id / "work"
+    work = work_dir(run_id)
     work.mkdir(parents=True, exist_ok=True)
     log(f"[{run_id}] extracting sdist ...")
     cname = "necro-setup-" + re.sub(r"[^a-z0-9-]", "-", package.lower())[:40]
     version = sandbox.extract_sdist(package, work, cname)
     log(f"[{run_id}] version {version}")
     w = EventWriter(run_id, package)
+    if era is not None:
+        # Every verdict path writes through w.write; tag failed/partial verdicts
+        # with restored_to_era (status unchanged), judged on the failing IDs of
+        # the latest baseline/tests_run, i.e. the run the verdict's after is from.
+        raw_write, latest = w.write, {"failing_ids": []}
+
+        def write(type, **fields):  # noqa: A002
+            if type in ("baseline", "tests_run"):
+                ids = fields.get("failing_ids", [])
+                # an ID list that misses some failure would skew the subset
+                # check: then judge on counts only (no failing_ids key)
+                latest.clear()
+                if len(ids) == fields["failed"] + fields["errors"]:
+                    latest["failing_ids"] = ids
+            elif type == "verdict" and fields["status"] in ("failed", "partial"):
+                fields["restored_to_era"] = restored_to_era(
+                    {"after": fields["after"], **latest}, era)
+            return raw_write(type, **fields)
+        w.write = write
     pkg_info = None
     try:
         pkg_info = source.pypi_info(package, work=work)
@@ -744,9 +831,13 @@ def _revive_inner(package, log=None, calls=None):
                                   reason="suite cannot be run with pytest: sandbox run exceeded the 180s timeout with no matching rule for the stall",
                                   before=baseline, after=prev)
             else:
+                shown = reason_error_of(out)
+                extra = {} if shown else {"error_tail": output_tail(out, 20)}
                 verdict = w.write("verdict", status="failed",
-                                  reason=f"no matching rule for remaining error: {first_error[:120]}",
-                                  before=baseline, after=prev)
+                                  reason=(f"no matching rule for remaining error: {shown[:120]}"
+                                          if shown else
+                                          "no matching rule; no error line found (see error_tail)"),
+                                  before=baseline, after=prev, **extra)
             break
         # Carry the current error text and its owning file to the rule through
         # ctx. Rules whose apply() must re-parse the error that matches() saw
@@ -873,9 +964,9 @@ class RunAborted(RuntimeError):
     pass
 
 
-def revive(package, log=None, calls=None):
+def revive(package, log=None, era=None, calls=None):
     try:
-        return _revive_inner(package, log, calls)
+        return _revive_inner(package, log, era=era, calls=calls)
     except Exception:
         # clean only this process's own partial run dir (parallel runs exist)
         own = RUNS_DIR / (LAST_RUN.get("id") or "")

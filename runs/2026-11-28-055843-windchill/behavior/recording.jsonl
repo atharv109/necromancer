@@ -1,0 +1,26 @@
+{"dropped_count": 0, "module_name": "windchill"}
+{"call": "windchill.add_num(1, 2)", "index": 1, "kind": "value", "result": "3"}
+{"call": "windchill.add_num(0, 0)", "index": 2, "kind": "value", "result": "0"}
+{"call": "windchill.add_num(-5, 3)", "index": 3, "kind": "value", "result": "-2"}
+{"call": "windchill.add_num(2.5, 0.25)", "index": 4, "kind": "value", "result": "2.75"}
+{"call": "windchill.add_num(1000000000000, 1)", "index": 5, "kind": "value", "result": "1000000000001"}
+{"call": "windchill.add_num(9999999999999999999, 1)", "index": 6, "kind": "value", "result": "10000000000000000000"}
+{"call": "windchill.add_num(\"ab\", \"cd\")", "index": 7, "kind": "value", "result": "'abcd'"}
+{"call": "windchill.add_num(\"ünï\", \"代码\")", "index": 8, "kind": "value", "result": "'ünï代码'"}
+{"call": "windchill.add_num([1, 2], [3])", "index": 9, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "windchill.add_num((1,), (2,))", "index": 10, "kind": "value", "result": "(1, 2)"}
+{"call": "windchill.add_num({\"a\": 1}, {\"b\": 2})", "index": 11, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'dict' and 'dict'"}
+{"call": "windchill.add_num(None, 1)", "index": 12, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"}
+{"call": "windchill.add_num(True, 2)", "index": 13, "kind": "value", "result": "3"}
+{"call": "windchill.add_num(-0.0, 0.0)", "index": 14, "kind": "value", "result": "0.0"}
+{"call": "windchill.add_num(1e308, 1e308)", "index": 15, "kind": "value", "result": "inf"}
+{"call": "windchill.subtract_num(10, 4)", "index": 16, "kind": "value", "result": "6"}
+{"call": "windchill.subtract_num(0, 0)", "index": 17, "kind": "value", "result": "0"}
+{"call": "windchill.subtract_num(-7, -7)", "index": 18, "kind": "value", "result": "0"}
+{"call": "windchill.subtract_num(1.5, 2.25)", "index": 19, "kind": "value", "result": "-0.75"}
+{"call": "windchill.subtract_num(3, 1.5)", "index": 20, "kind": "value", "result": "1.5"}
+{"call": "windchill.subtract_num(1000000000000, 1)", "index": 21, "kind": "value", "result": "999999999999"}
+{"call": "windchill.subtract_num(\"abc\", \"a\")", "index": 22, "kind": "raised", "result": "TypeError: unsupported operand type(s) for -: 'str' and 'str'"}
+{"call": "windchill.subtract_num([1, 2, 3], [1])", "index": 23, "kind": "raised", "result": "TypeError: unsupported operand type(s) for -: 'list' and 'list'"}
+{"call": "windchill.subtract_num(False, True)", "index": 24, "kind": "value", "result": "-1"}
+{"call": "windchill.subtract_num({1, 2}, {2})", "index": 25, "kind": "value", "result": "{1}"}

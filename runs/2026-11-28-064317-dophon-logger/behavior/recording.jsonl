@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "dophon_logger"}
+{"call": "dophon_logger.get_logger({\"name\": \"command\"})", "index": 1, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"dophon\"})", "index": 2, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"hues\"})", "index": 3, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"nonexistent_logger\"})", "index": 4, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"\"})", "index": 5, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"command\", \"level\": \"debug\"})", "index": 6, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"dophon\", \"level\": \"error\"})", "index": 7, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"日志\"})", "index": 8, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"a.b.c\"})", "index": 9, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"COMMAND\"})", "index": 10, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \" command \"})", "index": 11, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": None})", "index": 12, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": 3})", "index": 13, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({})", "index": 14, "kind": "raised", "result": "KeyError: 'name'"}
+{"call": "dophon_logger.get_logger(\"command\")", "index": 15, "kind": "raised", "result": "TypeError: string indices must be integers"}
+{"call": "dophon_logger.get_logger(None)", "index": 16, "kind": "raised", "result": "TypeError: 'NoneType' object is not subscriptable"}
+{"call": "dophon_logger.get_logger([\"command\"])", "index": 17, "kind": "raised", "result": "TypeError: list indices must be integers or slices, not str"}
+{"call": "dophon_logger.get_logger({\"name\": \"command\", \"x\": 1})", "index": 18, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"dophon\", \"x\": None})", "index": 19, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}
+{"call": "dophon_logger.get_logger({\"name\": \"hues\", \"x\": [1, 2]})", "index": 20, "kind": "value", "result": "<module 'dophon_logger.command' from '/tmp/venv/lib/python3.8/site-packages/dophon_logger/command.py'>"}

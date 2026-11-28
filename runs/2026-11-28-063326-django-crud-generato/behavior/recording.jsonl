@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "django_crud_generator"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"CamelCase\")", "index": 1, "kind": "value", "result": "'camel_case'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"\")", "index": 2, "kind": "value", "result": "''"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"A\")", "index": 3, "kind": "value", "result": "'a'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"ABC\")", "index": 4, "kind": "value", "result": "'abc'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"HTTPServerError\")", "index": 5, "kind": "value", "result": "'http_server_error'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"getHTTPResponseCode\")", "index": 6, "kind": "value", "result": "'get_http_response_code'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"Model2Field\")", "index": 7, "kind": "value", "result": "'model2_field'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"snake_case\")", "index": 8, "kind": "value", "result": "'snake_case'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"already_lower\")", "index": 9, "kind": "value", "result": "'already_lower'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"Ünïcode\")", "index": 10, "kind": "value", "result": "'ünïcode'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"Mixed123Numbers\")", "index": 11, "kind": "value", "result": "'mixed123_numbers'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"XMLHttpRequest\")", "index": 12, "kind": "value", "result": "'xml_http_request'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"a\")", "index": 13, "kind": "value", "result": "'a'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"ALLCAPS\")", "index": 14, "kind": "value", "result": "'allcaps'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"simpleWord\")", "index": 15, "kind": "value", "result": "'simple_word'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"Two Words\")", "index": 16, "kind": "value", "result": "'two _words'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"dash-name\")", "index": 17, "kind": "value", "result": "'dash-name'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"123Start\")", "index": 18, "kind": "value", "result": "'123_start'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"MyModelV2\")", "index": 19, "kind": "value", "result": "'my_model_v2'"}
+{"call": "django_crud_generator.django_crud_generator.convert(\"__dunder__\")", "index": 20, "kind": "value", "result": "'__dunder__'"}
+{"call": "django_crud_generator.django_crud_generator.convert(42)", "index": 21, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "django_crud_generator.django_crud_generator.convert(None)", "index": 22, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}

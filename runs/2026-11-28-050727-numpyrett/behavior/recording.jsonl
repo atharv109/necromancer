@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "NumPyrett"}
+{"call": "NumPyrett.frac_formatter(0.5)", "index": 1, "kind": "value", "result": "'\\\\frac{1}{2}'"}
+{"call": "NumPyrett.frac_formatter(-0.75)", "index": 2, "kind": "value", "result": "'-\\\\frac{3}{4}'"}
+{"call": "NumPyrett.frac_formatter(1)", "index": 3, "kind": "value", "result": "' '"}
+{"call": "NumPyrett.frac_formatter(-1)", "index": 4, "kind": "value", "result": "'-'"}
+{"call": "NumPyrett.frac_formatter(0)", "index": 5, "kind": "value", "result": "'0'"}
+{"call": "NumPyrett.frac_formatter(2)", "index": 6, "kind": "value", "result": "'2'"}
+{"call": "NumPyrett.frac_formatter(3.5)", "index": 7, "kind": "value", "result": "'\\\\frac{7}{2}'"}
+{"call": "NumPyrett.frac_formatter(0.333333)", "index": 8, "kind": "value", "result": "'\\\\frac{333333}{1000000}'"}
+{"call": "NumPyrett.frac_formatter(1.25, False, \"{:0.2f}\", False)", "index": 9, "kind": "value", "result": "'\\\\frac{5}{4}'"}
+{"call": "NumPyrett.frac_formatter(-2.5, False, \"{:0.2f}\", False)", "index": 10, "kind": "value", "result": "'-\\\\frac{5}{2}'"}
+{"call": "NumPyrett.frac_formatter(0.5, True)", "index": 11, "kind": "value", "result": "'0.50'"}
+{"call": "NumPyrett.frac_formatter(0.5, True, \"{:0.3f}\")", "index": 12, "kind": "value", "result": "'0.500'"}
+{"call": "NumPyrett.frac_formatter(7, True, \"{:0.1f}\", False)", "index": 13, "kind": "value", "result": "'7.0'"}
+{"call": "NumPyrett.frac_formatter(-3, False, \"{:0.2f}\", False)", "index": 14, "kind": "value", "result": "'-3'"}
+{"call": "NumPyrett.frac_formatter(0.125, False, \"{:0.2f}\", True)", "index": 15, "kind": "value", "result": "'\\\\frac{1}{8}'"}
+{"call": "NumPyrett.frac_formatter(-0.125)", "index": 16, "kind": "value", "result": "'-\\\\frac{1}{8}'"}
+{"call": "NumPyrett.frac_formatter(100.0)", "index": 17, "kind": "value", "result": "'100'"}
+{"call": "NumPyrett.frac_formatter(0.0001)", "index": 18, "kind": "value", "result": "'\\\\frac{1}{10000}'"}
+{"call": "NumPyrett.frac_formatter(1e6)", "index": 19, "kind": "value", "result": "'1000000'"}
+{"call": "NumPyrett.frac_formatter(-1, False, \"{:0.2f}\", False)", "index": 20, "kind": "value", "result": "'-1'"}
+{"call": "NumPyrett.frac_formatter(0.6666666)", "index": 21, "kind": "value", "result": "'\\\\frac{2}{3}'"}
+{"call": "NumPyrett.frac_formatter(\"abc\")", "index": 22, "kind": "raised", "result": "ValueError: Invalid literal for Fraction: 'abc'"}

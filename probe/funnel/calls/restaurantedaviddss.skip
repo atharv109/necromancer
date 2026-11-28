@@ -1,0 +1,1 @@
+Skipped: module main imports gi (GTK), pygame and reportlab and works on a sqlite database and GUI widgets; its pure helpers are not importable without a GTK runtime.

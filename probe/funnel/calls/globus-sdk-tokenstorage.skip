@@ -1,0 +1,1 @@
+Public API is only the file and SQLite storage adapters, which take filenames and do file I/O; no pure calls reachable.

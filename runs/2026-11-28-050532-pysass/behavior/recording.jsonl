@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "pysass"}
+{"call": "pysass.fake_parser([])", "index": 1, "kind": "value", "result": "[]"}
+{"call": "pysass.fake_parser([\"\"])", "index": 2, "kind": "value", "result": "['']"}
+{"call": "pysass.fake_parser([\"style.scss\"])", "index": 3, "kind": "value", "result": "['style.scss']"}
+{"call": "pysass.fake_parser([\"-t\", \"nested\", \"style.scss\"])", "index": 4, "kind": "value", "result": "['style.scss']"}
+{"call": "pysass.fake_parser([\"--style\", \"compressed\", \"a.scss\", \"b.scss\"])", "index": 5, "kind": "value", "result": "['a.scss', 'b.scss']"}
+{"call": "pysass.fake_parser([\"-s\", \"expanded\"])", "index": 6, "kind": "value", "result": "[]"}
+{"call": "pysass.fake_parser([\"-m\", \"-g\", \"-p\", \"5\", \"x.scss\"])", "index": 7, "kind": "value", "result": "['5', 'x.scss']"}
+{"call": "pysass.fake_parser([\"--sourcemap\", \"--precision\", \"8\", \"--source-comments\"])", "index": 8, "kind": "value", "result": "['8']"}
+{"call": "pysass.fake_parser([\"-v\"])", "index": 9, "kind": "value", "result": "[]"}
+{"call": "pysass.fake_parser([\"--version\", \"--help\", \"-h\"])", "index": 10, "kind": "value", "result": "[]"}
+{"call": "pysass.fake_parser([\"-I\", \"lib\", \"main.scss\"])", "index": 11, "kind": "value", "result": "['-I', 'lib', 'main.scss']"}
+{"call": "pysass.fake_parser([\"--include-path\", \"lib\", \"main.scss\"])", "index": 12, "kind": "value", "result": "['--include-path', 'lib', 'main.scss']"}
+{"call": "pysass.fake_parser([\"-t\"])", "index": 13, "kind": "value", "result": "[]"}
+{"call": "pysass.fake_parser([\"-t\", \"-t\", \"-m\", \"a.scss\"])", "index": 14, "kind": "value", "result": "['a.scss']"}
+{"call": "pysass.fake_parser([\"--out-style\", \"compact\", \"--out-style\", \"x\"])", "index": 15, "kind": "value", "result": "[]"}
+{"call": "pysass.fake_parser([\"unicode_ü.scss\", \"dir/sub.scss\"])", "index": 16, "kind": "value", "result": "['unicode_ü.scss', 'dir/sub.scss']"}
+{"call": "pysass.fake_parser([1, 2, \"-m\", 3])", "index": 17, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "pysass.fake_parser([None, \"-v\", \"x\"])", "index": 18, "kind": "value", "result": "[None, 'x']"}
+{"call": "pysass.fake_parser([\"a\", \"-t\", \"b\", \"c\", \"-s\", \"d\"])", "index": 19, "kind": "value", "result": "['a', 'c']"}
+{"call": "pysass.fake_parser([\"-g\", \"-m\", \"-v\", \"-h\", \"--help\", \"--version\", \"--sourcemap\", \"--precision\", \"--source-comments\", \"--style\", \"x\", \"--out-style\", \"y\"])", "index": 20, "kind": "value", "result": "[]"}
+{"call": "pysass.fake_parser((\"tuple.scss\", \"-m\"))", "index": 21, "kind": "value", "result": "['tuple.scss']"}
+{"call": "pysass.fake_parser([\"-p\", \"-m\", \"deep/path/file.scss\", \"--style\", \"nested\"])", "index": 22, "kind": "value", "result": "['deep/path/file.scss']"}

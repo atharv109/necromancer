@@ -1,0 +1,24 @@
+{"dropped_count": 0, "module_name": "TreeBuilder"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\")", "index": 1, "kind": "value", "result": "<TreeBuilder.builder.BuildTree object at 0xADDR>"}
+{"call": "TreeBuilder.builder.BuildTree(None, None)", "index": 2, "kind": "value", "result": "<TreeBuilder.builder.BuildTree object at 0xADDR>"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([])", "index": 3, "kind": "value", "result": "[]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([{\"id\": 1, \"pid\": 0, \"name\": \"root\"}])", "index": 4, "kind": "value", "result": "[{'id': 1, 'pid': 0, 'name': 'root'}]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([{\"id\": 1, \"pid\": 0}, {\"id\": 2, \"pid\": 1}, {\"id\": 3, \"pid\": 1}, {\"id\": 4, \"pid\": 2}, {\"id\": 5, \"pid\": 0}])", "index": 5, "kind": "value", "result": "[{'id': 1, 'pid': 0, 'child': [{'id': 2, 'pid': 1, 'child': [{'id': 4, 'pid': 2}]}, {'id': 3, 'pid': 1}]}, {'id': 5, 'pid': 0}]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([{\"id\": 1, \"pid\": 5}, {\"id\": 2, \"pid\": 1}])", "index": 6, "kind": "value", "result": "[]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([{\"id\": 1, \"pid\": 0, \"name\": \"Árbol 樹\"}, {\"id\": 2, \"pid\": 1, \"name\": \"hoja 🍃\"}])", "index": 7, "kind": "raised", "result": "UnicodeEncodeError: 'utf-8' codec can't encode characters in position 129-130: surrogates not allowed"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([{\"id\": 1, \"pid\": \"0\"}])", "index": 8, "kind": "value", "result": "[]"}
+{"call": "TreeBuilder.builder.BuildTree(\"key\", \"parent\").build_tree([{\"id\": 1, \"pid\": 0}])", "index": 9, "kind": "raised", "result": "KeyError: 'parent'"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([{\"id\": -1, \"pid\": 0}, {\"id\": -2, \"pid\": -1}])", "index": 10, "kind": "value", "result": "[{'id': -1, 'pid': 0, 'child': [{'id': -2, 'pid': -1}]}]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([{\"id\": 1.5, \"pid\": 0}, {\"id\": 2.5, \"pid\": 1.5}])", "index": 11, "kind": "value", "result": "[{'id': 1.5, 'pid': 0, 'child': [{'id': 2.5, 'pid': 1.5}]}]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([{\"id\": 1, \"pid\": 0}, {\"id\": 1, \"pid\": 0}])", "index": 12, "kind": "value", "result": "[{'id': 1, 'pid': 0}, {'id': 1, 'pid': 0}]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([{\"id\": 1, \"pid\": 0}, {\"id\": 2, \"pid\": 1}, {\"id\": 3, \"pid\": 2}, {\"id\": 4, \"pid\": 3}, {\"id\": 5, \"pid\": 4}])", "index": 13, "kind": "value", "result": "[{'id': 1, 'pid': 0, 'child': [{'id': 2, 'pid': 1, 'child': [{'id': 3, 'pid': 2, 'child': [{'id': 4, 'pid': 3, 'child': [{'id': 5, 'pid': 4}]}]}]}]}]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree([{\"id\": 1, \"pid\": 0, \"child\": \"x\"}, {\"id\": 2, \"pid\": 1}])", "index": 14, "kind": "value", "result": "[{'id': 1, 'pid': 0, 'child': [{'id': 2, 'pid': 1}]}]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree(\"not a list\")", "index": 15, "kind": "raised", "result": "TypeError: string indices must be integers"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_tree(None)", "index": 16, "kind": "raised", "result": "TypeError: 'NoneType' object is not iterable"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_leaf({\"id\": 1, \"pid\": 0}, [{\"id\": 2, \"pid\": 1}])", "index": 17, "kind": "value", "result": "None"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").build_leaf({\"id\": 9, \"pid\": 0}, [])", "index": 18, "kind": "value", "result": "None"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").get_child({\"id\": 1}, [{\"id\": 2, \"pid\": 1}, {\"id\": 3, \"pid\": 2}])", "index": 19, "kind": "value", "result": "[{'id': 2, 'pid': 1}]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").get_child({\"id\": 7}, [])", "index": 20, "kind": "value", "result": "[]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").get_child({\"id\": 0}, [{\"id\": 1, \"pid\": 0}, {\"id\": 2, \"pid\": 0}])", "index": 21, "kind": "value", "result": "[{'id': 1, 'pid': 0}, {'id': 2, 'pid': 0}]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").get_child({\"id\": \"a\"}, [{\"id\": 1, \"pid\": \"a\"}])", "index": 22, "kind": "value", "result": "[{'id': 1, 'pid': 'a'}]"}
+{"call": "TreeBuilder.builder.BuildTree(\"id\", \"pid\").get_child({\"name\": \"x\"}, [{\"id\": 1, \"pid\": 0}])", "index": 23, "kind": "raised", "result": "KeyError: 'id'"}

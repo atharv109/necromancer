@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_configutil.py ___________________
+ImportError while importing test module '/work/src/configutil-0.0.1.dev4/test/test_configutil.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+test/test_configutil.py:18: in <module>
+    from ConfigParser import SafeConfigParser
+E   ModuleNotFoundError: No module named 'ConfigParser'
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_configutil.py:20: in <module>
+    from configparser import SafeConfigParser
+E   ImportError: cannot import name 'SafeConfigParser' from 'configparser' (/usr/local/lib/python3.13/configparser.py). Did you mean: 'RawConfigParser'?
+=========================== short test summary info ============================
+ERROR test/test_configutil.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.56s
+===RUNNER===pytest
+===DONE===

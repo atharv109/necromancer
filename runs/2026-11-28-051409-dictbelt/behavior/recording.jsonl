@@ -1,0 +1,34 @@
+{"dropped_count": 0, "module_name": "dictbelt"}
+{"call": "dictbelt.dic_get({\"a\": {\"b\": [1, 2]}}, [\"a\", \"b\", 1])", "index": 1, "kind": "value", "result": "2"}
+{"call": "dictbelt.dic_get({\"a\": 1}, [\"x\"], default=0, raise_on_missing=False)", "index": 2, "kind": "value", "result": "0"}
+{"call": "dictbelt.dic_get({}, [\"missing\"])", "index": 3, "kind": "raised", "result": "KeyError: \"'missing' not found in dict\""}
+{"call": "dictbelt.dic_get({\"a\": None}, [\"a\"], default=None)", "index": 4, "kind": "value", "result": "None"}
+{"call": "dictbelt.dic_get({\"a\": [1, 2]}, [\"a\", 9])", "index": 5, "kind": "raised", "result": "KeyError: \"'a.9' not found in dict\""}
+{"call": "dictbelt.dic_get({\"héllo\": {\"wörld\": \"ok\"}}, [\"héllo\", \"wörld\"])", "index": 6, "kind": "value", "result": "'ok'"}
+{"call": "dictbelt.dic_get({\"a\": -1}, [\"a\"])", "index": 7, "kind": "value", "result": "-1"}
+{"call": "dictbelt.dic_set({\"a\": {\"b\": 1}}, [\"a\", \"b\"], \"new\")", "index": 8, "kind": "value", "result": "{'a': {'b': 'new'}}"}
+{"call": "dictbelt.dic_set({}, [\"k\"], [1, 2, 3])", "index": 9, "kind": "value", "result": "None"}
+{"call": "dictbelt.dic_set({\"a\": {}}, [\"a\", \"b\", \"c\"], 5)", "index": 10, "kind": "raised", "result": "KeyError: \"'a.b' not found in dict\""}
+{"call": "dictbelt.dic_set({\"big\": {}}, [\"big\", \"n\"], 10000000000)", "index": 11, "kind": "value", "result": "{'big': {'n': 10000000000}}"}
+{"call": "dictbelt.dic_del({\"a\": 1, \"b\": 2}, [\"a\"])", "index": 12, "kind": "value", "result": "{'b': 2}"}
+{"call": "dictbelt.dic_del({\"a\": {\"b\": {\"c\": None}}}, [\"a\", \"b\", \"c\"])", "index": 13, "kind": "value", "result": "{'a': {'b': {}}}"}
+{"call": "dictbelt.dic_del({\"a\": 1}, [\"zz\"])", "index": 14, "kind": "value", "result": "{'a': 1}"}
+{"call": "dictbelt.dic_has({\"héllo\": {\"wörld\": 1}}, [\"héllo\", \"wörld\"])", "index": 15, "kind": "value", "result": "True"}
+{"call": "dictbelt.dic_has({\"a\": [1, 2]}, [\"a\", 5])", "index": 16, "kind": "value", "result": "False"}
+{"call": "dictbelt.dic_has({\"a\": 1})", "index": 17, "kind": "value", "result": "True"}
+{"call": "dictbelt.dic_walk({\"a\": {\"b\": [1, {\"c\": 2}]}})", "index": 18, "kind": "value", "result": "{'a': {'b': [1, {'c': 2}]}}"}
+{"call": "dictbelt.dic_walk({\"a\": 1}, [], None, {})", "index": 19, "kind": "value", "result": "{'a': 1}"}
+{"call": "dictbelt.dic_merge([{\"a\": 1}, {\"b\": {\"c\": 2}}, {\"b\": {\"d\": 3}}])", "index": 20, "kind": "value", "result": "{'a': 1, 'b': {'c': 2, 'd': 3}}"}
+{"call": "dictbelt.dic_merge([])", "index": 21, "kind": "value", "result": "{}"}
+{"call": "dictbelt.dic_merge([{\"x\": [1, 2]}, {\"x\": 3}])", "index": 22, "kind": "value", "result": "{'x': 3}"}
+{"call": "dictbelt.DictBelt({\"a\": {\"b\": 2}}).get(\"a\")", "index": 23, "kind": "value", "result": "<dictbelt.wrapper.DictBelt object at 0xADDR>"}
+{"call": "dictbelt.DictBelt({\"a\": 1}).get(\"missing\", default=0, raise_on_missing=False)", "index": 24, "kind": "value", "result": "0"}
+{"call": "dictbelt.DictBelt({\"a\": 1}).get([\"a\", 0])", "index": 25, "kind": "raised", "result": "KeyError: \"'a.0' not found in dict\""}
+{"call": "dictbelt.DictBelt({\"k\": None}).get(\"k\", default=\"d\")", "index": 26, "kind": "value", "result": "None"}
+{"call": "dictbelt.DictBelt(3).get(\"a\")", "index": 27, "kind": "raised", "result": "KeyError: \"'a' not found in dict\""}
+{"call": "dictbelt.DictBelt({\"a\": 1}).set(\"b\", \"x\").has(\"b\")", "index": 28, "kind": "value", "result": "True"}
+{"call": "dictbelt.DictBelt({\"a\": {\"b\": 1}}).rm([\"a\", \"b\"])", "index": 29, "kind": "value", "result": "<dictbelt.wrapper.DictBelt object at 0xADDR>"}
+{"call": "dictbelt.DictBelt({\"a\": 1, \"b\": 2}).has([\"a\"])", "index": 30, "kind": "value", "result": "True"}
+{"call": "dictbelt.DictBelt({}).merge({\"k\": 1}, {\"j\": [2]})", "index": 31, "kind": "value", "result": "{'j': [2], 'k': 1}"}
+{"call": "dictbelt.DictBelt({\"a\": 1}).keys()", "index": 32, "kind": "value", "result": "dict_keys(['a'])"}
+{"call": "dictbelt.DictBelt({\"a\": 1, \"b\": 2}).items()", "index": 33, "kind": "value", "result": "dict_items([('a', 1), ('b', 2)])"}

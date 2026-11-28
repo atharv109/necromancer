@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "gsql_client"}
+{"call": "gsql_client.common.is_str(\"abc\")", "index": 1, "kind": "value", "result": "True"}
+{"call": "gsql_client.common.is_str(\"\")", "index": 2, "kind": "value", "result": "True"}
+{"call": "gsql_client.common.is_str(\"ünïcode 日本\")", "index": 3, "kind": "value", "result": "True"}
+{"call": "gsql_client.common.is_str(42)", "index": 4, "kind": "value", "result": "False"}
+{"call": "gsql_client.common.is_str(-1.5)", "index": 5, "kind": "value", "result": "False"}
+{"call": "gsql_client.common.is_str(None)", "index": 6, "kind": "value", "result": "False"}
+{"call": "gsql_client.common.is_str(\"bytes\")", "index": 7, "kind": "value", "result": "True"}
+{"call": "gsql_client.common.is_str([\"a\", \"b\"])", "index": 8, "kind": "value", "result": "False"}
+{"call": "gsql_client.common.is_str({\"k\": \"v\"})", "index": 9, "kind": "value", "result": "False"}
+{"call": "gsql_client.common.is_str(True)", "index": 10, "kind": "value", "result": "False"}
+{"call": "gsql_client.common.native_str(\"abc\")", "index": 11, "kind": "value", "result": "'abc'"}
+{"call": "gsql_client.common.native_str(\"\")", "index": 12, "kind": "value", "result": "''"}
+{"call": "gsql_client.common.native_str(\"ünïcode 日本\")", "index": 13, "kind": "value", "result": "'ünïcode 日本'"}
+{"call": "gsql_client.common.native_str(123)", "index": 14, "kind": "value", "result": "123"}
+{"call": "gsql_client.common.native_str(None)", "index": 15, "kind": "value", "result": "None"}
+{"call": "gsql_client.common.native_str(0.0)", "index": 16, "kind": "value", "result": "0.0"}
+{"call": "gsql_client.common.native_str([1, 2, 3])", "index": 17, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "gsql_client.common.native_str(\"raw\")", "index": 18, "kind": "value", "result": "'raw'"}
+{"call": "gsql_client.RecursiveIncludeException(\"loop\")", "index": 19, "kind": "value", "result": "RecursiveIncludeException('loop')"}
+{"call": "gsql_client.RecursiveIncludeException()", "index": 20, "kind": "value", "result": "RecursiveIncludeException()"}
+{"call": "gsql_client.RESTPPError(\"bad request\")", "index": 21, "kind": "value", "result": "RESTPPError('bad request')"}
+{"call": "gsql_client.AuthenticationFailedException(\"denied\")", "index": 22, "kind": "value", "result": "AuthenticationFailedException('denied')"}

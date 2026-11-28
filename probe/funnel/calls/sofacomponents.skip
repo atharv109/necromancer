@@ -1,0 +1,1 @@
+Public API builds SOFA simulation scenes; scene.py imports the native Sofa simulator and get_components runs subprocesses, so no pure API to call.

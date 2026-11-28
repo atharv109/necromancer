@@ -1,0 +1,24 @@
+{"dropped_count": 0, "module_name": "pifetcher"}
+{"call": "pifetcher.utilities.extract_float(\"$14.4\")", "index": 1, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_float(\"no digits here\")", "index": 2, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_float(\"-3.5 degrees\")", "index": 3, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_float(\"+.75\")", "index": 4, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_float(\"\")", "index": 5, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_float(\"温度 21.5 度\")", "index": 6, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_float(\"1234567890123456789012.5\")", "index": 7, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_float(42)", "index": 8, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_int(\"$14\")", "index": 9, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_int(\"abc\")", "index": 10, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_int(\"size 0007 bytes\")", "index": 11, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_int(\"-12\")", "index": 12, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_int(None)", "index": 13, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_text(\"hello ünïcode\")", "index": 14, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_text(\"\")", "index": 15, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.extract_text(3.5)", "index": 16, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.DataUtils.extract_by_type_name(\"$  13.123\", \"float\")", "index": 17, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.DataUtils.extract_by_type_name(\"$14\", \"int\")", "index": 18, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.DataUtils.extract_by_type_name(\"abc\", \"text\")", "index": 19, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.DataUtils.extract_by_type_name(\"x\", \"date\")", "index": 20, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.DataUtils.extract_by_type_name(\"\", \"float\")", "index": 21, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.DataUtils.extract_by_type_name(\"5\", \"INT\")", "index": 22, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}
+{"call": "pifetcher.utilities.DataUtils()", "index": 23, "kind": "raised", "result": "AttributeError: module 'pifetcher' has no attribute 'utilities'"}

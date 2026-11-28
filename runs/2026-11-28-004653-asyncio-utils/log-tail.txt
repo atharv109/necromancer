@@ -1,0 +1,60 @@
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+__________________________________ test_aset ___________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+__________________________________ test_adict __________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_______________________________ test_make_async ________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_________________________________ test_afilter _________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+tests/test_asyncio_utils.py:16
+  /work/src/asyncio_utils-0.1.4/tests/test_asyncio_utils.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_asyncio_utils.py::test_aiter - Failed: async def functions ...
+FAILED tests/test_asyncio_utils.py::test_arange - Failed: async def functions...
+FAILED tests/test_asyncio_utils.py::test_transform_factory_with_async__type
+FAILED tests/test_asyncio_utils.py::test_transform_factory_fails_if_type_not_callable
+FAILED tests/test_asyncio_utils.py::test_alist - Failed: async def functions ...
+FAILED tests/test_asyncio_utils.py::test_atuple - Failed: async def functions...
+FAILED tests/test_asyncio_utils.py::test_amap - Failed: async def functions a...
+FAILED tests/test_asyncio_utils.py::test_anext - Failed: async def functions ...
+FAILED tests/test_asyncio_utils.py::test_anext_with_default_arg - Failed: asy...
+FAILED tests/test_asyncio_utils.py::test_anext_with_default_kwarg - Failed: a...
+FAILED tests/test_asyncio_utils.py::test_aset - Failed: async def functions a...
+FAILED tests/test_asyncio_utils.py::test_adict - Failed: async def functions ...
+FAILED tests/test_asyncio_utils.py::test_make_async - Failed: async def funct...
+FAILED tests/test_asyncio_utils.py::test_afilter - Failed: async def function...
+14 failed, 1 warning in 0.58s
+===RUNNER===pytest
+===DONE===

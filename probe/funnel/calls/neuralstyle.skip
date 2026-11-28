@@ -1,0 +1,1 @@
+Style-transfer API needs torch tensors (gram, inv_norm) that literals cannot express; run_style_transfer does file I/O and downloads VGG19 weights; only convert_to_path is pure and too small for 20 lines.

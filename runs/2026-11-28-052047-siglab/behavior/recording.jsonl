@@ -1,0 +1,29 @@
+{"dropped_count": 0, "module_name": "siglab"}
+{"call": "siglab.binary(\"0\")", "index": 1, "kind": "value", "result": "array([0, 0])"}
+{"call": "siglab.binary(\"01\")", "index": 2, "kind": "value", "result": "[0, 1]"}
+{"call": "siglab.binary(\"1011\")", "index": 3, "kind": "value", "result": "[1, 0, 1, 1]"}
+{"call": "siglab.binary(\"\")", "index": 4, "kind": "value", "result": "[]"}
+{"call": "siglab.binary(\"0110010\")", "index": 5, "kind": "value", "result": "array([0, 1, 1, 0, 0, 1, 0, 0])"}
+{"call": "siglab.binary(\"1\")", "index": 6, "kind": "value", "result": "array([1, 0])"}
+{"call": "siglab.binary(\"0000\")", "index": 7, "kind": "value", "result": "[0, 0, 0, 0]"}
+{"call": "siglab.binary(\"1111111\")", "index": 8, "kind": "value", "result": "array([1, 1, 1, 1, 1, 1, 1, 0])"}
+{"call": "siglab.binary(\"10\")", "index": 9, "kind": "value", "result": "[1, 0]"}
+{"call": "siglab.binary(\"x\")", "index": 10, "kind": "raised", "result": "ValueError: invalid literal for int() with base 10: 'x'"}
+{"call": "siglab.binary([\"0\", \"1\"])", "index": 11, "kind": "raised", "result": "TypeError: int() argument must be a string, a bytes-like object or a number, not 'list'"}
+{"call": "siglab.binary(0)", "index": 12, "kind": "raised", "result": "TypeError: object of type 'int' has no len()"}
+{"call": "siglab.qpsk([0, 0, 0, 1, 1, 0, 1, 1], 4)", "index": 13, "kind": "value", "result": "[(-1-1j), (-1+1j), (1-1j), (1+1j)]"}
+{"call": "siglab.qpsk([0, 1], 1)", "index": 14, "kind": "value", "result": "[(-1+1j)]"}
+{"call": "siglab.qpsk([1, 1, 0, 0, 1, 0], 3)", "index": 15, "kind": "value", "result": "[(1+1j), (-1-1j), (1-1j)]"}
+{"call": "siglab.qpsk([], 0)", "index": 16, "kind": "value", "result": "[]"}
+{"call": "siglab.qpsk([0, 0, 0, 0], 2)", "index": 17, "kind": "value", "result": "[(-1-1j), (-1-1j)]"}
+{"call": "siglab.qpsk([0, 1, 1, 0, 1, 1, 0, 0], 3)", "index": 18, "kind": "raised", "result": "ValueError: cannot reshape array of size 8 into shape (3,2)"}
+{"call": "siglab.qpsk([2, 0], 1)", "index": 19, "kind": "value", "result": "[]"}
+{"call": "siglab.qpsk([1, 0, 1, 0, 1, 0, 1, 0], 4)", "index": 20, "kind": "value", "result": "[(1-1j), (1-1j), (1-1j), (1-1j)]"}
+{"call": "siglab.modulation([1, -1, 1, -1])", "index": 21, "kind": "value", "result": "array([0.+0.j, 0.+0.j, 1.+0.j, 0.+0.j])"}
+{"call": "siglab.modulation([0])", "index": 22, "kind": "value", "result": "array([0.+0.j])"}
+{"call": "siglab.modulation([1, 2, 3, 4, 5])", "index": 23, "kind": "value", "result": "array([ 3. +0.j        , -0.5-0.68819096j, -0.5-0.16245985j,\n       -0.5+0.16245985j, -0.5+0.68819096j])"}
+{"call": "siglab.modulation([0, 0, 0, 0])", "index": 24, "kind": "value", "result": "array([0.+0.j, 0.+0.j, 0.+0.j, 0.+0.j])"}
+{"call": "siglab.modulation([1])", "index": 25, "kind": "value", "result": "array([1.+0.j])"}
+{"call": "siglab.modulation([])", "index": 26, "kind": "raised", "result": "ValueError: Invalid number of FFT data points (0) specified."}
+{"call": "siglab.modulation([-1, -1, 1, 1, 0, 0, 2, 2])", "index": 27, "kind": "value", "result": "array([ 0.5  +0.j       , -0.125-0.3017767j, -0.5  -0.5j      ,\n       -0.125-0.0517767j,  0.   +0.j       , -0.125+0.0517767j,\n       -0.5  +0.5j      , -0.125+0.3017767j])"}
+{"call": "siglab.modulation(5)", "index": 28, "kind": "raised", "result": "IndexError: tuple index out of range"}

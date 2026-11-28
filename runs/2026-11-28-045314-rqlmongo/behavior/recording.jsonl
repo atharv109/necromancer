@@ -1,0 +1,32 @@
+{"dropped_count": 0, "module_name": "rqlmongo"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('eq(name,\"bob\")')", "index": 1, "kind": "raised", "result": "RQLQueryError: RQL Syntax error: ('eq(name,\"bob\")', 7, 'Expected \")\"')"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('ne(age,30)')", "index": 2, "kind": "value", "result": "[{'$match': {'age': {'$ne': 30}}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('lt(score,1.5)')", "index": 3, "kind": "value", "result": "[{'$match': {'score': {'$lt': 1.5}}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('ge(count,0)')", "index": 4, "kind": "value", "result": "[{'$match': {'count': {'$gte': 0}}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('le(count,-7)')", "index": 5, "kind": "value", "result": "[{'$match': {'count': {'$lte': -7}}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('gt(price,100)')", "index": 6, "kind": "value", "result": "[{'$match': {'price': {'$gt': 100}}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('and(eq(a,1),gt(b,2))')", "index": 7, "kind": "value", "result": "[{'$match': {'$and': [{'a': {'$eq': 1}}, {'b': {'$gt': 2}}]}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('or(eq(a,1),ne(b,2))')", "index": 8, "kind": "value", "result": "[{'$match': {'$or': [{'a': {'$eq': 1}}, {'b': {'$ne': 2}}]}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('in(status,(1,2,3))')", "index": 9, "kind": "value", "result": "[{'$match': {'status': {'$in': (1, 2, 3)}}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('out(status,(4,5))')", "index": 10, "kind": "value", "result": "[{'$match': {'status': {'$nin': (4, 5)}}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('contains(name,\"^Jo\")')", "index": 11, "kind": "raised", "result": "RQLQueryError: RQL Syntax error: ('contains(name,\"^Jo\")', 13, 'Expected \")\"')"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('excludes(name,\"z\")')", "index": 12, "kind": "raised", "result": "RQLQueryError: RQL Syntax error: ('excludes(name,\"z\")', 13, 'Expected \")\"')"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('select(name,age)')", "index": 13, "kind": "value", "result": "[{'$project': {'name': 1, 'age': 1, '_id': 0}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('values(name)')", "index": 14, "kind": "value", "result": "[{'$project': {'name': '$name'}}, {'$group': {'_id': None, 'values': {'$push': '$name'}}}, {'$project': {'_id': 0}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('sort(+name,-age)')", "index": 15, "kind": "value", "result": "[{'$sort': {'name': 1, 'age': -1}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('limit(10,5)')", "index": 16, "kind": "raised", "result": "IndexError: list index out of range"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('sum(price)')", "index": 17, "kind": "value", "result": "[{'$group': {'price': {'$sum': '$price'}, '_id': 1}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('mean(price)')", "index": 18, "kind": "value", "result": "[{'$group': {'price': {'$avg': '$price'}, '_id': 1}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('max(price)')", "index": 19, "kind": "value", "result": "[{'$group': {'price': {'$max': '$price'}, '_id': 1}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('first()')", "index": 20, "kind": "value", "result": "[{'$limit': 1}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('count()')", "index": 21, "kind": "value", "result": "[{'$count': 'count'}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('unknownop(x)')", "index": 22, "kind": "raised", "result": "RQLQueryError: Invalid query function: unknownop"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('')", "index": 23, "kind": "value", "result": "[]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('eq(a,unbalanced')", "index": 24, "kind": "raised", "result": "RQLQueryError: RQL Syntax error: ('eq(a,unbalanced', 15, 'Expected \")\"')"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('dt(2020,1,2,3,4,5)')", "index": 25, "kind": "value", "result": "[{'$match': datetime.datetime(2020, 1, 2, 3, 4, 5)}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('aggregate(dept,sum(salary))')", "index": 26, "kind": "value", "result": "[{'$group': {'_id': {'dept': '$dept'}, 'dept': {'$first': '$dept'}, 'salary': {'$sum': '$salary'}}}, {'$project': {'_id': 0}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('and(eq(a,1),or(lt(b,0),gt(b,9)))')", "index": 27, "kind": "value", "result": "[{'$match': {'$and': [{'a': {'$eq': 1}}, {'$or': [{'b': {'$lt': 0}}, {'b': {'$gt': 9}}]}]}}]"}
+{"call": "rqlmongo.RQLMongo(None).rql_to_pipeline('eq(a,1)', limit=5)", "index": 28, "kind": "value", "result": "[{'$match': {'a': {'$eq': 1}}}]"}
+{"call": "rqlmongo.RQLMongo(None)", "index": 29, "kind": "value", "result": "<rqlmongo.query.RQLMongo object at 0xADDR>"}
+{"call": "rqlmongo.RQLQueryError('boom')", "index": 30, "kind": "value", "result": "RQLQueryError('boom')"}
+{"call": "rqlmongo.RQLQueryError()", "index": 31, "kind": "value", "result": "RQLQueryError()"}

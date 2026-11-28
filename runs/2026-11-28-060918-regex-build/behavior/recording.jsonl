@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "regex_build"}
+{"call": "regex_build.RegexBuild()", "index": 1, "kind": "value", "result": "RegexBuild([])"}
+{"call": "regex_build.RegexBuild(\"a\")", "index": 2, "kind": "value", "result": "RegexBuild(['a'])"}
+{"call": "regex_build.RegexBuild(\"a\", \"b\", \"c\")", "index": 3, "kind": "value", "result": "RegexBuild(['a', 'b', 'c'])"}
+{"call": "regex_build.RegexBuild(\"a\", [\"x\", \"y\"])", "index": 4, "kind": "value", "result": "RegexBuild(['a', ['x', 'y']])"}
+{"call": "regex_build.RegexBuild(\"(?i)\", exit=\"$\")", "index": 5, "kind": "value", "result": "RegexBuild(['(?i)', [], '$'])"}
+{"call": "regex_build.RegexBuild(\"Adobe\", \"NVIDIA\", exit=None)", "index": 6, "kind": "value", "result": "RegexBuild(['Adobe', 'NVIDIA'])"}
+{"call": "regex_build.RegexBuild(r\"\\.exe$\", exit=\"\")", "index": 7, "kind": "value", "result": "RegexBuild(['\\\\.exe$', [], ''])"}
+{"call": "regex_build.RegexBuild(\"αβγ\", \"東京\", exit=\"end\")", "index": 8, "kind": "value", "result": "RegexBuild(['αβγ', '東京', [], 'end'])"}
+{"call": "regex_build.RegexBuild(\"a\")(\"b\", \"c\")", "index": 9, "kind": "value", "result": "RegexBuild(['b', 'c'])"}
+{"call": "regex_build.RegexBuild(\"root\")(\"Microsoft\", \"NVIDIA\")(\"Cache\")", "index": 10, "kind": "value", "result": "RegexBuild(['Cache'])"}
+{"call": "regex_build.RegexBuild(\"x\")(\"y\")(True)", "index": 11, "kind": "value", "result": "RegexBuild([True])"}
+{"call": "regex_build.RegexBuild(1, 2, 3)", "index": 12, "kind": "value", "result": "RegexBuild([1, 2, 3])"}
+{"call": "regex_build.RegexBuild(None)", "index": 13, "kind": "value", "result": "RegexBuild([None])"}
+{"call": "regex_build.RegexBuild(\"\", \"\")", "index": 14, "kind": "value", "result": "RegexBuild(['', ''])"}
+{"call": "regex_build.RegexBuild(\"a\", \"b\", exit=\"z\")(\"c\")", "index": 15, "kind": "value", "result": "RegexBuild(['c'])"}
+{"call": "regex_build.RegexBuild({\"k\": \"v\"})", "index": 16, "kind": "value", "result": "RegexBuild([{'k': 'v'}])"}
+{"call": "regex_build.RegexBuild([\"a\"], exit=\"$\")", "index": 17, "kind": "value", "result": "RegexBuild([['a'], [], '$'])"}
+{"call": "regex_build.RegexBuild(\"a\", \"b\")(-1)", "index": 18, "kind": "value", "result": "RegexBuild([-1])"}
+{"call": "regex_build.RegexBuild(\"foo\\\\bar\", \"baz\")", "index": 19, "kind": "value", "result": "RegexBuild(['foo\\\\bar', 'baz'])"}
+{"call": "regex_build.RegexBuild(3.5, \"\")", "index": 20, "kind": "value", "result": "RegexBuild([3.5, ''])"}

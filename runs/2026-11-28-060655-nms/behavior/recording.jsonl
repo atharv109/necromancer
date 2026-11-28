@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "nms"}
+{"call": "nms.helpers.get_max_score_index([0.9, 0.2, 0.5])", "index": 1, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([0.9, 0.2, 0.5], 0.3, 2, True)", "index": 2, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([0.1, 0.4, 0.4], 0, 0, False)", "index": 3, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([], 0, 0, True)", "index": 4, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([-1.5, 2.0, -3.25])", "index": 5, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([5], 0, 1)", "index": 6, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([1, 1, 1, 1], 0, 3, False)", "index": 7, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([1000000.0, 0.000001])", "index": 8, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index((0.3, 0.7), 0.5, 0, True)", "index": 9, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([0.2, 0.9], 0.0, 10, False)", "index": 10, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([\"a\", \"b\"])", "index": 11, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index(3)", "index": 12, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([0.5, 0.5], 0, -1, True)", "index": 13, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([0.0, -0.0, 0.0])", "index": 14, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([0.75, 0.25, 0.5], 0, 2, True)", "index": 15, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([10, 2, 33, 4, 5, 6, 7, 8, 9, 100, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], 5, 5, True)", "index": 16, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([0.3, 0.3, 0.9, 0.9], 0.2, 3, False)", "index": 17, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([2.5, -7, 0, 3.25, 1e-9])", "index": 18, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([0.6], 0.9, 0, True)", "index": 19, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([1, 2, 3], None)", "index": 20, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}
+{"call": "nms.helpers.get_max_score_index([0.4, 0.8], 0.1, 1, True)", "index": 21, "kind": "raised", "result": "AttributeError: module 'nms' has no attribute 'helpers'"}

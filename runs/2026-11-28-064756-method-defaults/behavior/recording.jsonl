@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "method_defaults"}
+{"call": "method_defaults.config_manager.Config([\"[main]\", \"a = 1\", \"b = 2.5\", \"name = 'x'\"])", "index": 1, "kind": "value", "result": "{'main': {'a': '1', 'b': '2.5', 'name': 'x'}}"}
+{"call": "method_defaults.config_manager.Config([\"a = 1\", \"b = [1, 2, 3]\"], list_values=False)", "index": 2, "kind": "value", "result": "{'a': '1', 'b': '[1, 2, 3]'}"}
+{"call": "method_defaults.config_manager.Config([\"[s]\", \"k = unicode ✓\"])", "index": 3, "kind": "value", "result": "{'s': {'k': 'unicode ✓'}}"}
+{"call": "method_defaults.config_manager.Config([])", "index": 4, "kind": "value", "result": "{}"}
+{"call": "method_defaults.config_manager.Config([\"x = -3\", \"y = True\"])", "index": 5, "kind": "value", "result": "{'x': '-3', 'y': 'True'}"}
+{"call": "method_defaults.config_manager.Config([\"[a]\", \"[[b]]\", \"c = 3\"])", "index": 6, "kind": "value", "result": "{'a': {'b': {'c': '3'}}}"}
+{"call": "method_defaults.config_manager.Config(12345)", "index": 7, "kind": "raised", "result": "TypeError: infile must be a filename, file like object, or list of lines."}
+{"call": "method_defaults.config_manager.Config([\"empty =\"])", "index": 8, "kind": "value", "result": "{'empty': ''}"}
+{"call": "method_defaults.config_manager.Config([\"[x]\", \"y = 1\"])", "index": 9, "kind": "value", "result": "{'x': {'y': '1'}}"}
+{"call": "method_defaults.decorators.defaults([\"a = 1\", \"b = 2\"])", "index": 10, "kind": "value", "result": "<function defaults.<locals>.inside_decorator at 0xADDR>"}
+{"call": "method_defaults.decorators.defaults([\"a = 1\"], force=True)", "index": 11, "kind": "value", "result": "<function defaults.<locals>.inside_decorator at 0xADDR>"}
+{"call": "method_defaults.decorators.defaults([\"[sec]\", \"a = 1\"], sections=\"sec\")", "index": 12, "kind": "value", "result": "<function defaults.<locals>.inside_decorator at 0xADDR>"}
+{"call": "method_defaults.decorators.defaults([\"[sec]\", \"a = 1\"], sections=[\"sec\"])", "index": 13, "kind": "value", "result": "<function defaults.<locals>.inside_decorator at 0xADDR>"}
+{"call": "method_defaults.decorators.defaults([\"[sec]\", \"a = 1\"], sections=[\"nope\"])", "index": 14, "kind": "raised", "result": "BoxKeyError: \"'Box' object has no attribute 'nope'\""}
+{"call": "method_defaults.decorators.defaults([\"a = 1\"], sections=\"missing\")", "index": 15, "kind": "raised", "result": "BoxKeyError: \"'Box' object has no attribute 'missing'\""}
+{"call": "method_defaults.decorators.defaults([\"x = 1\"], sections=True)", "index": 16, "kind": "value", "result": "<function defaults.<locals>.inside_decorator at 0xADDR>"}
+{"call": "method_defaults.decorators.defaults([\"big = 1000000000\", \"neg = -0.5\"], force=False)", "index": 17, "kind": "value", "result": "<function defaults.<locals>.inside_decorator at 0xADDR>"}
+{"call": "method_defaults.decorators.defaults([])", "index": 18, "kind": "value", "result": "<function defaults.<locals>.inside_decorator at 0xADDR>"}
+{"call": "method_defaults.decorators.defaults([\"[a.b]\", \"c = 4\"], sections=\"a.b\")", "index": 19, "kind": "raised", "result": "BoxKeyError: \"'Box' object has no attribute 'a'\""}
+{"call": "method_defaults.decorators.defaults([\"a = 1\"], False, True)", "index": 20, "kind": "value", "result": "<function defaults.<locals>.inside_decorator at 0xADDR>"}

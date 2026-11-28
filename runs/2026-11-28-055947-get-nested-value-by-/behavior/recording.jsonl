@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "get_nested_value_by_path"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"club\": [{\"manager\": {\"last_name\": \"Lionel\", \"first_name\": \"Messi\"}}]}, \"club/0/manager/first_name\")", "index": 1, "kind": "value", "result": "'Messi'"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"club\": [{\"manager\": {\"last_name\": \"Lionel\", \"first_name\": \"Messi\"}}]}, \"club/0/manager\")", "index": 2, "kind": "value", "result": "{'first_name': 'Messi', 'last_name': 'Lionel'}"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"club\": [{\"manager\": {\"last_name\": \"Lionel\"}}]}, \"club/0/manager/missing\", default=\"none\")", "index": 3, "kind": "value", "result": "'none'"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": {\"b\": {\"c\": 0}}}, \"a/b/c\", default=\"zero-default\")", "index": 4, "kind": "value", "result": "'zero-default'"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": {\"b\": {\"c\": 5}}}, \"a/b/c\")", "index": 5, "kind": "value", "result": "5"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": [[1, 2], [3, 4]]}, \"a/1/0\")", "index": 6, "kind": "value", "result": "3"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": [1, 2, 3]}, \"a/-1\")", "index": 7, "kind": "value", "result": "3"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": [1, 2, 3]}, \"a/9\", default=-1)", "index": 8, "kind": "value", "result": "-1"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": {\"0\": \"string key\"}}, \"a/0\")", "index": 9, "kind": "value", "result": "'string key'"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": {\"0\": \"string key\"}}, \"a/0\", mode=\"json\")", "index": 10, "kind": "value", "result": "'string key'"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": [{\"x\": 1}]}, \"a/0/x\", mode=\"list\")", "index": 11, "kind": "value", "result": "None"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": [{\"x\": 1}]}, \"a/0/x\", mode=\"json\")", "index": 12, "kind": "value", "result": "None"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": [{\"x\": 1}]}, \"a/0/x\", mode=\"bogus\")", "index": 13, "kind": "value", "result": "{'a': [{'x': 1}]}"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"ünï\": {\"κ\": \"unicode value\"}}, \"ünï/κ\")", "index": 14, "kind": "value", "result": "'unicode value'"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({}, \"\")", "index": 15, "kind": "value", "result": "None"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": 1}, \"\")", "index": 16, "kind": "value", "result": "None"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path(42, \"a/b\")", "index": 17, "kind": "value", "result": "None"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path(None, \"a\", default={\"fallback\": True})", "index": 18, "kind": "value", "result": "{'fallback': True}"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": {\"b\": [10, 20, 30]}}, \"a/b/2\", mode=\"mix\")", "index": 19, "kind": "value", "result": "30"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": [None, \"found\"]}, \"a/1\", default=\"d\")", "index": 20, "kind": "value", "result": "'found'"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": \"\"}, \"a\", default=\"empty-default\")", "index": 21, "kind": "value", "result": "'empty-default'"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": {\"b\": {\"c\": [1, {\"d\": \"deep\"}]}}}, \"a/b/c/1/d\")", "index": 22, "kind": "value", "result": "'deep'"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"a\": {\"b\": 1}}, \"a/b/c/d\")", "index": 23, "kind": "value", "result": "None"}
+{"call": "get_nested_value_by_path.get_nested_value_by_path({\"x\": {\"y\": True}}, \"x/y\", mode=\"json\")", "index": 24, "kind": "value", "result": "True"}

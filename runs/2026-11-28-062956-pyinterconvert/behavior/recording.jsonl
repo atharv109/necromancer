@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "pyinterconvert"}
+{"call": "pyinterconvert.ConvClient.ConvClient().BinToDec(\"1011\")", "index": 1, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().BinToDec(101)", "index": 2, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().BinToDec(\"0\")", "index": 3, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().BinToOct(\"101101\")", "index": 4, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().BinToOct(\"1\")", "index": 5, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().BinToHex(\"11111111\")", "index": 6, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().BinToHex(\"1010\")", "index": 7, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().DecToBin(10)", "index": 8, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().DecToBin(\"255\")", "index": 9, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().DecToBin(0)", "index": 10, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().DecToBin(-3)", "index": 11, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().DecToHex(255)", "index": 12, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().DecToHex(12)", "index": 13, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().DecToHex(0)", "index": 14, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().DecToOct(64)", "index": 15, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().DecToOct(0)", "index": 16, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().DecToOct(-9)", "index": 17, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().HexToBin(\"A3F\")", "index": 18, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().HexToBin(\"ff\")", "index": 19, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().OctToBin(\"755\")", "index": 20, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().OctToBin(\"8\")", "index": 21, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}
+{"call": "pyinterconvert.ConvClient.ConvClient().BinToDec(\"\")", "index": 22, "kind": "raised", "result": "AttributeError: type object 'ConvClient' has no attribute 'ConvClient'"}

@@ -1,0 +1,1 @@
+Only public function iterate() yields shapely geometries; literal arguments cannot produce any, and string inputs recurse forever.

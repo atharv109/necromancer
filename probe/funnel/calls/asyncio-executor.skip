@@ -1,0 +1,1 @@
+AsyncioExecutor starts an event-loop thread and submit() can race the thread start (RuntimeError if loop not yet running), so results are timing-dependent.

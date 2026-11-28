@@ -1,0 +1,60 @@
+        ["value", "expected"],
+        [["thombashi", True], ["thombashi/", True], ["/thombashi", True], ["/thombashi/", True]],
+    )
+    def test_normal(self, monkeypatch, value, expected):
+        monkeypatch.setattr(github.Github, "get_organization", monkey_get_organization)
+>       detector = GithubIdDetector(value, logger, pygh_client=github.Github(None))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_detector.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ghscard/_detector.py:32: in __init__
+    self.__card_type = self.__get_card_type()
+                       ^^^^^^^^^^^^^^^^^^^^^^
+ghscard/_detector.py:67: in __get_card_type
+    self.__pygh_client.get_organization(self.id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+a = <github.MainClass.Github object at 0x75de3afa6750>, b = 'thombashi'
+    def monkey_get_organization(a, b):
+>       raise UnknownObjectException("dummy", "dummy")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: GithubException.__init__() missing 1 required positional argument: 'headers'
+test/test_detector.py:15: TypeError
+________ Test_GithubIdDetector_get_id_type.test_normal[thombashi-User] _________
+self = <test_detector.Test_GithubIdDetector_get_id_type object at 0x75de3af342d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75de3adc5440>
+value = 'thombashi', expected = 'User'
+    @pytest.mark.parametrize(
+        ["value", "expected"],
+        [["thombashi", CardType.USER], ["thombashi/ghscard", CardType.REPOSITORY]],
+    )
+    def test_normal(self, monkeypatch, value, expected):
+        monkeypatch.setattr(github.Github, "get_organization", monkey_get_organization)
+>       detector = GithubIdDetector(value, logger, pygh_client=github.Github(None))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_detector.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ghscard/_detector.py:32: in __init__
+    self.__card_type = self.__get_card_type()
+                       ^^^^^^^^^^^^^^^^^^^^^^
+ghscard/_detector.py:67: in __get_card_type
+    self.__pygh_client.get_organization(self.id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+a = <github.MainClass.Github object at 0x75de3aef2e70>, b = 'thombashi'
+    def monkey_get_organization(a, b):
+>       raise UnknownObjectException("dummy", "dummy")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: GithubException.__init__() missing 1 required positional argument: 'headers'
+test/test_detector.py:15: TypeError
+=========================== short test summary info ============================
+FAILED test/test_detector.py::Test_GithubIdDetector_id::test_normal[thombashi-thombashi]
+FAILED test/test_detector.py::Test_GithubIdDetector_id::test_normal[thombashi/-thombashi]
+FAILED test/test_detector.py::Test_GithubIdDetector_id::test_normal[/thombashi-thombashi]
+FAILED test/test_detector.py::Test_GithubIdDetector_id::test_normal[/thombashi/-thombashi]
+FAILED test/test_detector.py::Test_GithubIdDetector_is_user::test_normal[thombashi-True]
+FAILED test/test_detector.py::Test_GithubIdDetector_is_user::test_normal[thombashi/-True]
+FAILED test/test_detector.py::Test_GithubIdDetector_is_user::test_normal[/thombashi-True]
+FAILED test/test_detector.py::Test_GithubIdDetector_is_user::test_normal[/thombashi/-True]
+FAILED test/test_detector.py::Test_GithubIdDetector_get_id_type::test_normal[thombashi-User]
+9 failed, 27 passed in 1.94s
+===RUNNER===pytest
+===DONE===

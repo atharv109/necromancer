@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "vexmessage"}
+{"call": "vexmessage.encode(\"tgt\", \"src\", \"uuid-1\")", "index": 1, "kind": "value", "result": "(b'tgt', b'[\"src\", \"uuid-1\", \"0.4.0\", {}]')"}
+{"call": "vexmessage.encode(\"\", \"gateway\", \"0001\", status=\"ok\", n=3)", "index": 2, "kind": "value", "result": "(b'', b'[\"gateway\", \"0001\", \"0.4.0\", {\"status\": \"ok\", \"n\": 3}]')"}
+{"call": "vexmessage.encode(\"ünï\", \"src\", \"u\", data=[1, 2, None])", "index": 3, "kind": "value", "result": "(b'\\xc3\\xbcn\\xc3\\xaf', b'[\"src\", \"u\", \"0.4.0\", {\"data\": [1, 2, null]}]')"}
+{"call": "vexmessage.encode(\"t\", \"s\", \"u\", version=\"9.9\", nested={\"a\": {\"b\": True}})", "index": 4, "kind": "value", "result": "(b't', b'[\"s\", \"u\", \"9.9\", {\"nested\": {\"a\": {\"b\": true}}}]')"}
+{"call": "vexmessage.encode(\"t\", \"s\", \"u\", big=123456789012345678901234567890)", "index": 5, "kind": "value", "result": "(b't', b'[\"s\", \"u\", \"0.4.0\", {\"big\": 123456789012345678901234567890}]')"}
+{"call": "vexmessage.encode(\"t\", \"s\", \"u\", x=-2.5)", "index": 6, "kind": "value", "result": "(b't', b'[\"s\", \"u\", \"0.4.0\", {\"x\": -2.5}]')"}
+{"call": "vexmessage.encode(1, \"s\", \"u\")", "index": 7, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'encode'"}
+{"call": "vexmessage.create_vex_message(\"t\", \"s\", \"u\")", "index": 8, "kind": "value", "result": "(b't', b'[\"s\", \"u\", \"0.4.0\", {}]')"}
+{"call": "vexmessage.create_vex_message(\"t\", \"s\", \"u\", \"1.0\", x=1.5)", "index": 9, "kind": "value", "result": "(b't', b'[\"s\", \"u\", \"1.0\", {\"x\": 1.5}]')"}
+{"call": "vexmessage.create_request(\"client\", \"CMD\")", "index": 10, "kind": "value", "result": "(b'client', b'[\"\", \"CMD\", \"0.4.0\", {}]')"}
+{"call": "vexmessage.create_request(\"client\", \"RSP\", version=\"0.1\", arg=[1, \"two\"])", "index": 11, "kind": "value", "result": "(b'client', b'[\"\", \"RSP\", \"0.1\", {\"arg\": [1, \"two\"]}]')"}
+{"call": "vexmessage.create_request(\"\", \"MSG\")", "index": 12, "kind": "value", "result": "(b'', b'[\"\", \"MSG\", \"0.4.0\", {}]')"}
+{"call": "vexmessage.Message(\"target\", \"source\", \"uuid\", \"0.4.0\", payload={\"k\": \"v\"})", "index": 13, "kind": "value", "result": "IndexError: Replacement index 4 out of range for positional args tuple"}
+{"call": "vexmessage.Message(\"\", \"source\", \"uuid\")", "index": 14, "kind": "value", "result": "IndexError: Replacement index 4 out of range for positional args tuple"}
+{"call": "vexmessage.Message(\"t\", \"s\", \"u\", x=None)", "index": 15, "kind": "value", "result": "IndexError: Replacement index 4 out of range for positional args tuple"}
+{"call": "vexmessage.Request(\"cmd\", \"src\", \"0.4.0\", 1, 2, flag=True)", "index": 16, "kind": "value", "result": "<vexmessage.Request object at 0xADDR>"}
+{"call": "vexmessage.Request()", "index": 17, "kind": "value", "result": "<vexmessage.Request object at 0xADDR>"}
+{"call": "vexmessage.Request(\"ping\")", "index": 18, "kind": "value", "result": "<vexmessage.Request object at 0xADDR>"}
+{"call": "vexmessage.decode_vex_message(\"not a frame\")", "index": 19, "kind": "raised", "result": "AttributeError: 'str' object has no attribute 'decode'"}
+{"call": "vexmessage.decode((\"t\", \"s\"))", "index": 20, "kind": "raised", "result": "AttributeError: 'str' object has no attribute 'decode'"}

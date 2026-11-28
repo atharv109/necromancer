@@ -1,0 +1,1 @@
+No pure API: the public surface is a Discord bot (bot.Bot takes url and token) and a web/API server (web.make_app), both network-bound.

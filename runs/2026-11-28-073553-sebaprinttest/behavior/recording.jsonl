@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "sebaprinttest"}
+{"call": "sebaprinttest.Calculus().calculus(1, 2)", "index": 1, "kind": "value", "result": "3"}
+{"call": "sebaprinttest.Calculus().calculus(-5, 3.5)", "index": 2, "kind": "value", "result": "-1.5"}
+{"call": "sebaprinttest.Calculus().calculus(\"ab\", \"cd\")", "index": 3, "kind": "value", "result": "'abcd'"}
+{"call": "sebaprinttest.Calculus().calculus([1, 2], [3])", "index": 4, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "sebaprinttest.Calculus().calculus(0, 0)", "index": 5, "kind": "value", "result": "0"}
+{"call": "sebaprinttest.Calculus().calculus(1e300, 1e300)", "index": 6, "kind": "value", "result": "2e+300"}
+{"call": "sebaprinttest.Calculus().calculus(True, 2)", "index": 7, "kind": "value", "result": "3"}
+{"call": "sebaprinttest.Calculus().calculus(\"é\", \"ü\")", "index": 8, "kind": "value", "result": "'éü'"}
+{"call": "sebaprinttest.Calculus().calculus(None, 1)", "index": 9, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"}
+{"call": "sebaprinttest.Calculus().calculus(2.5, -2.5)", "index": 10, "kind": "value", "result": "0.0"}
+{"call": "sebaprinttest.Calculus().calculus((1, 2), (3, 4))", "index": 11, "kind": "value", "result": "(1, 2, 3, 4)"}
+{"call": "sebaprinttest.Calculus().calculus({\"a\": 1}, {\"b\": 2})", "index": 12, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'dict' and 'dict'"}
+{"call": "sebaprinttest.Calculus().calculus(1000000000000000000, 1)", "index": 13, "kind": "value", "result": "1000000000000000001"}
+{"call": "sebaprinttest.Calculus().calculus(-0.0, 0.1)", "index": 14, "kind": "value", "result": "0.1"}
+{"call": "sebaprinttest.Calculus().calculus(0.1, 0.2)", "index": 15, "kind": "value", "result": "0.30000000000000004"}
+{"call": "sebaprinttest.Calculus().calculus(\"\", \"\")", "index": 16, "kind": "value", "result": "''"}
+{"call": "sebaprinttest.Calculus().calculus(1, \"2\")", "index": 17, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'int' and 'str'"}
+{"call": "sebaprinttest.Calculus().calculus([], [])", "index": 18, "kind": "value", "result": "[]"}
+{"call": "sebaprinttest.Calculus().calculus({1, 2}, {3})", "index": 19, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'set' and 'set'"}
+{"call": "sebaprinttest.Calculus().calculus(False, False)", "index": 20, "kind": "value", "result": "0"}
+{"call": "sebaprinttest.Calculus().calculus(3, 4.0)", "index": 21, "kind": "value", "result": "7.0"}
+{"call": "sebaprinttest.Calculus().calculus(\"日本\", \"語\")", "index": 22, "kind": "value", "result": "'日本語'"}
+{"call": "sebaprinttest.Calculus().calculus(-1, -1)", "index": 23, "kind": "value", "result": "-2"}
+{"call": "sebaprinttest.Calculus().calculus(1e-300, 1e-300)", "index": 24, "kind": "value", "result": "2e-300"}

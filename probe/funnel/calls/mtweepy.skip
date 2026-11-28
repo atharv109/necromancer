@@ -1,0 +1,1 @@
+All public functions (get_users, get_timelines, get_followers, get_timeline_single) perform HTTP requests to the Twitter API and sleep/poll; no pure API.

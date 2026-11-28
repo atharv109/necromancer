@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "gingerfy"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.cleanse_string(\"\")", "index": 1, "kind": "value", "result": "''"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.cleanse_string(\"plain text\")", "index": 2, "kind": "value", "result": "'Plain text'"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.cleanse_string(\"red and blue\")", "index": 3, "kind": "value", "result": "'Red and blue'"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.cleanse_string(\"GREEN\")", "index": 4, "kind": "value", "result": "'Green'"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.cleanse_string(\"ünï red\")", "index": 5, "kind": "value", "result": "'Ünï red'"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.cleanse_string(\"a\")", "index": 6, "kind": "value", "result": "'A'"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.cleanse_string(\"  spaces  red \")", "index": 7, "kind": "value", "result": "'  spaces  red '"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.cleanse_string(\"yellow\")", "index": 8, "kind": "value", "result": "'Yellow'"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.cleanse_string(\"1234\")", "index": 9, "kind": "value", "result": "'1234'"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.cleanse_string(\"red\\nblue\")", "index": 10, "kind": "value", "result": "'Red\\nblue'"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.create_fixes_list(\"\")", "index": 11, "kind": "value", "result": "[]"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.create_fixes_list(\"plain text\")", "index": 12, "kind": "value", "result": "[]"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.create_fixes_list(\"red and blue\")", "index": 13, "kind": "value", "result": "[]"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.create_fixes_list(\"GREEN\")", "index": 14, "kind": "value", "result": "[]"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.create_fixes_list(\"ünï red\")", "index": 15, "kind": "value", "result": "[]"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.create_fixes_list(\"a\")", "index": 16, "kind": "value", "result": "[]"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.create_fixes_list(\"  spaces  red \")", "index": 17, "kind": "value", "result": "[]"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.create_fixes_list(\"yellow\")", "index": 18, "kind": "value", "result": "[]"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.create_fixes_list(\"1234\")", "index": 19, "kind": "value", "result": "[]"}
+{"call": "gingerfy.src.gingerfier.Gingerfier.create_fixes_list(\"red\\nblue\")", "index": 20, "kind": "value", "result": "[]"}

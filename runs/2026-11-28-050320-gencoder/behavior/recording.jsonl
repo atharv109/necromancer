@@ -1,0 +1,30 @@
+{"dropped_count": 0, "module_name": "gencoder"}
+{"call": "gencoder.polycoder.super_encoder([\"38.5, -120.2\"])", "index": 1, "kind": "value", "result": "'_p~iF~ps|U'"}
+{"call": "gencoder.polycoder.super_encoder([\"38.5, -120.2\", \"40.7, -120.95\", \"43.252, -126.453\"])", "index": 2, "kind": "value", "result": "'_p~iF~ps|U_ulLnnqC_mqNvxq`@'"}
+{"call": "gencoder.polycoder.super_encoder([\"0,0\"])", "index": 3, "kind": "value", "result": "'??'"}
+{"call": "gencoder.polycoder.super_encoder([\"-0.00001,0.00001\"])", "index": 4, "kind": "value", "result": "'@A'"}
+{"call": "gencoder.polycoder.super_encoder([\"1.5,2.5\", \"1.5,2.5\"])", "index": 5, "kind": "value", "result": "'_~cH_hgN??'"}
+{"call": "gencoder.polycoder.super_encoder([])", "index": 6, "kind": "value", "result": "''"}
+{"call": "gencoder.polycoder.super_encoder([\"abc,1\"])", "index": 7, "kind": "raised", "result": "ValueError: could not convert string to float: 'abc'"}
+{"call": "gencoder.polycoder.super_encoder([\"1\"])", "index": 8, "kind": "raised", "result": "IndexError: list index out of range"}
+{"call": "gencoder.polycoder.super_encoder([\"179.9999,-179.9999\", \"-90,90\"])", "index": 9, "kind": "value", "result": "'kfsia@jfsia@jj}nr@kj}nr@'"}
+{"call": "gencoder.source.encoder(\"1.5,-2.25\")", "index": 10, "kind": "value", "result": "'AB'"}
+{"call": "gencoder.source.encoder(\"-179.99999,0.5\")", "index": 11, "kind": "raised", "result": "IndexError: list index out of range"}
+{"call": "gencoder.source.polyline(0)", "index": 12, "kind": "value", "result": "'?'"}
+{"call": "gencoder.source.polyline(1)", "index": 13, "kind": "value", "result": "'A'"}
+{"call": "gencoder.source.polyline(-1)", "index": 14, "kind": "value", "result": "'@'"}
+{"call": "gencoder.source.polyline(123456)", "index": 15, "kind": "value", "result": "'_cpF'"}
+{"call": "gencoder.source.polyline(-98765)", "index": 16, "kind": "value", "result": "'x{_E'"}
+{"call": "gencoder.source.bin_converter(5)", "index": 17, "kind": "value", "result": "'00000101'"}
+{"call": "gencoder.source.bin_converter(-5)", "index": 18, "kind": "value", "result": "'11111011'"}
+{"call": "gencoder.source.bin_converter(0)", "index": 19, "kind": "value", "result": "'00000000'"}
+{"call": "gencoder.source.bin_add(\"0111\", 1)", "index": 20, "kind": "value", "result": "'1000'"}
+{"call": "gencoder.source.bin_add(\"\", 3)", "index": 21, "kind": "value", "result": "'1'"}
+{"call": "gencoder.source.bin_inversion(\"0101\")", "index": 22, "kind": "value", "result": "'1010'"}
+{"call": "gencoder.source.bin_inversion(\"012\")", "index": 23, "kind": "raised", "result": "ValueError: The provided query has something other than 0 and 1."}
+{"call": "gencoder.source.bin_chunk(\"1111111111\")", "index": 24, "kind": "value", "result": "['11111', '11111']"}
+{"call": "gencoder.source.bin_or_0x20([\"00000\", \"00001\"])", "index": 25, "kind": "value", "result": "['100000', '000001']"}
+{"call": "gencoder.source.decimal_or_0x20([\"101\", \"11111\"])", "index": 26, "kind": "value", "result": "[5, 31]"}
+{"call": "gencoder.source.decimal_add_63([0, 1, 30])", "index": 27, "kind": "value", "result": "[63, 64, 93]"}
+{"call": "gencoder.source.decimal_to_char([65, 66, 97])", "index": 28, "kind": "value", "result": "'ABa'"}
+{"call": "gencoder.source.bin_chunk_cleaner([\"00000\", \"00000\", \"00011\"])", "index": 29, "kind": "value", "result": "['00011']"}

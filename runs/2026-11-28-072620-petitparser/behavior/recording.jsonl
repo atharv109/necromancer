@@ -1,0 +1,33 @@
+{"dropped_count": 0, "module_name": "petitparser"}
+{"call": "petitparser.character.digit().plus().parse(\"12345\")", "index": 1, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.digit().plus().parse(\"abc\")", "index": 2, "kind": "value", "result": "<petitparser.context.Failure object at 0xADDR>"}
+{"call": "petitparser.character.letter().star().parse(\"\")", "index": 3, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.letter().star().parse(\"héllo\")", "index": 4, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.any().parse(\"x\")", "index": 5, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.any().parse(\"\")", "index": 6, "kind": "value", "result": "<petitparser.context.Failure object at 0xADDR>"}
+{"call": "petitparser.character.any_of(\"+-*/\").parse(\"+\")", "index": 7, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.none_of(\"abc\").parse(\"a\")", "index": 8, "kind": "value", "result": "<petitparser.context.Failure object at 0xADDR>"}
+{"call": "petitparser.character.range(\"a\", \"f\").plus().parse(\"cafe\")", "index": 9, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.range(\"a\", \"f\").parse(\"z\")", "index": 10, "kind": "value", "result": "<petitparser.context.Failure object at 0xADDR>"}
+{"call": "petitparser.character.uppercase().parse(\"Q\")", "index": 11, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.lowercase().parse(\"Q\")", "index": 12, "kind": "value", "result": "<petitparser.context.Failure object at 0xADDR>"}
+{"call": "petitparser.character.whitespace().star().parse(\"  \\t x\")", "index": 13, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.word().plus().parse(\"ab_9\")", "index": 14, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.of(\"x\").parse(\"x\")", "index": 15, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.of(\"x\", \"need x\").parse(\"y\")", "index": 16, "kind": "value", "result": "<petitparser.context.Failure object at 0xADDR>"}
+{"call": "petitparser.string.of(\"abc\").parse(\"abcd\")", "index": 17, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.string.of_ignoring_case(\"ABC\").parse(\"abc\")", "index": 18, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.string.of(\"\").parse(\"\")", "index": 19, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.string.of(\"ab\").matches(\"abab ab\")", "index": 20, "kind": "value", "result": "['ab', 'ab', 'ab']"}
+{"call": "petitparser.character.digit().plus().accept(\"123\")", "index": 21, "kind": "value", "result": "True"}
+{"call": "petitparser.character.digit().optional().parse(\"7\")", "index": 22, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.digit().times(3).parse(\"123\")", "index": 23, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.digit().repeat(2, 4).parse(\"12345\")", "index": 24, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.digit().plus().flatten().parse(\"42x\")", "index": 25, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.digit().plus().token().parse(\"77\")", "index": 26, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.letter().plus().trim().parse(\"  word  \")", "index": 27, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.digit().plus().end().parse(\"123\")", "index": 28, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.epsilon().parse(\"anything\")", "index": 29, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.fail(\"nope\").parse(\"x\")", "index": 30, "kind": "value", "result": "<petitparser.context.Failure object at 0xADDR>"}
+{"call": "petitparser.character.digit().neg().parse(\"a\")", "index": 31, "kind": "value", "result": "<petitparser.context.Success object at 0xADDR>"}
+{"call": "petitparser.character.digit().parse(12)", "index": 32, "kind": "raised", "result": "TypeError: object of type 'int' has no len()"}

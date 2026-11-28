@@ -1,0 +1,1 @@
+The validator reads SingletonFactory.ResourceProvider as a submodule because the class shares its submodule's name, and its only API is that class; no other reachable pure API.

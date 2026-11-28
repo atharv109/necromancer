@@ -1,0 +1,26 @@
+{"dropped_count": 0, "module_name": "pksubmarine"}
+{"call": "pksubmarine.Submarine().Calcommission()", "index": 1, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine(40000, 2000000).Calcommission()", "index": 2, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine(0).Calcommission()", "index": 3, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine(-5).Calcommission()", "index": 4, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine(1234567, 1).Calcommission()", "index": 5, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine().Goto(\"Japan\", 10000)", "index": 6, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine().Goto(\"\", 0)", "index": 7, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine().Goto(\"Thailand\", -50)", "index": 8, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine().Fuel()", "index": 9, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine().Missile()", "index": 10, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine(10, 10).Goto(\"China\", 7000)", "index": 11, "kind": "value", "result": "None"}
+{"call": "pksubmarine.ElectricSubmarine().Battery()", "index": 12, "kind": "value", "result": "None"}
+{"call": "pksubmarine.ElectricSubmarine(10000, 400000).Battery()", "index": 13, "kind": "value", "result": "None"}
+{"call": "pksubmarine.ElectricSubmarine().Fuel()", "index": 14, "kind": "value", "result": "None"}
+{"call": "pksubmarine.ElectricSubmarine().Calcommission()", "index": 15, "kind": "value", "result": "None"}
+{"call": "pksubmarine.ElectricSubmarine().Goto(\"Japan\", 10000)", "index": 16, "kind": "value", "result": "None"}
+{"call": "pksubmarine.ElectricSubmarine(10000, 400000).Goto(\"Japan\", 100000)", "index": 17, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine(price=40000, budget=2000000).Goto(\"Japan\", 10000)", "index": 18, "kind": "value", "result": "None"}
+{"call": "pksubmarine.ElectricSubmarine(40000, 2000000).Goto(\"Japan\", 10000)", "index": 19, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine(1, 1).Fuel()", "index": 20, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine().Goto(\"Laos\", 12)", "index": 21, "kind": "value", "result": "None"}
+{"call": "pksubmarine.ElectricSubmarine(price=2000).Calcommission()", "index": 22, "kind": "value", "result": "None"}
+{"call": "pksubmarine.ElectricSubmarine().Missile()", "index": 23, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine(15000, 100).Calcommission()", "index": 24, "kind": "value", "result": "None"}
+{"call": "pksubmarine.Submarine(0, 0).Goto(\"\", -1)", "index": 25, "kind": "value", "result": "None"}

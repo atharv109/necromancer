@@ -1,0 +1,34 @@
+{"dropped_count": 0, "module_name": "capybara_forms"}
+{"call": "capybara_forms.utils.get_data_fields({\"data[size]\": \"10\", \"data[color]\": \"\", \"title\": \"x\"})", "index": 1, "kind": "value", "result": "{'size': '10'}"}
+{"call": "capybara_forms.utils.get_data_fields({\"data[ünï_1]\": \"7\", \"data[a-b]\": \"2\", \"data[c]\": \"on\"})", "index": 2, "kind": "value", "result": "{'c': 'on', 'ünï_1': '7'}"}
+{"call": "capybara_forms.utils.get_data_fields({})", "index": 3, "kind": "value", "result": "{}"}
+{"call": "capybara_forms.utils.get_data_fields({\"data[x]\": 0, \"data[y]\": None, \"data[z]\": [1]})", "index": 4, "kind": "value", "result": "{'z': [1]}"}
+{"call": "capybara_forms.utils.get_filter_conditions([{\"name\": \"year\", \"type\": \"number\"}], [\"price_from\"], {\"year\": \"2010\", \"price_from\": \"5000\"})", "index": 5, "kind": "value", "result": "{'data__year__value': 2010.0, 'price__gte': '5000'}"}
+{"call": "capybara_forms.utils.get_filter_conditions([{\"name\": \"brand\", \"type\": \"select\"}], [], {\"brand\": \"3\"})", "index": 6, "kind": "value", "result": "{'data__brand__value': 3}"}
+{"call": "capybara_forms.utils.get_filter_conditions([{\"name\": \"brand\", \"type\": \"select\"}], [], {\"brand\": \"0\"})", "index": 7, "kind": "value", "result": "{}"}
+{"call": "capybara_forms.utils.get_filter_conditions([{\"name\": \"new\", \"type\": \"checkbox\"}], [], {\"new\": \"on\"})", "index": 8, "kind": "value", "result": "{'data__new__value': True}"}
+{"call": "capybara_forms.utils.get_filter_conditions([{\"name\": \"new\", \"type\": \"checkbox\"}], [], {\"new\": \"off\"})", "index": 9, "kind": "value", "result": "{'data__new__value': False}"}
+{"call": "capybara_forms.utils.get_filter_conditions([{\"name\": \"mileage_from\", \"type\": \"number_select\"}], [], {\"mileage_from\": \"1.5\"})", "index": 10, "kind": "value", "result": "{'data__mileage__value__gte': 1.5}"}
+{"call": "capybara_forms.utils.get_filter_conditions([{\"name\": \"size\", \"type\": \"string\"}], [\"size_to\"], {\"size_to\": \"xl\"})", "index": 11, "kind": "value", "result": "{'size__lte': 'xl'}"}
+{"call": "capybara_forms.utils.get_filter_conditions([{\"name\": \"x\"}], [], {})", "index": 12, "kind": "value", "result": "{}"}
+{"call": "capybara_forms.utils.get_filter_conditions([], [\"q\"], {\"q\": \"\", \"r\": \"1\"})", "index": 13, "kind": "value", "result": "{}"}
+{"call": "capybara_forms.utils.get_filter_conditions([{\"name\": \"price\", \"type\": \"number\"}], [], {\"price\": \"-3\"})", "index": 14, "kind": "value", "result": "{}"}
+{"call": "capybara_forms.utils.get_advert_data_for_form_values([{\"type\": \"number\", \"name\": \"mileage\"}], {\"mileage\": \"12,5\"})", "index": 15, "kind": "value", "result": "{'mileage': {'display_name': 'Mileage', 'type': 'number', 'value': 12.5}}"}
+{"call": "capybara_forms.utils.get_advert_data_for_form_values([{\"type\": \"number\", \"name\": \"mileage\"}], {\"mileage\": \"abc\"})", "index": 16, "kind": "raised", "result": "ValueError: could not convert string to float: 'abc'"}
+{"call": "capybara_forms.utils.get_advert_data_for_form_values([{\"type\": \"color\"}], {\"color\": \"Red\"})", "index": 17, "kind": "value", "result": "{'color': {'display_name': 'Color', 'type': 'color', 'value': 'Red'}}"}
+{"call": "capybara_forms.utils.get_advert_data_for_form_values([{\"type\": \"select\", \"name\": \"fuel\", \"display_name\": \"Fuel\"}], {\"fuel\": '[2, \"Diesel\"]'})", "index": 18, "kind": "value", "result": "{'fuel': {'display_name': 'Fuel', 'display_value': 'Diesel', 'type': 'select', 'value': 2}}"}
+{"call": "capybara_forms.utils.get_advert_data_for_form_values([{\"type\": \"select\", \"name\": \"fuel\"}], {\"fuel\": '[0, \"None\"]'})", "index": 19, "kind": "value", "result": "{}"}
+{"call": "capybara_forms.utils.get_advert_data_for_form_values([{\"type\": \"checkbox\", \"name\": \"new\"}], {\"new\": \"on\"})", "index": 20, "kind": "value", "result": "{'new': {'display_name': 'New', 'type': 'checkbox', 'value': True}}"}
+{"call": "capybara_forms.utils.get_advert_data_for_form_values([{\"type\": \"string\", \"name\": \"model\"}], {\"model\": \"golf gti\"})", "index": 21, "kind": "value", "result": "{'model': {'display_name': 'Model', 'type': 'string', 'value': 'golf gti'}}"}
+{"call": "capybara_forms.utils.get_advert_data_for_form_values([{\"name\": \"x\"}], {\"x\": \"1\"})", "index": 22, "kind": "value", "result": "{}"}
+{"call": "capybara_forms.utils.get_advert_data_for_form_values([{\"type\": \"string\", \"name\": \"model\", \"display_name\": \"Car model\"}], {})", "index": 23, "kind": "value", "result": "{}"}
+{"call": "capybara_forms.utils.float_to_string(1.5000)", "index": 24, "kind": "value", "result": "'1.5'"}
+{"call": "capybara_forms.utils.float_to_string(100.0)", "index": 25, "kind": "value", "result": "'100'"}
+{"call": "capybara_forms.utils.float_to_string(0)", "index": 26, "kind": "value", "result": "''"}
+{"call": "capybara_forms.utils.float_to_string(-2.50)", "index": 27, "kind": "value", "result": "'-2.5'"}
+{"call": "capybara_forms.utils.float_to_string(12345678901234.0)", "index": 28, "kind": "value", "result": "'12345678901234'"}
+{"call": "capybara_forms.utils.float_to_string(\"3.000\")", "index": 29, "kind": "value", "result": "'3'"}
+{"call": "capybara_forms.utils.float_to_string(None)", "index": 30, "kind": "value", "result": "'None'"}
+{"call": "capybara_forms.utils.wrap_values({\"a\": 1, \"b\": \"two\"})", "index": 31, "kind": "value", "result": "{'a': {'value': 1}, 'b': {'value': 'two'}}"}
+{"call": "capybara_forms.utils.wrap_values({})", "index": 32, "kind": "value", "result": "{}"}
+{"call": "capybara_forms.utils.wrap_values({\"ü\": [1, 2]})", "index": 33, "kind": "value", "result": "{'ü': {'value': [1, 2]}}"}

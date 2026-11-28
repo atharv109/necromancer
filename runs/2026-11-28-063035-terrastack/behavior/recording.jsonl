@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "terrastack"}
+{"call": "terrastack.Backend(\"s3\", bucket=\"state\", key=\"x.tfstate\").spec()", "index": 1, "kind": "value", "result": "{'terraform': {'backend': {'s3': {'bucket': 'state', 'key': 'x.tfstate'}}}}"}
+{"call": "terrastack.Backend(\"local\", path=\"terraform.tfstate\").spec()", "index": 2, "kind": "value", "result": "{'terraform': {'backend': {'local': {'path': 'terraform.tfstate'}}}}"}
+{"call": "terrastack.Provider(\"aws\", region=\"us-east-1\").spec()", "index": 3, "kind": "value", "result": "{'provider': [{'aws': {'region': 'us-east-1'}}]}"}
+{"call": "terrastack.Provider(\"google\", project=\"p\", credentials=None).spec()", "index": 4, "kind": "value", "result": "{'provider': [{'google': {'project': 'p', 'credentials': None}}]}"}
+{"call": "terrastack.Data(\"aws_ami\", \"ubuntu\", most_recent=True).spec()", "index": 5, "kind": "value", "result": "{'data': {'aws_ami': {'ubuntu': {'most_recent': True}}}}"}
+{"call": "terrastack.Resource(\"aws_instance\", \"web\", ami=\"ami-1\", count=2).spec()", "index": 6, "kind": "value", "result": "{'resource': {'aws_instance': {'web': {'ami': 'ami-1', 'count': 2}}}}"}
+{"call": "terrastack.Resource(\"aws_s3_bucket\", \"b\", tags={\"env\": \"dev\"}).spec()", "index": 7, "kind": "value", "result": "{'resource': {'aws_s3_bucket': {'b': {'tags': {'env': 'dev'}}}}}"}
+{"call": "terrastack.Resource(\"null_resource\", \"x\").spec()", "index": 8, "kind": "value", "result": "{'resource': {'null_resource': {'x': {}}}}"}
+{"call": "terrastack.Output(\"ip\", \"1.2.3.4\", sensitive=False).spec()", "index": 9, "kind": "value", "result": "{'output': {'ip': {'sensitive': False, 'value': '1.2.3.4'}}}"}
+{"call": "terrastack.Output(\"id\", None).spec()", "index": 10, "kind": "value", "result": "{'output': {'id': {'value': None}}}"}
+{"call": "terrastack.Locals(a=1, b=[1, 2]).spec()", "index": 11, "kind": "value", "result": "{'locals': {'a': 1, 'b': [1, 2]}}"}
+{"call": "terrastack.Variable(\"region\", default=\"us-east-1\", type=\"string\").spec()", "index": 12, "kind": "value", "result": "{'variable': {'region': {'default': 'us-east-1', 'type': 'string'}}}"}
+{"call": "terrastack.Variable(\"n\").spec()", "index": 13, "kind": "value", "result": "{'variable': {'n': {}}}"}
+{"call": "terrastack.Stack().render_json()", "index": 14, "kind": "value", "result": "'{}'"}
+{"call": "terrastack.Stack().collate_to_dict()", "index": 15, "kind": "value", "result": "{}"}
+{"call": "terrastack.Stack([1]).render_json()", "index": 16, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'spec'"}
+{"call": "terrastack.core.merge({\"a\": {\"b\": 1}}, {\"a\": {\"c\": 2}})", "index": 17, "kind": "value", "result": "{'a': {'b': 1, 'c': 2}}"}
+{"call": "terrastack.core.merge({\"x\": [1]}, {\"x\": [2]})", "index": 18, "kind": "value", "result": "{'x': [2, 1]}"}
+{"call": "terrastack.core.merge({\"k\": 1}, {\"k\": 2})", "index": 19, "kind": "value", "result": "{'k': 1}"}
+{"call": "terrastack.core.merge({\"a\": {\"b\": {\"c\": 3}}}, {})", "index": 20, "kind": "value", "result": "{'a': {'b': {'c': 3}}}"}
+{"call": "terrastack.core.merge({}, {\"z\": None})", "index": 21, "kind": "value", "result": "{'z': None}"}

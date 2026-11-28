@@ -1,0 +1,1 @@
+Every public YgToken method (create_token, load_token) reads time.time() for the exp claim, so results depend on the clock.

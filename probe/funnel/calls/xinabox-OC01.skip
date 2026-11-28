@@ -1,0 +1,1 @@
+Skipped: the module imports xCore (I2C hardware) and its constructor performs I2C writes; every method talks to the device.

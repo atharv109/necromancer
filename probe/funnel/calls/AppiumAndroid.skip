@@ -1,0 +1,1 @@
+Helpers shell out to adb, aapt, netstat and lsof and need a live Android device; the rest are decorators that wrap a driver object.

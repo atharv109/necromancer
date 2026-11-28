@@ -1,0 +1,1 @@
+Skipped: every public method (get_by_id, get_station_name) fetches a page over the network with requests before parsing it; no pure API to probe.

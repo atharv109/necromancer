@@ -1,0 +1,56 @@
+==================================== ERRORS ====================================
+______________________ ERROR collecting test/test_http.py ______________________
+test/test_http.py:3: in <module>
+    from hyper2web.exceptions import DifferentStreamIdException
+hyper2web/__init__.py:5: in <module>
+    from . import app
+hyper2web/app.py:3: in <module>
+    from curio import Kernel
+/tmp/.local/lib/python3.13/site-packages/curio/__init__.py:6: in <module>
+    from .queue import *
+/tmp/.local/lib/python3.13/site-packages/curio/queue.py:20: in <module>
+    from . import workers
+/tmp/.local/lib/python3.13/site-packages/curio/workers.py:23: in <module>
+    from .channel import Connection
+/tmp/.local/lib/python3.13/site-packages/curio/channel.py:31: in <module>
+    CHALLENGE = mpc.CHALLENGE                   # b'#CHALLENGE#'
+                ^^^^^^^^^^^^^
+E   AttributeError: module 'multiprocessing.connection' has no attribute 'CHALLENGE'
+_____________________ ERROR collecting test/test_router.py _____________________
+test/test_router.py:3: in <module>
+    from curio import Kernel
+/tmp/.local/lib/python3.13/site-packages/curio/__init__.py:6: in <module>
+    from .queue import *
+/tmp/.local/lib/python3.13/site-packages/curio/queue.py:20: in <module>
+    from . import workers
+/tmp/.local/lib/python3.13/site-packages/curio/workers.py:23: in <module>
+    from .channel import Connection
+/tmp/.local/lib/python3.13/site-packages/curio/channel.py:31: in <module>
+    CHALLENGE = mpc.CHALLENGE                   # b'#CHALLENGE#'
+                ^^^^^^^^^^^^^
+E   AttributeError: module 'multiprocessing.connection' has no attribute 'CHALLENGE'
+___________________ ERROR collecting tests/test_hyper2web.py ___________________
+tests/test_hyper2web.py:16: in <module>
+    from hyper2web import cli
+hyper2web/__init__.py:5: in <module>
+    from . import app
+hyper2web/app.py:3: in <module>
+    from curio import Kernel
+/tmp/.local/lib/python3.13/site-packages/curio/__init__.py:6: in <module>
+    from .queue import *
+/tmp/.local/lib/python3.13/site-packages/curio/queue.py:20: in <module>
+    from . import workers
+/tmp/.local/lib/python3.13/site-packages/curio/workers.py:23: in <module>
+    from .channel import Connection
+/tmp/.local/lib/python3.13/site-packages/curio/channel.py:31: in <module>
+    CHALLENGE = mpc.CHALLENGE                   # b'#CHALLENGE#'
+                ^^^^^^^^^^^^^
+E   AttributeError: module 'multiprocessing.connection' has no attribute 'CHALLENGE'
+=========================== short test summary info ============================
+ERROR test/test_http.py - AttributeError: module 'multiprocessing.connection'...
+ERROR test/test_router.py - AttributeError: module 'multiprocessing.connectio...
+ERROR tests/test_hyper2web.py - AttributeError: module 'multiprocessing.conne...
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 1.06s
+===RUNNER===pytest
+===DONE===

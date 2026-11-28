@@ -1,0 +1,1 @@
+Skipped: words, reverse_dict and the wordlist helpers read a bundled data file (I/O), and random_as_seq / random_as_string use the secrets module (randomness).

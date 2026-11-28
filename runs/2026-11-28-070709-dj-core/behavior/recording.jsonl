@@ -1,0 +1,27 @@
+{"dropped_count": 0, "module_name": "dj_core"}
+{"call": "dj_core.utils.EmailList(\"\")", "index": 1, "kind": "value", "result": "[]"}
+{"call": "dj_core.utils.EmailList(\"a:b\")", "index": 2, "kind": "value", "result": "[['a', 'b']]"}
+{"call": "dj_core.utils.EmailList(\"a:b,c:d\")", "index": 3, "kind": "value", "result": "[['a', 'b'], ['c', 'd']]"}
+{"call": "dj_core.utils.EmailList(\"a:b,,c:d,\")", "index": 4, "kind": "value", "result": "[['a', 'b'], ['c', 'd']]"}
+{"call": "dj_core.utils.EmailList(\"only\")", "index": 5, "kind": "value", "result": "[['only']]"}
+{"call": "dj_core.utils.EmailList(\"x:y:z\")", "index": 6, "kind": "value", "result": "[['x', 'y', 'z']]"}
+{"call": "dj_core.utils.EmailList(\"üser:dömain,ñ:ü\")", "index": 7, "kind": "value", "result": "[['üser', 'dömain'], ['ñ', 'ü']]"}
+{"call": "dj_core.utils.EmailList(\"-1:-2,0:0\")", "index": 8, "kind": "value", "result": "[['-1', '-2'], ['0', '0']]"}
+{"call": "dj_core.utils.EmailList(value=\"k:v\")", "index": 9, "kind": "value", "result": "[['k', 'v']]"}
+{"call": "dj_core.utils.EmailList(\",,,\")", "index": 10, "kind": "value", "result": "[]"}
+{"call": "dj_core.utils.EmailList(12345)", "index": 11, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'split'"}
+{"call": "dj_core.utils.EmailList(None)", "index": 12, "kind": "raised", "result": "AttributeError: 'NoneType' object has no attribute 'split'"}
+{"call": "dj_core.utils.import_from_string(\"math.pi\")", "index": 13, "kind": "value", "result": "3.141592653589793"}
+{"call": "dj_core.utils.import_from_string(\"math.e\")", "index": 14, "kind": "value", "result": "2.718281828459045"}
+{"call": "dj_core.utils.import_from_string(\"string.ascii_letters\")", "index": 15, "kind": "value", "result": "'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'"}
+{"call": "dj_core.utils.import_from_string(\"collections.OrderedDict\")", "index": 16, "kind": "value", "result": "<class 'collections.OrderedDict'>"}
+{"call": "dj_core.utils.import_from_string(\"decimal.Decimal\")", "index": 17, "kind": "value", "result": "<class 'decimal.Decimal'>"}
+{"call": "dj_core.utils.import_from_string(\"fractions.Fraction\")", "index": 18, "kind": "value", "result": "<class 'fractions.Fraction'>"}
+{"call": "dj_core.utils.import_from_string(\"json.decoder.JSONDecodeError\")", "index": 19, "kind": "value", "result": "<class 'json.decoder.JSONDecodeError'>"}
+{"call": "dj_core.utils.import_from_string(\"math.nonexistent_name\")", "index": 20, "kind": "raised", "result": "ImportError: Could not import 'math.nonexistent_name'. AttributeError: module 'math' has no attribute 'nonexistent_name'."}
+{"call": "dj_core.utils.import_from_string(\"no_such_module_zz9.x\")", "index": 21, "kind": "raised", "result": "ImportError: Could not import 'no_such_module_zz9.x'. ModuleNotFoundError: No module named 'no_such_module_zz9'."}
+{"call": "dj_core.utils.import_from_string(\"nodots\")", "index": 22, "kind": "raised", "result": "ValueError: not enough values to unpack (expected 2, got 1)"}
+{"call": "dj_core.utils.import_from_string(\"math-pi\")", "index": 23, "kind": "raised", "result": "ValueError: not enough values to unpack (expected 2, got 1)"}
+{"call": "dj_core.utils.import_from_string(\"math.pi-extra\")", "index": 24, "kind": "raised", "result": "ImportError: Could not import 'math.pi_extra'. AttributeError: module 'math' has no attribute 'pi_extra'."}
+{"call": "dj_core.utils.Undefined()", "index": 25, "kind": "value", "result": "<Undefined>"}
+{"call": "dj_core.utils.AttrDict()", "index": 26, "kind": "value", "result": "{}"}

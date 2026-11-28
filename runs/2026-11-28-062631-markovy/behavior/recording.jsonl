@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "markovy"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_word(count=0)", "index": 1, "kind": "value", "result": "[]"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_word(count=4)", "index": 2, "kind": "value", "result": "['Hi.', 'Hi.', 'Hi.', 'Hi.']"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_sentence(count=0)", "index": 3, "kind": "value", "result": "[]"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_sentence(count=3)", "index": 4, "kind": "value", "result": "['Hi.', 'Hi.', 'Hi.']"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_paragraph(count=2, minimum=0, maximum=0)", "index": 5, "kind": "value", "result": "['', '']"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_paragraph(count=1, minimum=1, maximum=1)", "index": 6, "kind": "value", "result": "['Hi.']"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_text(count=1, minimum=1, maximum=1)", "index": 7, "kind": "value", "result": "['Hi.']"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_text(count=0)", "index": 8, "kind": "value", "result": "[]"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_word(count=-1)", "index": 9, "kind": "raised", "result": "ValueError: count must be greater than zero."}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_word(count=\"x\")", "index": 10, "kind": "raised", "result": "TypeError: count must be integer."}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_sentence(count=2.0)", "index": 11, "kind": "raised", "result": "TypeError: count must be integer."}
+{"call": "markovy.MarkovChain([\"Hi!\"]).make_sentence(count=1)", "index": 12, "kind": "value", "result": "['Hi!']"}
+{"call": "markovy.MarkovChain([\"Hi.\", \"Yo?\"]).make_word(count=0)", "index": 13, "kind": "value", "result": "[]"}
+{"call": "markovy.MarkovChain(5)", "index": 14, "kind": "raised", "result": "TypeError: Dataset must be string (as filename) or list (word list)"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_word(count=1)", "index": 15, "kind": "value", "result": "['Hi.']"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_text(count=2, minimum=0, maximum=0)", "index": 16, "kind": "value", "result": "['', '']"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_word(count=2)", "index": 17, "kind": "value", "result": "['Hi.', 'Hi.']"}
+{"call": "markovy.MarkovChain([\"Yo!\"]).make_sentence(count=2)", "index": 18, "kind": "value", "result": "['Yo!', 'Yo!']"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_paragraph(count=1, minimum=2, maximum=2)", "index": 19, "kind": "value", "result": "['Hi. Hi.']"}
+{"call": "markovy.MarkovChain([\"Hi.\"]).make_text(count=1, minimum=2, maximum=2)", "index": 20, "kind": "value", "result": "['Hi. Hi.\\n\\nHi. Hi.']"}

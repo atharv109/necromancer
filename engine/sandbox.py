@@ -66,12 +66,12 @@ sd=$(find /work/src -mindepth 1 -maxdepth 1 -type d | head -n1)
 __TEST_DEPS_INSTALL__
 pip install --user "$sd" > /tmp/pkg-install.log 2>&1 || { echo "===INSTALLFAIL==="; tail -n 40 /tmp/pkg-install.log; exit 32; }
 cd "$sd"
-python -m pytest -q --color=no > /tmp/pt1.log 2>&1
+python -m pytest -q --color=no -rfE > /tmp/pt1.log 2>&1
 py=$?
 if [ "$py" -ne 0 ] && grep -q "import file mismatch" /tmp/pt1.log; then
   # Same test module found twice (source tree + installed package): retry once
   # with importlib import mode. Changes test discovery only, never the tests.
-  python -m pytest -q --color=no --import-mode=importlib
+  python -m pytest -q --color=no -rfE --import-mode=importlib
   py=$?
   echo "===PYTEST_FLAGS===--import-mode=importlib"
 else

@@ -1,0 +1,29 @@
+{"dropped_count": 0, "module_name": "omanyd"}
+{"call": "omanyd.geohash.encode(37.7749, -122.4194)", "index": 1, "kind": "value", "result": "'9q8yyk8ytpxr'"}
+{"call": "omanyd.geohash.encode(37.7749, -122.4194, 5)", "index": 2, "kind": "value", "result": "'9q8yy'"}
+{"call": "omanyd.geohash.encode(0, 0, 1)", "index": 3, "kind": "value", "result": "'7'"}
+{"call": "omanyd.geohash.encode(-90, 180, 12)", "index": 4, "kind": "value", "result": "'pbpbpbpbpbpb'"}
+{"call": "omanyd.geohash.encode(90, -180, 9)", "index": 5, "kind": "value", "result": "'bpbpbpbpb'"}
+{"call": "omanyd.geohash.encode(1.5, 2.5, 0)", "index": 6, "kind": "value", "result": "''"}
+{"call": "omanyd.geohash.encode(48.8566, 2.3522, 7)", "index": 7, "kind": "value", "result": "'u09tvw0'"}
+{"call": "omanyd.geohash.encode(-33.8688, 151.2093, 12)", "index": 8, "kind": "value", "result": "'r3gx2f77bn44'"}
+{"call": "omanyd.geohash.encode(-45.5, 170.25, 3)", "index": 9, "kind": "value", "result": "'pzc'"}
+{"call": "omanyd.geohash.encode(\"a\", \"b\")", "index": 10, "kind": "raised", "result": "TypeError: '>' not supported between instances of 'str' and 'float'"}
+{"call": "omanyd.geohash.encode(None, None)", "index": 11, "kind": "raised", "result": "TypeError: '>' not supported between instances of 'NoneType' and 'float'"}
+{"call": "omanyd.geohash.decode(\"ezs42\")", "index": 12, "kind": "value", "result": "('42.6', '-5.6')"}
+{"call": "omanyd.geohash.decode(\"u4pruydqqvj\")", "index": 13, "kind": "value", "result": "('57.64911', '10.40744')"}
+{"call": "omanyd.geohash.decode(\"9q8yy\")", "index": 14, "kind": "value", "result": "('37.8', '-122.4')"}
+{"call": "omanyd.geohash.decode(\"bc01fg\")", "index": 15, "kind": "value", "result": "('50.95', '-146.1')"}
+{"call": "omanyd.geohash.decode(\"\")", "index": 16, "kind": "value", "result": "('0', '0')"}
+{"call": "omanyd.geohash.decode(\"zzzzzzzzzzzz\")", "index": 17, "kind": "value", "result": "('90.', '180.')"}
+{"call": "omanyd.geohash.decode_exactly(\"ezs42\")", "index": 18, "kind": "value", "result": "(42.60498046875, -5.60302734375, 0.02197265625, 0.02197265625)"}
+{"call": "omanyd.geohash.decode_exactly(\"s0000000\")", "index": 19, "kind": "value", "result": "(8.58306884765625e-05, 0.000171661376953125, 8.58306884765625e-05, 0.000171661376953125)"}
+{"call": "omanyd.geohash.decode_exactly(\"\")", "index": 20, "kind": "value", "result": "(0.0, 0.0, 90.0, 180.0)"}
+{"call": "omanyd.geohash.decode_exactly(12345)", "index": 21, "kind": "raised", "result": "TypeError: 'int' object is not iterable"}
+{"call": "omanyd.geohash.adjacent(\"ezs42\", \"n\")", "index": 22, "kind": "raised", "result": "TypeError: list indices must be integers or slices, not type"}
+{"call": "omanyd.geohash.adjacent(\"\", \"e\")", "index": 23, "kind": "value", "result": "None"}
+{"call": "omanyd.geohash.adjacent(\"9q8yy\", \"x\")", "index": 24, "kind": "raised", "result": "KeyError: 'x'"}
+{"call": "omanyd.geohash.neighbors(\"ezs42\")", "index": 25, "kind": "raised", "result": "TypeError: list indices must be integers or slices, not type"}
+{"call": "omanyd.geohash.neighbors(\"\")", "index": 26, "kind": "raised", "result": "TypeError: object of type 'NoneType' has no len()"}
+{"call": "omanyd.SpatialIndex(None, \"idx\")", "index": 27, "kind": "raised", "result": "AttributeError: 'NoneType' object has no attribute 'global_secondary_indexes'"}
+{"call": "omanyd.SpatialIndex(1, \"idx\")", "index": 28, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'global_secondary_indexes'"}

@@ -1,0 +1,1 @@
+All public classes (Job, Build, Node, Plugin, Queue, Core, Config, Credentials, Executor) call a Jenkins server, run subprocesses, or read and write files under HOME.

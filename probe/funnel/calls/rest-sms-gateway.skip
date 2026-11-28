@@ -1,0 +1,1 @@
+Every public method performs an HTTP request to a phone gateway (or sleeps in bulk_sms), and the constructors return objects with no value result.

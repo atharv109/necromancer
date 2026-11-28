@@ -1,0 +1,1 @@
+Only API is the Openwebinar class with no public methods (__str__ is a dunder), and it imports string_utils, an external package; instances repr with a memory address, so no stable return values.

@@ -1,0 +1,1 @@
+Checker rejects module 'airflow': the source tree has no top-level airflow/__init__.py (namespace package), and editing source is forbidden; the only pure helpers are under airflow.providers.qubole.hooks.qubole_check.

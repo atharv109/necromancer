@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "tomacco"}
+{"call": "tomacco.modules.state.TomatoState(0).get_time()", "index": 1, "kind": "value", "result": "0"}
+{"call": "tomacco.modules.state.TomatoState(25).get_time()", "index": 2, "kind": "value", "result": "25"}
+{"call": "tomacco.modules.state.TomatoState(-1.5).get_time()", "index": 3, "kind": "value", "result": "-1.5"}
+{"call": "tomacco.modules.state.TomatoState(1e9).get_time()", "index": 4, "kind": "value", "result": "1000000000.0"}
+{"call": "tomacco.modules.state.TomatoState(\"10:00\").get_time()", "index": 5, "kind": "value", "result": "'10:00'"}
+{"call": "tomacco.modules.state.TomatoState([1, 2]).get_time()", "index": 6, "kind": "value", "result": "[1, 2]"}
+{"call": "tomacco.modules.state.TomatoState(None).get_time()", "index": 7, "kind": "value", "result": "None"}
+{"call": "tomacco.modules.state.ShortState(3).get_time()", "index": 8, "kind": "value", "result": "3"}
+{"call": "tomacco.modules.state.ShortState(0.5).get_time()", "index": 9, "kind": "value", "result": "0.5"}
+{"call": "tomacco.modules.state.ShortState(\"é\").get_time()", "index": 10, "kind": "value", "result": "'é'"}
+{"call": "tomacco.modules.state.LongState(5).get_time()", "index": 11, "kind": "value", "result": "5"}
+{"call": "tomacco.modules.state.LongState(-7).get_time()", "index": 12, "kind": "value", "result": "-7"}
+{"call": "tomacco.modules.state.LongState({\"k\": True}).get_time()", "index": 13, "kind": "value", "result": "{'k': True}"}
+{"call": "tomacco.modules.state.LogicFMS().remining_time(None, 10)", "index": 14, "kind": "value", "result": "None"}
+{"call": "tomacco.modules.state.LogicFMS().remining_time(\"tick\", 2.5)", "index": 15, "kind": "value", "result": "None"}
+{"call": "tomacco.modules.state.LogicFMS().remining_time(0, -4)", "index": 16, "kind": "value", "result": "None"}
+{"call": "tomacco.modules.state.LogicFMS().next_state(\"start\", 0)", "index": 17, "kind": "value", "result": "None"}
+{"call": "tomacco.modules.state.LogicFMS().next_state(None, 12)", "index": 18, "kind": "value", "result": "None"}
+{"call": "tomacco.modules.state.LogicFMS().next_state(\"short\", 1.25)", "index": 19, "kind": "value", "result": "None"}
+{"call": "tomacco.modules.state.LogicFMS().set_state(None)", "index": 20, "kind": "value", "result": "None"}
+{"call": "tomacco.modules.state.LogicFMS().set_state(\"idle\")", "index": 21, "kind": "value", "result": "None"}
+{"call": "tomacco.modules.state.LogicFMS().set_state(False)", "index": 22, "kind": "value", "result": "None"}

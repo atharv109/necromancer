@@ -1,0 +1,1 @@
+All real API is async aiohttp network calls and URL/file reads; __init__ only defines the version string.

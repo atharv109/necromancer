@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "mlcrate"}
+{"call": "mlcrate.time.format_duration(0)", "index": 1, "kind": "value", "result": "'<1s'"}
+{"call": "mlcrate.time.format_duration(0.5)", "index": 2, "kind": "value", "result": "'<1s'"}
+{"call": "mlcrate.time.format_duration(59)", "index": 3, "kind": "value", "result": "'59s'"}
+{"call": "mlcrate.time.format_duration(60)", "index": 4, "kind": "value", "result": "'1m00s'"}
+{"call": "mlcrate.time.format_duration(3825.21)", "index": 5, "kind": "value", "result": "'1h03m45s'"}
+{"call": "mlcrate.time.format_duration(3825.21, max_fields=2)", "index": 6, "kind": "value", "result": "'1h03m'"}
+{"call": "mlcrate.time.format_duration(3825.21, max_fields=1)", "index": 7, "kind": "value", "result": "'1h'"}
+{"call": "mlcrate.time.format_duration(259205, max_fields=4)", "index": 8, "kind": "value", "result": "'3d00h00m05s'"}
+{"call": "mlcrate.time.format_duration(1000000000.0)", "index": 9, "kind": "value", "result": "'11574d01h46m'"}
+{"call": "mlcrate.time.format_duration(1e12)", "index": 10, "kind": "value", "result": "'11574074d01h46m'"}
+{"call": "mlcrate.time.format_duration(-5)", "index": 11, "kind": "value", "result": "'23h59m55s'"}
+{"call": "mlcrate.time.format_duration(-3825.5, 2)", "index": 12, "kind": "value", "result": "'22h56m'"}
+{"call": "mlcrate.time.format_duration(\"12\")", "index": 13, "kind": "value", "result": "'12s'"}
+{"call": "mlcrate.time.format_duration(\"12.5\", max_fields=2)", "index": 14, "kind": "value", "result": "'12s'"}
+{"call": "mlcrate.time.format_duration(\"abc\")", "index": 15, "kind": "raised", "result": "ValueError: could not convert string to float: 'abc'"}
+{"call": "mlcrate.time.format_duration(None)", "index": 16, "kind": "raised", "result": "TypeError: float() argument must be a string or a number, not 'NoneType'"}
+{"call": "mlcrate.time.format_duration(True)", "index": 17, "kind": "value", "result": "'1s'"}
+{"call": "mlcrate.time.format_duration(7200, max_fields=0)", "index": 18, "kind": "value", "result": "'<1s'"}
+{"call": "mlcrate.time.format_duration(3600.0, max_fields=3)", "index": 19, "kind": "value", "result": "'1h00m00s'"}
+{"call": "mlcrate.time.format_duration(90061, max_fields=3)", "index": 20, "kind": "value", "result": "'1d01h01m'"}
+{"call": "mlcrate.time.format_duration(0.999)", "index": 21, "kind": "value", "result": "'<1s'"}

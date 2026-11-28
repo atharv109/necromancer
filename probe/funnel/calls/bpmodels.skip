@@ -1,0 +1,1 @@
+get_* builders return BrainPy model objects with no stable repr and need brainpy plus np.float_, so results cannot be compared across Python versions.

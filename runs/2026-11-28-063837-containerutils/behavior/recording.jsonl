@@ -1,0 +1,29 @@
+{"dropped_count": 0, "module_name": "ContainerUtils"}
+{"call": "ContainerUtils.convert_container_character(\"A\")", "index": 1, "kind": "value", "result": "10"}
+{"call": "ContainerUtils.convert_container_character(\"a\")", "index": 2, "kind": "value", "result": "10"}
+{"call": "ContainerUtils.convert_container_character(\"K\")", "index": 3, "kind": "value", "result": "21"}
+{"call": "ContainerUtils.convert_container_character(\"L\")", "index": 4, "kind": "value", "result": "23"}
+{"call": "ContainerUtils.convert_container_character(\"Z\")", "index": 5, "kind": "value", "result": "38"}
+{"call": "ContainerUtils.convert_container_character(\"z\")", "index": 6, "kind": "value", "result": "38"}
+{"call": "ContainerUtils.convert_container_character(\"5\")", "index": 7, "kind": "value", "result": "5"}
+{"call": "ContainerUtils.convert_container_character(\"#\")", "index": 8, "kind": "value", "result": "-1"}
+{"call": "ContainerUtils.convert_container_character(\"\")", "index": 9, "kind": "value", "result": "-1"}
+{"call": "ContainerUtils.convert_container_character(\"é\")", "index": 10, "kind": "value", "result": "-1"}
+{"call": "ContainerUtils.convert_container_character(7)", "index": 11, "kind": "raised", "result": "TypeError: '>=' not supported between instances of 'int' and 'str'"}
+{"call": "ContainerUtils.convert_container_number(\"CSQU3054383\")", "index": 12, "kind": "value", "result": "[13, 30, 28, 32, 3, 0, 5, 4, 3, 8, 3]"}
+{"call": "ContainerUtils.convert_container_number(\"\")", "index": 13, "kind": "value", "result": "[]"}
+{"call": "ContainerUtils.convert_container_number(\"ABCDEFGHIJKLMNOP\")", "index": 14, "kind": "value", "result": "[10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]"}
+{"call": "ContainerUtils.convert_container_number(\"CSQU305438A\")", "index": 15, "kind": "value", "result": "[13, 30, 28, 32, 3, 0, 5, 4, 3, 8, 10]"}
+{"call": "ContainerUtils.cal_container_check_mark(\"CSQU3054383\")", "index": 16, "kind": "value", "result": "3"}
+{"call": "ContainerUtils.cal_container_check_mark(\"CSQU305438\")", "index": 17, "kind": "value", "result": "-1"}
+{"call": "ContainerUtils.cal_container_check_mark(\"csqu3054383\")", "index": 18, "kind": "value", "result": "3"}
+{"call": "ContainerUtils.cal_container_check_mark(\"ABCD1234567\")", "index": 19, "kind": "value", "result": "0"}
+{"call": "ContainerUtils.cal_container_check_mark(\"\")", "index": 20, "kind": "value", "result": "-1"}
+{"call": "ContainerUtils.verify_container_number(\"CSQU3054383\")", "index": 21, "kind": "value", "result": "True"}
+{"call": "ContainerUtils.verify_container_number(\"CSQU3054384\")", "index": 22, "kind": "value", "result": "False"}
+{"call": "ContainerUtils.verify_container_number(\"\")", "index": 23, "kind": "value", "result": "False"}
+{"call": "ContainerUtils.delect_container_number(\"CSQU3054383\", 4)", "index": 24, "kind": "value", "result": "['CSQU3054383']"}
+{"call": "ContainerUtils.delect_container_number(\"CSQU3054383\", 10)", "index": 25, "kind": "value", "result": "['CSQU3054383']"}
+{"call": "ContainerUtils.delect_container_number(\"CSQU3054383\", 3)", "index": 26, "kind": "value", "result": "None"}
+{"call": "ContainerUtils.delect_container_number(\"CSQU3054383\", 11)", "index": 27, "kind": "value", "result": "[]"}
+{"call": "ContainerUtils.delect_container_number(\"ABCU1234567\", 5)", "index": 28, "kind": "value", "result": "['ABCU1634567']"}

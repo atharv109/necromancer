@@ -1,0 +1,1 @@
+Skipped: the only pure public name is the FileFormat enum; the rest is Windows registry or known_hosts I/O, and HostKeyEntry needs paramiko and cryptography and returns address-repr instances.

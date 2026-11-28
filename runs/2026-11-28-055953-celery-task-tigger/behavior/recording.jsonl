@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "celery_tasktigger"}
+{"call": "celery_tasktigger.check_argument(max_times=1)", "index": 1, "kind": "value", "result": "{'countdown': 1, 'max_times': 1}"}
+{"call": "celery_tasktigger.check_argument(max_times=0)", "index": 2, "kind": "raised", "result": "TimesValuesError: params of tigger_task: max_times, isn't exist "}
+{"call": "celery_tasktigger.check_argument(max_times=-5)", "index": 3, "kind": "value", "result": "{'countdown': 1, 'max_times': -5}"}
+{"call": "celery_tasktigger.check_argument(max_times=100000)", "index": 4, "kind": "value", "result": "{'countdown': 1, 'max_times': 100000}"}
+{"call": "celery_tasktigger.check_argument(max_times=\"forever\")", "index": 5, "kind": "value", "result": "{'countdown': 1, 'max_times': 77777}"}
+{"call": "celery_tasktigger.check_argument(max_times=\"FOREVER\")", "index": 6, "kind": "raised", "result": "TypeError: max_times must int type"}
+{"call": "celery_tasktigger.check_argument(max_times=\"3\")", "index": 7, "kind": "raised", "result": "TypeError: max_times must int type"}
+{"call": "celery_tasktigger.check_argument(max_times=2.5)", "index": 8, "kind": "raised", "result": "TypeError: max_times must int type"}
+{"call": "celery_tasktigger.check_argument(max_times=None)", "index": 9, "kind": "raised", "result": "TimesValuesError: params of tigger_task: max_times, isn't exist "}
+{"call": "celery_tasktigger.check_argument(max_times=True)", "index": 10, "kind": "value", "result": "{'countdown': 1, 'max_times': True}"}
+{"call": "celery_tasktigger.check_argument(max_times=[1, 2])", "index": 11, "kind": "raised", "result": "TypeError: max_times must int type"}
+{"call": "celery_tasktigger.check_argument(max_times=3, countdown=10)", "index": 12, "kind": "value", "result": "{'countdown': 10, 'max_times': 3}"}
+{"call": "celery_tasktigger.check_argument(max_times=3, countdown=0)", "index": 13, "kind": "value", "result": "{'countdown': 0, 'max_times': 3}"}
+{"call": "celery_tasktigger.check_argument(max_times=3, countdown=None)", "index": 14, "kind": "value", "result": "{'countdown': None, 'max_times': 3}"}
+{"call": "celery_tasktigger.check_argument(max_times=3, countdown=\"soon\")", "index": 15, "kind": "value", "result": "{'countdown': 'soon', 'max_times': 3}"}
+{"call": "celery_tasktigger.check_argument(max_times=\"forever\", countdown=2.5)", "index": 16, "kind": "value", "result": "{'countdown': 2.5, 'max_times': 77777}"}
+{"call": "celery_tasktigger.check_argument(countdown=5)", "index": 17, "kind": "raised", "result": "TimesValuesError: params of tigger_task: max_times, isn't exist "}
+{"call": "celery_tasktigger.check_argument()", "index": 18, "kind": "raised", "result": "TimesValuesError: params of tigger_task: max_times, isn't exist "}
+{"call": "celery_tasktigger.check_argument(max_times=7, countdown=-1)", "index": 19, "kind": "value", "result": "{'countdown': -1, 'max_times': 7}"}
+{"call": "celery_tasktigger.check_argument(max_times=\"ünï\")", "index": 20, "kind": "raised", "result": "TypeError: max_times must int type"}
+{"call": "celery_tasktigger.check_argument(max_times=12, countdown=60, extra=\"ignored\")", "index": 21, "kind": "value", "result": "{'countdown': 60, 'max_times': 12}"}

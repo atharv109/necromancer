@@ -1,0 +1,1 @@
+Every public method (get_items, purchase_item, login, load_lists, ...) makes HTTP requests to api.getbring.com; no pure public helper exists.

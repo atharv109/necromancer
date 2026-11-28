@@ -1,0 +1,1 @@
+Public API needs aiohttp at import; responses return aiohttp Response objects, dispatch is async, and produce_routes/register_routes need a subclass with connected_routes.

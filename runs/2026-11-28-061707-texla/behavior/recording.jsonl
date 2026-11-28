@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "texla"}
+{"call": "texla.Parser.Utilities.CommandParser.get_parenthesis(\"[a]{b}(c)tail\")", "index": 1, "kind": "value", "result": "[('[', 'a', ']'), ('{', 'b', '}'), ('(', 'c', ')'), ('out', 'tail', '')]"}
+{"call": "texla.Parser.Utilities.CommandParser.get_parenthesis(\"plain text\")", "index": 2, "kind": "value", "result": "[('out', 'plain text', '')]"}
+{"call": "texla.Parser.Utilities.CommandParser.get_parenthesis(\"\")", "index": 3, "kind": "value", "result": "[('out', '', '')]"}
+{"call": "texla.Parser.Utilities.CommandParser.get_parenthesis(\"{nested {deep} x}rest\")", "index": 4, "kind": "value", "result": "[('{', 'nested {deep} x', '}'), ('out', 'rest', '')]"}
+{"call": "texla.Parser.Utilities.CommandParser.get_parenthesis(\"[unclosed\")", "index": 5, "kind": "value", "result": "[('out', '', '')]"}
+{"call": "texla.Parser.Utilities.CommandParser.get_parenthesis(\"(été)[ü]\")", "index": 6, "kind": "value", "result": "[('(', 'été', ')'), ('[', 'ü', ']'), ('out', '', '')]"}
+{"call": "texla.Parser.Utilities.CommandParser.get_command_options(\"[opt]{arg} tail\")", "index": 7, "kind": "value", "result": "('[opt]{arg}', ' tail', 10)"}
+{"call": "texla.Parser.Utilities.CommandParser.get_command_options(\"no options here\")", "index": 8, "kind": "value", "result": "('', 'no options here', 0)"}
+{"call": "texla.Parser.Utilities.CommandParser.get_command_options(\"\")", "index": 9, "kind": "value", "result": "('', '', 0)"}
+{"call": "texla.Parser.Utilities.CommandParser.get_command_greedy(\"\\\\emph[x]{hi}rest\")", "index": 10, "kind": "value", "result": "('emph', '\\\\emph[x]{hi}', 'rest', 12)"}
+{"call": "texla.Parser.Utilities.CommandParser.get_command_greedy(\"\\\\section{Intro}\")", "index": 11, "kind": "value", "result": "('section', '\\\\section{Intro}', '', 15)"}
+{"call": "texla.Parser.Utilities.CommandParser.get_command_greedy(\"no command here\")", "index": 12, "kind": "value", "result": "('no command here', '', '', 15)"}
+{"call": "texla.Parser.Utilities.CommandParser.get_command_greedy(\"\")", "index": 13, "kind": "value", "result": "('', '', '', 0)"}
+{"call": "texla.Parser.Utilities.CommandParser.parse_options(\"[x]{y}\", [(\"first\", \"[\", \"]\"), (\"second\", \"{\", \"}\")])", "index": 14, "kind": "value", "result": "({'first': 'x', 'second': 'y'}, '')"}
+{"call": "texla.Parser.Utilities.CommandParser.parse_options(\"{only}\", [(\"arg\", \"{\", \"}\")])", "index": 15, "kind": "value", "result": "({'arg': 'only'}, '')"}
+{"call": "texla.Parser.Utilities.CommandParser.parse_options(\"plain\", [(\"arg\", \"{\", \"}\")])", "index": 16, "kind": "value", "result": "({'arg': None}, 'plain')"}
+{"call": "texla.Parser.Utilities.EnvironmentParser.get_environment(\"\\\\begin{itemize} a \\\\end{itemize} z\", \"itemize\")", "index": 17, "kind": "value", "result": "(0, 31, ' a ')"}
+{"call": "texla.Parser.Utilities.EnvironmentParser.get_environment(\"\\\\begin{a}\\\\begin{a}x\\\\end{a}\\\\end{a}\", \"a\")", "index": 18, "kind": "value", "result": "(0, 33, '\\\\begin{a}x\\\\end{a}')"}
+{"call": "texla.Parser.Utilities.EnvironmentParser.get_environment(\"nothing to see\", \"x\")", "index": 19, "kind": "value", "result": "None"}
+{"call": "texla.Parser.Utilities.EnvironmentParser.get_environment_content(\"\\\\begin{x}body\\\\end{x}\", \"x\")", "index": 20, "kind": "value", "result": "'body'"}
+{"call": "texla.Parser.Utilities.EnvironmentParser.get_environment_content(\"\\\\begin{x}\\\\begin{x}in\\\\end{x}out\\\\end{x}\", \"x\")", "index": 21, "kind": "value", "result": "'\\\\begin{x}in\\\\end{x}out'"}
+{"call": "texla.Parser.Utilities.EnvironmentParser.get_environment_content(\"no env\", \"x\")", "index": 22, "kind": "value", "result": "None"}
+{"call": "texla.Parser.Utilities.MacroParser.Macro.parse_macro(\"\\\\newcommand{\\\\hi}[1]{Hello #1}\")", "index": 23, "kind": "value", "result": "<texla.Parser.Utilities.MacroParser.Macro object at 0xADDR>"}
+{"call": "texla.Parser.Utilities.MacroParser.Macro.parse_macro(\"plain text\")", "index": 24, "kind": "value", "result": "<texla.Parser.Utilities.MacroParser.Macro object at 0xADDR>"}

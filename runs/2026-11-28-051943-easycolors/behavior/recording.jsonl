@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "easycolors"}
+{"call": "easycolors.transform((0, 0, 0), 0)", "index": 1, "kind": "value", "result": "(0, 0, 0)"}
+{"call": "easycolors.transform((255, 255, 255), -300)", "index": 2, "kind": "value", "result": "(0, 0, 0)"}
+{"call": "easycolors.transform((10, 20, 30), 5)", "index": 3, "kind": "value", "result": "(15, 25, 35)"}
+{"call": "easycolors.transform((10, 20, 30), -15)", "index": 4, "kind": "value", "result": "(0, 5, 15)"}
+{"call": "easycolors.transform((100, 150, 200), 300)", "index": 5, "kind": "value", "result": "(225, 225, 225)"}
+{"call": "easycolors.transform((1, 2, 3), (4, 5, 6))", "index": 6, "kind": "value", "result": "(5, 7, 9)"}
+{"call": "easycolors.transform((200, 100, 50), (-250, 30, -60))", "index": 7, "kind": "value", "result": "(0, 130, 0)"}
+{"call": "easycolors.transform((225, 225, 225), (1, 1, 1))", "index": 8, "kind": "value", "result": "(225, 225, 225)"}
+{"call": "easycolors.transform((-5, 300, 17), 1)", "index": 9, "kind": "value", "result": "(0, 225, 18)"}
+{"call": "easycolors.transform((1.5, 2.5, 3.5), 2)", "index": 10, "kind": "value", "result": "(3.5, 4.5, 5.5)"}
+{"call": "easycolors.transform((1, 2, 3), 2.5)", "index": 11, "kind": "raised", "result": "ValueError: second argument must be a 3-value tuple or an int"}
+{"call": "easycolors.transform((1, 2, 3), (1, 2))", "index": 12, "kind": "raised", "result": "ValueError: second argument must be a 3-value tuple or an int"}
+{"call": "easycolors.transform((1, 2), 3)", "index": 13, "kind": "raised", "result": "ValueError: first argument must be an 3-value tuple"}
+{"call": "easycolors.transform([1, 2, 3], 5)", "index": 14, "kind": "raised", "result": "ValueError: first argument must be an 3-value tuple"}
+{"call": "easycolors.transform(\"red\", 1)", "index": 15, "kind": "raised", "result": "ValueError: first argument must be an 3-value tuple"}
+{"call": "easycolors.transform(None, 4)", "index": 16, "kind": "raised", "result": "ValueError: first argument must be an 3-value tuple"}
+{"call": "easycolors.transform((1, 2, 3), \"x\")", "index": 17, "kind": "raised", "result": "ValueError: second argument must be a 3-value tuple or an int"}
+{"call": "easycolors.transform((7, 8, 9), 0)", "index": 18, "kind": "value", "result": "(7, 8, 9)"}
+{"call": "easycolors.transform((0, 128, 255), -128)", "index": 19, "kind": "value", "result": "(0, 0, 127)"}
+{"call": "easycolors.transform((12345, 0, 0), 10)", "index": 20, "kind": "value", "result": "(225, 10, 10)"}
+{"call": "easycolors.transform((255, 0, 0), (0, 255, 0))", "index": 21, "kind": "value", "result": "(225, 225, 0)"}
+{"call": "easycolors.transform((0, 0, 128), (0, 0, 97))", "index": 22, "kind": "value", "result": "(0, 0, 225)"}
+{"call": "easycolors.transform((60, 60, 60), -60)", "index": 23, "kind": "value", "result": "(0, 0, 0)"}
+{"call": "easycolors.transform((225, 20, 147), (-225, -20, -147))", "index": 24, "kind": "value", "result": "(0, 0, 0)"}

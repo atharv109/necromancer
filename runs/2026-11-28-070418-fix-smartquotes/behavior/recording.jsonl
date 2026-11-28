@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "fix_smartquotes"}
+{"call": "fix_smartquotes.codepoints2chars([\"0022\", \"2018\", \"201C\"])", "index": 1, "kind": "value", "result": "['\"', '‘', '“']"}
+{"call": "fix_smartquotes.codepoints2chars([])", "index": 2, "kind": "value", "result": "[]"}
+{"call": "fix_smartquotes.codepoints2chars([\"1F676\"])", "index": 3, "kind": "value", "result": "['🙶']"}
+{"call": "fix_smartquotes.codepoints2chars([\"41\", \"e9\", \"FF02\"])", "index": 4, "kind": "value", "result": "['A', 'é', '＂']"}
+{"call": "fix_smartquotes.codepoints2chars([\"0027\", \"2019\"])", "index": 5, "kind": "value", "result": "[\"'\", '’']"}
+{"call": "fix_smartquotes.codepoints2chars([\"zz\"])", "index": 6, "kind": "raised", "result": "ValueError: invalid literal for int() with base 16: 'zz'"}
+{"call": "fix_smartquotes.codepoints2chars([1, 2])", "index": 7, "kind": "raised", "result": "TypeError: int() can't convert non-string with explicit base"}
+{"call": "fix_smartquotes.codepoints2regex([\"0022\", \"2018\"])", "index": 8, "kind": "value", "result": "re.compile('(\"|‘)')"}
+{"call": "fix_smartquotes.codepoints2regex([\"201C\"])", "index": 9, "kind": "value", "result": "re.compile('(“)')"}
+{"call": "fix_smartquotes.codepoints2regex([])", "index": 10, "kind": "value", "result": "re.compile('()')"}
+{"call": "fix_smartquotes.codepoints2regex([\"0027\", \"FF07\"])", "index": 11, "kind": "value", "result": "re.compile(\"('|＇)\")"}
+{"call": "fix_smartquotes.codepoints2regex([\"xyz\"])", "index": 12, "kind": "raised", "result": "ValueError: invalid literal for int() with base 16: 'xyz'"}
+{"call": "fix_smartquotes.DiffRecorder().hasdiff(\"a.txt\")", "index": 13, "kind": "value", "result": "False"}
+{"call": "fix_smartquotes.DiffRecorder().hasdiff(\"\")", "index": 14, "kind": "value", "result": "False"}
+{"call": "fix_smartquotes.DiffRecorder().hasdiff(None)", "index": 15, "kind": "value", "result": "False"}
+{"call": "fix_smartquotes.DiffRecorder().add(\"a.txt\", \"x\", \"y\", 1)", "index": 16, "kind": "value", "result": "None"}
+{"call": "fix_smartquotes.DiffRecorder().items()", "index": 17, "kind": "value", "result": "odict_items([])"}
+{"call": "fix_smartquotes.DiffRecorder().changed_filenames()", "index": 18, "kind": "raised", "result": "AttributeError: 'DiffRecorder' object has no attribute 'by_name'"}
+{"call": "fix_smartquotes.DiffRecorder().add(\"b.md\", \"“hi”\", \"\\\"hi\\\"\", 12)", "index": 19, "kind": "value", "result": "None"}
+{"call": "fix_smartquotes.DiffRecorder().hasdiff(\"b.md\")", "index": 20, "kind": "value", "result": "False"}
+{"call": "fix_smartquotes.codepoints2chars([\"0022\"], \"extra\")", "index": 21, "kind": "raised", "result": "TypeError: codepoints2chars() takes 1 positional argument but 2 were given"}

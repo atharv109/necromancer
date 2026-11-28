@@ -1,0 +1,1 @@
+PyBox persists to a pickle file at the given path and starts a background writer thread that loops forever; its only public API is file- and thread-bound.

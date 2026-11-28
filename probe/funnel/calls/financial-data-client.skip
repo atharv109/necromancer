@@ -1,0 +1,1 @@
+FinData's logic needs live binance/kucoin clients or pandas frames built from exchange data; the only stateless call (fromAccountParams) returns None for unknown names.

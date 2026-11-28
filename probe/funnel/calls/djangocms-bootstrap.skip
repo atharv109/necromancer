@@ -1,0 +1,1 @@
+The templatetags module imports django and django-cms at load time, and its helpers take CMS menu node objects; __init__ only sets a version string.

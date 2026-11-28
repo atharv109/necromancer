@@ -1,0 +1,1 @@
+competest: only parsers.py is pure, and it takes open file objects (.read()); the rest runs compilers and programs via subprocess. Literals cannot supply a file object, so no call returns a value.

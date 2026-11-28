@@ -1,0 +1,84 @@
+--- a/jsonschema_serialize_fork/tests/test_jsonschema_test_suite.py
++++ b/jsonschema_serialize_fork/tests/test_jsonschema_test_suite.py
+@@ -65,7 +65,7 @@
+             if name in SKIP_SERIALIZE_TESTS:
+                 return
+             result = serialize(data, schema, cls=self.validator_class, **kwargs)
+-            self.assertEquals(data, result)
++            self.assertEqual(data, result)
+     else:
+         def test_case(self):
+             kwargs = getattr(self, "validator_kwargs", {})
+--- a/jsonschema_serialize_fork/tests/test_serializers.py
++++ b/jsonschema_serialize_fork/tests/test_serializers.py
+@@ -14,38 +14,38 @@
+     def test_it_serializes_default_properties(self):
+         schema = {"properties": {"foo": {"default": "bar"}}}
+         result, errors = self.validator_class(schema, serialize=True).serialize({})
+-        self.assertEquals(result, {"foo": "bar"})
+-        self.assertEquals(errors, [])
++        self.assertEqual(result, {"foo": "bar"})
++        self.assertEqual(errors, [])
+ 
+     def test_it_serializes_default_properties_in_items(self):
+         schema = {"items": {"properties": {"foo": {"default": "bar"}}}}
+         result, errors = self.validator_class(schema, serialize=True).serialize([{}])
+-        self.assertEquals(result, [{"foo": "bar"}])
+-        self.assertEquals(errors, [])
++        self.assertEqual(result, [{"foo": "bar"}])
++        self.assertEqual(errors, [])
+ 
+     def test_it_serializes_server_default_properties(self):
+         schema = {"properties": {"foo": {"serverDefault": "test"}}}
+         result, errors = self.validator_class(
+             schema, serialize=True, server_defaults={'test': make_default},
+             ).serialize({})
+-        self.assertEquals(result, {"foo": "bar"})
+-        self.assertEquals(errors, [])
++        self.assertEqual(result, {"foo": "bar"})
++        self.assertEqual(errors, [])
+ 
+     def test_it_ignores_server_default_returning_no_default(self):
+         schema = {"properties": {"foo": {"serverDefault": "test"}, "skip": {}}}
+         result, errors = self.validator_class(
+             schema, serialize=True, server_defaults={'test': make_default},
+             ).serialize({'skip': True})
+-        self.assertEquals(result, {"skip": True})
+-        self.assertEquals(errors, [])
++        self.assertEqual(result, {"skip": True})
++        self.assertEqual(errors, [])
+ 
+     def test_it_serializes_server_default_properties_in_items(self):
+         schema = {"items": {"properties": {"foo": {"serverDefault": "test"}}}}
+         result, errors = self.validator_class(
+             schema, serialize=True, server_defaults={'test': make_default},
+             ).serialize([{}])
+-        self.assertEquals(result, [{"foo": "bar"}])
+-        self.assertEquals(errors, [])
++        self.assertEqual(result, [{"foo": "bar"}])
++        self.assertEqual(errors, [])
+ 
+     def test_it_serializes_properties_in_order(self):
+         schema = {"properties": OrderedDict([("foo", {}), ("bar", {})])}
+@@ -55,8 +55,8 @@
+         value = OrderedDict([("bar", 1), ("foo", 2)])
+         result, errors = validator.serialize(value)
+         self.assertIsInstance(result, OrderedDict)
+-        self.assertEquals(list(result), ["foo", "bar"])
+-        self.assertEquals(errors, [])
++        self.assertEqual(list(result), ["foo", "bar"])
++        self.assertEqual(errors, [])
+ 
+     def test_it_serializes_properties_in_order_with_dict(self):
+         schema = {"properties": OrderedDict([("foo", {}), ("bar", {})])}
+@@ -66,8 +66,8 @@
+         value = dict([("bar", 1), ("foo", 2)])
+         result, errors = validator.serialize(value)
+         self.assertIsInstance(result, OrderedDict)
+-        self.assertEquals(list(result), ["foo", "bar"])
+-        self.assertEquals(errors, [])
++        self.assertEqual(list(result), ["foo", "bar"])
++        self.assertEqual(errors, [])
+ 
+ 
+ class SerializeDraft4(SerializeMixin, unittest.TestCase):

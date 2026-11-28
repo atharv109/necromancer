@@ -1,0 +1,44 @@
+{"dropped_count": 0, "module_name": "pythonpacakage"}
+{"call": "pythonpacakage.program.add(1, 2)", "index": 1, "kind": "value", "result": "3"}
+{"call": "pythonpacakage.program.add(-7, 7)", "index": 2, "kind": "value", "result": "0"}
+{"call": "pythonpacakage.program.add(2.5, 0.25)", "index": 3, "kind": "value", "result": "2.75"}
+{"call": "pythonpacakage.program.add(\"ab\", \"cd\")", "index": 4, "kind": "value", "result": "'abcd'"}
+{"call": "pythonpacakage.program.add(\"\", \"\")", "index": 5, "kind": "value", "result": "''"}
+{"call": "pythonpacakage.program.add(\"héllo \", \"wörld\")", "index": 6, "kind": "value", "result": "'héllo wörld'"}
+{"call": "pythonpacakage.program.add([1, 2], [3])", "index": 7, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "pythonpacakage.program.add((1,), (2,))", "index": 8, "kind": "value", "result": "(1, 2)"}
+{"call": "pythonpacakage.program.add(None, 1)", "index": 9, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"}
+{"call": "pythonpacakage.program.add(True, 3)", "index": 10, "kind": "value", "result": "4"}
+{"call": "pythonpacakage.program.add(1000000, 1)", "index": 11, "kind": "value", "result": "1000001"}
+{"call": "pythonpacakage.program.add(0, 0)", "index": 12, "kind": "value", "result": "0"}
+{"call": "pythonpacakage.program.centuryFromYear(1900)", "index": 13, "kind": "value", "result": "19.0"}
+{"call": "pythonpacakage.program.centuryFromYear(1901)", "index": 14, "kind": "value", "result": "20"}
+{"call": "pythonpacakage.program.centuryFromYear(2000)", "index": 15, "kind": "value", "result": "20.0"}
+{"call": "pythonpacakage.program.centuryFromYear(2024)", "index": 16, "kind": "value", "result": "21"}
+{"call": "pythonpacakage.program.centuryFromYear(99)", "index": 17, "kind": "value", "result": "1"}
+{"call": "pythonpacakage.program.centuryFromYear(0)", "index": 18, "kind": "value", "result": "0.0"}
+{"call": "pythonpacakage.program.centuryFromYear(-100)", "index": 19, "kind": "value", "result": "-1.0"}
+{"call": "pythonpacakage.program.centuryFromYear(1999.5)", "index": 20, "kind": "value", "result": "20"}
+{"call": "pythonpacakage.program.centuryFromYear(\"1999\")", "index": 21, "kind": "raised", "result": "TypeError: unsupported operand type(s) for /: 'str' and 'int'"}
+{"call": "pythonpacakage.program.checkPalindrome(\"racecar\")", "index": 22, "kind": "value", "result": "True"}
+{"call": "pythonpacakage.program.checkPalindrome(\"\")", "index": 23, "kind": "value", "result": "True"}
+{"call": "pythonpacakage.program.checkPalindrome(\"a\")", "index": 24, "kind": "value", "result": "True"}
+{"call": "pythonpacakage.program.checkPalindrome(\"Abba\")", "index": 25, "kind": "value", "result": "False"}
+{"call": "pythonpacakage.program.checkPalindrome(\"été\")", "index": 26, "kind": "value", "result": "True"}
+{"call": "pythonpacakage.program.checkPalindrome(12321)", "index": 27, "kind": "raised", "result": "TypeError: 'int' object is not subscriptable"}
+{"call": "pythonpacakage.program.checkPalindrome([1, 2, 1])", "index": 28, "kind": "value", "result": "True"}
+{"call": "pythonpacakage.program.adjacentElementsProduct([1, 2, 3, 4])", "index": 29, "kind": "value", "result": "12"}
+{"call": "pythonpacakage.program.adjacentElementsProduct([-1, 5, -3])", "index": 30, "kind": "value", "result": "-5"}
+{"call": "pythonpacakage.program.adjacentElementsProduct([2])", "index": 31, "kind": "raised", "result": "ValueError: max() arg is an empty sequence"}
+{"call": "pythonpacakage.program.adjacentElementsProduct([])", "index": 32, "kind": "raised", "result": "ValueError: max() arg is an empty sequence"}
+{"call": "pythonpacakage.program.adjacentElementsProduct([1.5, 2.0, 3.0])", "index": 33, "kind": "value", "result": "6.0"}
+{"call": "pythonpacakage.program.adjacentElementsProduct([0, 0, 0])", "index": 34, "kind": "value", "result": "0"}
+{"call": "pythonpacakage.program.adjacentElementsProduct((10, 20, 30))", "index": 35, "kind": "value", "result": "600"}
+{"call": "pythonpacakage.program.shapeArea(1)", "index": 36, "kind": "value", "result": "1"}
+{"call": "pythonpacakage.program.shapeArea(2)", "index": 37, "kind": "value", "result": "5"}
+{"call": "pythonpacakage.program.shapeArea(3)", "index": 38, "kind": "value", "result": "13"}
+{"call": "pythonpacakage.program.shapeArea(10)", "index": 39, "kind": "value", "result": "181"}
+{"call": "pythonpacakage.program.shapeArea(0)", "index": 40, "kind": "value", "result": "1"}
+{"call": "pythonpacakage.program.shapeArea(-3)", "index": 41, "kind": "value", "result": "1"}
+{"call": "pythonpacakage.program.shapeArea(50)", "index": 42, "kind": "value", "result": "4901"}
+{"call": "pythonpacakage.program.shapeArea(2.0)", "index": 43, "kind": "value", "result": "5.0"}

@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "blip_report_requisitor"}
+{"call": "blip_report_requisitor.blip_requisitor.percentage(3, 10)", "index": 1, "kind": "value", "result": "30.0"}
+{"call": "blip_report_requisitor.blip_requisitor.percentage(1, 3)", "index": 2, "kind": "value", "result": "33.33"}
+{"call": "blip_report_requisitor.blip_requisitor.percentage(0, 5)", "index": 3, "kind": "value", "result": "0.0"}
+{"call": "blip_report_requisitor.blip_requisitor.percentage(\"7\", \"8\")", "index": 4, "kind": "value", "result": "87.5"}
+{"call": "blip_report_requisitor.blip_requisitor.percentage(2.5, 10.0)", "index": 5, "kind": "value", "result": "25.0"}
+{"call": "blip_report_requisitor.blip_requisitor.percentage(10, 0)", "index": 6, "kind": "raised", "result": "ZeroDivisionError: float division by zero"}
+{"call": "blip_report_requisitor.blip_requisitor.percentage(-4, 16)", "index": 7, "kind": "value", "result": "-25.0"}
+{"call": "blip_report_requisitor.blip_requisitor.percentage(123456789, 987654321)", "index": 8, "kind": "value", "result": "12.5"}
+{"call": "blip_report_requisitor.blip_requisitor.percentage(\"x\", 4)", "index": 9, "kind": "raised", "result": "ValueError: could not convert string to float: 'x'"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getMessagesCount([{\"count\": 3}, {\"count\": 4}])", "index": 10, "kind": "value", "result": "7"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getMessagesCount([{\"count\": 10}])", "index": 11, "kind": "value", "result": "10"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getMessagesCount([])", "index": 12, "kind": "raised", "result": "TypeError: reduce() of empty sequence with no initial value"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getMetricsValue({\"items\": [{\"count\": 2}, {\"count\": 5}]})", "index": 13, "kind": "value", "result": "7"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getMetricsValue({\"items\": [{\"count\": 7}]})", "index": 14, "kind": "value", "result": "7"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getEventTrackValues({\"items\": [{\"action\": \"login\", \"count\": \"3\"}]})", "index": 15, "kind": "value", "result": "3"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getEventTrackValues({\"items\": [{\"action\": \"a\", \"count\": \"1\"}, {\"action\": \"b\", \"count\": \"3\"}]})", "index": 16, "kind": "value", "result": "[{'acao': 'a', 'total': 1, '%': 25.0}, {'acao': 'b', 'total': 3, '%': 75.0}]"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getEventTrackValues({\"items\": []})", "index": 17, "kind": "value", "result": "0"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.mergeTracks([{\"action\": \"x\", \"count\": \"2\"}, {\"action\": \"x\", \"count\": \"5\"}, {\"action\": \"y\", \"count\": \"1\"}])", "index": 18, "kind": "value", "result": "[{'acao': 'x', 'total': 7}, {'acao': 'y', 'total': 1}]"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.mergeTracks([])", "index": 19, "kind": "value", "result": "[]"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getTrackPosByActionOrDefault(\"b\", [{\"acao\": \"a\", \"total\": 1}, {\"acao\": \"b\", \"total\": 2}])", "index": 20, "kind": "value", "result": "1"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getTrackPosByActionOrDefault(\"zz\", [])", "index": 21, "kind": "value", "result": "None"}
+{"call": "blip_report_requisitor.blip_requisitor.Requisitor.getTrackPosByActionOrDefault(\"zz\", [], \"fallback\")", "index": 22, "kind": "value", "result": "'fallback'"}

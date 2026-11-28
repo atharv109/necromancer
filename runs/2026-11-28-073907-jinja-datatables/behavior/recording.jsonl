@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "jinja_datatables"}
+{"call": "jinja_datatables.datatable_classes.DatatableColumn(\"name\", \"Name\", \"text\")", "index": 1, "kind": "value", "result": "<jinja_datatables.datatable_classes.DatatableColumn object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.DatatableColumn(\"id\", \"ID\", \"number\", {\"className\": \"narrow\"}, False)", "index": 2, "kind": "value", "result": "<jinja_datatables.datatable_classes.DatatableColumn object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.DatatableColumn(\"\", \"\", \"\", None)", "index": 3, "kind": "value", "result": "<jinja_datatables.datatable_classes.DatatableColumn object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.DatatableColumn(\"img\", \"Picture\", \"none\", {\"render\": \"f\"}, True)", "index": 4, "kind": "value", "result": "<jinja_datatables.datatable_classes.DatatableColumn object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.DatatableColumn(\"ünï\", \"Ünïcode\", \"text\")", "index": 5, "kind": "value", "result": "<jinja_datatables.datatable_classes.DatatableColumn object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.DatatableColumn(\"big\", \"Big\", \"text\", {\"target\": 3, \"orderable\": False})", "index": 6, "kind": "value", "result": "<jinja_datatables.datatable_classes.DatatableColumn object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.DatatableColumn(\"neg\", \"Neg\", \"text\", {\"title\": \"custom\"})", "index": 7, "kind": "value", "result": "<jinja_datatables.datatable_classes.DatatableColumn object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.DatatableColumn(1, \"Num\", \"text\")", "index": 8, "kind": "raised", "result": "TypeError: can only concatenate str (not \"int\") to str"}
+{"call": "jinja_datatables.datatable_classes.DatatableColumn(\"x\", \"X\", \"text\", {}, None)", "index": 9, "kind": "value", "result": "<jinja_datatables.datatable_classes.DatatableColumn object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.DatatableType(\"from_ajax.html\")", "index": 10, "kind": "value", "result": "<DatatableType.AJAX: 'from_ajax.html'>"}
+{"call": "jinja_datatables.datatable_classes.DatatableType(\"from_js_array.html\")", "index": 11, "kind": "value", "result": "<DatatableType.JS_ARRAY: 'from_js_array.html'>"}
+{"call": "jinja_datatables.datatable_classes.DatatableType(\"nope\")", "index": 12, "kind": "raised", "result": "ValueError: 'nope' is not a valid DatatableType"}
+{"call": "jinja_datatables.datatable_classes.AjaxDatatable([], {\"id\": \"t1\"}, {\"records_per_page\": 10}, \"/api/rows\")", "index": 13, "kind": "value", "result": "<jinja_datatables.datatable_classes.AjaxDatatable object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.AjaxDatatable([], None, None, \"\")", "index": 14, "kind": "value", "result": "<jinja_datatables.datatable_classes.AjaxDatatable object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.AjaxDatatable([], {}, {}, 42)", "index": 15, "kind": "value", "result": "<jinja_datatables.datatable_classes.AjaxDatatable object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.JSArrayDatatable([], {\"class\": \"x\"}, {\"processing\": \"false\"}, \"rows\")", "index": 16, "kind": "value", "result": "<jinja_datatables.datatable_classes.JSArrayDatatable object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.JSArrayDatatable([], None, None, None)", "index": 17, "kind": "value", "result": "<jinja_datatables.datatable_classes.JSArrayDatatable object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.HTMLDatatable([], {}, {})", "index": 18, "kind": "value", "result": "<jinja_datatables.datatable_classes.HTMLDatatable object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.HTMLDatatable([], {\"id\": \"h\", \"data-x\": 1}, {\"records_per_page\": 5, \"order\": [[0, \"asc\"]]})", "index": 19, "kind": "value", "result": "<jinja_datatables.datatable_classes.HTMLDatatable object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.HTMLDatatable([], {}, {\"\": None})", "index": 20, "kind": "value", "result": "<jinja_datatables.datatable_classes.HTMLDatatable object at 0xADDR>"}
+{"call": "jinja_datatables.datatable_classes.HTMLDatatable(None, None, None)", "index": 21, "kind": "raised", "result": "TypeError: 'NoneType' object is not iterable"}
+{"call": "jinja_datatables.datatable_classes.HTMLDatatable([1, 2], {}, {})", "index": 22, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'data_name'"}

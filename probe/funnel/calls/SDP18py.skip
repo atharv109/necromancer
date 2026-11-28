@@ -1,0 +1,1 @@
+All public functions take numpy ndarrays (soln[:, :, -8:]) and import pareto; literal arguments cannot build them, so no literal-only call does real work.

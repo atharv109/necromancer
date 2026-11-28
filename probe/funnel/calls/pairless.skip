@@ -1,0 +1,1 @@
+Every public name in pairless is a @pipe object whose result is a pipe wrapper (repr with memory address); real values only come out through the >> operator, which a bare call line cannot express.

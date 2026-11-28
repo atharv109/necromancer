@@ -1,0 +1,1 @@
+Needs Django settings and LaTeX (luatex) subprocesses; tex.py imports django at load and all rendering shells out.

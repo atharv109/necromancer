@@ -1,0 +1,24 @@
+{"dropped_count": 0, "module_name": "regexorder"}
+{"call": "regexorder.RegexOrder().match(\"\")", "index": 1, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().match(\"abc\")", "index": 2, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().match(\"123\")", "index": 3, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().match(\"ünïcödé\")", "index": 4, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().match(\"-2.5\")", "index": 5, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().match(\"2020-01-01\")", "index": 6, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().match(\"user@example.com\")", "index": 7, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().match(\"http://example.org/path?q=1\")", "index": 8, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().match(\"   spaces   \")", "index": 9, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().match(\"UPPER lower 99\")", "index": 10, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().match(12345)", "index": 11, "kind": "raised", "result": "TypeError: expected string or buffer"}
+{"call": "regexorder.RegexOrder().match(None)", "index": 12, "kind": "raised", "result": "TypeError: expected string or buffer"}
+{"call": "regexorder.RegexOrder().matchall([\"abc\", \"123\", \"x@y.z\"])", "index": 13, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().matchall([])", "index": 14, "kind": "value", "result": "None"}
+{"call": "regexorder.RegexOrder().matchall([\"\", \"\", \"\"])", "index": 15, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().matchall([\"ünï\", \"2020-01-01\", \"plain\"])", "index": 16, "kind": "value", "result": "<regexorder.regexorder.RegexOrderNode object at 0xADDR>"}
+{"call": "regexorder.RegexOrder().matchall([\"a\", 1, None])", "index": 17, "kind": "raised", "result": "TypeError: expected string or buffer"}
+{"call": "regexorder.regexorder.RegexOrderNode(1, \"digits\", [], \"[0-9]+\").match(\"12345\")", "index": 18, "kind": "value", "result": "<regex.Match object; span=(0, 5), match='12345'>"}
+{"call": "regexorder.regexorder.RegexOrderNode(2, \"word\", [], \"[a-z]+\").match(\"hello world\")", "index": 19, "kind": "value", "result": "None"}
+{"call": "regexorder.regexorder.RegexOrderNode(3, \"any\", [], \".*\").match(\"\")", "index": 20, "kind": "value", "result": "<regex.Match object; span=(0, 0), match=''>"}
+{"call": "regexorder.regexorder.RegexOrderNode(4, \"bad\", [], \"(\").match(\"x\")", "index": 21, "kind": "raised", "result": "error: missing ) at position 1"}
+{"call": "regexorder.regexorder.RegexOrderNode(5, \"named\", [], \"(?P<y>\\\\d{4})-(?P<m>\\\\d{2})\").match(\"2026-11\")", "index": 22, "kind": "value", "result": "<regex.Match object; span=(0, 7), match='2026-11'>"}
+{"call": "regexorder.regexorder.RegexOrderNode(6, \"lit\", [], \"abc\").match(\"abc\")", "index": 23, "kind": "value", "result": "<regex.Match object; span=(0, 3), match='abc'>"}

@@ -1,0 +1,27 @@
+{"dropped_count": 0, "module_name": "pycaption"}
+{"call": "pycaption.detect_format(\"1\\n00:00:01,000 --> 00:00:02,000\\nHello\")", "index": 1, "kind": "value", "result": "<class 'pycaption.srt.SRTReader'>"}
+{"call": "pycaption.detect_format(\"WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nHi\")", "index": 2, "kind": "value", "result": "<class 'pycaption.webvtt.WebVTTReader'>"}
+{"call": "pycaption.detect_format(\"\")", "index": 3, "kind": "raised", "result": "IndexError: list index out of range"}
+{"call": "pycaption.detect_format(\"plain text, no captions\")", "index": 4, "kind": "value", "result": "None"}
+{"call": "pycaption.SRTReader().detect(\"1\\n00:00:01,000 --> 00:00:02,000\\nHello\")", "index": 5, "kind": "value", "result": "True"}
+{"call": "pycaption.SRTReader().read(\"1\\n00:00:01,000 --> 00:00:02,000\\nHello\\n\\n2\\n00:00:03,500 --> 00:00:04,250\\nWorld\\n\")", "index": 6, "kind": "value", "result": "<pycaption.base.CaptionSet object at 0xADDR>"}
+{"call": "pycaption.SRTReader().read(\"1\\n00:00:01,000 --> 00:00:02,000\\nHello\\n\", \"fr-FR\")", "index": 7, "kind": "value", "result": "<pycaption.base.CaptionSet object at 0xADDR>"}
+{"call": "pycaption.SRTReader().read(-1)", "index": 8, "kind": "raised", "result": "InvalidInputError: The content is not a unicode string."}
+{"call": "pycaption.WebVTTReader().read(\"WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nHi\\n\")", "index": 9, "kind": "value", "result": "<pycaption.base.CaptionSet object at 0xADDR>"}
+{"call": "pycaption.CaptionSet({\"en-US\": []})", "index": 10, "kind": "value", "result": "<pycaption.base.CaptionSet object at 0xADDR>"}
+{"call": "pycaption.CaptionSet({})", "index": 11, "kind": "value", "result": "<pycaption.base.CaptionSet object at 0xADDR>"}
+{"call": "pycaption.WebVTTWriter().write(\"not a caption set\")", "index": 12, "kind": "raised", "result": "AttributeError: 'str' object has no attribute 'is_empty'"}
+{"call": "pycaption.SRTWriter().write(None)", "index": 13, "kind": "raised", "result": "AttributeError: 'NoneType' object has no attribute 'get_languages'"}
+{"call": "pycaption.SAMIWriter().write({})", "index": 14, "kind": "raised", "result": "AttributeError: 'dict' object has no attribute 'layout_info'"}
+{"call": "pycaption.DFXPWriter().write([])", "index": 15, "kind": "raised", "result": "AttributeError: 'list' object has no attribute 'get_languages'"}
+{"call": "pycaption.SCCWriter().write(\"\")", "index": 16, "kind": "raised", "result": "AttributeError: 'str' object has no attribute 'is_empty'"}
+{"call": "pycaption.CaptionNode.create_text(\"Hello\")", "index": 17, "kind": "value", "result": "'Hello'"}
+{"call": "pycaption.CaptionNode.create_text(\"\")", "index": 18, "kind": "value", "result": "''"}
+{"call": "pycaption.CaptionNode.create_text(\"unicode café ✓\")", "index": 19, "kind": "value", "result": "'unicode café ✓'"}
+{"call": "pycaption.CaptionNode.create_break()", "index": 20, "kind": "value", "result": "'BREAK'"}
+{"call": "pycaption.Caption(1000000, 2000000, [])", "index": 21, "kind": "raised", "result": "CaptionReadError: CaptionReadError(('Node list cannot be empty',))"}
+{"call": "pycaption.Caption(-5, 0, [])", "index": 22, "kind": "raised", "result": "CaptionReadError: CaptionReadError(('Node list cannot be empty',))"}
+{"call": "pycaption.CaptionList([])", "index": 23, "kind": "value", "result": "[]"}
+{"call": "pycaption.CaptionReadError(\"bad caption data\")", "index": 24, "kind": "value", "result": "CaptionReadError('bad caption data')"}
+{"call": "pycaption.CaptionReadNoCaptions(\"empty file\")", "index": 25, "kind": "value", "result": "CaptionReadNoCaptions('empty file')"}
+{"call": "pycaption.CaptionConverter()", "index": 26, "kind": "value", "result": "<pycaption.base.CaptionConverter object at 0xADDR>"}

@@ -1,0 +1,1 @@
+PreProcessing takes pandas DataFrames (no literal can build one) and every other public function does network I/O (ANA, INMET, ONS downloads), so no pure call returns a value.

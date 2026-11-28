@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "clip_values"}
+{"call": "clip_values.clip(5).between_(1).and_(9)", "index": 1, "kind": "value", "result": "5"}
+{"call": "clip_values.clip(-5).between_(1).and_(9)", "index": 2, "kind": "value", "result": "1"}
+{"call": "clip_values.clip(0).between_(-1).and_(1)", "index": 3, "kind": "value", "result": "0"}
+{"call": "clip_values.clip(100).between_(0).and_(50)", "index": 4, "kind": "value", "result": "50"}
+{"call": "clip_values.clip(7).between_(7).and_(7)", "index": 5, "kind": "value", "result": "7"}
+{"call": "clip_values.clip(2.5).between_(0).and_(10)", "index": 6, "kind": "value", "result": "2.5"}
+{"call": "clip_values.clip(0.0).between_(-0.5).and_(0.5)", "index": 7, "kind": "value", "result": "0.0"}
+{"call": "clip_values.clip(3).between_(5).and_(1)", "index": 8, "kind": "value", "result": "3"}
+{"call": "clip_values.clip(-1).between_(-3).and_(-2)", "index": 9, "kind": "value", "result": "-2"}
+{"call": "clip_values.clip(8).between_(2).and_(4)", "index": 10, "kind": "value", "result": "4"}
+{"call": "clip_values.clip(1000000).between_(-1000000).and_(10)", "index": 11, "kind": "value", "result": "10"}
+{"call": "clip_values.clip(True).between_(0).and_(2)", "index": 12, "kind": "value", "result": "True"}
+{"call": "clip_values.clip(\"x\").between_(\"a\").and_(\"z\")", "index": 13, "kind": "value", "result": "'x'"}
+{"call": "clip_values.clip(\"abc\").between_(1).and_(2)", "index": 14, "kind": "raised", "result": "TypeError: '>' not supported between instances of 'int' and 'str'"}
+{"call": "clip_values.clip(None).between_(0).and_(5)", "index": 15, "kind": "raised", "result": "TypeError: '>' not supported between instances of 'int' and 'NoneType'"}
+{"call": "clip_values.clip([1, 2]).between_(0).and_(3)", "index": 16, "kind": "raised", "result": "TypeError: '>' not supported between instances of 'int' and 'list'"}
+{"call": "clip_values.clip(4).and_(9)", "index": 17, "kind": "raised", "result": "TypeError: '>' not supported between instances of 'NoneType' and 'int'"}
+{"call": "clip_values.clip(6).between_(None).and_(8)", "index": 18, "kind": "raised", "result": "TypeError: '>' not supported between instances of 'NoneType' and 'int'"}
+{"call": "clip_values.clip(-2.25).between_(-10).and_(-1.5)", "index": 19, "kind": "value", "result": "-2.25"}
+{"call": "clip_values.clip(50).between_(10).and_(20)", "index": 20, "kind": "value", "result": "20"}
+{"call": "clip_values.clip(15).between_(10).and_(20)", "index": 21, "kind": "value", "result": "15"}
+{"call": "clip_values.clip(-0.0).between_(0).and_(0)", "index": 22, "kind": "value", "result": "0"}

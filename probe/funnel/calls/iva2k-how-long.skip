@@ -1,0 +1,1 @@
+Only API is timer(function), a decorator that needs a real callable; literal-only arguments cannot supply one, and its output is wall-clock timing.
