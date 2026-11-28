@@ -234,9 +234,13 @@ set -u
 git ls-remote REPOURL 2>/dev/null || true
 """
 
+# One level down, like an unpacked sdist: TEST_SCRIPT and the runner take the
+# first directory under /work/src as the package root (flat would pick .git).
+GIT_CHECKOUT = "repo"
+
 CLONE_SCRIPT = r"""
 set -u
-git clone --depth 1 --branch REF REPOURL /work/src_git 2>&1 || { echo "===CLONEFAIL==="; exit 40; }
+git clone --depth 1 --branch REF REPOURL /work/src_git/__CHECKOUT__ 2>&1 || { echo "===CLONEFAIL==="; exit 40; }
 echo ===CLONED===
 """
 
@@ -261,7 +265,8 @@ def list_remote_refs(image, work, name, repo_url):
 
 def clone_tagged_source(image, work, name, repo_url, ref):
     """Clone the exact ref inside the container. Raises on failure."""
-    script = CLONE_SCRIPT.replace("REF", ref).replace("REPOURL", repo_url)
+    script = (CLONE_SCRIPT.replace("REF", ref).replace("REPOURL", repo_url)
+              .replace("__CHECKOUT__", GIT_CHECKOUT))
     code, out = _run(_container_cmd(image, work, name, script), TEST_TIMEOUT_S, name)
     if "===CLONED===" not in out:
         raise SandboxError(f"git clone of {repo_url}@{ref} failed (exit {code}):\n{out[-800:]}")
