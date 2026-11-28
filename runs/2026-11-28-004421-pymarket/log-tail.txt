@@ -1,0 +1,60 @@
+        fees: dict or None
+            dictionary obtained by splitting the fees equal to the transactions
+        Examples
+        -----------
+        >>> bm = pm.BidManager()
+        >>> tm = pm.TransactionManager()
+        >>> bm.add_bid(1, 1, 0)
+        0
+        >>> bm.add_bid(2, 1, 1)
+        1
+        >>> tm.add_transaction(0, 1, 1, -1, False)
+        0
+        >>> tm_2 = split_transactions_merged_players(tm, bm.get_df(), {0:[0,1]})
+        >>> tm_2.get_df()
+           bid  quantity  price  source  active
+        0    0  0.333333      1      -1   False
+        1    1  0.666667      1      -1   False
+        """
+        trans = TransactionManager()
+        new_rows = []
+        for i, t in transactions.get_df().iterrows():
+            rows = maping[t.bid]
+            if True:  # TODO make more options available
+                perc = bids.iloc[rows, :] / bids.iloc[rows, :].quantity.sum()
+                perc = perc.quantity
+            if len(rows) > 1 and fees is not None:
+                fee = fees.pop(t.user, None)
+            for r in rows:
+                #t_ = pd.DataFrame(t).copy().T
+                # print(r)
+                t_ = t.copy().values
+                # print(t_)
+>               t_[0] = r
+                ^^^^^
+E               ValueError: assignment destination is read-only
+pymarket/transactions/processing.py:67: ValueError
+=============================== warnings summary ===============================
+pymarket/bids/demand_curves.py:172
+  /work/src/pymarket-0.7.6/pymarket/bids/demand_curves.py:172: SyntaxWarning: invalid escape sequence '\i'
+    :math: (0, \infty)
+tests/test_bids.py: 15 warnings
+tests/test_market.py: 21 warnings
+tests/test_plots.py: 33 warnings
+tests/test_transactions.py: 15 warnings
+  /work/src/pymarket-0.7.6/pymarket/bids/processing.py:249: Pandas4Warning: Converting a Series or array of length 1 into a scalar is deprecated and will be removed in a future version. If you wish to preserve the current behavior, have ``func`` return scalars.
+    df_new = df_.groupby(rounded_prices).agg(agg_fun).reset_index()
+tests/test_maximum_aggregated_utility.py::test_maxiumum_aggregated_utility_dataset_0
+tests/test_maximum_traded_volume.py::test_maxiumum_traded_volume_dataset_0
+  /tmp/.local/lib/python3.13/site-packages/pulp/core/lp_problem.py:45: UserWarning: Spaces are not permitted in the name. Converted to '_'
+    warnings.warn("Spaces are not permitted in the name. Converted to '_'")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_market.py::test_market_init - ValueError: assignment destin...
+FAILED tests/test_maximum_aggregated_utility.py::test_maxiumum_aggregated_utility_dataset_0
+FAILED tests/test_maximum_traded_volume.py::test_maxiumum_traded_volume_dataset_0
+FAILED tests/test_plots.py::test_plots_FAKE - ValueError: assignment destinat...
+FAILED tests/test_transactions.py::test_split_transactions - ValueError: assi...
+5 failed, 11 passed, 87 warnings in 2.45s
+===RUNNER===pytest
+===DONE===

@@ -177,7 +177,8 @@ def run_one(row, gate, oom, level):
         if verdict["status"] in ("already_works", "revived"):
             err = loc = ""
         elif stale:
-            err, loc = (baselines[-1].get("first_error") or ""), ""
+            err, loc = (baselines[-1].get("first_error")
+                        or verdict.get("reason", "").partition("remaining error: ")[2]), ""
         else:
             err = reason_error_of(final_log) or (baselines[-1].get("first_error") or "")
             if "===INSTALLFAIL===" in final_log:

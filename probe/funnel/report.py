@@ -110,7 +110,7 @@ def main():
 
     families = collections.defaultdict(list)
     for r in broke:
-        if r["status"] in ("blocked", "failed"):
+        if r["status"] in ("blocked", "failed") and not r.get("restored_to_era"):
             families[family(r.get("error"), r.get("install_ok", True))].append(r)
     ordered = sorted(families.items(), key=lambda kv: (-len(kv[1]), kv[0]))
     L += ["", "## Blocked and failed, by error family", ""]
@@ -151,10 +151,11 @@ def main():
               "%s %d" % kv for kv in sorted(collections.Counter(
                   ("release date, %s" % r["build"]) if r.get("cutoff") == r["release_date"] else "2020-01-01 floor"
                   for r in era if r.get("install_ok")).items())) + ".",
-          "- Engine bug, not fixed here: after a git-source restart `engine/runner.py` keeps the old sdist "
-          "output in `out`, so `owner_file_of` cannot see the test file that broke. Such a package can be "
-          "reported `failed` where `blocked` is right. Rows with no saved repo baseline log "
-          "(no file:line): %d%s." % (len(stale), (" (" + ", ".join(stale) + ")") if stale else "")]
+          "- `restored to era`: the engine status stays `failed`/`partial`, but no test fails on 3.13 that "
+          "did not already fail on 3.8 (by test ID where both runs name every failure, else by counts). "
+          "These are counted only in that tier, not in the error families below.",
+          "- Git-source rows with no saved repo baseline log carry no file:line: %d%s." % (
+              len(stale), (" (" + ", ".join(stale) + ")") if stale else "")]
 
     L += ["", "## Transient fetch and infra failures (never counted as results)", ""]
     for step, label in (("has-tests", "step 2"), ("era", "step 3"),

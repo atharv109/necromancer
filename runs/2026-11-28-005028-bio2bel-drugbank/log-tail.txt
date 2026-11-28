@@ -1,0 +1,31 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_populate.py ____________________
+ImportError while importing test module '/work/src/bio2bel_drugbank-0.1.1/tests/test_populate.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_populate.py:5: in <module>
+    from pybel import BELGraph
+/tmp/.local/lib/python3.13/site-packages/pybel/__init__.py:86: in <module>
+    from . import canonicalize, constants, examples, io, struct
+/tmp/.local/lib/python3.13/site-packages/pybel/canonicalize.py:17: in <module>
+    from .dsl import BaseEntity
+/tmp/.local/lib/python3.13/site-packages/pybel/dsl/__init__.py:5: in <module>
+    from . import constants, edges, exc, node_classes, nodes, utils
+/tmp/.local/lib/python3.13/site-packages/pybel/dsl/constants.py:5: in <module>
+    from .node_classes import (
+/tmp/.local/lib/python3.13/site-packages/pybel/dsl/node_classes.py:12: in <module>
+    from .utils import entity
+/tmp/.local/lib/python3.13/site-packages/pybel/dsl/utils.py:7: in <module>
+    from ..utils import ensure_quotes
+/tmp/.local/lib/python3.13/site-packages/pybel/utils.py:8: in <module>
+    from collections import Iterable, MutableMapping, defaultdict
+E   ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_populate.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.55s
+===RUNNER===pytest
+===DONE===

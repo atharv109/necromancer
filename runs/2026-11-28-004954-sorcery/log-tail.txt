@@ -1,0 +1,18 @@
+no tests ran in 0.15s
+===RUNNER===pytest
+........./usr/local/lib/python3.13/unittest/case.py:707: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method TestStuff.test_list_comprehension of <tests.TestStuff testMethod=test_list_comprehension>>)
+  return self.run(*args, **kwds)
+............./work/src/sorcery-0.2.2/sorcery/core.py:130: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+  if isinstance(index, ast.Str):
+/work/src/sorcery-0.2.2/sorcery/core.py:131: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+  return index.s
+.../usr/local/lib/python3.13/dis.py:545: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7edd9bce5a80>
+  def get_argval_argrepr(self, op, arg, offset):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......
+----------------------------------------------------------------------
+Ran 32 tests in 21.172s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===
