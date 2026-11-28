@@ -1,10 +1,12 @@
 """Lead's memory guard, shared by steps 3 and 4.
 
-Up to 3 containers. Each exit 137 / OOM kill / Docker daemon error drops one
-level (3 -> 2 -> 1) and the run continues; the same on a run that started at 1
-stops it. The level is saved, so a restart does not go back up, and the lead is
-told of every change. Infra errors are never package results.
+Up to 8 containers. Each exit 137 / OOM kill / Docker daemon error drops one
+rung (8 -> 4 -> 2 -> 1) and the run continues; the same on a run that started
+at 1 stops it. Low free host memory (< 2 GB) drops 8 to 4 before the next
+container starts. The level is saved, so a restart does not go back up, and the
+lead is told of every change. Infra errors are never package results.
 """
+import ctypes
 import re
 import subprocess
 import threading
@@ -12,8 +14,11 @@ import time
 
 from common import CACHE, Transient
 
-START = 3
-FLOOR = 1
+LEVELS = (8, 4, 2, 1)
+START = LEVELS[0]
+FLOOR = LEVELS[-1]
+TIGHT_LEVEL = 4
+MIN_HOST_FREE = 2 * 1024 ** 3
 LEAD = "t41"
 STATE = CACHE / "concurrency.txt"
 LOG = CACHE / "infra-events.log"
@@ -34,6 +39,29 @@ def tell_lead(message):
         pass  # the lead may be gone; the infra log is the record
 
 
+def below(level):
+    """The next rung down from `level`."""
+    return next((rung for rung in LEVELS if rung < level), FLOOR)
+
+
+class _MemoryStatus(ctypes.Structure):
+    _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong)] + [
+        (n, ctypes.c_ulonglong) for n in (
+            "ullTotalPhys", "ullAvailPhys", "ullTotalPageFile", "ullAvailPageFile",
+            "ullTotalVirtual", "ullAvailVirtual", "ullAvailExtendedVirtual")]
+
+
+def host_free_bytes():
+    """Available physical memory on this Windows host, or None if unknown."""
+    try:
+        status = _MemoryStatus(dwLength=ctypes.sizeof(_MemoryStatus))
+        if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+            return status.ullAvailPhys
+    except (AttributeError, OSError):
+        pass
+    return None
+
+
 class Gate:
     def __init__(self, state=STATE, log=LOG, notify=tell_lead):
         self.state, self.log, self.notify = state, log, notify
@@ -44,7 +72,16 @@ class Gate:
 
     def acquire(self):
         """Wait for a slot; returns the level this run starts at, None if stopped."""
+        free = host_free_bytes()
         with self.cv:
+            if self.level > TIGHT_LEVEL and free is not None and free < MIN_HOST_FREE:
+                self.level = TIGHT_LEVEL
+                self.state.write_text(str(self.level), encoding="utf-8")
+                line = "%s: host free memory %.1f GB -> level %d" % (
+                    time.strftime("%H:%M:%S"), free / 1024 ** 3, self.level)
+                with self.log.open("a", encoding="utf-8") as fh:
+                    fh.write(line + "\n")
+                print("INFRA " + line, flush=True)
             while self.active >= self.level and not self.stopped.is_set():
                 self.cv.wait(1)
             if self.stopped.is_set():
@@ -67,7 +104,7 @@ class Gate:
             if stop:
                 self.stopped.set()
             else:
-                self.level = max(FLOOR, min(self.level, started_at - 1))
+                self.level = max(FLOOR, min(self.level, below(started_at)))
                 self.state.write_text(str(self.level), encoding="utf-8")
             changed = stop or self.level != before
             summary = "%s started_at=%d -> %s" % (

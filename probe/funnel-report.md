@@ -65,6 +65,33 @@ Worked then but no engine verdict: version_mismatch 1 (`version_mismatch`: live 
 | install failure: raise InvalidVersion(f"Invalid version: {version!r}") from None | 1 | 0 | 1 |
 | raise AttributeError(f"module {__name__!r} has no attribute {attr!r}") | 1 | 0 | 1 |
 
+## Every package, by tier
+
+
+### revived (tests modernized) (1)
+
+jsonschema_serialize_fork 2.1.1
+
+### restored to era (3)
+
+cmdlet 0.4.2, pandevice 0.14.0, python-libnessus 1.0.0.10
+
+### blocked (4)
+
+configutil 0.0.1.dev4, idlewild 0.4.0, maya-cmds-help 0.6.4, python-dynamodb-lock 0.9.1
+
+### failed (26)
+
+asynchronize 0.0.1, asyncio_utils 0.1.4, awscli-bastion 0.9.6, binalyzer-data-provider 1.0.0, bio2bel-drugbank 0.1.1, django-rest-framework-expandable 0.5.0, ELSPy 0.1.1, exceliser 0.0.3, fastkml-klinden 0.11, Flask-mdform 0.1.1, ghscard 0.5.3, html2ans 3.0.6, hyper2web 0.0.6, janus-logging 1.3.2, materialize-threats 1.0.5, medmij-oauth 0.1.0, neo4j-graphql-py 0.1.4, pymarket 0.7.6, python-gh-template 1.0.0, randomcsv 0.1.3, roam 0.3.1, Sanic-HTTPAuth 0.2.0, snipty 0.9.1, tensorflow-modules 0.0.8, tiny-api 0.1.1, tox-report 0.1.0
+
+### already_works (50)
+
+alarmer 0.1.4, astromath 1.0.1, asynker 0.8, bad-otzyvy-net 0.1.2, beefore 0.2.4, colourettu 2.1.1, composex 0.0.1, doceasy 0.4.0, filehandlers 3.1.0, Filezen 1.5.3, flask-easyjwt 0.2.2, Flask-Env 2.0.0, hhpp 0.1, ijkl 0.1.0, intervalpy 0.1.0, ipython-IDV 2.4.7, jabstract 0.1.3, jiradls 1.0, kraken-record 0.0.4, lambdachain 0.1, libpythonpro-lu 0.3, logjson 2020.3.1, neurovis 0.1.0, nppc 0.1.0, pattern-recognition-cli 0.1.1, pic2slide 0.1.0, Pressdict 1.0.0, procin 1.1.3, pychapter 1.0.3, pyleapcard 0.1.9, pyncaids 0.0.1, pyobservable 1.0.1, pyprimer 0.1.0, pyramid-ldap3 0.5, pysmb-util 0.1.1, pystringmatcher 0.0.9, RAINBOW4TH 0.0.42, randpy 0.1.1, rectify 2.2, ShortStr 1.0.0, signit 0.3.0, sorcery 0.2.2, sre-tools 0.0.1, swap-inserter-talenttech-oss 0.0.4, termtosvg 1.1.0, test-reader-AlexisDougherty 1.0.0, timeutils 0.3.2, ukpcode 0.0.1a2, volatile 2.1.0, wasamole 0.5.0
+
+### no engine verdict: version_mismatch (1)
+
+update-checker 0.18.0
+
 ## Era baseline: why packages did not work then
 
 | reason | packages |

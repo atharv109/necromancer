@@ -10,7 +10,7 @@ import re
 from common import HERE, REPO, read_jsonl
 
 PROBE = REPO / "probe"
-TOP_FAMILIES = 25
+TOP_FAMILIES = 5
 
 
 def family(error, install_ok=True):
@@ -117,6 +117,21 @@ def main():
     L += table([[f, len(rs), sum(r["status"] == "blocked" for r in rs),
                  sum(r["status"] == "failed" for r in rs)] for f, rs in ordered],
                ["family", "packages", "blocked", "failed"])
+
+    L += ["", "## Every package, by tier", ""]
+    tiers = collections.defaultdict(list)
+    for r in ran:
+        tiers[verdict_key(r)].append(r)
+    for r in rev:
+        if not r.get("run_id"):
+            tiers["no engine verdict: " + r["status"]].append(r)
+    order = ["revived", "revived (tests modernized)", "restored to era", "partial",
+             "blocked", "failed", "already_works"]
+    for k in order + sorted(set(tiers) - set(order)):
+        if tiers.get(k):
+            L += ["", "### %s (%d)" % (k, len(tiers[k])), "",
+                  ", ".join("%s %s" % (r["name"], r["version"])
+                            for r in sorted(tiers[k], key=lambda r: r["name"].lower()))]
 
     L += ["", "## Era baseline: why packages did not work then", ""]
     why = collections.Counter()
