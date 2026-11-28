@@ -1,0 +1,34 @@
+F......                                                                  [100%]
+=================================== FAILURES ===================================
+_______________________________ Test.test_cmfsa ________________________________
+self = <tests.test_cmfsa.Test testMethod=test_cmfsa>
+    def test_cmfsa(self):
+        X = np.random.rand(1000).reshape(100, 10)
+>       cmfsa(X, 10, [1, 2, 3], [1, 2, 3])
+tests/test_cmfsa.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/cmfsapy/dimension/cmfsa.py:18: in cmfsa
+    fsa_dims = np.nanmedian(fsa(X, k, boxsize)[0], axis=0)
+                            ^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/cmfsapy/dimension/fsa.py:39: in fsa
+    dists, inds = get_dists_inds_ck(X, 2*k, boxsize)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/cmfsapy/dimension/fsa.py:16: in get_dists_inds_ck
+    dists, inds = tree.query(X, k + 1, n_jobs=cpu_count())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scipy/spatial/_ckdtree.pyx:818: in scipy.spatial._ckdtree.cKDTree.query
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   TypeError: Unexpected keyword argument {'n_jobs': 20}
+scipy/spatial/_ckdtree.pyx:394: TypeError
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/cmfsapy/dimension/correction.py:3
+  /tmp/.local/lib/python3.13/site-packages/cmfsapy/dimension/correction.py:3: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
+    from scipy.odr import Model, RealData, ODR
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cmfsa.py::Test::test_cmfsa - TypeError: Unexpected keyword ...
+1 failed, 6 passed, 1 warning in 2.03s
+===RUNNER===pytest
+===DONE===

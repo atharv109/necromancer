@@ -1,0 +1,14 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting confiture/tests/test_parser.py ________________
+'yield' keyword is allowed in fixtures, but not in tests (test_lexer)
+=============================== warnings summary ===============================
+confiture/parser.py:66
+  /work/src/confiture-2.1/confiture/parser.py:66: SyntaxWarning: invalid escape sequence '\*'
+    :param \*\*kwargs: arguments to give to the ply lexer
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR confiture/tests/test_parser.py - Failed: 'yield' keyword is allowed in ...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.73s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,38 @@
+.........F                                                               [100%]
+=================================== FAILURES ===================================
+____________________ TestOpenBasesValidator.test_validation ____________________
+self = <tests.test_validator.TestOpenBasesValidator testMethod=test_validation>
+    def setUp(self):
+        self.cli = Client
+        self.md = '%s/paper/paper.md' % test_dir
+>       self.validator = self.cli.PaperValidator(self.md)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_validator.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+openbases/main/validate/__init__.py:105: in __init__
+    self.bib = self.load_bib(bibfile)
+               ^^^^^^^^^^^^^^^^^^^^^^
+openbases/main/validate/__init__.py:156: in load_bib
+    return read_bibtex(self.bibfile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+filename = '/work/src/openbases-0.0.55/tests/paper/paper.bib', mode = 'r'
+    def read_bibtex(filename, mode='r'):
+        '''read a yaml file, only including sections between dashes
+        '''
+>       from pybtex.database.input import bibtex
+E       ModuleNotFoundError: No module named 'pybtex'
+openbases/utils/fileio.py:221: ModuleNotFoundError
+----------------------------- Captured stdout call -----------------------------
+Found /work/src/openbases-0.0.55/tests/paper/paper.md, valid name
+Found /work/src/openbases-0.0.55/tests/paper/paper.bib, valid name
+=============================== warnings summary ===============================
+tests/test_badges.py:57
+  /work/src/openbases-0.0.55/tests/test_badges.py:57: SyntaxWarning: invalid escape sequence '\['
+    assert ( re.search("^!\[.+\]\(.+\)$", markdown) is not None )
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_validator.py::TestOpenBasesValidator::test_validation - Mod...
+1 failed, 9 passed, 1 warning in 4.02s
+===RUNNER===pytest
+===DONE===

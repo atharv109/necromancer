@@ -1,0 +1,60 @@
+testdir = <Testdir local('/tmp/pytest-of-unknown/pytest-0/test_salt0')>
+    def test_salt(testdir):
+        copy_all_tests(testdir, "packages/tests")
+        # First, test passing in a salt value via command line
+>       check_consistency(testdir, "--rng-salt", "cli-salt")
+/work/src/pytest-rng-1.0.0/pytest_rng/tests/test_pytest.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/work/src/pytest-rng-1.0.0/pytest_rng/tests/test_pytest.py:55: in check_consistency
+    assert assert_all_passed(result) > 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/work/src/pytest-rng-1.0.0/pytest_rng/tests/test_pytest.py:23: in assert_all_passed
+    outcomes = result.parseoutcomes()
+               ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/pytester.py:570: in parseoutcomes
+    return self.parse_summary_nouns(self.outlines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class '_pytest.pytester.RunResult'>, lines = []
+    @classmethod
+    def parse_summary_nouns(cls, lines) -> dict[str, int]:
+        """Extract the nouns from a pytest terminal summary line.
+        It always returns the plural noun for consistency::
+            ======= 1 failed, 1 passed, 1 warning, 1 error in 0.13s ====
+        Will return ``{"failed": 1, "passed": 1, "warnings": 1, "errors": 1}``.
+        """
+        for line in reversed(lines):
+            if rex_session_duration.search(line):
+                outcomes = rex_outcome.findall(line)
+                ret = {noun: int(count) for (count, noun) in outcomes}
+                break
+        else:
+>           raise ValueError(
+                "Pytest terminal summary report not found. "
+                "Plugins that modify pytest's terminal output can break outcome "
+                "parsing. Disable the plugin for the test run, for example with "
+                "`-p no:<plugin>`, or disable plugin autoloading with "
+                "`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`."
+            )
+E           ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:<plugin>`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.
+/usr/local/lib/python3.13/site-packages/_pytest/pytester.py:588: ValueError
+----------------------------- Captured stdout call -----------------------------
+running: /usr/local/bin/python -mpytest --basetemp=/tmp/pytest-of-unknown/pytest-0/test_salt0/runpytest-0 --cache-clear --rng-salt cli-salt
+     in: /tmp/pytest-of-unknown/pytest-0/test_salt0
+running: /usr/local/bin/python -mpytest --basetemp=/tmp/pytest-of-unknown/pytest-0/test_salt0/runpytest-1 --rng-salt cli-salt
+     in: /tmp/pytest-of-unknown/pytest-0/test_salt0
+----------------------------- Captured stderr call -----------------------------
+ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]
+python -m pytest: error: unrecognized arguments: --rng-salt
+  inifile: None
+  rootdir: /tmp/pytest-of-unknown/pytest-0/test_salt0
+ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]
+python -m pytest: error: unrecognized arguments: --rng-salt
+  inifile: None
+  rootdir: /tmp/pytest-of-unknown/pytest-0/test_salt0
+=========================== short test summary info ============================
+FAILED pytest_rng/tests/test_pytest.py::test_fixture_consistency - assert 1 == 0
+FAILED pytest_rng/tests/test_pytest.py::test_salt - ValueError: Pytest termin...
+2 failed in 1.84s
+===RUNNER===pytest
+===DONE===

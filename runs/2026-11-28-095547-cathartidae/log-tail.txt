@@ -1,0 +1,34 @@
+==================================== ERRORS ====================================
+_ ERROR collecting cathartidae/unit_tests/test_decorators_against_different_functions.py _
+cathartidae/unit_tests/test_decorators_against_different_functions.py:7: in <module>
+    from cathartidae.control_decorators import *
+cathartidae/control_decorators.py:1: in <module>
+    from cathartidae.abstract_block import *
+cathartidae/abstract_block/__init__.py:1: in <module>
+    from cathartidae.abstract_block.for_block import ForBlock, ForBlockGenerator
+cathartidae/abstract_block/for_block.py:1: in <module>
+    from cathartidae.abstract_block.abstract_block import AbstractBlock
+cathartidae/abstract_block/abstract_block.py:6: in <module>
+    @attr.s
+     ^^^^^^
+E   AttributeError: module 'attr' has no attribute 's'
+_______ ERROR collecting cathartidae/unit_tests/test_decorators_basic.py _______
+cathartidae/unit_tests/test_decorators_basic.py:5: in <module>
+    from cathartidae.control_decorators import *
+cathartidae/control_decorators.py:1: in <module>
+    from cathartidae.abstract_block import *
+cathartidae/abstract_block/__init__.py:1: in <module>
+    from cathartidae.abstract_block.for_block import ForBlock, ForBlockGenerator
+cathartidae/abstract_block/for_block.py:1: in <module>
+    from cathartidae.abstract_block.abstract_block import AbstractBlock
+cathartidae/abstract_block/abstract_block.py:6: in <module>
+    @attr.s
+     ^^^^^^
+E   AttributeError: module 'attr' has no attribute 's'
+=========================== short test summary info ============================
+ERROR cathartidae/unit_tests/test_decorators_against_different_functions.py
+ERROR cathartidae/unit_tests/test_decorators_basic.py - AttributeError: modul...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 1.45s
+===RUNNER===pytest
+===DONE===

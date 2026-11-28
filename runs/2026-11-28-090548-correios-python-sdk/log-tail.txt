@@ -1,0 +1,60 @@
+>       result = correios.get_shipping_rates(origin,destination,package,[Correios.SERVICE_PAC])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_correios.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+correios/correios.py:52: in get_shipping_rates
+    response = requests.get(self.API_SHIPPING_RATE_ENDPOINT,payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+url = 'http://ws.correios.com.br/calculador/CalcPrecoPrazo.aspx'
+payload = {'sCepOrigem': '10000000', 'sCepDestino': '30000000', 'nCdServico': '04510', 'sCdMaoPropria': 'N', ...}
+    def get_shipping_rates_single_service_success(url,payload):
+        fname = 'mock_correios_get_shipping_rate_single_service_result_success.xml'
+>       with open(RESOURCES_DIR + '/' + fname,'r') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/correios-python-sdk-1.0.4/tests/resources/mock_correios_get_shipping_rate_single_service_result_success.xml'
+tests/test_correios.py:19: FileNotFoundError
+_ TestCorreios.test_correios_get_shipping_rates_single_service_success_with_contract _
+self = <tests.test_correios.TestCorreios testMethod=test_correios_get_shipping_rates_single_service_success_with_contract>
+    @patch('requests.get', new=MockRequests.get_shipping_rates_single_service_success)
+    def test_correios_get_shipping_rates_single_service_success_with_contract(self):
+        correios = Correios()
+        correios.set_credentials('someuser','somepass')
+        package = BoxPackage()
+        package.add_item(1.0,2.0,3.0,0.3)
+        origin = '10000000'
+        destination = '30000000'
+>       result = correios.get_shipping_rates(origin,destination,package,[Correios.SERVICE_PAC])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_correios.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+correios/correios.py:52: in get_shipping_rates
+    response = requests.get(self.API_SHIPPING_RATE_ENDPOINT,payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+url = 'http://ws.correios.com.br/calculador/CalcPrecoPrazo.aspx'
+payload = {'sCepOrigem': '10000000', 'sCepDestino': '30000000', 'nCdServico': '04510', 'sCdMaoPropria': 'N', ...}
+    def get_shipping_rates_single_service_success(url,payload):
+        fname = 'mock_correios_get_shipping_rate_single_service_result_success.xml'
+>       with open(RESOURCES_DIR + '/' + fname,'r') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/correios-python-sdk-1.0.4/tests/resources/mock_correios_get_shipping_rate_single_service_result_success.xml'
+tests/test_correios.py:19: FileNotFoundError
+=============================== warnings summary ===============================
+correios/correios.py:36
+  /work/src/correios-python-sdk-1.0.4/correios/correios.py:36: SyntaxWarning: invalid escape sequence '\D'
+    'sCepOrigem': re.sub('\D','',origin),
+correios/correios.py:37
+  /work/src/correios-python-sdk-1.0.4/correios/correios.py:37: SyntaxWarning: invalid escape sequence '\D'
+    'sCepDestino': re.sub('\D','',destination),
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_correios.py::TestCorreios::test_correios_get_shipping_rates_multiple_service_errors
+FAILED tests/test_correios.py::TestCorreios::test_correios_get_shipping_rates_multiple_service_success
+FAILED tests/test_correios.py::TestCorreios::test_correios_get_shipping_rates_multiple_service_success_with_contract
+FAILED tests/test_correios.py::TestCorreios::test_correios_get_shipping_rates_single_service_errors
+FAILED tests/test_correios.py::TestCorreios::test_correios_get_shipping_rates_single_service_success
+FAILED tests/test_correios.py::TestCorreios::test_correios_get_shipping_rates_single_service_success_with_contract
+6 failed, 67 passed, 2 warnings in 1.62s
+===RUNNER===pytest
+===DONE===

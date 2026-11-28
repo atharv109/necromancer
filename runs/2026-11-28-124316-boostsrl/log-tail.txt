@@ -1,0 +1,60 @@
+/usr/local/lib/python3.13/pathlib/_local.py:722: FileExistsError
+_________________________ test_show_versions_no_github _________________________
+capsys = <_pytest.capture.CaptureFixture object at 0x75401c1fb8c0>
+    def test_show_versions_no_github(capsys):
+        """Assert that strings are in the output when github=False"""
+>       show_versions(github=False)
+boostsrl/utils/tests/test_show_versions.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+github = False
+    def show_versions(github=True):
+        """Print debugging information.
+        Parameters
+        ----------
+        github : bool (Default: True)
+            If true, wrap system info with GitHub markup.
+        """
+>       from sklearn.utils._show_versions import _get_sys_info, _get_blas_info
+E       ImportError: cannot import name '_get_blas_info' from 'sklearn.utils._show_versions' (/tmp/.local/lib/python3.13/site-packages/sklearn/utils/_show_versions.py)
+boostsrl/utils/_show_versions.py:60: ImportError
+__________________________ test_show_versions_github ___________________________
+capsys = <_pytest.capture.CaptureFixture object at 0x75401bfd6210>
+    def test_show_versions_github(capsys):
+        """Assert that GitHub markdown is wrapped when github=True"""
+>       show_versions(github=True)
+boostsrl/utils/tests/test_show_versions.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+github = True
+    def show_versions(github=True):
+        """Print debugging information.
+        Parameters
+        ----------
+        github : bool (Default: True)
+            If true, wrap system info with GitHub markup.
+        """
+>       from sklearn.utils._show_versions import _get_sys_info, _get_blas_info
+E       ImportError: cannot import name '_get_blas_info' from 'sklearn.utils._show_versions' (/tmp/.local/lib/python3.13/site-packages/sklearn/utils/_show_versions.py)
+boostsrl/utils/_show_versions.py:60: ImportError
+=========================== short test summary info ============================
+FAILED boostsrl/tests/test_database.py::test_initialize_from_files_not_lazy
+FAILED boostsrl/tests/test_database.py::test_lazy_write - FileNotFoundError: ...
+FAILED boostsrl/tests/test_database.py::test_nonlazy_write - FileNotFoundErro...
+FAILED boostsrl/tests/test_database.py::test_mixed_write - FileNotFoundError:...
+FAILED boostsrl/tests/test_rdn.py::test_learn_example_dataset_1[1] - RuntimeE...
+FAILED boostsrl/tests/test_rdn.py::test_learn_example_dataset_1[2] - RuntimeE...
+FAILED boostsrl/tests/test_rdn.py::test_learn_example_dataset_1[3] - RuntimeE...
+FAILED boostsrl/tests/test_rdn.py::test_learn_example_dataset_1[4] - RuntimeE...
+FAILED boostsrl/tests/test_rdn.py::test_learn_example_dataset_1[5] - RuntimeE...
+FAILED boostsrl/tests/test_rdn.py::test_predict_example_data[1] - RuntimeErro...
+FAILED boostsrl/tests/test_rdn.py::test_predict_example_data[2] - RuntimeErro...
+FAILED boostsrl/tests/test_rdn.py::test_predict_example_data[3] - RuntimeErro...
+FAILED boostsrl/tests/test_rdn.py::test_predict_example_data[4] - RuntimeErro...
+FAILED boostsrl/tests/test_rdn.py::test_predict_example_data[5] - RuntimeErro...
+FAILED boostsrl/tests/test_rdn.py::test_predict_proba_test_data - RuntimeErro...
+FAILED boostsrl/tests/test_system_manager_reset.py::test_soft_reset - Asserti...
+FAILED boostsrl/tests/test_system_manager_reset.py::test_soft_reset_with_dirs
+FAILED boostsrl/utils/tests/test_show_versions.py::test_show_versions_no_github
+FAILED boostsrl/utils/tests/test_show_versions.py::test_show_versions_github
+19 failed, 162 passed in 6.23s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+kwargs = {}
+    def __init__(self, maxvol=100, *args, **kwargs):
+>       self._mpd = MPDClient(*args, **kwargs)
+                    ^^^^^^^^^
+E       NameError: name 'MPDClient' is not defined
+piripherals/mpd.py:34: NameError
+---------------------------- Captured stdout setup -----------------------------
+[]
+=============================== warnings summary ===============================
+tests/test_event.py::test_loop
+  /usr/local/lib/python3.13/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-1 (poll)
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/piripherals-0.1a9/piripherals/button.py", line 281, in poll
+      self.update(GPIO.input(pin) == pressed)
+                  ^^^^
+  NameError: name 'GPIO' is not defined
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))Traceback (most recent call last):
+tests/test_util.py::test_fork
+  /usr/local/lib/python3.13/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-18 (loop)
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/piripherals-0.1a9/piripherals/util.py", line 115, in loop
+      if is_reset():
+         ~~~~~~~~^^
+    File "/work/src/piripherals-0.1a9/piripherals/util.py", line 104, in is_reset
+      def is_reset(): return GPIO.input(pin) == reset
+                             ^^^^
+  NameError: name 'GPIO' is not defined
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_mpd.py::test_mpd_connect - NameError: name 'MPDClient' is no...
+ERROR tests/test_mpd.py::test_volume - NameError: name 'MPDClient' is not def...
+ERROR tests/test_mpd.py::test_toggle_play - NameError: name 'MPDClient' is no...
+ERROR tests/test_mpd.py::test_save_playlist - NameError: name 'MPDClient' is ...
+ERROR tests/test_mpd.py::test_load_playlist - NameError: name 'MPDClient' is ...
+ERROR tests/test_mpd.py::test_playlist - NameError: name 'MPDClient' is not d...
+ERROR tests/test_mpd.py::test_playlist_find_next_single_album - NameError: na...
+ERROR tests/test_mpd.py::test_playlist_find_next_two_albums - NameError: name...
+ERROR tests/test_mpd.py::test_playlist_find_prev_single_album - NameError: na...
+ERROR tests/test_mpd.py::test_playlist_find_prev_two_albums - NameError: name...
+ERROR tests/test_mpd.py::test_playlist_find_prev_three_albums - NameError: na...
+68 passed, 6 xfailed, 2 warnings, 11 errors in 36.14s
+===RUNNER===pytest
+===DONE===

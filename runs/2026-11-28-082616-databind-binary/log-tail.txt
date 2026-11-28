@@ -1,0 +1,25 @@
+==================================== ERRORS ====================================
+_____________ ERROR collecting src/databind/binary/test_binary.py ______________
+ImportError while importing test module '/work/src/databind.binary-0.2.1/src/databind/binary/test_binary.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/databind/binary/__init__.py:8: in <module>
+    from databind.core import Context, Registry
+/tmp/.local/lib/python3.13/site-packages/databind/core/__init__.py:10: in <module>
+    from ._converter import *
+/tmp/.local/lib/python3.13/site-packages/databind/core/_converter.py:7: in <module>
+    from ._datamodel import (
+/tmp/.local/lib/python3.13/site-packages/databind/core/_datamodel.py:14: in <module>
+    from ._union import (UnionResolver, ClassUnionResolver, InterfaceUnionResolver,
+/tmp/.local/lib/python3.13/site-packages/databind/core/_union.py:5: in <module>
+    from pkg_resources import iter_entry_points, EntryPoint
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR src/databind/binary/test_binary.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.65s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,12 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+tests/test_fetch_result.py:5
+  /work/src/async-fetcher-0.3.6/tests/test_fetch_result.py:5: PytestUnknownMarkWarning: Unknown pytest.mark.fetch_result - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.fetch_result
+tests/test_fetcher.py:15
+  /work/src/async-fetcher-0.3.6/tests/test_fetcher.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.fetcher - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.fetcher
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 2 warnings in 0.72s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/mets_test.py:3: in <module>
+    from eulxml.xmlmap  import load_xmlobject_from_string, load_xmlobject_from_file
+/tmp/.local/lib/python3.13/site-packages/eulxml/__init__.py:19: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+______________________ ERROR collecting test/mods_test.py ______________________
+ImportError while importing test module '/work/src/bdrxml-1.4/test/mods_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/mods_test.py:2: in <module>
+    from eulxml.xmlmap  import load_xmlobject_from_string
+/tmp/.local/lib/python3.13/site-packages/eulxml/__init__.py:19: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+______________________ ERROR collecting test/rels_test.py ______________________
+ImportError while importing test module '/work/src/bdrxml-1.4/test/rels_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/rels_test.py:3: in <module>
+    from bdrxml import foxml, rels
+bdrxml/foxml.py:38: in <module>
+    from eulxml import xmlmap
+/tmp/.local/lib/python3.13/site-packages/eulxml/__init__.py:19: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________________ ERROR collecting test/rights_test.py _____________________
+ImportError while importing test module '/work/src/bdrxml-1.4/test/rights_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/rights_test.py:2: in <module>
+    from eulxml.xmlmap  import load_xmlobject_from_string
+/tmp/.local/lib/python3.13/site-packages/eulxml/__init__.py:19: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR test/darwincore_test.py
+ERROR test/foxml_test.py
+ERROR test/irMetadata_test.py
+ERROR test/mets_test.py
+ERROR test/mods_test.py
+ERROR test/rels_test.py
+ERROR test/rights_test.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!!
+7 errors in 1.06s
+===RUNNER===pytest
+===DONE===

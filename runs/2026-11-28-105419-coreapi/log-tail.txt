@@ -1,0 +1,26 @@
+no tests ran in 0.34s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: coreapi (unittest.loader._FailedTest.coreapi)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: coreapi
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/coreapi-2.3.3/coreapi/__init__.py", line 2, in <module>
+    from coreapi import auth, codecs, exceptions, transports, utils
+  File "/work/src/coreapi-2.3.3/coreapi/auth.py", line 1, in <module>
+    from coreapi.utils import domain_matches
+  File "/work/src/coreapi-2.3.3/coreapi/utils.py", line 5, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

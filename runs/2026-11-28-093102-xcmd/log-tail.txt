@@ -1,0 +1,23 @@
+......F.............                                                     [100%]
+=================================== FAILURES ===================================
+____________________ ParamsParsingTestCase.test_dash_error _____________________
+self = <xcmd.tests.test_params_parsing.ParamsParsingTestCase testMethod=test_dash_error>
+    def test_dash_error(self):
+        @ensure_params(Required('path'))
+        def cat(self, params):
+            """ prints a path """
+            pass
+        # patch the print func
+        output = []
+        def capture(msg):
+            output.append(msg)
+        setattr(cat, 'print_function', capture)
+        cat(self, '-h')
+>       self.assertIn('cat:  prints a path', ''.join(output))
+E       AssertionError: 'cat:  prints a path' not found in '\nWrong params: the following arguments are required: path, expected: path\n\ncat: prints a path '
+xcmd/tests/test_params_parsing.py:199: AssertionError
+=========================== short test summary info ============================
+FAILED xcmd/tests/test_params_parsing.py::ParamsParsingTestCase::test_dash_error
+1 failed, 19 passed in 1.60s
+===RUNNER===pytest
+===DONE===

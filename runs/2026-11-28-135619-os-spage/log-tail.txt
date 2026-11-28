@@ -1,0 +1,57 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_offpage_reader.py _________________
+ImportError while importing test module '/work/src/os-spage-0.5.1/tests/test_offpage_reader.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_offpage_reader.py:3: in <module>
+    from os_spage import open_file, read
+/tmp/.local/lib/python3.13/site-packages/os_spage/__init__.py:4: in <module>
+    from .offpage_reader import OffpageReader, read as read_offpage
+/tmp/.local/lib/python3.13/site-packages/os_spage/offpage_reader.py:4: in <module>
+    from .validator import simple_check_url
+/tmp/.local/lib/python3.13/site-packages/os_spage/validator.py:5: in <module>
+    from jsonschema.compat import str_types
+E   ModuleNotFoundError: No module named 'jsonschema.compat'
+_______________ ERROR collecting tests/test_reader_and_writer.py _______________
+ImportError while importing test module '/work/src/os-spage-0.5.1/tests/test_reader_and_writer.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_reader_and_writer.py:6: in <module>
+    from os_spage import open_file, read, write
+/tmp/.local/lib/python3.13/site-packages/os_spage/__init__.py:4: in <module>
+    from .offpage_reader import OffpageReader, read as read_offpage
+/tmp/.local/lib/python3.13/site-packages/os_spage/offpage_reader.py:4: in <module>
+    from .validator import simple_check_url
+/tmp/.local/lib/python3.13/site-packages/os_spage/validator.py:5: in <module>
+    from jsonschema.compat import str_types
+E   ModuleNotFoundError: No module named 'jsonschema.compat'
+___________________ ERROR collecting tests/test_validator.py ___________________
+ImportError while importing test module '/work/src/os-spage-0.5.1/tests/test_validator.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_validator.py:1: in <module>
+    from os_spage.validator import check_error_reason, simple_check_url
+/tmp/.local/lib/python3.13/site-packages/os_spage/__init__.py:4: in <module>
+    from .offpage_reader import OffpageReader, read as read_offpage
+/tmp/.local/lib/python3.13/site-packages/os_spage/offpage_reader.py:4: in <module>
+    from .validator import simple_check_url
+/tmp/.local/lib/python3.13/site-packages/os_spage/validator.py:5: in <module>
+    from jsonschema.compat import str_types
+E   ModuleNotFoundError: No module named 'jsonschema.compat'
+=========================== short test summary info ============================
+ERROR tests/test_offpage_reader.py
+ERROR tests/test_reader_and_writer.py
+ERROR tests/test_validator.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.94s
+===RUNNER===pytest
+===DONE===

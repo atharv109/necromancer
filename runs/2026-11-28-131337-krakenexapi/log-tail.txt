@@ -1,0 +1,14 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+__________________________ test_api_assumed_responses __________________________
+tests/test_krakenexapi_api_basic.py:2: in test_api_assumed_responses
+    _ = api_public._get_asset_pairs_static_values()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/krakenexapi/api.py:421: in _get_asset_pairs_static_values
+    raise RuntimeError(
+E   RuntimeError: Unexpected results, API may have changed.Please contact the library creator.
+=========================== short test summary info ============================
+FAILED tests/test_krakenexapi_api_basic.py::test_api_assumed_responses - Runt...
+1 failed, 4 passed in 7.94s
+===RUNNER===pytest
+===DONE===

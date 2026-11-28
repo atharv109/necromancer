@@ -1,0 +1,44 @@
+.........................FF                                              [100%]
+=================================== FAILURES ===================================
+_____________________________ test_colorlog_module _____________________________
+test_logger = <function test_logger.<locals>.function at 0x714bfd1b39c0>
+    def test_colorlog_module(test_logger):
+>       test_logger(colorlog)
+colorlog/tests/test_logging.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+colorlog/tests/conftest.py:43: in function
+    assert_log_message(logger.debug, 'a debug message', capsys),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+colorlog/tests/conftest.py:24: in assert_log_message
+    log_function(message)
+colorlog/logging.py:32: in wrapper
+    basicConfig()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+kwargs = {}
+    def basicConfig(**kwargs):
+        """Call ``logging.basicConfig`` and override the formatter it creates."""
+        logging.basicConfig(**kwargs)
+>       logging._acquireLock()
+        ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'logging' has no attribute '_acquireLock'
+colorlog/logging.py:16: AttributeError
+__________________________ test_colorlog_basicConfig ___________________________
+test_logger = <function test_logger.<locals>.function at 0x714bfd350900>
+    def test_colorlog_basicConfig(test_logger):
+>       colorlog.basicConfig()
+colorlog/tests/test_logging.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+kwargs = {}
+    def basicConfig(**kwargs):
+        """Call ``logging.basicConfig`` and override the formatter it creates."""
+        logging.basicConfig(**kwargs)
+>       logging._acquireLock()
+        ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'logging' has no attribute '_acquireLock'
+colorlog/logging.py:16: AttributeError
+=========================== short test summary info ============================
+FAILED colorlog/tests/test_logging.py::test_colorlog_module - AttributeError:...
+FAILED colorlog/tests/test_logging.py::test_colorlog_basicConfig - AttributeE...
+2 failed, 25 passed in 1.79s
+===RUNNER===pytest
+===DONE===

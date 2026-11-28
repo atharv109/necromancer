@@ -1,0 +1,60 @@
+        if return_when not in (FIRST_COMPLETED, FIRST_EXCEPTION, ALL_COMPLETED):
+            raise ValueError(f'Invalid return_when value: {return_when}')
+        fs = set(fs)
+        if any(coroutines.iscoroutine(f) for f in fs):
+>           raise TypeError("Passing coroutines is forbidden, use tasks explicitly.")
+E           TypeError: Passing coroutines is forbidden, use tasks explicitly.
+/usr/local/lib/python3.13/asyncio/tasks.py:457: TypeError
+____________________________ test_hello_world_class ____________________________
+capsys = <_pytest.capture.CaptureFixture object at 0x744bc79f8b00>
+    def test_hello_world_class(capsys):
+        app = asynccli.App(MyCLI)/usr/local/lib/python3.13/site-packages/_pytest/unraisableexception.py:29: RuntimeWarning: coroutine 'Calculator.call' was never awaited
+  gc.collect()
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/site-packages/_pytest/unraisableexception.py:29: RuntimeWarning: coroutine 'mycli' was never awaited
+  gc.collect()
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+>       app.run()
+tests/test_hello_world.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+asynccli/app.py:11: in run
+    tasks = self.__call_tasks()
+            ^^^^^^^^^^^^^^^^^^^
+asynccli/app.py:18: in __call_tasks
+    called = task()
+             ^^^^^^
+asynccli/cli.py:61: in __init__
+    self._parse_args()
+asynccli/cli.py:68: in _parse_args
+    self.parser.parse_args(namespace=self)
+/usr/local/lib/python3.13/argparse.py:1930: in parse_args
+    self.error(msg)
+/usr/local/lib/python3.13/argparse.py:2686: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = ArgumentParser(prog='__main__.py', usage=None, description=None, formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = '__main__.py: error: unrecognized arguments: -q --color=no -rfE\n'
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+/usr/local/lib/python3.13/argparse.py:2673: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h]
+__main__.py: error: unrecognized arguments: -q --color=no -rfE
+=============================== warnings summary ===============================
+tests/test_calculator.py::test_calculator_with_multiplication
+  /work/src/asynccli-0.1.3/asynccli/app.py:7: DeprecationWarning: There is no current event loop
+    self.loop = asyncio.get_event_loop()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_calculator.py::test_calculator_with_multiplication - TypeEr...
+FAILED tests/test_calculator.py::test_calculator_with_division - TypeError: P...
+FAILED tests/test_division_calculator.py::test_division_calculator - TypeErro...
+FAILED tests/test_hello_world.py::test_hello_world_basic - TypeError: Passing...
+FAILED tests/test_hello_world.py::test_hello_world_class - SystemExit: 2
+5 failed, 1 passed, 1 warning in 1.38s
+===RUNNER===pytest
+===DONE===

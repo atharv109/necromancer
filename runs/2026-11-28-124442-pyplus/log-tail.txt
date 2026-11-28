@@ -1,0 +1,53 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting src/tests/test_data.py ____________________
+src/tests/test_data.py:8: in <module>
+    DIR = LazyPath(__file__)
+          ^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pyplus/path.py:17: in __new__
+    self = cls._from_parts(args, init=False)
+           ^^^^^^^^^^^^^^^
+E   AttributeError: type object 'LazyPosixPath' has no attribute '_from_parts'
+___________________ ERROR collecting src/tests/test_json.py ____________________
+src/tests/test_json.py:6: in <module>
+    DIR = LazyPath(__file__)
+          ^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pyplus/path.py:17: in __new__
+    self = cls._from_parts(args, init=False)
+           ^^^^^^^^^^^^^^^
+E   AttributeError: type object 'LazyPosixPath' has no attribute '_from_parts'
+__________________ ERROR collecting src/tests/test_object.py ___________________
+src/tests/test_object.py:6: in <module>
+    DIR = LazyPath(__file__)
+          ^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pyplus/path.py:17: in __new__
+    self = cls._from_parts(args, init=False)
+           ^^^^^^^^^^^^^^^
+E   AttributeError: type object 'LazyPosixPath' has no attribute '_from_parts'
+___________________ ERROR collecting src/tests/test_table.py ___________________
+src/tests/test_table.py:6: in <module>
+    DIR = LazyPath(__file__)
+          ^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pyplus/path.py:17: in __new__
+    self = cls._from_parts(args, init=False)
+           ^^^^^^^^^^^^^^^
+E   AttributeError: type object 'LazyPosixPath' has no attribute '_from_parts'
+=============================== warnings summary ===============================
+src/tests/test_string.py:24
+  /work/src/repo/src/tests/test_string.py:24: SyntaxWarning: invalid escape sequence '\k'
+    assert ["key1", "key2", "key3"] == alias2keys("key1\key2\key3")
+src/tests/test_string.py:33
+  /work/src/repo/src/tests/test_string.py:33: SyntaxWarning: invalid escape sequence '\k'
+    assert [b"key1", b"key2", b"key3"] == alias2keys(b"key1\key2\key3")
+src/tests/test_string.py:42
+  /work/src/repo/src/tests/test_string.py:42: SyntaxWarning: invalid escape sequence '\k'
+    assert ["key1", "key2", "key3"] == alias2keys("key1\key2\key3")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR src/tests/test_data.py - AttributeError: type object 'LazyPosixPath' ha...
+ERROR src/tests/test_json.py - AttributeError: type object 'LazyPosixPath' ha...
+ERROR src/tests/test_object.py - AttributeError: type object 'LazyPosixPath' ...
+ERROR src/tests/test_table.py - AttributeError: type object 'LazyPosixPath' h...
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 warnings, 4 errors in 2.36s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,32 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting tangled/tests/test_registry.py ________________
+ImportError while importing test module '/work/src/tangled-1.0a12/tangled/tests/test_registry.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tangled/tests/test_registry.py:4: in <module>
+    from tangled.registry import Registry
+tangled/registry.py:2: in <module>
+    from collections import MutableMapping, MutableSequence, OrderedDict
+E   ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+________________ ERROR collecting tangled/tests/test_scripts.py ________________
+ImportError while importing test module '/work/src/tangled-1.0a12/tangled/tests/test_scripts.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tangled/tests/test_scripts.py:3: in <module>
+    from tangled import __main__
+tangled/__main__.py:2: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tangled/tests/test_registry.py
+ERROR tangled/tests/test_scripts.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 1.36s
+===RUNNER===pytest
+===DONE===

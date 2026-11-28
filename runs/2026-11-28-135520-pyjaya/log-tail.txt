@@ -1,0 +1,60 @@
+self = <tests.test_JayaClasic.TestUnconstrainedJayaClasicInRastringin object at 0x73c7463179d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73c7461d0d10>
+    def test_second_iteration(self, monkeypatch):
+        """Tests second iteration."""
+        def rn():
+            self.index += 1
+            return self.rn[self.index-1]
+        monkeypatch.setattr(np.random, 'rand', rn)
+        listVars = [VariableFloat(-5.12, 5.12) for i in range(2)]
+>       ja = JayaClasic(5, listVars, rastrigin, population=self.population)
+                                                           ^^^^^^^^^^^^^^^
+E       AttributeError: 'TestUnconstrainedJayaClasicInRastringin' object has no attribute 'population'
+tests/test_JayaClasic.py:155: AttributeError
+_________ TestUnconstrainedJayaClasicInRastringin.test_third_iteration _________
+self = <tests.test_JayaClasic.TestUnconstrainedJayaClasicInRastringin object at 0x73c74633f5c0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73c74637ff00>
+    def test_third_iteration(self, monkeypatch):
+        """Tests third iteration."""
+        def rn():
+            self.index += 1
+            return self.rn[self.index-1]
+        monkeypatch.setattr(np.random, 'rand', rn)
+        listVars = [VariableFloat(-5.12, 5.12) for i in range(2)]
+>       ja = JayaClasic(5, listVars, rastrigin, population=self.population)
+                                                           ^^^^^^^^^^^^^^^
+E       AttributeError: 'TestUnconstrainedJayaClasicInRastringin' object has no attribute 'population'
+tests/test_JayaClasic.py:175: AttributeError
+__________ TestConstrainedJayaClasicInHimmelblau.test_first_iteration __________
+self = <tests.test_JayaClasic.TestConstrainedJayaClasicInHimmelblau object at 0x73c746317d90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73c7463d2950>
+    def test_first_iteration(self, monkeypatch):
+        """Tests first iteration."""
+        def rn():
+            self.index += 1
+            return self.rn[self.index-1]
+        monkeypatch.setattr(np.random, 'rand', rn)
+        listVars = [VariableFloat(-5.0, 5.0) for i in range(2)]
+        ja = JayaClasic(
+>           5, listVars, himmelblau, population=self.population,
+                                                ^^^^^^^^^^^^^^^
+            listConstraints=[
+                himmelblauConstraintOne,
+                himmelblauConstraintTwo])
+E       AttributeError: 'TestConstrainedJayaClasicInHimmelblau' object has no attribute 'population'
+tests/test_JayaClasic.py:218: AttributeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_JayaClasic.py::TestUnconstrainedJayaClasicInSphere::test_first_iteration
+FAILED tests/test_JayaClasic.py::TestUnconstrainedJayaClasicInSphere::test_second_iteration
+FAILED tests/test_JayaClasic.py::TestUnconstrainedJayaClasicInRastringin::test_first_iteration
+FAILED tests/test_JayaClasic.py::TestUnconstrainedJayaClasicInRastringin::test_second_iteration
+FAILED tests/test_JayaClasic.py::TestUnconstrainedJayaClasicInRastringin::test_third_iteration
+FAILED tests/test_JayaClasic.py::TestConstrainedJayaClasicInHimmelblau::test_first_iteration
+6 failed, 1 warning in 1.43s
+===RUNNER===pytest
+===DONE===

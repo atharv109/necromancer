@@ -1,0 +1,20 @@
+no tests ran in 0.20s
+===RUNNER===pytest
+/work/src/baconlang-1.0.7/baconlang/interpret.py:102: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  if s_clusters[-1][0] is 0:
+/work/src/baconlang-1.0.7/baconlang/parse.py:11: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if symbol is "[" or symbol is "]":
+/work/src/baconlang-1.0.7/baconlang/parse.py:11: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if symbol is "[" or symbol is "]":
+/work/src/baconlang-1.0.7/baconlang/parse.py:14: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if len(symbol) and symbol[0] is '"' and symbol[-1] is '"':
+/work/src/baconlang-1.0.7/baconlang/parse.py:14: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if len(symbol) and symbol[0] is '"' and symbol[-1] is '"':
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

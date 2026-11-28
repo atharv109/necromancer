@@ -1,0 +1,56 @@
+==================================== ERRORS ====================================
+__________ ERROR collecting credentials_manager/test_creds_manager.py __________
+/usr/local/lib/python3.13/importlib/metadata/__init__.py:262: in __getitem__
+    return next(iter(self.select(name=name)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   StopIteration
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+credentials_manager/__init__.py:4: in <module>
+    import keyring
+/tmp/.local/lib/python3.13/site-packages/keyring/__init__.py:1: in <module>
+    from .core import (
+/tmp/.local/lib/python3.13/site-packages/keyring/core.py:192: in <module>
+    init_backend()
+/tmp/.local/lib/python3.13/site-packages/keyring/core.py:96: in init_backend
+    filter(limit, backend.get_all_keyring()),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/keyring/util/__init__.py:22: in wrapper
+    func.always_returns = func(*args, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/keyring/backend.py:216: in get_all_keyring
+    _load_plugins()
+/tmp/.local/lib/python3.13/site-packages/keyring/backend.py:199: in _load_plugins
+    entry_points = metadata.entry_points()['keyring.backends']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/importlib/metadata/__init__.py:264: in __getitem__
+    raise KeyError(name)
+E   KeyError: 'keyring.backends'
+=========================== short test summary info ============================
+ERROR credentials_manager/test_creds_manager.py - KeyError: 'keyring.backends'
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.47s
+===RUNNER===pytest
+===DONE===

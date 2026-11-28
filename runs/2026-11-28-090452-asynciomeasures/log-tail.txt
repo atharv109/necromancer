@@ -1,0 +1,42 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_datadog.py ____________________
+tests/test_datadog.py:1: in <module>
+    import asynciomeasures
+asynciomeasures/__init__.py:8: in <module>
+    from .clients import *
+asynciomeasures/clients/__init__.py:1: in <module>
+    from .datadog import Datadog
+asynciomeasures/clients/datadog/__init__.py:1: in <module>
+    from .client import *
+asynciomeasures/clients/datadog/client.py:4: in <module>
+    from asynciomeasures.clients.bases import Client
+asynciomeasures/clients/bases.py:10: in <module>
+    class Client(metaclass=ABCMeta):
+asynciomeasures/clients/bases.py:57: in Client
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+____________________ ERROR collecting tests/test_statsd.py _____________________
+tests/test_statsd.py:1: in <module>
+    import asynciomeasures
+asynciomeasures/__init__.py:8: in <module>
+    from .clients import *
+asynciomeasures/clients/__init__.py:1: in <module>
+    from .datadog import Datadog
+asynciomeasures/clients/datadog/__init__.py:1: in <module>
+    from .client import *
+asynciomeasures/clients/datadog/client.py:4: in <module>
+    from asynciomeasures.clients.bases import Client
+asynciomeasures/clients/bases.py:10: in <module>
+    class Client(metaclass=ABCMeta):
+asynciomeasures/clients/bases.py:57: in Client
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+=========================== short test summary info ============================
+ERROR tests/test_datadog.py - AttributeError: module 'asyncio' has no attribu...
+ERROR tests/test_statsd.py - AttributeError: module 'asyncio' has no attribut...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 1.47s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        client = Stomp(config)
+>       client.connect(host=VIRTUALHOST)
+stompest/tests/sync_client_integration_test.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/stompest/sync/client.py:114: in connect
+    for (broker, connectDelay) in self._failover:
+                                  ^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/stompest/protocol/failover.py:50: in __iter__
+    yield broker, self._delay()
+                  ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <stompest.protocol.failover.StompFailoverTransport object at 0x7c2057e0d8d0>
+    def _delay(self):
+        options = self._failoverUri.options
+        self._reconnectAttempts += 1
+        if self._reconnectAttempts == 0:
+            return 0
+        if (self._maxReconnectAttempts != -1) and (self._reconnectAttempts > self._maxReconnectAttempts):
+>           raise StompConnectTimeout('Reconnect timeout: %d attempts' % self._maxReconnectAttempts)
+E           stompest.error.StompConnectTimeout: Reconnect timeout: 0 attempts
+/tmp/.local/lib/python3.13/site-packages/stompest/protocol/failover.py:85: StompConnectTimeout
+------------------------------ Captured log call -------------------------------
+WARNING  stompest.sync.client:client.py:125 Could not connect to localhost:61612 [Could not establish connection [[Errno 111] Connection refused]]
+ERROR    stompest.sync.client:client.py:132 Reconnect failed [Reconnect timeout: 0 attempts]
+=============================== warnings summary ===============================
+stompest/tests/parser_test.py:294
+  /work/src/stompest-2.3.0/stompest/tests/parser_test.py:294: SyntaxWarning: invalid escape sequence '\c'
+    for badCharacter in (b'\r', b'\n', b'\c', b'\\', b':', b'\\h'):
+stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_1_integration
+stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_2_transaction
+stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_3_socket_failure_and_replay
+stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_3_timeout
+stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_4_integration_stomp_1_1
+stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_4_integration_stomp_1_2
+stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_5_integration_stomp_1_1_heartbeat
+stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_6_integration_stomp_1_1_encoding_and_escaping_headers
+  /work/src/stompest-2.3.0/stompest/tests/sync_client_integration_test.py:252: DeprecationWarning: ssl.OP_NO_SSL*/ssl.OP_NO_TLS* options are deprecated
+    sslContext.options |= ssl.OP_NO_TLSv1 | ssl.OP_NO_TLSv1_1 | ssl.OP_NO_SSLv3
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTest::test_1_integration
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTest::test_2_transaction
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTest::test_3_socket_failure_and_replay
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTest::test_3_timeout
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTest::test_4_integration_stomp_1_1
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTest::test_4_integration_stomp_1_2
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTest::test_5_integration_stomp_1_1_heartbeat
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTest::test_6_integration_stomp_1_1_encoding_and_escaping_headers
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_1_integration
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_2_transaction
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_3_socket_failure_and_replay
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_3_timeout
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_4_integration_stomp_1_1
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_4_integration_stomp_1_2
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_5_integration_stomp_1_1_heartbeat
+FAILED stompest/tests/sync_client_integration_test.py::SimpleStompIntegrationTestSSL::test_6_integration_stomp_1_1_encoding_and_escaping_headers
+16 failed, 72 passed, 9 warnings in 11.05s
+===PYTEST_FLAGS===--import-mode=importlib
+===RUNNER===pytest
+===DONE===

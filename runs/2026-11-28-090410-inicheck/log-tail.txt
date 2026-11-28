@@ -1,0 +1,60 @@
+    import dateparser
+/tmp/.local/lib/python3.13/site-packages/dateparser/__init__.py:4: in <module>
+    from .date import DateDataParser
+/tmp/.local/lib/python3.13/site-packages/dateparser/date.py:9: in <module>
+    import six
+E   ModuleNotFoundError: No module named 'six'
+_____________________ ERROR collecting tests/test_tools.py _____________________
+ImportError while importing test module '/work/src/inicheck-0.9.1/tests/test_tools.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tools.py:13: in <module>
+    from inicheck.tools import *
+inicheck/tools.py:5: in <module>
+    import inicheck.checkers
+inicheck/checkers.py:10: in <module>
+    from .utilities import (get_kw_match, is_kw_matched, is_valid, mk_lst,
+inicheck/utilities.py:4: in <module>
+    import dateparser
+/tmp/.local/lib/python3.13/site-packages/dateparser/__init__.py:4: in <module>
+    from .date import DateDataParser
+/tmp/.local/lib/python3.13/site-packages/dateparser/date.py:9: in <module>
+    import six
+E   ModuleNotFoundError: No module named 'six'
+___________________ ERROR collecting tests/test_utilities.py ___________________
+ImportError while importing test module '/work/src/inicheck-0.9.1/tests/test_utilities.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_utilities.py:12: in <module>
+    from inicheck.tools import get_user_config
+inicheck/tools.py:5: in <module>
+    import inicheck.checkers
+inicheck/checkers.py:10: in <module>
+    from .utilities import (get_kw_match, is_kw_matched, is_valid, mk_lst,
+inicheck/utilities.py:4: in <module>
+    import dateparser
+/tmp/.local/lib/python3.13/site-packages/dateparser/__init__.py:4: in <module>
+    from .date import DateDataParser
+/tmp/.local/lib/python3.13/site-packages/dateparser/date.py:9: in <module>
+    import six
+E   ModuleNotFoundError: No module named 'six'
+=========================== short test summary info ============================
+ERROR tests/test_changes.py
+ERROR tests/test_checkers.py
+ERROR tests/test_cli.py
+ERROR tests/test_config.py
+ERROR tests/test_entries.py
+ERROR tests/test_output.py
+ERROR tests/test_parsing.py
+ERROR tests/test_tools.py
+ERROR tests/test_utilities.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 9 errors during collection !!!!!!!!!!!!!!!!!!!!
+9 errors in 3.24s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,9 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+pysentiment2/utils.py:55
+  /work/src/pysentiment2-0.1.1/pysentiment2/utils.py:55: SyntaxWarning: invalid escape sequence '\w'
+    match = re.search('(\w+)', line)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 2.77s
+===RUNNER===pytest
+===DONE===

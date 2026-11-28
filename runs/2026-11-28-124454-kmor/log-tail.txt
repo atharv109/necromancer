@@ -1,0 +1,60 @@
+            else:  # use array indexing.
+                keep = ones(stop - start, dtype=bool)
+                keep[:stop - start:step] = False
+                slobj[axis] = slice(start, stop - numtodel)
+                slobj2 = [slice(None)] * ndim
+                slobj2[axis] = slice(start, stop)
+                arr = arr[tuple(slobj2)]
+                slobj2[axis] = keep
+                new[tuple(slobj)] = arr[tuple(slobj2)]
+            return conv.wrap(new, to_scalar=False)
+        if isinstance(obj, (int, integer)) and not isinstance(obj, bool):
+            single_value = True
+        else:
+            single_value = False
+            _obj = obj
+            obj = np.asarray(obj)
+            # `size == 0` to allow empty lists similar to indexing, but (as there)
+            # is really too generic:
+            if obj.size == 0 and not isinstance(_obj, np.ndarray):
+                obj = obj.astype(intp)
+            elif obj.size == 1 and obj.dtype.kind in "ui":
+                # For a size 1 integer array we can use the single-value path
+                # (most dtypes, except boolean, should just fail later).
+                obj = obj.item()
+                single_value = True
+        if single_value:
+            # optimization for a single value
+            if (obj < -N or obj >= N):
+                raise IndexError(
+                    f"index {obj} is out of bounds for axis {axis} with "
+                    f"size {N}")
+            if (obj < 0):
+                obj += N
+            newshape[axis] -= 1
+            new = empty(newshape, arr.dtype, arrorder)
+            slobj[axis] = slice(None, obj)
+            new[tuple(slobj)] = arr[tuple(slobj)]
+            slobj[axis] = slice(obj, None)
+            slobj2 = [slice(None)] * ndim
+            slobj2[axis] = slice(obj + 1, None)
+            new[tuple(slobj)] = arr[tuple(slobj2)]
+        else:
+            if obj.dtype == bool:
+                if obj.shape != (N,):
+                    raise ValueError('boolean array argument obj to delete '
+                                     'must be one dimensional and match the axis '
+                                     f'length of {N}')
+                # optimization, the other branch is slower
+                keep = ~obj
+            else:
+                keep = ones(N, dtype=bool)
+>               keep[obj,] = False
+                ^^^^^^^^^^
+E               IndexError: arrays used as indices must be of integer (or boolean) type
+/tmp/.local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:5393: IndexError
+=========================== short test summary info ============================
+FAILED kmor/kmor_test.py::test_simple_kmor - IndexError: arrays used as indic...
+1 failed in 0.79s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,24 @@
+no tests ran in 0.14s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: pipmap (unittest.loader._FailedTest.pipmap)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pipmap
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pipmap-0.0.5/pipmap/__init__.py", line 1, in <module>
+    from pipmap.mapper import Mapper
+  File "/work/src/pipmap-0.0.5/pipmap/mapper.py", line 1, in <module>
+    from collections import Iterable
+ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

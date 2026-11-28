@@ -1,0 +1,60 @@
+    from .node import Node
+lacquer/tree/node.py:15: in <module>
+    from inspect import getargspec
+E   ImportError: cannot import name 'getargspec' from 'inspect' (/usr/local/lib/python3.13/inspect.py). Did you mean: 'getargs'?
+__________________ ERROR collecting test/test_presto_tests.py __________________
+ImportError while importing test module '/work/src/lacquer-0.1.2/test/test_presto_tests.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_presto_tests.py:17: in <module>
+    from lacquer import parser, expression_parser
+lacquer/__init__.py:17: in <module>
+    from .parsers import parser, expression_parser
+lacquer/parsers/__init__.py:1: in <module>
+    from .parser import parser, expression_parser
+lacquer/parsers/parser.py:19: in <module>
+    from lacquer.tree import *
+lacquer/tree/__init__.py:10: in <module>
+    from .query_specification import QuerySpecification
+lacquer/tree/query_specification.py:15: in <module>
+    from .relation import QueryBody
+lacquer/tree/relation.py:15: in <module>
+    from .node import Node
+lacquer/tree/node.py:15: in <module>
+    from inspect import getargspec
+E   ImportError: cannot import name 'getargspec' from 'inspect' (/usr/local/lib/python3.13/inspect.py). Did you mean: 'getargs'?
+____________________ ERROR collecting test/test_queries.py _____________________
+ImportError while importing test module '/work/src/lacquer-0.1.2/test/test_queries.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_queries.py:18: in <module>
+    from lacquer import parser
+lacquer/__init__.py:17: in <module>
+    from .parsers import parser, expression_parser
+lacquer/parsers/__init__.py:1: in <module>
+    from .parser import parser, expression_parser
+lacquer/parsers/parser.py:19: in <module>
+    from lacquer.tree import *
+lacquer/tree/__init__.py:10: in <module>
+    from .query_specification import QuerySpecification
+lacquer/tree/query_specification.py:15: in <module>
+    from .relation import QueryBody
+lacquer/tree/relation.py:15: in <module>
+    from .node import Node
+lacquer/tree/node.py:15: in <module>
+    from inspect import getargspec
+E   ImportError: cannot import name 'getargspec' from 'inspect' (/usr/local/lib/python3.13/inspect.py). Did you mean: 'getargs'?
+=========================== short test summary info ============================
+ERROR test/test_error.py
+ERROR test/test_presto_tests.py
+ERROR test/test_queries.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 1.69s
+===RUNNER===pytest
+===DONE===

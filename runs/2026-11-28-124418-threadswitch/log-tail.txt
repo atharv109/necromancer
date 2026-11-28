@@ -1,0 +1,32 @@
+.F.F.                                                                    [100%]
+=================================== FAILURES ===================================
+______________________ TestPersistentContext.test_asyncio ______________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+________________________ TestRebootContext.test_asyncio ________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+test/test_threadswitch.py:82
+  /work/src/threadswitch-1.0.0/test/test_threadswitch.py:82: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_threadswitch.py:105
+  /work/src/threadswitch-1.0.0/test/test_threadswitch.py:105: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_threadswitch.py::TestPersistentContext::test_asyncio - Faile...
+FAILED test/test_threadswitch.py::TestRebootContext::test_asyncio - Failed: a...
+2 failed, 3 passed, 2 warnings in 2.83s
+===RUNNER===pytest
+===DONE===

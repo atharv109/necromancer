@@ -1,0 +1,60 @@
+        assert self.echo_ic.__name__ == "echo_ic"
+>       assert self.echo_ic.__doc__ == " echo_ic "
+E       AssertionError: assert 'echo_ic ' == ' echo_ic '
+E         
+E         -  echo_ic 
+E         ? -
+E         + echo_ic
+tests/test_contracts.py:57: AssertionError
+_________________ TestOutputContract.test_wrap_decorated_func __________________
+self = <tests.test_contracts.TestOutputContract object at 0x745c367c0640>
+    def test_wrap_decorated_func(self):
+        func_params = list(inspect.signature(self.echo_oc).parameters)
+        assert func_params == ['val']
+        assert self.echo_oc.__name__ == "echo_oc"
+>       assert self.echo_oc.__doc__ == " echo_oc "
+E       AssertionError: assert 'echo_oc ' == ' echo_oc '
+E         
+E         -  echo_oc 
+E         ? -
+E         + echo_oc
+tests/test_contracts.py:78: AssertionError
+______________ TestInputOutputContracts.test_wrap_decorated_func _______________
+self = <tests.test_contracts.TestInputOutputContracts object at 0x745c367b5b50>
+    def test_wrap_decorated_func(self):
+        func_params = list(inspect.signature(self.echo_ic_oc).parameters)
+        assert func_params == ['val']
+        assert self.echo_ic_oc.__name__ == "echo_ic_oc"
+>       assert self.echo_ic_oc.__doc__ == " echo_ic_oc "
+E       AssertionError: assert 'echo_ic_oc ' == ' echo_ic_oc '
+E         
+E         -  echo_ic_oc 
+E         ? -
+E         + echo_ic_oc
+tests/test_contracts.py:108: AssertionError
+______________ TestOutputInputContracts.test_wrap_decorated_func _______________
+self = <tests.test_contracts.TestOutputInputContracts object at 0x745c367b67b0>
+    def test_wrap_decorated_func(self):
+        func_params = list(inspect.signature(self.echo_oc_ic).parameters)
+        assert func_params == ['val']
+        assert self.echo_oc_ic.__name__ == "echo_oc_ic"
+>       assert self.echo_oc_ic.__doc__ == " echo_oc_ic "
+E       AssertionError: assert 'echo_oc_ic ' == ' echo_oc_ic '
+E         
+E         -  echo_oc_ic 
+E         ? -
+E         + echo_oc_ic
+tests/test_contracts.py:138: AssertionError
+=============================== warnings summary ===============================
+contracts/contracts.py:29
+  /work/src/python-contracts-0.1.4/contracts/contracts.py:29: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if len(error_params_args) is not 0:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_contracts.py::TestInputContract::test_wrap_decorated_func
+FAILED tests/test_contracts.py::TestOutputContract::test_wrap_decorated_func
+FAILED tests/test_contracts.py::TestInputOutputContracts::test_wrap_decorated_func
+FAILED tests/test_contracts.py::TestOutputInputContracts::test_wrap_decorated_func
+4 failed, 29 passed, 1 warning in 0.79s
+===RUNNER===pytest
+===DONE===

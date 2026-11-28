@@ -1,0 +1,26 @@
+==================================== ERRORS ====================================
+_____________ ERROR collecting src/test_summarize_requirements.py ______________
+ImportError while importing test module '/work/src/summarize-requirements-0.0.1/src/test_summarize_requirements.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/test_summarize_requirements.py:1: in <module>
+    from summarize_requirements import summarize
+src/summarize_requirements.py:1: in <module>
+    import requirements
+/tmp/.local/lib/python3.13/site-packages/requirements/__init__.py:1: in <module>
+    from .parser import parse   # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/requirements/parser.py:4: in <module>
+    from .requirement import Requirement
+/tmp/.local/lib/python3.13/site-packages/requirements/requirement.py:3: in <module>
+    from pkg_resources import Requirement as Req
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR src/test_summarize_requirements.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.40s
+===RUNNER===pytest
+===DONE===

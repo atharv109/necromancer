@@ -1,0 +1,15 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+uwsgi_sloth/tests/test_analyzer.py:32
+  /work/src/uwsgi-sloth-3.0.2/uwsgi_sloth/tests/test_analyzer.py:32: SyntaxWarning: invalid escape sequence '\d'
+    assert path == '/trips/hot/(\d+)/foo'
+uwsgi_sloth/tests/test_analyzer.py:36
+  /work/src/uwsgi-sloth-3.0.2/uwsgi_sloth/tests/test_analyzer.py:36: SyntaxWarning: invalid escape sequence '\d'
+    assert path == '/trips/hot/(\d+)/'
+uwsgi_sloth/analyzer.py:61
+  /work/src/uwsgi-sloth-3.0.2/uwsgi_sloth/analyzer.py:61: SyntaxWarning: invalid escape sequence '\d'
+    - replacing sequential digits part by '(\d+)'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 3 warnings in 1.17s
+===RUNNER===pytest
+===DONE===

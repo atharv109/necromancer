@@ -1,0 +1,34 @@
+........................................................................ [ 68%]
+.................................                                        [100%]
+=============================== warnings summary ===============================
+pycomb/test/test_combinators.py:626
+  /work/src/pycomb-0.1.18/pycomb/test/test_combinators.py:626: SyntaxWarning: invalid escape sequence '\w'
+    'Error on RegexpGroup((\w+) +([0-9]+))[0]: expected Name but was str')
+pycomb/test/test_combinators.py:631
+  /work/src/pycomb-0.1.18/pycomb/test/test_combinators.py:631: SyntaxWarning: invalid escape sequence '\w'
+    'Error on RegexpGroup((\w+) +([0-9]+))[1]: expected Age but was str')
+pycomb/test/test_combinators.py:636
+  /work/src/pycomb-0.1.18/pycomb/test/test_combinators.py:636: SyntaxWarning: invalid escape sequence '\w'
+    'Error on RegexpGroup((\w+) +([0-9]+)): expected RegexpGroup((\w+) +([0-9]+)) but was str',
+pycomb/test/test_combinators.py:646
+  /work/src/pycomb-0.1.18/pycomb/test/test_combinators.py:646: SyntaxWarning: invalid escape sequence '\w'
+    name_age = c.regexp_group('(\w+) +([0-9]+)', name, age)
+pycomb/test/test_combinators.py:709
+  /work/src/pycomb-0.1.18/pycomb/test/test_combinators.py:709: SyntaxWarning: invalid escape sequence '\w'
+    name_age = c.regexp_group('(\w+) +([0-9]+)', name, age, name='NameAgeType')
+pycomb/test/test_combinators.py:733
+  /work/src/pycomb-0.1.18/pycomb/test/test_combinators.py:733: SyntaxWarning: invalid escape sequence '\w'
+    c.regexp_group('(\w+) (\w+) (\w+)', c.Number, c.Number)
+pycomb/test/test_combinators.py:736
+  /work/src/pycomb-0.1.18/pycomb/test/test_combinators.py:736: SyntaxWarning: invalid escape sequence '\w'
+    c.regexp_group('(\w+) +([0-9]+)', c.String, c.String)(32)
+pycomb/test/test_combinators.py:738
+  /work/src/pycomb-0.1.18/pycomb/test/test_combinators.py:738: SyntaxWarning: invalid escape sequence '\w'
+    'Error on RegexpGroup((\w+) +([0-9]+)): expected RegexpGroup((\w+) +([0-9]+)) but was int',
+pycomb/test/test_combinators.py:740
+  /work/src/pycomb-0.1.18/pycomb/test/test_combinators.py:740: SyntaxWarning: invalid escape sequence '\w'
+    self.assertFalse(c.regexp_group('(\w+) +([0-9]+)', c.String, c.String).is_type(32))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+105 passed, 9 warnings in 2.02s
+===RUNNER===pytest
+===DONE===

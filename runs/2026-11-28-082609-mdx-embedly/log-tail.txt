@@ -1,0 +1,60 @@
+            configs (dict[str, dict[str, Any]]): Configuration settings for extensions.
+        """
+        for ext in extensions:
+            if isinstance(ext, str):
+                ext = self.build_extension(ext, configs.get(ext, {}))
+            if isinstance(ext, Extension):
+>               ext.extendMarkdown(self)
+E               TypeError: EmbedlyExtension.extendMarkdown() missing 1 required positional argument: 'md_globals'
+/tmp/.local/lib/python3.13/site-packages/markdown/core.py:183: TypeError
+__________________________________ test_gist ___________________________________
+    def test_gist():
+        s = "[https://gist.github.com/yymm/726df7f0e4ed48e54a06:embed]"
+        expected = """
+    <p>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/gist-embed/2.4/gist-embed.min.js"></script>
+    <code data-gist-id="726df7f0e4ed48e54a06"></code>
+    </p>
+        """.strip()
+>       html = markdown.markdown(s, extensions=[EmbedlyExtension()])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mdx_embedly.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/markdown/core.py:517: in markdown
+    md = Markdown(**kwargs)
+         ^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/markdown/core.py:128: in __init__
+    self.registerExtensions(extensions=kwargs.get('extensions', []),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <markdown.core.Markdown object at 0x7de8e3830cd0>
+extensions = [<mdx_embedly.EmbedlyExtension object at 0x7de8e3830050>]
+configs = {}
+    def registerExtensions(
+        self,
+        extensions: Sequence[Extension | str],
+        configs: Mapping[str, dict[str, Any]]
+    ) -> Markdown:
+        """
+        Load a list of extensions into an instance of the `Markdown` class.
+        Arguments:
+            extensions (list[Extension | str]): A list of extensions.
+                If an item is an instance of a subclass of [`markdown.extensions.Extension`][],
+                the instance will be used as-is. If an item is of type `str`, it is passed
+                to [`build_extension`][markdown.Markdown.build_extension] with its corresponding `configs` and the
+                returned instance  of [`markdown.extensions.Extension`][] is used.
+            configs (dict[str, dict[str, Any]]): Configuration settings for extensions.
+        """
+        for ext in extensions:
+            if isinstance(ext, str):
+                ext = self.build_extension(ext, configs.get(ext, {}))
+            if isinstance(ext, Extension):
+>               ext.extendMarkdown(self)
+E               TypeError: EmbedlyExtension.extendMarkdown() missing 1 required positional argument: 'md_globals'
+/tmp/.local/lib/python3.13/site-packages/markdown/core.py:183: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_mdx_embedly.py::test_embedly - TypeError: EmbedlyExtension....
+FAILED tests/test_mdx_embedly.py::test_gist - TypeError: EmbedlyExtension.ext...
+2 failed in 0.38s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,9 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+scopus_of_science/file_handler.py:32
+  /work/src/scopus_of_science-0.0.4/scopus_of_science/file_handler.py:32: SyntaxWarning: invalid escape sequence '\w'
+    fields = dict(re.findall("\n?(\w{2,2})\s?(.*)", document))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 1.00s
+===RUNNER===pytest
+===DONE===

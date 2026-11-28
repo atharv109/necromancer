@@ -1,0 +1,9 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+metautils/tests/test_template.py:34
+  /work/src/metautils-0.1.2/metautils/tests/test_template.py:34: PytestCollectionWarning: cannot collect test class 'TestMeta' because it has a __init__ constructor (from: metautils/tests/test_template.py)
+    class TestMeta(type):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 0.69s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,27 @@
+....EE...............................                                    [100%]
+==================================== ERRORS ====================================
+________________________ ERROR at setup of test_process ________________________
+file /work/src/cfmacro-0.6.0/tests/test_processor_template.py, line 19
+  def test_process(mocker, cloudformation_fragment, cloudformation_parameters):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cloudformation_fragment, cloudformation_parameters, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/cfmacro-0.6.0/tests/test_processor_template.py:19
+___________________ ERROR at setup of test_process_resources ___________________
+file /work/src/cfmacro-0.6.0/tests/test_processor_template.py, line 26
+  def test_process_resources(mocker, cloudformation_fragment, cloudformation_parameters):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cloudformation_fragment, cloudformation_parameters, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/cfmacro-0.6.0/tests/test_processor_template.py:26
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_processor_template.py::test_process
+ERROR tests/test_processor_template.py::test_process_resources
+35 passed, 1 warning, 2 errors in 1.11s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_amtool.py _____________________
+ImportError while importing test module '/work/src/amtool-0.1.9/tests/test_amtool.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_amtool.py:11: in <module>
+    from amt import cli
+amt/cli.py:10: in <module>
+    from pkg_resources import iter_entry_points
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/test_amtool.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 2.01s
+===RUNNER===pytest
+===DONE===

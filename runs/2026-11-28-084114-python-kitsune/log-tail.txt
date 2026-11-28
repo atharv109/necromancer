@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /work/src/python-kitsune-0.1.4
+configfile: tox.ini
+testpaths: tests/
+collecting ... collected 2 items
+tests/test_kitsune.py::test_kitsune_printer_plain PASSED                 [ 50%]
+tests/test_kitsune.py::test_kitsune_printer_rainbow PASSED               [100%]
+============================== 2 passed in 5.46s ===============================
+===RUNNER===pytest
+===DONE===

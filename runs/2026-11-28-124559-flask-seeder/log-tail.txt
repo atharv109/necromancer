@@ -1,0 +1,60 @@
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_faker.py:3: in <module>
+    from flask_seeder import Faker
+flask_seeder/__init__.py:4: in <module>
+    from .faker import Faker
+flask_seeder/faker.py:3: in <module>
+    from flask_seeder.generator import Generator
+flask_seeder/generator.py:5: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_________________ ERROR collecting tests/test_flask_seeder.py __________________
+ImportError while importing test module '/work/src/Flask-Seeder-1.2.0/tests/test_flask_seeder.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_flask_seeder.py:3: in <module>
+    from flask_seeder import FlaskSeeder
+flask_seeder/__init__.py:4: in <module>
+    from .faker import Faker
+flask_seeder/faker.py:3: in <module>
+    from flask_seeder.generator import Generator
+flask_seeder/generator.py:5: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+____________________ ERROR collecting tests/test_seeder.py _____________________
+ImportError while importing test module '/work/src/Flask-Seeder-1.2.0/tests/test_seeder.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_seeder.py:2: in <module>
+    from flask_seeder import Seeder
+flask_seeder/__init__.py:4: in <module>
+    from .faker import Faker
+flask_seeder/faker.py:3: in <module>
+    from flask_seeder.generator import Generator
+flask_seeder/generator.py:5: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/generator/test_email.py
+ERROR tests/generator/test_generator.py
+ERROR tests/generator/test_integer.py
+ERROR tests/generator/test_name.py
+ERROR tests/generator/test_sequence.py
+ERROR tests/generator/test_string.py
+ERROR tests/generator/test_uuid.py
+ERROR tests/parser/test_parser.py
+ERROR tests/parser/test_tokenizer.py
+ERROR tests/test_cli.py
+ERROR tests/test_faker.py
+ERROR tests/test_flask_seeder.py
+ERROR tests/test_seeder.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 13 errors during collection !!!!!!!!!!!!!!!!!!!
+13 errors in 3.78s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+    connection.execute(
+tests/test_timer.py: 25 warnings
+  /work/src/repo/tests/test_timer.py:120: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    connection.executemany(
+tests/test_timer.py: 17 warnings
+  /work/src/repo/tests/test_timer.py:126: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    connection.executemany(
+tests/test_timer.py::TestTimer::test_edit_end
+  /work/src/repo/tests/test_timer.py:216: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    *connection.execute(
+tests/test_timer.py::TestTimer::test_edit_end
+  /work/src/repo/tests/test_timer.py:218: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    ).fetchall(),
+tests/test_timer.py::TestTimer::test_edit_name
+  /work/src/repo/tests/test_timer.py:146: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    *connection.execute(
+tests/test_timer.py::TestTimer::test_edit_start
+tests/test_timer.py::TestTimer::test_edit_start
+  /work/src/repo/tests/test_timer.py:195: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    self.assertFalse(connection.execute(sql, (task.time_span[0],)).fetchall())
+tests/test_timer.py::TestTimer::test_edit_start
+tests/test_timer.py::TestTimer::test_edit_start
+  /work/src/repo/tests/test_timer.py:196: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    self.assertTrue(connection.execute(sql, (start,)).fetchall())
+tests/test_timer.py::TestTimer::test_edit_tags
+tests/test_timer.py::TestTimer::test_edit_tags
+tests/test_timer.py::TestTimer::test_start
+tests/test_timer.py::TestTimer::test_start
+  /work/src/repo/src/sqlite.py:134: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    rows = connection.executemany(statement, parameters).fetchall()
+tests/test_timer.py::TestTimer::test_edit_tags
+  /work/src/repo/tests/test_timer.py:168: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    for row in connection.execute(
+tests/test_timer.py::TestTimer::test_remove
+tests/test_timer.py::TestTimer::test_remove
+tests/test_timer.py::TestTimer::test_remove
+  /work/src/repo/tests/test_timer.py:292: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    connection.execute(
+tests/test_timer.py::TestTimer::test_start
+  /work/src/repo/tests/test_timer.py:66: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    rows = connection.execute(
+tests/test_timer.py::TestTimer::test_start
+  /work/src/repo/tests/test_timer.py:69: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    ).fetchall()
+tests/test_timer.py::TestTimer::test_start
+  /work/src/repo/tests/test_timer.py:72: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    rows = connection.execute(
+tests/test_timer.py::TestTimer::test_start
+  /work/src/repo/tests/test_timer.py:77: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    rows = connection.execute(
+tests/test_timer.py::TestTimer::test_stop
+tests/test_timer.py::TestTimer::test_stop
+  /work/src/repo/tests/test_timer.py:101: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    ).fetchall()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_config.py::TestConfig::test_create_config - AttributeError:...
+1 failed, 56 passed, 236 warnings in 5.52s
+===RUNNER===pytest
+===DONE===

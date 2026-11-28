@@ -1,0 +1,60 @@
+======================================================================
+ERROR: flask_utils.restful (unittest.loader._FailedTest.flask_utils.restful)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: flask_utils.restful
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/nickw-flask-utils-1.2.4/flask_utils/restful/__init__.py", line 1, in <module>
+    from flask import jsonify, request
+ModuleNotFoundError: No module named 'flask'
+======================================================================
+ERROR: flask_utils.sentry (unittest.loader._FailedTest.flask_utils.sentry)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: flask_utils.sentry
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/nickw-flask-utils-1.2.4/flask_utils/sentry/__init__.py", line 1, in <module>
+    from raven import Client
+ModuleNotFoundError: No module named 'raven'
+======================================================================
+ERROR: flask_utils.token_auth (unittest.loader._FailedTest.flask_utils.token_auth)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: flask_utils.token_auth
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/nickw-flask-utils-1.2.4/flask_utils/token_auth/__init__.py", line 1, in <module>
+    from .ShortlivedTokenMixin import ShortlivedTokenMixin
+  File "/work/src/nickw-flask-utils-1.2.4/flask_utils/token_auth/ShortlivedTokenMixin.py", line 4, in <module>
+    import jwt
+ModuleNotFoundError: No module named 'jwt'
+======================================================================
+ERROR: flask_utils.webargs (unittest.loader._FailedTest.flask_utils.webargs)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: flask_utils.webargs
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/nickw-flask-utils-1.2.4/flask_utils/webargs/__init__.py", line 1, in <module>
+    from flask import jsonify
+ModuleNotFoundError: No module named 'flask'
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+FAILED (errors=6)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

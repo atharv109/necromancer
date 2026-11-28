@@ -1,0 +1,9 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+test/test_svg.py:15
+  /work/src/animal_avatar-0.0.5/test/test_svg.py:15: PytestCollectionWarning: cannot collect test class 'TestAvatarShapes' because it has a __init__ constructor (from: test/test_svg.py)
+    class TestAvatarShapes(Avatar):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 0.60s
+===RUNNER===pytest
+===DONE===

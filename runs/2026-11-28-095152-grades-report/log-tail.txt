@@ -1,0 +1,33 @@
+...F.........                                                            [100%]
+=================================== FAILURES ===================================
+_______________________________ test_parse_file ________________________________
+    def test_parse_file():
+        file_path = os.path.join(
+            os.getcwd(), "tests/unit/grades_report/grades.csv"
+        )
+        delimiter = ","
+        expected = ["4", "4.6", "5", "8", "10"]
+>       result = parse_file(file_path, delimiter)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/grades_report/test_parsing.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+file_path = '/work/src/grades-report-0.0.2/tests/unit/grades_report/grades.csv'
+delimiter = ','
+    def parse_file(file_path, delimiter):
+        """
+        This function parses the file given and produces as output a list of the
+        grades according to the delimiter.
+        :param file_path: the path of the file with the grades
+        :param delimiter: the delimiter used in order to seperate the grades in the
+        file
+        :return file_grades_list: the list of grades
+        """
+>       with open(file_path, 'r') as file:
+             ^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/grades-report-0.0.2/tests/unit/grades_report/grades.csv'
+grades_report/parsing.py:157: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/unit/grades_report/test_parsing.py::test_parse_file - FileNotFou...
+1 failed, 12 passed in 1.39s
+===RUNNER===pytest
+===DONE===

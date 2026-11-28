@@ -1,0 +1,60 @@
+        "Skipping this test on Travis CI.")
+    def test_doi(self):
+>       self.assertEqual(
+            self.record.url, 'https://www.pnas.org/content/109/12/4674')
+E       AssertionError: 'http://dx.doi.org/10.1073/pnas.1116368109' != 'https://www.pnas.org/content/109/12/4674'
+E       - http://dx.doi.org/10.1073/pnas.1116368109
+E       + https://www.pnas.org/content/109/12/4674
+pubmed_lookup/test_pubmed_lookup.py:156: AssertionError
+_______________________ TestPublication.test_invalid_doi _______________________
+self = <pubmed_lookup.test_pubmed_lookup.TestPublication testMethod=test_invalid_doi>
+    def test_invalid_doi(self):
+        self.record.record.update({'DOI': 'not a valid DOI'})
+>       self.record.set_article_url()
+pubmed_lookup/test_pubmed_lookup.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pubmed_lookup/pubmed_lookup.py:191: in set_article_url
+    response = urlopen(doi_url)
+               ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:189: in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:489: in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:506: in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+/usr/local/lib/python3.13/urllib/request.py:466: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:1360: in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:1331: in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+/usr/local/lib/python3.13/http/client.py:1386: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+/usr/local/lib/python3.13/http/client.py:1397: in _send_request
+    self.putrequest(method, url, **skips)
+/usr/local/lib/python3.13/http/client.py:1231: in putrequest
+    self._validate_path(url)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <http.client.HTTPConnection object at 0x745cb20d3b60>
+url = '/not a valid DOI'
+    def _validate_path(self, url):
+        """Validate a url for putrequest."""
+        # Prevent CVE-2019-9740.
+        match = _contains_disallowed_url_pchar_re.search(url)
+        if match:
+>           raise InvalidURL(f"URL can't contain control characters. {url!r} "
+                             f"(found at least {match.group()!r})")
+E           http.client.InvalidURL: URL can't contain control characters. '/not a valid DOI' (found at least ' ')
+/usr/local/lib/python3.13/http/client.py:1331: InvalidURL
+=========================== short test summary info ============================
+FAILED pubmed_lookup/test_pubmed_lookup.py::TestConsole::test_pubmed_citation_m
+FAILED pubmed_lookup/test_pubmed_lookup.py::TestConsole::test_pubmed_url - As...
+FAILED pubmed_lookup/test_pubmed_lookup.py::TestPublication::test_doi - Asser...
+FAILED pubmed_lookup/test_pubmed_lookup.py::TestPublication::test_invalid_doi
+4 failed, 18 passed in 6.83s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+FAILED tests/test_markers.py::test_get_string[os_name == "posix"-posix] - Att...
+FAILED tests/test_markers.py::test_get_string[os_name == "posix" and os_name == "posix"-posix]
+FAILED tests/test_markers.py::test_get_string[os_name == "posix" or os_name == "posix"-posix]
+FAILED tests/test_markers.py::test_get_string[os_name == "posix" and python_version >= "2.7"-posix]
+FAILED tests/test_markers.py::test_get_string[os_name == "posix" and os_name == "nt"-None]
+FAILED tests/test_markers.py::test_get_string[os_name == "nt" and os_name != "nt"-None]
+FAILED tests/test_markers.py::test_get_string[os_name == "posix" or python_version >= "2.7"-None]
+FAILED tests/test_markers.py::test_get_version[python_version == "2.4"-==2.4]
+FAILED tests/test_markers.py::test_get_version[python_version in "2.4"-==2.4]
+FAILED tests/test_markers.py::test_get_version[python_version >= "2.4" and python_version <= "2.7"-<=2.7,>=2.4]
+FAILED tests/test_markers.py::test_get_version[python_version >= "2.4" or python_version <= "2.7"-<=2.7 || >=2.4]
+FAILED tests/test_markers.py::test_get_version[python_version == "2.4" and os_name == "linux"-==2.4]
+FAILED tests/test_markers.py::test_get_version[python_version == "2.4" or os_name == "linux"-None]
+FAILED tests/test_markers.py::test_get_version[os_name == "linux"-None] - Att...
+FAILED tests/test_markers.py::test_python_version - AttributeError: module 'p...
+FAILED tests/test_markers.py::test_python_version_in - AttributeError: module...
+FAILED tests/test_markers.py::test_add_python_version - AttributeError: modul...
+FAILED tests/test_markers.py::test_str[python_version >= "2.4" and python_version <= "2.7"-python_version >= "2.4" and python_version <= "2.7"]
+FAILED tests/test_markers.py::test_str[(python_version >= "2.4" and python_version <= "2.7")-python_version >= "2.4" and python_version <= "2.7"]
+FAILED tests/test_markers.py::test_str[(python_version >= "2.4" or python_version <= "2.7") or os_name == "linux"-python_version >= "2.4" or python_version <= "2.7" or os_name == "linux"]
+FAILED tests/test_markers.py::test_str[(python_version>="2.4" and python_version <= "2.7") or os_name == "linux"-python_version >= "2.4" and python_version <= "2.7" or os_name == "linux"]
+FAILED tests/test_markers.py::test_str[(python_version < "3" or python_version >= "3.3") and extra == "docs"-(python_version < "3" or python_version >= "3.3") and extra == "docs"]
+FAILED tests/test_markers.py::test_simplify_the_same[os_name == "posix" and os_name == "posix"-os_name == "posix"]
+FAILED tests/test_markers.py::test_simplify_the_same[os_name == "posix" or os_name == "posix"-os_name == "posix"]
+FAILED tests/test_markers.py::test_simplify_the_same[os_name == "posix" and os_name == "win"-os_name == "posix" and os_name == "win"]
+FAILED tests/test_markers.py::test_simplify_the_same[os_name == "posix" or os_name == "win"-os_name == "posix" or os_name == "win"]
+FAILED tests/test_markers.py::test_simplify_the_same[(os_name == "nt" and sys_platform != "linux") or (os_name == "nt" and sys_platform != "linux")-os_name == "nt" and sys_platform != "linux"]
+FAILED tests/test_markers.py::test_simplify_the_same[os_name == "nt" and sys_platform != "linux" and os_name == "nt" and sys_platform != "linux"-os_name == "nt" and sys_platform != "linux"]
+FAILED tests/test_markers.py::test_simplify_the_same[os_name == "nt" and sys_platform != "linux" or os_name == "nt" and sys_platform == "linux"-os_name == "nt" and sys_platform != "linux" or os_name == "nt" and sys_platform == "linux"]
+FAILED tests/test_markers.py::test_and[os_name == "nt"-sys_platform != "linux"-os_name == "nt" and sys_platform != "linux"]
+FAILED tests/test_markers.py::test_and[os_name == "nt"-os_name == "nt"-os_name == "nt"]
+FAILED tests/test_markers.py::test_or[os_name == "nt"-sys_platform != "linux"-os_name == "nt" or sys_platform != "linux"]
+FAILED tests/test_markers.py::test_or[os_name == "nt"-os_name == "nt"-os_name == "nt"]
+FAILED tests/test_markers.py::test_variables[os_name == "nt" and sys_platform != "linux"-expected0]
+FAILED tests/test_markers.py::test_variables[os_name == "nt" and os_name != "nt"-expected1]
+FAILED tests/test_markers.py::test_variables[os_name == "nt" and os_name != "unix"-expected2]
+FAILED tests/test_markers.py::test_variables[os_name == "nt" and os_name == "unix"-expected3]
+FAILED tests/test_markers.py::test_compat[os_name == "nt" and sys_platform == "linux"-True]
+FAILED tests/test_markers.py::test_compat[os_name == "nt" and os_name == "posix"-False]
+FAILED tests/test_markers.py::test_compat[os_name == "nt" and os_name != "nt"-False]
+FAILED tests/test_markers.py::test_compat[os_name == "nt" and os_name != "unix"-True]
+FAILED tests/test_markers.py::test_compat[python_version >= "2.7" and python_version >= "3.4"-True]
+FAILED tests/test_markers.py::test_compat[python_version >= "2.7" and python_version <= "3.4"-True]
+FAILED tests/test_markers.py::test_compat[python_version <= "2.7" and python_version >= "3.4"-False]
+FAILED tests/test_markers.py::test_compat[python_version <= "2.7" or python_version >= "3.4"-True]
+FAILED tests/test_markers.py::test_get_strings[extra == "lol"-values0] - Attr...
+FAILED tests/test_markers.py::test_get_strings[os_name == "nt"-values1] - Att...
+FAILED tests/test_markers.py::test_get_strings[extra == "lol" and extra != "lal"-values2]
+FAILED tests/test_markers.py::test_get_strings[extra == "lol" and extra == "lal"-values3]
+FAILED tests/test_markers.py::test_get_strings[extra == "lol" or extra == "lal"-values4]
+FAILED tests/test_markers.py::test_get_strings[extra == "lol" and extra == "lal" or extra == "nani"-values5]
+FAILED tests/test_markers.py::test_remove[os_name == "nt"-os_name == "nt"] - ...
+FAILED tests/test_markers.py::test_remove[os_name == "nt" and extra == "lol"-os_name == "nt"]
+FAILED tests/test_markers.py::test_remove[os_name == "nt" or extra == "lol"-os_name == "nt"]
+FAILED tests/test_markers.py::test_remove[extra == "lol"-] - AttributeError: ...
+FAILED tests/test_markers.py::test_empty - AttributeError: module 'packaging....
+FAILED tests/test_markers.py::test_dedup - AttributeError: module 'packaging....
+57 failed, 22 passed in 5.87s
+===RUNNER===pytest
+===DONE===

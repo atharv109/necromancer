@@ -1,0 +1,60 @@
+        H = DirectedHypergraph()
+>       H.read("tests/data/basic_directed_hypergraph.txt")
+tests/test_directed_hypergraph.py:1526: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <halp.directed_hypergraph.DirectedHypergraph object at 0x7a35200612d0>
+file_name = 'tests/data/basic_directed_hypergraph.txt', delim = ',', sep = '\t'
+    def read(self, file_name, delim=',', sep='\t'):
+        """Read a directed hypergraph from a file, where nodes are
+        represented as strings.
+        Each column is separated by "sep", and the individual
+        tail nodes and head nodes are delimited by "delim".
+        The header line is currently ignored, but columns should be of
+        the format:
+        tailnode1[delim]..tailnodeM[sep]headnode1[delim]..headnodeN[sep]weight
+        As a concrete example, an arbitrary line with delim=',' and
+        sep='    ' (4 spaces) may look like:
+        ::
+            x1,x2    x3,x4,x5    12
+        which defines a hyperedge of weight 12 from a tail set containing
+        nodes "x1" and "x2" to a head set containing nodes "x3", "x4", and "x5"
+        """
+>       in_file = open(file_name, 'r')
+                  ^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tests/data/basic_directed_hypergraph.txt'
+halp/directed_hypergraph.py:1083: FileNotFoundError
+____________________________ test_is_BF_hypergraph _____________________________
+    def test_is_BF_hypergraph():
+        H = DirectedHypergraph()
+>       H.read("tests/data/basic_directed_hypergraph.txt")
+tests/test_directed_hypergraph.py:1546: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <halp.directed_hypergraph.DirectedHypergraph object at 0x7a351f6f44d0>
+file_name = 'tests/data/basic_directed_hypergraph.txt', delim = ',', sep = '\t'
+    def read(self, file_name, delim=',', sep='\t'):
+        """Read a directed hypergraph from a file, where nodes are
+        represented as strings.
+        Each column is separated by "sep", and the individual
+        tail nodes and head nodes are delimited by "delim".
+        The header line is currently ignored, but columns should be of
+        the format:
+        tailnode1[delim]..tailnodeM[sep]headnode1[delim]..headnodeN[sep]weight
+        As a concrete example, an arbitrary line with delim=',' and
+        sep='    ' (4 spaces) may look like:
+        ::
+            x1,x2    x3,x4,x5    12
+        which defines a hyperedge of weight 12 from a tail set containing
+        nodes "x1" and "x2" to a head set containing nodes "x3", "x4", and "x5"
+        """
+>       in_file = open(file_name, 'r')
+                  ^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tests/data/basic_directed_hypergraph.txt'
+halp/directed_hypergraph.py:1083: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_directed_hypergraph.py::test_get_induced_subhypergraph - Fi...
+FAILED tests/test_directed_hypergraph.py::test_is_B_hypergraph - FileNotFound...
+FAILED tests/test_directed_hypergraph.py::test_is_F_hypergraph - FileNotFound...
+FAILED tests/test_directed_hypergraph.py::test_is_BF_hypergraph - FileNotFoun...
+4 failed, 46 passed in 1.26s
+===RUNNER===pytest
+===DONE===

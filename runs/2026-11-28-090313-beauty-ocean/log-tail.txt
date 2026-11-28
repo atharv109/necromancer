@@ -1,0 +1,60 @@
+beauty_ocean/droplet/questions.py:6: in <module>
+    from beauty_ocean.core.config import (
+beauty_ocean/core/config.py:14: in <module>
+    TEXT_BASE_COLOR = fore.GREY_82
+                      ^^^^^^^^^^^^
+E   AttributeError: 'function' object has no attribute 'GREY_82'
+______________________ ERROR collecting tests/test_cli.py ______________________
+tests/test_cli.py:5: in <module>
+    from beauty_ocean.cli import create_droplet_click
+beauty_ocean/__init__.py:1: in <module>
+    from beauty_ocean.droplet.entry import create_droplet
+beauty_ocean/droplet/entry.py:5: in <module>
+    from beauty_ocean.core import helpers as core_helpers
+beauty_ocean/core/helpers.py:5: in <module>
+    from beauty_ocean.core.config import DEFAULT_ENV_NAME, SORRY
+beauty_ocean/core/config.py:14: in <module>
+    TEXT_BASE_COLOR = fore.GREY_82
+                      ^^^^^^^^^^^^
+E   AttributeError: 'function' object has no attribute 'GREY_82'
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+beauty_ocean/core/config.py:13
+  /work/src/beauty_ocean-0.2.1/beauty_ocean/core/config.py:13: SyntaxWarning: invalid escape sequence '\_'
+    SORRY = "¯\_(ツ)_/¯"
+tests/core/test_config.py:12
+  /work/src/beauty_ocean-0.2.1/tests/core/test_config.py:12: SyntaxWarning: invalid escape sequence '\_'
+    assert config.SORRY == "¯\_(ツ)_/¯"
+tests/droplet/test_helpers.py:96
+  /work/src/beauty_ocean-0.2.1/tests/droplet/test_helpers.py:96: SyntaxWarning: invalid escape sequence '\_'
+    msg = "No remote tags found ¯\_(ツ)_/¯! " \
+tests/droplet/test_helpers.py:160
+  /work/src/beauty_ocean-0.2.1/tests/droplet/test_helpers.py:160: SyntaxWarning: invalid escape sequence '\('
+    assert "Droplet has been created successfully! \(´▽`)/" in captured.out
+beauty_ocean/droplet/helpers.py:143
+  /work/src/beauty_ocean-0.2.1/beauty_ocean/droplet/helpers.py:143: SyntaxWarning: invalid escape sequence '\('
+    print(config.green_text("Droplet has been created successfully! \(´▽`)/"))
+beauty_ocean/droplet/questions.py:205
+  /work/src/beauty_ocean-0.2.1/beauty_ocean/droplet/questions.py:205: SyntaxWarning: invalid escape sequence '\d'
+    pattern = re.compile("^[\da-zA-Z]+[-:\w]*(, [\da-zA-Z]+[-:\w]*)*$")
+beauty_ocean/droplet/questions.py:245
+  /work/src/beauty_ocean-0.2.1/beauty_ocean/droplet/questions.py:245: SyntaxWarning: invalid escape sequence '\w'
+    pattern = re.compile("^[a-zA-Z]+[-\w_]*$")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/core/test_api.py - AttributeError: 'function' object has no attri...
+ERROR tests/core/test_config.py - AttributeError: 'function' object has no at...
+ERROR tests/core/test_helpers.py - AttributeError: 'function' object has no a...
+ERROR tests/core/test_questions.py - AttributeError: 'function' object has no...
+ERROR tests/droplet/test_api.py - AttributeError: 'function' object has no at...
+ERROR tests/droplet/test_choices.py - AttributeError: 'function' object has n...
+ERROR tests/droplet/test_entry.py - AttributeError: 'function' object has no ...
+ERROR tests/droplet/test_helpers.py - AttributeError: 'function' object has n...
+ERROR tests/droplet/test_questions.py - AttributeError: 'function' object has...
+ERROR tests/test_cli.py - AttributeError: 'function' object has no attribute ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 10 errors during collection !!!!!!!!!!!!!!!!!!!
+8 warnings, 10 errors in 3.86s
+===RUNNER===pytest
+===DONE===

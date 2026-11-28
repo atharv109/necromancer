@@ -1,0 +1,16 @@
+--- a/tests/test_interpreter.py
++++ b/tests/test_interpreter.py
+@@ -261,11 +261,11 @@
+             "help": {"command": "start"},
+             "aliases": dict(),
+         }
+-        for subcommand, kwargs in subcommands.items():
++        for subcommand, kwargs in list(subcommands.items()):
+             with patch.object(src.interpreter.Interpreter, subcommand) as mock:
+                 interpreter = src.interpreter.Interpreter(":memory:", dict())
+                 line = subcommand
+-                for k, v in kwargs.items():
++                for k, v in list(kwargs.items()):
+                     if k in ("full_name", "summand"):
+                         line += f" {v.name}{''.join(f'[{tag}]' for tag in v.tags)}"
+                     elif k in ("start", "end", "from_", "to"):

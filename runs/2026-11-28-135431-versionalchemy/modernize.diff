@@ -1,0 +1,19 @@
+--- a/tests/test_utils.py
++++ b/tests/test_utils.py
+@@ -65,14 +65,14 @@
+ 
+     def test_json_encoded_string_value(self):
+         m1 = TestModel(json_list=json.dumps([1, 2, 3]))
+-        m2 = TestModel(json_list=six.ensure_str(json.dumps([1, u'\u2603', 3], ensure_ascii=False)))
++        m2 = TestModel(json_list=six.ensure_str(json.dumps([1, '\u2603', 3], ensure_ascii=False)))
+         self.session.add(m1)
+         self.session.add(m2)
+         self.session.commit()
+         result = self.session.query(TestModel).all()
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0].json_list, [1, 2, 3])
+-        self.assertEqual(result[1].json_list, [1, u'\u2603', 3])
++        self.assertEqual(result[1].json_list, [1, '\u2603', 3])
+ 
+     def test_json_encoded_decimal_value(self):
+         m = TestModel(json_list=[Decimal(1.0)], json_dict={'a': Decimal(2.1)})

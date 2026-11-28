@@ -1,0 +1,27 @@
+...................F.....................                                [100%]
+=================================== FAILURES ===================================
+__________________________ TestFile.test_asynchronous __________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/typing.py:287
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/typing.py:287
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/typing.py:287
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/typing.py:287
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/typing.py:287
+  /tmp/.local/lib/python3.13/site-packages/pydantic/typing.py:287: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+    value = _eval_type(value, base_globals, None)
+tests/ci/unit_tests/schema/test_manifest.py:63
+  /work/src/package_manifest-1.0.0.post7/tests/ci/unit_tests/schema/test_manifest.py:63: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/ci/unit_tests/schema/test_manifest.py::TestFile::test_asynchronous
+1 failed, 40 passed, 6 warnings in 2.82s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+======================================================================
+ERROR: example.testapp (unittest.loader._FailedTest.example.testapp)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: example.testapp
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/rpc4django-0.6.3/example/testapp/__init__.py", line 3, in <module>
+    from rpc4django import rpcmethod
+  File "/work/src/rpc4django-0.6.3/rpc4django/__init__.py", line 1, in <module>
+    from .rpcdispatcher import RPCDispatcher, rpcmethod   # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/rpc4django-0.6.3/rpc4django/rpcdispatcher.py", line 14, in <module>
+    from .xmlrpcdispatcher import XMLRPCDispatcher
+  File "/work/src/rpc4django-0.6.3/rpc4django/xmlrpcdispatcher.py", line 48, in <module>
+    XMLRPC_USE_DATETIME = getattr(settings,
+                                  'RPC4DJANGO_XMLRPC_USE_DATETIME', True)
+  File "/tmp/.local/lib/python3.13/site-packages/django/conf/__init__.py", line 122, in __getattr__
+    self._setup(name)
+    ~~~~~~~~~~~^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/django/conf/__init__.py", line 102, in _setup
+    raise ImproperlyConfigured(
+    ...<4 lines>...
+    )
+django.core.exceptions.ImproperlyConfigured: Requested setting RPC4DJANGO_XMLRPC_USE_DATETIME, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+======================================================================
+ERROR: rpc4django (unittest.loader._FailedTest.rpc4django)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: rpc4django
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/rpc4django-0.6.3/rpc4django/__init__.py", line 1, in <module>
+    from .rpcdispatcher import RPCDispatcher, rpcmethod   # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/rpc4django-0.6.3/rpc4django/rpcdispatcher.py", line 14, in <module>
+    from .xmlrpcdispatcher import XMLRPCDispatcher
+  File "/work/src/rpc4django-0.6.3/rpc4django/xmlrpcdispatcher.py", line 48, in <module>
+    XMLRPC_USE_DATETIME = getattr(settings,
+                                  'RPC4DJANGO_XMLRPC_USE_DATETIME', True)
+  File "/tmp/.local/lib/python3.13/site-packages/django/conf/__init__.py", line 122, in __getattr__
+    self._setup(name)
+    ~~~~~~~~~~~^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/django/conf/__init__.py", line 102, in _setup
+    raise ImproperlyConfigured(
+    ...<4 lines>...
+    )
+django.core.exceptions.ImproperlyConfigured: Requested setting RPC4DJANGO_XMLRPC_USE_DATETIME, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

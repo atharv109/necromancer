@@ -1,0 +1,18 @@
+==================================== ERRORS ====================================
+______________ ERROR collecting pyhatch/tests/test_hatch_supt.py _______________
+pyhatch/tests/test_hatch_supt.py:33: in <module>
+    from pyhatch.hatch_supt import Hatch
+pyhatch/hatch_supt.py:149: in <module>
+    CONFIG = configparser.SafeConfigParser()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'configparser' has no attribute 'SafeConfigParser'. Did you mean: 'RawConfigParser'?
+------------------------------- Captured stdout --------------------------------
+User Data Directory = /work/src/PyHatch-0.0.19/pyhatch
+User Home Directory = /tmp
+User Config = /tmp/PyHatch.cfg
+=========================== short test summary info ============================
+ERROR pyhatch/tests/test_hatch_supt.py - AttributeError: module 'configparser...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.96s
+===RUNNER===pytest
+===DONE===

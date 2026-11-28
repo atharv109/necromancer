@@ -1,0 +1,20 @@
+no tests ran in 0.44s
+===RUNNER===pytest
+/work/src/interaction-engine-0.0.6/interaction_engine/messager/node.py:72: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  if len(self._transitions) is 1:
+/work/src/interaction-engine-0.0.6/interaction_engine/messager/message.py:100: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  if len(result) is 1:
+/work/src/interaction-engine-0.0.6/interaction_engine/text_populator/base_populator.py:41: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  return num_in_main is 1
+/work/src/interaction-engine-0.0.6/interaction_engine/interfaces/terminal_interface.py:69: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  while len(response) is 0:
+/work/src/interaction-engine-0.0.6/interaction_engine/interfaces/terminal_interface.py:69: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  while len(response) is 0:
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

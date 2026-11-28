@@ -1,0 +1,11 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+happy/tests/test_happy.py::test
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but happy/tests/test_happy.py::test returned <class 'bool'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 2.46s
+===RUNNER===pytest
+===DONE===

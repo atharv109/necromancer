@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_main.py ______________________
+ImportError while importing test module '/work/src/repo/tests/test_main.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_main.py:6: in <module>
+    from collections import Sized, namedtuple
+E   ImportError: cannot import name 'Sized' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_main.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.29s
+===RUNNER===pytest
+===DONE===

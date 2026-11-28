@@ -1,0 +1,11 @@
+........................................................................ [ 34%]
+........................................................................ [ 68%]
+...................................................................      [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/astor/op_util.py:92
+  /tmp/.local/lib/python3.13/site-packages/astor/op_util.py:92: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    precedence_data = dict((getattr(ast, x, None), z) for x, y, z in op_data)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+211 passed, 1 warning in 12.53s
+===RUNNER===pytest
+===DONE===

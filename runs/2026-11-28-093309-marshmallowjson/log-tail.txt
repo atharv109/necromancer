@@ -1,0 +1,9 @@
+............                                                             [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/marshmallow/__init__.py:19
+  /tmp/.local/lib/python3.13/site-packages/marshmallow/__init__.py:19: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(__version__).version)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 1 warning in 0.66s
+===RUNNER===pytest
+===DONE===

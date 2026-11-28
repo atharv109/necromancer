@@ -1,0 +1,60 @@
+        self._prior_status = self._status
+        self._version = version
+        self._send_method = send_method
+        self._loop = loop
+        self._address = address
+        self._mem_addr = mem_addr
+>       self._rec_mgr_lock = asyncio.Lock(loop=self._loop)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Lock.__init__() got an unexpected keyword argument 'loop'
+insteonplm/devices/__init__.py:1296: TypeError
+=============================== warnings summary ===============================
+insteonplm/messages/standardReceive.py:71
+  /work/src/insteonplm-0.16.8/insteonplm/messages/standardReceive.py:71: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if cmd2 is not -1:
+insteonplm/messages/extendedReceive.py:81
+  /work/src/insteonplm-0.16.8/insteonplm/messages/extendedReceive.py:81: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if cmd2 is not -1:
+insteonplm/messages/standardSend.py:81
+  /work/src/insteonplm-0.16.8/insteonplm/messages/standardSend.py:81: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if cmd2 is not -1:
+insteonplm/messages/extendedSend.py:94
+  /work/src/insteonplm-0.16.8/insteonplm/messages/extendedSend.py:94: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if cmd2 is not -1:
+tests/test_device.py::test_create_device
+  /work/src/insteonplm-0.16.8/tests/test_device.py:27: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_device.py::test_create_device - TypeError: Lock.__init__() ...
+FAILED tests/test_device.py::test_create_device_from_bytearray - TypeError: L...
+FAILED tests/test_device.py::test_send_msg - TypeError: Lock.__init__() got a...
+FAILED tests/test_dimmableLightingControl.py::test_dimmableLightingControl - ...
+FAILED tests/test_dimmableLightingControl.py::test_dimmableLightingControl_manual_changes
+FAILED tests/test_dimmableLightingControl.py::test_dimmableLightingControl_status
+FAILED tests/test_dimmableLightingControl.py::test_switchedLightingControl_2475F
+FAILED tests/test_dimmableLightingControl.py::test_dimmableLightingControl_2475F_status
+FAILED tests/test_linkedDevices.py::test_create_device_from_category - TypeEr...
+FAILED tests/test_linkedDevices.py::test_create_device_from_category_generic_device
+FAILED tests/test_plm.py::test_plm - TypeError: Queue.__init__() got an unexp...
+FAILED tests/test_plm.py::test_plm_x10 - TypeError: Queue.__init__() got an u...
+FAILED tests/test_securityHealthSafety.py::test_securityhealthsafety - TypeEr...
+FAILED tests/test_securityHealthSafety.py::test_securityhealthsafety_2982_222
+FAILED tests/test_securityHealthSafety.py::test_securityHealthSafety_2842_222
+FAILED tests/test_securityHealthSafety.py::test_securityHealthSafety_2845_2222
+FAILED tests/test_securityHealthSafety.py::test_securityHealthSafety_2852_222
+FAILED tests/test_sensorsActuators.py::test_SensorsActuators_2450_status - Ty...
+FAILED tests/test_switchedLightingControl.py::test_switchedLightingControl - ...
+FAILED tests/test_switchedLightingControl.py::test_switchedLightingControl_maual_changes
+FAILED tests/test_switchedLightingControl.py::test_switchedLightingControl_status
+FAILED tests/test_switchedLightingControl.py::test_switchedLightingControl_2663_222
+FAILED tests/test_switchedLightingControl.py::test_switchedLightingControl_2663_222_manual_change
+FAILED tests/test_switchedLightingControl.py::test_switchedLightingControl_2663_222_status
+FAILED tests/test_x10.py::test_x10OnOff - TypeError: Lock.__init__() got an u...
+FAILED tests/test_x10.py::test_dimmable - TypeError: Lock.__init__() got an u...
+FAILED tests/test_x10.py::test_on_received - TypeError: Lock.__init__() got a...
+FAILED tests/test_x10.py::test_all_unit_types - TypeError: Lock.__init__() go...
+FAILED tests/test_x10.py::test_all_units_on_off - TypeError: Lock.__init__() ...
+29 failed, 51 passed, 5 warnings in 8.92s
+===RUNNER===pytest
+===DONE===

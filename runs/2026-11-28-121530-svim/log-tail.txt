@@ -1,0 +1,57 @@
+......................FFF                                                [100%]
+=================================== FAILURES ===================================
+_________________________ TestSAExtraction.test_fetch __________________________
+self = <tests.test_satag.TestSAExtraction testMethod=test_fetch>
+    def setUp(self):
+        TESTDATA_FILENAME = os.path.join(os.path.dirname(__file__), 'chimeric_read.sam')
+>       self.samfile = pysam.AlignmentFile(TESTDATA_FILENAME, "r")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tests/test_satag.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pysam/libcalignmentfile.pyx:752: in pysam.libcalignmentfile.AlignmentFile.__cinit__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   FileNotFoundError: [Errno 2] Could not open alignment file: No such file or directory: '/work/src/svim-2.0.0/src/tests/chimeric_read.sam'
+pysam/libcalignmentfile.pyx:952: FileNotFoundError
+----------------------------- Captured stderr call -----------------------------
+[E::hts_open_format] Failed to open file "/work/src/svim-2.0.0/src/tests/chimeric_read.sam" : No such file or directory
+_______________ TestSAExtraction.test_satag_extraction_complete ________________
+self = <tests.test_satag.TestSAExtraction testMethod=test_satag_extraction_complete>
+    def setUp(self):
+        TESTDATA_FILENAME = os.path.join(os.path.dirname(__file__), 'chimeric_read.sam')
+>       self.samfile = pysam.AlignmentFile(TESTDATA_FILENAME, "r")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tests/test_satag.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pysam/libcalignmentfile.pyx:752: in pysam.libcalignmentfile.AlignmentFile.__cinit__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   FileNotFoundError: [Errno 2] Could not open alignment file: No such file or directory: '/work/src/svim-2.0.0/src/tests/chimeric_read.sam'
+pysam/libcalignmentfile.pyx:952: FileNotFoundError
+----------------------------- Captured stderr call -----------------------------
+[E::hts_open_format] Failed to open file "/work/src/svim-2.0.0/src/tests/chimeric_read.sam" : No such file or directory
+______________________ TestSAExtraction.test_satag_length ______________________
+self = <tests.test_satag.TestSAExtraction testMethod=test_satag_length>
+    def setUp(self):
+        TESTDATA_FILENAME = os.path.join(os.path.dirname(__file__), 'chimeric_read.sam')
+>       self.samfile = pysam.AlignmentFile(TESTDATA_FILENAME, "r")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tests/test_satag.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pysam/libcalignmentfile.pyx:752: in pysam.libcalignmentfile.AlignmentFile.__cinit__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   FileNotFoundError: [Errno 2] Could not open alignment file: No such file or directory: '/work/src/svim-2.0.0/src/tests/chimeric_read.sam'
+pysam/libcalignmentfile.pyx:952: FileNotFoundError
+----------------------------- Captured stderr call -----------------------------
+[E::hts_open_format] Failed to open file "/work/src/svim-2.0.0/src/tests/chimeric_read.sam" : No such file or directory
+=========================== short test summary info ============================
+FAILED src/tests/test_satag.py::TestSAExtraction::test_fetch - FileNotFoundEr...
+FAILED src/tests/test_satag.py::TestSAExtraction::test_satag_extraction_complete
+FAILED src/tests/test_satag.py::TestSAExtraction::test_satag_length - FileNot...
+3 failed, 22 passed in 3.46s
+===RUNNER===pytest
+===DONE===

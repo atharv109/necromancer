@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting test/test_lsankidb.py ____________________
+ImportError while importing test module '/work/src/lsankidb-1.0.0/test/test_lsankidb.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_lsankidb.py:8: in <module>
+    from src import lsankidb
+src/lsankidb.py:9: in <module>
+    import AnkiTools.tools.read
+E   ModuleNotFoundError: No module named 'AnkiTools.tools'
+=========================== short test summary info ============================
+ERROR test/test_lsankidb.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.55s
+===RUNNER===pytest
+===DONE===

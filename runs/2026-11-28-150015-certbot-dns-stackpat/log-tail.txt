@@ -1,0 +1,60 @@
+tests/dns_stackpath_test.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    """DNS Authenticator for StackPath."""
+    import logging
+    import pystackpath
+    import zope.interface
+>   from acme.magic_typing import Any, Dict
+E   ModuleNotFoundError: No module named 'acme.magic_typing'
+certbot_dns_stackpath/_internal/dns_stackpath.py:6: ModuleNotFoundError
+___________________ AuthenticatorTest.test_parser_arguments ____________________
+tests/dns_stackpath_test.py:27: in setUp
+    from certbot_dns_stackpath._internal.dns_stackpath import Authenticator
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    """DNS Authenticator for StackPath."""
+    import logging
+    import pystackpath
+    import zope.interface
+>   from acme.magic_typing import Any, Dict
+E   ModuleNotFoundError: No module named 'acme.magic_typing'
+certbot_dns_stackpath/_internal/dns_stackpath.py:6: ModuleNotFoundError
+________________________ AuthenticatorTest.test_perform ________________________
+self = <dns_stackpath_test.AuthenticatorTest testMethod=test_perform>
+    def setUp(self):
+>       from certbot_dns_stackpath._internal.dns_stackpath import Authenticator
+tests/dns_stackpath_test.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    """DNS Authenticator for StackPath."""
+    import logging
+    import pystackpath
+    import zope.interface
+>   from acme.magic_typing import Any, Dict
+E   ModuleNotFoundError: No module named 'acme.magic_typing'
+certbot_dns_stackpath/_internal/dns_stackpath.py:6: ModuleNotFoundError
+___________________ StackPathClientTest.test_add_txt_record ____________________
+self = <dns_stackpath_test.StackPathClientTest testMethod=test_add_txt_record>
+    def setUp(self):
+>       from certbot_dns_stackpath._internal.dns_stackpath import _StackPathClient
+tests/dns_stackpath_test.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    """DNS Authenticator for StackPath."""
+    import logging
+    import pystackpath
+    import zope.interface
+>   from acme.magic_typing import Any, Dict
+E   ModuleNotFoundError: No module named 'acme.magic_typing'
+certbot_dns_stackpath/_internal/dns_stackpath.py:6: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/dns_stackpath_test.py::AuthenticatorTest::test_cleanup - ModuleN...
+FAILED tests/dns_stackpath_test.py::AuthenticatorTest::test_correct_credentials
+FAILED tests/dns_stackpath_test.py::AuthenticatorTest::test_get_chall_pref - ...
+FAILED tests/dns_stackpath_test.py::AuthenticatorTest::test_missing_client_secret_and_stack_id
+FAILED tests/dns_stackpath_test.py::AuthenticatorTest::test_missing_stack_id
+FAILED tests/dns_stackpath_test.py::AuthenticatorTest::test_more_info - Modul...
+FAILED tests/dns_stackpath_test.py::AuthenticatorTest::test_no_credentials - ...
+FAILED tests/dns_stackpath_test.py::AuthenticatorTest::test_parser_arguments
+FAILED tests/dns_stackpath_test.py::AuthenticatorTest::test_perform - ModuleN...
+FAILED tests/dns_stackpath_test.py::StackPathClientTest::test_add_txt_record
+10 failed in 1.56s
+===RUNNER===pytest
+===DONE===
