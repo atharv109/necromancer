@@ -19,5 +19,13 @@ each the conservative option:
   low-memory reaper killed background shells three times on 2026-11-28.
 - **Report shape.** `targets.md` now lists the top 5 families (was 25); the funnel
   report gained an "Every package, by tier" section. Output only.
+- **thgcmd quarantined; level reset 1 -> 4 (09:05).** Two of the guard's drops
+  (4 -> 2 at 08:44, 2 -> 1 at 09:05) were the same package, thgcmd 1.1, OOM-killed
+  by its own 2 GB container cap during its era baseline, i.e. its tests outgrow the
+  sandbox rather than the host being short of memory. A third retry at level 1
+  would have stopped the whole funnel. It is recorded in era.jsonl as not worked
+  then (`quarantined: true`, reason in `first_error`) and is never retried; the
+  level went back to 4, the level that held from 03:23 to 08:44. Earlier drop:
+  8 -> 4 at 03:23 for host free memory 1.9 GB.
 - **Already-run packages** are excluded by the pool (step 1) and every step skips
   rows already recorded, so nothing is rerun.
