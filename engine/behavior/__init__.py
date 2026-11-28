@@ -29,6 +29,22 @@ def _public_names(module_name: str, targets) -> set[str]:
     return {module_name}
 
 
+def _tree_modules(tree) -> set[str]:
+    """Top-level importable modules the package's own source provides
+    (``x.py`` or ``x/__init__.py`` at the source root or under ``src/``).
+    A supplied script may only call into these, never the stdlib."""
+    mods = set()
+    for rel in tree.relpaths(".py"):
+        parts = rel.split("/")
+        if parts[0] == "src" and len(parts) > 1:
+            parts = parts[1:]
+        if len(parts) == 1 and parts[0] != "setup.py":
+            mods.add(parts[0][:-3])
+        elif len(parts) == 2 and parts[1] == "__init__.py":
+            mods.add(parts[0])
+    return {m for m in mods if m.isidentifier()}
+
+
 def run_behavior_match(package, tree, ctx, w, run_id, pkg_info, apply_rules) -> dict:
     """Drive the behavior-match pipeline and return the verdict dict (Req 5-11).
 
@@ -57,6 +73,11 @@ def run_behavior_match(package, tree, ctx, w, run_id, pkg_info, apply_rules) -> 
         if supplied is not None:
             script = validate_supplied(supplied)
             module_name = script.module_name
+            own = _tree_modules(tree)
+            if module_name not in own:
+                raise CallScriptRejected(
+                    f"Call_Script rejected: {module_name!r} is not a top-level module "
+                    f"of this package (has {sorted(own)})")
         else:
             module_name = callscript._module_name_from_pkg_info(pkg_info or {})
             targets = callscript.public_api(module_name, ctx=ctx,

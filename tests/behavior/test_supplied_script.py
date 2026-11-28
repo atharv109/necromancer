@@ -36,6 +36,31 @@ def test_supplied_script_rejections(bad, why):
         validate_supplied(bad)
 
 
+@pytest.mark.parametrize("bad", ["pkg.os.system(1)\n", "pkg.f(1).__class__()\n",
+                                 "pkg._private(1)\n", "pkg.subprocess.run(1)\n"])
+def test_non_public_attributes_rejected(bad):
+    with pytest.raises(CallScriptRejected, match="non-public attribute|forbidden"):
+        validate_or_raise(bad, {"pkg"})
+
+
+class FakeTree:
+    def __init__(self, rels):
+        self.rels = rels
+
+    def relpaths(self, suffix=".py"):
+        return self.rels
+
+
+def test_supplied_root_must_be_a_module_of_the_package(tmp_path, monkeypatch):
+    monkeypatch.setattr(events, "_RUNS", tmp_path)
+    w = events.EventWriter("c001-root", "pkg")
+    tree = FakeTree(["setup.py", "src/slugify/__init__.py", "src/slugify/core.py"])
+    ctx = {"work": tmp_path, "call_script": calls(20, fmt='shutil.rmtree("/w{i}")')}
+    v = run_behavior_match("pkg", tree, ctx, w, "c001-root", {}, lambda: None)
+    assert v["status"] == "failed"
+    assert "'shutil' is not a top-level module of this package (has ['slugify'])" in v["reason"]
+
+
 def test_receiver_chain_arguments_must_be_literal():
     with pytest.raises(CallScriptRejected, match="non-literal argument"):
         validate_or_raise("pkg.C(pkg.other()).m(1)\n", {"pkg"})
@@ -55,7 +80,7 @@ def test_supplied_rejection_is_a_failed_verdict_with_zero_counts(tmp_path, monke
 def test_cli_reads_calls_file(tmp_path, monkeypatch):
     seen = {}
 
-    def fake_revive(pkg, log=None, calls=None):
+    def fake_revive(pkg, log=None, calls=None, **_):
         seen.update(pkg=pkg, calls=calls)
         return {"run_id": "r", "status": "failed", "reason": "x", "rules_used": 0,
                 "before": {}, "after": {}}
