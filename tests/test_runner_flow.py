@@ -489,3 +489,97 @@ def test_revive_inner_stops_when_installed_dependency_does_not_clear_import(
 
     assert result["status"] in ("blocked", "failed"), result
     assert calls.count(["six"]) == 1, calls  # installed once, never repeated
+
+
+# --------------------------------------------------------------------------- #
+# (f) git fallback: an sdist with no tests is swapped for the tagged repo.
+# --------------------------------------------------------------------------- #
+
+def test_revive_inner_git_fallback_clones_tagged_source(tmp_path, monkeypatch):
+    """The sdist ships no tests, so the runner resolves a release tag, CLONES
+    it, swaps /work/src and re-baselines on the clone. Regression: 5b20fe2
+    dropped the clone call, so the "git" re-baseline silently re-ran the
+    sdist and every such package ended "no tests in source (git <ref>)"."""
+    clones = []
+
+    def fake_extract_sdist(pkg, work, name):
+        root = work / "src" / "demo-1.0"
+        root.mkdir(parents=True)
+        (root / "setup.py").write_text("from setuptools import setup\nsetup()\n",
+                                       encoding="utf-8")
+        return "1.0"
+
+    def fake_clone(image, work, name, repo_url, ref):
+        # Mirror CLONE_SCRIPT: the checkout lands at sandbox.GIT_CHECKOUT.
+        root = work / "src_git" / sandbox.GIT_CHECKOUT
+        (root / ".git").mkdir(parents=True)
+        (root / "test").mkdir()
+        (root / "setup.py").write_text("from setuptools import setup\nsetup()\n",
+                                       encoding="utf-8")
+        (root / "test" / "test_demo.py").write_text("def test_ok():\n    pass\n",
+                                                   encoding="utf-8")
+        clones.append((repo_url, ref))
+
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        # TEST_SCRIPT runs in the first directory under /work/src.
+        sd = sorted(p for p in (work / "src").iterdir() if p.is_dir())[0]
+        if (sd / "test" / "test_demo.py").exists():
+            return 0, "===RUNNER===pytest\ntest/test_demo.py .\n1 passed in 0.01s\n"
+        return 5, "===RUNNER===pytest\nno tests ran in 0.01s\n"
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, "")
+    monkeypatch.setattr(sandbox, "extract_sdist", fake_extract_sdist)
+    monkeypatch.setattr(source, "resolve_git_source",
+                        lambda *a, **k: {"url": "https://github.com/o/demo", "ref": "v1.0"})
+    monkeypatch.setattr(sandbox, "clone_tagged_source", fake_clone)
+
+    result = runner._revive_inner("demo")
+
+    assert clones == [("https://github.com/o/demo", "v1.0")]
+    assert result["status"] == "already_works", result
+
+
+def test_revive_inner_git_fallback_judges_the_clone_output(tmp_path, monkeypatch):
+    """After the git swap the rule loop must read the clone's test output, not
+    the sdist's empty one: the clone's error (in a test file) blocks the run."""
+    def fake_extract_sdist(pkg, work, name):
+        root = work / "src" / "demo-1.0"
+        root.mkdir(parents=True)
+        (root / "setup.py").write_text("from setuptools import setup\nsetup()\n",
+                                       encoding="utf-8")
+        return "1.0"
+
+    def fake_clone(image, work, name, repo_url, ref):
+        root = work / "src_git" / sandbox.GIT_CHECKOUT
+        (root / "test").mkdir(parents=True)
+        (root / "setup.py").write_text("from setuptools import setup\nsetup()\n",
+                                       encoding="utf-8")
+        (root / "test" / "test_demo.py").write_text("import numpy as np\nX = np.float\n",
+                                                   encoding="utf-8")
+
+    git_out = ("===RUNNER===pytest\n"
+               "test/test_demo.py:2: in <module>\n"
+               "    X = np.float\n"
+               "E   AttributeError: module 'numpy' has no attribute 'float'\n"
+               "1 error in 0.05s\n")
+
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        sd = sorted(p for p in (work / "src").iterdir() if p.is_dir())[0]
+        if (sd / "test").exists():
+            return 2, git_out
+        return 5, "===RUNNER===pytest\nno tests ran in 0.01s\n"
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, "")
+    monkeypatch.setattr(sandbox, "extract_sdist", fake_extract_sdist)
+    monkeypatch.setattr(source, "resolve_git_source",
+                        lambda *a, **k: {"url": "https://github.com/o/demo", "ref": "v1.0"})
+    monkeypatch.setattr(sandbox, "clone_tagged_source", fake_clone)
+    monkeypatch.setattr(runner.modernize, "try_modernize",
+                        lambda tree, ctx: runner.modernize.ModernizeResult(
+                            accepted=False, transforms_applied=[],
+                            reason="byte_identity", checks=None))
+
+    result = runner._revive_inner("demo")
+
+    assert result["status"] == "blocked", result
+    assert "test/test_demo.py" in result["reason"]

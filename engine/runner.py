@@ -371,6 +371,7 @@ def _revive_inner(package, log=None):
             # installed (the import it satisfies exists in the git tree too).
             code2, out2 = sandbox.run_tests(
                 work, cname_base + "-git-b", test_dependencies=test_env_deps)
+            state["git_out"] = out2
             b_counts = counts_of(out2)
             b_no_tests = (bool(NO_TESTS_RE.search(out2)) or code2 == 5) and not (
                 runner_of(out2) == "unittest" and sum(b_counts.values()) > 0)
@@ -421,6 +422,8 @@ def _revive_inner(package, log=None):
                                "note": "verified against sdist"}})
             state["nogit"] = (vfail + " | " + str(exc)).strip(" |") if vfail else str(exc)
             return "notag"
+        sandbox.clone_tagged_source(sandbox.GIT_IMAGE, work, cname_base + "-clone",
+                                    gs["url"], gs["ref"])
         return _swap_and_rebaseline({
             "version": version, "python": "3.13",
             "source": {"kind": "git", "url": gs["url"], "ref": gs["ref"]}})
@@ -443,6 +446,8 @@ def _revive_inner(package, log=None):
     if b_no_tests and b_install_ok:
         # The sdist has no tests: try the GitHub repo pinned to the release tag.
         outcome = try_git_restart(cname)
+        if outcome == "ok":
+            out = state["git_out"]  # the rule loop reads the clone's output
         if outcome in ("notag", "still-notests", None):
             reason = state.get("nogit", "") if outcome == "notag" else "no tagged source with tests"
             if state.get("restarted") and outcome == "still-notests":
