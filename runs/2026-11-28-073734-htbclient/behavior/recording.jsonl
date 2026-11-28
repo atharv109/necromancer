@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "HTBClient"}
+{"call": "HTBClient.models.own.Own(1, True, False)", "index": 1, "kind": "value", "result": "id: 1\towned_user: True\towned_root: False"}
+{"call": "HTBClient.models.own.Own(0, False, False)", "index": 2, "kind": "value", "result": "id: 0\towned_user: False\towned_root: False"}
+{"call": "HTBClient.models.own.Own(\"abc\", None, 1)", "index": 3, "kind": "value", "result": "id: abc\towned_user: None\towned_root: 1"}
+{"call": "HTBClient.models.own.Own(-1, True, True)", "index": 4, "kind": "value", "result": "id: -1\towned_user: True\towned_root: True"}
+{"call": "HTBClient.models.own.Own.json_to_own({\"id\": 7, \"owned_user\": True, \"owned_root\": False})", "index": 5, "kind": "value", "result": "id: 7\towned_user: True\towned_root: False"}
+{"call": "HTBClient.models.own.Own.json_to_own({\"id\": \"x\", \"owned_user\": 0, \"owned_root\": 1})", "index": 6, "kind": "value", "result": "id: x\towned_user: 0\towned_root: 1"}
+{"call": "HTBClient.models.own.Own.json_to_own({\"id\": 1})", "index": 7, "kind": "raised", "result": "KeyError: 'owned_user'"}
+{"call": "HTBClient.models.assigned.Assigned(3, False)", "index": 8, "kind": "value", "result": "id: 3\tassigned: False"}
+{"call": "HTBClient.models.assigned.Assigned(\"\", \"yes\")", "index": 9, "kind": "value", "result": "id: \tassigned: yes"}
+{"call": "HTBClient.models.assigned.Assigned(99999999999, True)", "index": 10, "kind": "value", "result": "id: 99999999999\tassigned: True"}
+{"call": "HTBClient.models.assigned.Assigned.json_to_assigned({\"id\": 5, \"assigned\": 1})", "index": 11, "kind": "value", "result": "id: 5\tassigned: True"}
+{"call": "HTBClient.models.assigned.Assigned.json_to_assigned({\"id\": 6, \"assigned\": \"\"})", "index": 12, "kind": "value", "result": "id: 6\tassigned: False"}
+{"call": "HTBClient.models.spawned.Spawned(2, True)", "index": 13, "kind": "value", "result": "id: 2\tspawned: True"}
+{"call": "HTBClient.models.spawned.Spawned.json_to_spawned({\"id\": 9, \"spawned\": 0})", "index": 14, "kind": "value", "result": "id: 9\tspawned: False"}
+{"call": "HTBClient.models.spawned.Spawned.json_to_spawned({\"id\": 10, \"spawned\": [1]})", "index": 15, "kind": "value", "result": "id: 10\tspawned: True"}
+{"call": "HTBClient.models.terminating.Terminating(4, True)", "index": 16, "kind": "value", "result": "id: 4\tterminating: True"}
+{"call": "HTBClient.models.terminating.Terminating.json_to_terminating({\"id\": 11, \"terminating\": 1})", "index": 17, "kind": "value", "result": "id: 11\tterminating: True"}
+{"call": "HTBClient.models.machinedetails.MachineDetails(1, \"Lame\", \"Linux\", \"10.10.10.3\", \"/a.png\", \"/t.png\", 20, \"2017-03-14\", None, \"ch\", None, 1, 2, \"u\", \"r\", True, False)", "index": 18, "kind": "value", "result": "Lame"}
+{"call": "HTBClient.models.machinedetails.MachineDetails.json_to_machinedetails({\"id\": 2, \"name\": \"Blue\", \"os\": \"Windows\", \"ip\": \"10.10.10.40\", \"avatar\": \"\", \"avatar_thumb\": \"\", \"points\": 20, \"release\": \"2017-06-17\", \"retired_date\": \"2017-09-01\", \"maker\": \"a\", \"maker2\": None, \"ratings_pro\": 0, \"ratings_sucks\": 0, \"user_blood\": \"\", \"root_blood\": \"\", \"user_owns\": 0, \"root_owns\": 0})", "index": 19, "kind": "value", "result": "Blue"}
+{"call": "HTBClient.models.machinedetails.MachineDetails.json_to_machinedetails({\"id\": 3})", "index": 20, "kind": "raised", "result": "KeyError: 'name'"}

@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "discordhelp"}
+{"call": "discordhelp.getEmoteFromName(\":joy:\")", "index": 1, "kind": "value", "result": "'😂'"}
+{"call": "discordhelp.getEmoteFromName(\":thinking:\")", "index": 2, "kind": "value", "result": "'🤔'"}
+{"call": "discordhelp.getEmoteFromName(\":robot:\")", "index": 3, "kind": "value", "result": "'🤖'"}
+{"call": "discordhelp.getEmoteFromName(\"🥲\")", "index": 4, "kind": "raised", "result": "UnicodeEncodeError: 'utf-8' codec can't encode characters in position 30-31: surrogates not allowed"}
+{"call": "discordhelp.getEmoteFromName(\"\")", "index": 5, "kind": "raised", "result": "KeyError: ''"}
+{"call": "discordhelp.getEmoteFromName(\"no_such_emote\")", "index": 6, "kind": "raised", "result": "KeyError: 'no_such_emote'"}
+{"call": "discordhelp.getEmoteFromName(\":person_frowning:\")", "index": 7, "kind": "value", "result": "'🙍'"}
+{"call": "discordhelp.getNameFromEmote(\"😂\")", "index": 8, "kind": "raised", "result": "UnicodeEncodeError: 'utf-8' codec can't encode characters in position 30-31: surrogates not allowed"}
+{"call": "discordhelp.getNameFromEmote(\"🤖\")", "index": 9, "kind": "raised", "result": "UnicodeEncodeError: 'utf-8' codec can't encode characters in position 30-31: surrogates not allowed"}
+{"call": "discordhelp.getNameFromEmote(\"🥲\")", "index": 10, "kind": "raised", "result": "UnicodeEncodeError: 'utf-8' codec can't encode characters in position 30-31: surrogates not allowed"}
+{"call": "discordhelp.getNameFromEmote(\"not an emote\")", "index": 11, "kind": "raised", "result": "KeyError: 'not an emote'"}
+{"call": "discordhelp.getNameFromEmote(42)", "index": 12, "kind": "raised", "result": "KeyError: 42"}
+{"call": "discordhelp.getColoredText(\"hello\", \"red\")", "index": 13, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"line one\\nline two\", \"green\")", "index": 14, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"warn\", \"orange\")", "index": 15, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"note\", \"yellow\")", "index": 16, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"x\", \"Dark-Yellow\")", "index": 17, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"a\\nb\", \"BLUE\")", "index": 18, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"plain\", \"purple\")", "index": 19, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"\", \"red\")", "index": 20, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"é\\n中文\", \"light-green\")", "index": 21, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"cmd\", \"dark-green\")", "index": 22, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"single\", \"\")", "index": 23, "kind": "raised", "result": "NameError: name 'ou' is not defined"}
+{"call": "discordhelp.getColoredText(\"n\", None)", "index": 24, "kind": "raised", "result": "AttributeError: 'NoneType' object has no attribute 'lower'"}

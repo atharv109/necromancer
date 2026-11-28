@@ -1,0 +1,49 @@
+{"dropped_count": 0, "module_name": "sc2common"}
+{"call": "sc2common.commonUtilFuncs.determineRace(\"protoss\")", "index": 1, "kind": "value", "result": "'protoss'"}
+{"call": "sc2common.commonUtilFuncs.determineRace(\"TERRAN\")", "index": 2, "kind": "value", "result": "'terran'"}
+{"call": "sc2common.commonUtilFuncs.determineRace(\"zergling\")", "index": 3, "kind": "value", "result": "'zerg'"}
+{"call": "sc2common.commonUtilFuncs.determineRace(\"random\")", "index": 4, "kind": "value", "result": "'random'"}
+{"call": "sc2common.commonUtilFuncs.determineRace(\"\")", "index": 5, "kind": "raised", "result": "ValueError: could not determine how to convert '' into a race value"}
+{"call": "sc2common.commonUtilFuncs.determineRace(\"xyz\")", "index": 6, "kind": "raised", "result": "ValueError: could not determine how to convert 'xyz' into a race value"}
+{"call": "sc2common.commonUtilFuncs.determineRace(\"ünï\")", "index": 7, "kind": "raised", "result": "ValueError: could not determine how to convert 'ünï' into a race value"}
+{"call": "sc2common.commonUtilFuncs.determineRace(1)", "index": 8, "kind": "value", "result": "'protoss'"}
+{"call": "sc2common.commonUtilFuncs.determineRace(None)", "index": 9, "kind": "raised", "result": "ValueError: could not determine how to convert 'None' into a race value"}
+{"call": "sc2common.commonUtilFuncs.isPlayerSelf(\"self\")", "index": 10, "kind": "value", "result": "False"}
+{"call": "sc2common.commonUtilFuncs.isPlayerAlly(None)", "index": 11, "kind": "value", "result": "False"}
+{"call": "sc2common.commonUtilFuncs.isPlayerNeutral(0)", "index": 12, "kind": "value", "result": "False"}
+{"call": "sc2common.commonUtilFuncs.isPlayerEnemy(\"enemy\")", "index": 13, "kind": "value", "result": "False"}
+{"call": "sc2common.commonUtilFuncs.getName(\"abc\")", "index": 14, "kind": "value", "result": "'abc'"}
+{"call": "sc2common.commonUtilFuncs.getName(None)", "index": 15, "kind": "value", "result": "'None'"}
+{"call": "sc2common.commonUtilFuncs.getName(-3.5)", "index": 16, "kind": "value", "result": "'-3.5'"}
+{"call": "sc2common.commonUtilFuncs.convertToMapPoint([1, 2])", "index": 17, "kind": "value", "result": "(  1.0,  2.0,  0.0)"}
+{"call": "sc2common.commonUtilFuncs.convertToMapPoint((3, 4.5))", "index": 18, "kind": "value", "result": "(  3.0,  4.5,  0.0)"}
+{"call": "sc2common.commonUtilFuncs.convertToMapPoint([1, 2, 3])", "index": 19, "kind": "raised", "result": "ValueError: passed location type <class 'list'> which is invalid.  Given value: [1, 2, 3]"}
+{"call": "sc2common.commonUtilFuncs.convertToMapPic(\"abc\", 2)", "index": 20, "kind": "value", "result": "['9798']"}
+{"call": "sc2common.commonUtilFuncs.convertToMapPic(\"\", 3)", "index": 21, "kind": "value", "result": "[]"}
+{"call": "sc2common.commonUtilFuncs.convertToMapPic(\"\\x00\\x7fÿ中\", 2)", "index": 22, "kind": "value", "result": "['0127', '25520013']"}
+{"call": "sc2common.commonUtilFuncs.convertToMapPic(\"abc\", 0)", "index": 23, "kind": "raised", "result": "ZeroDivisionError: integer division or modulo by zero"}
+{"call": "sc2common.commonUtilFuncs.convertSecondsToLoops(1.0)", "index": 24, "kind": "value", "result": "16"}
+{"call": "sc2common.commonUtilFuncs.convertSecondsToLoops(2.5, 1.4)", "index": 25, "kind": "value", "result": "4"}
+{"call": "sc2common.commonUtilFuncs.convertSecondsToLoops(-0.5)", "index": 26, "kind": "value", "result": "-8"}
+{"call": "sc2common.commonUtilFuncs.quadraticEval(1, -3, 2, 4)", "index": 27, "kind": "value", "result": "6"}
+{"call": "sc2common.commonUtilFuncs.quadraticEval(0, 0, 0, 0.5)", "index": 28, "kind": "value", "result": "0.0"}
+{"call": "sc2common.commonUtilFuncs.quadraticEval(2.5, 1000000, -1, -3)", "index": 29, "kind": "value", "result": "-2999978.5"}
+{"call": "sc2common.commonUtilFuncs.quadraticSolver(1, -3, 2)", "index": 30, "kind": "value", "result": "[2.0, 1.0]"}
+{"call": "sc2common.commonUtilFuncs.quadraticSolver(1, 2, 1)", "index": 31, "kind": "value", "result": "[-1.0]"}
+{"call": "sc2common.commonUtilFuncs.quadraticSolver(1, 0, 1)", "index": 32, "kind": "value", "result": "[]"}
+{"call": "sc2common.commonUtilFuncs.quadraticSolver(0, 2, -4)", "index": 33, "kind": "value", "result": "[2.0]"}
+{"call": "sc2common.commonUtilFuncs.quadraticSolver(0, 0, 5)", "index": 34, "kind": "value", "result": "[]"}
+{"call": "sc2common.commonUtilFuncs.quadraticSolver(-1, 4, -4)", "index": 35, "kind": "value", "result": "[2.0]"}
+{"call": "sc2common.containers.MapPoint(1, 2)", "index": 36, "kind": "value", "result": "(  1.0,  2.0,  0.0)"}
+{"call": "sc2common.containers.MapPoint(-3.5, 0.25, 7)", "index": 37, "kind": "value", "result": "( -3.5,  0.2,  7.0)"}
+{"call": "sc2common.containers.MapPoint(3, 4).magnitude(False)", "index": 38, "kind": "value", "result": "5.0"}
+{"call": "sc2common.containers.MapPoint(3, 4, 12).magnitude()", "index": 39, "kind": "value", "result": "13.0"}
+{"call": "sc2common.containers.MapPoint(1, 2).toCoords()", "index": 40, "kind": "value", "result": "(1.0, 2.0, 0.0)"}
+{"call": "sc2common.containers.MapPoint(-1, -1).angle2d()", "index": 41, "kind": "value", "result": "3.9269908169872414"}
+{"call": "sc2common.containers.Vector(3, 4).angle2d()", "index": 42, "kind": "value", "result": "0.9272952180016122"}
+{"call": "sc2common.containers.Cost(50, 25, 2, 0, 100, 0)", "index": 43, "kind": "value", "result": "<Cost 50min 25gas 2.0supply 0energy 100loops 0CD>"}
+{"call": "sc2common.containers.Cost(mins=75, gas=0)", "index": 44, "kind": "value", "result": "<Cost 75min 0gas 0.0supply 0energy 0loops 0CD>"}
+{"call": "sc2common.containers.Cost(None)", "index": 45, "kind": "value", "result": "<Cost 0min 0gas 0.0supply 0energy 0loops 0CD>"}
+{"call": "sc2common.containers.MultiType(\"Terran\", 1)", "index": 46, "kind": "value", "result": "Terran(1)"}
+{"call": "sc2common.containers.MultiType(\"Zerg\", 3.9)", "index": 47, "kind": "value", "result": "Zerg(3)"}
+{"call": "sc2common.containers.MultiType(\"Zerg\", \"x\")", "index": 48, "kind": "raised", "result": "ValueError: invalid literal for int() with base 10: 'x'"}

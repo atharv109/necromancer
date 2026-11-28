@@ -1,0 +1,26 @@
+{"dropped_count": 0, "module_name": "regexhunter"}
+{"call": "regexhunter.hunter.sniff_emails(\"contact me at john.doe@example.com or jane@test.org\")", "index": 1, "kind": "value", "result": "['john.doe@example.com', 'jane@test.org']"}
+{"call": "regexhunter.hunter.sniff_emails(\"no emails here\")", "index": 2, "kind": "value", "result": "[]"}
+{"call": "regexhunter.hunter.sniff_emails(\"\")", "index": 3, "kind": "value", "result": "[]"}
+{"call": "regexhunter.hunter.sniff_emails(\"a+b_c-d@sub-domain.example.co.uk\")", "index": 4, "kind": "value", "result": "['a+b_c-d@sub-domain.example.co.uk']"}
+{"call": "regexhunter.hunter.sniff_emails(\"bad@ and @bad.com\")", "index": 5, "kind": "value", "result": "[]"}
+{"call": "regexhunter.hunter.sniff_emails(\"héllo x@y.fr ünï\")", "index": 6, "kind": "value", "result": "['x@y.fr']"}
+{"call": "regexhunter.hunter.sniff_emails(12345)", "index": 7, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "regexhunter.hunter.sniff_phones(\"Tel: +33 6 12 34 56 78\", \"fr\")", "index": 8, "kind": "value", "result": "['+33 6 12 34 56 78']"}
+{"call": "regexhunter.hunter.sniff_phones(\"Call (555) 123-4567 today\", \"us\")", "index": 9, "kind": "value", "result": "['(555) 123-4567']"}
+{"call": "regexhunter.hunter.sniff_phones(\"Intl +44-20-7946-0958 here\", \"int\")", "index": 10, "kind": "value", "result": "[]"}
+{"call": "regexhunter.hunter.sniff_phones(\"Mix 06 12 34 56 78 and +1-212-555-0199 and (212) 555-0199\", \"all\")", "index": 11, "kind": "value", "result": "['06 12 34 56 78', '+1-212-555-0199', '(212) 555-0199']"}
+{"call": "regexhunter.hunter.sniff_phones(\"\", \"all\")", "index": 12, "kind": "value", "result": "[]"}
+{"call": "regexhunter.hunter.sniff_phones(\"no phones\", \"fr\")", "index": 13, "kind": "value", "result": "[]"}
+{"call": "regexhunter.hunter.sniff_phones(\"06.12.34.56.78\", \"fr\")", "index": 14, "kind": "value", "result": "['06.12.34.56.78']"}
+{"call": "regexhunter.hunter.sniff_phones(\"+1 800 555 0100\", \"us\")", "index": 15, "kind": "value", "result": "[]"}
+{"call": "regexhunter.hunter.sniff_phones(\"+49-30-123-45678\", \"int\")", "index": 16, "kind": "value", "result": "[]"}
+{"call": "regexhunter.hunter.sniff_phones(\"06 12 34 56 78\", \"all\")", "index": 17, "kind": "value", "result": "['06 12 34 56 78']"}
+{"call": "regexhunter.hunter.sniff_phones(None, \"all\")", "index": 18, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "regexhunter.hunter.sniff_cp_zip(\"Paris 75001 France\")", "index": 19, "kind": "value", "result": "['75001']"}
+{"call": "regexhunter.hunter.sniff_cp_zip(\"Zip 90210, CA\")", "index": 20, "kind": "value", "result": "['90210']"}
+{"call": "regexhunter.hunter.sniff_cp_zip(\"12345\")", "index": 21, "kind": "value", "result": "[]"}
+{"call": "regexhunter.hunter.sniff_cp_zip(\"a 123456 b 98765 c\")", "index": 22, "kind": "value", "result": "['98765']"}
+{"call": "regexhunter.hunter.sniff_cp_zip(\"\")", "index": 23, "kind": "value", "result": "[]"}
+{"call": "regexhunter.hunter.sniff_cp_zip(\"x 00501 y\")", "index": 24, "kind": "value", "result": "['00501']"}
+{"call": "regexhunter.hunter.sniff_cp_zip([\"not\", \"str\"])", "index": 25, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}

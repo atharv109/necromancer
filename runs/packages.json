@@ -567,6 +567,13 @@
     "latest_run_id": "2026-11-28-070944-cs200"
   },
   {
+    "name": "ctmc2",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-073655-ctmc2"
+  },
+  {
     "name": "cumulocitypython",
     "version": "0.1.7",
     "category": "env",
@@ -579,6 +586,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-045209-data-engineering-ext"
+  },
+  {
+    "name": "data2tree",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-073818-data2tree"
   },
   {
     "name": "dateformat",
@@ -628,6 +642,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124804-dictobj"
+  },
+  {
+    "name": "discordhelp",
+    "version": "1.0.5",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-073818-discordhelp"
   },
   {
     "name": "dj-core",
@@ -838,6 +859,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173250-evoautoml"
+  },
+  {
+    "name": "example-pkg-skme902",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-073846-example-pkg-skme902"
   },
   {
     "name": "exceliser",
@@ -1169,6 +1197,13 @@
     "latest_run_id": "2026-11-26-123154-hkdf"
   },
   {
+    "name": "HTBClient",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-073734-htbclient"
+  },
+  {
     "name": "html2ans",
     "version": "3.0.6",
     "category": "env",
@@ -1302,6 +1337,13 @@
     "latest_run_id": "2026-11-28-050257-jgt-common"
   },
   {
+    "name": "jinja-datatables",
+    "version": "0.0.8",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-073907-jinja-datatables"
+  },
+  {
     "name": "jinja24doc",
     "version": "1.3.4",
     "category": "env",
@@ -1426,6 +1468,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-122948-lazy-import"
+  },
+  {
+    "name": "lazy-rpc",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-073724-lazy-rpc"
   },
   {
     "name": "lazyasd",
@@ -1603,6 +1652,13 @@
     "latest_run_id": "2026-11-26-124645-mockredispy"
   },
   {
+    "name": "molten",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-073534-molten"
+  },
+  {
     "name": "money",
     "version": "1.3.0",
     "category": "env",
@@ -1734,6 +1790,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-060206-oneneuron-pkg-c17haw"
+  },
+  {
+    "name": "oneNeuron-pypi-ndangol4873",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-073534-oneneuron-pypi-ndang"
   },
   {
     "name": "onetimepass",
@@ -1944,6 +2007,13 @@
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-072515-polyswarmd-config"
+  },
+  {
+    "name": "predikto-elasticsearch",
+    "version": "2.4.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-073631-predikto-elasticsear"
   },
   {
     "name": "Pressdict",
@@ -2499,6 +2569,13 @@
     "latest_run_id": "2026-11-28-060918-regex-build"
   },
   {
+    "name": "regexhunter",
+    "version": "1.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-073622-regexhunter"
+  },
+  {
     "name": "RegexOrder",
     "version": "0.2",
     "category": "env",
@@ -2576,6 +2653,20 @@
     "latest_run_id": "2026-11-28-004259-sanic-httpauth"
   },
   {
+    "name": "sc2common",
+    "version": "1.1.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-073917-sc2common"
+  },
+  {
+    "name": "scattering-transform",
+    "version": "0.0.7",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-075200-scattering-transform"
+  },
+  {
     "name": "scoptrial",
     "version": "0.1.1",
     "category": "env",
@@ -2588,6 +2679,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-020154-sdnotify"
+  },
+  {
+    "name": "sebaprinttest",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-073553-sebaprinttest"
   },
   {
     "name": "sendgrid-python",
