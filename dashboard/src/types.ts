@@ -25,6 +25,7 @@ export type EventType =
   | 'tests_run'
   | 'verdict'
   | 'test_dependency'
+  | 'behavior_call'
 
 export interface RunStartedEvent extends RunEventEnvelope {
   type: 'run_started'
@@ -77,6 +78,22 @@ export interface VerdictEvent extends RunEventEnvelope {
   after: Counts
   tests_modernized?: boolean
   modernize_transforms?: string[]
+  /** c001: revived by behavioral equivalence (status stays 'revived') */
+  behavior_matched?: boolean
+  behavior_calls_kept?: number
+  behavior_calls_matched?: number
+  behavior_calls_dropped?: number
+  behavior_first_mismatch?: { index: number; call: string; recorded: string; replayed: string }
+}
+
+/** c001: one kept public-API call, recorded on 3.8 and replayed on 3.13 */
+export interface BehaviorCallEvent extends RunEventEnvelope {
+  type: 'behavior_call'
+  index: number
+  call: string
+  recorded: string
+  replayed: string
+  matched: boolean
 }
 
 /** r010: a distribution installed into the test environment only */
@@ -105,7 +122,7 @@ export type RunEvent =
   | TestsRunEvent
   | VerdictEvent
   | TestDependencyEvent
-  | TestDependencyEvent
+  | BehaviorCallEvent
 
 
 

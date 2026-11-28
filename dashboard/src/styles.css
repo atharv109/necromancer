@@ -1049,6 +1049,7 @@ button {
 /* outcome dots keep the two-color discipline: one green, one red */
 .legend-dot.st-revived,
 .legend-dot.st-revived_tm,
+.legend-dot.st-revived_bm,
 .legend-dot.st-alive {
   background: var(--alive);
   box-shadow: 0 0 10px rgba(55, 214, 126, 0.8);
@@ -1184,6 +1185,35 @@ button {
 .modernize-diff {
   margin-top: 10px;
 }
+
+/* ---------- fifth pane: behavior-matched calls (c001) ---------- */
+.pane-behavior {
+  grid-column: 1 / -1;
+}
+.bm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 12.5px;
+  table-layout: fixed;
+}
+.bm-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--mist);
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.bm-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.bm-table .bm-idx { width: 3em; }
+.bm-table .bm-ok { width: 5em; }
+.bm-table .bm-yes { color: var(--alive); }
+.bm-table .bm-no { color: var(--lost); }
 
 /* ---------- scoreboard (/score) ---------- */
 .scoreboard {

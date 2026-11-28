@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { loadModernizeDiff, loadPackages, loadRunEvents } from '../data'
 import type {
   BaselineEvent,
+  BehaviorCallEvent,
   ErrorFoundEvent,
   PackageInfo,
   RuleAppliedEvent,
@@ -102,6 +103,7 @@ export function PackagePage() {
   const errors = revealed.filter((e): e is ErrorFoundEvent => e.type === 'error_found')
   const tests = revealed.filter((e): e is TestsRunEvent => e.type === 'tests_run')
   const verdicts = revealed.filter((e): e is VerdictEvent => e.type === 'verdict')
+  const behaviorCalls = revealed.filter((e): e is BehaviorCallEvent => e.type === 'behavior_call')
   const verdict = verdicts.at(-1) ?? null
   const runStarted = revealed.find((e): e is RunStartedEvent => e.type === 'run_started') ?? null
   const baseline = revealed.find(
@@ -137,6 +139,8 @@ export function PackagePage() {
   useEffect(() => {
     document.title = `Necromancer — ${name ?? 'package'} (real run)`
   }, [name])
+
+  const behaviorShown = behaviorCalls.length > 0 || verdict?.behavior_calls_kept !== undefined
 
   const replayState = replaying
     ? (replay.done ? 'complete' : 'playing')
@@ -239,9 +243,11 @@ export function PackagePage() {
         <section className={`ribbon st-${verdict.status} rise`} key={`v-${verdict.seq}`}>
           {verdict.status === 'blocked' ? <Padlock className="ribbon-lock" /> : null}
           <span className="ribbon-status">
-            {verdict.status === 'revived' && verdict.tests_modernized
-              ? 'revived (tests modernized)'
-              : verdict.status}
+            {verdict.behavior_matched
+              ? 'revived (behavior-matched)'
+              : verdict.status === 'revived' && verdict.tests_modernized
+                ? 'revived (tests modernized)'
+                : verdict.status}
           </span>
           <p className="ribbon-reason">{verdict.reason}</p>
           <span className="ribbon-counts mono">
@@ -276,7 +282,7 @@ export function PackagePage() {
       </nav>
 
       <div
-        className={`panes${verdict?.tests_modernized ? ' panes-five' : ''}`}
+        className={`panes${verdict?.tests_modernized || behaviorShown ? ' panes-five' : ''}`}
       >
         <Pane numeral="I" title="Error found" className="pane-error">
           <div className="rise" key={`e-${ruleError?.seq ?? 'q'}`}>
@@ -375,7 +381,68 @@ export function PackagePage() {
             </div>
           </Pane>
         ) : null}
+
+        {behaviorShown ? (
+          <Pane numeral="V" title="Behavior matched" className="pane-behavior">
+            <BehaviorPane calls={behaviorCalls} verdict={verdict} />
+          </Pane>
+        ) : null}
       </div>
+    </div>
+  )
+}
+
+/** How many recorded calls pane V lists; mismatches are listed first. */
+const BEHAVIOR_SHOWN = 8
+
+function BehaviorPane({ calls, verdict }: { calls: BehaviorCallEvent[]; verdict: VerdictEvent | null }) {
+  const shown = [...calls.filter((c) => !c.matched), ...calls.filter((c) => c.matched)]
+    .slice(0, BEHAVIOR_SHOWN)
+  const fm = verdict?.behavior_first_mismatch
+  return (
+    <div className="rise">
+      {verdict?.behavior_calls_kept !== undefined ? (
+        <p className="pane-loc">
+          no tests shipped · calls recorded twice on python 3.8, replayed on 3.13:{' '}
+          <span className="mono">
+            {verdict.behavior_calls_matched}/{verdict.behavior_calls_kept} matched ·{' '}
+            {verdict.behavior_calls_dropped} dropped as nondeterministic
+          </span>
+        </p>
+      ) : null}
+      {shown.length > 0 ? (
+        <table className="bm-table">
+          <thead>
+            <tr>
+              <th className="bm-idx" scope="col">#</th>
+              <th scope="col">call</th>
+              <th scope="col">recorded (3.8)</th>
+              <th scope="col">replayed (3.13)</th>
+              <th className="bm-ok" scope="col">match</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((c) => (
+              <tr key={c.index}>
+                <td className="bm-idx mono">{c.index}</td>
+                <td className="mono">{c.call}</td>
+                <td className="mono">{c.recorded}</td>
+                <td className="mono">{c.replayed}</td>
+                <td className={c.matched ? 'bm-yes' : 'bm-no'}>{c.matched ? '✓ same' : '✗ differs'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : fm ? (
+        <p className="pane-msg mono">
+          first mismatch, call {fm.index}: {fm.call} → {fm.recorded} on 3.8, {fm.replayed} on 3.13
+        </p>
+      ) : (
+        <Quiet>{verdict?.reason ?? 'no calls recorded'}</Quiet>
+      )}
+      {calls.length > shown.length ? (
+        <p className="quiet">{calls.length - shown.length} more calls in events.jsonl</p>
+      ) : null}
     </div>
   )
 }

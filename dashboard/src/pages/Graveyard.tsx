@@ -8,16 +8,18 @@ import { Padlock } from '../components/Glyphs'
 /**
  * Gravestones grouped by outcome. Group membership: package status comes
  * from packages.json, joined with the latest verdict event when a run
- * exists; `revived` + verdict tests_modernized lands in its own group;
+ * exists; `revived` + verdict tests_modernized lands in its own group, as
+ * does a c001 behavior_matched verdict (`revived_bm`);
  * already_works is shown as ALIVE (not a tombstone); category no_tests is
  * collapsed by default. ~212 stones, all static — no per-node animation.
  */
 
 type GroupKey =
-  | 'revived_tm' | 'revived' | 'partial' | 'failed' | 'blocked'
+  | 'revived_bm' | 'revived_tm' | 'revived' | 'partial' | 'failed' | 'blocked'
   | 'alive' | 'no_tests' | 'reviving' | 'dead'
 
 const GROUPS: { key: GroupKey; word: string }[] = [
+  { key: 'revived_bm', word: 'revived (behavior-matched)' },
   { key: 'revived_tm', word: 'revived (tests modernized)' },
   { key: 'revived', word: 'revived' },
   { key: 'partial', word: 'partial' },
@@ -29,7 +31,9 @@ const GROUPS: { key: GroupKey; word: string }[] = [
 ]
 
 function groupOf(pkg: PackageInfo, v: VerdictEvent | null): GroupKey {
-  if (pkg.category === 'no_tests') return 'no_tests'
+  if (v?.behavior_matched) return 'revived_bm'
+  // a no-tests package stays collapsed unless behavior-match judged it
+  if (pkg.category === 'no_tests' && v?.behavior_calls_kept === undefined) return 'no_tests'
   const status = v?.status ?? pkg.status
   if (status === 'revived') return v?.tests_modernized ? 'revived_tm' : 'revived'
   if (status === 'already_works') return 'alive'

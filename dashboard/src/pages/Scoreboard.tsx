@@ -18,6 +18,7 @@ interface Row {
 }
 
 const BAR_GROUPS: { key: string; word: string }[] = [
+  { key: 'revived (behavior-matched)', word: 'revived (behavior-matched)' },
   { key: 'revived (tests modernized)', word: 'revived (tests modernized)' },
   { key: 'revived', word: 'revived' },
   { key: 'partial', word: 'partial' },
@@ -30,7 +31,9 @@ const BAR_GROUPS: { key: string; word: string }[] = [
 ]
 
 function outcomeOf(pkg: PackageInfo, v: VerdictEvent | null): string {
-  if (pkg.category === 'no_tests') return 'no_tests'
+  if (v?.behavior_matched) return 'revived (behavior-matched)'
+  // a no-tests package stays in its group unless behavior-match judged it
+  if (pkg.category === 'no_tests' && v?.behavior_calls_kept === undefined) return 'no_tests'
   const status = v?.status ?? pkg.status
   if (status === 'revived') return v?.tests_modernized ? 'revived (tests modernized)' : 'revived'
   if (
@@ -144,10 +147,14 @@ export function Scoreboard() {
                   <Link className="back-link" to={`/pkg/${r.pkg.name}`}>{r.pkg.name}</Link>
                 </td>
                 <td className="mono">
-                  {r.verdict?.before.passed} → {r.verdict?.after.passed}
+                  {r.verdict?.behavior_matched
+                    ? `${r.verdict.behavior_calls_matched}/${r.verdict.behavior_calls_kept} calls`
+                    : `${r.verdict?.before.passed} → ${r.verdict?.after.passed}`}
                 </td>
                 <td className="sc-note">
-                  {r.verdict?.tests_modernized ? 'tests modernized (byte-identical re-application: pass)' : ''}
+                  {r.verdict?.behavior_matched
+                    ? 'behavior-matched: no tests shipped; every kept call returns on 3.13 what it returned on 3.8'
+                    : r.verdict?.tests_modernized ? 'tests modernized (byte-identical re-application: pass)' : ''}
                 </td>
               </tr>
             ))}
