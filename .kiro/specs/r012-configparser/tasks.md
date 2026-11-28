@@ -191,22 +191,22 @@ it implements.
       is left unchanged.
     - _Requirements: 3.1, 5.1, 5.2_
 
-- [ ] 8. Cover the Refuse_Path and narrow scope
-  - [-] 8.1 Test refusal for unmapped and already-correct `configparser` forms
+- [x] 8. Cover the Refuse_Path and narrow scope
+  - [x] 8.1 Test refusal for unmapped and already-correct `configparser` forms
     - Given already-correct `configparser.ConfigParser` / `read_file` code and an
       unmapped `configparser` usage the table does not cover, assert `apply` makes
       no change, returns an empty changed list, and leaves every file byte-for-byte
       identical.
     - _Requirements: 6.1, 6.2, 6.3_
 
-  - [~] 8.2 Test refusal for an ambiguous bare `SafeConfigParser` free name
+  - [x] 8.2 Test refusal for an ambiguous bare `SafeConfigParser` free name
     - Given a file with a bare `SafeConfigParser(...)` free name that was NOT
       imported unaliased from `configparser` (no `from configparser import
       SafeConfigParser` line in that file), assert the rule leaves it unchanged and
       returns an empty changed list.
     - _Requirements: 6.1, 6.2_
 
-- [~] 9. Cover policy edges, multi-file scope, and the end-to-end anchor
+- [x] 9. Cover policy edges, multi-file scope, and the end-to-end anchor
   - Assert test paths are skipped while sibling source is rewritten (a mapped alias
     inside a `tests/` file is left byte-for-byte unchanged and never appears in the
     changed list), that a direct `src_dir.write(<test_path>, ...)` raises
@@ -218,11 +218,11 @@ it implements.
       rewritten relpath and no test file.
   - _Requirements: 7.1, 7.2, 8.1, 8.2_
 
-- [~] 10. Final checkpoint - full suite
+- [x] 10. Final checkpoint - full suite
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 11. Property-based tests for the design's correctness properties
-  - [~] 11.1 Write the idempotence property test
+- [x] 11. Property-based tests for the design's correctness properties
+  - [x] 11.1 Write the idempotence property test
     - **Property 1: Rewriting is idempotent**
     - **Validates: Requirements 5.1, 5.2, 7.2**
     - Using the project's `hypothesis` dependency (minimum 100 iterations),
@@ -232,7 +232,7 @@ it implements.
       alias, so a second pass changes nothing). Tag with
       `# Feature: r012-configparser, Property 1: Rewriting is idempotent`.
 
-  - [~] 11.2 Write the tests-never-modified property test
+  - [x] 11.2 Write the tests-never-modified property test
     - **Property 2: Test files are never modified**
     - **Validates: Requirements 8.1**
     - Using `hypothesis` (minimum 100 iterations), generate a tree with random test
@@ -241,7 +241,7 @@ it implements.
       byte-for-byte unchanged. Tag with
       `# Feature: r012-configparser, Property 2: Test files are never modified`.
 
-- [~] 12. Final verification - run the r012 suite and the full suite
+- [x] 12. Final verification - run the r012 suite and the full suite
   - Run `uv run pytest tests/rules/test_r012_configparser.py` and confirm it is
     green, then run `uv run pytest` to confirm the broader suite still passes with
     the new rule registered.

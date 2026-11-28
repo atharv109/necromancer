@@ -249,6 +249,11 @@
         "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
         "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
         "timestamp": 1795891700100
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795891738692
       }
     ],
     "8.2 Test refusal for an ambiguous bare `SafeConfigParser` free name": [
@@ -256,6 +261,16 @@
         "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
         "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
         "timestamp": 1795890286236
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795891741218
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795891810655
       }
     ],
     "9. Cover policy edges, multi-file scope, and the end-to-end anchor": [
@@ -263,6 +278,16 @@
         "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
         "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
         "timestamp": 1795890286296
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795891813651
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795891882425
       }
     ],
     "10. Final checkpoint - full suite": [
@@ -270,6 +295,16 @@
         "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
         "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
         "timestamp": 1795890286353
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795891884973
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795891939384
       }
     ],
     "11.1 Write the idempotence property test": [
@@ -277,6 +312,16 @@
         "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
         "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
         "timestamp": 1795890286402
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795891941974
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795892011014
       }
     ],
     "11.2 Write the tests-never-modified property test": [
@@ -284,6 +329,16 @@
         "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
         "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
         "timestamp": 1795890286450
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795892013222
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795892080654
       }
     ],
     "12. Final verification - run the r012 suite and the full suite": [
@@ -291,6 +346,16 @@
         "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
         "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
         "timestamp": 1795890286502
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795892083551
+      },
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795892159077
       }
     ],
     "1. Create the rule module `engine/rules/r012-configparser.py`": [
@@ -319,6 +384,20 @@
         "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
         "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
         "timestamp": 1795891697567
+      }
+    ],
+    "8. Cover the Refuse_Path and narrow scope": [
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795891810723
+      }
+    ],
+    "11. Property-based tests for the design's correctness properties": [
+      {
+        "executionId": "7799ca87-8e04-4afb-9908-b12c5e8cef60",
+        "chatSessionId": "sess_648983a2-68fa-4b70-a474-a80e0af8d1e7",
+        "timestamp": 1795892080757
       }
     ]
   }

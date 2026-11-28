@@ -10,7 +10,8 @@ _DIR = Path(__file__).resolve().parent
 RULE_FILES = ["r001-imp-to-importlib", "r002-open-u-mode", "r003-pep440-version",
                    "r005-collections-abc", "r004-author-2to3", "r007-flask-ext",
                    "r006-pep594-modules", "r009-distutils-setup",
-                   "r010-missing-dependency", "r012-configparser"]
+                   "r010-missing-dependency", "r011-pkg-resources",
+                   "r012-configparser"]
 
 
 def _load(fname):

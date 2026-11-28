@@ -1,0 +1,660 @@
+{
+  "pbtResults": {
+    "15.4 Property 4 — a Tier-1 rewrite leaves no pkg_resources reference behind": {
+      "status": "passed",
+      "lastRunTimestamp": 1795897602142
+    },
+    "15.8 Property 8 — exactly one tier per file": {
+      "status": "passed",
+      "lastRunTimestamp": 1795898309399
+    },
+    "15.10 Property 10 — the rule never writes a test path": {
+      "status": "passed",
+      "lastRunTimestamp": 1795898618159
+    },
+    "15.7 Property 7 — Tier 2 adds exactly one deduped setuptools pin and never rewrites source": {
+      "status": "failed",
+      "failingExample": "test_tier2_adds_exactly_one_deduped_setuptools_pin_and_never_rewrites_source(\n    spec={'text': 'from pkg_resources import working_set\\n\\ndef hold():\\n    _held = working_set\\n    return _held\\n', 'member': 'working_set'},\n    meta={'rel': 'setup.py',\n          'text': 'from setuptools import setup\\n\\nsetup(\\n    name=\"pkg\",\\n    install_requires=[\"setuptools<82\", \"a\"],\\n)\\n',\n          'has_setuptools': True,\n          'existing_names': ['setuptools', 'a'],\n          'region': '[\"setuptools<82\", \"a\"]'},\n)\nAssertionError: assert 'setuptools<82' not in new_meta\n  'setuptools<82' is contained here: install_requires=[\"setuptools<82\", \"a\"]\n\nRoot cause (triage): the rule behaved correctly. All behavioral assertions passed (new_meta == meta['text'], changed == [], src_dir.writes == []): because setuptools was already declared, the rule left the metadata byte-for-byte unchanged and reported nothing — exactly Req 4.2. The failing assertion `\"setuptools<82\" not in new_meta` is a TEST-GENERATOR bug: when the generator seeds a pre-existing setuptools entry that itself uses the \"<82\" specifier, the substring \"setuptools<82\" is present in the ORIGINAL (pristine) metadata, so the \"no pin was appended\" substring check is unsatisfiable regardless of rule behavior. The check should verify no NEW/duplicate entry was added (e.g. assert new_meta == meta['text'] already covers it, or count occurrences of a setuptools entry == 1), not that the literal substring is absent.",
+      "lastRunTimestamp": 1795899002975
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `engine/rules/r011-pkg-resources.py` with identity and constants": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893399726
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893407300
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893500404
+      }
+    ],
+    "1.2 Define `TIER1_REWRITES` and `TIER2_PIN` data models": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893399800
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893504270
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893600759
+      }
+    ],
+    "2. Implement the file-aware matcher `matches(error_text, owner_file=None)`": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893399862
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893505054
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893700859
+      }
+    ],
+    "3.1 Parse the owning file and collect `pkg_resources` uses via `ast`": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893399911
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893703508
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893866214
+      }
+    ],
+    "3.2 Implement the total per-file Tier decision": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893399956
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893868794
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795894148540
+      }
+    ],
+    "4. Checkpoint - identity, matcher, classifier": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400031
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795894151517
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795894306779
+      }
+    ],
+    "5.1 Rewrite each recorded use's span to its stdlib equivalent": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400080
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795894310899
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795894971268
+      }
+    ],
+    "5.2 Insert required stdlib imports idempotently and remove the dead import": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400122
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795895489829
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795895789457
+      }
+    ],
+    "5.3 Write and report the Tier-1 result, preserving all other bytes": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400166
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795895791948
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795895908075
+      }
+    ],
+    "6.1 Add `TIER2_PIN` to install_requires across the metadata formats": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400213
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795894974502
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795895263318
+      }
+    ],
+    "6.2 Dedupe an existing setuptools entry by name": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400263
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795895265596
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795895486866
+      }
+    ],
+    "7. Implement the Refuse_Path and wire `apply(src_dir, ctx=None)`": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400311
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795895910706
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896095566
+      }
+    ],
+    "8. Register r011 in the rule registry and cross-reference the spec": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400362
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896098094
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896220714
+      }
+    ],
+    "9. Checkpoint - rule complete and registered": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400413
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896223154
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896300704
+      }
+    ],
+    "10.1 Create `tests/rules/test_r011_pkg_resources.py` with the test harness": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400464
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896303471
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896362194
+      }
+    ],
+    "10.2 Test the matcher and file-aware gating by example": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400514
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896365199
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896405016
+      }
+    ],
+    "11.1 Test the metadata rewrites": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400561
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896407675
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896483659
+      }
+    ],
+    "11.2 Test the resource rewrites and the `resource_filename` caveat": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400619
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896485995
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896586976
+      }
+    ],
+    "11.3 Test import handling and byte preservation": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400669
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896589213
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896675426
+      }
+    ],
+    "12. Cover Tier 2 and the one-tier-per-file invariant by example": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400715
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896677906
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896774736
+      }
+    ],
+    "13. Cover the Refuse_Path, static safety, and policy edges by example": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400755
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896776981
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896984687
+      }
+    ],
+    "14. Final checkpoint - full suite": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400799
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896987414
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897121972
+      }
+    ],
+    "15.1 Property 1 — matcher claims a source-owned pkg_resources error": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400857
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897125332
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897205247
+      }
+    ],
+    "15.2 Property 2 — matcher declines a test-owned pkg_resources error": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400939
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897208051
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897269097
+      }
+    ],
+    "15.3 Property 3 — matcher declines an unrelated error": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893400995
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897271873
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897340926
+      }
+    ],
+    "15.4 Property 4 — a Tier-1 rewrite leaves no pkg_resources reference behind": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893401039
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897343988
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897619746
+      }
+    ],
+    "15.5 Property 5 — Tier 1 adds exactly the imports its rewrites require": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893401080
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897622445
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897714786
+      }
+    ],
+    "15.6 Property 6 — Tier 1 preserves every byte outside the edited spans": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893401118
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897717016
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897853139
+      }
+    ],
+    "15.7 Property 7 — Tier 2 adds exactly one deduped setuptools pin and never rewrites source": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893401167
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795897855550
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898132223
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795899269313
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795899364812
+      }
+    ],
+    "15.8 Property 8 — exactly one tier per file": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893401216
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898134521
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898322318
+      }
+    ],
+    "15.9 Property 9 — a refuse leaves the tree byte-for-byte unchanged": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893401266
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898324719
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898483123
+      }
+    ],
+    "15.10 Property 10 — the rule never writes a test path": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893401316
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898486081
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898630888
+      }
+    ],
+    "15.11 Property 11 — every reported change was written, and every write is reported": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893401365
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898633386
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898898934
+      }
+    ],
+    "16. Final verification - run the r011 suite and the full suite": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893401411
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898901682
+      },
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795899838755
+      }
+    ],
+    "1. Create the rule module identity and data models": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795893600839
+      }
+    ],
+    "3. Implement the AST-based per-file use classifier": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795894148884
+      }
+    ],
+    "6. Implement the Tier-2 `setuptools<82` pin reusing r010's helpers": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795895486960
+      }
+    ],
+    "5. Implement the Tier-1 stdlib rewrites (span-local, byte-preserving)": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795895908126
+      }
+    ],
+    "10. Set up the engine-side test module and matcher coverage": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896405091
+      }
+    ],
+    "11. Cover the Tier-1 rewrites by example": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795896675484
+      }
+    ],
+    "15. Property-based tests for the design's correctness properties": [
+      {
+        "executionId": "30111b0c-189a-49b2-8dda-55531953d844",
+        "chatSessionId": "sess_d5d149b8-e80e-4a9f-b9ff-86496b1c0daa",
+        "timestamp": 1795898899081
+      }
+    ]
+  }
+}
