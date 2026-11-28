@@ -45,11 +45,16 @@ while true; do
   finished=0; [ -f $F/.step2-finished ] && finished=1
   # step 2 writes its live state in the staging dir; copy it in (cut lines are skipped)
   [ -f $S/has-tests.jsonl ] && cp $S/has-tests.jsonl $S/has-tests-transient.jsonl $F/ 2>/dev/null
-  e=$(uv run --no-sync python $F/era.py era 200 2>&1 | tee -a $F/era.log | sed -n 's/^era: \([0-9]*\) to run.*/\1/p')
-  r=$(uv run --no-sync python $F/step4.py 2>&1 | tee -a $F/step4.log | sed -n 's/^revive: \([0-9]*\) to run.*/\1/p')
-  say "pass: step-2 passes $(passes $F/has-tests.jsonl), era ran ${e:-?}, revive ran ${r:-?}, guard level $(cat C:/necro-cache/concurrency.txt 2>/dev/null)"
-  if [ "$finished" = 1 ] && [ "${e:-1}" = 0 ] && [ "${r:-1}" = 0 ]; then break; fi
-  [ "${e:-0}" = 0 ] && [ "${r:-0}" = 0 ] && sleep 120
+  # "recorded=N" counts new results; a row that keeps failing as transient (e.g. a
+  # package deleted from PyPI) is retried every pass but never recorded
+  e=$(uv run --no-sync python $F/era.py era 200 2>&1 | tee -a $F/era.log | sed -n 's/^DONE era recorded=\([0-9]*\).*/\1/p')
+  r=$(uv run --no-sync python $F/step4.py 2>&1 | tee -a $F/step4.log | sed -n 's/^DONE revive recorded=\([0-9]*\).*/\1/p')
+  say "pass: step-2 passes $(passes $F/has-tests.jsonl), era recorded ${e:-?}, revive recorded ${r:-?}, guard level $(cat C:/necro-cache/concurrency.txt 2>/dev/null)"
+  if [ "${e:-0}" = 0 ] && [ "${r:-0}" = 0 ]; then
+    [ "$finished" = 1 ] && [ "${prev_finished:-0}" = 1 ] && break  # a full pass after step 2 ended
+    sleep 120
+  fi
+  prev_finished=$finished
 done
 
 say "all steps done; writing report"
