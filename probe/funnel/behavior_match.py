@@ -162,6 +162,13 @@ def run_one(row, gate, oom, level):
 def run(limit=None):
     ROOT.mkdir(parents=True, exist_ok=True)
     seen = {r["name"] for r in read_jsonl(OUT)}
+    # an interrupted run leaves its work dir behind: its unrecorded run is partial
+    recorded = {r.get("run_id") for r in read_jsonl(OUT)}
+    for left in ROOT.glob("*/*"):
+        if left.is_dir() and left.name not in recorded and re.match(r"\d{4}-\d\d-\d\d-\d{6}-", left.name):
+            discard(left.name)
+    for work in ROOT.iterdir():
+        rmtree_force(work)
     prepped = {r["name"] for r in read_jsonl(PREP) if r.get("prepped")}
     finished = {ln.split("\t")[0] for p in BATCHES.glob("b*.txt")
                 if p.with_suffix(".done").exists()
