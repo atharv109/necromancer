@@ -71,22 +71,99 @@ def _defined_names(tree) -> set[str]:
     return names
 
 
-def check_supplied_against_tree(script, tree) -> None:
-    """A supplied script may only reach the package's own API: its root must be
-    a top-level module of the package and every attribute in it a name that
-    the package's source defines (an allowlist, not a denylist)."""
+def _module_file(tree, dotted: str):
+    """The source file of module ``dotted`` (``pkg.sub``) in the tree, or None."""
+    rels = set(tree.relpaths(".py"))
+    for prefix in ("", "src/"):
+        base = prefix + dotted.replace(".", "/")
+        for rel in (base + "/__init__.py", base + ".py"):
+            if rel in rels:
+                return rel
+    return None
+
+
+def _bound_names(text: str):
+    """Names bound at a module's top level (defs, classes, assignments,
+    imports, also under if/try); None when it star-imports (unknowable)."""
     import ast as _ast
+    try:
+        mod = _ast.parse(text)
+    except (SyntaxError, ValueError):
+        return None
+    names = set()
+    stack = list(mod.body)
+    while stack:
+        node = stack.pop()
+        if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef, _ast.ClassDef)):
+            names.add(node.name)
+        elif isinstance(node, (_ast.Assign, _ast.AnnAssign)):
+            for t in (node.targets if isinstance(node, _ast.Assign) else [node.target]):
+                names.update(n.id for n in _ast.walk(t) if isinstance(n, _ast.Name))
+        elif isinstance(node, (_ast.Import, _ast.ImportFrom)):
+            for a in node.names:
+                if a.name == "*":
+                    return None
+                names.add(a.asname or a.name.split(".")[0])
+        elif isinstance(node, (_ast.If, _ast.Try)):  # guarded defs / imports
+            stack.extend(node.body + node.orelse)
+            stack.extend(getattr(node, "finalbody", []))
+            for h in getattr(node, "handlers", []):
+                stack.extend(h.body)
+    return names
+
+
+def _head(call) -> list:
+    """``pkg.a.b(...).m()`` -> ['a', 'b']: the attributes before the first call."""
+    import ast as _ast
+    node, attrs = call.func, []
+    while True:
+        if isinstance(node, _ast.Attribute):
+            attrs.append(node.attr)
+            node = node.value
+        elif isinstance(node, _ast.Call):  # keep only what precedes the innermost call
+            attrs = []
+            node = node.func
+        else:
+            return attrs[::-1]
+
+
+def check_supplied_against_tree(script, tree):
+    """A supplied script may only reach the package's own API, and every call
+    must be reachable. Its root must be a top-level module of the package;
+    every attribute in it a name the package's source defines (an allowlist,
+    not a denylist); and each call's dotted path resolves through the source
+    tree (submodule files become driver imports) to a name bound at that
+    module's top level. Returns the script with its imports."""
+    import ast as _ast
+    import dataclasses
     own = _tree_modules(tree)
     if script.module_name not in own:
         raise CallScriptRejected(
             f"Call_Script rejected: {script.module_name!r} is not a top-level module "
             f"of this package (has {sorted(own)})")
+    parsed = _ast.parse(script.text)
     defined = _defined_names(tree)
-    for node in _ast.walk(_ast.parse(script.text)):
+    for node in _ast.walk(parsed):
         if isinstance(node, _ast.Attribute) and node.attr not in defined:
             raise CallScriptRejected(
                 f"Call_Script rejected: {node.attr!r} at line {node.lineno} is not defined "
                 f"by the package's own source")
+    imports = set()
+    for stmt in parsed.body:
+        head, mod, i = _head(stmt.value), script.module_name, 0
+        while i < len(head) and _module_file(tree, mod + "." + head[i]):
+            mod = mod + "." + head[i]
+            imports.add(mod)
+            i += 1
+        if i == len(head):
+            raise CallScriptRejected(
+                f"Call_Script rejected: line {stmt.lineno} calls module {mod!r} itself")
+        bound = _bound_names(tree.read(_module_file(tree, mod)))
+        if bound is not None and head[i] not in bound:
+            raise CallScriptRejected(
+                f"Call_Script rejected: {head[i]!r} at line {stmt.lineno} is not bound in "
+                f"module {mod!r} (if a submodule defines it, call {mod}.<submodule>.{head[i]})")
+    return dataclasses.replace(script, imports=tuple(sorted(imports)))
 
 
 def run_behavior_match(package, tree, ctx, w, run_id, pkg_info, apply_rules) -> dict:
@@ -117,7 +194,7 @@ def run_behavior_match(package, tree, ctx, w, run_id, pkg_info, apply_rules) -> 
         if supplied is not None:
             script = validate_supplied(supplied)
             module_name = script.module_name
-            check_supplied_against_tree(script, tree)
+            script = check_supplied_against_tree(script, tree)
         else:
             module_name = callscript._module_name_from_pkg_info(pkg_info or {})
             targets = callscript.public_api(module_name, ctx=ctx,

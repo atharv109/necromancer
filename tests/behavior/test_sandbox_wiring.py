@@ -70,7 +70,8 @@ def test_record_command_carries_hardening_and_exclude_newer(monkeypatch, tmp_pat
     container_script = cmd[-1]
     assert "python:3.8" not in container_script  # image is in the cmd, not script
     assert sandbox38.RECORD_IMAGE in cmd
-    assert '--exclude-newer "2020-01-01T00:00:00Z"' in container_script
+    assert "try_install iso '2020-01-01T00:00:00Z'" in container_script
+    assert "--exclude-newer=$2" in container_script
     # Execution routes only through the container runner (no host import).
     assert "python /tmp/driver.py" in container_script
 

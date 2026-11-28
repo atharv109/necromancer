@@ -36,6 +36,7 @@ class CallScript:
     module_name: str
     calls: tuple[Call, ...]
     text: str
+    imports: tuple[str, ...] = ()  # submodules the driver imports first (pkg.sub)
 
 
 @dataclass(frozen=True)

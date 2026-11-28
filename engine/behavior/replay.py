@@ -27,7 +27,8 @@ def _kept_subscript(script: CallScript, recording: Recording) -> CallScript:
     kept_calls = tuple(c for c in script.calls if c.index in kept_indices)
     text = "\n".join(c.text for c in kept_calls)
     return CallScript(module_name=script.module_name, calls=kept_calls,
-                      text=text + ("\n" if kept_calls else ""))
+                      text=text + ("\n" if kept_calls else ""),
+                      imports=script.imports)
 
 
 def replay(script: CallScript, recording: Recording, tree, ctx: dict,

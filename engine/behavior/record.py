@@ -152,6 +152,11 @@ mod = importlib.import_module(__MODULE_NAME__)
 ns = {__MODULE_NAME__: mod}
 # Also expose the module under the bare name used in the rendered call lines.
 ns[mod.__name__.split(".")[0]] = importlib.import_module(mod.__name__.split(".")[0])
+for sub in __IMPORTS_JSON__:
+    try:
+        importlib.import_module(sub)  # binds pkg.sub; a failure shows in the calls
+    except Exception:
+        pass
 for item in CALLS:
     index = item["index"]
     line = item["text"]
@@ -170,6 +175,7 @@ def build_driver_script(script: CallScript) -> str:
                              for c in script.calls])
     return (DRIVER_SOURCE
             .replace("__CALLS_JSON__", calls_json)
+            .replace("__IMPORTS_JSON__", json.dumps(list(script.imports)))
             .replace("__MODULE_NAME__", json.dumps(script.module_name)))
 
 
@@ -185,21 +191,47 @@ def _parse_driver_output(out: str) -> dict[int, RecordedResult]:
     return results
 
 
+_LADDER = r'''try_install() {
+  rm -rf /tmp/venv
+  echo "== attempt mode=$1 cutoff=$2" >> /tmp/rec-install.log
+  ex=""; [ -n "$2" ] && ex="--exclude-newer=$2"
+  if [ "$1" = noiso ]; then
+    uv venv -q --seed --python /usr/local/bin/python3.8 /tmp/venv >> /tmp/rec-install.log 2>&1 &&
+    VIRTUAL_ENV=/tmp/venv uv pip install --no-build-isolation $ex "$sd" >> /tmp/rec-install.log 2>&1
+  else
+    uv venv -q --python /usr/local/bin/python3.8 /tmp/venv >> /tmp/rec-install.log 2>&1 &&
+    VIRTUAL_ENV=/tmp/venv uv pip install $ex "$sd" >> /tmp/rec-install.log 2>&1
+  fi
+}
+{ __RUNGS__; } || { echo '===INSTALLFAIL==='; tail -n 40 /tmp/rec-install.log; exit 32; }
+export PATH=/tmp/venv/bin:$PATH
+'''
+
+
+def install_ladder(release_date: str) -> str:
+    """Shell that installs the sdist as of the release date, first success wins:
+    with build isolation; without it (old setup.py builds need the era's
+    setuptools); and for pre-2020 releases a 2020-01-01 cutoff (older
+    dependencies often have no cp38 wheel). The same ladder the funnel's
+    behavior-candidate check (probe/funnel/era.py) used to accept the package.
+    Both Record runs get the identical ladder, so they install identically.
+    The installed env's python is first on PATH for the driver."""
+    rungs = ["try_install iso '%s'" % release_date, "try_install noiso '%s'" % release_date]
+    if release_date and release_date[:10] < "2020-01-01":
+        rungs.append("try_install noiso '2020-01-01T23:59:59Z'")
+    return _LADDER.replace("__RUNGS__", " || ".join(rungs))
+
+
 def _record_once(script: CallScript, work, release_date: str, sdist_rel: str,
                  name: str) -> dict[int, RecordedResult]:
     """Run the driver once in the Record_Sandbox; return per-call results."""
     driver = build_driver_script(script)
     # Install the sdist with uv as of the release date, then run the driver.
-    exclude = ""
-    if release_date:
-        exclude = f'--exclude-newer "{release_date}" '
     container_script = (
         "set -u\n"
         'sd=$(find /work/src -mindepth 1 -maxdepth 1 -type d | head -n1)\n'
         '[ -n "$sd" ] || { echo "===NO_SDIST==="; exit 33; }\n'
-        f'uv pip install --system {exclude}"$sd" '
-        "> /tmp/rec-install.log 2>&1 || { echo '===INSTALLFAIL==='; "
-        "tail -n 40 /tmp/rec-install.log; exit 32; }\n"
+        + install_ladder(release_date) +
         "cat > /tmp/driver.py <<'DRIVEREOF'\n"
         + driver +
         "\nDRIVEREOF\n"

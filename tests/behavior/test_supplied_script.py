@@ -57,7 +57,7 @@ class FakeTree:
 def test_attributes_must_be_defined_by_the_package_source():
     from engine.behavior import check_supplied_against_tree
     tree = FakeTree(["slugify/__init__.py", "slugify/core.py"], {
-        "slugify/__init__.py": "import shutil\nfrom .core import slugify\n",
+        "slugify/__init__.py": "import shutil\nfrom .core import slugify, Slugifier\n",
         "slugify/core.py": "class Slugifier:\n    def run(self, s):\n        self.sep = 1\n"
                            "def slugify(s):\n    return s\nMAX = 3\n"})
     ok = validate_supplied(calls(20) + 'slugify.Slugifier().run("x")\nslugify.core.slugify("y")\n')
@@ -106,3 +106,32 @@ def test_cli_reads_calls_file(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "revive", fake_revive)
     cli.main(["revive", "slugify", "--calls", str(f)])
     assert seen == {"pkg": "slugify", "calls": calls(20)}
+
+
+def test_submodule_paths_become_driver_imports_and_unbound_names_rejected():
+    from engine.behavior import check_supplied_against_tree
+    # gencoder: empty __init__.py, the API lives in gencoder/polycoder.py
+    tree = FakeTree(["gencoder/__init__.py", "gencoder/polycoder.py"], {
+        "gencoder/__init__.py": "",
+        "gencoder/polycoder.py": "def super_encoder(xs):\n    return xs\n"})
+    flat = validate_supplied(calls(20, fmt='gencoder.super_encoder(["{i}, 0"])'))
+    with pytest.raises(CallScriptRejected, match="'super_encoder' at line 1 is not bound"):
+        check_supplied_against_tree(flat, tree)
+    sub = validate_supplied(calls(20, fmt='gencoder.polycoder.super_encoder(["{i}, 0"])'))
+    assert check_supplied_against_tree(sub, tree).imports == ("gencoder.polycoder",)
+
+
+def test_driver_imports_submodules_before_the_calls():
+    from engine.behavior.model import Call, CallScript
+    from engine.behavior.record import build_driver_script
+    s = CallScript("gencoder", (Call(1, "gencoder.polycoder.f(1)"),), "", ("gencoder.polycoder",))
+    assert 'for sub in ["gencoder.polycoder"]:' in build_driver_script(s)
+
+
+def test_all_raised_recording_is_not_behavior_matched():
+    from engine.behavior.model import RecordedResult, Recording, ReplayedCall
+    from engine.behavior.verdict import decide
+    err = RecordedResult("raised", "AttributeError: module 'g' has no attribute 'f'")
+    rec = Recording("g", tuple((i, "g.f(%d)" % i, err) for i in range(1, 21)), 0)
+    bv = decide(rec, [ReplayedCall(i, err, err, True) for i in range(1, 21)])
+    assert bv.status == "failed" and "only 0 of 20 kept calls returned a value" in bv.reason
