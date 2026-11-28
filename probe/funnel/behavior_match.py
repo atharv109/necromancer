@@ -163,8 +163,11 @@ def run(limit=None):
     ROOT.mkdir(parents=True, exist_ok=True)
     seen = {r["name"] for r in read_jsonl(OUT)}
     prepped = {r["name"] for r in read_jsonl(PREP) if r.get("prepped")}
+    finished = {ln.split("\t")[0] for p in BATCHES.glob("b*.txt")
+                if p.with_suffix(".done").exists()
+                for ln in p.read_text(encoding="utf-8").splitlines() if ln}
     todo = [r for r in candidates() if r["name"] in prepped and r["name"] not in seen
-            and (CALLS / (r["name"] + ".py")).is_file()][:limit]
+            and r["name"] in finished and (CALLS / (r["name"] + ".py")).is_file()][:limit]
     print("behavior run: %d to run, %d recorded" % (len(todo), len(seen)), flush=True)
     gate, oom = Gate(), OomWatcher()
     done = []
@@ -193,9 +196,33 @@ def run(limit=None):
     print("DONE behavior run recorded=%d" % len(done), flush=True)
 
 
+BATCHES = HERE / "batches"
+
+
+def batches(size=10):
+    """Write batches/bNNN.txt (name<TAB>module<TAB>src) for prepped candidates
+    that have no calls file, no .skip and are in no batch yet."""
+    BATCHES.mkdir(exist_ok=True)
+    taken = {ln.split("\t")[0] for p in BATCHES.glob("b*.txt")
+             for ln in p.read_text(encoding="utf-8").splitlines() if ln}
+    rows = {r["name"]: r for r in candidates()}
+    todo = [p for p in read_jsonl(PREP) if p.get("prepped") and p["name"] not in taken
+            and not (CALLS / (p["name"] + ".py")).exists()
+            and not (CALLS / (p["name"] + ".skip")).exists()]
+    n = len(list(BATCHES.glob("b*.txt")))
+    for i in range(0, len(todo), size):
+        n += 1
+        lines = ["%s\t%s\t%s" % (p["name"], ",".join(rows[p["name"]]["modules"]), p["src"])
+                 for p in todo[i:i + size]]
+        (BATCHES / ("b%03d.txt" % n)).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("batches: %d packages in %d new batch files" % (len(todo), -(-len(todo) // size)))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    if cmd == "prep":
+    if cmd == "batches":
+        batches()
+    elif cmd == "prep":
         prep()
     elif cmd == "check":
         print(check(sys.argv[2]))

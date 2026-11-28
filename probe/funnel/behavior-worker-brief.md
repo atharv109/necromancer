@@ -6,7 +6,8 @@ on Python 3.13, and checks that the results are the same. You only write the
 calls. You never write or guess what they return.
 
 Your batch file (given in your task) lists one package per line as
-`name<TAB>module<TAB>source dir`.
+`name<TAB>module<TAB>source dir` (if several modules are listed,
+comma-separated, pick the one with the most real API; use only that one).
 
 ## For each package in your batch
 
@@ -53,5 +54,5 @@ Your batch file (given in your task) lists one package per line as
    one line saying why, and move on.
 
 Do only the packages in your batch. Do not edit any other file, do not run
-the engine, and do not start other agents. When your batch is done, report
-with the `hc send` command given in your task: how many OK, how many skipped.
+the engine, and do not start other agents. When your batch is done, do what your task says
+(write the `.done` file): how many OK, how many skipped.
