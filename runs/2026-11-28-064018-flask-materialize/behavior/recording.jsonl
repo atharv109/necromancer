@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "flask_materialize"}
+{"call": "flask_materialize.WebCDN(\"https://example.com/\").get_resource_url(\"css/a.css\")", "index": 1, "kind": "value", "result": "'https://example.com/css/a.css'"}
+{"call": "flask_materialize.WebCDN(\"\").get_resource_url(\"\")", "index": 2, "kind": "value", "result": "''"}
+{"call": "flask_materialize.WebCDN(\"//cdn.example/\").get_resource_url(\"ünïcode.js\")", "index": 3, "kind": "value", "result": "'//cdn.example/ünïcode.js'"}
+{"call": "flask_materialize.WebCDN(\"http://x/\").get_resource_url(42)", "index": 4, "kind": "raised", "result": "TypeError: can only concatenate str (not \"int\") to str"}
+{"call": "flask_materialize.WebCDN(None).get_resource_url(\"x\")", "index": 5, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'"}
+{"call": "flask_materialize.WebCDN(\"a/\").get_resource_url(\"b/c/d.min.js\")", "index": 6, "kind": "value", "result": "'a/b/c/d.min.js'"}
+{"call": "flask_materialize.CDN().get_resource_url(\"a.css\")", "index": 7, "kind": "raised", "result": "NotImplementedError: "}
+{"call": "flask_materialize.StaticCDN(\"static\", False).get_resource_url(\"js/x.js\")", "index": 8, "kind": "raised", "result": "RuntimeError: Attempted to generate a URL without the application context being pushed. This has to be executed when application context is available."}
+{"call": "flask_materialize.material_find_resource(\"a.css\", \"local\")", "index": 9, "kind": "raised", "result": "RuntimeError: Working outside of application context.\n\nThis typically means that you attempted to use functionality that needed\nto interface with the current application object in some way. To solve\nthis, set up an application context with app.app_context().  See the\ndocumentation for more information."}
+{"call": "flask_materialize.material_find_resource(\"b.js\", \"material\", False, True)", "index": 10, "kind": "raised", "result": "RuntimeError: Working outside of application context.\n\nThis typically means that you attempted to use functionality that needed\nto interface with the current application object in some way. To solve\nthis, set up an application context with app.app_context().  See the\ndocumentation for more information."}
+{"call": "flask_materialize.is_hidden_field_filter(\"x\")", "index": 11, "kind": "raised", "result": "RuntimeError: WTForms is not installed."}
+{"call": "flask_materialize.is_hidden_field_filter(None)", "index": 12, "kind": "raised", "result": "RuntimeError: WTForms is not installed."}
+{"call": "flask_materialize.WebCDN(\"base/\").get_resource_url(\"\")", "index": 13, "kind": "value", "result": "'base/'"}
+{"call": "flask_materialize.WebCDN(\"base/\").get_resource_url(\"with space.css\")", "index": 14, "kind": "value", "result": "'base/with space.css'"}
+{"call": "flask_materialize.WebCDN(\"https://x.org/\").get_resource_url(\"ñ/ü.js\")", "index": 15, "kind": "value", "result": "'https://x.org/ñ/ü.js'"}
+{"call": "flask_materialize.WebCDN(\"a\").get_resource_url(None)", "index": 16, "kind": "raised", "result": "TypeError: can only concatenate str (not \"NoneType\") to str"}
+{"call": "flask_materialize.WebCDN(3).get_resource_url(\"q.js\")", "index": 17, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'int' and 'str'"}
+{"call": "flask_materialize.WebCDN(\"z/\").get_resource_url(\"0.0.1/file.css\")", "index": 18, "kind": "value", "result": "'z/0.0.1/file.css'"}
+{"call": "flask_materialize.WebCDN(\"x/\").get_resource_url(\"-negative\")", "index": 19, "kind": "value", "result": "'x/-negative'"}
+{"call": "flask_materialize.WebCDN(\"x/\").get_resource_url(\"aaa\")", "index": 20, "kind": "value", "result": "'x/aaa'"}

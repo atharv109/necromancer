@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "markdown_meta_extension"}
+{"call": "markdown_meta_extension.convert_from_string(\"\")", "index": 1, "kind": "value", "result": "''"}
+{"call": "markdown_meta_extension.convert_from_string(\"# Title\")", "index": 2, "kind": "value", "result": "'<h1>Title</h1>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"Plain paragraph text.\")", "index": 3, "kind": "value", "result": "'<p>Plain paragraph text.</p>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"*emphasis* and **strong**\")", "index": 4, "kind": "value", "result": "'<p><em>emphasis</em> and <strong>strong</strong></p>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"- one\\n- two\\n- three\")", "index": 5, "kind": "value", "result": "'<ul>\\n<li>one</li>\\n<li>two</li>\\n<li>three</li>\\n</ul>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"1. first\\n2. second\")", "index": 6, "kind": "value", "result": "'<ol>\\n<li>first</li>\\n<li>second</li>\\n</ol>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"> quoted text\")", "index": 7, "kind": "value", "result": "'<blockquote>\\n<p>quoted text</p>\\n</blockquote>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"`inline code`\")", "index": 8, "kind": "value", "result": "'<p><code>inline code</code></p>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"[link](http://example.com)\")", "index": 9, "kind": "value", "result": "'<p><a href=\"http://example.com\">link</a></p>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"中文 text\")", "index": 10, "kind": "value", "result": "'<p>中文 text</p>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"---\\ntitle: Demo\\n---\\n\\nBody\")", "index": 11, "kind": "value", "result": "'<p>Body</p>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"    indented code\")", "index": 12, "kind": "value", "result": "'<pre><code>indented code\\n</code></pre>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"| a | b |\\n|---|---|\\n| 1 | 2 |\")", "index": 13, "kind": "value", "result": "'<p>| a | b |\\n|---|---|\\n| 1 | 2 |</p>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"Line one\\nLine two\")", "index": 14, "kind": "value", "result": "'<p>Line one\\nLine two</p>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"<div>raw html</div>\")", "index": 15, "kind": "value", "result": "'<div>raw html</div>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"# Heading\\n\\n## Sub\")", "index": 16, "kind": "value", "result": "'<h1>Heading</h1>\\n<h2>Sub</h2>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"A & B < C\")", "index": 17, "kind": "value", "result": "'<p>A &amp; B &lt; C</p>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"\\t\\tTabs\")", "index": 18, "kind": "value", "result": "'<pre><code>    Tabs\\n</code></pre>'"}
+{"call": "markdown_meta_extension.convert_from_string(\"emoji 🙂\")", "index": 19, "kind": "raised", "result": "UnicodeEncodeError: 'utf-8' codec can't encode characters in position 51-52: surrogates not allowed"}
+{"call": "markdown_meta_extension.convert_from_string(42)", "index": 20, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'strip'"}
+{"call": "markdown_meta_extension.convert_from_string(None)", "index": 21, "kind": "raised", "result": "AttributeError: 'NoneType' object has no attribute 'strip'"}

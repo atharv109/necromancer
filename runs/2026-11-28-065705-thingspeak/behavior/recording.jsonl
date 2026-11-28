@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "thingspeak"}
+{"call": "thingspeak.Channel(1)", "index": 1, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(1, api_key=\"KEY\")", "index": 2, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(1, None, \"json\")", "index": 3, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(2, None, \"xml\")", "index": 4, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(3, None, \"csv\")", "index": 5, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(4, None, \"\")", "index": 6, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(5, None, \"yaml\")", "index": 7, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(6, None, \"json\", 5)", "index": 8, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(7, None, \"json\", 0.5)", "index": 9, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(8, None, \"json\", None, \"https://example.com\")", "index": 10, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(\"abc\", None, \"json\")", "index": 11, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(-9)", "index": 12, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(9999999999999999999999)", "index": 13, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(None)", "index": 14, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel([1, 2])", "index": 15, "kind": "value", "result": "<thingspeak.Channel object at 0xADDR>"}
+{"call": "thingspeak.Channel(10).update({\"field1\": 5})", "index": 16, "kind": "raised", "result": "ValueError: Missing api_key"}
+{"call": "thingspeak.Channel(11, None, \"xml\").update({})", "index": 17, "kind": "raised", "result": "ValueError: Missing api_key"}
+{"call": "thingspeak.Channel(12, None, \"json\").update({\"field1\": \"text\", \"field2\": None})", "index": 18, "kind": "raised", "result": "ValueError: Missing api_key"}
+{"call": "thingspeak.Channel(13, None).update([])", "index": 19, "kind": "raised", "result": "ValueError: Missing api_key"}
+{"call": "thingspeak.Channel(14).update({\"status\": \"ünïcode\"})", "index": 20, "kind": "raised", "result": "ValueError: Missing api_key"}
+{"call": "thingspeak.Channel(15, None, \"json\", 3).update({\"a\": [1, 2]})", "index": 21, "kind": "raised", "result": "ValueError: Missing api_key"}

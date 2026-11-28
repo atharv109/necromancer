@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "geostatsmodels"}
+{"call": "geostatsmodels.model.nugget(0.0, 10.0, 2.5)", "index": 1, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.nugget(5.0, 10.0, 2.5)", "index": 2, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.linear(2.0, 10.0, 3.0)", "index": 3, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.linear(15.0, 10.0, 3.0)", "index": 4, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.spherical(0.0, 10.0, 1.0)", "index": 5, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.spherical(5.0, 10.0, 1.0)", "index": 6, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.spherical(20.0, 10.0, 1.0)", "index": 7, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.spherical(-3.0, 10.0, 1.0)", "index": 8, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.exponential(3.0, 10.0, 1.0)", "index": 9, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.exponential(0.0, 10.0, 1.0)", "index": 10, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.gaussian(3.0, 10.0, 1.0)", "index": 11, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.power(2.0, 1.5, 0.5)", "index": 12, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.model.power(0.0, 1.5, 0.5)", "index": 13, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'model'"}
+{"call": "geostatsmodels.utilities.degree_to_bearing(45.0)", "index": 14, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'utilities'"}
+{"call": "geostatsmodels.utilities.degree_to_bearing(-90)", "index": 15, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'utilities'"}
+{"call": "geostatsmodels.utilities.bearing([0.0, 0.0], [1.0, 1.0])", "index": 16, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'utilities'"}
+{"call": "geostatsmodels.utilities.bearing([2.0, 3.0], [2.0, 3.0])", "index": 17, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'utilities'"}
+{"call": "geostatsmodels.utilities.inangle(30.0, 45.0, 10.0)", "index": 18, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'utilities'"}
+{"call": "geostatsmodels.utilities.inangle(170.0, 0.0, 5.0)", "index": 19, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'utilities'"}
+{"call": "geostatsmodels.utilities.pairwise([1, 2, 3, 4])", "index": 20, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'utilities'"}
+{"call": "geostatsmodels.utilities.pairwise([])", "index": 21, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'utilities'"}
+{"call": "geostatsmodels.utilities.pairwise([\"a\", \"b\", \"c\"])", "index": 22, "kind": "raised", "result": "AttributeError: module 'geostatsmodels' has no attribute 'utilities'"}

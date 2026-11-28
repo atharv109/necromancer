@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "filterframework_to_nwb"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_exposure_num({\"exposure\": [[3]]})", "index": 1, "kind": "value", "result": "3"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_exposure_num({\"exposure\": [[1, 2]]})", "index": 2, "kind": "value", "result": "1"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_exposure_num({\"name\": \"wtrack\"})", "index": 3, "kind": "value", "result": "-1"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_exposure_num({})", "index": 4, "kind": "value", "result": "-1"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_exposure_num({\"exposure\": [[0]], \"other\": None})", "index": 5, "kind": "value", "result": "0"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_exposure_num({\"exposure\": [[10]], \"name\": \"x\"})", "index": 6, "kind": "value", "result": "10"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_exposure_num({\"exposure\": [[-4]]})", "index": 7, "kind": "value", "result": "-4"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_location({\"area\": [\"CA1\"], \"sub_area\": [\"pyr\"]})", "index": 8, "kind": "value", "result": "'CA1 pyr'"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_location({\"area\": [\"CA3\"]})", "index": 9, "kind": "value", "result": "'CA3'"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_location({\"sub_area\": [\"dg\"]})", "index": 10, "kind": "value", "result": "'? dg'"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_location({\"area\": [\"Ünï\"], \"sub_area\": [\"x\"]})", "index": 11, "kind": "value", "result": "'Ünï x'"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_location({})", "index": 12, "kind": "value", "result": "'?'"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_location({\"area\": [\"CA1\"], \"sub_area\": [\"pyr\"], \"depth\": 5})", "index": 13, "kind": "value", "result": "'CA1 pyr'"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_depth({\"depth\": 12})", "index": 14, "kind": "value", "result": "0.3175"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_depth({\"depth\": 0})", "index": 15, "kind": "value", "result": "0.0"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_depth({\"depth\": 1000})", "index": 16, "kind": "value", "result": "26.45833333333333"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_depth({\"depth\": 2.5})", "index": 17, "kind": "value", "result": "0.06614583333333333"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_depth({\"depth\": -48})", "index": 18, "kind": "value", "result": "-1.27"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_depth({\"depth\": \"deep\"})", "index": 19, "kind": "raised", "result": "TypeError: unsupported operand type(s) for /: 'str' and 'int'"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_depth({\"depth\": 960, \"x\": 1})", "index": 20, "kind": "value", "result": "25.4"}
+{"call": "filterframework_to_nwb.nspike_helpers.get_franklab_tet_depth({\"depth\": 1e3})", "index": 21, "kind": "value", "result": "26.45833333333333"}

@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "buildout_component"}
+{"call": "buildout_component.utils.SimpleMapping()", "index": 1, "kind": "value", "result": "SimpleMapping()"}
+{"call": "buildout_component.utils.SimpleMapping({\"a\": 1, \"b\": None})", "index": 2, "kind": "value", "result": "SimpleMapping(a=1, b=None)"}
+{"call": "buildout_component.utils.SimpleMapping([(\"k\", \"v\"), (\"k2\", 2)])", "index": 3, "kind": "value", "result": "SimpleMapping(k='v', k2=2)"}
+{"call": "buildout_component.utils.SimpleMapping([(1, 2)], z=3)", "index": 4, "kind": "value", "result": "SimpleMapping(1=2, z=3)"}
+{"call": "buildout_component.utils.SimpleMapping(x=[1, 2], y={\"n\": -1.5})", "index": 5, "kind": "value", "result": "SimpleMapping(x=[1, 2], y={'n': -1.5})"}
+{"call": "buildout_component.utils.SimpleMapping(\"ab\")", "index": 6, "kind": "raised", "result": "ValueError: need more than 1 value to unpack"}
+{"call": "buildout_component.utils.SimpleMapping(5)", "index": 7, "kind": "raised", "result": "TypeError: 'int' object is not iterable"}
+{"call": "buildout_component.utils.SimpleMapping(None)", "index": 8, "kind": "raised", "result": "TypeError: 'NoneType' object is not iterable"}
+{"call": "buildout_component.utils.SimpleMapping({\"ünï\": \"ç\"})", "index": 9, "kind": "value", "result": "SimpleMapping(ünï='ç')"}
+{"call": "buildout_component.utils.SimpleMapping({(1, 2): \"tuple key\"})", "index": 10, "kind": "value", "result": "SimpleMapping((1, 2)='tuple key')"}
+{"call": "buildout_component.utils.SimpleMapping({\"a\": 1}, {\"b\": 2})", "index": 11, "kind": "raised", "result": "TypeError: expected at most 1 arguments, got 2"}
+{"call": "buildout_component.utils.SimpleMapping([[\"a\", 1], [\"b\", 2]])", "index": 12, "kind": "value", "result": "SimpleMapping(a=1, b=2)"}
+{"call": "buildout_component.utils.SimpleMapping([[1, 2, 3]])", "index": 13, "kind": "raised", "result": "ValueError: too many values to unpack (expected 2)"}
+{"call": "buildout_component.utils.SimpleMapping({\"nested\": {\"deep\": [1, None, True]}})", "index": 14, "kind": "value", "result": "SimpleMapping(nested={'deep': [1, None, True]})"}
+{"call": "buildout_component.utils.SimpleMapping({\"\": \"\"})", "index": 15, "kind": "value", "result": "SimpleMapping(='')"}
+{"call": "buildout_component.utils.SimpleMapping({\"a\": 1}, b=2)", "index": 16, "kind": "value", "result": "SimpleMapping(a=1, b=2)"}
+{"call": "buildout_component.utils.SimpleMapping({\"a\": 1, \"b\": 2, \"c\": 3, \"d\": 4})", "index": 17, "kind": "value", "result": "SimpleMapping(a=1, b=2, c=3, d=4)"}
+{"call": "buildout_component.utils.SimpleMapping({\"x\": -0.0, \"y\": 1e308})", "index": 18, "kind": "value", "result": "SimpleMapping(x=-0.0, y=1e+308)"}
+{"call": "buildout_component.utils.SimpleMapping({\"a\": 1}, c=None)", "index": 19, "kind": "value", "result": "SimpleMapping(a=1, c=None)"}
+{"call": "buildout_component.utils.ImmutableSimpleMapping()", "index": 20, "kind": "raised", "result": "TypeError: Can't instantiate abstract class ImmutableSimpleMapping with abstract methods __getitem__, __iter__, __len__"}
+{"call": "buildout_component.utils.ImmutableSimpleMapping({\"a\": 1})", "index": 21, "kind": "raised", "result": "TypeError: ImmutableSimpleMapping() takes no arguments"}

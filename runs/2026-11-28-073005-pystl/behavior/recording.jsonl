@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "pystl"}
+{"call": "pystl.pystl.PySTL(\"x\").length_vector((3.0, 4.0, 0.0))", "index": 1, "kind": "value", "result": "5.0"}
+{"call": "pystl.pystl.PySTL(\"x\").length_vector((0, 0, 0))", "index": 2, "kind": "value", "result": "0.0"}
+{"call": "pystl.pystl.PySTL(\"x\").length_vector((-1.5, 2, 1e6))", "index": 3, "kind": "value", "result": "1000000.000003125"}
+{"call": "pystl.pystl.PySTL(\"x\").length_vector([1, 2, 2])", "index": 4, "kind": "value", "result": "3.0"}
+{"call": "pystl.pystl.PySTL(\"x\").length_vector((1, 2))", "index": 5, "kind": "raised", "result": "IndexError: tuple index out of range"}
+{"call": "pystl.pystl.PySTL(\"x\").length_vector((1, \"2\", 3))", "index": 6, "kind": "raised", "result": "TypeError: unsupported operand type(s) for ** or pow(): 'str' and 'int'"}
+{"call": "pystl.pystl.PySTL(\"x\").length_vector((1e-300, 1e-300, 0.0))", "index": 7, "kind": "value", "result": "0.0"}
+{"call": "pystl.pystl.PySTL(\"x\").unit_vector((3.0, 4.0, 0.0))", "index": 8, "kind": "value", "result": "(0.6, 0.8, 0.0)"}
+{"call": "pystl.pystl.PySTL(\"x\").unit_vector((0.0, 0.0, 1.0))", "index": 9, "kind": "value", "result": "(0.0, 0.0, 1.0)"}
+{"call": "pystl.pystl.PySTL(\"x\").unit_vector((-2, 0, 0))", "index": 10, "kind": "value", "result": "(-1.0, 0.0, 0.0)"}
+{"call": "pystl.pystl.PySTL(\"x\").unit_vector((0, 0, 0))", "index": 11, "kind": "raised", "result": "ZeroDivisionError: float division by zero"}
+{"call": "pystl.pystl.PySTL(\"x\").unit_vector((1e200, 1e200, 1e200))", "index": 12, "kind": "raised", "result": "OverflowError: (34, 'Numerical result out of range')"}
+{"call": "pystl.pystl.PySTL(\"x\").calc_normal(((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)))", "index": 13, "kind": "value", "result": "(0.0, 0.0, 1.0)"}
+{"call": "pystl.pystl.PySTL(\"x\").calc_normal(((0, 0, 0), (0, 0, 1), (0, 1, 0)))", "index": 14, "kind": "value", "result": "(-1.0, 0.0, 0.0)"}
+{"call": "pystl.pystl.PySTL(\"x\").calc_normal(((1, 1, 1), (1, 1, 1), (1, 1, 1)))", "index": 15, "kind": "raised", "result": "ZeroDivisionError: float division by zero"}
+{"call": "pystl.pystl.PySTL(\"x\").calc_normal(((0.5, 0.0, 0.0), (0.0, 0.5, 0.0), (0.0, 0.0, 0.5)))", "index": 16, "kind": "value", "result": "(0.5773502691896258, 0.5773502691896258, 0.5773502691896258)"}
+{"call": "pystl.pystl.PySTL(\"x\").calc_normal(((-1, -1, 0), (1, -1, 0), (0, 1, 2)))", "index": 17, "kind": "value", "result": "(0.0, -0.7071067811865475, 0.7071067811865475)"}
+{"call": "pystl.pystl.PySTL(\"x\").calc_normal([(0, 0, 0), (2, 0, 0), (0, 2, 0)])", "index": 18, "kind": "value", "result": "(0.0, 0.0, 1.0)"}
+{"call": "pystl.pystl.PySTL(\"x\").calc_normal(((0, 0),))", "index": 19, "kind": "raised", "result": "IndexError: tuple index out of range"}
+{"call": "pystl.pystl.PySTL(\"x\").calc_normal(\"abc\")", "index": 20, "kind": "raised", "result": "TypeError: unsupported operand type(s) for -: 'str' and 'str'"}
+{"call": "pystl.pystl.PySTL(\"x\", True, \"model\").calc_normal(((0.0, 0.0, 0.0), (3.0, 0.0, 0.0), (0.0, 4.0, 0.0)))", "index": 21, "kind": "value", "result": "(0.0, 0.0, 1.0)"}
+{"call": "pystl.pystl.PySTL(\"x\", False, \"model\").unit_vector((0.0, 2.0, 0.0))", "index": 22, "kind": "value", "result": "(0.0, 1.0, 0.0)"}
+{"call": "pystl.pystl.PySTL(\"x\", bin=False, model_name=\"solid\").length_vector((1, 1, 1))", "index": 23, "kind": "value", "result": "1.7320508075688772"}
+{"call": "pystl.pystl.PySTL(None).length_vector((1, 0, 0))", "index": 24, "kind": "value", "result": "1.0"}

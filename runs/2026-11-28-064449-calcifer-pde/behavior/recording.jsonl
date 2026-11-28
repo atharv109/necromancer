@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "calcifer_pde"}
+{"call": "calcifer_pde.Square(4, 3, 1.0, 2.0)", "index": 1, "kind": "value", "result": "<calcifer_pde.geometry.Square object at 0xADDR>"}
+{"call": "calcifer_pde.Square(2, 2, 1.0, 1.0, auto_metric=False)", "index": 2, "kind": "value", "result": "<calcifer_pde.geometry.Square object at 0xADDR>"}
+{"call": "calcifer_pde.Square(10, 5, 10, 2)", "index": 3, "kind": "value", "result": "<calcifer_pde.geometry.Square object at 0xADDR>"}
+{"call": "calcifer_pde.Square(3, 3, -1.0, 2.0)", "index": 4, "kind": "value", "result": "<calcifer_pde.geometry.Square object at 0xADDR>"}
+{"call": "calcifer_pde.Square(5, 4, 2.5, 0.5, True)", "index": 5, "kind": "value", "result": "<calcifer_pde.geometry.Square object at 0xADDR>"}
+{"call": "calcifer_pde.Square(6, 6, 1.0, 1.0, False)", "index": 6, "kind": "value", "result": "<calcifer_pde.geometry.Square object at 0xADDR>"}
+{"call": "calcifer_pde.Square(7, 2, 3.0, -4.0)", "index": 7, "kind": "value", "result": "<calcifer_pde.geometry.Square object at 0xADDR>"}
+{"call": "calcifer_pde.Square(3, 3, 1e6, 1e-6)", "index": 8, "kind": "value", "result": "<calcifer_pde.geometry.Square object at 0xADDR>"}
+{"call": "calcifer_pde.Square(0, 3, 1.0, 1.0)", "index": 9, "kind": "raised", "result": "IndexError: index 1 is out of bounds for axis 1 with size 0"}
+{"call": "calcifer_pde.Square(\"4\", 3, 1.0, 1.0)", "index": 10, "kind": "raised", "result": "TypeError: 'str' object cannot be interpreted as an integer"}
+{"call": "calcifer_pde.Square(1, 1, 0.0, 0.0)", "index": 11, "kind": "raised", "result": "IndexError: index 1 is out of bounds for axis 1 with size 1"}
+{"call": "calcifer_pde.Donut(6, 8, 1.0, 2.0, 0.0, 3.14)", "index": 12, "kind": "value", "result": "<calcifer_pde.geometry.Donut object at 0xADDR>"}
+{"call": "calcifer_pde.Donut(4, 4, 1.0, 3.0, 0.0, 6.28, auto_metric=False)", "index": 13, "kind": "value", "result": "<calcifer_pde.geometry.Donut object at 0xADDR>"}
+{"call": "calcifer_pde.Donut(3, 5, 0.5, 4.0, -1.0, 1.0)", "index": 14, "kind": "value", "result": "<calcifer_pde.geometry.Donut object at 0xADDR>"}
+{"call": "calcifer_pde.Donut_Local(5, 6, 1.0, 2.0, 0.0, 1.0)", "index": 15, "kind": "value", "result": "<calcifer_pde.geometry.Donut_Local object at 0xADDR>"}
+{"call": "calcifer_pde.Donut_Local(3, 4, 2.0, 5.0, 0.5, 2.5)", "index": 16, "kind": "value", "result": "<calcifer_pde.geometry.Donut_Local object at 0xADDR>"}
+{"call": "calcifer_pde.Sphere(6, 5, 1.0)", "index": 17, "kind": "value", "result": "<calcifer_pde.geometry.Sphere object at 0xADDR>"}
+{"call": "calcifer_pde.Sphere(4, 3, 2.5)", "index": 18, "kind": "value", "result": "<calcifer_pde.geometry.Sphere object at 0xADDR>"}
+{"call": "calcifer_pde.Sphere(3, 2, 0.5)", "index": 19, "kind": "value", "result": "<calcifer_pde.geometry.Sphere object at 0xADDR>"}
+{"call": "calcifer_pde.geometry.get_bnd_nodes((3, 4))", "index": 20, "kind": "value", "result": "{'umax': array([ 3,  7, 11]), 'umin': array([8, 4, 0]), 'vmax': array([11, 10,  9,  8]), 'vmin': array([0, 1, 2, 3])}"}
+{"call": "calcifer_pde.geometry.get_bnd_nodes((5, 5))", "index": 21, "kind": "value", "result": "{'umax': array([ 4,  9, 14, 19, 24]), 'umin': array([20, 15, 10,  5,  0]), 'vmax': array([24, 23, 22, 21, 20]), 'vmin': array([0, 1, 2, 3, 4])}"}
+{"call": "calcifer_pde.geometry.get_bnd_nodes([2, 7])", "index": 22, "kind": "value", "result": "{'umax': array([ 6, 13]), 'umin': array([7, 0]), 'vmax': array([13, 12, 11, 10,  9,  8,  7]), 'vmin': array([0, 1, 2, 3, 4, 5, 6])}"}

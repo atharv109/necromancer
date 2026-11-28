@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "sutdobfs"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"alpha\", \"beta\", \"gamma\"]).meme(\"x\")", "index": 1, "kind": "value", "result": "'gamma'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"alpha\", \"beta\", \"gamma\"]).meme(\"counter\")", "index": 2, "kind": "value", "result": "'beta'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"alpha\", \"beta\", \"gamma\"]).meme(\"\")", "index": 3, "kind": "value", "result": "'beta'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"alpha\", \"beta\", \"gamma\"]).meme(\"名前\")", "index": 4, "kind": "value", "result": "'alpha'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"alpha\", \"beta\", \"gamma\"]).meme(\"ünïcödé_name\")", "index": 5, "kind": "value", "result": "'beta'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"alpha\", \"beta\", \"gamma\"]).meme(\"CamelCaseName\")", "index": 6, "kind": "value", "result": "'alpha'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"alpha\", \"beta\", \"gamma\"]).meme(\"repeat\")", "index": 7, "kind": "value", "result": "'beta'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"alpha\"]).meme(\"anything\")", "index": 8, "kind": "value", "result": "'alpha'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\"]).meme(\"long_identifier_name_for_testing\")", "index": 9, "kind": "value", "result": "'d'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"red\", \"green\", \"blue\", \"cyan\", \"magenta\"]).meme(\"sum_total\")", "index": 10, "kind": "value", "result": "'cyan'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"m\", \"n\"]).meme(\"repeat\")", "index": 11, "kind": "value", "result": "'n'"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"x\", \"y\"]).meme(42)", "index": 12, "kind": "raised", "result": "TypeError: Expected str for name, got <class 'int'>"}
+{"call": "sutdobfs.providers.ConsistentProvider([]).meme(\"empty\")", "index": 13, "kind": "raised", "result": "ZeroDivisionError: integer division or modulo by zero"}
+{"call": "sutdobfs.providers.ConsistentProvider([\"x\", \"y\"]).meme(\"_private\")", "index": 14, "kind": "value", "result": "'y'"}
+{"call": "sutdobfs.providers.SequentialProvider([\"one\", \"two\", \"three\"]).meme(\"first\")", "index": 15, "kind": "value", "result": "'one'"}
+{"call": "sutdobfs.providers.SequentialProvider([\"one\", \"two\", \"three\"]).meme(\"second\")", "index": 16, "kind": "value", "result": "'one'"}
+{"call": "sutdobfs.providers.SequentialProvider([\"one\", \"two\"]).meme(\"alpha\")", "index": 17, "kind": "value", "result": "'one'"}
+{"call": "sutdobfs.providers.SequentialProvider([\"one\", \"two\"]).meme(\"\")", "index": 18, "kind": "value", "result": "'one'"}
+{"call": "sutdobfs.providers.SequentialProvider([\"one\", \"two\"]).meme(\"ö\")", "index": 19, "kind": "value", "result": "'one'"}
+{"call": "sutdobfs.providers.SequentialProvider([\"one\"]).meme(\"only\")", "index": 20, "kind": "value", "result": "'one'"}
+{"call": "sutdobfs.providers.SequentialProvider([\"one\", \"two\", \"three\", \"four\"]).meme(\"delta\")", "index": 21, "kind": "value", "result": "'one'"}
+{"call": "sutdobfs.providers.SequentialProvider([\"one\", \"two\", \"three\", \"four\"]).meme(None)", "index": 22, "kind": "raised", "result": "TypeError: Expected str for name, got <class 'NoneType'>"}

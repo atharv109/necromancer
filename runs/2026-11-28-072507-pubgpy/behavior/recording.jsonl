@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "pubgpy"}
+{"call": "pubgpy.get_season(1, \"steam\")", "index": 1, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(12, \"xbox\")", "index": 2, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(-3, \"psn\")", "index": 3, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(\"7\", \"kakao\")", "index": 4, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(\"\", None)", "index": 5, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(100, 3)", "index": 6, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(None, \"stadia\")", "index": 7, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(\"ünï\", \"steam\")", "index": 8, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(0, [1, 2])", "index": 9, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(2, \"\")", "index": 10, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(-1, \"steam\")", "index": 11, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(99, \"PSN\")", "index": 12, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(1.5, \"steam\")", "index": 13, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.get_season(\"3\", \"xbox\")", "index": 14, "kind": "raised", "result": "TypeError: Platform information not found. PUBGpy only supports Steam, Kakao, XBOX, PlayStation, and Stadia."}
+{"call": "pubgpy.Season({\"id\": \"division.bro.official.pc-2018-01\", \"type\": \"season\", \"attributes\": {\"isCurrentSeason\": True, \"isOffseason\": False}})", "index": 15, "kind": "value", "result": "Season(id='division.bro.official.pc-2018-01', current='True', type='season')"}
+{"call": "pubgpy.Season({\"type\": \"season\"})", "index": 16, "kind": "value", "result": "Season(id='season', current='None', type='season')"}
+{"call": "pubgpy.Season({})", "index": 17, "kind": "value", "result": "Season(id='season', current='None', type='None')"}
+{"call": "pubgpy.Season({\"id\": \"x\", \"attributes\": {\"isCurrentSeason\": False}})", "index": 18, "kind": "value", "result": "Season(id='x', current='False', type='None')"}
+{"call": "pubgpy.Season({\"id\": \"ünïcode\", \"type\": \"season\"})", "index": 19, "kind": "value", "result": "Season(id='ünïcode', current='None', type='season')"}
+{"call": "pubgpy.Season({\"attributes\": {\"isOffseason\": True}})", "index": 20, "kind": "value", "result": "Season(id='season', current='None', type='None')"}
+{"call": "pubgpy.APIException(\"boom\")", "index": 21, "kind": "raised", "result": "TypeError: __init__() missing 1 required positional argument: 'message'"}
+{"call": "pubgpy.NotFound(\"missing\")", "index": 22, "kind": "raised", "result": "TypeError: __init__() missing 1 required positional argument: 'message'"}
+{"call": "pubgpy.Unauthorized(\"no key\")", "index": 23, "kind": "raised", "result": "TypeError: __init__() missing 1 required positional argument: 'message'"}
+{"call": "pubgpy.TooManyRequests(\"slow down\")", "index": 24, "kind": "raised", "result": "TypeError: __init__() missing 1 required positional argument: 'message'"}

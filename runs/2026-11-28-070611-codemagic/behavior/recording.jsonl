@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "codemagic"}
+{"call": "codemagic.utils.camel_to_snake(\"CamelCaseName\")", "index": 1, "kind": "value", "result": "'camel_case_name'"}
+{"call": "codemagic.utils.camel_to_snake(\"HTTPServerError\")", "index": 2, "kind": "value", "result": "'http_server_error'"}
+{"call": "codemagic.utils.camel_to_snake(\"simple\")", "index": 3, "kind": "value", "result": "'simple'"}
+{"call": "codemagic.utils.camel_to_snake(\"already_snake\")", "index": 4, "kind": "value", "result": "'already_snake'"}
+{"call": "codemagic.utils.camel_to_snake(\"getHTTPResponseCode2Value\")", "index": 5, "kind": "value", "result": "'get_http_response_code2_value'"}
+{"call": "codemagic.utils.camel_to_snake(\"\")", "index": 6, "kind": "value", "result": "''"}
+{"call": "codemagic.utils.camel_to_snake(\"a1B2c3\")", "index": 7, "kind": "value", "result": "'a1_b2c3'"}
+{"call": "codemagic.utils.camel_to_snake(42)", "index": 8, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "codemagic.utils.get_codemagic_url()", "index": 9, "kind": "value", "result": "'https://api.codemagic.io'"}
+{"call": "codemagic.utils.get_codemagic_url(\"/apps/list\")", "index": 10, "kind": "value", "result": "'https://api.codemagic.io/apps/list'"}
+{"call": "codemagic.utils.get_codemagic_url(\"builds/42\")", "index": 11, "kind": "value", "result": "'https://api.codemagic.io/builds/42'"}
+{"call": "codemagic.utils.get_codemagic_url(\"\")", "index": 12, "kind": "value", "result": "'https://api.codemagic.io'"}
+{"call": "codemagic.utils.prepare_headers(\"tok-123\")", "index": 13, "kind": "value", "result": "{'Content-Type': 'application/json', 'x-auth-token': 'tok-123'}"}
+{"call": "codemagic.utils.prepare_headers(\"\")", "index": 14, "kind": "value", "result": "{'Content-Type': 'application/json', 'x-auth-token': ''}"}
+{"call": "codemagic.utils.prepare_headers(None)", "index": 15, "kind": "value", "result": "{'Content-Type': 'application/json', 'x-auth-token': None}"}
+{"call": "codemagic.BuildStatus(\"queued\")", "index": 16, "kind": "value", "result": "<BuildStatus.QUEUED: 'queued'>"}
+{"call": "codemagic.BuildStatus(\"finished\")", "index": 17, "kind": "value", "result": "<BuildStatus.FINISHED: 'finished'>"}
+{"call": "codemagic.BuildStatus(\"nope\")", "index": 18, "kind": "raised", "result": "ValueError: 'nope' is not a valid BuildStatus"}
+{"call": "codemagic.ProjectType(\"flutter-app\")", "index": 19, "kind": "value", "result": "<ProjectType.FLUTTER_APP: 'flutter-app'>"}
+{"call": "codemagic.ProjectType(\"ios\")", "index": 20, "kind": "raised", "result": "ValueError: 'ios' is not a valid ProjectType"}

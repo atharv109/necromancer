@@ -1,0 +1,24 @@
+{"dropped_count": 0, "module_name": "pangadfs"}
+{"call": "pangadfs.misc.parents([1, 2, 3, 4])", "index": 1, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([1])", "index": 2, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([])", "index": 3, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([[1, 2], [3, 4], [5, 6]])", "index": 4, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]])", "index": 5, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents((1, 2, 3))", "index": 6, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([-1, -2, -3, -4, -5])", "index": 7, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([1.5, 2.5, None, True])", "index": 8, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([[\"héllo\", \"wörld\"], [\"日本\", \"🙂\"]])", "index": 9, "kind": "raised", "result": "UnicodeEncodeError: 'utf-8' codec can't encode characters in position 51-52: surrogates not allowed"}
+{"call": "pangadfs.misc.parents([\"x\", \"x\", \"x\"])", "index": 10, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents(12345)", "index": 11, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents(None)", "index": 12, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([[0, 0, 0], [0, 0, 0]])", "index": 13, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([[True, False], [None, 0]])", "index": 14, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\"])", "index": 15, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([10, 20, 30, 40, 50, 60, 70, 80, 90, 100])", "index": 16, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([[1, 2, 3]])", "index": 17, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([[1, 2], [3, 4]])", "index": 18, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.exposure()", "index": 19, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.exposure([1, 2, 2])", "index": 20, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([[5]])", "index": 21, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([7, 7, 7])", "index": 22, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}
+{"call": "pangadfs.misc.parents([[1.25], [2.5], [3.75]])", "index": 23, "kind": "raised", "result": "AttributeError: module 'pangadfs' has no attribute 'misc'"}

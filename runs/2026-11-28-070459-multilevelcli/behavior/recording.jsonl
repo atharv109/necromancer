@@ -1,0 +1,24 @@
+{"dropped_count": 0, "module_name": "multilevelcli"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"one two -flag -9 opt -a arg\")", "index": 1, "kind": "value", "result": "['one', 'two', '-flag', '-9', 'opt', '-a', 'arg']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"\")", "index": 2, "kind": "value", "result": "[]"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"   \")", "index": 3, "kind": "value", "result": "[]"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"one \\\"two tow-cont \\\" three\")", "index": 4, "kind": "value", "result": "['one', '\"two tow-cont \"', 'three']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"one \\\"two 'two-cont blah' \\\" three\")", "index": 5, "kind": "value", "result": "['one', '\"two \\'two-cont blah\\' \"', 'three']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"arg1 'arg2 arg3' [{ a b c { d } } ] ']' two\")", "index": 6, "kind": "value", "result": "['arg1', \"'arg2 arg3'\", '[{ a b c { d } } ]', \"']'\", 'two']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"[1,2,3] {a=1,b=2}\")", "index": 7, "kind": "value", "result": "['[1,2,3]', '{a=1,b=2}']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"[a b] c\")", "index": 8, "kind": "value", "result": "['[a b]', 'c']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"[a b c\")", "index": 9, "kind": "raised", "result": "ParseExecption: '[a b c' - the following groups are unbalanced '[']']'. Use --help to get usage."}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"a \\\"b c\")", "index": 10, "kind": "raised", "result": "ParseExecption: 'a \"b c' - the following quoting is not balanced '\"'. Use --help to get usage."}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"héllo wörld 日本\")", "index": 11, "kind": "value", "result": "['héllo', 'wörld', '日本']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"-9 -0.5 1e3\")", "index": 12, "kind": "value", "result": "['-9', '-0.5', '1e3']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"x,y, z\", None, [\"[\"], [\"\\\\\"], [\"\\\"\"])", "index": 13, "kind": "value", "result": "['x,y,', 'z']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"k=v;k2=v2\", [\"=\"])", "index": 14, "kind": "value", "result": "['k', 'v;k2', 'v2']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"a-b_c\", [\"-\", \"_\"])", "index": 15, "kind": "value", "result": "['a', 'b', 'c']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"a\\\\ b c\")", "index": 16, "kind": "value", "result": "['a\\\\ b', 'c']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(\"a \\\\\\\"b c\")", "index": 17, "kind": "value", "result": "['a', '\\\\\"b', 'c']"}
+{"call": "multilevelcli.MultiLevelCliBase.tokenize(123)", "index": 18, "kind": "raised", "result": "TypeError: 'int' object is not iterable"}
+{"call": "multilevelcli.MultiLevelCliBase.strip(\"  \\\"hi\\\"  \")", "index": 19, "kind": "value", "result": "'\"hi\"'"}
+{"call": "multilevelcli.MultiLevelCliBase.strip(\"'single'\")", "index": 20, "kind": "value", "result": "'single'"}
+{"call": "multilevelcli.MultiLevelCliBase.strip(\"\")", "index": 21, "kind": "value", "result": "''"}
+{"call": "multilevelcli.MultiLevelCliBase.strip(\"héllo \")", "index": 22, "kind": "value", "result": "'héllo'"}
+{"call": "multilevelcli.MultiLevelCliBase.strip(42)", "index": 23, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'strip'"}

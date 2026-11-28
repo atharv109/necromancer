@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "django_detailed_request_logging"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(200, \"GET\")", "index": 1, "kind": "value", "result": "10"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(201, \"POST\")", "index": 2, "kind": "value", "result": "20"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(204, \"DELETE\")", "index": 3, "kind": "value", "result": "20"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(301, \"PUT\")", "index": 4, "kind": "value", "result": "20"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(302, \"PATCH\")", "index": 5, "kind": "value", "result": "20"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(304, \"HEAD\")", "index": 6, "kind": "value", "result": "10"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(399, \"OPTIONS\")", "index": 7, "kind": "value", "result": "10"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(400, \"GET\")", "index": 8, "kind": "value", "result": "30"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(404, \"POST\")", "index": 9, "kind": "value", "result": "30"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(499, \"PATCH\")", "index": 10, "kind": "value", "result": "30"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(500, \"GET\")", "index": 11, "kind": "value", "result": "40"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(503, \"DELETE\")", "index": 12, "kind": "value", "result": "40"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(599, \"POST\")", "index": 13, "kind": "value", "result": "40"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(600, \"GET\")", "index": 14, "kind": "value", "result": "10"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(100, \"get\")", "index": 15, "kind": "value", "result": "20"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(0, \"GET\")", "index": 16, "kind": "value", "result": "10"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(-1, \"GET\")", "index": 17, "kind": "value", "result": "10"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(200, \"get\")", "index": 18, "kind": "value", "result": "20"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(200, None)", "index": 19, "kind": "value", "result": "20"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(200, \"\")", "index": 20, "kind": "value", "result": "20"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(404, \"TRACE\")", "index": 21, "kind": "value", "result": "30"}
+{"call": "django_detailed_request_logging.middleware.LoggingMiddleware.get_log_level(None, \"GET\")", "index": 22, "kind": "raised", "result": "TypeError: '<=' not supported between instances of 'int' and 'NoneType'"}

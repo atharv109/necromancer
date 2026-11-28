@@ -1,0 +1,40 @@
+{"dropped_count": 0, "module_name": "pyVali"}
+{"call": "pyVali.Int(comment=\"age\", required=True, min_value=0, max_value=150).validate(30)", "index": 1, "kind": "value", "result": "('', 30)"}
+{"call": "pyVali.Int(comment=\"age\").validate(None)", "index": 2, "kind": "value", "result": "('{age} 参数不存在', None)"}
+{"call": "pyVali.Int(comment=\"age\", required=False).validate(None)", "index": 3, "kind": "value", "result": "('', 0)"}
+{"call": "pyVali.Int(comment=\"n\", default=7).validate(None)", "index": 4, "kind": "value", "result": "('', 7)"}
+{"call": "pyVali.Int(comment=\"n\", min_value=1).validate(\"42\")", "index": 5, "kind": "value", "result": "('', 42)"}
+{"call": "pyVali.Int(comment=\"n\").validate(\"4x2\")", "index": 6, "kind": "value", "result": "('{n} 参数类型错误', '4x2')"}
+{"call": "pyVali.Int(comment=\"n\").validate(3.9)", "index": 7, "kind": "value", "result": "('', 3)"}
+{"call": "pyVali.Int(comment=\"n\", max_value=10).validate(11)", "index": 8, "kind": "value", "result": "('{n} 参数大于最大值:10', 11)"}
+{"call": "pyVali.Int(comment=\"n\", allow_zero=False).validate(0)", "index": 9, "kind": "value", "result": "('{n} 参数不能为0', 0)"}
+{"call": "pyVali.Int(comment=\"n\", enum=[0, 1, 2]).validate(5)", "index": 10, "kind": "value", "result": "('{n} 参数枚举值不合法', 5)"}
+{"call": "pyVali.Int(comment=\"n\", enum=[0, 1, 2]).validate(2)", "index": 11, "kind": "value", "result": "('', 2)"}
+{"call": "pyVali.Int(comment=\"n\").validate([1, 2])", "index": 12, "kind": "value", "result": "('{n} 参数类型错误', [1, 2])"}
+{"call": "pyVali.Int(comment=\"n\", min_value=-5).validate(-3)", "index": 13, "kind": "value", "result": "('', -3)"}
+{"call": "pyVali.Int(comment=\"名字\").validate(-100000000000000000000)", "index": 14, "kind": "value", "result": "('', -100000000000000000000)"}
+{"call": "pyVali.Float(comment=\"score\", min_value=0, max_value=5).validate(3.5)", "index": 15, "kind": "value", "result": "('', 3.5)"}
+{"call": "pyVali.Float(comment=\"score\").validate(2)", "index": 16, "kind": "value", "result": "('', 2.0)"}
+{"call": "pyVali.Float(comment=\"score\").validate(\"2.25\")", "index": 17, "kind": "value", "result": "('', 2.25)"}
+{"call": "pyVali.Float(comment=\"score\", allow_zero=False).validate(0.0)", "index": 18, "kind": "value", "result": "('{score} 参数不能为0.0', 0.0)"}
+{"call": "pyVali.Float(comment=\"score\", required=False).validate(None)", "index": 19, "kind": "value", "result": "('', 0.0)"}
+{"call": "pyVali.Float(comment=\"score\", max_value=5).validate(6.5)", "index": 20, "kind": "value", "result": "('{score} 参数大于最大值:5', 6.5)"}
+{"call": "pyVali.Str(comment=\"name\", min_length=2, max_length=5).validate(\"abc\")", "index": 21, "kind": "value", "result": "('', 'abc')"}
+{"call": "pyVali.Str(comment=\"name\", min_length=2).validate(\"a\")", "index": 22, "kind": "value", "result": "('{name} 参数长度小于最小值:2', 'a')"}
+{"call": "pyVali.Str(comment=\"name\", allow_empty=False).validate(\"\")", "index": 23, "kind": "value", "result": "('{name} 参数不能为空', '')"}
+{"call": "pyVali.Str(comment=\"phone\", pattern=r\"^1[3456789]\\d{9}$\").validate(\"13234566513\")", "index": 24, "kind": "value", "result": "('', '13234566513')"}
+{"call": "pyVali.Str(comment=\"name\", enum=[\"a\", \"b\"]).validate(\"c\")", "index": 25, "kind": "value", "result": "('{name} 参数枚举值不合法', 'c')"}
+{"call": "pyVali.Str(comment=\"name\").validate(\"héllo wörld ✓\")", "index": 26, "kind": "value", "result": "('', 'héllo wörld ✓')"}
+{"call": "pyVali.Str(comment=\"name\", required=False).validate(None)", "index": 27, "kind": "value", "result": "('', '')"}
+{"call": "pyVali.Str(comment=\"name\").validate(12)", "index": 28, "kind": "value", "result": "('{name} 参数类型错误', 12)"}
+{"call": "pyVali.Dict(comment=\"d\").validate({\"a\": 1})", "index": 29, "kind": "value", "result": "('', {'a': 1})"}
+{"call": "pyVali.Dict(comment=\"d\").validate('{\"a\": 1}')", "index": 30, "kind": "value", "result": "('', {'a': 1})"}
+{"call": "pyVali.Dict(comment=\"d\").validate(\"not json\")", "index": 31, "kind": "value", "result": "('{d} 参数类型错误', 'not json')"}
+{"call": "pyVali.Dict(comment=\"d\", required=False).validate(None)", "index": 32, "kind": "value", "result": "('', {})"}
+{"call": "pyVali.Dict(comment=\"d\", min_length=1).validate({})", "index": 33, "kind": "value", "result": "('{d} 参数长度小于最短长度:1', {})"}
+{"call": "pyVali.List(comment=\"l\").validate([1, 2, 3])", "index": 34, "kind": "value", "result": "('', [1, 2, 3])"}
+{"call": "pyVali.List(comment=\"l\").validate(\"[1, 2]\")", "index": 35, "kind": "value", "result": "('', [1, 2])"}
+{"call": "pyVali.List(comment=\"l\", min_length=2).validate([1])", "index": 36, "kind": "value", "result": "('{l} 参数长度小于最短长度:2', [1])"}
+{"call": "pyVali.List(comment=\"l\", allow_empty=False).validate([])", "index": 37, "kind": "value", "result": "('{l} 参数不允许为空', [])"}
+{"call": "pyVali.List(comment=\"l\", required=False).validate(None)", "index": 38, "kind": "value", "result": "('', [])"}
+{"call": "pyVali.List(comment=\"l\").validate({\"a\": 1})", "index": 39, "kind": "value", "result": "('{l} 参数类型错误', {'a': 1})"}

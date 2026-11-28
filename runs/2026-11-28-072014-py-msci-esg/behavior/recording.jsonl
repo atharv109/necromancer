@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "msci_esg"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"aaa\")", "index": 1, "kind": "value", "result": "'leader'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"aa\")", "index": 2, "kind": "value", "result": "'leader'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"a\")", "index": 3, "kind": "value", "result": "'average'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"bbb\")", "index": 4, "kind": "value", "result": "'average'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"bb\")", "index": 5, "kind": "value", "result": "'average'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"b\")", "index": 6, "kind": "value", "result": "'laggard'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"ccc\")", "index": 7, "kind": "value", "result": "'laggard'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"AAA\")", "index": 8, "kind": "raised", "result": "KeyError: 'AAA'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"d\")", "index": 9, "kind": "raised", "result": "KeyError: 'd'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"\")", "index": 10, "kind": "value", "result": "None"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(None)", "index": 11, "kind": "value", "result": "None"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(0)", "index": 12, "kind": "value", "result": "None"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(3)", "index": 13, "kind": "raised", "result": "KeyError: 3"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\"ñ\")", "index": 14, "kind": "raised", "result": "KeyError: 'ñ'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(\" aa\")", "index": 15, "kind": "raised", "result": "KeyError: ' aa'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category([\"aa\"])", "index": 16, "kind": "raised", "result": "TypeError: unhashable type: 'list'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder().get_esg_category(1.5)", "index": 17, "kind": "raised", "result": "KeyError: 1.5"}
+{"call": "msci_esg.ratefinder.ESGRateFinder(debug=True).get_esg_category(\"aa\")", "index": 18, "kind": "value", "result": "'leader'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder(False).get_esg_category(\"bbb\")", "index": 19, "kind": "value", "result": "'average'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder(False).get_esg_category(\"ccc\")", "index": 20, "kind": "value", "result": "'laggard'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder(True).get_esg_category(\"a\")", "index": 21, "kind": "value", "result": "'average'"}
+{"call": "msci_esg.ratefinder.ESGRateFinder(True).get_esg_category(\"zzz\")", "index": 22, "kind": "raised", "result": "KeyError: 'zzz'"}

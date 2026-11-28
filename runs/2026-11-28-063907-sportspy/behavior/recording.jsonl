@@ -1,0 +1,27 @@
+{"dropped_count": 0, "module_name": "sportspy"}
+{"call": "sportspy.anthropometry.Somatotype.endomorphy(2.0, 3.0, 4.0)", "index": 1, "kind": "value", "result": "0.5336406000000001"}
+{"call": "sportspy.anthropometry.Somatotype.endomorphy(0, 0, 0)", "index": 2, "kind": "value", "result": "-0.7182"}
+{"call": "sportspy.anthropometry.Somatotype.endomorphy(-5, 10, 20)", "index": 3, "kind": "value", "result": "2.5061750000000003"}
+{"call": "sportspy.anthropometry.Somatotype.endomorphy(30.5, 25.25, 18)", "index": 4, "kind": "value", "result": "6.845945703125001"}
+{"call": "sportspy.anthropometry.Somatotype.endomorphy(100, 200, 300)", "index": 5, "kind": "value", "result": "143.94179999999997"}
+{"call": "sportspy.anthropometry.Somatotype.endomorphy(\"2\", 3, 4)", "index": 6, "kind": "raised", "result": "TypeError: can only concatenate str (not \"int\") to str"}
+{"call": "sportspy.anthropometry.Somatotype.mesomorphy(7.0, 9.5, 30.0, 38.0, 175.0)", "index": 7, "kind": "value", "result": "5.048500000000001"}
+{"call": "sportspy.anthropometry.Somatotype.mesomorphy(0, 0, 0, 0, 0)", "index": 8, "kind": "value", "result": "4.5"}
+{"call": "sportspy.anthropometry.Somatotype.mesomorphy(5.5, 8.0, 28.0, 36.0, -170)", "index": 9, "kind": "value", "result": "47.357"}
+{"call": "sportspy.anthropometry.Somatotype.mesomorphy(9, 9, 40, 40, 200)", "index": 10, "kind": "value", "result": "5.390999999999998"}
+{"call": "sportspy.anthropometry.Somatotype.ectomorphy(175.0, 70.0)", "index": 11, "kind": "value", "result": "2.5025363160251395"}
+{"call": "sportspy.anthropometry.Somatotype.ectomorphy(170.0, 60.0)", "index": 12, "kind": "value", "result": "3.206515255684586"}
+{"call": "sportspy.anthropometry.Somatotype.ectomorphy(180, 80)", "index": 13, "kind": "value", "result": "1.9987872358409895"}
+{"call": "sportspy.anthropometry.Somatotype.ectomorphy(160, 45)", "index": 14, "kind": "value", "result": "4.347611253380293"}
+{"call": "sportspy.anthropometry.Somatotype.ectomorphy(0, 1)", "index": 15, "kind": "value", "result": "0.1"}
+{"call": "sportspy.anthropometry.Somatotype.ectomorphy(180, 0)", "index": 16, "kind": "raised", "result": "ZeroDivisionError: float division by zero"}
+{"call": "sportspy.anthropometry.Somatotype.ectomorphy(-170, 65)", "index": 17, "kind": "value", "result": "0.1"}
+{"call": "sportspy.anthropometry.Somatotype.ectomorphy(200, 100.5)", "index": 18, "kind": "value", "result": "2.908530204372159"}
+{"call": "sportspy.load.AMS.load_morning(5, 60)", "index": 19, "kind": "raised", "result": "AttributeError: module 'sportspy' has no attribute 'load'"}
+{"call": "sportspy.load.AMS.load_morning(0, 0)", "index": 20, "kind": "raised", "result": "AttributeError: module 'sportspy' has no attribute 'load'"}
+{"call": "sportspy.load.AMS.load_morning(7, 45)", "index": 21, "kind": "raised", "result": "AttributeError: module 'sportspy' has no attribute 'load'"}
+{"call": "sportspy.load.AMS.load_morning(-3, 30)", "index": 22, "kind": "raised", "result": "AttributeError: module 'sportspy' has no attribute 'load'"}
+{"call": "sportspy.load.AMS.load_morning(10, 120)", "index": 23, "kind": "raised", "result": "AttributeError: module 'sportspy' has no attribute 'load'"}
+{"call": "sportspy.load.AMS.load_evening(4, 50)", "index": 24, "kind": "raised", "result": "AttributeError: module 'sportspy' has no attribute 'load'"}
+{"call": "sportspy.load.AMS.load_evening(9, 90)", "index": 25, "kind": "raised", "result": "AttributeError: module 'sportspy' has no attribute 'load'"}
+{"call": "sportspy.load.AMS.load_evening(2.5, 30)", "index": 26, "kind": "raised", "result": "AttributeError: module 'sportspy' has no attribute 'load'"}

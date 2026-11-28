@@ -1,0 +1,27 @@
+{"dropped_count": 0, "module_name": "andyutil"}
+{"call": "andyutil.util.add(1, 2)", "index": 1, "kind": "value", "result": "3"}
+{"call": "andyutil.util.add(-3, 3)", "index": 2, "kind": "value", "result": "0"}
+{"call": "andyutil.util.add(0.5, 0.25)", "index": 3, "kind": "value", "result": "0.75"}
+{"call": "andyutil.util.add(2, 3.5)", "index": 4, "kind": "value", "result": "5.5"}
+{"call": "andyutil.util.add(-0.0, 0.0)", "index": 5, "kind": "value", "result": "0.0"}
+{"call": "andyutil.util.add(1e308, 1e308)", "index": 6, "kind": "value", "result": "inf"}
+{"call": "andyutil.util.add(1000000000000, 1)", "index": 7, "kind": "value", "result": "1000000000001"}
+{"call": "andyutil.util.add(\"ab\", \"cd\")", "index": 8, "kind": "value", "result": "'abcd'"}
+{"call": "andyutil.util.add(\"\", \"\")", "index": 9, "kind": "value", "result": "''"}
+{"call": "andyutil.util.add(\"héllo\", \"wörld\")", "index": 10, "kind": "value", "result": "'héllowörld'"}
+{"call": "andyutil.util.add(\"x\", None)", "index": 11, "kind": "raised", "result": "TypeError: can only concatenate str (not \"NoneType\") to str"}
+{"call": "andyutil.util.add(\"tab\\tx\", \"y\")", "index": 12, "kind": "value", "result": "'tab\\txy'"}
+{"call": "andyutil.util.add([1, 2], [3])", "index": 13, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "andyutil.util.add([], [])", "index": 14, "kind": "value", "result": "[]"}
+{"call": "andyutil.util.add((1,), (2, 3))", "index": 15, "kind": "value", "result": "(1, 2, 3)"}
+{"call": "andyutil.util.add(None, 1)", "index": 16, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"}
+{"call": "andyutil.util.add(1, \"a\")", "index": 17, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'int' and 'str'"}
+{"call": "andyutil.util.add(True, True)", "index": 18, "kind": "value", "result": "2"}
+{"call": "andyutil.util.add({\"a\": 1}, {\"b\": 2})", "index": 19, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'dict' and 'dict'"}
+{"call": "andyutil.string.string_util.append(\"a\", \"b\")", "index": 20, "kind": "value", "result": "'ab'"}
+{"call": "andyutil.string.string_util.append(\"\", \"\")", "index": 21, "kind": "value", "result": "''"}
+{"call": "andyutil.string.string_util.append(\"中文\", \"字\")", "index": 22, "kind": "value", "result": "'中文字'"}
+{"call": "andyutil.string.string_util.append(\"tab\\tnew\\nline\", \"end\")", "index": 23, "kind": "value", "result": "'tab\\tnew\\nlineend'"}
+{"call": "andyutil.string.string_util.append([1], [2, 3])", "index": 24, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "andyutil.string.string_util.append(1, 2)", "index": 25, "kind": "value", "result": "3"}
+{"call": "andyutil.string.string_util.append(None, \"x\")", "index": 26, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'"}

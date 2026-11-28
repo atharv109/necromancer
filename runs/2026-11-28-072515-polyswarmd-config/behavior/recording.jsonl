@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "polyswarmdconfig"}
+{"call": "polyswarmdconfig.Config.split(\"chain_name_extra\")", "index": 1, "kind": "value", "result": "('chain', 'name_extra')"}
+{"call": "polyswarmdconfig.Config.split(\"\")", "index": 2, "kind": "value", "result": "('', '')"}
+{"call": "polyswarmdconfig.Config.split(\"NoUnderscore\")", "index": 3, "kind": "value", "result": "('nounderscore', '')"}
+{"call": "polyswarmdconfig.Config.split(\"_leading\")", "index": 4, "kind": "value", "result": "('', 'leading')"}
+{"call": "polyswarmdconfig.Config.split(\"ünï_cödé\")", "index": 5, "kind": "value", "result": "('ünï', 'cödé')"}
+{"call": "polyswarmdconfig.Config.split(\"aaa_bbb\")", "index": 6, "kind": "value", "result": "('aaa', 'bbb')"}
+{"call": "polyswarmdconfig.Config.split(12)", "index": 7, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'split'"}
+{"call": "polyswarmdconfig.Config.split(\"A_B_C_D\")", "index": 8, "kind": "value", "result": "('a', 'B_C_D')"}
+{"call": "polyswarmdconfig.Config.correct_type(\"uri\", 5)", "index": 9, "kind": "value", "result": "5"}
+{"call": "polyswarmdconfig.Config.correct_type(\"uri\", None)", "index": 10, "kind": "value", "result": "None"}
+{"call": "polyswarmdconfig.Config.correct_type(\"uri\", [1, 2])", "index": 11, "kind": "value", "result": "[1, 2]"}
+{"call": "polyswarmdconfig.Config.from_dict({})", "index": 12, "kind": "value", "result": "Config()"}
+{"call": "polyswarmdconfig.Config.from_dict({\"uri\": \"http://localhost:8080\"})", "index": 13, "kind": "value", "result": "Config()"}
+{"call": "polyswarmdconfig.Config.from_dict({\"uri\": {\"nested\": 1}})", "index": 14, "kind": "value", "result": "Config()"}
+{"call": "polyswarmdconfig.Config.populate({\"uri\": \"x\", \"bogus\": 1})", "index": 15, "kind": "value", "result": "{}"}
+{"call": "polyswarmdconfig.Auth.from_dict({\"uri\": \"http://localhost:8080\"})", "index": 16, "kind": "value", "result": "Auth(uri='http://localhost:8080')"}
+{"call": "polyswarmdconfig.Auth.from_dict({\"uri\": 42})", "index": 17, "kind": "value", "result": "Auth(uri=42)"}
+{"call": "polyswarmdconfig.Auth.from_dict({})", "index": 18, "kind": "value", "result": "Auth(uri=None)"}
+{"call": "polyswarmdconfig.Auth.from_dict({\"uri\": None, \"extra\": [1, 2]})", "index": 19, "kind": "value", "result": "Auth(uri=None)"}
+{"call": "polyswarmdconfig.Auth.populate({\"uri\": \"http://x\"})", "index": 20, "kind": "value", "result": "{'uri': 'http://x'}"}
+{"call": "polyswarmdconfig.Auth.correct_type(\"uri\", \"ünï\")", "index": 21, "kind": "value", "result": "'ünï'"}
+{"call": "polyswarmdconfig.Auth.correct_type(\"uri\", 3.5)", "index": 22, "kind": "value", "result": "3.5"}
+{"call": "polyswarmdconfig.Auth.get_value(\"uri\", \"x\", None)", "index": 23, "kind": "value", "result": "'x'"}
+{"call": "polyswarmdconfig.Auth.get_value(\"uri\", {\"a\": 1}, None)", "index": 24, "kind": "value", "result": "None"}

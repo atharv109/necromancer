@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "cs200"}
+{"call": "cs200.scraper.build_url(\"computer programming\")", "index": 1, "kind": "value", "result": "'https://en.wikipedia.org/wiki/computer_programming'"}
+{"call": "cs200.scraper.build_url(\"\")", "index": 2, "kind": "value", "result": "'https://en.wikipedia.org/wiki/'"}
+{"call": "cs200.scraper.build_url(\"single\")", "index": 3, "kind": "value", "result": "'https://en.wikipedia.org/wiki/single'"}
+{"call": "cs200.scraper.build_url(\"a b c d e\")", "index": 4, "kind": "value", "result": "'https://en.wikipedia.org/wiki/a_b_c_d_e'"}
+{"call": "cs200.scraper.build_url(\"  leading and trailing  \")", "index": 5, "kind": "value", "result": "'https://en.wikipedia.org/wiki/__leading_and_trailing__'"}
+{"call": "cs200.scraper.build_url(\"naïve café 日本語\")", "index": 6, "kind": "value", "result": "'https://en.wikipedia.org/wiki/naïve_café_日本語'"}
+{"call": "cs200.scraper.build_url(\"negative -5 numbers\")", "index": 7, "kind": "value", "result": "'https://en.wikipedia.org/wiki/negative_-5_numbers'"}
+{"call": "cs200.scraper.build_url(\"two  spaces\")", "index": 8, "kind": "value", "result": "'https://en.wikipedia.org/wiki/two__spaces'"}
+{"call": "cs200.scraper.build_url(\"tab\\tsep\")", "index": 9, "kind": "value", "result": "'https://en.wikipedia.org/wiki/tab\\tsep'"}
+{"call": "cs200.scraper.build_url(42)", "index": 10, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "cs200.scraper.build_url(None)", "index": 11, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "cs200.scraper.remove_tags(\"<p>hello</p>\")", "index": 12, "kind": "value", "result": "'hello'"}
+{"call": "cs200.scraper.remove_tags(\"\")", "index": 13, "kind": "value", "result": "''"}
+{"call": "cs200.scraper.remove_tags(\"no tags here\")", "index": 14, "kind": "value", "result": "'no tags here'"}
+{"call": "cs200.scraper.remove_tags(\"<a href='x'>link</a> & <b>bold</b>\")", "index": 15, "kind": "value", "result": "'link & bold'"}
+{"call": "cs200.scraper.remove_tags(\"<<>>\")", "index": 16, "kind": "value", "result": "'>'"}
+{"call": "cs200.scraper.remove_tags(\"日本<i>語</i>\")", "index": 17, "kind": "value", "result": "'日本語'"}
+{"call": "cs200.scraper.remove_tags(\"<div><div>nested</div></div>\")", "index": 18, "kind": "value", "result": "'nested'"}
+{"call": "cs200.scraper.remove_tags(123)", "index": 19, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "cs200.scraper.remove_tags(None)", "index": 20, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "cs200.scraper.remove_tags(\"a<b\")", "index": 21, "kind": "value", "result": "'a<b'"}
+{"call": "cs200.scraper.remove_tags(\"<br/>line one<br/>line two\")", "index": 22, "kind": "value", "result": "'line oneline two'"}
+{"call": "cs200.scraper.remove_tags(\"\\n<p>\\tspaced\\t</p>\\n\")", "index": 23, "kind": "value", "result": "'\\n\\tspaced\\t\\n'"}
+{"call": "cs200.scraper.remove_tags(\"<script>alert(1)</script>\")", "index": 24, "kind": "value", "result": "'alert(1)'"}

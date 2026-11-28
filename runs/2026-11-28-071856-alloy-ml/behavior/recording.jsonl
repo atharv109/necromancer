@@ -1,0 +1,29 @@
+{"dropped_count": 0, "module_name": "alloyml"}
+{"call": "alloyml.atomic.property_id(\"Speed of Sound\")", "index": 1, "kind": "value", "result": "'sos'"}
+{"call": "alloyml.atomic.property_id(\"Speed Snd.\")", "index": 2, "kind": "value", "result": "'sos'"}
+{"call": "alloyml.atomic.property_id(\"Sp\")", "index": 3, "kind": "value", "result": "'sos'"}
+{"call": "alloyml.atomic.property_id(\"sos\")", "index": 4, "kind": "value", "result": "'sos'"}
+{"call": "alloyml.atomic.property_id(\"no such property\")", "index": 5, "kind": "value", "result": "None"}
+{"call": "alloyml.atomic.property_id(\"\")", "index": 6, "kind": "value", "result": "None"}
+{"call": "alloyml.atomic.property_id(3)", "index": 7, "kind": "value", "result": "None"}
+{"call": "alloyml.atomic.prop_value(\"Al\", \"Speed of Sound\", warn=False)", "index": 8, "kind": "value", "result": "5100.0"}
+{"call": "alloyml.atomic.prop_value(\"Cu\", \"Speed of Sound\", warn=False)", "index": 9, "kind": "value", "result": "3570.0"}
+{"call": "alloyml.atomic.prop_value(\"Th\", \"Calculated Atomic Radius\", warn=False)", "index": 10, "kind": "value", "result": "0.18"}
+{"call": "alloyml.atomic.prop_value(\"H\", \"Calculated Atomic Radius\", warn=False)", "index": 11, "kind": "value", "result": "53.0"}
+{"call": "alloyml.atomic.prop_value(\"Al\", \"nonsense\", warn=False)", "index": 12, "kind": "value", "result": "None"}
+{"call": "alloyml.atomic.prop_value(\"Xx\", \"Speed of Sound\", warn=False)", "index": 13, "kind": "raised", "result": "KeyError: 'Xx'"}
+{"call": "alloyml.atomic.base_metal({\"Al\": 0.9, \"Cu\": 0.1})", "index": 14, "kind": "value", "result": "'Al'"}
+{"call": "alloyml.atomic.base_metal({\"Cu\": 0.2, \"Mg\": 0.5, \"Mn\": 0.3})", "index": 15, "kind": "value", "result": "'Mg'"}
+{"call": "alloyml.atomic.base_metal({\"Xx\": 1.0})", "index": 16, "kind": "raised", "result": "ValueError: max() arg is an empty sequence"}
+{"call": "alloyml.atomic.element_dist({\"Al\": 0.5, \"Cu\": 0.25, \"Mg\": 0.25})", "index": 17, "kind": "value", "result": "{'Al': 0.5, 'Cu': 0.25, 'Mg': 0.25}"}
+{"call": "alloyml.atomic.element_dist({\"Al\": 1.0})", "index": 18, "kind": "value", "result": "{'Al': 1.0}"}
+{"call": "alloyml.atomic.element_dist({\"Al\": -1.0, \"Cu\": 2.0})", "index": 19, "kind": "value", "result": "{'Cu': 1.0}"}
+{"call": "alloyml.atomic.property_dist({\"Al\": 0.5, \"Cu\": 0.5}, \"Speed of Sound\")", "index": 20, "kind": "value", "result": "[(5100.0, 0.5), (3570.0, 0.5)]"}
+{"call": "alloyml.atomic.Mean(\"sos\")({\"Al\": 0.5, \"Cu\": 0.5})", "index": 21, "kind": "value", "result": "4335.0"}
+{"call": "alloyml.atomic.StdDev(\"sos\")({\"Al\": 0.5, \"Cu\": 0.5})", "index": 22, "kind": "value", "result": "765.0"}
+{"call": "alloyml.atomic.Skew(\"sos\")({\"Al\": 0.5, \"Cu\": 0.5})", "index": 23, "kind": "value", "result": "0.0"}
+{"call": "alloyml.atomic.Skew(\"sos\")({\"Al\": 1.0})", "index": 24, "kind": "value", "result": "0.0"}
+{"call": "alloyml.atomic.Mean(\"Mean Lattice Constant\")({\"Th\": 1.0})", "index": 25, "kind": "value", "result": "508.42"}
+{"call": "alloyml.atomic.Mean(\"nonsense\")", "index": 26, "kind": "raised", "result": "KeyError: None"}
+{"call": "alloyml.atomic.FeatureMap([\"sos\", \"Mean Lattice Constant\"])", "index": 27, "kind": "value", "result": "AtomicFeatureMap(mean(Sp), mean(LC))"}
+{"call": "alloyml.atomic.FeatureMap([])", "index": 28, "kind": "value", "result": "AtomicFeatureMap()"}

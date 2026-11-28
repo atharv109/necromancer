@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "picosapi"}
+{"call": "picosapi.request_url_base()", "index": 1, "kind": "value", "result": "'http://localhost:8080'"}
+{"call": "picosapi.get_config(\"host\")", "index": 2, "kind": "value", "result": "'localhost'"}
+{"call": "picosapi.get_config(\"port\")", "index": 3, "kind": "value", "result": "8080"}
+{"call": "picosapi.get_config(\"missing_key\", \"default_value\")", "index": 4, "kind": "value", "result": "'default_value'"}
+{"call": "picosapi.get_config(\"missing_key\")", "index": 5, "kind": "value", "result": "None"}
+{"call": "picosapi.set_config(\"host\", \"pico.example.org\")", "index": 6, "kind": "value", "result": "None"}
+{"call": "picosapi.request_url_base()", "index": 7, "kind": "value", "result": "'http://pico.example.org:8080'"}
+{"call": "picosapi.set_config(\"port\", 9090)", "index": 8, "kind": "value", "result": "None"}
+{"call": "picosapi.request_url_base()", "index": 9, "kind": "value", "result": "'http://pico.example.org:9090'"}
+{"call": "picosapi.get_config(\"port\")", "index": 10, "kind": "value", "result": "9090"}
+{"call": "picosapi.set_config(\"host\", \"localhost\")", "index": 11, "kind": "value", "result": "None"}
+{"call": "picosapi.set_config(\"port\", 8080)", "index": 12, "kind": "value", "result": "None"}
+{"call": "picosapi.request_url_base()", "index": 13, "kind": "value", "result": "'http://localhost:8080'"}
+{"call": "picosapi.p_print({\"b\": 2, \"a\": [1, 2, 3]})", "index": 14, "kind": "value", "result": "\"{'a': [1, 2, 3], 'b': 2}\""}
+{"call": "picosapi.p_print([])", "index": 15, "kind": "value", "result": "'[]'"}
+{"call": "picosapi.p_print(\"unicode ünïcödé\")", "index": 16, "kind": "value", "result": "\"'unicode ünïcödé'\""}
+{"call": "picosapi.p_print(None)", "index": 17, "kind": "value", "result": "'None'"}
+{"call": "picosapi.p_print(-2.5)", "index": 18, "kind": "value", "result": "'-2.5'"}
+{"call": "picosapi.p_print({\"nested\": {\"deep\": [True, False, None]}, \"k\": \"v\"})", "index": 19, "kind": "value", "result": "\"{'k': 'v', 'nested': {'deep': [True, False, None]}}\""}
+{"call": "picosapi.p_print([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30])", "index": 20, "kind": "value", "result": "'[   1,\\n    2,\\n    3,\\n    4,\\n    5,\\n    6,\\n    7,\\n    8,\\n    9,\\n    10,\\n    11,\\n    12,\\n    13,\\n    14,\\n    15,\\n    16,\\n    17,\\n    18,\\n    19,\\n    20,\\n    21,\\n    22,\\n    23,\\n    24,\\n    25,\\n    26,\\n    27,\\n    28,\\n    29,\\n    30]'"}
+{"call": "picosapi.p_print((\"tuple\", 1))", "index": 21, "kind": "value", "result": "\"('tuple', 1)\""}
+{"call": "picosapi.p_print({1, 2, 3})", "index": 22, "kind": "value", "result": "'{1, 2, 3}'"}
