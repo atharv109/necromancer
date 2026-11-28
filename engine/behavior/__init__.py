@@ -1,0 +1,138 @@
+"""c001 behavior-match capability: the orchestrator and public surface.
+
+This package proves revival of a package that has NO runnable test suite by
+showing its public API behaves on Python 3.13 exactly as it did in its release
+era. It is a verification CAPABILITY, not a migration rule: it defines no
+RULE_ID, is never registered in ``engine.rules.RULE_FILES``, and makes no source
+or test edits of its own (all source modernization stays the work of the
+existing ``r0NN`` rules, invoked between Record and Replay via ``apply_rules``).
+
+``run_behavior_match`` drives the four stages (generate+validate, record, replay,
+verdict) plus the oracle-integrity guard, and owns every ``EventWriter`` call so
+the runner stays the single caller that decides whether to engage c001.
+"""
+from __future__ import annotations
+
+import engine.source as source
+from engine.sandbox import SandboxError
+
+from . import callscript, record, replay, store, verdict
+from .validator import CallScriptRejected, FORBIDDEN_NAMES
+
+
+def _public_names(module_name: str, targets) -> set[str]:
+    """The set of leading callee names the validator should accept.
+
+    Every rendered line starts with ``<module_name>.`` so the module name is the
+    callee root the validator checks against.
+    """
+    return {module_name}
+
+
+def run_behavior_match(package, tree, ctx, w, run_id, pkg_info, apply_rules) -> dict:
+    """Drive the behavior-match pipeline and return the verdict dict (Req 5-11).
+
+    Generates and validates the Call_Script (a rejection becomes a ``failed``
+    verdict and Record is never reached -- Req 2.7); records the oracle twice and
+    filters nondeterminism; stores the Recording with its checksum; invokes
+    ``apply_rules`` so the existing migration rules modernize the source (c001
+    never reimplements the rule loop and edits nothing itself -- Req 9);
+    re-verifies the checksum, replays on 3.13, and decides. Every behavior event
+    is written through ``w`` (the runner's EventWriter): one ``behavior_call`` per
+    Kept_Call and the final ``verdict`` carrying ``behavior_matched``,
+    ``behavior_calls_kept/matched/dropped``, and (on a mismatch) ``behavior_first_mismatch``. Fails
+    loudly on any SandboxError or RecordingTampered -- no behavior-matched verdict
+    rests on an error (Req 10.4).
+    """
+    release_date = source.sdist_before_date(pkg_info or {}) or ""
+    cname = ctx.get("cname") or ("necro-behavior-" + run_id[:30])
+
+    # Stage 1: generate + validate the Call_Script. A rejection never proceeds
+    # to Record. A script written outside the engine (ctx["call_script"], e.g.
+    # by an LLM worker) replaces generation and passes the stricter
+    # supplied-script check: no comments, one module, 20-50 calls.
+    from .validator import validate_or_raise, validate_supplied
+    supplied = ctx.get("call_script")
+    try:
+        if supplied is not None:
+            script = validate_supplied(supplied)
+            module_name = script.module_name
+        else:
+            module_name = callscript._module_name_from_pkg_info(pkg_info or {})
+            targets = callscript.public_api(module_name, ctx=ctx,
+                                            release_date=release_date,
+                                            name=cname + "-probe")
+            script = callscript.generate(tree, pkg_info or {}, targets=targets,
+                                         module_name=module_name)
+            validate_or_raise(script.text, _public_names(module_name, targets))
+    except CallScriptRejected as exc:
+        return _write_failed(w, str(exc)[:290],
+                             kept=0, matched=0, dropped=0, first_mismatch=None)
+    ctx["behavior_module"] = module_name  # apply_rules probes this import
+
+    # Stage 2: record the oracle twice and filter nondeterminism.
+    recording = record.record_oracle(script, tree, ctx, release_date,
+                                      cname + "-record")
+
+    # Stage 3: store the Recording with its checksum (write-once).
+    store.write_recording(run_id, recording)
+
+    # Stage 4: let the existing migration rules modernize the source, THEN
+    # re-verify the checksum and replay on 3.13 (Req 5.1, 11.3). c001 makes no
+    # edits itself.
+    apply_rules()
+    verified = store.load_verified_recording(run_id)
+
+    replayed = replay.replay(script, verified, tree, ctx, cname + "-replay")
+
+    # Stage 5: decide and write the behavior events + the final verdict.
+    bv = verdict.decide(verified, replayed)
+
+    recorded_by_index = {idx: res for idx, _c, res in verified.kept_calls}
+    call_text_by_index = {idx: c for idx, c, _r in verified.kept_calls}
+    for rc in sorted(replayed, key=lambda r: r.index):
+        w.write("behavior_call", index=rc.index,
+                call=call_text_by_index.get(rc.index, ""),
+                recorded=rc.recorded.repr, replayed=rc.replayed.repr,
+                matched=rc.matched)
+
+    return _write_verdict(w, bv)
+
+
+def _write_verdict(w, bv) -> dict:
+    """Write the final verdict event and return the runner-shaped verdict dict."""
+    extra: dict = {
+        "behavior_matched": bv.report_status == "revived (behavior-matched)",
+        "behavior_calls_kept": int(bv.kept),
+        "behavior_calls_matched": int(bv.matched),
+        "behavior_calls_dropped": int(bv.dropped),
+    }
+    if bv.first_mismatch is not None:
+        fm = bv.first_mismatch
+        extra["behavior_first_mismatch"] = {
+            "index": int(fm["index"]),
+            "call": str(fm.get("call", "")),
+            "recorded": str(fm["recorded"]),
+            "replayed": str(fm["replayed"]),
+        }
+    event = w.write("verdict", status=bv.status, reason=bv.reason,
+                    before={"passed": 0, "failed": 0, "errors": 0},
+                    after={"passed": bv.matched, "failed": bv.kept - bv.matched,
+                           "errors": 0},
+                    **extra)
+    result = dict(event)
+    result["report_status"] = bv.report_status
+    result["run_id"] = w.run_id
+    result["rules_used"] = 0
+    result["before"] = event["before"]
+    result["after"] = event["after"]
+    return result
+
+
+def _write_failed(w, reason, kept, matched, dropped, first_mismatch) -> dict:
+    from .model import BehaviorVerdict
+    bv = BehaviorVerdict(
+        status="failed", report_status="failed",
+        kept=kept, matched=matched, dropped=dropped,
+        first_mismatch=first_mismatch, reason=reason)
+    return _write_verdict(w, bv)

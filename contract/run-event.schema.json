@@ -40,6 +40,7 @@
         "rule_applied",
         "tests_run",
         "test_dependency",
+        "behavior_call",
         "verdict"
       ]
     }
@@ -355,6 +356,53 @@
       "if": {
         "properties": {
           "type": {
+            "const": "behavior_call"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "index",
+          "call",
+          "recorded",
+          "replayed",
+          "matched"
+        ],
+        "properties": {
+          "type": {
+            "const": "behavior_call"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "the 1-based identity of the kept call, stable across Record and Replay (c001)"
+          },
+          "call": {
+            "type": "string",
+            "description": "the rendered public-API call line, e.g. slugify(\"Hello World\")"
+          },
+          "recorded": {
+            "type": "string",
+            "description": "the release-era Recorded_Result (stable repr, or exception type + message)"
+          },
+          "replayed": {
+            "type": "string",
+            "description": "the Python 3.13 Replayed_Result in the same form as recorded"
+          },
+          "matched": {
+            "type": "boolean",
+            "description": "true iff replayed equals recorded (a Behavior_Match)"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
             "const": "verdict"
           }
         },
@@ -415,6 +463,52 @@
               ]
             },
             "description": "transform categories that changed at least one test file, in registry order; omittable, defaults to empty"
+          },
+          "behavior_matched": {
+            "type": "boolean",
+            "default": false,
+            "description": "true when the run was revived by behavioral equivalence (c001 'revived (behavior-matched)'); the schema status stays 'revived'. Omittable, defaults to false"
+          },
+          "behavior_calls_kept": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "c001: public-API calls kept after the release-era nondeterminism filter (recorded twice on 3.8, identical both times); omittable"
+          },
+          "behavior_calls_matched": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "c001: kept calls whose Python 3.13 result equals the recorded one; omittable"
+          },
+          "behavior_calls_dropped": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "c001: calls dropped because their two release-era recordings disagreed; omittable"
+          },
+          "behavior_first_mismatch": {
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": [
+              "index",
+              "call",
+              "recorded",
+              "replayed"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "call": {
+                "type": "string"
+              },
+              "recorded": {
+                "type": "string"
+              },
+              "replayed": {
+                "type": "string"
+              }
+            },
+            "description": "c001: present only on a failed verdict caused by a mismatch; the first (lowest-index) non-matching call and its two results"
           }
         }
       }

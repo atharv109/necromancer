@@ -33,8 +33,15 @@ class EventWriter:
 
     def write(self, type: str, **fields) -> dict:  # noqa: A002
         now = datetime.now(timezone.utc)
+        # The stored `ts` is millisecond-resolution, so compare and advance at
+        # that same resolution: truncate to whole milliseconds, then bump by a
+        # full millisecond whenever the truncated value does not exceed the last
+        # one. A sub-millisecond difference would serialize to the same string
+        # and break the strictly-increasing-ts invariant for events written in a
+        # tight loop (c001 writes a burst of behavior_call events per run).
+        now = now.replace(microsecond=(now.microsecond // 1000) * 1000)
         if self._last_ts is not None and now <= self._last_ts:
-            now = self._last_ts + timedelta(microseconds=1)
+            now = self._last_ts + timedelta(milliseconds=1)
         self._last_ts = now
         event = {
             "ts": now.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z",

@@ -11,9 +11,13 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("revive", help="run one revive attempt")
     r.add_argument("pkg")
+    r.add_argument("--calls", type=argparse.FileType("r", encoding="utf-8"),
+                   help="behavior-match Call_Script for a package with no tests")
     args = ap.parse_args(argv)
     try:
-        result = revive(args.pkg, log=lambda s: print(s, file=sys.stderr, flush=True))
+        calls = args.calls.read() if args.calls else None
+        result = revive(args.pkg, log=lambda s: print(s, file=sys.stderr, flush=True),
+                        calls=calls)
     except Exception as exc:  # crash loudly, never silently
         print(f"necro: aborted: {exc}", file=sys.stderr, flush=True)
         return 1

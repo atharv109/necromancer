@@ -1,0 +1,571 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "necromancer contract/run-event.schema.json",
+  "title": "Necromancer run event",
+  "description": "One line of runs/<run_id>/events.jsonl. Envelope fields are required for every event; extras depend on 'type'. See CONTRACT.md for the plain-English contract.",
+  "type": "object",
+  "unevaluatedProperties": false,
+  "required": [
+    "ts",
+    "run_id",
+    "seq",
+    "pkg",
+    "type"
+  ],
+  "properties": {
+    "ts": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "description": "ISO 8601 UTC. Must increase across the events file (checked by tests, not the schema)."
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Must start at 0 and increase by 1 (checked by tests)."
+    },
+    "pkg": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "run_started",
+        "baseline",
+        "error_found",
+        "rule_applied",
+        "tests_run",
+        "test_dependency",
+        "behavior_call",
+        "verdict"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "run_started"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "version",
+          "python"
+        ],
+        "properties": {
+          "type": {
+            "const": "run_started"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "python": {
+            "const": "3.13"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "baseline"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "install_ok",
+          "collected",
+          "passed",
+          "failed",
+          "errors",
+          "first_error"
+        ],
+        "properties": {
+          "type": {
+            "const": "baseline"
+          },
+          "install_ok": {
+            "type": "boolean"
+          },
+          "collected": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "passed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "first_error": {
+            "type": "string"
+          },
+          "runner": {
+            "type": "string",
+            "enum": [
+              "pytest",
+              "unittest"
+            ]
+          },
+          "runner_flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "extra pytest flags the sandbox retried with (e.g. --import-mode=importlib after an import file mismatch); omittable, defaults to empty"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "error_found"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "kind",
+          "message",
+          "file",
+          "line"
+        ],
+        "properties": {
+          "type": {
+            "const": "error_found"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "build",
+              "import",
+              "test"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "rule_applied"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "rule_id",
+          "title",
+          "spec_path",
+          "files",
+          "diff"
+        ],
+        "properties": {
+          "type": {
+            "const": "rule_applied"
+          },
+          "rule_id": {
+            "type": "string",
+            "pattern": "^MR-[0-9]{4}-[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spec_path": {
+            "type": "string",
+            "pattern": "^\\.kiro/specs/[a-z0-9][a-z0-9-]*(\\.md|/)$"
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "diff": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "tests_run"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "collected",
+          "passed",
+          "failed",
+          "errors",
+          "duration_s",
+          "output_tail"
+        ],
+        "properties": {
+          "type": {
+            "const": "tests_run"
+          },
+          "collected": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "passed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duration_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "output_tail": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 40,
+            "items": {
+              "type": "string"
+            }
+          },
+          "runner": {
+            "type": "string",
+            "enum": [
+              "pytest",
+              "unittest"
+            ]
+          },
+          "runner_flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "extra pytest flags the sandbox retried with (e.g. --import-mode=importlib after an import file mismatch); omittable, defaults to empty"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "test_dependency"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "distribution",
+          "module",
+          "rule_id"
+        ],
+        "properties": {
+          "type": {
+            "const": "test_dependency"
+          },
+          "distribution": {
+            "type": "string",
+            "minLength": 1,
+            "description": "PyPI distribution installed into the TEST environment ONLY (never added to install_requires, never written to any package file). May differ from the import name, e.g. yaml -> PyYAML."
+          },
+          "module": {
+            "type": "string",
+            "minLength": 1,
+            "description": "top-level import name whose ModuleNotFoundError was resolved by the test-env install, e.g. 'yaml'"
+          },
+          "rule_id": {
+            "type": "string",
+            "pattern": "^MR-[0-9]{4}-[a-z0-9-]+$",
+            "description": "the rule that requested the test-env install, e.g. MR-2026-010-missing-dependency"
+          },
+          "test_file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the test file whose import triggered the missing-module error; left byte-for-byte unchanged (never edited)"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "behavior_call"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "index",
+          "call",
+          "recorded",
+          "replayed",
+          "matched"
+        ],
+        "properties": {
+          "type": {
+            "const": "behavior_call"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "the 1-based identity of the kept call, stable across Record and Replay (c001)"
+          },
+          "call": {
+            "type": "string",
+            "description": "the rendered public-API call line, e.g. slugify(\"Hello World\")"
+          },
+          "recorded": {
+            "type": "string",
+            "description": "the release-era Recorded_Result (stable repr, or exception type + message)"
+          },
+          "replayed": {
+            "type": "string",
+            "description": "the Python 3.13 Replayed_Result in the same form as recorded"
+          },
+          "matched": {
+            "type": "boolean",
+            "description": "true iff replayed equals recorded (a Behavior_Match)"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "verdict"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "status",
+          "reason",
+          "before",
+          "after"
+        ],
+        "properties": {
+          "type": {
+            "const": "verdict"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "revived",
+              "partial",
+              "failed",
+              "blocked",
+              "already_works"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3
+          },
+          "before": {
+            "$ref": "#/$defs/counts"
+          },
+          "after": {
+            "$ref": "#/$defs/counts"
+          },
+          "author_2to3": {
+            "type": "boolean",
+            "default": false,
+            "description": "true when the run's revival chain included r004-author-2to3; omittable, defaults to false"
+          },
+          "tests_modernized": {
+            "type": "boolean",
+            "default": false,
+            "description": "true when the test modernizer (t001) applied permitted transforms to the package's tests and the verified pristine re-application matched byte-for-byte; omittable, defaults to false"
+          },
+          "modernize_transforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alias_rename",
+                "two_to_three",
+                "moved_import",
+                "open_mode"
+              ]
+            },
+            "description": "transform categories that changed at least one test file, in registry order; omittable, defaults to empty"
+          },
+          "behavior_matched": {
+            "type": "boolean",
+            "default": false,
+            "description": "true when the run was revived by behavioral equivalence (c001 'revived (behavior-matched)'); the schema status stays 'revived'. Omittable, defaults to false"
+          },
+          "behavior_calls_kept": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "behavior_calls_matched": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "behavior_calls_dropped": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "behavior_first_mismatch": {
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": [
+              "index",
+              "call",
+              "recorded",
+              "replayed"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "call": {
+                "type": "string"
+              },
+              "recorded": {
+                "type": "string"
+              },
+              "replayed": {
+                "type": "string"
+              }
+            },
+            "description": "c001: present only on a failed verdict caused by a mismatch; the first (lowest-index) non-matching call and its two results"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": [
+        "passed",
+        "failed",
+        "errors"
+      ],
+      "properties": {
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": [
+        "kind",
+        "url",
+        "ref"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "sdist",
+            "git"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "PyPI version for sdist; exact tag or branch ref for git"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "provenance note, e.g. 'verified against sdist' for a commit sha matched byte-for-byte to the sdist"
+        }
+      }
+    }
+  }
+}

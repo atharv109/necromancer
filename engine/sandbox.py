@@ -482,3 +482,41 @@ def fetch_pypi_json(work, name, pkg):
         raise SandboxError(f"PyPI metadata fetch failed (exit {code}): " + out[-600:])
     body = out.split("===PYPIJSON===", 1)[1]
     return _json.loads(body.strip())
+
+
+IMPORT_PROBE_SCRIPT = r"""
+set -u
+sd=$(find /work/src -mindepth 1 -maxdepth 1 -type d | head -n1)
+[ -n "$sd" ] || { echo "===NO_SDIST==="; exit 33; }
+pip install --user "$sd" > /tmp/imp-install.log 2>&1 || { echo "===IMPORTERR==="; tail -n 5 /tmp/imp-install.log; exit 0; }
+cd "$sd"
+python - <<'PYEOF'
+import importlib, sys
+try:
+    importlib.import_module("__MODULE__")
+    print("===IMPORTOK===")
+except Exception as exc:
+    print("===IMPORTERR===" + type(exc).__name__ + ": " + str(exc))
+PYEOF
+echo ===DONE===
+"""
+
+
+def import_probe_error(work, name, module_name):
+    """Return the first import-time error text for ``module_name`` on 3.13, or ''.
+
+    Installs the (possibly rule-patched) sdist in a ``python:3.13-slim``
+    container under the standard hardening and imports the top-level module.
+    Returns the ``TypeName: message`` of the first import error, or an empty
+    string when the module imports cleanly. The host never runs the code.
+    This is the import-driven error source c001's ``apply_rules`` callback uses
+    to drive the existing source rules when there is no test suite.
+    """
+    mod = module_name if module_name.isidentifier() else (
+        re.sub(r"[^A-Za-z0-9_]", "", module_name.split("-")[0].split("_")[0]) or module_name)
+    script = IMPORT_PROBE_SCRIPT.replace("__MODULE__", mod)
+    code, out = _run(_container_cmd(IMAGE, work, name, script), TEST_TIMEOUT_S, name)
+    for line in out.splitlines():
+        if line.startswith("===IMPORTERR==="):
+            return line.removeprefix("===IMPORTERR===").strip()
+    return ""

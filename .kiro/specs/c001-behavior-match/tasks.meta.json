@@ -1,0 +1,199 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Set up the behavior package skeleton and data models": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761686651
+      },
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761704381
+      }
+    ],
+    "2.1 Implement `stable_repr(value)` and the recorded-result shaping": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761686734
+      }
+    ],
+    "2.2 Write property tests for stable_repr determinism and exception shaping": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761686809
+      }
+    ],
+    "3.1 Implement the `Literal_Argument` predicate and `validate_or_raise`": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761686901
+      }
+    ],
+    "3.2 Implement the Forbidden_Construct detectors": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687035
+      }
+    ],
+    "3.3 Write property tests for the validator": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687103
+      }
+    ],
+    "4.1 Implement `public_api` discovery and `generate`": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687181
+      }
+    ],
+    "4.2 Write property tests for the generator": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687273
+      }
+    ],
+    "5.1 Implement `sandbox38.ensure_record_image`": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687348
+      }
+    ],
+    "5.2 Implement `record_oracle` with the in-container driver": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687459
+      }
+    ],
+    "5.3 Implement the nondeterminism filter": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687536
+      }
+    ],
+    "5.4 Write property test for the nondeterminism filter": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687644
+      }
+    ],
+    "5.5 Write smoke tests for the Record container wiring": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687782
+      }
+    ],
+    "6.1 Implement `replay`": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687878
+      }
+    ],
+    "6.2 Write property test for the match decision and Replay wiring": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761687949
+      }
+    ],
+    "7.1 Implement `verdict.decide`": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688019
+      }
+    ],
+    "7.2 Write property + edge tests for the verdict": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688116
+      }
+    ],
+    "8.1 Implement `write_recording` and `load_verified_recording`": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688217
+      }
+    ],
+    "8.2 Write property test for the store round-trip and tamper detection": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688309
+      }
+    ],
+    "9. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688415
+      }
+    ],
+    "10.1 Add the behavior fields and event type, with fixtures and contract test": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688539
+      }
+    ],
+    "10.2 Write property test for backward-compatible events": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688618
+      }
+    ],
+    "11.1 Implement `run_behavior_match`": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688705
+      }
+    ],
+    "11.2 Write example tests for orchestration ordering and policy": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688789
+      }
+    ],
+    "12.1 Engage c001 in the no-runnable-suite branch": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688901
+      }
+    ],
+    "12.2 Write activation tests": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761688997
+      }
+    ],
+    "13. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "781b91d1-1243-452c-a22c-3220e2c49eac",
+        "chatSessionId": "sess_fafb3544-f5a5-49a9-8c92-02a6c8508171",
+        "timestamp": 1795761689088
+      }
+    ]
+  }
+}

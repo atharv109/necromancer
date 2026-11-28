@@ -280,7 +280,7 @@ class RunAborted(RuntimeError):
     pass
 
 
-def _revive_inner(package, log=None):
+def _revive_inner(package, log=None, calls=None):
     def log(msg):
         pass
     log = log or (lambda s: None)
@@ -449,14 +449,78 @@ def _revive_inner(package, log=None):
         if outcome == "ok":
             out = state["git_out"]  # the rule loop reads the clone's output
         if outcome in ("notag", "still-notests", None):
-            reason = state.get("nogit", "") if outcome == "notag" else "no tagged source with tests"
-            if state.get("restarted") and outcome == "still-notests":
-                reason = f"no tests in source (git {state['git_ref']})"
-            fe = w.write("verdict", status="failed", reason=reason[:290],
-                         before=b_counts, after=b_counts)
-            update_packages_index(package, version, _probe_category(package), "failed", run_id)
-            return {"run_id": run_id, "status": "failed", "reason": fe["reason"],
-                    "rules_used": 0, "before": b_counts, "after": b_counts}
+            # No runnable test suite anywhere (after the git restart was tried):
+            # engage c001 behavior-match (Req 11.2) instead of the bare failed
+            # verdict. c001 owns its own EventWriter calls; it applies the
+            # EXISTING migration rules via the apply_rules callback below between
+            # its Record and Replay stages (Req 5.1, 9, 11.3) -- the runner never
+            # lets c001 reimplement the rule loop or edit the tree itself.
+            from engine.behavior import run_behavior_match
+
+            def apply_rules():
+                """Run the existing migration-rule loop against the tree.
+
+                Drives the source rules by the import error the modernized
+                package surfaces in the Replay Python (3.13), applying one
+                matching source rule per round (test files are never touched),
+                up to the MAX_RULES budget. This is the SAME rule machinery the
+                main loop uses; c001 only invokes it, it does not reimplement it.
+                """
+                applied = 0
+                while applied < MAX_RULES:
+                    err = sandbox.import_probe_error(
+                        work, cname + f"-imp{applied}",
+                        ctx.get("behavior_module") or tree.root.name)
+                    if not err:
+                        break
+                    rule = first_matching_rule(err, "")
+                    if rule is None:
+                        break
+                    ctx["first_error"] = err
+                    ctx["owner_file"] = ""
+                    try:
+                        changed = rule.apply(tree, ctx)
+                    except Exception:
+                        break
+                    if not changed:
+                        break
+                    w.write("rule_applied", rule_id=rule.RULE_ID,
+                            title=rule.TITLE, spec_path=rule.SPEC_PATH,
+                            files=changed,
+                            diff="\n".join(
+                                unified_diff(ctx["pristine_texts"].get(rel, ""),
+                                             tree.read(rel), rel)
+                                for rel in changed) or "(no textual diff)")
+                    verify_checksums(tree, snapshot)
+                    applied += 1
+
+            if calls is not None:
+                ctx["call_script"] = calls  # worker-written (necro revive --calls)
+            try:
+                bv = run_behavior_match(package, tree, ctx, w, run_id,
+                                        pkg_info or {}, apply_rules)
+            except (sandbox.SandboxError, GuardViolation) as exc:
+                reason = (state.get("nogit", "") if outcome == "notag"
+                          else "no tagged source with tests")
+                if state.get("restarted") and outcome == "still-notests":
+                    reason = f"no tests in source (git {state['git_ref']})"
+                reason = f"behavior-match could not run ({exc}); {reason}"
+                fe = w.write("verdict", status="failed", reason=reason[:290],
+                             before=b_counts, after=b_counts)
+                update_packages_index(package, version,
+                                      _probe_category(package), "failed", run_id)
+                return {"run_id": run_id, "status": "failed",
+                        "reason": fe["reason"], "rules_used": 0,
+                        "before": b_counts, "after": b_counts}
+            update_packages_index(
+                package, version, _probe_category(package),
+                _classify_packages_status(bv["status"]), run_id)
+            result = {"run_id": run_id, "status": bv["status"],
+                      "reason": bv["reason"], "rules_used": 0,
+                      "before": b_counts, "after": b_counts}
+            if bv.get("report_status"):
+                result["report_status"] = bv["report_status"]
+            return result
     if (b_install_ok and not b_no_tests and b_counts["passed"] > 0
             and b_counts["failed"] == 0 and b_counts["errors"] == 0):
         # Nothing is broken: no first_error exists, so no rule can match and
@@ -809,9 +873,9 @@ class RunAborted(RuntimeError):
     pass
 
 
-def revive(package, log=None):
+def revive(package, log=None, calls=None):
     try:
-        return _revive_inner(package, log)
+        return _revive_inner(package, log, calls)
     except Exception:
         # clean only this process's own partial run dir (parallel runs exist)
         own = RUNS_DIR / (LAST_RUN.get("id") or "")
