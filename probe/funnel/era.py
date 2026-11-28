@@ -27,7 +27,7 @@ from concurrent.futures import ThreadPoolExecutor
 from common import CACHE, HERE, Transient, append_jsonl, disk_low, read_jsonl
 from engine import sandbox
 from engine.runner import counts_of, failing_ids_of, first_error_of, run_meta
-from guard import DOCKER_RE, START, Gate, OomWatcher, wait_for_docker
+from guard import DOCKER_RE, START, Gate, OomStrikes, OomWatcher, wait_for_docker
 
 IMAGE = "necro-era:3.8"
 TIMEOUT_S = 600
@@ -172,7 +172,7 @@ def source_url(pool_row, test_row):
     return url, url.rsplit("/", 1)[-1]
 
 
-def run_one(mode, pool_row, test_row, gate, oom, level):
+def run_one(mode, pool_row, test_row, gate, oom, level, strikes=None):
     name = pool_row["name"]
     cname = PREFIX + hashlib.sha1((mode + name).encode()).hexdigest()[:16]
     work = CACHE / "era" / cname
@@ -201,14 +201,19 @@ def run_one(mode, pool_row, test_row, gate, oom, level):
         if _stop.is_set():
             raise Transient("killed by disk guard")
         finished = "===DONE===" in out or "===MODULES===" in out
-        infra = None
+        infra = memory = None
         if code == 125 or (code not in (0, 124) and not finished and DOCKER_RE.search(out)):
             infra = "%s %s: docker error: %s" % (mode, name, out[-200:])
         elif code == 137:
-            infra = "%s %s: exit 137" % (mode, name)
+            memory = infra = "%s %s: exit 137" % (mode, name)
         elif oom.hit(mark, lambda n: n == cname):
-            infra = "%s %s: OOM kill" % (mode, name)
+            memory = infra = "%s %s: OOM kill" % (mode, name)
         if infra:
+            quarantine = strikes.hit(name, mode, memory) if memory and strikes else None
+            if quarantine:
+                return dict(base, source=test_row["has_tests"], install_ok=None,
+                            worked=False, candidate=False, quarantined=True,
+                            first_error=quarantine)
             gate.infra(level, infra)
             raise Transient(infra)
         if code == 30:
@@ -278,7 +283,7 @@ def main(mode, limit=None):
     todo = todo[:limit]
     print("%s: %d to run, %d already recorded" % (mode, len(todo), len(seen)), flush=True)
     threading.Thread(target=disk_watchdog, daemon=True).start()
-    gate, oom = Gate(), OomWatcher()
+    gate, oom, strikes = Gate(), OomWatcher(), OomStrikes()
     done = []
 
     def one(test_row):
@@ -289,7 +294,7 @@ def main(mode, limit=None):
             return
         name = test_row["name"]
         try:
-            row = run_one(mode, pool[name], test_row, gate, oom, level)
+            row = run_one(mode, pool[name], test_row, gate, oom, level, strikes)
         except Exception as exc:
             append_jsonl(HERE / ("%s-transient.jsonl" % mode),
                          {"name": name, "error": str(exc)[:300]})

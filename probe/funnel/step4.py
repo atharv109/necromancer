@@ -20,7 +20,7 @@ from common import CACHE, HERE, REPO, Transient, append_jsonl, disk_low, read_js
 from engine import events, source
 from engine.runner import FRAME_RE, SUMM_FRAME_RE, UT_FILE_RE, output_tail, reason_error_of
 from era import NETWORK_RE, install_error
-from guard import DOCKER_RE, START, Gate, OomWatcher, wait_for_docker
+from guard import DOCKER_RE, START, Gate, OomStrikes, OomWatcher, wait_for_docker
 
 OUT = HERE / "revive.jsonl"
 TRANSIENT = HERE / "revive-transient.jsonl"
@@ -93,7 +93,7 @@ def read_logs(work_root):
     return [(p.name, p.read_text(encoding="utf-8", errors="replace")) for p in logs]
 
 
-def run_one(row, gate, oom, level):
+def run_one(row, gate, oom, level, strikes=None):
     name = row["name"]
     work_root = ROOT / slug(name)
     rmtree_force(work_root)
@@ -133,15 +133,23 @@ def run_one(row, gate, oom, level):
         run_id = m.group(1) if m else next((p.name for p in work_root.iterdir() if p.is_dir()), None)
         logs = read_logs(work_root)
 
-        infra = None
+        infra = memory = None
         if oom.hit(mark, owns(name)):
-            infra = "revive %s: memory kill (OOM / exit 137)" % name
+            memory = infra = "revive %s: memory kill (OOM / exit 137)" % name
         else:
             for text in [console] + [t for _, t in logs]:
                 if "===DONE===" not in text and DOCKER_RE.search(text):
                     infra = "revive %s: docker error: %s" % (name, text[-200:])
                     break
         if infra:
+            # only the package's own container memory cap is a strike; docker
+            # daemon errors stay plain infra retries
+            quarantine = strikes.hit(name, "revive", memory) if memory and strikes else None
+            if quarantine:
+                keep = True
+                discard(run_id)
+                return {"name": name, "version": row["version"], "status": "quarantined",
+                        "quarantined": True, "reason": quarantine}
             gate.infra(level, infra)
             raise Transient(infra)
 
@@ -217,7 +225,7 @@ def main(limit=None):
     todo = [r for r in read_jsonl(HERE / "era.jsonl")
             if r.get("worked") and r["name"] not in seen][:limit]
     print("revive: %d to run, %d already recorded" % (len(todo), len(seen)), flush=True)
-    gate, oom = Gate(), OomWatcher()
+    gate, oom, strikes = Gate(), OomWatcher(), OomStrikes()
     done, paused = [], threading.Event()
 
     def one(row):
@@ -228,7 +236,7 @@ def main(limit=None):
         if level is None:
             return
         try:
-            res = run_one(row, gate, oom, level)
+            res = run_one(row, gate, oom, level, strikes)
         except Exception as exc:
             append_jsonl(TRANSIENT, {"name": row["name"], "error": str(exc)[:400]})
         else:

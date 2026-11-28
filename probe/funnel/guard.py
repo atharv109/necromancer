@@ -7,12 +7,13 @@ container starts. The level is saved, so a restart does not go back up, and the
 lead is told of every change. Infra errors are never package results.
 """
 import ctypes
+import datetime
 import re
 import subprocess
 import threading
 import time
 
-from common import CACHE, Transient
+from common import CACHE, HERE, Transient, append_jsonl, read_jsonl
 
 LEVELS = (8, 4, 2, 1)
 START = LEVELS[0]
@@ -22,6 +23,8 @@ MIN_HOST_FREE = 2 * 1024 ** 3
 LEAD = "t41"
 STATE = CACHE / "concurrency.txt"
 LOG = CACHE / "infra-events.log"
+STRIKES = HERE / "oom-strikes.jsonl"
+QUARANTINE = HERE / "quarantine.md"
 
 # Messages the docker CLI itself prints when the engine fails. A package's test
 # output can contain similar text, so callers also require that the container
@@ -119,6 +122,42 @@ class Gate:
             self.cv.notify_all()
         if changed:
             self.notify("funnel guard %s (details: %s)" % (summary, self.log))
+
+
+class OomStrikes:
+    """Persistent per-package container-memory strikes shared by funnel steps."""
+
+    def __init__(self, path=STRIKES, quarantine=QUARANTINE):
+        self.path, self.quarantine = path, quarantine
+        self.lock = threading.Lock()
+
+    def hit(self, name, step, reason):
+        """Record a strike and return the quarantine reason on strike two+.
+
+        The caller still treats strike one as infra.  A package already at two
+        strikes remains quarantined and is never allowed to lower the gate.
+        """
+        with self.lock:
+            previous = [r for r in read_jsonl(self.path) if r.get("name") == name]
+            ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            strike = {"name": name, "step": step, "ts": ts, "reason": reason}
+            append_jsonl(self.path, strike)
+            strikes = previous + [strike]
+            if len(strikes) < 2:
+                return None
+            first_two = strikes[:2]
+            steps = ", ".join(r["step"] for r in first_two)
+            why = "quarantined: container memory cap hit twice (%s)" % steps
+            if len(previous) == 1:
+                if not self.quarantine.exists():
+                    self.quarantine.write_text("# Quarantined packages\n\n", encoding="utf-8")
+                with self.quarantine.open("a", encoding="utf-8", newline="\n") as fh:
+                    fh.write("- **%s** — %s; %s; %s\n" % (
+                        name,
+                        ", ".join("%s at %s" % (r["step"], r["ts"]) for r in first_two),
+                        why,
+                        "; ".join(r["reason"] for r in first_two)))
+            return why
 
 
 class OomWatcher:

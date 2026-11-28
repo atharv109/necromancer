@@ -106,6 +106,10 @@ def result_row(work, result):
         "source": kind, "source_note": note,
         "rules": [e["rule_id"] for e in events if e.get("type") == "rule_applied"],
         "original_tier": work["original_tier"],
+        # step4.run_one's error fields, so report.latest_results never keeps a
+        # superseded revive row's stale error line
+        **{k: result[k] for k in ("install_ok", "error", "location", "restored_to_era", "after")
+           if k in result},
     }
 
 
