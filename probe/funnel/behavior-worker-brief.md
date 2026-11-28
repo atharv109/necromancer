@@ -25,6 +25,10 @@ Your batch file (given in your task) lists one package per line as
 
    Rules (the validator rejects the whole file on any violation):
    - every line starts with `module.` (the module named in your batch, nothing else);
+   - a call must be reachable: `module.func` only if `module`'s own
+     `__init__.py` (or `module.py`) defines or imports `func`. If `func` lives
+     in a submodule the `__init__.py` does not import, write
+     `module.submodule.func(...)`. The check tells you when a name is unbound;
    - every attribute must be a name the package's own source **defines**
      (`def`, `class`, or an assignment); not something it imports; nothing
      starting with `_`; no methods of builtins (`.upper()`, `.keys()`);
