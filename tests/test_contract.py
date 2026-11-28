@@ -46,7 +46,7 @@ def test_schemas_are_draft202012():
 
 
 def test_fixture_runs_exist():
-    assert len(run_dirs()) == 5
+    assert len(run_dirs()) == 7
 
 
 @pytest.mark.parametrize("run_dir", run_dirs(), ids=lambda d: d.name)
@@ -90,11 +90,12 @@ def test_packages_json_conforms_to_schema():
 
 def test_packages_cover_the_eight_expected_entries():
     pkgs = json.loads((FIXTURES / "packages.json").read_text(encoding="utf-8"))
-    assert len(pkgs) == 9
+    assert len(pkgs) == 11
     assert len([p for p in pkgs if p["status"] == "dead"]) == 4
     assert {p["name"] for p in pkgs} == {
         "pathtools", "Flask-Cache", "unittest2", "metaphone",
         "mox", "nose", "sure", "logbook", "slimit",
+        "slugify", "textwrangle",
     }
 
 
@@ -103,6 +104,7 @@ def test_latest_run_ids_resolve_and_verdicts_match_status():
     by_status = {
         "pathtools": "revived", "Flask-Cache": "blocked",
         "unittest2": "failed", "metaphone": "revived", "sure": "revived",
+        "slugify": "revived", "textwrangle": "failed",
     }
     checked = 0
     for pkg in pkgs:
@@ -119,7 +121,7 @@ def test_latest_run_ids_resolve_and_verdicts_match_status():
             assert verdicts[0]["status"] == by_status[pkg["name"]]
             assert pkg["status"] == by_status[pkg["name"]]
         checked += 1
-    assert checked == 5, "all fixture runs referenced by packages.json count"
+    assert checked == 7, "all fixture runs referenced by packages.json count"
 
 
 def test_modernized_verdict_fields_validate():
@@ -259,3 +261,67 @@ def test_events_with_runner_field_validate():
         pass
     else:
         raise AssertionError("bad runner accepted")
+
+
+# --- c001 behavior-match additive contract (task 10) ---
+
+def test_behavior_matched_verdict_fields_validate():
+    """Additive (c001): a verdict MAY carry behavior_matched + behavior_calls_kept/matched/dropped;
+    a behavior-matched revival still writes status='revived'."""
+    verdict = load_events(FIXTURES / "runs" / "2026-11-28-slugify")[-1]
+    assert verdict["status"] == "revived"
+    assert verdict["behavior_matched"] is True
+    assert (verdict["behavior_calls_kept"], verdict["behavior_calls_matched"], verdict["behavior_calls_dropped"]) == (10, 10, 2)
+    EVENT_VALIDATOR.validate(verdict)
+
+
+def test_behavior_call_events_validate():
+    """Additive (c001): behavior_call carries index/call/recorded/replayed/matched."""
+    calls = [e for e in load_events(FIXTURES / "runs" / "2026-11-28-slugify")
+             if e["type"] == "behavior_call"]
+    assert len(calls) == 10
+    for e in calls:
+        assert e["index"] >= 1
+        assert isinstance(e["matched"], bool)
+        EVENT_VALIDATOR.validate(e)
+
+
+def test_behavior_first_mismatch_validates():
+    """Additive (c001): a mismatch failed verdict carries behavior_first_mismatch."""
+    verdict = load_events(FIXTURES / "runs" / "2026-11-28-textwrangle")[-1]
+    assert verdict["status"] == "failed"
+    assert verdict["behavior_matched"] is False
+    assert verdict["behavior_first_mismatch"]["index"] == 2
+    assert verdict["behavior_first_mismatch"]["recorded"] == "3735928559"
+    assert verdict["behavior_first_mismatch"]["replayed"] == "2882400001"
+    EVENT_VALIDATOR.validate(verdict)
+
+
+def test_behavior_fields_are_additive():
+    """Every pre-c001 fixture lacks the behavior fields and still validates."""
+    behavior_runs = {"2026-11-28-slugify", "2026-11-28-textwrangle"}
+    for run_dir in run_dirs():
+        if run_dir.name in behavior_runs:
+            continue
+        for event in load_events(run_dir):
+            assert "behavior_matched" not in event
+            assert "behavior_calls_kept" not in event
+            assert event["type"] != "behavior_call"
+            EVENT_VALIDATOR.validate(event)
+
+
+def test_behavior_call_requires_its_fields():
+    base = {"ts": "2026-11-28T09:00:40.000Z", "run_id": "beh-smoke",
+            "seq": 0, "pkg": "slugify", "type": "behavior_call"}
+    EVENT_VALIDATOR.validate(dict(base, index=1, call="f()", recorded="1",
+                                  replayed="1", matched=True))
+    for bad in (
+        dict(base, call="f()", recorded="1", replayed="1", matched=True),  # no index
+        dict(base, index=0, call="f()", recorded="1", replayed="1", matched=True),
+        dict(base, index=1, recorded="1", replayed="1", matched=True),  # no call
+        dict(base, index=1, call="f()", replayed="1", matched=True),  # no recorded
+        dict(base, index=1, call="f()", recorded="1", matched=True),  # no replayed
+        dict(base, index=1, call="f()", recorded="1", replayed="1"),  # no matched
+    ):
+        with pytest.raises(Exception):
+            EVENT_VALIDATOR.validate(bad)

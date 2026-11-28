@@ -122,3 +122,24 @@ against the schemas and checks the `seq` / `ts` invariants
   `install_requires`. Required extras: `distribution`, `module`, `rule_id`;
   optional `test_file`. Additive: the `type` enum only grew, so every pre-r010
   event still validates and no existing event gained a required field.
+
+## Additive fields (c001 behavior-match)
+
+For a package with **no runnable tests anywhere** (sdist and tagged git
+source), the engine can judge revival by behavior instead
+(`.kiro/specs/c001-behavior-match/`): a Call_Script of 20-50 bare public-API
+calls with literal arguments only (no assertions, comparisons, comments or
+expected values; `necro revive <pkg> --calls FILE`) is recorded twice on
+python:3.8-slim with release-date dependencies, calls whose two recordings
+differ are dropped, the existing rules modernize the source, and the kept
+calls are replayed on 3.13.
+
+- A new event `type` `behavior_call {index, call, recorded, replayed, matched}`:
+  one per kept call; `recorded`/`replayed` are the stable repr of the return
+  value, or `ExcType: message` when the call raised.
+- `verdict` may carry `behavior_matched: bool` (true = "revived
+  (behavior-matched)": every kept call matched and at least 10 were kept; the
+  schema `status` stays `revived`), `behavior_calls_kept`,
+  `behavior_calls_matched`, `behavior_calls_dropped` (ints), and on a mismatch
+  `behavior_first_mismatch {index, call, recorded, replayed}`.
+  Additive: all omittable; events without them stay valid.

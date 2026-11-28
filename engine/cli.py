@@ -15,10 +15,13 @@ def main(argv=None):
     r.add_argument("--era", type=json.loads, default=None,
                    help="JSON era baseline {collected, passed, failed, errors, failing_ids?}:"
                         " tags failed/partial verdicts with restored_to_era")
+    r.add_argument("--calls", type=argparse.FileType("r", encoding="utf-8"),
+                   help="behavior-match Call_Script for a package with no tests")
     args = ap.parse_args(argv)
     try:
+        calls = args.calls.read() if args.calls else None
         result = revive(args.pkg, log=lambda s: print(s, file=sys.stderr, flush=True),
-                        era=args.era)
+                        era=args.era, calls=calls)
     except Exception as exc:  # crash loudly, never silently
         print(f"necro: aborted: {exc}", file=sys.stderr, flush=True)
         return 1

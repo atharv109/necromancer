@@ -233,7 +233,7 @@ def test_engine_stores_output_tail_when_no_error_line(tmp_path, monkeypatch):
 def test_cli_passes_era_json_to_revive(monkeypatch, tmp_path):
     seen = {}
 
-    def fake_revive(pkg, log=None, era=None):
+    def fake_revive(pkg, log=None, era=None, **_):
         seen.update(pkg=pkg, era=era)
         return {"run_id": "r", "status": "failed", "reason": "x", "rules_used": [],
                 "before": {}, "after": {}}
