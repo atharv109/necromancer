@@ -84,6 +84,9 @@ export interface VerdictEvent extends RunEventEnvelope {
   behavior_calls_matched?: number
   behavior_calls_dropped?: number
   behavior_first_mismatch?: { index: number; call: string; recorded: string; replayed: string }
+  restored_to_era?: boolean
+  /** engine/tiers.py report tier; absent on runs written before 2026-11-28 */
+  tier?: string
 }
 
 /** c001: one kept public-API call, recorded on 3.8 and replayed on 3.13 */

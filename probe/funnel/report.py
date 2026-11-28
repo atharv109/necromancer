@@ -8,9 +8,24 @@ import json
 import re
 
 from common import HERE, REPO, read_jsonl
+from engine.behavior.compare import results_match
+from engine.behavior.model import RecordedResult
+from engine.tiers import BROUGHT_BACK, tier_of_run
 
 PROBE = REPO / "probe"
 TOP_FAMILIES = 5
+
+
+def run_events(run_id):
+    return read_jsonl(REPO / "runs" / run_id / "events.jsonl")
+
+
+def run_tier(r, era_row):
+    """The audited tier (engine/tiers.py): the verdict's own `tier` when the engine
+    wrote one, else computed from the run's events and its era row."""
+    events = run_events(r["run_id"])
+    verdict = next((e for e in reversed(events) if e["type"] == "verdict"), {})
+    return verdict.get("tier") or tier_of_run(events, era_row)
 
 
 def family(error, install_ok=True):
@@ -51,6 +66,8 @@ def table(rows, head):
 
 
 def verdict_key(r):
+    if r.get("tier"):
+        return r["tier"]
     if r["status"] == "revived" and r.get("tests_modernized"):
         return "revived (tests modernized)"
     if r.get("restored_to_era"):  # engine verdict field (engine/restore.py)
@@ -69,6 +86,9 @@ def main():
     with_tests = kinds["sdist"] + kinds["repo"]
     worked = [r for r in era if r.get("worked")]
     ran = [r for r in rev if r.get("run_id")]
+    era_by = {r["name"]: r for r in era}
+    for r in ran:
+        r["tier"] = run_tier(r, era_by.get(r["name"])) or r["status"]
     verdicts = collections.Counter(verdict_key(r) for r in ran)
     broke = [r for r in ran if r["status"] != "already_works"]
     not_run = collections.Counter(r["status"] for r in rev if not r.get("run_id"))
@@ -94,14 +114,15 @@ def main():
     ], ["stage", "packages"])
     L += ["", "## Verdicts for packages that broke on 3.13", ""]
     L += table([[k, verdicts[k]] for k in
-                ("revived", "revived (tests modernized)", "restored to era", "partial",
+                ("revived", "revived (tests modernized)", "restored to era",
+                 "alive (matches era)", "alive (no rule applied)", "partial",
                  "blocked", "failed")],
                ["verdict", "packages"])
     if not_run:
         L += ["", "Worked then but no engine verdict: " +
               ", ".join("%s %d" % kv for kv in sorted(not_run.items())) +
               " (`version_mismatch`: live PyPI's latest differs from the pool index)."]
-    revived = [r for r in ran if r["status"] in ("revived", "partial")]
+    revived = [r for r in ran if r["tier"] in BROUGHT_BACK or r["tier"] == "partial"]
     if revived:
         L += ["", "## Revived and partial", ""]
         L += table([[r["name"], r["version"], verdict_key(r), ", ".join(r["rules"]) or "-",
@@ -125,7 +146,8 @@ def main():
     for r in rev:
         if not r.get("run_id"):
             tiers["no engine verdict: " + r["status"]].append(r)
-    order = ["revived", "revived (tests modernized)", "restored to era", "partial",
+    order = ["revived", "revived (tests modernized)", "restored to era",
+             "alive (matches era)", "alive (no rule applied)", "partial",
              "blocked", "failed", "already_works"]
     for k in order + sorted(set(tiers) - set(order)):
         if tiers.get(k):
@@ -207,6 +229,16 @@ def main():
 
     btiers = behavior_report(cands)
 
+    # runs/tiers.json: audited tier per run, for the dashboard (runs written
+    # before the engine stamped verdict.tier)
+    audited = {r["run_id"]: r["tier"] for r in ran}
+    for r in read_jsonl(HERE / "behavior-revive.jsonl"):
+        if r.get("run_id"):
+            t = btier(dict(r))
+            audited[r["run_id"]] = "failed" if t.startswith("failed") else t
+    (REPO / "runs" / "tiers.json").write_text(
+        json.dumps(audited, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+
     print(json.dumps({"pool": stats["pool"], "checked": len(has), "with_tests": with_tests,
                       "behavior_tiers": btiers,
                       "era": len(era), "worked": len(worked), "engine": len(ran),
@@ -214,27 +246,44 @@ def main():
                       "behavior": [len(cands), len(beh), none]}))
 
 
-def message_only(fm):
-    """A mismatch where both sides raised the same exception type and only the
-    message text differs (e.g. CPython rewording a builtin's error)."""
-    if not fm:
-        return False
-    a, b = fm["recorded"].partition(": "), fm["replayed"].partition(": ")
-    return bool(a[1] and b[1] and a[0] == b[0] and a[0].isidentifier()
-                and a[0].endswith(("Error", "Exception", "Warning")))
+RAISED_RE = re.compile(r"^[A-Za-z_][\w.]*: ")
+
+
+def rematch(r):
+    """c001 recount under the revised match rule (engine/behavior/compare.py) from
+    the run's stored behavior_call events and its 3.8 recording. The replayed
+    kind is not stored: a replay of a recorded raise is a raise when it has the
+    "<type>: <message>" shape. Returns (kept, matched, returned, first_mismatch)."""
+    run = REPO / "runs" / r["run_id"]
+    kinds = {x["index"]: x["kind"] for x in read_jsonl(run / "behavior" / "recording.jsonl")
+             if "index" in x}
+    calls = [e for e in run_events(r["run_id"]) if e["type"] == "behavior_call"]
+    matched, returned, first = 0, 0, None
+    for e in calls:
+        kind = kinds.get(e["index"], "value")
+        rkind = "raised" if kind == "raised" and RAISED_RE.match(e["replayed"]) else "value"
+        returned += kind == "value"
+        if results_match(RecordedResult(kind, e["recorded"]), RecordedResult(rkind, e["replayed"])):
+            matched += 1
+        elif first is None:
+            first = {k: e[k] for k in ("index", "call", "recorded", "replayed")}
+    return len(calls), matched, returned, first
 
 
 def btier(r):
-    """Behavior-match tier of one behavior-revive.jsonl row."""
-    if r.get("behavior_matched"):
-        return "revived (behavior-matched)"
+    """Audited behavior-match tier of one behavior-revive.jsonl row: recounted
+    with the revised match rule; no applied rule -> alive (behavior-verified)."""
     if r["status"] in ("engine_abort", "engine_timeout", "no_call_script"):
         return r["status"]
     if not r.get("behavior_ran"):
         if r.get("reason", "").startswith("behavior-match could not run"):
             return "failed: behavior-match could not run (sandbox install)"
         return "failed: breaks on 3.13 before behavior-match (install/import)"
-    if r.get("first_mismatch"):
+    kept, matched, returned, first = rematch(r)
+    r.update(kept=kept, matched=matched, first_mismatch=first)
+    if matched == kept and kept >= 10 and returned >= 10:
+        return "revived (behavior-matched)" if r.get("rules") else "alive (behavior-verified)"
+    if first:
         return "failed: behavior mismatch"
     return "failed: too few reproducible calls that return a value"
 
@@ -262,14 +311,14 @@ def behavior_report(cands):
             t = "pending: no call script yet"
         tiers[t] += 1
         rows.append((n, t, r))
-    msg_only = [n for n, t, r in rows
-                if t == "failed: behavior mismatch" and message_only(r["first_mismatch"])]
+
+    t_of = {n: t for n, t, r in rows}
 
     def note(r):
         if r.get("first_mismatch"):
             fm = r["first_mismatch"]
             s = "`%s` -> `%s` vs `%s`" % (fm["call"][:70], fm["recorded"][:60], fm["replayed"][:60])
-        elif r.get("behavior_matched"):
+        elif t_of.get(r.get("name")) in ("revived (behavior-matched)", "alive (behavior-verified)"):
             s = ""
         else:
             s = r.get("reason", "")[:150]
@@ -280,15 +329,16 @@ def behavior_report(cands):
          "and wrote 20-50 bare public-API calls with literal inputs and no expected values "
          "(validated statically). The engine recorded them twice on Python 3.8 with "
          "release-date dependencies, dropped calls whose two recordings differed, applied its "
-         "rules, and replayed the kept calls on 3.13. `revived (behavior-matched)` = every "
-         "kept call returned or raised the same thing, with >= 10 kept calls that returned a "
-         "value.", "",
+         "rules, and replayed the kept calls on 3.13. A call matches when its results are equal "
+         "after normalizing install paths and NumPy 2 scalar reprs, or both raised the same "
+         "exception type (engine/behavior/compare.py, revised 2026-11-28; counts recomputed "
+         "from each run's stored calls). Every kept call matching, with >= 10 kept calls that "
+         "returned a value, is `revived (behavior-matched)` when at least one rule was applied "
+         "and `alive (behavior-verified)` when none was (engine/tiers.py).", "",
          "Generated by `probe/funnel/report.py` from behavior.jsonl, behavior-prep.jsonl, "
          "calls/ and behavior-revive.jsonl.", ""]
     B += table([[t, k] for t, k in tiers.most_common()], ["tier", "packages"])
-    B += ["", "Of the behavior mismatches, %d are message-only (same exception type; only the "
-          "error text differs, e.g. CPython rewording a builtin's message)%s." % (
-              len(msg_only), (": " + ", ".join(sorted(msg_only))) if msg_only else ""), ""]
+    B += [""]
     ran = sorted(((n, t, r) for n, t, r in rows if r), key=lambda x: (x[1], x[0].lower()))
     B += ["## Engine runs", ""]
     B += table([[n, t,

@@ -33,7 +33,8 @@ rule_applied {rule_id, title, spec_path, files, diff}
 tests_run    {collected, passed, failed, errors, duration_s, output_tail}
 test_dependency {distribution, module, rule_id, test_file?}
 verdict      {status: "revived"|"partial"|"failed"|"blocked"|"already_works", reason, before, after,
-              author_2to3?, tests_modernized?, modernize_transforms?, restored_to_era?, error_tail?}
+              author_2to3?, tests_modernized?, modernize_transforms?, restored_to_era?, error_tail?,
+              tier?}
 ```
 
 - `spec_path` points at the migration rule's spec under `.kiro/specs/`.
@@ -112,6 +113,15 @@ against the schemas and checks the `seq` / `ts` invariants
   true when no test fails now that did not already fail on Python 3.8 in the
   package's release era (engine/restore.py). A separate tier: `status` is
   unchanged. Absent when no era baseline was given.
+- `verdict` carries `tier` (string, added 2026-11-28; engine/tiers.py): the
+  report tier, `status` unchanged. A brought-back tier (`revived`,
+  `revived (tests modernized)`, `revived (behavior-matched)`, `restored to era`)
+  requires at least one applied rule (`rule_applied`, or r010's
+  `test_dependency`) or test transform, and, given an era baseline, a 3.13
+  baseline that did not already match the era run. Otherwise `alive (matches
+  era)`, `alive (behavior-verified)` (c001, no rule applied) or `alive (no rule
+  applied)`. Runs written earlier have no `tier`; `probe/funnel/report.py`
+  writes their audited tiers to `runs/tiers.json` for the dashboard.
 - `verdict` may carry `error_tail: string[]` (at most 20): the last output
   lines, when no error line could be extracted for the `reason`.
 - `verdict` may carry `author_2to3: bool` (defaults to false when absent;

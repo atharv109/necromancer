@@ -485,6 +485,23 @@
             "default": false,
             "description": "only on failed/partial verdicts of a run given an era baseline: true when no test fails now that did not already fail on Python 3.8 in the release era (status is unchanged); omittable, absent when no era baseline was given"
           },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "revived",
+              "revived (tests modernized)",
+              "revived (behavior-matched)",
+              "restored to era",
+              "alive (matches era)",
+              "alive (behavior-verified)",
+              "alive (no rule applied)",
+              "partial",
+              "failed",
+              "blocked",
+              "already_works"
+            ],
+            "description": "report tier (engine/tiers.py); status is unchanged. A brought-back tier (revived*, restored to era) requires at least one applied rule or test transform and a Python 3.13 baseline that did not already match the era run; otherwise an alive tier. Omittable: runs written before 2026-11-28 have none"
+          },
           "error_tail": {
             "type": "array",
             "maxItems": 20,

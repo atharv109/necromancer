@@ -21,6 +21,10 @@ const BAR_GROUPS: { key: string; word: string }[] = [
   { key: 'revived (behavior-matched)', word: 'revived (behavior-matched)' },
   { key: 'revived (tests modernized)', word: 'revived (tests modernized)' },
   { key: 'revived', word: 'revived' },
+  { key: 'restored to era', word: 'restored to era' },
+  { key: 'alive (matches era)', word: 'alive (matches era)' },
+  { key: 'alive (behavior-verified)', word: 'alive (behavior-verified)' },
+  { key: 'alive (no rule applied)', word: 'alive (no rule applied)' },
   { key: 'partial', word: 'partial' },
   { key: 'failed', word: 'failed' },
   { key: 'blocked', word: 'blocked' },
@@ -30,10 +34,13 @@ const BAR_GROUPS: { key: string; word: string }[] = [
   { key: 'no_tests', word: 'no tests shipped' },
 ]
 
+const BROUGHT_BACK = ['revived', 'revived (tests modernized)', 'revived (behavior-matched)',
+  'restored to era']
+
 function outcomeOf(pkg: PackageInfo, v: VerdictEvent | null): string {
-  if (v?.behavior_matched) return 'revived (behavior-matched)'
   // a no-tests package stays in its group unless behavior-match judged it
   if (pkg.category === 'no_tests' && v?.behavior_calls_kept === undefined) return 'no_tests'
+  if (v?.tier) return v.tier // engine/tiers.py (data.loadVerdicts fills it in)
   const status = v?.status ?? pkg.status
   if (status === 'revived') return v?.tests_modernized ? 'revived (tests modernized)' : 'revived'
   if (
@@ -96,8 +103,9 @@ export function Scoreboard() {
   for (const r of rows) counts.set(r.group, (counts.get(r.group) ?? 0) + 1)
   const max = Math.max(...BAR_GROUPS.map((g) => counts.get(g.key) ?? 0), 1)
 
+  // brought back only: an alive tier (no rule applied, or matched the era) is not
   const revived = rows
-    .filter((r) => r.verdict?.status === 'revived')
+    .filter((r) => BROUGHT_BACK.includes(r.group))
     .sort((a, b) => (b.verdict?.after.passed ?? 0) - (a.verdict?.after.passed ?? 0))
 
   return (

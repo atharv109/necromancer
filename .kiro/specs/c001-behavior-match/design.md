@@ -564,10 +564,12 @@ surviving set is the Recording.
 
 **Validates: Requirements 4.1, 4.2, 4.3, 4.4**
 
-### Property 7: A call matches iff its recorded and replayed results are equal
+### Property 7: A call matches iff its results are equal after normalization, or raised the same exception type
 
 *For any* Kept_Call, its `ReplayedCall.matched` is true if and only if its
-`Replayed_Result` equals its `Recorded_Result`.
+`Replayed_Result` equals its `Recorded_Result` after `compare.normalize`
+(install paths, NumPy 2 scalar reprs), or both are `raised` with the same
+exception type name (revised 2026-11-28; `engine/behavior/compare.py`).
 
 **Validates: Requirements 5.4**
 

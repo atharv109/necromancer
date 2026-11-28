@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { loadModernizeDiff, loadPackages, loadRunEvents } from '../data'
+import { loadAuditedTiers, loadModernizeDiff, loadPackages, loadRunEvents, tierOf } from '../data'
 import type {
   BaselineEvent,
   BehaviorCallEvent,
@@ -54,6 +54,11 @@ export function PackagePage() {
 
   const pkg = pkgs?.find((p) => p.name === name) ?? null
   const runId = playbackId ?? pkg?.latest_run_id ?? null
+
+  const [audited, setAudited] = useState<Record<string, string>>({})
+  useEffect(() => {
+    loadAuditedTiers().then(setAudited)
+  }, [])
 
   // load the run for this page (replay id, or the package's latest run)
   useEffect(() => {
@@ -243,11 +248,7 @@ export function PackagePage() {
         <section className={`ribbon st-${verdict.status} rise`} key={`v-${verdict.seq}`}>
           {verdict.status === 'blocked' ? <Padlock className="ribbon-lock" /> : null}
           <span className="ribbon-status">
-            {verdict.behavior_matched
-              ? 'revived (behavior-matched)'
-              : verdict.status === 'revived' && verdict.tests_modernized
-                ? 'revived (tests modernized)'
-                : verdict.status}
+            {verdict.tier ?? (runId ? audited[runId] : undefined) ?? tierOf(verdict, revealed)}
           </span>
           <p className="ribbon-reason">{verdict.reason}</p>
           <span className="ribbon-counts mono">

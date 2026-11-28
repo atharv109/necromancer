@@ -229,7 +229,11 @@ recorded release-era behavior.
    message).
 4. WHEN the Behavior_Match_Capability has a Recorded_Result and a Replayed_Result
    for a Kept_Call THEN THE Behavior_Match_Capability SHALL compare the two AND
-   SHALL mark the call as a Behavior_Match only when they are equal.
+   SHALL mark the call as a Behavior_Match only when they are equal after
+   normalizing install paths (`/tmp/venv` vs `/tmp/.local` site-packages) and
+   NumPy 2 scalar reprs (`np.float64(x)` -> `x`), OR when both raised the same
+   exception type (the message may differ). (Revised 2026-11-28 by the project
+   lead: CPython rewords builtin errors between 3.8 and 3.13.)
 5. THE Behavior_Match_Capability SHALL execute all package code for the Replay
    stage inside the Replay_Sandbox container AND SHALL NOT execute package code on
    the host.

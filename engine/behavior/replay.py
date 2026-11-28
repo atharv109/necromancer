@@ -12,6 +12,7 @@ from __future__ import annotations
 import engine.sandbox as sandbox
 from engine.sandbox import IMAGE, SandboxError, _container_cmd, _run
 
+from .compare import results_match
 from .model import Call, CallScript, RecordedResult, Recording, ReplayedCall
 from .record import build_driver_script, _parse_driver_output
 
@@ -75,5 +76,5 @@ def replay(script: CallScript, recording: Recording, tree, ctx: dict,
             rep = RecordedResult(kind="raised", repr="MissingReplay: no result row")
         out_calls.append(ReplayedCall(
             index=index, recorded=recorded, replayed=rep,
-            matched=(rep == recorded)))
+            matched=results_match(recorded, rep)))
     return out_calls

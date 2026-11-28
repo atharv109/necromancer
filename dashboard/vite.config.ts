@@ -55,6 +55,9 @@ function runsPlugin(): Plugin {
       const out = path.join(projectRoot, 'dist', 'runs')
       fs.mkdirSync(out, { recursive: true })
       fs.copyFileSync(path.join(runsDir, 'packages.json'), path.join(out, 'packages.json'))
+      // audited tiers for runs written before the engine stamped verdict.tier
+      if (fs.existsSync(path.join(runsDir, 'tiers.json')))
+        fs.copyFileSync(path.join(runsDir, 'tiers.json'), path.join(out, 'tiers.json'))
       for (const runId of fs.readdirSync(runsDir)) {
         const events = path.join(runsDir, runId, 'events.jsonl')
         try {

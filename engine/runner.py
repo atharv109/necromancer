@@ -22,6 +22,7 @@ from engine import modernize
 from engine.events import (
     EventWriter, _EVENT_SCHEMA, make_run_id, update_packages_index)
 from engine.guard import GuardViolation, SourceTree, is_test_path, verify_checksums
+from engine import tiers
 from engine.restore import restored_to_era
 from engine.rules import first_matching_rule
 
@@ -362,25 +363,37 @@ def _revive_inner(package, log=None, era=None, calls=None):
     version = sandbox.extract_sdist(package, work, cname)
     log(f"[{run_id}] version {version}")
     w = EventWriter(run_id, package)
-    if era is not None:
-        # Every verdict path writes through w.write; tag failed/partial verdicts
-        # with restored_to_era (status unchanged), judged on the failing IDs of
-        # the latest baseline/tests_run, i.e. the run the verdict's after is from.
-        raw_write, latest = w.write, {"failing_ids": []}
+    # Every verdict path writes through w.write. Given an era baseline, tag
+    # failed/partial verdicts with restored_to_era (status unchanged), judged on
+    # the failing IDs of the latest baseline/tests_run, i.e. the run the
+    # verdict's after is from. Every verdict gets its `tier` (engine/tiers.py):
+    # a brought-back tier needs >= 1 applied rule or transform, and a 3.13
+    # baseline that did not already match the era.
+    raw_write, latest = w.write, {"failing_ids": []}
+    seen = {"events": [], "baseline": None}
 
-        def write(type, **fields):  # noqa: A002
-            if type in ("baseline", "tests_run"):
-                ids = fields.get("failing_ids", [])
-                # an ID list that misses some failure would skew the subset
-                # check: then judge on counts only (no failing_ids key)
-                latest.clear()
-                if len(ids) == fields["failed"] + fields["errors"]:
-                    latest["failing_ids"] = ids
-            elif type == "verdict" and fields["status"] in ("failed", "partial"):
+    def write(type, **fields):  # noqa: A002
+        if type in ("baseline", "tests_run"):
+            ids = fields.get("failing_ids", [])
+            # an ID list that misses some failure would skew the subset
+            # check: then judge on counts only (no failing_ids key)
+            latest.clear()
+            if len(ids) == fields["failed"] + fields["errors"]:
+                latest["failing_ids"] = ids
+            if type == "baseline":
+                seen["baseline"] = fields
+        elif type == "verdict":
+            if era is not None and fields["status"] in ("failed", "partial"):
                 fields["restored_to_era"] = restored_to_era(
                     {"after": fields["after"], **latest}, era)
-            return raw_write(type, **fields)
-        w.write = write
+            b = seen["baseline"]
+            matches = bool(era is not None and b and b.get("install_ok", True)
+                           and tiers.baseline_matches_era(b, era))
+            fields["tier"] = tiers.tier(
+                fields, tiers.applied_count(seen["events"], fields), matches)
+        seen["events"].append({"type": type, **fields})
+        return raw_write(type, **fields)
+    w.write = write
     pkg_info = None
     try:
         pkg_info = source.pypi_info(package, work=work)

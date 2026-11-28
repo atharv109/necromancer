@@ -15,13 +15,18 @@ import { Padlock } from '../components/Glyphs'
  */
 
 type GroupKey =
-  | 'revived_bm' | 'revived_tm' | 'revived' | 'partial' | 'failed' | 'blocked'
+  | 'revived_bm' | 'revived_tm' | 'revived' | 'restored' | 'alive_era' | 'alive_bv'
+  | 'alive_nr' | 'partial' | 'failed' | 'blocked'
   | 'alive' | 'no_tests' | 'reviving' | 'dead'
 
 const GROUPS: { key: GroupKey; word: string }[] = [
   { key: 'revived_bm', word: 'revived (behavior-matched)' },
   { key: 'revived_tm', word: 'revived (tests modernized)' },
   { key: 'revived', word: 'revived' },
+  { key: 'restored', word: 'restored to era' },
+  { key: 'alive_era', word: 'alive (matches era)' },
+  { key: 'alive_bv', word: 'alive (behavior-verified)' },
+  { key: 'alive_nr', word: 'alive (no rule applied)' },
   { key: 'partial', word: 'partial' },
   { key: 'failed', word: 'failed' },
   { key: 'blocked', word: 'blocked' },
@@ -30,10 +35,17 @@ const GROUPS: { key: GroupKey; word: string }[] = [
   { key: 'dead', word: 'dead' },
 ]
 
+const TIER_GROUP: Record<string, GroupKey> = {
+  'revived (behavior-matched)': 'revived_bm', 'revived (tests modernized)': 'revived_tm',
+  revived: 'revived', 'restored to era': 'restored', 'alive (matches era)': 'alive_era',
+  'alive (behavior-verified)': 'alive_bv', 'alive (no rule applied)': 'alive_nr',
+  already_works: 'alive', partial: 'partial', failed: 'failed', blocked: 'blocked',
+}
+
 function groupOf(pkg: PackageInfo, v: VerdictEvent | null): GroupKey {
-  if (v?.behavior_matched) return 'revived_bm'
   // a no-tests package stays collapsed unless behavior-match judged it
   if (pkg.category === 'no_tests' && v?.behavior_calls_kept === undefined) return 'no_tests'
+  if (v?.tier && TIER_GROUP[v.tier]) return TIER_GROUP[v.tier] // engine/tiers.py
   const status = v?.status ?? pkg.status
   if (status === 'revived') return v?.tests_modernized ? 'revived_tm' : 'revived'
   if (status === 'already_works') return 'alive'

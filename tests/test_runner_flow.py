@@ -267,10 +267,35 @@ def test_revive_inner_reaches_r010_test_dependency_branch(tmp_path, monkeypatch)
     assert td[0]["distribution"] == "six"
     assert td[0]["rule_id"] == "MR-2026-010-missing-dependency"
     assert td[0]["test_file"].endswith("test_demo.py")
+    # r010's test-only install is an applied rule: the tier is brought back
+    assert rows[-1]["type"] == "verdict" and rows[-1]["tier"] == "revived"
 
     # The frozen test file was never edited.
     test_file = tmp_path / "runs" / run_id / "work" / "src" / "demo-1.0" / "tests" / "test_demo.py"
     assert test_file.read_text(encoding="utf-8") == SIX_TEST_BODY
+
+
+def test_revived_run_whose_baseline_matched_the_era_is_alive_not_revived(tmp_path, monkeypatch):
+    """Same run, but the era run on 3.8 had the same single collection error as
+    the 3.13 baseline: the baseline already matched the era, so nothing was
+    brought back. Status stays revived; the tier is alive (matches era)."""
+    baseline_out = ("===RUNNER===pytest\n"
+                    "E   ModuleNotFoundError: No module named 'six'\n"
+                    "ERROR collecting tests/test_demo.py\n1 error in 0.10s\n")
+    passing_out = "===RUNNER===pytest\ntests/test_demo.py .\n1 passed in 0.05s\n"
+
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        return (0, passing_out) if "six" in (test_dependencies or []) else (1, baseline_out)
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, SIX_TEST_BODY)
+    era = {"collected": 1, "passed": 0, "failed": 0, "errors": 1}
+    result = runner._revive_inner("demo", era=era)
+    import json
+    rows = [json.loads(ln) for ln in (tmp_path / "runs" / result["run_id"] / "events.jsonl")
+            .read_text(encoding="utf-8").splitlines() if ln.strip()]
+    verdict = rows[-1]
+    assert verdict["status"] == "revived"
+    assert verdict["tier"] == "alive (matches era)"
 
 
 def test_revive_inner_installs_several_test_dependencies(tmp_path, monkeypatch):
