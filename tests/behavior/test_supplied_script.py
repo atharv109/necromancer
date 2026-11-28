@@ -36,8 +36,8 @@ def test_supplied_script_rejections(bad, why):
         validate_supplied(bad)
 
 
-@pytest.mark.parametrize("bad", ["pkg.os.system(1)\n", "pkg.f(1).__class__()\n",
-                                 "pkg._private(1)\n", "pkg.subprocess.run(1)\n"])
+@pytest.mark.parametrize("bad", ["os.system(1)\n", "pkg.f(1).__class__()\n",
+                                 "pkg._private(1)\n", "subprocess.run(1)\n"])
 def test_non_public_attributes_rejected(bad):
     with pytest.raises(CallScriptRejected, match="non-public attribute|forbidden"):
         validate_or_raise(bad, {"pkg"})

@@ -104,8 +104,10 @@ def _check_no_forbidden(tree: ast.Module) -> None:
                 _reject(f"import from forbidden module {root!r}", node.lineno)
         if isinstance(node, ast.Name) and node.id in FORBIDDEN_NAMES:
             _reject(f"reference to forbidden name {node.id!r}", node.lineno)
-        if isinstance(node, ast.Attribute) and (
-                node.attr.startswith("_") or node.attr in FORBIDDEN_NAMES):
+        # Supplied scripts are further allowlisted to names the package defines
+        # (engine.behavior.check_supplied_against_tree); generated ones use the
+        # discovered public API, which may legitimately name e.g. ``pkg.io``.
+        if isinstance(node, ast.Attribute) and node.attr.startswith("_"):
             _reject(f"non-public attribute {node.attr!r}", node.lineno)
         if isinstance(node, ast.Attribute):
             root = node
