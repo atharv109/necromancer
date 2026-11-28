@@ -1,0 +1,1 @@
+SKIP: capture() and load() copy directories and import from paths (file I/O), and snap.py does `import imp`, which was removed in Python 3.12, so the package fails to import on 3.13.

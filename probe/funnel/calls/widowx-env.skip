@@ -1,0 +1,1 @@
+widowx_env exposes only gym.register calls at import time; its real API is WidowxEnv classes that drive a pybullet simulator (I/O).

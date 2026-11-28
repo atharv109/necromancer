@@ -1,0 +1,1 @@
+Every module imports Django or Django REST Framework (entity, serializers, errors, proxies); __init__.py is empty, so there is no pure public API without them.

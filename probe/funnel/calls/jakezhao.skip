@@ -1,0 +1,1 @@
+No pure API: phbs exposes start() and hw1-hw4, which only print homework text and return None; the real content is in a submodule not imported by __init__.

@@ -18,5 +18,5 @@ bnemo.Translator().translate("lorem ipsum dolor sit amet consectetur adipiscing 
 bnemo.Translator().translate("<(^_^)> hi")
 bnemo.Translator().translate("tab\tnewline\n:)")
 bnemo.Translator().translate("কম্ :) নমস্কার")
-bnemo.Translator().translate(":)" * 3)
+bnemo.Translator().translate(":) :) :)")
 bnemo.Translator().translate("")

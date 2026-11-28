@@ -1,0 +1,32 @@
+{"dropped_count": 0, "module_name": "ds"}
+{"call": "ds.segmenttree.segmenttree([5, 3, 8, 1, 9, 2]).findmin(0, 3)", "index": 1, "kind": "value", "result": "1"}
+{"call": "ds.segmenttree.segmenttree([5, 3, 8, 1, 9, 2]).findmax(1, 4)", "index": 2, "kind": "value", "result": "9"}
+{"call": "ds.segmenttree.segmenttree([5, 3, 8, 1, 9, 2]).findmin()", "index": 3, "kind": "value", "result": "1"}
+{"call": "ds.segmenttree.segmenttree([5, 3, 8, 1, 9, 2]).findmax()", "index": 4, "kind": "value", "result": "9"}
+{"call": "ds.segmenttree.segmenttree([]).findmin()", "index": 5, "kind": "raised", "result": "RecursionError: maximum recursion depth exceeded in comparison"}
+{"call": "ds.segmenttree.segmenttree([-4, -1.5, 0]).findmax(0, 2)", "index": 6, "kind": "value", "result": "0"}
+{"call": "ds.segmenttree.segmenttree([\"b\", \"a\", \"c\"]).findmin(0, 2)", "index": 7, "kind": "value", "result": "'a'"}
+{"call": "ds.segmenttree.segmenttree([7]).findmax(0, 0)", "index": 8, "kind": "value", "result": "7"}
+{"call": "ds.segmenttree.segmenttree([1, 2, 3, 4]).update(2, 10)", "index": 9, "kind": "value", "result": "None"}
+{"call": "ds.segmenttree.segmenttree([1, 2, 3, 4]).findmax(2, 3)", "index": 10, "kind": "value", "result": "4"}
+{"call": "ds.sll.sll([1, 2, 3]).pop(0)", "index": 11, "kind": "value", "result": "1"}
+{"call": "ds.sll.sll([1, 2, 3]).pop()", "index": 12, "kind": "value", "result": "3"}
+{"call": "ds.sll.sll([]).pop()", "index": 13, "kind": "value", "result": "None"}
+{"call": "ds.sll.sll([\"x\", \"y\"]).getNode(\"y\")", "index": 14, "kind": "value", "result": "<ds.sll.Node object at 0xADDR>"}
+{"call": "ds.sll.sll([1, 2, 3]).getNode(9)", "index": 15, "kind": "value", "result": "None"}
+{"call": "ds.sll.sll([1, 2, 3]).remove(2)", "index": 16, "kind": "value", "result": "None"}
+{"call": "ds.sll.sll([1, 2, 3]).del_last()", "index": 17, "kind": "value", "result": "3"}
+{"call": "ds.sll.sll([1, 2, 3]).add(4, 1)", "index": 18, "kind": "value", "result": "None"}
+{"call": "ds.sll.sll([1, 2, 3]).add(0)", "index": 19, "kind": "value", "result": "None"}
+{"call": "ds.dll.dll([1, 2, 3]).getNode(2)", "index": 20, "kind": "value", "result": "<ds.dll.Node object at 0xADDR>"}
+{"call": "ds.dll.dll([1, 2, 3]).remove(2)", "index": 21, "kind": "value", "result": "None"}
+{"call": "ds.dll.dll([1, 2, 3]).add(9, 0)", "index": 22, "kind": "value", "result": "None"}
+{"call": "ds.dll.dll([]).getNode(1)", "index": 23, "kind": "value", "result": "None"}
+{"call": "ds.bst.BST([5, 3, 8, 1]).find(3)", "index": 24, "kind": "raised", "result": "AttributeError: module 'ds' has no attribute 'bst'"}
+{"call": "ds.bst.BST([5, 3, 8, 1]).find_smallest()", "index": 25, "kind": "raised", "result": "AttributeError: module 'ds' has no attribute 'bst'"}
+{"call": "ds.bst.BST([5, 3, 8, 1]).find_largest()", "index": 26, "kind": "raised", "result": "AttributeError: module 'ds' has no attribute 'bst'"}
+{"call": "ds.bst.BST([5, 3, 8, 1]).is_bst_satisfied()", "index": 27, "kind": "raised", "result": "AttributeError: module 'ds' has no attribute 'bst'"}
+{"call": "ds.bst.BST([5, 3, 8, 1]).remove(3)", "index": 28, "kind": "raised", "result": "AttributeError: module 'ds' has no attribute 'bst'"}
+{"call": "ds.bst.BST([5, 3, 8, 1]).insert_list([2, 9])", "index": 29, "kind": "raised", "result": "AttributeError: module 'ds' has no attribute 'bst'"}
+{"call": "ds.bst.BST([]).find_smallest()", "index": 30, "kind": "raised", "result": "AttributeError: module 'ds' has no attribute 'bst'"}
+{"call": "ds.bst.BST([5, 3, 8, 1]).find(42)", "index": 31, "kind": "raised", "result": "AttributeError: module 'ds' has no attribute 'bst'"}

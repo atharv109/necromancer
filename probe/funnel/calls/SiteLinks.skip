@@ -1,0 +1,1 @@
+URLFetcher is an async web crawler; only join_link is pure, and the module imports aiohttp and bs4 at load time.

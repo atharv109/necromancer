@@ -1,0 +1,1 @@
+Skipped: the only public API is the PooledProcessMixIn mixin, whose methods fork processes and sockets and cannot be called without a server instance.

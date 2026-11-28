@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "rd_client"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\").build_url(\"/v1/items\")", "index": 1, "kind": "value", "result": "'https://api.rd.services/v1/items'"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\").build_url(\"\")", "index": 2, "kind": "value", "result": "'https://api.rd.services'"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\").build_url(None)", "index": 3, "kind": "value", "result": "'https://api.rd.servicesNone'"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\").build_url(\"/x?a=1&b=2\")", "index": 4, "kind": "value", "result": "'https://api.rd.services/x?a=1&b=2'"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\", access_token=\"x\").build_url(\"/v1/items\")", "index": 5, "kind": "value", "result": "'https://api.rd.services/v1/items'"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\", access_token=None).build_url(12)", "index": 6, "kind": "value", "result": "'https://api.rd.services12'"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\", code=\"abc\").build_url(\"\")", "index": 7, "kind": "value", "result": "'https://api.rd.services'"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\", refresh_token=\"rt\").build_url(\"/z\")", "index": 8, "kind": "value", "result": "'https://api.rd.services/z'"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\").build_url(\"https://other.example/x\")", "index": 9, "kind": "value", "result": "'https://api.rd.serviceshttps://other.example/x'"}
+{"call": "rd_client.RDClient.supports_body(\"POST\")", "index": 10, "kind": "value", "result": "True"}
+{"call": "rd_client.RDClient.supports_body(\"get\")", "index": 11, "kind": "value", "result": "False"}
+{"call": "rd_client.RDClient.supports_body(\"Delete\")", "index": 12, "kind": "value", "result": "True"}
+{"call": "rd_client.RDClient.supports_body(\"PATCH\")", "index": 13, "kind": "value", "result": "True"}
+{"call": "rd_client.RDClient.supports_body(\"\")", "index": 14, "kind": "value", "result": "False"}
+{"call": "rd_client.RDClient(\"a b\", \"s&t\", \"https://x.y/cb?x=1&y=2\").no_access_token()", "index": 15, "kind": "raised", "result": "MissingAuthorizationError: ('No access token found. Visit the site \"https://api.rd.services/auth/dialog?client_id=a b&redirect_uri=https%3A//x.y/cb%3Fx%3D1%26y%3D2\" to start the authorization process', 'https://api.rd.services/auth/dialog?client_id=a b&redirect_uri=https%3A//x.y/cb%3Fx%3D1%26y%3D2')"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\").no_access_token()", "index": 16, "kind": "raised", "result": "MissingAuthorizationError: ('No access token found. Visit the site \"https://api.rd.services/auth/dialog?client_id=c&redirect_uri=r\" to start the authorization process', 'https://api.rd.services/auth/dialog?client_id=c&redirect_uri=r')"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"r\").authorize()", "index": 17, "kind": "raised", "result": "MissingAuthorizationError: ('No access token found. Visit the site \"https://api.rd.services/auth/dialog?client_id=c&redirect_uri=r\" to start the authorization process', 'https://api.rd.services/auth/dialog?client_id=c&redirect_uri=r')"}
+{"call": "rd_client.RDClient(\"c\", \"s\", None).authorize()", "index": 18, "kind": "raised", "result": "TypeError: quote_from_bytes() expected bytes"}
+{"call": "rd_client.RDClient(\"c\", \"s\", \"\", access_token=None).no_access_token()", "index": 19, "kind": "raised", "result": "MissingAuthorizationError: ('No access token found. Visit the site \"https://api.rd.services/auth/dialog?client_id=c&redirect_uri=\" to start the authorization process', 'https://api.rd.services/auth/dialog?client_id=c&redirect_uri=')"}
+{"call": "rd_client.MissingAuthorizationError(\"needs login\", \"https://auth.example\")", "index": 20, "kind": "value", "result": "MissingAuthorizationError('needs login', 'https://auth.example')"}
+{"call": "rd_client.MissingAuthorizationError(\"m\", \"u\", \"extra\", 3)", "index": 21, "kind": "value", "result": "MissingAuthorizationError('m', 'u', 'extra', 3)"}
+{"call": "rd_client.MissingAuthorizationError()", "index": 22, "kind": "raised", "result": "TypeError: __init__() missing 2 required positional arguments: 'message' and 'url'"}

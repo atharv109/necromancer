@@ -1,0 +1,32 @@
+{"dropped_count": 0, "module_name": "ubuf"}
+{"call": "ubuf.c_translate_type(\"string\")", "index": 1, "kind": "value", "result": "'std::string'"}
+{"call": "ubuf.c_translate_type(\"int\")", "index": 2, "kind": "value", "result": "'int'"}
+{"call": "ubuf.c_translate_type(\"\")", "index": 3, "kind": "value", "result": "''"}
+{"call": "ubuf.c_struct(\"Point\", {\"x\": \"int\", \"y\": \"int\"}, 1, False)", "index": 4, "kind": "value", "result": "'struct Point {\\n  int x;\\n  int y;\\n};\\n'"}
+{"call": "ubuf.c_struct(\"Hello\", {\"name\": \"string\"}, 2, True)", "index": 5, "kind": "value", "result": "'struct Hello {\\n  static constexpr char id_ = 2;\\n  std::string name;\\n};\\n'"}
+{"call": "ubuf.c_struct(\"Empty\", {}, 3, False)", "index": 6, "kind": "value", "result": "'struct Empty {\\n\\n};\\n'"}
+{"call": "ubuf.c_reader(\"Point\", {\"x\": \"int\", \"y\": \"int\"})", "index": 7, "kind": "value", "result": "'void operator>>(InBuffer &buf, Point& out) {\\n  buf >> out.x;\\n  buf >> out.y;\\n};\\n'"}
+{"call": "ubuf.c_writer(\"Point\", {\"x\": \"int\"}, False)", "index": 8, "kind": "value", "result": "'void operator<<(OutBuffer &buf, const Point &el) {\\n  buf << el.x;\\n};\\n'"}
+{"call": "ubuf.c_writer(\"Hello\", {\"name\": \"string\", \"n\": \"int\"}, True)", "index": 9, "kind": "value", "result": "'void operator<<(OutBuffer &buf, const Hello &el) {\\n  buf << el.id_;\\n  buf << el.name;\\n  buf << el.n;\\n};\\n'"}
+{"call": "ubuf.c_code({\"Point\": {\"x\": \"int\", \"y\": \"int\"}}, False)", "index": 10, "kind": "value", "result": "'struct Point {\\n  int x;\\n  int y;\\n};\\nvoid operator>>(InBuffer &buf, Point& out) {\\n  buf >> out.x;\\n  buf >> out.y;\\n};\\nvoid operator<<(OutBuffer &buf, const Point &el) {\\n  buf << el.x;\\n  buf << el.y;\\n};\\n'"}
+{"call": "ubuf.c_code({\"Msg\": {\"text\": \"string\"}}, True)", "index": 11, "kind": "value", "result": "'struct Msg {\\n  static constexpr char id_ = 0;\\n  std::string text;\\n};\\nvoid operator>>(InBuffer &buf, Msg& out) {\\n  buf >> out.text;\\n};\\nvoid operator<<(OutBuffer &buf, const Msg &el) {\\n  buf << el.id_;\\n  buf << el.text;\\n};\\n'"}
+{"call": "ubuf.c_code({\"Alias\": \"string\"}, False)", "index": 12, "kind": "value", "result": "'using Alias = std::string;\\n'"}
+{"call": "ubuf.c_code({\"Empty\": None}, False)", "index": 13, "kind": "value", "result": "'struct Empty {\\n\\n};\\nvoid operator>>(InBuffer &buf, Empty& out) {\\n\\n};\\nvoid operator<<(OutBuffer &buf, const Empty &el) {\\n\\n};\\n'"}
+{"call": "ubuf.c_code({}, True)", "index": 14, "kind": "value", "result": "''"}
+{"call": "ubuf.c_code({\"Point\": 5}, False)", "index": 15, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'items'"}
+{"call": "ubuf.snake_case_to_CamelCase(\"hello_world\")", "index": 16, "kind": "value", "result": "'HelloWorld'"}
+{"call": "ubuf.snake_case_to_CamelCase(\"\")", "index": 17, "kind": "value", "result": "''"}
+{"call": "ubuf.snake_case_to_CamelCase(\"ünïcode_tëst\")", "index": 18, "kind": "value", "result": "'ÜnïcodeTëst'"}
+{"call": "ubuf.snake_case_to_CamelCase(\"a\")", "index": 19, "kind": "value", "result": "'A'"}
+{"call": "ubuf.snake_case_to_CamelCase(\"many_under_score_words\")", "index": 20, "kind": "value", "result": "'ManyUnderScoreWords'"}
+{"call": "ubuf.js_translate_type(\"string\")", "index": 21, "kind": "value", "result": "'String'"}
+{"call": "ubuf.js_register_type(\"Alias\", \"my_type\")", "index": 22, "kind": "value", "result": "None"}
+{"call": "ubuf.js_translate_type(\"Alias\")", "index": 23, "kind": "value", "result": "'MyType'"}
+{"call": "ubuf.js_translate_type(\"my_type\")", "index": 24, "kind": "value", "result": "'MyType'"}
+{"call": "ubuf.js_struct(\"Point\", {\"x\": \"number\", \"y\": \"number\"}, 1, False)", "index": 25, "kind": "value", "result": "'\\nexport class Point {\\n  constructor(x, y) {\\n    this.x = x;\\n    this.y = y;\\n  }\\n  serialize() {\\n    const buf = new OutBuffer();\\n    buf.writePoint(this);\\n    return buf.serialize();\\n  }\\n  deserialize(buffer) {\\n    return buffer.readPoint();\\n  }\\n}\\n'"}
+{"call": "ubuf.js_struct(\"Hello\", {\"name\": \"string\"}, 2, True)", "index": 26, "kind": "value", "result": "'\\nexport class Hello {\\n  constructor(name) {\\n    this.name = name;\\n  }\\n  serialize() {\\n    const buf = new OutBuffer();\\n    buf.writeHello(this);\\n    return buf.serialize();\\n  }\\n  deserialize(buffer) {\\n    return buffer.readHello();\\n  }\\n  id_ = 2;\\n}\\nHello.id = 2;\\n'"}
+{"call": "ubuf.js_reader(\"Point\", {\"x\": \"int\"})", "index": 27, "kind": "value", "result": "'InBuffer.prototype.readPoint = function () {\\n  return new Point(this.readInt(),);\\n};\\n'"}
+{"call": "ubuf.js_writer(\"Point\", {\"x\": \"int\"}, False)", "index": 28, "kind": "value", "result": "'OutBuffer.prototype.writePoint = function (el) {\\n  this.writeInt(el.x);\\n};\\n'"}
+{"call": "ubuf.js_writer(\"Hello\", {\"name\": \"string\"}, True)", "index": 29, "kind": "value", "result": "'OutBuffer.prototype.writeHello = function (el) {\\n  this.writeChar(Hello.id);\\n  this.writeString(el.name);\\n};\\n'"}
+{"call": "ubuf.js_code({\"Point\": {\"x\": \"int\", \"y\": \"int\"}}, False)", "index": 30, "kind": "value", "result": "'\\nexport class Point {\\n  constructor(x, y) {\\n    this.x = x;\\n    this.y = y;\\n  }\\n  serialize() {\\n    const buf = new OutBuffer();\\n    buf.writePoint(this);\\n    return buf.serialize();\\n  }\\n  deserialize(buffer) {\\n    return buffer.readPoint();\\n  }\\n}\\nInBuffer.prototype.readPoint = function () {\\n  return new Point(this.readInt(),\\n    this.readInt(),);\\n};\\nOutBuffer.prototype.writePoint = function (el) {\\n  this.writeInt(el.x);\\n  this.writeInt(el.y);\\n};\\n'"}
+{"call": "ubuf.js_code({\"Alias\": \"my_type\"}, False)", "index": 31, "kind": "value", "result": "''"}

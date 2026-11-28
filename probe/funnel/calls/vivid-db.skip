@@ -1,0 +1,1 @@
+The package's only source is a re-export (from deet import *); the real API lives in the external deet module, which is not in this package.

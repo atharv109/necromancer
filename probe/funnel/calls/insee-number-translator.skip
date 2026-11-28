@@ -1,0 +1,1 @@
+InseeData's only result-producing methods (to_dict, __str__) read the clock through the year property (datetime.date.today), so the recorded results would change over time; the constructor alone returns an object with no comparable value.

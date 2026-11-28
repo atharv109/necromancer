@@ -1,0 +1,1 @@
+totaltimeout's only pure surface is the Timeout constructor; time_left() and iteration read the wall clock (time.time), and the constructor reads it whenever start is omitted.

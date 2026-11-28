@@ -1,0 +1,1 @@
+Only API is the BigQuery class, a thin wrapper over a Google BigQuery client (network calls on every method) that imports a bigquery module; no pure API.

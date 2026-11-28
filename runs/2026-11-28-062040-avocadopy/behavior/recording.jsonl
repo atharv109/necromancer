@@ -1,0 +1,22 @@
+{"dropped_count": 0, "module_name": "avocadopy"}
+{"call": "avocadopy.utils.unique([])", "index": 1, "kind": "value", "result": "[]"}
+{"call": "avocadopy.utils.unique([1, 2, 2, 3, 3, 3])", "index": 2, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "avocadopy.utils.unique([-5, -5, 0, 7])", "index": 3, "kind": "value", "result": "[0, -5, 7]"}
+{"call": "avocadopy.utils.unique({3, 1, 2})", "index": 4, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "avocadopy.utils.unique((4, 4, 4))", "index": 5, "kind": "value", "result": "[4]"}
+{"call": "avocadopy.utils.unique([1.5, 1.5, 2.25])", "index": 6, "kind": "value", "result": "[1.5, 2.25]"}
+{"call": "avocadopy.utils.unique([True, 1, 1.0, False, 0])", "index": 7, "kind": "value", "result": "[False, True]"}
+{"call": "avocadopy.utils.unique([10000000, 10000000, 99999999999])", "index": 8, "kind": "value", "result": "[10000000, 99999999999]"}
+{"call": "avocadopy.utils.unique([(1, 2), (1, 2), (3, 4)])", "index": 9, "kind": "value", "result": "[(1, 2), (3, 4)]"}
+{"call": "avocadopy.utils.unique([-1, -2, -3, -4, -5, -6, -7, -8, -9, -10])", "index": 10, "kind": "value", "result": "[-2, -9, -8, -7, -6, -5, -4, -3, -1, -10]"}
+{"call": "avocadopy.utils.unique([0, 0, 0, 0, 0, 0, 0, 0, 0, 0])", "index": 11, "kind": "value", "result": "[0]"}
+{"call": "avocadopy.utils.unique([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20])", "index": 12, "kind": "value", "result": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]"}
+{"call": "avocadopy.utils.unique([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10])", "index": 13, "kind": "value", "result": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"}
+{"call": "avocadopy.utils.unique([[1], [1]])", "index": 14, "kind": "raised", "result": "TypeError: unhashable type: 'list'"}
+{"call": "avocadopy.utils.unique(5)", "index": 15, "kind": "raised", "result": "TypeError: 'int' object is not iterable"}
+{"call": "avocadopy.utils.unique({1: \"a\"})", "index": 16, "kind": "value", "result": "[1]"}
+{"call": "avocadopy.utils.unique([2.0, 2, 2.5])", "index": 17, "kind": "value", "result": "[2.0, 2.5]"}
+{"call": "avocadopy.utils.unique([3])", "index": 18, "kind": "value", "result": "[3]"}
+{"call": "avocadopy.utils.unique([-0.0, 0.0])", "index": 19, "kind": "value", "result": "[-0.0]"}
+{"call": "avocadopy.utils.unique([\"ünï\", \"ünï\"])", "index": 20, "kind": "value", "result": "['ünï']"}
+{"call": "avocadopy.utils.unique([1e308, 1e308])", "index": 21, "kind": "value", "result": "[1e+308]"}

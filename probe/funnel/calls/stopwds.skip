@@ -1,0 +1,1 @@
+SKIP: stopwords() reads word-list files (path-taking), and it returns a lazy file-reading generator whose repr is address-dependent, so there is no pure value to record.

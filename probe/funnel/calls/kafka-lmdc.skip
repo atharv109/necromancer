@@ -1,0 +1,1 @@
+Every KafkaAPI factory builds a confluent_kafka Producer or Consumer (network clients, some read env vars); there is no pure API.

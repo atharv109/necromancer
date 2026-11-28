@@ -1,0 +1,1 @@
+Only API is initSentry(), which configures the global sentry_sdk (side effect, no return value); daemon.py runs sentry init and pyspark at import; no pure API.

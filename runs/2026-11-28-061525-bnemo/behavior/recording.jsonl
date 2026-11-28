@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "bnemo"}
+{"call": "bnemo.Translator().translate(\"hello world\")", "index": 1, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"\")", "index": 2, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\":)\")", "index": 3, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"I am :D happy ;) today\")", "index": 4, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"<3 <3\")", "index": 5, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\":( and :'( and :-(\")", "index": 6, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"café :)\")", "index": 7, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"   :) :) :)   \")", "index": 8, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(12345)", "index": 9, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(None)", "index": 10, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate([\"a\", \"b\"])", "index": 11, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\":-) and :-D\")", "index": 12, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"XD T_T ^_^\")", "index": 13, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"=) :P :o :/\")", "index": 14, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\";-) wink\")", "index": 15, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"no emoticons in this sentence at all\")", "index": 16, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"lorem ipsum dolor sit amet consectetur adipiscing elit :)\")", "index": 17, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"<(^_^)> hi\")", "index": 18, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"tab\\tnewline\\n:)\")", "index": 19, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"কম্ :) নমস্কার\")", "index": 20, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\":) :) :)\")", "index": 21, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}
+{"call": "bnemo.Translator().translate(\"\")", "index": 22, "kind": "value", "result": "<bnemo.bnemo.Data object at 0xADDR>"}

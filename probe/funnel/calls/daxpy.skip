@@ -1,0 +1,1 @@
+only API is class analyzer: its methods need pandas DataFrames, it reads directories, uses display()/plt.show(), and its constructor runs pip install for missing modules (subprocess)

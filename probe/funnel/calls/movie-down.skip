@@ -1,0 +1,1 @@
+movie_down/__init__.py only re-exports a version string; the real code (movie_down.py, get_links.py) needs the tebless terminal UI and performs HTTP requests.

@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "PyMQL5"}
+{"call": "PyMQL5.Tools.MQL5parse(\"1.5,2.5;3,4;\")", "index": 1, "kind": "value", "result": "[['1.5', '2.5'], ['3', '4']]"}
+{"call": "PyMQL5.Tools.MQL5parse(\"abc;\")", "index": 2, "kind": "value", "result": "'abc'"}
+{"call": "PyMQL5.Tools.MQL5parse(\"12\")", "index": 3, "kind": "value", "result": "'1'"}
+{"call": "PyMQL5.Tools.MQL5parse(\"12;\")", "index": 4, "kind": "value", "result": "'12'"}
+{"call": "PyMQL5.Tools.MQL5parse(\"a,b;c\")", "index": 5, "kind": "value", "result": "[['a', 'b'], ['']]"}
+{"call": "PyMQL5.Tools.MQL5parse(\"\")", "index": 6, "kind": "value", "result": "''"}
+{"call": "PyMQL5.Tools.MQL5parse(None)", "index": 7, "kind": "value", "result": "None"}
+{"call": "PyMQL5.Tools.MQL5parse(\"x,y,z;\")", "index": 8, "kind": "value", "result": "[['x', 'y', 'z']]"}
+{"call": "PyMQL5.Tools.MQL5parse(\"é,ü;漢;\")", "index": 9, "kind": "value", "result": "[['é', 'ü'], ['漢']]"}
+{"call": "PyMQL5.Tools.MQL5parse(3)", "index": 10, "kind": "raised", "result": "TypeError: object of type 'int' has no len()"}
+{"call": "PyMQL5.Tools.MQL5Period(\"h1\")", "index": 11, "kind": "value", "result": "'PERIOD_H1'"}
+{"call": "PyMQL5.Tools.MQL5Period(\"M15\")", "index": 12, "kind": "value", "result": "'PERIOD_M15'"}
+{"call": "PyMQL5.Tools.MQL5Period(\"mn1\")", "index": 13, "kind": "value", "result": "'PERIOD_MN1'"}
+{"call": "PyMQL5.Tools.MQL5Period(\"W1\")", "index": 14, "kind": "value", "result": "'PERIOD_W1'"}
+{"call": "PyMQL5.Tools.MQL5Period(\"M7\")", "index": 15, "kind": "value", "result": "'PERIOD_CURRENT'"}
+{"call": "PyMQL5.Tools.MQL5Period(\"\")", "index": 16, "kind": "value", "result": "'PERIOD_CURRENT'"}
+{"call": "PyMQL5.Tools.MQL5Period(\"D1\")", "index": 17, "kind": "value", "result": "'PERIOD_D1'"}
+{"call": "PyMQL5.Tools.MQL5Period(\" H4\")", "index": 18, "kind": "value", "result": "'PERIOD_CURRENT'"}
+{"call": "PyMQL5.Tools.MQL5Period(None)", "index": 19, "kind": "raised", "result": "AttributeError: 'NoneType' object has no attribute 'upper'"}
+{"call": "PyMQL5.MQL5Period(\"H2\")", "index": 20, "kind": "value", "result": "'PERIOD_H2'"}

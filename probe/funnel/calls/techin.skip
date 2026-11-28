@@ -1,0 +1,1 @@
+Skipped: the checker rejects it, since 'techin' is not a top-level module of this package; its only __init__ file is misnamed _init_.py, so techin.py cannot be reached as a package module.

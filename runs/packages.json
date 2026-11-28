@@ -14,11 +14,25 @@
     "latest_run_id": "2026-11-26-173320-ace"
   },
   {
+    "name": "AFU",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-060037-afu"
+  },
+  {
     "name": "aiohttp-oauthlib",
     "version": "0.1.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-050438-aiohttp-oauthlib"
+  },
+  {
+    "name": "aiohttp_cas",
+    "version": "0.2.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-062614-aiohttp-cas"
   },
   {
     "name": "aiosocks",
@@ -49,6 +63,13 @@
     "latest_run_id": "2026-11-28-004141-alarmer"
   },
   {
+    "name": "alibaidhani",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-060845-alibaidhani"
+  },
+  {
     "name": "android-backup",
     "version": "0.2.0",
     "category": "env",
@@ -68,6 +89,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-015313-apkutils2"
+  },
+  {
+    "name": "ariadna",
+    "version": "0.0.1b0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-062319-ariadna"
   },
   {
     "name": "astromath",
@@ -110,6 +138,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-045924-autmux"
+  },
+  {
+    "name": "avocadopy",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-062040-avocadopy"
   },
   {
     "name": "awesome-slugify",
@@ -175,6 +210,13 @@
     "latest_run_id": "2026-11-28-050632-blip-report-requisit"
   },
   {
+    "name": "bnemo",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-061525-bnemo"
+  },
+  {
     "name": "bootstrapped",
     "version": "0.0.2",
     "category": "env",
@@ -229,6 +271,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-015954-celery-once"
+  },
+  {
+    "name": "celery-task-tigger",
+    "version": "0.4",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-055953-celery-task-tigger"
   },
   {
     "name": "cfgraph",
@@ -378,6 +427,13 @@
     "latest_run_id": "2026-11-26-123454-cppclean"
   },
   {
+    "name": "crawler-tool",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-062406-crawler-tool"
+  },
+  {
     "name": "cronex",
     "version": "0.1.3.1",
     "category": "env",
@@ -404,6 +460,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123056-dateformat"
+  },
+  {
+    "name": "deetly",
+    "version": "0.0.27",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-062120-deetly"
   },
   {
     "name": "detect-mask",
@@ -497,6 +560,13 @@
     "latest_run_id": "2026-11-28-005208-django-rest-framewor"
   },
   {
+    "name": "django-sage-streaming",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-060959-django-sage-streamin"
+  },
+  {
     "name": "django-settings-export",
     "version": "1.2.1",
     "category": "env",
@@ -537,6 +607,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-052907-dotpruner"
+  },
+  {
+    "name": "dspack",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-061517-dspack"
   },
   {
     "name": "dumbyaml",
@@ -756,6 +833,13 @@
     "latest_run_id": "2026-11-26-124736-font-roboto"
   },
   {
+    "name": "free-kassa-py",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-062525-free-kassa-py"
+  },
+  {
     "name": "fusepy",
     "version": "3.0.1",
     "category": "env",
@@ -782,6 +866,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173250-geofire-python"
+  },
+  {
+    "name": "get-nested-value-by-path",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-055947-get-nested-value-by-"
   },
   {
     "name": "ghscard",
@@ -831,6 +922,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123635-grpc-google-pubsub-v"
+  },
+  {
+    "name": "gsql-client",
+    "version": "0.1.6",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-055650-gsql-client"
   },
   {
     "name": "hammock",
@@ -1106,6 +1204,13 @@
     "latest_run_id": "2026-11-26-125144-lazyasd"
   },
   {
+    "name": "learning-curves",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-060115-learning-curves"
+  },
+  {
     "name": "libpythonpro-lu",
     "version": "0.3",
     "category": "env",
@@ -1139,6 +1244,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-014542-lzstring"
+  },
+  {
+    "name": "markovy",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-062631-markovy"
   },
   {
     "name": "marshmallow-jsonapi",
@@ -1190,11 +1302,25 @@
     "latest_run_id": "2026-11-26-124732-millify"
   },
   {
+    "name": "minette",
+    "version": "0.4.3",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-060215-minette"
+  },
+  {
     "name": "mkdocs-exclude",
     "version": "1.0.2",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-020101-mkdocs-exclude"
+  },
+  {
+    "name": "mlkatas",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-061652-mlkatas"
   },
   {
     "name": "mock-open",
@@ -1267,6 +1393,13 @@
     "latest_run_id": "2026-11-26-173550-nile"
   },
   {
+    "name": "nms",
+    "version": "0.1.6",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-060655-nms"
+  },
+  {
     "name": "nose-parameterized",
     "version": "0.6.0",
     "category": "fixable",
@@ -1309,6 +1442,13 @@
     "latest_run_id": "2026-11-26-173558-odin-ai"
   },
   {
+    "name": "oneNeuron-pkg-c17hawke",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-060206-oneneuron-pkg-c17haw"
+  },
+  {
     "name": "onetimepass",
     "version": "1.0.1",
     "category": "env",
@@ -1349,6 +1489,20 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-020114-opuslib"
+  },
+  {
+    "name": "os2mo-http-trigger-protocol",
+    "version": "0.0.4",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-062326-os2mo-http-trigger-p"
+  },
+  {
+    "name": "otek",
+    "version": "0.1.13",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-062226-otek"
   },
   {
     "name": "packbits",
@@ -1419,6 +1573,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123237-pickle-mixin"
+  },
+  {
+    "name": "pifetcher",
+    "version": "0.0.3.8",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-060226-pifetcher"
   },
   {
     "name": "piickle",
@@ -1587,6 +1748,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-004421-pymarket"
+  },
+  {
+    "name": "PyMQL5",
+    "version": "1.2.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-062722-pymql5"
   },
   {
     "name": "pyncaids",
@@ -1841,6 +2009,13 @@
     "latest_run_id": "2026-11-26-122707-qrcode-terminal"
   },
   {
+    "name": "quality-viewer",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-060144-quality-viewer"
+  },
+  {
     "name": "qualname",
     "version": "0.1.0",
     "category": "env",
@@ -1853,6 +2028,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173313-quamash"
+  },
+  {
+    "name": "r2c-py-ast",
+    "version": "0.1.0b1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-061113-r2c-py-ast"
   },
   {
     "name": "RAINBOW4TH",
@@ -1883,6 +2065,13 @@
     "latest_run_id": "2026-11-28-051200-raobasiccalculator"
   },
   {
+    "name": "rd-client",
+    "version": "0.1.5",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-061324-rd-client"
+  },
+  {
     "name": "rdp",
     "version": "0.8",
     "category": "env",
@@ -1902,6 +2091,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-051050-redforester"
+  },
+  {
+    "name": "regex-build",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-060918-regex-build"
   },
   {
     "name": "RegexOrder",
@@ -1932,6 +2128,13 @@
     "latest_run_id": "2026-11-28-004923-roam"
   },
   {
+    "name": "roommates",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-060751-roommates"
+  },
+  {
     "name": "rpi-7segment",
     "version": "0.0.1",
     "category": "env",
@@ -1951,6 +2154,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-004259-sanic-httpauth"
+  },
+  {
+    "name": "scoptrial",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-060831-scoptrial"
   },
   {
     "name": "sdnotify",
@@ -1974,6 +2184,13 @@
     "latest_run_id": "2026-11-26-003409-seqeval"
   },
   {
+    "name": "sfsidb",
+    "version": "0.1.9",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-055650-sfsidb"
+  },
+  {
     "name": "shortid",
     "version": "0.1.2",
     "category": "env",
@@ -1986,6 +2203,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-004347-shortstr"
+  },
+  {
+    "name": "shreejt-validator",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-062454-shreejt-validator"
   },
   {
     "name": "siglab",
@@ -2037,11 +2261,25 @@
     "latest_run_id": "2026-11-26-123106-slackweb"
   },
   {
+    "name": "sls-detector",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-061119-sls-detector"
+  },
+  {
     "name": "slugify",
     "version": "0.0.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123122-slugify"
+  },
+  {
+    "name": "smtplibaio",
+    "version": "2.1.2.post1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-060025-smtplibaio"
   },
   {
     "name": "snipty",
@@ -2205,6 +2443,13 @@
     "latest_run_id": "2026-11-28-004550-test-reader-alexisdo"
   },
   {
+    "name": "texla",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-061707-texla"
+  },
+  {
     "name": "text-classification-keras",
     "version": "0.1.4",
     "category": "env",
@@ -2252,6 +2497,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-021607-tzwhere"
+  },
+  {
+    "name": "ubuf",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-062145-ubuf"
   },
   {
     "name": "ukpcode",
@@ -2331,6 +2583,13 @@
     "latest_run_id": "2026-11-28-050354-vmail-manager"
   },
   {
+    "name": "Voicent-Python",
+    "version": "1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-060126-voicent-python"
+  },
+  {
     "name": "volatile",
     "version": "2.1.0",
     "category": "env",
@@ -2350,6 +2609,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123355-webui"
+  },
+  {
+    "name": "windchill",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-055843-windchill"
   },
   {
     "name": "workdays",

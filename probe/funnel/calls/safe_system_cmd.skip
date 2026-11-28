@@ -1,0 +1,1 @@
+The only function, system, runs os.system for any command without invalid characters, so a subprocess is spawned; only the rejection path avoids it.

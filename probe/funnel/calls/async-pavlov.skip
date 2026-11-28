@@ -1,0 +1,1 @@
+pavlov is an asyncio RCON network client; its only pure surface is the PavlovRCON constructor and is_connected(), which always returns False, so there are too few pure calls.

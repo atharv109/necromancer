@@ -1,0 +1,1 @@
+package fails to import: paipline/__init__.py does `from .Paip import Paip`, but Paip.py defines only class analyzer (no Paip name); the analyzer itself is notebook EDA that needs DataFrames and pip-installs missing modules on construction

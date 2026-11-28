@@ -1,0 +1,1 @@
+Public API is a metaclass, a descriptor and a dataclass hook; they return classes or function objects and need callables or class bodies as input, which literal arguments cannot express.

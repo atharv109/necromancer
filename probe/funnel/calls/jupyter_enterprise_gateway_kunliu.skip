@@ -1,0 +1,1 @@
+Only public entry is launch_instance, which starts the gateway server; kernel and process proxies need a running Jupyter, YARN or Kubernetes.

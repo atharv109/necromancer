@@ -1,0 +1,1 @@
+Public classes KafkaListener (connects to a Kafka broker) and DataBase (connects to MySQL via pymysql, saves to tables); all I/O, no pure API.

@@ -1,0 +1,1 @@
+DatasetsTester's find_datasets and collect_data download from OpenML, and run_tests needs sklearn; the module imports openml at load time, so it has no offline pure API.

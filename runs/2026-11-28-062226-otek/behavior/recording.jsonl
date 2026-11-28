@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "otek"}
+{"call": "otek.template.Template({\"name\": \"world\"}).compileContents(\"hello <% name %>\")", "index": 1, "kind": "value", "result": "'hello world'"}
+{"call": "otek.template.Template({\"name\": \"world\"}).compileContents(\"no tags here\")", "index": 2, "kind": "value", "result": "'no tags here'"}
+{"call": "otek.template.Template({\"name\": \"world\"}).compileContents(\"\")", "index": 3, "kind": "value", "result": "''"}
+{"call": "otek.template.Template({\"a\": {\"b\": {\"c\": \"deep\"}}}).compileContents(\"<%a.b.c%>\")", "index": 4, "kind": "value", "result": "'deep'"}
+{"call": "otek.template.Template({\"a\": {\"b\": 1}}).compileContents(\"<% a.b %> and <% a.b %>\")", "index": 5, "kind": "raised", "result": "TypeError: sequence item 0: expected str instance, int found"}
+{"call": "otek.template.Template({\"x\": \"1\"}).compileContents(\"<%x%><%  x  %>\")", "index": 6, "kind": "value", "result": "'11'"}
+{"call": "otek.template.Template({\"x\": \"1\"}).compileContents(\"<% missing %>\")", "index": 7, "kind": "raised", "result": "KeyError: 'missing'"}
+{"call": "otek.template.Template({\"x\": \"1\"}).compileContents(\"<% x.y %>\")", "index": 8, "kind": "raised", "result": "TypeError: string indices must be integers"}
+{"call": "otek.template.Template({\"title\": \"Héllo 世界\"}).compileContents(\"<% title %>!\")", "index": 9, "kind": "value", "result": "'Héllo 世界!'"}
+{"call": "otek.template.Template({\"n\": 42}).compileContents(\"n=<% n %>\")", "index": 10, "kind": "raised", "result": "TypeError: sequence item 1: expected str instance, int found"}
+{"call": "otek.template.Template({\"n\": None}).compileContents(\"n=<% n %>\")", "index": 11, "kind": "value", "result": "'n='"}
+{"call": "otek.template.Template({\"n\": True}).compileContents(\"<% n %>\")", "index": 12, "kind": "raised", "result": "TypeError: sequence item 0: expected str instance, bool found"}
+{"call": "otek.template.Template({\"v\": \"<% v %>\"}).compileContents(\"<% v %>\")", "index": 13, "kind": "value", "result": "'<% v %>'"}
+{"call": "otek.template.Template({}).compileContents(\"<% a %>\")", "index": 14, "kind": "raised", "result": "KeyError: 'a'"}
+{"call": "otek.template.Template({\"k\": \"v\"}).compileContents(\"<%  %>\")", "index": 15, "kind": "raised", "result": "KeyError: ''"}
+{"call": "otek.template.Template({\"k\": \"v\"}).compileContents(\"%> <%\")", "index": 16, "kind": "value", "result": "'%> <%'"}
+{"call": "otek.template.Template({\"k\": \"v\"}).compileContents(123)", "index": 17, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "otek.template.Template(None).compileContents(\"plain\")", "index": 18, "kind": "value", "result": "'plain'"}
+{"call": "otek.template.Template({\"a\": \"b\"}).compileContents(\"<% a %><% a %><% a %>\")", "index": 19, "kind": "value", "result": "'bbb'"}
+{"call": "otek.template.Template({\"name\": \"x\"}).compileContents(\"line1\\n<% name %>\\nline3\")", "index": 20, "kind": "value", "result": "'line1\\nx\\nline3'"}
+{"call": "otek.template.Template({\"items\": \"list\"}).compileContents(\"<% items %>\")", "index": 21, "kind": "value", "result": "'list'"}
+{"call": "otek.template.Template({\"x\": \"1\"}).compileContents(\"<% x %>\")", "index": 22, "kind": "value", "result": "'1'"}

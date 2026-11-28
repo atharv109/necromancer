@@ -1,0 +1,1 @@
+dao/__init__.py only sets name='target'; dao.target.hello_world() just prints and returns None, so there is no pure API.

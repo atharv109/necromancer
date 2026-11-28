@@ -1,0 +1,1 @@
+Skipped: package imports pandas, abdesign and psycopg2 at import time, and its API is a PostgreSQL database class (I/O); the only pure helper (is_valid_uuid) cannot be imported without those dependencies.
