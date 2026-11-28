@@ -1,0 +1,60 @@
+tests/test_PanOScomp.py::test_gen_eq[7.3.4-h1-7.3.4-h1]
+  /work/src/pandevice-0.14.0/tests/test_PanOScomp.py:14: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    y = PanOSVersion(panos2)
+tests/test_PanOScomp.py: 34 warnings
+  /work/src/pandevice-0.14.0/tests/test_PanOScomp.py:183: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    x = PanOSVersion(panos1)
+tests/test_PanOScomp.py: 34 warnings
+  /work/src/pandevice-0.14.0/tests/test_PanOScomp.py:184: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    y = PanOSVersion(panos2)
+tests/test_PanOScomp.py: 34 warnings
+  /work/src/pandevice-0.14.0/tests/test_PanOScomp.py:225: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    x = PanOSVersion(panos1)
+tests/test_PanOScomp.py: 34 warnings
+  /work/src/pandevice-0.14.0/tests/test_PanOScomp.py:226: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    y = PanOSVersion(panos2)
+tests/test_PanOScomp.py: 34 warnings
+  /work/src/pandevice-0.14.0/tests/test_PanOScomp.py:141: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    x = PanOSVersion(panos1)
+tests/test_PanOScomp.py: 34 warnings
+  /work/src/pandevice-0.14.0/tests/test_PanOScomp.py:142: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    y = PanOSVersion(panos2)
+tests/test_PanOScomp.py: 14 warnings
+  /work/src/pandevice-0.14.0/tests/test_PanOScomp.py:99: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    x = PanOSVersion(panos1)
+tests/test_PanOScomp.py: 14 warnings
+  /work/src/pandevice-0.14.0/tests/test_PanOScomp.py:100: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    y = PanOSVersion(panos2)
+tests/test_init.py: 32 warnings
+  /work/src/pandevice-0.14.0/tests/test_init.py:29: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    self.c1 = pandevice.PanOSVersion('7.0.0-c1')
+tests/test_init.py: 32 warnings
+  /work/src/pandevice-0.14.0/tests/test_init.py:30: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    self.c2 = pandevice.PanOSVersion('7.0.0-c2')
+tests/test_init.py: 32 warnings
+  /work/src/pandevice-0.14.0/tests/test_init.py:31: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    self.b1 = pandevice.PanOSVersion('7.0.0-b1')
+tests/test_init.py: 32 warnings
+  /work/src/pandevice-0.14.0/tests/test_init.py:32: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    self.b2 = pandevice.PanOSVersion('7.0.0-b2')
+tests/test_init.py: 32 warnings
+  /work/src/pandevice-0.14.0/tests/test_init.py:33: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    self.m1 = pandevice.PanOSVersion('7.0.0')
+tests/test_init.py: 32 warnings
+  /work/src/pandevice-0.14.0/tests/test_init.py:34: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    self.h1 = pandevice.PanOSVersion('7.0.0-h1')
+tests/test_init.py: 32 warnings
+  /work/src/pandevice-0.14.0/tests/test_init.py:35: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    self.h2 = pandevice.PanOSVersion('7.0.0-h2')
+tests/test_init.py: 32 warnings
+  /work/src/pandevice-0.14.0/tests/test_init.py:36: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    self.m2 = pandevice.PanOSVersion('7.0.1')
+tests/test_init.py: 32 warnings
+  /work/src/pandevice-0.14.0/tests/test_init.py:37: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    self.h3 = pandevice.PanOSVersion('7.0.1-h1')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_userid.py::TestUserId::test_login - AssertionError: expecte...
+1 failed, 415 passed, 620 skipped, 676 warnings in 12.62s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+pytrends/request.py:416: in trending_searches
+    req_json = self._get_data(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <pytrends.request.TrendReq object at 0x71d170a0a150>
+url = 'https://trends.google.com/trends/hottrends/visualize/internal/data'
+method = 'get', trim_chars = 0, kwargs = {}
+    def _get_data(self, url, method=GET_METHOD, trim_chars=0, **kwargs):
+        """Send a request to Google and return the JSON response as a Python object
+        :param url: the url to which the request will be sent
+        :param method: the HTTP method ('get' or 'post')
+        :param trim_chars: how many characters should be trimmed off the beginning of the content of the response
+            before this is passed to the JSON parser
+        :param kwargs: any extra key arguments passed to the request builder (usually query parameters or data)
+        :return:
+        """
+        s = requests.session()
+        # Retries mechanism. Activated when one of statements >0 (best used for proxy)
+        if self.retries > 0 or self.backoff_factor > 0:
+            retry = Retry(total=self.retries, read=self.retries,
+                          connect=self.retries,
+                          backoff_factor=self.backoff_factor)
+        s.headers.update({'accept-language': self.hl})
+        if len(self.proxies) > 0:
+            self.cookies = self.GetGoogleCookie()
+            s.proxies.update({'https': self.proxies[self.proxy_index]})
+        if method == TrendReq.POST_METHOD:
+            response = s.post(url, timeout=self.timeout,
+                              cookies=self.cookies, **kwargs)  # DO NOT USE retries or backoff_factor here
+        else:
+            response = s.get(url, timeout=self.timeout, cookies=self.cookies,
+                             **kwargs)  # DO NOT USE retries or backoff_factor here
+        # check if the response contains json and throw an exception otherwise
+        # Google mostly sends 'application/json' in the Content-Type header,
+        # but occasionally it sends 'application/javascript
+        # and sometimes even 'text/javascript
+        if response.status_code == 200 and 'application/json' in \
+                response.headers['Content-Type'] or \
+                'application/javascript' in response.headers['Content-Type'] or \
+                'text/javascript' in response.headers['Content-Type']:
+            # trim initial characters
+            # some responses start with garbage characters, like ")]}',"
+            # these have to be cleaned before being passed to the json parser
+            content = response.text[trim_chars:]
+            # parse json
+            self.GetNewProxy()
+            return json.loads(content)
+        else:
+            # error
+>           raise exceptions.ResponseError(
+                'The request failed: Google returned a '
+                'response with code {0}.'.format(response.status_code),
+                response=response)
+E           pytrends.exceptions.ResponseError: The request failed: Google returned a response with code 404.
+pytrends/request.py:149: ResponseError
+=========================== short test summary info ============================
+FAILED pytrends/test_trendReq.py::TestTrendReq::test_top_charts - TypeError: ...
+FAILED pytrends/test_trendReq.py::TestTrendReq::test_trending_searches - pytr...
+2 failed, 8 passed in 11.14s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        for _ in range(ITERATION_COUNT):
+            f()
+>       assert len(gc.get_objects()) - old_objects < ITERATION_COUNT
+E       AssertionError: assert (102957 - 88957) < 1000
+E        +  where 102957 = len([<function no_cyclic_references.<locals>.inner at 0x7c782bd84c20>, functools.partial(<function _teardown_yield_fixture...ests/test_basic.py'>}, {'no_cyclic_references': <function no_cyclic_references.<locals>.inner at 0x7c782bd84c20>}, ...])
+E        +    where [<function no_cyclic_references.<locals>.inner at 0x7c782bd84c20>, functools.partial(<function _teardown_yield_fixture...ests/test_basic.py'>}, {'no_cyclic_references': <function no_cyclic_references.<locals>.inner at 0x7c782bd84c20>}, ...] = <built-in function get_objects>()
+E        +      where <built-in function get_objects> = gc.get_objects
+tests/test_basic.py:26: AssertionError
+________________________ test_basic_custom_scrub_fn_int ________________________
+no_cyclic_references = <function no_cyclic_references.<locals>.inner at 0x7c782bbc39c0>
+    def test_basic_custom_scrub_fn_int(no_cyclic_references):
+        def scrub_var(local_value, variable_name):
+            if variable_name == "to_scrub":
+                return True, PLACEHOLDER
+            return False, local_value
+        def f():
+            is_test_func = True  # noqa
+            @sensitive_variables("password", custom_scrub_fn=scrub_var)
+            def login_user(username, password):
+                is_inside_func = True  # noqa
+                to_scrub = "secret123"  # noqa
+                print("logging in " + username + password)
+            try:
+                login_user(None, "secret123")
+            except TypeError:
+                test_locals, wrapper_locals, locals = get_all_variables()
+            else:
+                assert False
+            # Assert that we got the right frames
+            assert test_locals["is_test_func"]
+            assert locals["is_inside_func"]
+            assert wrapper_locals["f"]
+            # Assert real functionality
+            assert locals["password"] == PLACEHOLDER
+            assert "secret123" not in list(locals.values())
+            assert locals["to_scrub"] == PLACEHOLDER
+>       no_cyclic_references(f)
+tests/test_basic.py:232: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+f = <function test_basic_custom_scrub_fn_int.<locals>.f at 0x7c782bbc3b00>
+    def inner(f):
+        old_objects = len(gc.get_objects())
+        for _ in range(ITERATION_COUNT):
+            f()
+>       assert len(gc.get_objects()) - old_objects < ITERATION_COUNT
+E       AssertionError: assert (118155 - 103155) < 1000
+E        +  where 118155 = len([<function no_cyclic_references.<locals>.inner at 0x7c782bbc39c0>, functools.partial(<function _teardown_yield_fixture...ests/test_basic.py'>}, {'no_cyclic_references': <function no_cyclic_references.<locals>.inner at 0x7c782bbc39c0>}, ...])
+E        +    where [<function no_cyclic_references.<locals>.inner at 0x7c782bbc39c0>, functools.partial(<function _teardown_yield_fixture...ests/test_basic.py'>}, {'no_cyclic_references': <function no_cyclic_references.<locals>.inner at 0x7c782bbc39c0>}, ...] = <built-in function get_objects>()
+E        +      where <built-in function get_objects> = gc.get_objects
+tests/test_basic.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_basic.py::test_basic - AssertionError: assert (43089 - 2908...
+FAILED tests/test_basic.py::test_basic_no_arguments - AssertionError: assert ...
+FAILED tests/test_basic.py::test_basic_depth_2 - AssertionError: assert (7450...
+FAILED tests/test_basic.py::test_basic_custom_scrub_fn_reference - AssertionE...
+FAILED tests/test_basic.py::test_basic_custom_scrub_fn_reference_without_names
+FAILED tests/test_basic.py::test_basic_custom_scrub_fn_int - AssertionError: ...
+6 failed in 0.90s
+===RUNNER===pytest
+===DONE===

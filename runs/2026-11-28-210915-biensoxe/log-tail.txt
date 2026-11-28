@@ -1,0 +1,25 @@
+no tests ran in 0.17s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: biensoxe.django (unittest.loader._FailedTest.biensoxe.django)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: biensoxe.django
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/biensoxe-0.8.5/biensoxe/django/__init__.py", line 1, in <module>
+    from .fields import VietnamVehiclePlateField  # NOQA
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/biensoxe-0.8.5/biensoxe/django/fields.py", line 5, in <module>
+    from django.db.models import Expression
+ModuleNotFoundError: No module named 'django'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

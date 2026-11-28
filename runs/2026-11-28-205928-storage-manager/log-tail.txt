@@ -1,0 +1,60 @@
+    from collections import Iterable
+E   ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+______________________ ERROR collecting tests/test_e2e.py ______________________
+ImportError while importing test module '/work/src/storage-manager-0.4.0/tests/test_e2e.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e2e.py:35: in <module>
+    from commands import drive_command
+commands/drive_command.py:35: in <module>
+    from tabulate import tabulate
+/tmp/.local/lib/python3.13/site-packages/tabulate.py:16: in <module>
+    from collections import Iterable
+E   ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+_________________ ERROR collecting tests/test_stats_command.py _________________
+ImportError while importing test module '/work/src/storage-manager-0.4.0/tests/test_stats_command.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_stats_command.py:35: in <module>
+    from commands import stats_command
+commands/stats_command.py:34: in <module>
+    from tabulate import tabulate
+/tmp/.local/lib/python3.13/site-packages/tabulate.py:16: in <module>
+    from collections import Iterable
+E   ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+________________ ERROR collecting tests/test_storage_command.py ________________
+ImportError while importing test module '/work/src/storage-manager-0.4.0/tests/test_storage_command.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_storage_command.py:37: in <module>
+    from commands import drive_command, storage_command, config_command
+commands/drive_command.py:35: in <module>
+    from tabulate import tabulate
+/tmp/.local/lib/python3.13/site-packages/tabulate.py:16: in <module>
+    from collections import Iterable
+E   ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/tqdm/std.py:457: 50 warnings
+  /tmp/.local/lib/python3.13/site-packages/tqdm/std.py:457: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    if rate and total else datetime.utcfromtimestamp(0)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_app_config.py::TestAppConfigSuccess - FileNotFoundError: [Er...
+ERROR tests/test_config_command.py
+ERROR tests/test_drive_command.py
+ERROR tests/test_e2e.py
+ERROR tests/test_stats_command.py
+ERROR tests/test_storage_command.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+50 warnings, 6 errors in 3.97s
+===RUNNER===pytest
+===DONE===

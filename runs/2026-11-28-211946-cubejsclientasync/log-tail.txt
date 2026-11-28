@@ -1,0 +1,34 @@
+no tests ran in 0.12s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: cubejsclientasync (unittest.loader._FailedTest.cubejsclientasync)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: cubejsclientasync
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/cubejsclientasync-0.1.0/cubejsclientasync/__init__.py", line 5, in <module>
+    from .client import *
+  File "/work/src/cubejsclientasync-0.1.0/cubejsclientasync/client.py", line 7, in <module>
+    import httpx
+  File "/tmp/.local/lib/python3.13/site-packages/httpx/__init__.py", line 2, in <module>
+    from ._api import delete, get, head, options, patch, post, put, request, stream
+  File "/tmp/.local/lib/python3.13/site-packages/httpx/_api.py", line 4, in <module>
+    from ._client import Client
+  File "/tmp/.local/lib/python3.13/site-packages/httpx/_client.py", line 9, in <module>
+    from ._auth import Auth, BasicAuth, FunctionAuth
+  File "/tmp/.local/lib/python3.13/site-packages/httpx/_auth.py", line 10, in <module>
+    from ._models import Request, Response
+  File "/tmp/.local/lib/python3.13/site-packages/httpx/_models.py", line 1, in <module>
+    import cgi
+ModuleNotFoundError: No module named 'cgi'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

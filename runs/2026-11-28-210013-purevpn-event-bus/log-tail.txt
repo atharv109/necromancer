@@ -1,0 +1,22 @@
+no tests ran in 0.14s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: purevpn_event_bus (unittest.loader._FailedTest.purevpn_event_bus)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: purevpn_event_bus
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/purevpn_event_bus-0.0.3/purevpn_event_bus/__init__.py", line 1, in <module>
+    from src.event import Event
+ModuleNotFoundError: No module named 'src'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

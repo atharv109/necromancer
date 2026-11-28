@@ -1,0 +1,60 @@
+E       AttributeError: 'FakeFilesystem' object has no attribute 'CreateFile'. Did you mean: 'create_file'?
+chandl/tests/model/test_file.py:123: AttributeError
+___________________________ TestFile.test_save_to_ok ___________________________
+self = <chandl.tests.model.test_file.TestFile testMethod=test_save_to_ok>
+    def test_save_to_ok(self):
+        # noinspection PyUnusedLocal
+        @all_requests
+        def response_content(url, request):
+            with _REAL_OPEN(os.path.join(
+                    self._RESOURCES_DIR,
+                    TestPost.POST.file.filename), 'rb') as f:
+                return response(content=f.read(), stream=True)
+        with HTTMock(response_content):
+>           self.fs.CreateDirectory(self._RESOURCES_DIR)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'FakeFilesystem' object has no attribute 'CreateDirectory'
+chandl/tests/model/test_file.py:157: AttributeError
+____________________ TestFile.test_save_to_verify_mismatch _____________________
+self = <chandl.tests.model.test_file.TestFile testMethod=test_save_to_verify_mismatch>
+    def test_save_to_verify_mismatch(self):
+        # noinspection PyUnusedLocal
+        @all_requests
+        def response_content(url, request):
+            return response(content='corrupt content', stream=True)
+        with HTTMock(response_content), self.assertRaises(IOError):
+>           self.fs.CreateDirectory(self._RESOURCES_DIR)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'FakeFilesystem' object has no attribute 'CreateDirectory'
+chandl/tests/model/test_file.py:144: AttributeError
+________________________ TestMd5File.test_valid_hashes _________________________
+self = <chandl.tests.test_util.TestMd5File testMethod=test_valid_hashes>
+    def test_valid_hashes(self):
+>       for filename in os.listdir(self._TESTS_DIRECTORY):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/chandl-0.3.0/chandl/tests/md5_tests'
+chandl/tests/test_util.py:129: FileNotFoundError
+=============================== warnings summary ===============================
+chandl/tests/model/test_file.py: 1 warning
+chandl/tests/model/test_post.py: 1 warning
+chandl/tests/model/test_thread.py: 8 warnings
+  /work/src/chandl-0.3.0/chandl/model/post.py:55: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    datetime.utcfromtimestamp(
+chandl/tests/model/test_file.py::TestPost::test_str
+chandl/tests/model/test_post.py::TestPost::test_str
+  /work/src/chandl-0.3.0/chandl/tests/model/test_post.py:126: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    str(datetime.datetime.utcfromtimestamp(
+chandl/tests/model/test_file.py::TestPost::test_timestamp
+chandl/tests/model/test_post.py::TestPost::test_timestamp
+  /work/src/chandl-0.3.0/chandl/tests/model/test_post.py:95: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    datetime.datetime.utcfromtimestamp(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED chandl/tests/model/test_file.py::TestFile::test_save_to_exists - FileN...
+FAILED chandl/tests/model/test_file.py::TestFile::test_save_to_exists_md5_mismatch
+FAILED chandl/tests/model/test_file.py::TestFile::test_save_to_ok - Attribute...
+FAILED chandl/tests/model/test_file.py::TestFile::test_save_to_verify_mismatch
+FAILED chandl/tests/test_util.py::TestMd5File::test_valid_hashes - FileNotFou...
+5 failed, 79 passed, 1 skipped, 14 warnings in 2.01s
+===RUNNER===pytest
+===DONE===

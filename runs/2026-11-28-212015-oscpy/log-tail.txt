@@ -1,0 +1,60 @@
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/repo/oscpy/server.py", line 338, in _run_listener
+      self._listen()
+      ~~~~~~~~~~~~^^
+    File "/work/src/repo/oscpy/server.py", line 382, in _listen
+      data, sender = sender_socket.recvfrom(65535)
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  OSError: [Errno 9] Bad file descriptor
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+tests/test_server.py::test_stop_all
+  /usr/local/lib/python3.13/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-15 (_run_listener)
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/repo/oscpy/server.py", line 338, in _run_listener
+      self._listen()
+      ~~~~~~~~~~~~^^
+    File "/work/src/repo/oscpy/server.py", line 382, in _listen
+      data, sender = sender_socket.recvfrom(65535)
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  OSError: [Errno 9] Bad file descriptor
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+tests/test_server.py::test_intercept_errors
+  /usr/local/lib/python3.13/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-19 (_run_listener)
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/repo/oscpy/server.py", line 338, in _run_listener
+      self._listen()
+      ~~~~~~~~~~~~^^
+    File "/work/src/repo/oscpy/server.py", line 407, in _listen
+      _execute_callbacks(callbacks_list)
+      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+    File "/work/src/repo/oscpy/server.py", line 361, in _execute_callbacks
+      cb(*values)
+      ~~^^^^^^^^^
+    File "/work/src/repo/tests/test_server.py", line 116, in broken_callback
+      raise ValueError("some bad value")
+  ValueError: some bad value
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_server.py::test_intercept_errors - assert False
+1 failed, 82 passed, 4 warnings in 27.96s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+                                    "bad character in group name %s at position %d" %
+                                    (repr(condname) if source.istext else ascii(condname),
+                                     source.tell() - len(condname) - 1),
+                                    DeprecationWarning, stacklevel=nested + 6
+                                )
+                        state.checklookbehindgroup(condgroup, source)
+                        item_yes = _parse(source, state, verbose, nested + 1)
+                        if source.match("|"):
+                            item_no = _parse(source, state, verbose, nested + 1)
+                            if source.next == "|":
+                                raise source.error("conditional backref with more than two branches")
+                        else:
+                            item_no = None
+                        if not source.match(")"):
+                            raise source.error("missing ), unterminated subpattern",
+                                               source.tell() - start)
+                        subpatternappend((GROUPREF_EXISTS, (condgroup, item_yes, item_no)))
+                        continue
+                    elif char == ">":
+                        # non-capturing, atomic group
+                        capture = False
+                        atomic = True
+                    elif char in FLAGS or char == "-":
+                        # flags
+                        flags = _parse_flags(source, state, char)
+                        if flags is None:  # global flags
+                            if not first or subpattern:
+>                               raise source.error('global flags not at the start '
+                                                   'of the expression',
+                                                   source.tell() - start)
+E                               re.PatternError: global flags not at the start of the expression at position 5
+/usr/local/lib/python3.13/re/_parser.py:841: PatternError
+=============================== warnings summary ===============================
+pysqlformatter/src/tokenizer.py:51
+  /work/src/pysqlformatter-0.0.7/pysqlformatter/src/tokenizer.py:51: SyntaxWarning: invalid escape sequence '\s'
+    queryRegexSingleQuotes = '{queryVariableNames}\s*=\s*\'(.*?)\''.format(queryVariableNames=queryVariableNames)
+pysqlformatter/src/tokenizer.py:52
+  /work/src/pysqlformatter-0.0.7/pysqlformatter/src/tokenizer.py:52: SyntaxWarning: invalid escape sequence '\s'
+    queryRegexDoubleQuotes = '{queryVariableNames}\s*=\s*"(.*?)"'.format(queryVariableNames=queryVariableNames)
+pysqlformatter/src/tokenizer.py:53
+  /work/src/pysqlformatter-0.0.7/pysqlformatter/src/tokenizer.py:53: SyntaxWarning: invalid escape sequence '\s'
+    queryRegexTipleSingleQuotes = '{queryVariableNames}\s*=\s*\'\'\'(.*?)\'\'\''.format(
+pysqlformatter/src/tokenizer.py:55
+  /work/src/pysqlformatter-0.0.7/pysqlformatter/src/tokenizer.py:55: SyntaxWarning: invalid escape sequence '\s'
+    queryRegexTripleDoubleQuotes = '{queryVariableNames}\s*=\s*"""(.*?)"""'.format(
+pysqlformatter/src/tokenizer.py:77
+  /work/src/pysqlformatter-0.0.7/pysqlformatter/src/tokenizer.py:77: SyntaxWarning: invalid escape sequence '\.'
+    sparkSqlRegex = 'spark\.sql\((.*?)\)'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED pysqlformatter/tests/pysqlformatter_test.py::Test::test_script_with_complex_query_as_variable1
+FAILED pysqlformatter/tests/pysqlformatter_test.py::Test::test_script_with_complex_query_as_variable_currLineIndent_greater_than_prevLineIndent
+FAILED pysqlformatter/tests/pysqlformatter_test.py::Test::test_script_with_complex_query_as_variable_currLineIndent_less_than_prevLineIndent
+FAILED pysqlformatter/tests/pysqlformatter_test.py::Test::test_script_with_query_starting_with_comment
+FAILED pysqlformatter/tests/pysqlformatter_test.py::Test::test_script_with_simple_query_as_argument
+FAILED pysqlformatter/tests/pysqlformatter_test.py::Test::test_script_with_simple_query_as_variable
+FAILED pysqlformatter/tests/pysqlformatter_test.py::Test::test_script_with_single_line_query
+7 failed, 5 warnings in 2.55s
+===RUNNER===pytest
+===DONE===

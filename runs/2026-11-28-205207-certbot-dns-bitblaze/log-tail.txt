@@ -1,0 +1,60 @@
+tests/certbot_dns_nextlayer_test.py:38
+  /work/src/certbot-dns-bitblaze-1.0.0/tests/certbot_dns_nextlayer_test.py:38: DeprecationWarning: BaseLexiconClientTest attribute in certbot.plugins.dns_test_common_lexicon module is deprecated and will be removed soon.
+    unittest.TestCase, dns_test_common_lexicon.BaseLexiconClientTest
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+  /work/src/certbot-dns-bitblaze-1.0.0/certbot_dns_bitblaze/dns_bitblaze.py:10: DeprecationWarning: Package lexicon.providers is deprecated and will be removed in Lexicon 4>=.
+  Providers implementations are private, and are not meant to be used directly. Please use lexicon.client.Client instead.
+  Base provider interface is migrated to lexicon.interfaces.provider. Please use it instead to implement a new provider.
+    from lexicon.providers import powerdns
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+  /work/src/certbot-dns-bitblaze-1.0.0/certbot_dns_bitblaze/dns_bitblaze.py:75: DeprecationWarning: LexiconClient attribute in certbot.plugins.dns_common_lexicon module is deprecated and will be removed soon.
+    class _BBDNSLexiconClient(dns_common_lexicon.LexiconClient):
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_perform
+  /usr/local/lib/python3.13/inspect.py:1031: DeprecationWarning: Module lexicon.cli is deprecated and will be removed in Lexicon 4>=
+    if ismodule(module) and hasattr(module, '__file__'):
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_perform
+  /usr/local/lib/python3.13/inspect.py:1032: DeprecationWarning: Module lexicon.cli is deprecated and will be removed in Lexicon 4>=
+    f = module.__file__
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+  /usr/local/lib/python3.13/inspect.py:933: DeprecationWarning: Module lexicon.cli is deprecated and will be removed in Lexicon 4>=
+    if getattr(object, '__file__', None):
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+  /usr/local/lib/python3.13/inspect.py:934: DeprecationWarning: Module lexicon.cli is deprecated and will be removed in Lexicon 4>=
+    return object.__file__
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_perform
+  /usr/local/lib/python3.13/inspect.py:1031: DeprecationWarning: Module lexicon.parser is deprecated and will be removed in Lexicon 4>=
+    if ismodule(module) and hasattr(module, '__file__'):
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_perform
+  /usr/local/lib/python3.13/inspect.py:1032: DeprecationWarning: Module lexicon.parser is deprecated and will be removed in Lexicon 4>=
+    f = module.__file__
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+  /usr/local/lib/python3.13/inspect.py:933: DeprecationWarning: Module lexicon.parser is deprecated and will be removed in Lexicon 4>=
+    if getattr(object, '__file__', None):
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+  /usr/local/lib/python3.13/inspect.py:934: DeprecationWarning: Module lexicon.parser is deprecated and will be removed in Lexicon 4>=
+    return object.__file__
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_perform
+  /usr/local/lib/python3.13/inspect.py:1031: DeprecationWarning: Module lexicon.discovery is deprecated and will be removed in Lexicon 4>=
+    if ismodule(module) and hasattr(module, '__file__'):
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_perform
+  /usr/local/lib/python3.13/inspect.py:1032: DeprecationWarning: Module lexicon.discovery is deprecated and will be removed in Lexicon 4>=
+    f = module.__file__
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+  /usr/local/lib/python3.13/inspect.py:933: DeprecationWarning: Module lexicon.discovery is deprecated and will be removed in Lexicon 4>=
+    if getattr(object, '__file__', None):
+tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+  /usr/local/lib/python3.13/inspect.py:934: DeprecationWarning: Module lexicon.discovery is deprecated and will be removed in Lexicon 4>=
+    return object.__file__
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_cleanup
+FAILED tests/certbot_dns_nextlayer_test.py::AuthenticatorTest::test_perform
+2 failed, 16 passed, 22 warnings in 1.40s
+===RUNNER===pytest
+===DONE===

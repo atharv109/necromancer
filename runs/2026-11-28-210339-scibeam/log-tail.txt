@@ -1,0 +1,60 @@
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+scibeam/__init__.py:33: in <module>
+    from .core.tofframe import (
+scibeam/core/tofframe.py:27: in <module>
+    from . import tofseries
+scibeam/core/tofseries.py:91: in <module>
+    class TOFSeries(pandas.Series):
+scibeam/core/tofseries.py:92: in TOFSeries
+    pandas.set_option('precision', 9)
+/tmp/.local/lib/python3.13/site-packages/pandas/_config/config.py:301: in set_option
+    _set_option_impl(*args)
+/tmp/.local/lib/python3.13/site-packages/pandas/_config/config.py:213: in _set_option_impl
+    key = _get_single_key(k, warn=warn, extra_stacklevel=extra_stacklevel)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/_config/config.py:135: in _get_single_key
+    raise OptionError("Pattern matched multiple keys")
+E   pandas.errors.OptionError: Pattern matched multiple keys
+=============================== warnings summary ===============================
+scibeam/core/base.py:71
+  /work/src/scibeam-0.1.1/scibeam/core/base.py:71: SyntaxWarning: invalid escape sequence '\d'
+    subfolder_regex = '.*(\d+\.?\d+).*'
+scibeam/core/base.py:72
+  /work/src/scibeam-0.1.1/scibeam/core/base.py:72: SyntaxWarning: invalid escape sequence '\d'
+    file_regex = '.*_(\d+\.?\d+).*' + data_file_extenstion + '$'
+scibeam/core/plot.py:56
+  /work/src/scibeam-0.1.1/scibeam/core/plot.py:56: SyntaxWarning: invalid escape sequence '\s'
+    fit_params = {'a': popt[0], 'x0': popt[1], '$\sigma$': popt[2]}
+scibeam/core/plot.py:78
+  /work/src/scibeam-0.1.1/scibeam/core/plot.py:78: SyntaxWarning: invalid escape sequence '\s'
+    fit_params = {'a': popt[0], 'x0': popt[1], '$\sigma$': popt[2]}
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR scibeam/tests/test_base.py - pandas.errors.OptionError: Pattern matched...
+ERROR scibeam/tests/test_common.py - pandas.errors.OptionError: Pattern match...
+ERROR scibeam/tests/test_formatter.py - pandas.errors.OptionError: Pattern ma...
+ERROR scibeam/tests/test_imports.py - pandas.errors.OptionError: Pattern matc...
+ERROR scibeam/tests/test_regexp.py - pandas.errors.OptionError: Pattern match...
+ERROR scibeam/tests/test_tofseries.py - pandas.errors.OptionError: Pattern ma...
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 warnings, 6 errors in 5.44s
+===RUNNER===pytest
+===DONE===

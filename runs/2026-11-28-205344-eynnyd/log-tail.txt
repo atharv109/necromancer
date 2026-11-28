@@ -1,0 +1,60 @@
+    def from_cookie(cookie):
+        header = "{n}={v}".format(n=str(cookie.name), v=str(cookie.value))
+>       header += cookie.expires.map(CookieHeaderConverter._format_expires).get_or_default("")
+                  ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Nothing' object has no attribute 'map'
+eynnyd/internal/utils/cookies/header_converter.py:30: AttributeError
+=============================== warnings summary ===============================
+tests/utils/cookies/test_header_converter.py::TestHeaderConverter::test_expires_cookie
+tests/utils/cookies/test_response_cookie_builder.py::TestResponseCookieBuilder::test_cookie_with_expires
+tests/utils/cookies/test_response_cookie_builder.py::TestResponseCookieBuilder::test_cookie_with_expires_raises_on_bad_date
+  /tmp/.local/lib/python3.13/site-packages/arrow/parser.py:242: DeprecationWarning: 'maxsplit' is passed as positional argument
+    time_parts = re.split(r"[\+\-Z]", time_string, 1, re.IGNORECASE)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/plan_execution/test_execution_plan.py::TestExecutionPlanBuilder::test_adding_path_parameters
+FAILED tests/plan_execution/test_execution_plan.py::TestExecutionPlanBuilder::test_adding_request_interceptors
+FAILED tests/plan_execution/test_execution_plan.py::TestExecutionPlanBuilder::test_adding_response_interceptors
+FAILED tests/plan_execution/test_execution_plan.py::TestExecutionPlanBuilder::test_plan_raises_without_handler
+FAILED tests/plan_execution/test_execution_plan.py::TestExecutionPlanBuilder::test_simplest_plan
+FAILED tests/plan_execution/test_execution_plan_builder.py::TestExecutionPlanBuilder::test_build_without_handler_raises
+FAILED tests/plan_execution/test_execution_plan_builder.py::TestExecutionPlanBuilder::test_builder_builds_correct_plan
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_base_handler_404s_by_method
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_base_handler_selection_by_method
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_base_level_handler
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_pattern_pathed_handler
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_pattern_pathed_handler_multiple
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_pattern_pathed_handler_nested
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_pattern_pathed_handler_selection_by_method
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_pattern_pathed_handler_selection_follows_direct_match
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_simple_pathed_handler
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_simple_pathed_handler_404s_by_method
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_simple_pathed_handler_404s_by_path
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_simple_pathed_handler_selection
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappHandlers::test_simple_pathed_handler_selection_by_method
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappInterceptors::test_request_interceptors_called_in_order
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappInterceptors::test_request_interceptors_not_called_when_not_around_path
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappInterceptors::test_response_interceptors_called_in_order
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappInterceptors::test_response_interceptors_not_called_when_not_around_path
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappErrorHandlers::test_error_handle_from_handler_called
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappErrorHandlers::test_error_handler_from_request_interceptor
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappErrorHandlers::test_error_handler_from_response_interceptor
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappErrorHandlers::test_generic_error_handler_fallthrough_called
+FAILED tests/test_eynnyd_webapp.py::TestEynnydWebappErrorHandlers::test_not_found_exception_handler
+FAILED tests/utils/cookies/test_header_converter.py::TestHeaderConverter::test_domain_cookie
+FAILED tests/utils/cookies/test_header_converter.py::TestHeaderConverter::test_expires_cookie
+FAILED tests/utils/cookies/test_header_converter.py::TestHeaderConverter::test_from_basic_cookie
+FAILED tests/utils/cookies/test_header_converter.py::TestHeaderConverter::test_max_age_cookie
+FAILED tests/utils/cookies/test_header_converter.py::TestHeaderConverter::test_non_httponly_cookie
+FAILED tests/utils/cookies/test_header_converter.py::TestHeaderConverter::test_non_secure_cookie
+FAILED tests/utils/cookies/test_header_converter.py::TestHeaderConverter::test_path_cookie
+FAILED tests/utils/cookies/test_response_cookie_builder.py::TestResponseCookieBuilder::test_cookie_with_expires
+FAILED tests/utils/cookies/test_response_cookie_builder.py::TestResponseCookieBuilder::test_cookie_with_expires_in_days
+FAILED tests/utils/cookies/test_response_cookie_builder.py::TestResponseCookieBuilder::test_default_cookie
+FAILED tests/utils/cookies/test_response_cookie_builder.py::TestResponseCookieBuilder::test_set_domain
+FAILED tests/utils/cookies/test_response_cookie_builder.py::TestResponseCookieBuilder::test_set_max_age
+FAILED tests/utils/cookies/test_response_cookie_builder.py::TestResponseCookieBuilder::test_set_path
+FAILED tests/wsgi/test_wsgi_response_adapter.py::TestWSGIResponseAdapter::test_adapt
+43 failed, 213 passed, 3 warnings in 13.21s
+===RUNNER===pytest
+===DONE===

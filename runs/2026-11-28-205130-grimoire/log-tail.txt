@@ -1,0 +1,42 @@
+.F......................F........                                        [100%]
+=================================== FAILURES ===================================
+________________________ TestFeature.test_FeatureTable _________________________
+self = <grimoire.test.test_feature.TestFeature testMethod=test_FeatureTable>
+    def test_FeatureTable(self):
+    	ft = FeatureTable(dna=self.dna)
+    	ft.add_feature(Feature(self.dna, 3631, 5899, '+', 'gene', id='AT1G01010'))
+    	ft.add_feature(Feature(self.dna, 3631, 5899, '+', 'mRNA', id='AT1G01010.1', pid='AT1G01010'))
+    	ft.add_feature(Feature(self.dna, 3631, 3913, '+', 'exon', pid='AT1G01010.1'))
+    	ft.add_feature(Feature(self.dna, 3996, 4276, '+', 'exon', pid='AT1G01010.1'))
+    	ft.add_feature(Feature(self.dna, 4486, 4605, '+', 'exon', pid='AT1G01010.1'))
+    	ft.add_feature(Feature(self.dna, 4706, 5095, '+', 'exon', pid='AT1G01010.1'))
+    	ft.add_feature(Feature(self.dna, 5174, 5326, '+', 'exon', pid='AT1G01010.1'))
+    	ft.add_feature(Feature(self.dna, 5439, 5899, '+', 'exon', pid='AT1G01010.1'))
+    	g = ft.build_genes()
+    	self.assertEqual(len(g), 1)
+    	self.assertIsInstance(g[0], Gene)
+    	ft2 = FeatureTable(dna=self.dna)
+    	ft2.add_feature(Feature(self.dna, 3631, 4276, '+', 'gene', id='AT1G01010'))
+    	ft2.add_feature(Feature(self.dna, 3631, 4276, '+', 'mRNA', id='AT1G01010.1', pid='AT1G01010'))
+    	ft2.add_feature(Feature(self.dna, 3631, 3913, '+', 'exon', pid='AT1G01010.1'))
+    	ft2.add_feature(Feature(self.dna, 3996, 4276, '+', 'exon', pid='AT1G01010.1'))
+>   	(same, diff, mat) = ft.nt_compare(ft2)
+                         ^^^^^^^^^^^^^
+E    AttributeError: 'FeatureTable' object has no attribute 'nt_compare'
+grimoire/test/test_feature.py:78: AttributeError
+_________________________ Test_Programs.test_tutorial __________________________
+self = <grimoire.test.test_programs.Test_Programs testMethod=test_tutorial>
+    def test_tutorial(self):
+>   	assert(os.system('calfo --fasta data/ce270.fa.gz --gff data/ce270.gff3.gz --title ce270gff --html /tmp/ce270gff3.html') == 0)
+E    AssertionError: assert 32512 == 0
+E     +  where 32512 = <built-in function system>('calfo --fasta data/ce270.fa.gz --gff data/ce270.gff3.gz --title ce270gff --html /tmp/ce270gff3.html')
+E     +    where <built-in function system> = os.system
+grimoire/test/test_programs.py:11: AssertionError
+----------------------------- Captured stderr call -----------------------------
+sh: 1: calfo: not found
+=========================== short test summary info ============================
+FAILED grimoire/test/test_feature.py::TestFeature::test_FeatureTable - Attrib...
+FAILED grimoire/test/test_programs.py::Test_Programs::test_tutorial - Asserti...
+2 failed, 31 passed in 8.49s
+===RUNNER===pytest
+===DONE===

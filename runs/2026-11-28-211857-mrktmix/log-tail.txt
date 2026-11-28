@@ -1,0 +1,60 @@
+E   _slsqplib.error: All inputs to slsqp must be of type numpy.float64, except "indices" which must be of numpy.int32.
+____________________________ test_apply_coef_node_ _____________________________
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexes/base.py:3816: in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/index.pyx:172: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:180: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:671: in pandas._libs.index.StringObjectEngine._check_type
+    ???
+E   KeyError: 0
+The above exception was the direct cause of the following exception:
+tests/test_mrktmix_transformation.py:443: in test_apply_coef_node_
+    pd.testing.assert_frame_equal(dp.apply_coef_node_(df_2, coef_input, node_input, node_input[0], 0), output)
+                                                                                    ^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/series.py:1102: in __getitem__
+    return self._get_value(key)
+           ^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/series.py:1189: in _get_value
+    loc = self.index.get_loc(label)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexes/multi.py:3696: in get_loc
+    loc = self._get_level_indexer(key, level=0)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexes/multi.py:4103: in _get_level_indexer
+    idx = self._get_loc_single_level_index(level_index, key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexes/multi.py:3631: in _get_loc_single_level_index
+    return level_index.get_loc(key)  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexes/base.py:3823: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 0
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/mrktmix/dataprep/transform.py:5
+  /tmp/.local/lib/python3.13/site-packages/mrktmix/dataprep/transform.py:5: DeprecationWarning: Please import `shift` from the `scipy.ndimage` namespace; the `scipy.ndimage.interpolation` namespace is deprecated and will be removed in SciPy 2.0.0.
+    from scipy.ndimage.interpolation import shift
+tests/test_mrktmix_main.py::test_apply_coef
+tests/test_mrktmix_main.py::test_apply_coef
+  /tmp/.local/lib/python3.13/site-packages/mrktmix/transformation.py:273: Pandas4Warning: Setting a new column on a DataFrame with a MultiIndex using a key that is not a full-length tuple is deprecated and will raise in a future version. DataFrame.assign cannot take a tuple key; use df[('_Adjustment_Factor_', '', '', '')] = ... instead.
+    (df_apl.assign(_Adjustment_Factor_=lambda x: x.sum(axis=1) * -1)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_mrktmix_dataprep.py::test_segregate_panel - TypeError: sum(...
+FAILED tests/test_mrktmix_main.py::test_parse_variable - AssertionError: Seri...
+FAILED tests/test_mrktmix_main.py::test_aggregate_rows - AssertionError: Attr...
+FAILED tests/test_mrktmix_main.py::test_create_mdldata - AttributeError: 'Dat...
+FAILED tests/test_mrktmix_main.py::test_create_base_dataframe - ValueError: T...
+FAILED tests/test_mrktmix_main.py::test_apply_apl - AssertionError: DataFrame...
+FAILED tests/test_mrktmix_main.py::test_collapse_date - TypeError: sum() got ...
+FAILED tests/test_mrktmix_main.py::test_aggregate_data - TypeError: sum() got...
+FAILED tests/test_mrktmix_main.py::test_segregate_data - TypeError: sum() got...
+FAILED tests/test_mrktmix_main.py::test_apply_coef - AssertionError: DataFram...
+FAILED tests/test_mrktmix_main.py::test_optimize - assert np.float64(32679.17...
+FAILED tests/test_mrktmix_optimize.py::test_optmization - _slsqplib.error: Al...
+FAILED tests/test_mrktmix_transformation.py::test_apply_coef_node_ - KeyError: 0
+13 failed, 14 passed, 3 warnings in 4.38s
+===RUNNER===pytest
+===DONE===

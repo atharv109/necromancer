@@ -1,0 +1,60 @@
+[a]     "path": ".",
+[a]     "rm": true,
+[a]     "squash": false,
+[a]     "tag": "repo:33cb9338a826"
+[a] }
+[a] repo:33cb9338a826 Build succeeded
+[a] Prune dangling images failed: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+------------------------------ Captured log call -------------------------------
+INFO     prefab:graph.py:147 
+Resolving build targets
+INFO     prefab:factory.py:83 [c] target_salt sha256:2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6
+INFO     prefab:factory.py:89 [c] file_digest Dockerfile.c sha256:b950e09c8eb62c81aa487fdf724ceda05bd80fba1630df56aeb7b1a9cbe5b69a
+INFO     prefab:factory.py:98 [c] target_digest sha256:d143c5f00e596d9e7b7969dccc250066da3f8b59fe8f1c2d9dfb8ab112fcb394
+INFO     prefab:graph.py:20 [c] target_image repo:d143c5f00e59
+INFO     prefab:factory.py:83 [b] target_salt sha256:3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+INFO     prefab:factory.py:89 [b] file_digest Dockerfile.b sha256:bd1dc2fae95dfa61911c1ed6efa31afdcb210f7a98eb5b11360a078575af094c
+INFO     prefab:factory.py:93 [b] depends_on c sha256:d143c5f00e596d9e7b7969dccc250066da3f8b59fe8f1c2d9dfb8ab112fcb394
+INFO     prefab:factory.py:98 [b] target_digest sha256:a413f339464a24f0b43c236642b292518385b6705d041b3358e70c69decc8997
+INFO     prefab:graph.py:20 [b] target_image repo:a413f339464a
+INFO     prefab:factory.py:83 [a] target_salt sha256:ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+INFO     prefab:factory.py:89 [a] file_digest Dockerfile.a sha256:144ac08662671c9e44939adbcceaf53df55582ab64b31c0236dafbcd696707d7
+INFO     prefab:factory.py:93 [a] depends_on b sha256:a413f339464a24f0b43c236642b292518385b6705d041b3358e70c69decc8997
+INFO     prefab:factory.py:98 [a] target_digest sha256:33cb9338a8262c3d02a519bd4a9a017dc9f9165b038ab4ffaa54a89f36e50a39
+INFO     prefab:graph.py:20 [a] target_image repo:33cb9338a826
+INFO     prefab:graph.py:147 
+Resolving build targets
+INFO     prefab:graph.py:137 
+Building [a] target with dependencies: [b], [c]
+INFO     prefab:graph.py:72 [a] repo:33cb9338a826 Image not loaded
+INFO     prefab:graph.py:55 [a] repo:33cb9338a826 Trying pull...
+INFO     prefab:graph.py:63 [a] repo:33cb9338a826 ImageNotFoundError: 
+INFO     prefab:graph.py:64 [a] repo:33cb9338a826 ImageNotFoundError in allowed_pull_errors, continuing...
+INFO     prefab:graph.py:72 [b] repo:a413f339464a Image not loaded
+INFO     prefab:graph.py:55 [b] repo:a413f339464a Trying pull...
+INFO     prefab:graph.py:77 [b] repo:a413f339464a Image validated
+INFO     prefab:graph.py:110 [a] repo:33cb9338a826 Trying build...
+INFO     prefab:graph.py:102 [a] repo:33cb9338a826 build_options {
+INFO     prefab:graph.py:107 [a]     "buildargs": {
+INFO     prefab:graph.py:107 [a]         "PREFAB_B": "repo:a413f339464a"
+INFO     prefab:graph.py:107 [a]     },
+INFO     prefab:graph.py:107 [a]     "dockerfile": "Dockerfile.a",
+INFO     prefab:graph.py:107 [a]     "forcerm": true,
+INFO     prefab:graph.py:107 [a]     "labels": {
+INFO     prefab:graph.py:107 [a]         "prefab.digest": "sha256:33cb9338a8262c3d02a519bd4a9a017dc9f9165b038ab4ffaa54a89f36e50a39",
+INFO     prefab:graph.py:107 [a]         "prefab.target": "a"
+INFO     prefab:graph.py:107 [a]     },
+INFO     prefab:graph.py:107 [a]     "path": ".",
+INFO     prefab:graph.py:107 [a]     "rm": true,
+INFO     prefab:graph.py:107 [a]     "squash": false,
+INFO     prefab:graph.py:107 [a]     "tag": "repo:33cb9338a826"
+INFO     prefab:graph.py:107 [a] }
+INFO     prefab:docker.py:141 [a] repo:33cb9338a826 Build succeeded
+WARNING  prefab:docker.py:166 [a] Prune dangling images failed: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+=========================== short test summary info ============================
+FAILED tests/test_image_graph.py::test_build_on_validation_error - assert ['r...
+FAILED tests/test_image_graph.py::test_build_on_allowed_pull_error - assert [...
+FAILED tests/test_image_graph.py::test_target_b_image_pull_stops_graph_traversal
+3 failed, 19 passed, 3 skipped in 2.78s
+===RUNNER===pytest
+===DONE===

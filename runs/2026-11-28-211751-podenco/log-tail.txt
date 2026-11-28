@@ -1,0 +1,17 @@
+........F..                                                              [100%]
+=================================== FAILURES ===================================
+___________________ Testpodenco.test_command_line_interface ____________________
+self = <tests.test_podenco.Testpodenco testMethod=test_command_line_interface>
+    def test_command_line_interface(self):
+        """Test the CLI."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_podenco.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_podenco.py::Testpodenco::test_command_line_interface - asse...
+1 failed, 10 passed in 2.16s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,22 @@
+..F.......                                                               [100%]
+=================================== FAILURES ===================================
+__________________________ TestMinIpam.test_load_save __________________________
+self = <tests.test_ipam.TestMinIpam object at 0x7a13a8b6c2b0>
+    def test_load_save(self):
+        ipam = MinIpam()
+>       ipam.load_yaml('tests/test.yaml')
+tests/test_ipam.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = MinIpam(networks: 0, stray_hosts: 0, stray_aliases: 0)
+yamlfile = 'tests/test.yaml'
+    def load_yaml(self, yamlfile):
+        """Populate MinIpam ojectct with values from given YAML file"""
+>       networkfile = open(yamlfile, 'r')
+                      ^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tests/test.yaml'
+minipam/ipam.py:119: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_ipam.py::TestMinIpam::test_load_save - FileNotFoundError: [...
+1 failed, 9 passed in 0.86s
+===RUNNER===pytest
+===DONE===

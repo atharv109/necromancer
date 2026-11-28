@@ -1,0 +1,24 @@
+no tests ran in 0.20s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: pylandsat (unittest.loader._FailedTest.pylandsat)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pylandsat
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pylandsat-0.6.0/pylandsat/__init__.py", line 6, in <module>
+    from pylandsat.scene import Scene
+  File "/work/src/pylandsat-0.6.0/pylandsat/scene.py", line 16, in <module>
+    from pkg_resources import resource_string
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

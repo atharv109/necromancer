@@ -1,0 +1,60 @@
+        args = []
+        if inspect.isfunction(dependency):
+            if hasattr(dependency, '__ditype__') and dependency.__ditype__ == 'factory':
+                args.append(self)
+            else:
+>               for arg in inspect.getargspec(dependency)[0]:
+                           ^^^^^^^^^^^^^^^^^^
+E               AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?
+fldi/di.py:45: AttributeError
+_______________ ImpelemtationsTest.test_different_impementations _______________
+self = <fldi.tests.test_di.ImpelemtationsTest testMethod=test_different_impementations>
+    def test_different_impementations(self):
+        def Database(container):
+            implementation = container.get('Config').getKey('Database')
+            return container.getImplementation('Database', implementation)
+        def Postgres():
+            def test():
+                return 'postgres'
+            return {"test": test}
+        def MySql():
+            def test():
+                return 'mysql'
+            return {"test": test}
+        def Config():
+            config = {}
+            def getKey(key):
+                return config.get(key, None)
+            def updateKey(key, name):
+                config[key] = name
+            return {'getKey': getKey, 'updateKey': updateKey}
+        container = Container()
+        container.register(Config, 'Config')
+>       container.get('Config').updateKey('Database', 'Postgres')
+        ^^^^^^^^^^^^^^^^^^^^^^^
+fldi/tests/test_di.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fldi/di.py:25: in get
+    classDependency = self.__getClassDependency(dependency)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <fldi.di.Container object at 0x776ebd7b07d0>
+dependency = <function ImpelemtationsTest.test_different_impementations.<locals>.Config at 0x776ebd95cd60>
+    def __getClassDependency(self, dependency):
+        args = []
+        if inspect.isfunction(dependency):
+            if hasattr(dependency, '__ditype__') and dependency.__ditype__ == 'factory':
+                args.append(self)
+            else:
+>               for arg in inspect.getargspec(dependency)[0]:
+                           ^^^^^^^^^^^^^^^^^^
+E               AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?
+fldi/di.py:45: AttributeError
+=========================== short test summary info ============================
+FAILED fldi/tests/test_di.py::DITest::test_function_as_a_service_provider - A...
+FAILED fldi/tests/test_di.py::DITest::test_service_class__with_dependencies
+FAILED fldi/tests/test_di.py::DITest::test_service_with_dependencies - Attrib...
+FAILED fldi/tests/test_di.py::ImpelemtationsTest::test_different_impementations
+4 failed, 2 passed in 1.64s
+===RUNNER===pytest
+===DONE===

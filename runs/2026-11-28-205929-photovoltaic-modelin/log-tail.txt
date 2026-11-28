@@ -1,0 +1,44 @@
+....sF                                                                   [100%]
+=================================== FAILURES ===================================
+_ TestParameterExtraction.test_extract_series_resistance_parallel_resistance_and_diode_quality_factor_with_specified_number_of_iterations _
+self = <test_parameter_extraction.TestParameterExtraction testMethod=test_extract_series_resistance_parallel_resistance_and_diode_quality_factor_with_specified_number_of_iterations>
+    def test_extract_series_resistance_parallel_resistance_and_diode_quality_factor_with_specified_number_of_iterations(self):
+        short_circuit_current = 3.87 # [A]
+        open_circuit_voltage = 42.1 # [V]
+        maximum_power_point_current = 3.56 # [A]
+        maximum_power_point_voltage = 33.7 # [V]
+        number_of_cells_in_series = 72
+        number_of_iterations = 1000
+        parameter_extraction = ParameterExtraction(short_circuit_current, open_circuit_voltage,
+                                                   maximum_power_point_current, maximum_power_point_voltage,
+                                                   number_of_cells_in_series = number_of_cells_in_series,
+                                                   number_of_iterations = number_of_iterations)
+        # series_resistance_estimate = 0.5
+        # shunt_resistance_estimate = 1500
+        # diode_quality_factor_estimate = 1.5
+        series_resistance_estimate = 1
+        shunt_resistance_estimate = 1
+        diode_quality_factor_estimate = 1
+        # series_resistance_estimate = 1
+        # shunt_resistance_estimate = 1000
+        # diode_quality_factor_estimate = 1
+        parameter_estimates = [series_resistance_estimate, shunt_resistance_estimate, diode_quality_factor_estimate]
+        parameter_extraction.calculate(parameter_estimates)
+        # Note: Results:
+        #   With series_resistance_estimate = 0.5, shunt_resistance_estimate = 1500, diode_quality_factor_estimate = 1.5:
+        #        series_resistance = 0.56, shunt_resistance = 1862, diode_quality_factor = 1.343
+        #   With series_resistance_estimate = 1, shunt_resistance_estimate = 1, diode_quality_factor_estimate = 1:
+        #        (1 is chosen because the two latter parameters are used in the denominator of divisions and 0 cannot be used.)
+        #        series_resistance = 0.577100619127, shunt_resistance = 1471.6762257, diode_quality_factor = 1.32304017483
+        #   With series_resistance_estimate = 1, shunt_resistance_estimate = 1000, diode_quality_factor_estimate = 1:
+        #        series_resistance = 0.56, shunt_resistance = 1862, diode_quality_factor = 1.343
+        self.assertAlmostEqual(parameter_extraction.series_resistance, 0.47, delta = 0.2) # [Ohm]
+>       self.assertAlmostEqual(parameter_extraction.shunt_resistance, 1365, delta = 110) # [Ohm]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: np.float64(1475.9569375634571) != 1365 within 110 delta (np.float64(110.95693756345713) difference)
+tests/photovoltaic_modeling/parameter/test_parameter_extraction.py:75: AssertionError
+=========================== short test summary info ============================
+FAILED tests/photovoltaic_modeling/parameter/test_parameter_extraction.py::TestParameterExtraction::test_extract_series_resistance_parallel_resistance_and_diode_quality_factor_with_specified_number_of_iterations
+1 failed, 4 passed, 1 skipped in 2.85s
+===RUNNER===pytest
+===DONE===

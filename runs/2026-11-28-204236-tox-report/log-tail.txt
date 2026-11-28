@@ -1,0 +1,21 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________________ test_import __________________________________
+    def test_import() -> None:
+        """Validated that we can import."""
+        # pylint: disable=import-outside-toplevel
+>       from tox_report.hooks import tox_cleanup
+tests/test_tox_report.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    """Tox hook implementations."""
+    import io
+    import os
+    from rich.console import Console
+>   from tox import hookimpl
+E   ImportError: cannot import name 'hookimpl' from 'tox' (/tmp/.local/lib/python3.13/site-packages/tox/__init__.py)
+/tmp/.local/lib/python3.13/site-packages/tox_report/hooks.py:6: ImportError
+=========================== short test summary info ============================
+FAILED tests/test_tox_report.py::test_import - ImportError: cannot import nam...
+1 failed in 0.79s
+===RUNNER===pytest
+===DONE===

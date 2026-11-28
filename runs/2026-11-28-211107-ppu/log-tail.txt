@@ -1,0 +1,60 @@
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/fixtures.py", line 1890, in pytest_make_collect_report
+INTERNALERROR>     result = yield
+INTERNALERROR>              ^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 167, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>     ~~~~~~~~~~~~~~^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/capture.py", line 886, in pytest_make_collect_report
+INTERNALERROR>     rep = yield
+INTERNALERROR>           ^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 147, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 408, in pytest_make_collect_report
+INTERNALERROR>     call = CallInfo.from_call(
+INTERNALERROR>         collect, "collect", reraise=(KeyboardInterrupt, SystemExit)
+INTERNALERROR>     )
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 361, in from_call
+INTERNALERROR>     result: TResult | None = func()
+INTERNALERROR>                              ~~~~^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 406, in collect
+INTERNALERROR>     return list(collector.collect())
+INTERNALERROR>                 ~~~~~~~~~~~~~~~~~^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 584, in collect
+INTERNALERROR>     self._register_setup_module_fixture()
+INTERNALERROR>     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 597, in _register_setup_module_fixture
+INTERNALERROR>     self.obj, ("setUpModule", "setup_module")
+INTERNALERROR>     ^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 310, in obj
+INTERNALERROR>     self._obj = obj = self._getobj()
+INTERNALERROR>                       ~~~~~~~~~~~~^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 581, in _getobj
+INTERNALERROR>     return importtestmodule(self.path, self.config)
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 528, in importtestmodule
+INTERNALERROR>     mod = import_path(
+INTERNALERROR>         path,
+INTERNALERROR>     ...<2 lines>...
+INTERNALERROR>         consider_namespace_packages=config.getini("consider_namespace_packages"),
+INTERNALERROR>     )
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/pathlib.py", line 640, in import_path
+INTERNALERROR>     importlib.import_module(module_name)
+INTERNALERROR>     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/importlib/__init__.py", line 88, in import_module
+INTERNALERROR>     return _bootstrap._gcd_import(name[level:], package, level)
+INTERNALERROR>            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^mainloop: caught unexpected SystemExit!
+INTERNALERROR>   File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
+INTERNALERROR>   File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
+INTERNALERROR>   File "<frozen importlib._bootstrap>", line 1340, in _find_and_load_unlocked
+INTERNALERROR>   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 185, in exec_module
+INTERNALERROR>     exec(co, module.__dict__)
+INTERNALERROR>     ~~~~^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/work/src/repo/tests/test_cmp.py", line 8, in <module>
+INTERNALERROR>     test_prog_path = find_in_path('cmp.py')
+INTERNALERROR>   File "/work/src/repo/tests/ppu_tu.py", line 27, in find_in_path
+INTERNALERROR>     sys.exit("Cannot find %s in %s" % (name, os.environ["PATH"]))
+INTERNALERROR>     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR> SystemExit: Cannot find cmp.py in /usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+no tests ran in 0.56s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,33 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting sklearn_lvq/tests/test_glvq.py ________________
+ImportError while importing test module '/work/src/sklearn-lvq-1.1.1/sklearn_lvq/tests/test_glvq.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sklearn_lvq/tests/test_glvq.py:8: in <module>
+    from sklearn.utils.testing import assert_greater, assert_raise_message, \
+E   ModuleNotFoundError: No module named 'sklearn.utils.testing'
+_______________ ERROR collecting sklearn_lvq/tests/test_rslvq.py _______________
+ImportError while importing test module '/work/src/sklearn-lvq-1.1.1/sklearn_lvq/tests/test_rslvq.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sklearn_lvq/tests/test_rslvq.py:3: in <module>
+    from sklearn.utils.testing import assert_greater, assert_raise_message
+E   ModuleNotFoundError: No module named 'sklearn.utils.testing'
+=============================== warnings summary ===============================
+sklearn_lvq/lgmlvq.py:342
+  /work/src/sklearn-lvq-1.1.1/sklearn_lvq/lgmlvq.py:342: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if len(w.shape) is 1:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR sklearn_lvq/tests/test_glvq.py
+ERROR sklearn_lvq/tests/test_rslvq.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 2 errors in 2.46s
+===RUNNER===pytest
+===DONE===

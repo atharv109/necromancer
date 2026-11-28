@@ -1,0 +1,53 @@
+...F..                                                                   [100%]
+=================================== FAILURES ===================================
+__________________________ TestSandbox.test_positive ___________________________
+self = <tests.test_sandbox.TestSandbox testMethod=test_positive>
+    def test_positive(self):
+        sandbox = Sandbox('tests.sandbox.plugin3', ['sys'])
+>       with sandbox.run():
+             ^^^^^^^^^^^^^
+tests/test_sandbox.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+playmafia/sandbox.py:95: in run
+    self._module = importlib.import_module(self._module_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1023: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1119: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1218: in get_data
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <playmafia.sandbox.Sandbox object at 0x74dc677f7b10>, name = '_io'
+global_dict = {'__name__': 'importlib._bootstrap_external', '__doc__': 'Core implementation of path-based import.\n\nThis module is ...ersion of this module.\n\n', '__package__': 'importlib', '__loader__': <class '_frozen_importlib.FrozenImporter'>, ...}
+local_dict = {'__name__': 'importlib._bootstrap_external', '__doc__': 'Core implementation of path-based import.\n\nThis module is ...ersion of this module.\n\n', '__package__': 'importlib', '__loader__': <class '_frozen_importlib.FrozenImporter'>, ...}
+from_list = [], level = 0
+    def _secure_import(self, name, global_dict, local_dict, from_list = [], level = 0):
+        if name not in self._white_list:
+>           raise SandboxError(self._module, name)
+E           playmafia.sandbox.SandboxError: Import of _io failed in module None
+playmafia/sandbox.py:106: SandboxError
+=========================== short test summary info ============================
+FAILED tests/test_sandbox.py::TestSandbox::test_positive - playmafia.sandbox....
+1 failed, 5 passed in 0.90s
+===RUNNER===pytest
+===DONE===

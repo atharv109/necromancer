@@ -1,0 +1,60 @@
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+soco_plugin/__init__.py:6: in <module>
+    from soco_plugin.message import Command, Trigger, Description
+soco_plugin/message.py:6: in <module>
+    import home
+/tmp/.local/lib/python3.13/site-packages/home/__init__.py:7: in <module>
+    from home import event
+/tmp/.local/lib/python3.13/site-packages/home/event/__init__.py:31: in <module>
+    Event = TypeVar(
+E   TypeError: typevar() argument 'name' must be str, not type
+______________ ERROR collecting soco_plugin/tests/test_gateway.py ______________
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+soco_plugin/__init__.py:6: in <module>
+    from soco_plugin.message import Command, Trigger, Description
+soco_plugin/message.py:6: in <module>
+    import home
+/tmp/.local/lib/python3.13/site-packages/home/__init__.py:7: in <module>
+    from home import event
+/tmp/.local/lib/python3.13/site-packages/home/event/__init__.py:31: in <module>
+    Event = TypeVar(
+E   TypeError: typevar() argument 'name' must be str, not type
+=========================== short test summary info ============================
+ERROR soco_plugin/tests/test_doctests.py - TypeError: typevar() argument 'nam...
+ERROR soco_plugin/tests/test_gateway.py - TypeError: typevar() argument 'name...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.90s
+===RUNNER===pytest
+===DONE===

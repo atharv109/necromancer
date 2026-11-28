@@ -1,0 +1,30 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting pylazybam/tests/test_all.py _________________
+ImportError while importing test module '/work/src/pylazybam-0.1.0/pylazybam/tests/test_all.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pylazybam/tests/test_all.py:10: in <module>
+    from pylazybam.tests.test_bam import *
+pylazybam/tests/test_bam.py:12: in <module>
+    from pkg_resources import resource_stream
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_________________ ERROR collecting pylazybam/tests/test_bam.py _________________
+ImportError while importing test module '/work/src/pylazybam-0.1.0/pylazybam/tests/test_bam.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pylazybam/tests/test_bam.py:12: in <module>
+    from pkg_resources import resource_stream
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR pylazybam/tests/test_all.py
+ERROR pylazybam/tests/test_bam.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.70s
+===RUNNER===pytest
+===DONE===

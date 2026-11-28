@@ -1,0 +1,15 @@
+...........F                                                             [100%]
+=================================== FAILURES ===================================
+_____________________ VersionedInstanceCase.test_official ______________________
+self = <tests.test_versioned_instance.VersionedInstanceCase testMethod=test_official>
+    def test_official(self):
+        meta = ProductReleaseMeta(self.tdc3ex_yml)
+>       versioned_instance = VersionedInstance(**yaml.load(open(self.versioned_instance_yml)))
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: load() missing 1 required positional argument: 'Loader'
+tests/test_versioned_instance.py:18: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_versioned_instance.py::VersionedInstanceCase::test_official
+1 failed, 11 passed in 1.15s
+===RUNNER===pytest
+===DONE===

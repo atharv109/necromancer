@@ -1,0 +1,60 @@
+        A tuple of numbers with uncertainties
+        (one for each parameter) is returned.
+        The `uncertainties`_ package makes it easy to
+        do error propagation on derived quantities.
+        See examples in :ref:`analyse`.
+        """
+>       from uncertainties import correlated_values
+E       ModuleNotFoundError: No module named 'uncertainties'
+multinorm.py:266: ModuleNotFoundError
+__________________________ test_to_matplotlib_ellipse __________________________
+mn1 = MultiNorm with n=3 parameters:
+      mean  err
+name           
+a     10.0  1.0
+b     20.0  2.0
+c     30.0  3.0
+mn2 = MultiNorm with n=3 parameters:
+      mean       err
+name                
+a      1.0  1.000000
+b      3.0  2.236068
+c      2.0  1.732051
+    def test_to_matplotlib_ellipse(mn1, mn2):
+>       ellipse = mn1.marginal(["a", "b"]).to_matplotlib_ellipse()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_multinorm.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = MultiNorm with n=2 parameters:
+      mean  err
+name           
+a     10.0  1.0
+b     20.0  2.0
+n_sigma = 1, kwargs = {}
+    def to_matplotlib_ellipse(self, n_sigma=1, **kwargs):
+        """Create `matplotlib.patches.Ellipse`_.
+        See examples in :ref:`plot`.
+        Parameters
+        ----------
+        n_sigma : int
+            Number of standard deviations. See :ref:`theory_sigmas`.
+        """
+        if self.n != 2:
+            raise ValueError(
+                "Ellipse only available for n=2. "
+                "To select parameters, call ``marginal`` or ``conditional`` first."
+            )
+>       from matplotlib.patches import Ellipse
+E       ModuleNotFoundError: No module named 'matplotlib'
+multinorm.py:286: ModuleNotFoundError
+=============================== warnings summary ===============================
+multinorm.py:12
+  /work/src/multinorm-0.2/multinorm.py:12: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import get_distribution, DistributionNotFound
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_multinorm.py::test_to_uncertainties - ModuleNotFoundError: No mod...
+FAILED test_multinorm.py::test_to_matplotlib_ellipse - ModuleNotFoundError: N...
+2 failed, 22 passed, 1 warning in 1.84s
+===RUNNER===pytest
+===DONE===

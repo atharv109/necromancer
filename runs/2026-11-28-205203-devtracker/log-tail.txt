@@ -1,0 +1,20 @@
+.F.................                                                      [100%]
+=================================== FAILURES ===================================
+_____________________________ test_get_working_dir _____________________________
+    def test_get_working_dir():
+>       assert get_working_dir() == 'devtracker'
+E       AssertionError: assert 'devtracker-0.1.0' == 'devtracker'
+E         
+E         - devtracker
+E         + devtracker-0.1.0
+E         ?           ++++++
+devtracker/test_devtracker.py:28: AssertionError
+=============================== warnings summary ===============================
+devtracker/test_devtracker.py::test_check_file
+  <frozen genericpath>:39: RuntimeWarning: bool is used as a file descriptor
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED devtracker/test_devtracker.py::test_get_working_dir - AssertionError: ...
+1 failed, 18 passed, 1 warning in 5.63s
+===RUNNER===pytest
+===DONE===

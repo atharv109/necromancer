@@ -1,0 +1,60 @@
+           ^^^^^^^^^^
+calcifer/contexts/policies.py:7: in add_error
+    return regarding("/errors", append_value(error))
+                                ^^^^^^^^^^^^^^^^^^^
+calcifer/monads.py:222: in __call__
+    for_partial = self.rule_func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calcifer/operators.py:208: in append_value
+    return get_value() >> (
+calcifer/monads.py:179: in __rshift__
+    result = self.bind(function)
+             ^^^^^^^^^^^^^^^^^^^
+calcifer/monads.py:154: in bind
+    rule_func = policy_rule_funcM(m)(rule_func)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calcifer/monads.py:236: in decorator
+    rule_func = PolicyRuleFunc(rule_func, rule_func_name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[AttributeError("'PolicyRuleFunc' object has no attribute 'rule_func_name'") raised in repr()] PolicyRuleFunc object at 0x7326a3df4980>
+rule_func = <function make_append_value.<locals>.append_value.<locals>.<lambda> at 0x7326a3d72d40>
+rule_func_name = '<lambda>'
+    def __init__(self, rule_func, rule_func_name=None):
+        if rule_func_name is None:
+            if hasattr(rule_func, 'ast'):
+                rule_func_name = repr(rule_func.ast)
+            else:
+                rule_func_name = rule_func.__name__
+        if rule_func_name == '<lambda>':
+            rule_func_name = (
+                '<lambda {}:>'
+            ).format(
+>               ", ".join(inspect.getargspec(rule_func).args)  # pylint: disable=deprecated-method
+                          ^^^^^^^^^^^^^^^^^^
+            )
+E           AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?
+calcifer/monads.py:204: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_contexts.py::ContextTestCase::test_append_mixed - Attribute...
+FAILED tests/test_contexts.py::ContextTestCase::test_apply - AttributeError: ...
+FAILED tests/test_contexts.py::ContextTestCase::test_apply_alchemy - Attribut...
+FAILED tests/test_contexts.py::ContextTestCase::test_apply_dangerous_alchemy
+FAILED tests/test_contexts.py::ContextTestCase::test_each - AttributeError: m...
+FAILED tests/test_contexts.py::ContextTestCase::test_finalize - AttributeErro...
+FAILED tests/test_contexts.py::ContextTestCase::test_finalize_own_ctx_value
+FAILED tests/test_contexts.py::ContextTestCase::test_finalize_two_ctx_values
+FAILED tests/test_contexts.py::ContextTestCase::test_incomplete_hookup - Attr...
+FAILED tests/test_contexts.py::ContextTestCase::test_incomplete_hookup_skipping
+FAILED tests/test_contexts.py::ContextTestCase::test_nesting - AttributeError...
+FAILED tests/test_contexts.py::ContextTestCase::test_subclass_helpers - Attri...
+FAILED tests/test_contexts.py::ContextTestCase::test_whitelist_values - Attri...
+FAILED tests/test_operators.py::PolicyBuilderTestCase::test_match - Attribute...
+FAILED tests/test_operators.py::PolicyBuilderTestCase::test_matchM - Attribut...
+FAILED tests/test_operators.py::PolicyBuilderTestCase::test_match_invalid - A...
+FAILED tests/test_policy.py::PolicyProviderTestCase::test_decorator - Attribu...
+FAILED tests/test_policy.py::PolicyProviderTestCase::test_includes - Attribut...
+FAILED tests/test_policy.py::PolicyProviderTestCase::test_resolve - Attribute...
+19 failed, 25 passed in 7.29s
+===RUNNER===pytest
+===DONE===

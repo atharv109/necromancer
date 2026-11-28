@@ -1,0 +1,51 @@
+...F......                                                               [100%]
+=================================== FAILURES ===================================
+_________________ test_categorical_feature_type_turned_to_obj __________________
+    def test_categorical_feature_type_turned_to_obj():
+        df = pd.DataFrame()
+        df['target'] = randint(0, 2, 1000)
+        df['feature'] = randint(0, 5, 1000)
+        tproj  = Tprojection(df, 'target', 'feature')
+        assert isinstance(tproj.df.target.dtype, object), "feature type shall have turned to object"
+>       tproj._cat2all_prep()
+tests/test_tprojection.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tprojection/core.py:119: in _cat2all_prep
+    dg = self._bootstrap(self.feature + "_encoded")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tprojection/core.py:106: in _bootstrap
+    dg = dg.append(dtmp.groupby(feature)["target_san"].mean())
+         ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = Empty DataFrame
+Columns: []
+Index: [], name = 'append'
+    @final
+    def __getattr__(self, name: str):
+        """
+        After regular attribute access, try looking up the name
+        This allows simpler access to columns for interactive use.
+        """
+        # Note: obj.x will always call obj.__getattribute__('x') prior to
+        # calling obj.__getattr__('x').
+        if (
+            name not in self._internal_names_set
+            and name not in self._metadata
+            and name not in self._accessors
+            and self._info_axis._can_hold_identifiers_and_holds_name(name)
+        ):
+            return self[name]
+>       return object.__getattribute__(self, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'DataFrame' object has no attribute 'append'
+/tmp/.local/lib/python3.13/site-packages/pandas/core/generic.py:6434: AttributeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_tprojection.py::test_categorical_feature_type_turned_to_obj
+1 failed, 9 passed, 1 warning in 2.02s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        files = [test_file_location, ]
+        cmd1 = files | readline
+>       for i, v in enumerate(cmd1):
+                    ^^^^^^^^^^^^^^^
+test/test_cmds.py:466: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+prev = <generator object seq at 0x722443c198a0>, filename = None, mode = 'r'
+trim = <function readline.<locals>.<lambda> at 0x722443bb3d80>, start = 1
+end = 9223372036854775807
+    @pipe.func
+    def readline(prev, filename=None, mode='r', trim=None, start=1, end=sys.maxsize):
+        """This pipe get filenames or file object from previous pipe and read the
+        content of file. Then, send the content of file line by line to next pipe.
+        The start and end parameters are used to limit the range of reading from file.
+        :param prev: The previous iterator of pipe.
+        :type prev: Pipe
+        :param filename: The files to be read. If None, use previous pipe input as filenames.
+        :type filename: None|str|unicode|list|tuple
+        :param mode: The mode to open file. default is 'r'
+        :type mode: str
+        :param trim: The function to trim the line before send to next pipe.
+        :type trim: function object.
+        :param start: if star is specified, only line number larger or equal to start will be sent.
+        :type start: integer
+        :param end: The last line number to read.
+        :type end: integer
+        :returns: generator
+        """
+        if trim is None:
+            trim = lambda s: s.rstrip()
+        if prev is None:
+            if filename is None:
+                raise Exception('No input available for readline.')
+            elif is_str_type(filename):
+                file_list = [filename, ]
+            else:
+                file_list = filename
+        else:
+            file_list = prev
+        for fn in file_list:
+            if isinstance(fn, file_type):
+                fd = fn
+            else:
+>               fd = open(fn, mode)
+                     ^^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '/work/src/cmdlet-0.4.2/test/zen_of_python.txt'
+cmdlet/cmds.py:530: FileNotFoundError
+_______________________________ test_fileobj_cmd _______________________________
+    def test_fileobj_cmd():
+        from os import path, remove
+>       cmd1 = open(test_file_location) | rstrip | lstrip | upper
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/cmdlet-0.4.2/test/zen_of_python.txt'
+test/test_cmds.py:514: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test_cmds.py::test_readline_cmd - FileNotFoundError: [Errno 2] No...
+FAILED test/test_cmds.py::test_fileobj_cmd - FileNotFoundError: [Errno 2] No ...
+2 failed, 34 passed in 1.02s
+===RUNNER===pytest
+===DONE===

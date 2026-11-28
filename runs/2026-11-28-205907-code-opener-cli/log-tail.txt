@@ -1,0 +1,25 @@
+.....F..                                                                 [100%]
+=================================== FAILURES ===================================
+__________________________ test_open_project_present ___________________________
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x773a391df450>
+config_with_project = {'default_editor': 'code .', 'projects': [{'project_name': 'abc', 'path': '/abc/def/test'}, {'project_name': 'test-name', 'path': '/work/src/code-opener-cli-1.0.1'}]}
+    def test_open_project_present(monkeypatch, config_with_project):
+        """
+        Test opening the project when the project name is present
+        """
+        def mock_read():
+            return config_with_project
+        def mock_os_sytem(command):
+            return None
+        monkeypatch.setattr(JsonDataOperations, 'read', mock_read)
+        monkeypatch.setattr(os, 'system', mock_os_sytem)
+        result = runner.invoke(app, ["open", "abc"])
+>       assert result.exit_code == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <Result FileNotFoundError(2, 'No such file or directory')>.exit_code
+code_opener_cli/tests/test_main.py:96: AssertionError
+=========================== short test summary info ============================
+FAILED code_opener_cli/tests/test_main.py::test_open_project_present - Assert...
+1 failed, 7 passed in 0.81s
+===RUNNER===pytest
+===DONE===

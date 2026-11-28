@@ -1,0 +1,60 @@
+        if lb >= ub:
+            raise ValueError(
+                'Upper bound ub must strictly exceed lower bound lb')
+>       free_flat_length = flat_length = int(np.product(self._shape))
+                                             ^^^^^^^^^^
+E       AttributeError: module 'autograd.numpy' has no attribute 'product'
+/tmp/.local/lib/python3.13/site-packages/paragami/numeric_array_patterns.py:152: AttributeError
+=============================== warnings summary ===============================
+vittles/sensitivity_lib.py:95
+  /work/src/repo/vittles/sensitivity_lib.py:95: SyntaxWarning: invalid escape sequence '\h'
+    f(\hat{\\theta}, \\lambda) = 0.
+vittles/sensitivity_lib.py:268
+  /work/src/repo/vittles/sensitivity_lib.py:268: SyntaxWarning: invalid escape sequence '\h'
+    \hat{\\theta} = \mathrm{argmin}_{\\theta} f(\\theta, \\lambda).
+vittles/sensitivity_lib.py:463
+  /work/src/repo/vittles/sensitivity_lib.py:463: SyntaxWarning: invalid escape sequence '\s'
+    \sum_i (dfun_dx_{ki}) v_i | (x1, ..., xB).
+vittles/sensitivity_lib.py:505
+  /work/src/repo/vittles/sensitivity_lib.py:505: SyntaxWarning: invalid escape sequence '\h'
+    Let :math:`\hat{\\eta}(\\epsilon)` be such that
+vittles/sparse_hessian_lib.py:19
+  /work/src/repo/vittles/sparse_hessian_lib.py:19: SyntaxWarning: invalid escape sequence '\s'
+    f(x) = \sum_{g=1}^{G} f_g(x_g)
+vittles/lr_cov_lib.py:145
+  /work/src/repo/vittles/lr_cov_lib.py:145: SyntaxWarning: invalid escape sequence '\m'
+    of :math:`\mathbb{E}_q[g_1(\\theta)]` and
+vittles/bivariate_sensitivity_lib.py:18
+  /work/src/repo/vittles/bivariate_sensitivity_lib.py:18: SyntaxWarning: invalid escape sequence '\h'
+    \\frac{d^2\hat{\\theta}}{d\\epsilon_1 d\\epsilon_2}
+vittles/tests/test_bivariate_sensitivity_lib.py::CrossSensitivityTest::test_cross
+vittles/tests/test_sensitivity_lib.py::TestTaylorExpansion::test_reverse_mode_swapping
+vittles/tests/test_sensitivity_lib.py::TestTaylorExpansion::test_weighted_linear_regression
+  /work/src/repo/vittles/sensitivity_lib.py:1151: UserWarning: Reverse mode Taylor expansions are experimental.
+    warnings.warn(
+vittles/tests/test_bivariate_sensitivity_lib.py::CrossSensitivityTest::test_cross
+vittles/tests/test_sensitivity_lib.py::TestTaylorExpansion::test_max_orders
+vittles/tests/test_sensitivity_lib.py::TestTaylorExpansion::test_weighted_linear_regression
+  /work/src/repo/vittles/sensitivity_lib.py:1156: UserWarning: Setting _max_hyper_order or _max_input_order is experimental.
+    warnings.warn(
+vittles/tests/test_bivariate_sensitivity_lib.py::CrossSensitivityTest::test_cross
+  /work/src/repo/vittles/bivariate_sensitivity_lib.py:32: UserWarning: The CrossSensitivity class is very experimental and untested.
+    warnings.warn(
+vittles/tests/test_bivariate_sensitivity_lib.py::CrossSensitivityTest::test_cross
+vittles/tests/test_sensitivity_lib.py::TestReverseModeDerivativeArray::test_classes
+  /tmp/.local/lib/python3.13/site-packages/autograd/tracer.py:20: UserWarning: Output seems independent of input.
+    warnings.warn("Output seems independent of input.")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED vittles/tests/test_lr_cov_lib.py::TestLinearResponseCovariances::test_lr
+FAILED vittles/tests/test_sensitivity_lib.py::TestForwardModederivativeArray::test_fwd_derivative_array
+FAILED vittles/tests/test_sensitivity_lib.py::TestAppendJVP::test_append_jvp
+FAILED vittles/tests/test_sensitivity_lib.py::TestDerivativeTerm::test_evaluate_derivative_term
+FAILED vittles/tests/test_sensitivity_lib.py::TestHyperparameterSensitivityLinearApproximation::test_quadratic_model
+FAILED vittles/tests/test_sensitivity_lib.py::TestTaylorExpansion::test_taylor_series
+FAILED vittles/tests/test_solver_lib.py::TestSystemSolver::test_solver - Valu...
+FAILED vittles/tests/test_sparse_hessian_lib.py::TestBlockHessian::test_block_hessian
+FAILED vittles/tests/test_sparse_hessian_lib.py::TestBlockHessian::test_full_hessian
+9 failed, 8 passed, 16 warnings in 7.48s
+===RUNNER===pytest
+===DONE===

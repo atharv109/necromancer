@@ -1,0 +1,12 @@
+ImportError while loading conftest '/work/src/flask-squirrel-0.1.1/tests/conftest.py'.
+tests/conftest.py:20: in <module>
+    from flask_squirrel.startup.flask_app import create_app
+flask_squirrel/__init__.py:1: in <module>
+    from flask_squirrel.table.dbtable import DbTable
+flask_squirrel/table/dbtable.py:11: in <module>
+    from flask_squirrel.util import session_auth
+flask_squirrel/util/session_auth.py:4: in <module>
+    from itsdangerous import (TimedJSONWebSignatureSerializer as Serializer, BadSignature, SignatureExpired)
+E   ImportError: cannot import name 'TimedJSONWebSignatureSerializer' from 'itsdangerous' (/tmp/.local/lib/python3.13/site-packages/itsdangerous/__init__.py)
+===RUNNER===pytest
+===DONE===

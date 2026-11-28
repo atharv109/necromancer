@@ -1,0 +1,52 @@
+..............F......                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_schema_from_sql[db.sqlite] ________________________
+filename = 'db.sqlite'
+    @pytest.mark.parametrize("filename", ["db.sqlite"])
+    def test_schema_from_sql(filename):
+        """Test the creation of a new model from a parquet file."""
+        origin = Path(__file__).parent / "data" / "original" / filename
+        target_dir = Path(__file__).parent / "data" / "schemas"
+        engine = sqla.create_engine(f"sqlite:///{origin}")
+>       schema = Schema.from_sql(
+            engine=engine, table_name="fb2021", target_dir=str(target_dir)
+        )
+tests/test_gen_schema.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydata_factory/schema.py:142: in from_sql
+    schema = Schema.get_schema(df, physical_name, namespace)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+df =                            Date        High  ...    Volume   Adj Close
+0    2021-01-04 00:00:00.000000  275.000000  .......  21417300  351.890015
+123  2021-06-30 00:00:00.000000  352.920013  ...  15107500  347.709991
+[124 rows x 7 columns]
+physical_name = 'fb2021', namespace = ''
+    @staticmethod
+    def get_schema(df, physical_name: str, namespace: str = ""):
+        name = get_class_name(physical_name, namespace)
+        schema = {
+            "name": name,
+            "physical-name": physical_name,
+            "namespace": namespace,
+        }
+        schema["attributes"] = {}
+        attrs = schema["attributes"]
+        for k in df.columns:
+            k_new = get_attr_name(k)
+            attrs[k_new] = {"physical-name": k}
+            attrs[k_new]["physical-dtype"] = str(df[k].dtype)
+>           dtype = MAPS_FROM_PANDAS_TYPES[attrs[k_new]["physical-dtype"]]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'str'
+pydata_factory/schema.py:40: KeyError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_gen_schema.py::test_schema_from_sql[db.sqlite] - KeyError: ...
+1 failed, 20 passed, 1 warning in 2.44s
+===RUNNER===pytest
+===DONE===

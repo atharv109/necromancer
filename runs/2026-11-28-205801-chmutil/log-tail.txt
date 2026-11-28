@@ -1,0 +1,60 @@
+image_file2 = '/tmp/tmppy00ixl0/img2.png'
+    def _merge_two_images(self, image1, image_file2):
+        """Merges two images together by taking max value of each
+        pixel.
+        :param image1: Pillow Image
+        :param image_file2: Path to image
+        :returns: Pillow image which is merge of image1 and image2 where
+                  each pixel is max value found.
+        """
+        image2 = None
+        try:
+            image2 = Image.open(image_file2)
+            logger.debug('Merging ' + image_file2)
+>           return ImageMath.eval("convert(max(a, b), 'L')", a=image1,
+                   ^^^^^^^^^^^^^^
+                                  b=image2)
+E                                 AttributeError: module 'PIL.ImageMath' has no attribute 'eval'
+chmutil/image.py:103: AttributeError
+=============================== warnings summary ===============================
+chmutil/cluster.py:341
+  /work/src/chmutil-0.8.4/chmutil/cluster.py:341: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if len(image_dim_dict.keys()) is 0:
+chmutil/cluster.py:344
+  /work/src/chmutil-0.8.4/chmutil/cluster.py:344: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if len(image_dim_dict.keys()) is 1:
+chmutil/cluster.py:776
+  /work/src/chmutil-0.8.4/chmutil/cluster.py:776: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if len(task_list) is 0:
+chmutil/cluster.py:1661
+chmutil/cluster.py:1661
+  /work/src/chmutil-0.8.4/chmutil/cluster.py:1661: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if walltime_reqs is not '' or resource_reqs is not '':
+chmutil/chmrunner.py:67
+  /work/src/chmutil-0.8.4/chmutil/chmrunner.py:67: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if pid is 0:
+chmutil/createchmtrainjob.py:290
+  /work/src/chmutil-0.8.4/chmutil/createchmtrainjob.py:290: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if ecode is not 0:
+chmutil/createchmtrainjob.py:313
+  /work/src/chmutil-0.8.4/chmutil/createchmtrainjob.py:313: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if ecode is not 0:
+chmutil/createchmtrainjob.py:324
+  /work/src/chmutil-0.8.4/chmutil/createchmtrainjob.py:324: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if ecode is not 0:
+chmutil/createtrainingmrcstack.py:190
+  /work/src/chmutil-0.8.4/chmutil/createtrainingmrcstack.py:190: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if counter is 1:
+chmutil/createtrainingmrcstack.py:210
+  /work/src/chmutil-0.8.4/chmutil/createtrainingmrcstack.py:210: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if len(img_list) is 0:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_createchmtrainjob.py::TestCreateCHMTrainJob::test_main_success
+FAILED tests/test_mergetiles.py::TestMergeTiles::test_main_success - Assertio...
+FAILED tests/test_mergetiles.py::TestMergeTiles::test_merge_tiles_where_data_in_both_images_at_same_pixel
+FAILED tests/test_simpleimagemerger.py::TestSimpleImageMerger::test_merge_images_with_lots_of_images
+FAILED tests/test_simpleimagemerger.py::TestSimpleImageMerger::test_merge_two_images
+5 failed, 220 passed, 11 warnings in 27.76s
+===RUNNER===pytest
+===DONE===

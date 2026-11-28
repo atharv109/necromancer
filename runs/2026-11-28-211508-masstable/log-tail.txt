@@ -1,0 +1,60 @@
+        magic_nuclei = [(20, 28), (50, 50), (50, 82), (82, 126)]
+>       result = Table("AME2012").binding_energy[magic_nuclei]
+                 ^^^^^^^^^^^^^^^^
+tests/test_masstable.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+masstable/masstable.py:35: in __init__
+    self.df = self.from_name(name).df
+              ^^^^^^^^^^^^^^^^^^^^
+masstable/masstable.py:83: in from_name
+    return cls.from_file(filename, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'masstable.masstable.Table'>
+filename = '/work/src/masstable-0.4.1/masstable/data/AME2012.txt'
+name = 'AME2012'
+    @classmethod
+    def from_file(cls, filename: str, name: str = ""):
+        "Imports a mass table from a file"
+>       df = pd.read_csv(filename, header=0, delim_whitespace=True, index_col=[0, 1])[
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "M"
+        ]
+E       TypeError: read_csv() got an unexpected keyword argument 'delim_whitespace'
+masstable/masstable.py:89: TypeError
+___________________________ test_condition_filtering ___________________________
+    def test_condition_filtering():
+        A_equal_265 = lambda Z, N: Z + N == 265
+>       result = Table("AME2003")[A_equal_265]
+                 ^^^^^^^^^^^^^^^^
+tests/test_masstable.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+masstable/masstable.py:35: in __init__
+    self.df = self.from_name(name).df
+              ^^^^^^^^^^^^^^^^^^^^
+masstable/masstable.py:83: in from_name
+    return cls.from_file(filename, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'masstable.masstable.Table'>
+filename = '/work/src/masstable-0.4.1/masstable/data/AME2003.txt'
+name = 'AME2003'
+    @classmethod
+    def from_file(cls, filename: str, name: str = ""):
+        "Imports a mass table from a file"
+>       df = pd.read_csv(filename, header=0, delim_whitespace=True, index_col=[0, 1])[
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "M"
+        ]
+E       TypeError: read_csv() got an unexpected keyword argument 'delim_whitespace'
+masstable/masstable.py:89: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_masstable.py::test_runs - TypeError: read_csv() got an unex...
+FAILED tests/test_masstable.py::test_not_in - TypeError: read_csv() got an un...
+FAILED tests/test_masstable.py::test_select - TypeError: read_csv() got an un...
+FAILED tests/test_masstable.py::test_s1p - TypeError: read_csv() got an unexp...
+FAILED tests/test_masstable.py::test_list_indexing - TypeError: read_csv() go...
+FAILED tests/test_masstable.py::test_condition_filtering - TypeError: read_cs...
+6 failed in 1.76s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+                        )
+                    )
+                elif os.path.exists("/usr/bin/yum"):
+                    logger.info(
+                        textwrap.dedent(
+                            """\
+                        Maybe try:
+                        sudo yum install pandoc
+                    """
+                        )
+                    )
+                logger.info(
+                    textwrap.dedent(
+                        """\
+                    See http://johnmacfarlane.net/pandoc/installing.html
+                    for installation options
+                """
+                    )
+                )
+                logger.info(
+                    textwrap.dedent(
+                        """\
+                    ---------------------------------------------------------------
+                """
+                    )
+                )
+>               raise OSError(
+                    "No pandoc was found: either install pandoc and add it\n"
+                    "to your PATH or or call pypandoc.download_pandoc(...) or\n"
+                    "install pypandoc wheels with included pandoc."
+                )
+E               OSError: No pandoc was found: either install pandoc and add it
+E               to your PATH or or call pypandoc.download_pandoc(...) or
+E               install pypandoc wheels with included pandoc.
+/tmp/.local/lib/python3.13/site-packages/pypandoc/__init__.py:957: OSError
+=============================== warnings summary ===============================
+stitch/parser.py:48
+  /work/src/repo/stitch/parser.py:48: SyntaxWarning: invalid escape sequence '\`'
+    * ``OPEN``: The literal ``\`\`\`{``
+tests/test_options.py:70
+  /work/src/repo/tests/test_options.py:70: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+tests/test_stitcher.py:287
+  /work/src/repo/tests/test_stitcher.py:287: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+tests/test_stitcher.py:472
+  /work/src/repo/tests/test_stitcher.py:472: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_options.py::TestOptions::test_override - OSError: No pandoc...
+FAILED tests/test_options.py::TestOptions::test_meta[title] - OSError: No pan...
+FAILED tests/test_options.py::TestOptions::test_meta[author] - OSError: No pa...
+FAILED tests/test_options.py::TestOptions::test_meta[date] - OSError: No pand...
+FAILED tests/test_options.py::TestOptions::test_meta[self_contained] - OSErro...
+FAILED tests/test_options.py::TestOptions::test_meta[standalone] - OSError: N...
+FAILED tests/test_options.py::TestOptions::test_meta[to] - OSError: No pandoc...
+7 failed, 71 passed, 22 skipped, 1 xfailed, 4 warnings in 2.54s
+===RUNNER===pytest
+===DONE===

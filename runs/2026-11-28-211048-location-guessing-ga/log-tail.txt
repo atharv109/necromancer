@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/location-guessing-game-telegram-bot-0.1.1/tests/conftest.py'.
+tests/conftest.py:24: in <module>
+    from location_guessing_game_telegram_bot import _Photo
+location_guessing_game_telegram_bot/__init__.py:28: in <module>
+    import telegram.update
+E   ModuleNotFoundError: No module named 'telegram.update'
+===RUNNER===pytest
+===DONE===

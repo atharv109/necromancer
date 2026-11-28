@@ -1,0 +1,22 @@
+........F....................                                            [100%]
+=================================== FAILURES ===================================
+________________ TestDynamoDBLockClient.test_background_threads ________________
+self = <tests.test_python_dynamodb_lock.TestDynamoDBLockClient testMethod=test_background_threads>
+    def test_background_threads(self):
+        heartbeat_sender = self.lock_client._heartbeat_sender_thread
+        self.assertIsNotNone(heartbeat_sender)
+        self.assertTrue(heartbeat_sender.isDaemon())
+>       self.assertTrue(heartbeat_sender.isAlive())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Thread' object has no attribute 'isAlive'. Did you mean: 'is_alive'?
+tests/test_python_dynamodb_lock.py:57: AttributeError
+=============================== warnings summary ===============================
+tests/test_python_dynamodb_lock.py::TestDynamoDBLockClient::test_background_threads
+  /work/src/python_dynamodb_lock-0.9.1/tests/test_python_dynamodb_lock.py:56: DeprecationWarning: isDaemon() is deprecated, get the daemon attribute instead
+    self.assertTrue(heartbeat_sender.isDaemon())
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_python_dynamodb_lock.py::TestDynamoDBLockClient::test_background_threads
+1 failed, 28 passed, 1 warning in 6.76s
+===RUNNER===pytest
+===DONE===

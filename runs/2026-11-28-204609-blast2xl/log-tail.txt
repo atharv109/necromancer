@@ -1,0 +1,53 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_command_line_interface __________________________
+    def test_command_line_interface():
+        """Test the CLI."""
+        runner = CliRunner()
+        help_result = runner.invoke(cli.main, ['--help'])
+        assert help_result.exit_code == 0
+        assert 'blast2xl: BLAST XLSX Report Creator' in help_result.stdout
+        result = runner.invoke(cli.main)
+        assert result.exit_code == 2
+        assert 'Missing option' in result.output
+        blast_tsv_dir = abspath('tests/data/blast_tsv')
+        fasta_dir = abspath('tests/data/fastas')
+        with runner.isolated_filesystem():
+            excel_report = 'blast-report.xlsx'
+            seq_outdir = 'seq-outdir'
+            result = runner.invoke(cli.main, ['--blast-tsv-dir', blast_tsv_dir,
+                                              '--blast-tsv-sample-name-pattern', r'^blastn-(.+)-vs-nt.*',
+                                              '--seq-dir', fasta_dir,
+                                              '--top-n-results', 5,
+                                              '-o', excel_report,
+                                              '-O', seq_outdir,
+                                              '-vvv'])
+            assert result.exit_code == 0
+            path_seq_outdir = Path(seq_outdir)
+            assert path_seq_outdir.exists()
+            output_fastas = list(path_seq_outdir.glob('**/*.fasta'))
+            assert len(output_fastas) > 2
+            fasta_path = path_seq_outdir / 'FMDV' / 'Foot_and_mouth_disease_virus___type_O-12118' / 'FMDV.fasta'
+>           assert fasta_path.exists()
+E           AssertionError: assert False
+E            +  where False = exists()
+E            +    where exists = PosixPath('seq-outdir/FMDV/Foot_and_mouth_disease_virus___type_O-12118/FMDV.fasta').exists
+tests/test_blast2xl.py:44: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_blast2xl.py::test_command_line_interface
+  /work/src/blast2xl-0.1.0/tests/test_blast2xl.py:26: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_blast2xl.py::test_command_line_interface
+tests/test_blast2xl.py::test_command_line_interface
+  /work/src/blast2xl-0.1.0/blast2xl/blast2xl.py:21: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    df.sort_values(['Query', 'Bitscore'], ascending=[True, False], inplace=True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_blast2xl.py::test_command_line_interface - AssertionError: ...
+1 failed, 4 warnings in 1.77s
+===RUNNER===pytest
+===DONE===

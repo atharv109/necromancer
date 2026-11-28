@@ -1,0 +1,166 @@
+--- a/tests/test_lst_file.py
++++ b/tests/test_lst_file.py
+@@ -21,19 +21,19 @@
+     def test_len_no_data(self):
+         """Test length of LstFile without data."""
+         self.lst_file.data = []
+-        self.assertEquals(len(self.lst_file), 0)
++        self.assertEqual(len(self.lst_file), 0)
+ 
+     def test_len_no_data_but_comments(self):
+         """Test length of LstFile without data but with comments."""
+         self.lst_file.data = []
+         self.lst_file.comments = ['a comment']
+-        self.assertEquals(len(self.lst_file), 0)
++        self.assertEqual(len(self.lst_file), 0)
+ 
+     def test_len_with_data(self):
+         """Test length of LstFile with data."""
+         self.lst_file.data = [i for i in range(10)]
+         self.lst_file.comments = ['a comment']
+-        self.assertEquals(len(self.lst_file), 10)
++        self.assertEqual(len(self.lst_file), 10)
+ 
+ 
+ class TestColumns(LstTestCase):
+@@ -48,7 +48,7 @@
+     def test_columns_single_entry(self):
+         """Test columns of LstFile with a single data entry."""
+         self.lst_file.data = [(1, 2, 3)]
+-        self.assertEquals(self.lst_file.columns, 3)
++        self.assertEqual(self.lst_file.columns, 3)
+ 
+     def test_columns_multiple_entries(self):
+         """Test columns of LstFile with a data entries of various lengths."""
+@@ -57,14 +57,14 @@
+             (1, 2, 3, 4),
+             (1, 2)
+         ]
+-        self.assertEquals(self.lst_file.columns, 4)
++        self.assertEqual(self.lst_file.columns, 4)
+ 
+     def test_columns_func_with_len(self):
+         """Test columns of LstFile with _func method specifying length."""
+         Test = namedtuple('Test', 'a b c d')
+         self.lst_file._func = Test
+         self.lst_file.data = [Test(1, 2, 3, 4)]
+-        self.assertEquals(self.lst_file.columns, 4)
++        self.assertEqual(self.lst_file.columns, 4)
+ 
+     def test_columns_func_without_len(self):
+         """Test columns of LstFile with _func method not specifying length."""
+@@ -81,9 +81,9 @@
+     def assert_line(self, line, data, comments):
+         """Combine asserts for both data and comments."""
+         self.lst_file.parse_line(line)
+-        self.assertEquals(
++        self.assertEqual(
+             self.lst_file.data, data)
+-        self.assertEquals(
++        self.assertEqual(
+             self.lst_file.comments, comments)
+ 
+     # likely not the desired result
+@@ -125,9 +125,9 @@
+     def assert_line(self, line, data, comments):
+         """Combine asserts for both data and comments."""
+         self.lst_file.parse_line(line)
+-        self.assertEquals(
++        self.assertEqual(
+             self.lst_file.data, data)
+-        self.assertEquals(
++        self.assertEqual(
+             self.lst_file.comments, comments)
+ 
+     # likely not the desired result
+--- a/tests/test_main.py
++++ b/tests/test_main.py
+@@ -46,7 +46,7 @@
+         def generator(**kargs):
+             print('hello')
+             for r in self.results:
+-                print('hello %s' % r)
++                print(('hello %s' % r))
+                 yield r
+ 
+         self.input_bundle = (
+@@ -428,7 +428,7 @@
+     def test_handle_args_defaults(self):
+         argv = []
+         args = main.handle_args(argv)
+-        self.assertEquals(
++        self.assertEqual(
+             vars(args),
+             {
+                 'dir': None,
+@@ -447,7 +447,7 @@
+                 '--nationality', 'se',
+                 '--uid', 'foo']
+         args = main.handle_args(argv)
+-        self.assertEquals(
++        self.assertEqual(
+             vars(args),
+             {
+                 'dir': 'something/foo/',
+@@ -465,7 +465,7 @@
+         argv = ['-a',
+                 '-n', '5']
+         args = main.handle_args(argv)
+-        self.assertEquals(
++        self.assertEqual(
+             vars(args),
+             {
+                 'dir': None,
+--- a/tests/test_page.py
++++ b/tests/test_page.py
+@@ -191,21 +191,21 @@
+     def test_set_blank_empty_label(self):
+         # self.page.label = ''
+         self.page.set_blank()
+-        self.assertEquals(self.page.label, '')
++        self.assertEqual(self.page.label, '')
+         self.assertFalse(self.page.is_proofread)
+ 
+     def test_set_blank_non_blank_label(self):
+         self.page.label = 'foo'
+ 
+         self.page.set_blank()
+-        self.assertEquals(self.page.label, 'foo')
++        self.assertEqual(self.page.label, 'foo')
+         self.assertFalse(self.page.is_proofread)
+ 
+     def test_set_blank_blank_label(self):
+         self.page.label = '(blank)'
+ 
+         self.page.set_blank()
+-        self.assertEquals(self.page.label, Page.DEFAULT_BLANK)
++        self.assertEqual(self.page.label, Page.DEFAULT_BLANK)
+         self.assertIsNone(self.page.is_proofread)
+ 
+ 
+@@ -221,4 +221,4 @@
+ 
+     def test_image_file_type_tif(self):
+         self.page.image = 'somewhere/foo.tif'
+-        self.assertEquals(self.page.image_file_type, '.tif')
++        self.assertEqual(self.page.image_file_type, '.tif')
+--- a/tests/test_work.py
++++ b/tests/test_work.py
+@@ -438,7 +438,7 @@
+         self.mock_scandir_list.append(PseudoDirEntry('tests.jpg'))
+ 
+         self.work.determine_image_file_type('base', 'img')
+-        self.assertEquals(self.work.image_type, '.jpg')
++        self.assertEqual(self.work.image_type, '.jpg')
+ 
+     def test_determine_image_file_type_no_valid_types(self):
+         self.mock_scandir_list.append(PseudoDirEntry('tests.foo'))
+@@ -453,7 +453,7 @@
+         self.mock_scandir_list.append(PseudoDirEntry('tests.tif'))
+ 
+         self.work.determine_image_file_type('base', 'img')
+-        self.assertEquals(self.work.image_type, '.jpg')
++        self.assertEqual(self.work.image_type, '.jpg')
+ 
+ 
+ class TestText(unittest.TestCase):

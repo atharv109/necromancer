@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/enmerkar-0.7.1/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from testproject import settings as testproject_settings
+tests/testproject/settings.py:1: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

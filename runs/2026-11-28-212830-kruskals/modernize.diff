@@ -1,0 +1,11 @@
+--- a/tests/setup_tests.py
++++ b/tests/setup_tests.py
+@@ -2,7 +2,7 @@
+ This module provides helper functions for the rest of the testing module
+ """
+ 
+-from collections import Iterable
++from collections.abc import Iterable
+ import os
+ import sys
+ 

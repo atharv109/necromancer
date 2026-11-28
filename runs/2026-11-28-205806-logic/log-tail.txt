@@ -1,0 +1,60 @@
+E   NameError: name 'unify_object_slots' is not defined
+__________________ ERROR collecting logpy/tests/test_util.py ___________________
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+logpy/__init__.py:10: in <module>
+    from .goals import seteq, permuteq, goalify, membero
+logpy/goals.py:199: in <module>
+    @unifiable
+     ^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/unification/more.py:213: in unifiable
+    _unify.add((cls, cls, dict), unify_object_slots)
+                                 ^^^^^^^^^^^^^^^^^^
+E   NameError: name 'unify_object_slots' is not defined
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/unification/core.py:3
+  /tmp/.local/lib/python3.13/site-packages/unification/core.py:3: DeprecationWarning: The toolz.compatibility module is no longer needed in Python 3 and has been deprecated. Please import these utilities directly from the standard library. This module will be removed in a future release.
+    from toolz.compatibility import iteritems, map
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR logpy/tests/test_arith.py - NameError: name 'unify_object_slots' is not...
+ERROR logpy/tests/test_assoccomm.py - NameError: name 'unify_object_slots' is...
+ERROR logpy/tests/test_core.py - NameError: name 'unify_object_slots' is not ...
+ERROR logpy/tests/test_facts.py - NameError: name 'unify_object_slots' is not...
+ERROR logpy/tests/test_goals.py - NameError: name 'unify_object_slots' is not...
+ERROR logpy/tests/test_sudoku.py - NameError: name 'unify_object_slots' is no...
+ERROR logpy/tests/test_term.py - NameError: name 'unify_object_slots' is not ...
+ERROR logpy/tests/test_util.py - NameError: name 'unify_object_slots' is not ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 8 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 8 errors in 1.58s
+===RUNNER===pytest
+===DONE===

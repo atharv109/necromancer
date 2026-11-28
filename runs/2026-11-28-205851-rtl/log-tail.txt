@@ -1,0 +1,28 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_____________________ TestPrettyPrint.test_pretty_printer ______________________
+self = <rtl.tests.test_pprint.TestPrettyPrint testMethod=test_pretty_printer>
+    def test_pretty_printer(self):
+        if sys.version_info < (3, 0):
+            warnings.warn("pprint test is not supported on python<3.")
+            return
+        output_buffer = io.StringIO()
+        printer = PrettyRtlPrinter(stream=output_buffer)
+        printer.pprint({
+            u'سلام': u'درود',
+            u'خداحافظ': u'بدرود',
+            u'صبح': u'سحر',
+        })
+        output_buffer.seek(0)
+        e = u"{'ﺮﺤﺳ' :'ﺢﺒﺻ' ,'ﺩﻭﺭﺩ' :'ﻡﻼﺳ' ,'ﺩﻭﺭﺪﺑ' :'ﻆﻓﺎﺣاﺪﺧ'}\n"
+        b = output_buffer.read()
+>       self.assertEqual(b, e)
+E       AssertionError: "{'ﺳﺤﺮ' :'ﺻﺒﺢ' ,'ﺩﺭﻭﺩ' :'ﺳﻼﻡ' ,'ﺑﺪﺭﻭﺩ' :'ﺧﺪاﺣﺎﻓﻆ'}\n" != "{'ﺮﺤﺳ' :'ﺢﺒﺻ' ,'ﺩﻭﺭﺩ' :'ﻡﻼﺳ' ,'ﺩﻭﺭﺪﺑ' :'ﻆﻓﺎﺣاﺪﺧ'}\n"
+E       - {'ﺳﺤﺮ' :'ﺻﺒﺢ' ,'ﺩﺭﻭﺩ' :'ﺳﻼﻡ' ,'ﺑﺪﺭﻭﺩ' :'ﺧﺪاﺣﺎﻓﻆ'}
+E       + {'ﺮﺤﺳ' :'ﺢﺒﺻ' ,'ﺩﻭﺭﺩ' :'ﻡﻼﺳ' ,'ﺩﻭﺭﺪﺑ' :'ﻆﻓﺎﺣاﺪﺧ'}
+rtl/tests/test_pprint.py:29: AssertionError
+=========================== short test summary info ============================
+FAILED rtl/tests/test_pprint.py::TestPrettyPrint::test_pretty_printer - Asser...
+1 failed, 2 passed in 0.90s
+===RUNNER===pytest
+===DONE===

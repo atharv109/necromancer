@@ -1,0 +1,12 @@
+..................                                                       [100%]
+=============================== warnings summary ===============================
+cricket/model.py:257
+  /work/src/cricket-0.2.5/cricket/model.py:257: PytestCollectionWarning: cannot collect test class 'TestModule' because it has a __init__ constructor (from: tests/test_models.py)
+    class TestModule(dict, EventSource):
+cricket/model.py:134
+  /work/src/cricket-0.2.5/cricket/model.py:134: PytestCollectionWarning: cannot collect test class 'TestCase' because it has a __init__ constructor (from: tests/test_models.py)
+    class TestCase(dict, EventSource):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 2 warnings in 1.52s
+===RUNNER===pytest
+===DONE===

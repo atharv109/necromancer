@@ -1,0 +1,27 @@
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+_____________________________ test_fmap_invocation _____________________________
+    def test_fmap_invocation():
+        def seen(p):
+            out = p.communicate()[0].decode('utf-8')
+            seen = map(os.path.basename, filter(bool, out.split('\n')))
+            return set(seen)
+        p = Popen('fmap -r {} echo'.format(TESTDIR), stdout=PIPE, shell=True)
+>       assert seen(p) == {'c', 'd', 'f', 'g', 'h'}
+E       AssertionError: assert set() == {'c', 'd', 'f', 'g', 'h'}
+E         
+E         Extra items in the right set:
+E         'c'
+E         'd'
+E         'h'
+E         'f'
+E         'g'
+E         Use -v to get more diff
+tests/test_fmap.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+/bin/sh: 1: fmap: not found
+=========================== short test summary info ============================
+FAILED tests/test_fmap.py::test_fmap_invocation - AssertionError: assert set(...
+1 failed, 2 passed in 1.11s
+===RUNNER===pytest
+===DONE===

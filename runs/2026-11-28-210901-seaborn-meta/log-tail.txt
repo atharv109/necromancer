@@ -1,0 +1,60 @@
+                                         "\n        :return:\n        ")
+E       AssertionError: "\nTests function_doc's return\n:return:\n" != "\n        Tests function_doc's return\n        :return:\n        "
+E         
+E       - Tests function_doc's return
+E       +         Tests function_doc's return
+E       ? ++++++++
+E       - :return:
+E       - 
+E       +         :return:
+E       +
+test/test_calling_function.py:32: AssertionError
+__________________ TestCallingFunction.test_function_history ___________________
+self = <test_calling_function.TestCallingFunction testMethod=test_function_history>
+    def test_function_history(self):
+>       self.assertListEqual(['function_history', 'test_function_history',
+                              'run', '__call__', 'run']
+                             , function_history()[:5])
+E       AssertionError: Lists differ: ['fun[15 chars] 'test_function_history', 'run', '__call__', 'run'] != ['fun[15 chars] 'test_function_history', '_callTestMethod', 'run', '__call__']
+E       
+E       First differing element 2:
+E       'run'
+E       '_callTestMethod'
+E       
+E       - ['function_history', 'test_function_history', 'run', '__call__', 'run']
+E       + ['function_history',
+E       +  'test_function_history',
+E       +  '_callTestMethod',
+E       +  'run',
+E       +  '__call__']
+test/test_calling_function.py:67: AssertionError
+_____________________ TestClassName.test_create_init_files _____________________
+self = <test_class_name.TestClassName testMethod=test_create_init_files>
+    def test_create_init_files(self):
+        success = True
+        path = os.path.join(os.path.dirname(__file__), 'data')
+>       create_init_files(path)
+test/test_class_name.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+path = '/work/src/seaborn-meta-1.0.0/test/data'
+    def create_init_files(path):
+        """
+            This will create __init__.py for a module path and every subdirectory
+        :param path: str of the path to start adding __init__.py to
+        :return: None
+        """
+        python_files = sorted([os.path.basename(file_)[:-3] for file_ in
+                               glob.glob(os.path.join(path, '*.py'))
+                               if not file_.endswith('__init__.py')])
+>       folders = sorted([os.path.basename(folder) for folder in os.listdir(path)
+                                                                 ^^^^^^^^^^^^^^^^
+                          if os.path.isdir(os.path.join(path, folder))])
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/seaborn-meta-1.0.0/test/data'
+seaborn_meta/class_name.py:54: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test_calling_function.py::TestCallingFunction::test_function_doc
+FAILED test/test_calling_function.py::TestCallingFunction::test_function_history
+FAILED test/test_class_name.py::TestClassName::test_create_init_files - FileN...
+3 failed, 20 passed, 1 skipped in 0.88s
+===RUNNER===pytest
+===DONE===
