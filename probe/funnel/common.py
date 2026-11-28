@@ -1,6 +1,8 @@
 """Shared helpers for the funnel steps: jsonl state, rate-limited fetch, disk guard."""
 import json
+import os
 import shutil
+import stat
 import sys
 import threading
 import time
@@ -82,3 +84,15 @@ def fetch_bytes(url, attempts=4):
             last = repr(exc)[:200]
             time.sleep(3 * 2 ** attempt)
     raise Transient(last)
+
+
+def rmtree_force(path):
+    """shutil.rmtree that also deletes read-only files (git pack files on
+    Windows); a missing path is fine. Other errors raise."""
+    def writable(func, p, exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    try:
+        shutil.rmtree(path, onexc=writable)
+    except FileNotFoundError:
+        pass

@@ -1,6 +1,7 @@
 """necro CLI: uv run necro revive <pkg>"""
 
 import argparse
+import json
 import sys
 
 from engine.runner import revive
@@ -11,9 +12,13 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("revive", help="run one revive attempt")
     r.add_argument("pkg")
+    r.add_argument("--era", type=json.loads, default=None,
+                   help="JSON era baseline {collected, passed, failed, errors, failing_ids?}:"
+                        " tags failed/partial verdicts with restored_to_era")
     args = ap.parse_args(argv)
     try:
-        result = revive(args.pkg, log=lambda s: print(s, file=sys.stderr, flush=True))
+        result = revive(args.pkg, log=lambda s: print(s, file=sys.stderr, flush=True),
+                        era=args.era)
     except Exception as exc:  # crash loudly, never silently
         print(f"necro: aborted: {exc}", file=sys.stderr, flush=True)
         return 1

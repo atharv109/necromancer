@@ -26,7 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from common import CACHE, HERE, Transient, append_jsonl, disk_low, read_jsonl
 from engine import sandbox
-from engine.runner import counts_of, first_error_of, run_meta
+from engine.runner import counts_of, failing_ids_of, first_error_of, run_meta
 from guard import DOCKER_RE, START, Gate, OomWatcher, wait_for_docker
 
 IMAGE = "necro-era:3.8"
@@ -234,6 +234,10 @@ def run_one(mode, pool_row, test_row, gate, oom, level):
             total = sum(counts.values())
             row.update(counts, collected=total, runner=run_meta(out)["runner"],
                        worked=bool(total and counts["passed"] / total >= 0.80))
+            ids = failing_ids_of(out)
+            # only a list that names every failure can be compared by ID
+            if len(ids) == counts["failed"] + counts["errors"]:
+                row["failing_ids"] = ids
             row.setdefault("first_error", first_error_of(out)[:300])
             if install_ok and not total:
                 # keep the evidence: "no tests" can also be a crashed runner

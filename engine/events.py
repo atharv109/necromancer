@@ -35,9 +35,12 @@ class EventWriter:
         self._last_ts: datetime | None = None
 
     def write(self, type: str, **fields) -> dict:  # noqa: A002
+        # ts is written to the millisecond, so compare and bump at that grain:
+        # two events in the same millisecond must still print increasing ts.
         now = datetime.now(timezone.utc)
+        now = now.replace(microsecond=now.microsecond // 1000 * 1000)
         if self._last_ts is not None and now <= self._last_ts:
-            now = self._last_ts + timedelta(microseconds=1)
+            now = self._last_ts + timedelta(milliseconds=1)
         self._last_ts = now
         event = {
             "ts": now.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z",

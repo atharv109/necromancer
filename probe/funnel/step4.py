@@ -16,9 +16,9 @@ import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
-from common import CACHE, HERE, REPO, Transient, append_jsonl, disk_low, read_jsonl
+from common import CACHE, HERE, REPO, Transient, append_jsonl, disk_low, read_jsonl, rmtree_force
 from engine import events, source
-from engine.runner import FRAME_RE, SUMM_FRAME_RE, UT_FILE_RE, first_error_of
+from engine.runner import FRAME_RE, SUMM_FRAME_RE, UT_FILE_RE, output_tail, reason_error_of
 from era import NETWORK_RE, install_error
 from guard import DOCKER_RE, START, Gate, OomWatcher, wait_for_docker
 
@@ -96,7 +96,7 @@ def read_logs(work_root):
 def run_one(row, gate, oom, level):
     name = row["name"]
     work_root = ROOT / slug(name)
-    shutil.rmtree(work_root, ignore_errors=True)
+    rmtree_force(work_root)
     work_root.mkdir(parents=True)
     run_id = None
     keep = False
@@ -114,9 +114,13 @@ def run_one(row, gate, oom, level):
                     "pypi_version": latest}
         mark = len(oom.names)
         env = dict(os.environ, NECRO_WORK_ROOT=str(work_root), PYTHONIOENCODING="utf-8")
+        era = {k: row[k] for k in ("collected", "passed", "failed", "errors")}
+        if "failing_ids" in row:
+            era["failing_ids"] = row["failing_ids"]
         try:
             proc = subprocess.run(
-                ["uv", "run", "--no-sync", "necro", "revive", name], cwd=REPO, env=env,
+                ["uv", "run", "--no-sync", "necro", "revive", name, "--era", json.dumps(era)],
+                cwd=REPO, env=env,
                 capture_output=True, text=True, encoding="utf-8", errors="replace",
                 timeout=RUN_TIMEOUT_S)
             code, console = proc.returncode, proc.stdout + proc.stderr
@@ -169,32 +173,36 @@ def run_one(row, gate, oom, level):
         install_ok = baselines[-1]["install_ok"] if baselines else False
         # after a git restart the engine saves no log of the new baseline
         stale = git and len(logs) == 1 and logs[0][0] == "baseline.log"
+        tail20 = []
         if verdict["status"] in ("already_works", "revived"):
             err = loc = ""
         elif stale:
             err, loc = (baselines[-1].get("first_error") or ""), ""
         else:
-            err = first_error_of(final_log) or (baselines[-1].get("first_error") or "")
+            err = reason_error_of(final_log) or (baselines[-1].get("first_error") or "")
             if "===INSTALLFAIL===" in final_log:
                 err = install_error([ln.strip() for ln in final_log.splitlines() if ln.strip()])[:300]
             loc = error_location(final_log, err)
+            if not err:
+                tail20 = output_tail(final_log, 20)
         run_dir = REPO / "runs" / run_id
         tail = [ln for ln in final_log.splitlines() if ln.strip()][-60:]
         (run_dir / "log-tail.txt").write_text("\n".join(tail) + "\n", encoding="utf-8")
         return dict(
             base, status=verdict["status"], run_id=run_id, reason=verdict.get("reason", ""),
             tests_modernized=bool(verdict.get("tests_modernized")),
+            restored_to_era=bool(verdict.get("restored_to_era")),
             git_source=git, repo_baseline_unlogged=stale,
             install_ok=install_ok,
             baseline={k: baselines[-1][k] for k in ("collected", "passed", "failed", "errors")}
             if baselines else None,
             after=verdict.get("after"),
             rules=[e["rule_id"] for e in evs if e["type"] == "rule_applied"],
-            error=err, location=loc)
+            error=err, location=loc, **({"error_tail": tail20} if tail20 else {}))
     finally:
         if not keep:
             discard(run_id)
-        shutil.rmtree(work_root, ignore_errors=True)
+        rmtree_force(work_root)
 
 
 def main(limit=None):

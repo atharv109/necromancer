@@ -33,7 +33,7 @@ rule_applied {rule_id, title, spec_path, files, diff}
 tests_run    {collected, passed, failed, errors, duration_s, output_tail}
 test_dependency {distribution, module, rule_id, test_file?}
 verdict      {status: "revived"|"partial"|"failed"|"blocked"|"already_works", reason, before, after,
-              author_2to3?, tests_modernized?, modernize_transforms?}
+              author_2to3?, tests_modernized?, modernize_transforms?, restored_to_era?, error_tail?}
 ```
 
 - `spec_path` points at the migration rule's spec under `.kiro/specs/`.
@@ -103,6 +103,17 @@ against the schemas and checks the `seq` / `ts` invariants
   tree and in the installed package), the sandbox re-runs once with
   `--import-mode=importlib` and records it here. This changes how tests are
   discovered, never the tests themselves.
+- `tests_run` and `baseline` may carry `failing_ids: string[]` (defaults to
+  empty when absent): IDs of failing/erroring tests, pytest node IDs from the
+  short test summary (the sandbox runs pytest with `-rfE`), or unittest
+  `module.Class.method`.
+- `verdict` may carry `restored_to_era: bool`, only on `failed`/`partial`
+  verdicts of a run given an era baseline (`necro revive <pkg> --era <json>`):
+  true when no test fails now that did not already fail on Python 3.8 in the
+  package's release era (engine/restore.py). A separate tier: `status` is
+  unchanged. Absent when no era baseline was given.
+- `verdict` may carry `error_tail: string[]` (at most 20): the last output
+  lines, when no error line could be extracted for the `reason`.
 - `verdict` may carry `author_2to3: bool` (defaults to false when absent;
   true when the run's revival chain included the r004-author-2to3 rule).
   Additive: validators must accept events without these fields.

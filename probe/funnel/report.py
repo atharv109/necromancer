@@ -53,6 +53,8 @@ def table(rows, head):
 def verdict_key(r):
     if r["status"] == "revived" and r.get("tests_modernized"):
         return "revived (tests modernized)"
+    if r.get("restored_to_era"):  # engine verdict field (engine/restore.py)
+        return "restored to era"
     return r["status"]
 
 
@@ -92,7 +94,8 @@ def main():
     ], ["stage", "packages"])
     L += ["", "## Verdicts for packages that broke on 3.13", ""]
     L += table([[k, verdicts[k]] for k in
-                ("revived", "revived (tests modernized)", "partial", "blocked", "failed")],
+                ("revived", "revived (tests modernized)", "restored to era", "partial",
+                 "blocked", "failed")],
                ["verdict", "packages"])
     if not_run:
         L += ["", "Worked then but no engine verdict: " +
