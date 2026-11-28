@@ -1,0 +1,1 @@
+glowworm/__init__.py ends with `find = main.find_by_input_key` but only binds `glowworm`, so the package import raises NameError; no reachable API.

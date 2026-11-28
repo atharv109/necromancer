@@ -1,0 +1,1 @@
+Public class CellularAutomaton draws its initial state with random.randint (its constructor is non-deterministic) and its length=None form runs `stty` via os.popen; no deterministic public call exists. Its only other public names are BORDER (lambdas) and main (argparse CLI).

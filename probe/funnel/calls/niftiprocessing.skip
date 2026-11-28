@@ -1,0 +1,1 @@
+package __init__ imports nifti, which imports SimpleITK; the numpyhelper functions need ndarray inputs (in-place ops fail on lists), so only rotate_image takes literals

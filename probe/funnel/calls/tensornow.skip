@@ -1,0 +1,1 @@
+tensornow: the Now class calls the tensornow.com HTTP API in its constructor and in every method (requests.post); util.py is empty and __init__ only re-exports Now. No pure API to call.

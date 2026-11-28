@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "channeling"}
+{"call": "channeling.tools.uuid_from_tag(\"<@!123456789012345678>\")", "index": 1, "kind": "value", "result": "'123456789012345678'"}
+{"call": "channeling.tools.uuid_from_tag(\"<@123456789012345678>\")", "index": 2, "kind": "value", "result": "'123456789012345678'"}
+{"call": "channeling.tools.uuid_from_tag(\"hello\")", "index": 3, "kind": "value", "result": "None"}
+{"call": "channeling.tools.uuid_from_tag(\"\")", "index": 4, "kind": "value", "result": "None"}
+{"call": "channeling.tools.uuid_from_tag(\"<@!12345>\")", "index": 5, "kind": "value", "result": "None"}
+{"call": "channeling.tools.uuid_from_tag(12)", "index": 6, "kind": "raised", "result": "TypeError: expected string or bytes-like object"}
+{"call": "channeling.tools.tag_from_uuid(\"123456789012345678\")", "index": 7, "kind": "value", "result": "'<@!123456789012345678>'"}
+{"call": "channeling.tools.tag_from_uuid(0)", "index": 8, "kind": "value", "result": "'<@!0>'"}
+{"call": "channeling.tools.tag_from_uuid(\"ünï\")", "index": 9, "kind": "value", "result": "'<@!ünï>'"}
+{"call": "channeling.tools.channel_id_from_tag(\"<#123456789012345678>\")", "index": 10, "kind": "value", "result": "'123456789012345678'"}
+{"call": "channeling.tools.channel_id_from_tag(\"<#12>\")", "index": 11, "kind": "value", "result": "None"}
+{"call": "channeling.tools.channel_id_from_tag(\"<@!123456789012345678>\")", "index": 12, "kind": "value", "result": "None"}
+{"call": "channeling.tools.tag_from_channel_id(987654321098765432)", "index": 13, "kind": "value", "result": "'<#987654321098765432>'"}
+{"call": "channeling.tools.tag_from_channel_id(\"abc\")", "index": 14, "kind": "value", "result": "'<#abc>'"}
+{"call": "channeling.tools.generic_id_from_tag(\"<@!123456789012345678>\")", "index": 15, "kind": "value", "result": "{'id': '123456789012345678', 'type': 'user'}"}
+{"call": "channeling.tools.generic_id_from_tag(\"<#123456789012345678>\")", "index": 16, "kind": "value", "result": "{'id': '123456789012345678', 'type': 'channel'}"}
+{"call": "channeling.tools.generic_id_from_tag(\"nothing\")", "index": 17, "kind": "value", "result": "None"}
+{"call": "channeling.tools.generic_id_from_tag(\"<@123456789012345678>\")", "index": 18, "kind": "value", "result": "{'id': '123456789012345678', 'type': 'user'}"}
+{"call": "channeling.message_formatting.quote(\"hello\\nworld\")", "index": 19, "kind": "value", "result": "'> hello\\n> world'"}
+{"call": "channeling.message_formatting.quote(\"\")", "index": 20, "kind": "value", "result": "'> '"}
+{"call": "channeling.message_formatting.info(\"line one\\nline two\\n\")", "index": 21, "kind": "value", "result": "'> line one\\n> line two\\n> '"}
+{"call": "channeling.message_formatting.warn(\"ünïcode ✓\")", "index": 22, "kind": "value", "result": "'> ünïcode ✓'"}
+{"call": "channeling.message_formatting.error(\"a\\n\\nb\")", "index": 23, "kind": "value", "result": "'> a\\n> \\n> b'"}
+{"call": "channeling.message_formatting.error(-1)", "index": 24, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'split'"}

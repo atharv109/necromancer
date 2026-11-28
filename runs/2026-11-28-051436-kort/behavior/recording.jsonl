@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "kort"}
+{"call": "kort.helpers.algo.encode(0)", "index": 1, "kind": "value", "result": "'K'"}
+{"call": "kort.helpers.algo.encode(1)", "index": 2, "kind": "value", "result": "'M'"}
+{"call": "kort.helpers.algo.encode(57)", "index": 3, "kind": "value", "result": "'MF'"}
+{"call": "kort.helpers.algo.encode(3000)", "index": 4, "kind": "value", "result": "'MBC'"}
+{"call": "kort.helpers.algo.encode(123456789)", "index": 5, "kind": "value", "result": "'xPDzd'"}
+{"call": "kort.helpers.algo.encode(1000000000000000000)", "index": 6, "kind": "value", "result": "'BbH5S95xHBY'"}
+{"call": "kort.helpers.algo.encode(-5)", "index": 7, "kind": "value", "result": "''"}
+{"call": "kort.helpers.algo.encode(\"12\")", "index": 8, "kind": "raised", "result": "TypeError: '>' not supported between instances of 'str' and 'int'"}
+{"call": "kort.helpers.algo.encode(None)", "index": 9, "kind": "raised", "result": "TypeError: '>' not supported between instances of 'NoneType' and 'int'"}
+{"call": "kort.helpers.algo.encode(2.5)", "index": 10, "kind": "raised", "result": "TypeError: list indices must be integers or slices, not float"}
+{"call": "kort.helpers.algo.decode(\"K\")", "index": 11, "kind": "value", "result": "0"}
+{"call": "kort.helpers.algo.decode(\"KM\")", "index": 12, "kind": "value", "result": "1"}
+{"call": "kort.helpers.algo.decode(\"zzzz\")", "index": 13, "kind": "value", "result": "5284400"}
+{"call": "kort.helpers.algo.decode(\"0\")", "index": 14, "kind": "raised", "result": "ValueError: '0' is not in list"}
+{"call": "kort.helpers.algo.decode(\"\")", "index": 15, "kind": "value", "result": "0"}
+{"call": "kort.helpers.algo.decode(\"Kx\")", "index": 16, "kind": "value", "result": "21"}
+{"call": "kort.helpers.algo.decode(5)", "index": 17, "kind": "raised", "result": "TypeError: 'int' object is not iterable"}
+{"call": "kort.helpers.algo.decode(\"bcdfgh\")", "index": 18, "kind": "value", "result": "7542147895"}
+{"call": "kort.helpers.algo.decode(\"NNNNNNNNNNNNNNNNNNNN\")", "index": 19, "kind": "value", "result": "6366805760909027985741435139224000"}
+{"call": "kort.helpers.algo.encode(42)", "index": 20, "kind": "value", "result": "'y'"}

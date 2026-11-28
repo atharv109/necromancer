@@ -1,0 +1,1 @@
+catbind only accepts pandas Categorical objects (it calls .astype on each argument), and literal arguments cannot build one, so every literal call raises AttributeError.

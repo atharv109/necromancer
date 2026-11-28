@@ -1,0 +1,1 @@
+helper.py annotates a parameter as list[Pattern], which raises TypeError on Python 3.8 at import, so the record run cannot load it.

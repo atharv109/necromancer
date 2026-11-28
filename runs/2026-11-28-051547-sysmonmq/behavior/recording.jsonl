@@ -1,0 +1,29 @@
+{"dropped_count": 0, "module_name": "sysmonmq"}
+{"call": "sysmonmq.util.merge({\"a\": 1}, {\"b\": 2})", "index": 1, "kind": "value", "result": "{'a': 1, 'b': 2}"}
+{"call": "sysmonmq.util.merge({\"a\": {\"x\": 1}}, {\"a\": {\"y\": [1, 2]}})", "index": 2, "kind": "value", "result": "{'a': {'x': 1, 'y': [1, 2]}}"}
+{"call": "sysmonmq.util.merge({\"a\": {\"x\": 1}}, {\"a\": {\"y\": [1, 2]}}, limit=1)", "index": 3, "kind": "value", "result": "{'a': {'x': 1}}"}
+{"call": "sysmonmq.util.merge({\"a\": {\"x\": 1}}, {\"a\": {\"x\": 5}}, limit=0)", "index": 4, "kind": "value", "result": "{'a': {'x': 1}}"}
+{"call": "sysmonmq.util.merge({}, {\"k\": None}, merge_none=True)", "index": 5, "kind": "value", "result": "{'k': None}"}
+{"call": "sysmonmq.util.merge({\"k\": 3}, {\"k\": None})", "index": 6, "kind": "value", "result": "{'k': 3}"}
+{"call": "sysmonmq.util.merge({\"a\": [1]}, {\"a\": [2, 3]}, replace_lists=True)", "index": 7, "kind": "value", "result": "{'a': [2, 3]}"}
+{"call": "sysmonmq.util.merge({\"a\": [1]}, {\"a\": [2, 3]})", "index": 8, "kind": "value", "result": "{'a': [1, 2, 3]}"}
+{"call": "sysmonmq.util.merge({\"a\": 1}, {\"a\": \"text\"}, replace_type=False)", "index": 9, "kind": "value", "result": "{'a': 1}"}
+{"call": "sysmonmq.util.merge({\"a\": None}, {\"a\": {\"b\": 1}}, level=3)", "index": 10, "kind": "value", "result": "{'a': {'b': 1}}"}
+{"call": "sysmonmq.util.merge({\"a\": 1.5}, {\"a\": 2.5})", "index": 11, "kind": "value", "result": "{'a': 2.5}"}
+{"call": "sysmonmq.util.merge({\"u\": \"s\"}, {\"u\": \"ü\"})", "index": 12, "kind": "value", "result": "{'u': 'ü'}"}
+{"call": "sysmonmq.util.merge({}, {})", "index": 13, "kind": "value", "result": "{}"}
+{"call": "sysmonmq.util.deepcopy({\"a\": {\"b\": [1, 2, {\"c\": None}]}})", "index": 14, "kind": "value", "result": "{'a': {'b': [1, 2, {'c': None}]}}"}
+{"call": "sysmonmq.util.deepcopy({})", "index": 15, "kind": "value", "result": "{}"}
+{"call": "sysmonmq.util.deepcopy({\"x\": \"unicode ünïcode\", \"n\": -7})", "index": 16, "kind": "value", "result": "{'n': -7, 'x': 'unicode ünïcode'}"}
+{"call": "sysmonmq.util.without_keys({\"a\": 1, \"b\": 2, \"c\": 3}, [\"a\", \"c\"])", "index": 17, "kind": "value", "result": "{'b': 2}"}
+{"call": "sysmonmq.util.without_keys({\"a\": 1}, [])", "index": 18, "kind": "value", "result": "{'a': 1}"}
+{"call": "sysmonmq.util.with_keys({\"a\": 1, \"b\": 2}, [\"b\", \"z\"])", "index": 19, "kind": "value", "result": "{'b': 2}"}
+{"call": "sysmonmq.util.with_keys({\"a\": 1}, [])", "index": 20, "kind": "value", "result": "[]"}
+{"call": "sysmonmq.util.check_opts({\"name\": \"x\", \"bad\": 1}, [\"name\", \"port\"], [\"name\", \"port\"], \"section\")", "index": 21, "kind": "value", "result": "False"}
+{"call": "sysmonmq.util.check_opts({\"port\": None}, [\"port\"], [\"port\"])", "index": 22, "kind": "value", "result": "False"}
+{"call": "sysmonmq.util.checkOptions({\"name\": \"x\"}, [\"name\"], [])", "index": 23, "kind": "value", "result": "False"}
+{"call": "sysmonmq.util.inherit_opts({\"a\": None, \"b\": 2}, {\"a\": 1, \"b\": 3})", "index": 24, "kind": "value", "result": "None"}
+{"call": "sysmonmq.util.slugify(\"Hello World! Ünïcode\")", "index": 25, "kind": "value", "result": "'hello_world_unicode'"}
+{"call": "sysmonmq.util.slugify(\"  Temp: 21.5 C  \")", "index": 26, "kind": "value", "result": "'temp_21_5_c'"}
+{"call": "sysmonmq.util.slugify(\"\")", "index": 27, "kind": "value", "result": "''"}
+{"call": "sysmonmq.util.slugify(12)", "index": 28, "kind": "raised", "result": "TypeError: decoding to str: need a bytes-like object, int found"}

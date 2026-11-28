@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "epdnorway"}
+{"call": "epdnorway.epdnorway.ensure_list([1, 2])", "index": 1, "kind": "value", "result": "[1, 2]"}
+{"call": "epdnorway.epdnorway.ensure_list(\"single\")", "index": 2, "kind": "value", "result": "['single']"}
+{"call": "epdnorway.epdnorway.ensure_list({\"a\": 1})", "index": 3, "kind": "value", "result": "[{'a': 1}]"}
+{"call": "epdnorway.epdnorway.ensure_list([])", "index": 4, "kind": "value", "result": "[]"}
+{"call": "epdnorway.epdnorway.ensure_list((\"a\", \"b\"))", "index": 5, "kind": "value", "result": "[('a', 'b')]"}
+{"call": "epdnorway.epdnorway.forceFloat(None)", "index": 6, "kind": "value", "result": "0.0"}
+{"call": "epdnorway.epdnorway.forceFloat(3)", "index": 7, "kind": "value", "result": "3.0"}
+{"call": "epdnorway.epdnorway.forceFloat(\"2.5\")", "index": 8, "kind": "value", "result": "2.5"}
+{"call": "epdnorway.epdnorway.forceFloat(\"-0.75\")", "index": 9, "kind": "value", "result": "-0.75"}
+{"call": "epdnorway.epdnorway.forceFloat(1e-3)", "index": 10, "kind": "value", "result": "0.001"}
+{"call": "epdnorway.epdnorway.forceFloat(\"abc\")", "index": 11, "kind": "raised", "result": "ValueError: could not convert string to float: 'abc'"}
+{"call": "epdnorway.epdnorway.forceFloat(0)", "index": 12, "kind": "value", "result": "0.0"}
+{"call": "epdnorway.epdnorway.short_desc({\"common:shortDescription\": \"Global warming\", \"x\": 1})", "index": 13, "kind": "value", "result": "'Global warming'"}
+{"call": "epdnorway.epdnorway.short_desc({\"common:shortDescription\": \"Eutrophication\"})", "index": 14, "kind": "value", "result": "'Eutrophication'"}
+{"call": "epdnorway.epdnorway.short_desc({})", "index": 15, "kind": "raised", "result": "KeyError: 'common:shortDescription'"}
+{"call": "epdnorway.epdnorway.filterByLang([{\"@xml:lang\": \"no\", \"#text\": \"a\"}, {\"@xml:lang\": \"en\", \"#text\": \"b\"}], \"en\")", "index": 16, "kind": "value", "result": "[{'@xml:lang': 'en', '#text': 'b'}]"}
+{"call": "epdnorway.epdnorway.filterByLang([], \"no\")", "index": 17, "kind": "value", "result": "[]"}
+{"call": "epdnorway.epdnorway.filterByProp([{\"@id\": \"x1\"}, {\"@id\": \"x2\"}], \"x2\")", "index": 18, "kind": "value", "result": "[{'@id': 'x2'}]"}
+{"call": "epdnorway.epdnorway.filterByProp([{\"@id\": \"x1\"}], \"nope\")", "index": 19, "kind": "value", "result": "[]"}
+{"call": "epdnorway.epdnorway.filterByProp([], \"z\")", "index": 20, "kind": "value", "result": "[]"}
+{"call": "epdnorway.epdnorway.filterShortDescByLang([{\"common:shortDescription\": {\"@xml:lang\": \"no\", \"#text\": \"A\"}}, {\"common:shortDescription\": {\"@xml:lang\": \"en\", \"#text\": \"B\"}}], \"no\")", "index": 21, "kind": "value", "result": "[{'common:shortDescription': {'@xml:lang': 'no', '#text': 'A'}}]"}
+{"call": "epdnorway.epdnorway.filterShortDescByLang([{\"common:shortDescription\": {\"@xml:lang\": \"en\", \"#text\": \"B\"}}], \"en\")", "index": 22, "kind": "value", "result": "[{'common:shortDescription': {'@xml:lang': 'en', '#text': 'B'}}]"}

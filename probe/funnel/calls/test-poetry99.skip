@@ -1,0 +1,1 @@
+test-poetry99: the public entry point create_app builds a Flask app and creates an instance folder on disk, so it is filesystem I/O.

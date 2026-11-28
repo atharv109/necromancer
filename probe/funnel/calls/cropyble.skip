@@ -1,0 +1,1 @@
+cropyble: the Cropyble constructor opens an image file from disk and runs pytesseract OCR; get_box, get_words and crop depend on that object or on file paths.

@@ -1,0 +1,24 @@
+{"dropped_count": 0, "module_name": "SimConf"}
+{"call": "SimConf.propertys.StrProperty(\"abc\")", "index": 1, "kind": "value", "result": "'abc'"}
+{"call": "SimConf.propertys.StrProperty(\"\")", "index": 2, "kind": "value", "result": "''"}
+{"call": "SimConf.propertys.StrProperty(\"ünï ✓\")", "index": 3, "kind": "value", "result": "'ünï ✓'"}
+{"call": "SimConf.propertys.StrProperty(5)", "index": 4, "kind": "raised", "result": "TypeError: Use only <class 'str'>"}
+{"call": "SimConf.propertys.StrProperty(None)", "index": 5, "kind": "raised", "result": "TypeError: Use only <class 'str'>"}
+{"call": "SimConf.propertys.IntProperty(3)", "index": 6, "kind": "value", "result": "3"}
+{"call": "SimConf.propertys.IntProperty(-7)", "index": 7, "kind": "value", "result": "-7"}
+{"call": "SimConf.propertys.IntProperty(0)", "index": 8, "kind": "value", "result": "0"}
+{"call": "SimConf.propertys.IntProperty(10000000000)", "index": 9, "kind": "value", "result": "10000000000"}
+{"call": "SimConf.propertys.IntProperty(2.5)", "index": 10, "kind": "raised", "result": "TypeError: Use only <class 'int'>"}
+{"call": "SimConf.propertys.IntProperty(\"3\")", "index": 11, "kind": "raised", "result": "TypeError: Use only <class 'int'>"}
+{"call": "SimConf.propertys.FloatProperty(2.5)", "index": 12, "kind": "value", "result": "2.5"}
+{"call": "SimConf.propertys.FloatProperty(-0.0)", "index": 13, "kind": "value", "result": "-0.0"}
+{"call": "SimConf.propertys.FloatProperty(1)", "index": 14, "kind": "raised", "result": "TypeError: Use only <class 'float'>"}
+{"call": "SimConf.propertys.ListProperty([1, \"a\", None])", "index": 15, "kind": "value", "result": "[1, 'a', None]"}
+{"call": "SimConf.propertys.ListProperty([])", "index": 16, "kind": "value", "result": "[]"}
+{"call": "SimConf.propertys.ListProperty((1, 2))", "index": 17, "kind": "raised", "result": "TypeError: Use only <class 'list'>"}
+{"call": "SimConf.propertys.BoolProperty(True)", "index": 18, "kind": "value", "result": "True"}
+{"call": "SimConf.propertys.BoolProperty(0)", "index": 19, "kind": "raised", "result": "TypeError: Use only <class 'bool'>"}
+{"call": "SimConf.propertys.DictProperty({\"k\": [1, 2], \"z\": None})", "index": 20, "kind": "value", "result": "{'k': [1, 2], 'z': None}"}
+{"call": "SimConf.propertys.DictProperty([])", "index": 21, "kind": "raised", "result": "TypeError: Use only <class 'dict'>"}
+{"call": "SimConf.propertys.TupleProperty((1, \"x\"))", "index": 22, "kind": "value", "result": "(1, 'x')"}
+{"call": "SimConf.propertys.TupleProperty([1, 2])", "index": 23, "kind": "raised", "result": "TypeError: Use only <class 'tuple'>"}

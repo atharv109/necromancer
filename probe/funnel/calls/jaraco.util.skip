@@ -1,0 +1,1 @@
+Module jaraco is a namespace directory with no __init__.py, so the validator cannot bind it as a top-level module; the usable API is jaraco.util.numbers.coerce and throws_exception, and Dice returns an object with no deterministic repr.

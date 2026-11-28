@@ -1,0 +1,1 @@
+Every gradient function calls os.system("") (a subprocess), and random() uses randomness.

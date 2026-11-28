@@ -1,0 +1,1 @@
+topsis needs numpy arrays (uses a.T); __init__.py is empty and topsis.py is not reachable from the module without a submodule path, so no pure call with literal args does real work.

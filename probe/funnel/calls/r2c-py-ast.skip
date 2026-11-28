@@ -1,0 +1,1 @@
+Only pure surface is MethodVisitor/DumbScopeVisitor bookkeeping over empty state (is_imported, is_method_of, get_symbol_value_nodes); without visiting an AST every call returns False, {} or [], and the real work takes ast nodes that literal arguments cannot build.

@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "repr_utils"}
+{"call": "repr_utils.Header(\"Title\")", "index": 1, "kind": "value", "result": "Title"}
+{"call": "repr_utils.Header(\"Sub\", 2)", "index": 2, "kind": "value", "result": "Sub"}
+{"call": "repr_utils.Header(\"Deep\", 4)", "index": 3, "kind": "value", "result": "Deep"}
+{"call": "repr_utils.Header(\"ünïcode\", 3)", "index": 4, "kind": "value", "result": "ünïcode"}
+{"call": "repr_utils.Header(\"\", 1)", "index": 5, "kind": "value", "result": ""}
+{"call": "repr_utils.Header(42)", "index": 6, "kind": "value", "result": "TypeError: __repr__ returned non-string (type int)"}
+{"call": "repr_utils.Link(\"https://example.com\", \"Example\")", "index": 7, "kind": "value", "result": "Example: https://example.com"}
+{"call": "repr_utils.Link(\"\", \"\")", "index": 8, "kind": "value", "result": ": "}
+{"call": "repr_utils.Link(\"http://a.b/c?d=1\", \"ünï\")", "index": 9, "kind": "value", "result": "ünï: http://a.b/c?d=1"}
+{"call": "repr_utils.List([\"a\", \"b\", \"c\"])", "index": 10, "kind": "value", "result": " - a\n - b\n - c"}
+{"call": "repr_utils.List([\"a\", \"b\"], numbered=True)", "index": 11, "kind": "value", "result": " 1. a\n 2. b"}
+{"call": "repr_utils.List({\"k\": \"v\", \"n\": \"w\"})", "index": 12, "kind": "value", "result": " - k: v\n - n: w"}
+{"call": "repr_utils.List([[\"nested\", \"x\"], \"y\"])", "index": 13, "kind": "value", "result": "     - nested\n     - x\n - y"}
+{"call": "repr_utils.List([])", "index": 14, "kind": "value", "result": ""}
+{"call": "repr_utils.List({\"a\": {\"b\": \"c\"}})", "index": 15, "kind": "value", "result": " - a\n     - b: c"}
+{"call": "repr_utils.List([\"a\"]).get_value_repr(\"b\")", "index": 16, "kind": "value", "result": " - b"}
+{"call": "repr_utils.List.instance_of_any(\"abc\", [])", "index": 17, "kind": "value", "result": "False"}
+{"call": "repr_utils.List.instance_of_any([1], [])", "index": 18, "kind": "value", "result": "False"}
+{"call": "repr_utils.List.instance_of_any(None, [])", "index": 19, "kind": "value", "result": "False"}
+{"call": "repr_utils.Table([\"name\", \"qty\"], [[\"apple\", \"3\"], [\"pear\", \"5\"]])", "index": 20, "kind": "value", "result": "| name   |   qty |\n|--------|-------|\n| apple  |     3 |\n| pear   |     5 |"}
+{"call": "repr_utils.Table([\"x\"], [])", "index": 21, "kind": "value", "result": "| x   |\n|-----|"}
+{"call": "repr_utils.Table([\"a\", \"b\"], [[\"1\", \"2\"]], has_index=True)", "index": 22, "kind": "value", "result": "|   a |   b |\n|-----|-----|\n|   1 |   2 |"}

@@ -1,0 +1,1 @@
+Its only real behavior is lookup and service_status against a live gglsbl-rest server; with no server lookup only raises TypeError, and constructing the client yields only an object with no deterministic repr.

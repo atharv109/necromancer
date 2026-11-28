@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "combilog_handler"}
+{"call": "combilog_handler.socketerror.get_closure_error(4000)", "index": 1, "kind": "value", "result": "'No service was found for the supplied secret.'"}
+{"call": "combilog_handler.socketerror.get_closure_error(4001)", "index": 2, "kind": "value", "result": "\"Missing query parameter 'connectionType' in connection url.\""}
+{"call": "combilog_handler.socketerror.get_closure_error(4002)", "index": 3, "kind": "value", "result": "'Secret supplied was not in the required format: String.'"}
+{"call": "combilog_handler.socketerror.get_closure_error(4003)", "index": 4, "kind": "value", "result": "'Secret supplied is already in use by another service.'"}
+{"call": "combilog_handler.socketerror.get_closure_error(4004)", "index": 5, "kind": "value", "result": "'Unknown Closure Code. Please check aggregator logs.'"}
+{"call": "combilog_handler.socketerror.get_closure_error(1000)", "index": 6, "kind": "value", "result": "'Unknown Closure Code. Please check aggregator logs.'"}
+{"call": "combilog_handler.socketerror.get_closure_error(0)", "index": 7, "kind": "value", "result": "'Unknown Closure Code. Please check aggregator logs.'"}
+{"call": "combilog_handler.socketerror.get_closure_error(-1)", "index": 8, "kind": "value", "result": "'Unknown Closure Code. Please check aggregator logs.'"}
+{"call": "combilog_handler.socketerror.get_closure_error(None)", "index": 9, "kind": "value", "result": "'Unknown Closure Code. Please check aggregator logs.'"}
+{"call": "combilog_handler.socketerror.get_closure_error(\"4000\")", "index": 10, "kind": "value", "result": "'Unknown Closure Code. Please check aggregator logs.'"}
+{"call": "combilog_handler.socketerror.get_closure_error(4000.0)", "index": 11, "kind": "value", "result": "'No service was found for the supplied secret.'"}
+{"call": "combilog_handler.socketerror.get_closure_error([4000])", "index": 12, "kind": "raised", "result": "TypeError: unhashable type: 'list'"}
+{"call": "combilog_handler.socketerror.get_closure_error({4000: 1})", "index": 13, "kind": "raised", "result": "TypeError: unhashable type: 'dict'"}
+{"call": "combilog_handler.socketerror.ClosureCodes(4000)", "index": 14, "kind": "value", "result": "<ClosureCodes.UNREGISTERED_SERVICE: 4000>"}
+{"call": "combilog_handler.socketerror.ClosureCodes(4001)", "index": 15, "kind": "value", "result": "<ClosureCodes.INVALID_CONNECTION_QUERY_PARAM: 4001>"}
+{"call": "combilog_handler.socketerror.ClosureCodes(4002)", "index": 16, "kind": "value", "result": "<ClosureCodes.INVALID_SECRET: 4002>"}
+{"call": "combilog_handler.socketerror.ClosureCodes(4003)", "index": 17, "kind": "value", "result": "<ClosureCodes.SECRET_IN_USE: 4003>"}
+{"call": "combilog_handler.socketerror.ClosureCodes(0)", "index": 18, "kind": "raised", "result": "ValueError: 0 is not a valid ClosureCodes"}
+{"call": "combilog_handler.socketerror.ClosureCodes(9999)", "index": 19, "kind": "raised", "result": "ValueError: 9999 is not a valid ClosureCodes"}
+{"call": "combilog_handler.socketerror.ClosureCodes(\"x\")", "index": 20, "kind": "raised", "result": "ValueError: 'x' is not a valid ClosureCodes"}
+{"call": "combilog_handler.socketerror.ClosureCodes(None)", "index": 21, "kind": "raised", "result": "ValueError: None is not a valid ClosureCodes"}
+{"call": "combilog_handler.socketerror.ClosureCodes(4000.0)", "index": 22, "kind": "value", "result": "<ClosureCodes.UNREGISTERED_SERVICE: 4000>"}

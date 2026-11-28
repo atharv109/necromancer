@@ -1,0 +1,32 @@
+{"dropped_count": 0, "module_name": "trigonometry"}
+{"call": "trigonometry.sin_a(3, 4, 5)", "index": 1, "kind": "value", "result": "0.6"}
+{"call": "trigonometry.cos_a(3, 4, 5)", "index": 2, "kind": "value", "result": "0.8"}
+{"call": "trigonometry.tan_a(3, 4, 5)", "index": 3, "kind": "value", "result": "0.75"}
+{"call": "trigonometry.cot_a(3, 4, 5)", "index": 4, "kind": "value", "result": "1.3333333333333333"}
+{"call": "trigonometry.sec_a(3, 4, 5)", "index": 5, "kind": "value", "result": "1.25"}
+{"call": "trigonometry.cosec_a(3, 4, 5)", "index": 6, "kind": "value", "result": "1.6666666666666667"}
+{"call": "trigonometry.sin_a(1.5, 0, 2)", "index": 7, "kind": "value", "result": "0.75"}
+{"call": "trigonometry.tan_a(1, 0, 1)", "index": 8, "kind": "raised", "result": "ZeroDivisionError: division by zero"}
+{"call": "trigonometry.sin_a(3, 4, 0)", "index": 9, "kind": "raised", "result": "ZeroDivisionError: division by zero"}
+{"call": "trigonometry.cos_a(0, 0, 0)", "index": 10, "kind": "raised", "result": "ZeroDivisionError: division by zero"}
+{"call": "trigonometry.sin_a(\"a\", 1, 2)", "index": 11, "kind": "raised", "result": "TypeError: unsupported operand type(s) for /: 'str' and 'int'"}
+{"call": "trigonometry.cosec_a(0, 2, 2)", "index": 12, "kind": "raised", "result": "ZeroDivisionError: division by zero"}
+{"call": "trigonometry.sin_ang(0)", "index": 13, "kind": "value", "result": "'0'"}
+{"call": "trigonometry.sin_ang(30)", "index": 14, "kind": "value", "result": "'1/2'"}
+{"call": "trigonometry.sin_ang(45)", "index": 15, "kind": "value", "result": "'1/√2'"}
+{"call": "trigonometry.sin_ang(60)", "index": 16, "kind": "value", "result": "'√3/2'"}
+{"call": "trigonometry.sin_ang(90)", "index": 17, "kind": "value", "result": "'1'"}
+{"call": "trigonometry.sin_ang(15)", "index": 18, "kind": "value", "result": "None"}
+{"call": "trigonometry.sin_ang(30.0)", "index": 19, "kind": "value", "result": "'1/2'"}
+{"call": "trigonometry.sin_ang(\"30\")", "index": 20, "kind": "value", "result": "None"}
+{"call": "trigonometry.cos_ang(60)", "index": 21, "kind": "value", "result": "'1/2'"}
+{"call": "trigonometry.cos_ang(90)", "index": 22, "kind": "value", "result": "'0'"}
+{"call": "trigonometry.tan_ang(45)", "index": 23, "kind": "value", "result": "'1'"}
+{"call": "trigonometry.tan_ang(90)", "index": 24, "kind": "value", "result": "'undefined'"}
+{"call": "trigonometry.cot_ang(0)", "index": 25, "kind": "value", "result": "'undefined'"}
+{"call": "trigonometry.cot_ang(30)", "index": 26, "kind": "value", "result": "'√3'"}
+{"call": "trigonometry.sec_ang(90)", "index": 27, "kind": "value", "result": "'undefined'"}
+{"call": "trigonometry.sec_ang(60)", "index": 28, "kind": "value", "result": "'2'"}
+{"call": "trigonometry.cosec_ang(90)", "index": 29, "kind": "value", "result": "'1'"}
+{"call": "trigonometry.cosec_ang(-30)", "index": 30, "kind": "value", "result": "None"}
+{"call": "trigonometry.sin_ang(None)", "index": 31, "kind": "value", "result": "None"}

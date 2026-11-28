@@ -1,0 +1,1 @@
+Skipped: the only class needs a Flask app object, and sqlalchemy_bind.py imports flask._app_ctx_stack, a Flask name that current releases no longer provide, so there is no pure call to record.

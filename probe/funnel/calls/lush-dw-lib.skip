@@ -1,0 +1,1 @@
+only I/O API: lush_dw_lib/lib.py runs env/Slack/BigQuery setup at import time (needs SLACK_TOKEN, google.cloud, slackclient) and its functions upload to BigQuery, send Slack messages, or write log files

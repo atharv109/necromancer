@@ -1,0 +1,1 @@
+plugin.py's Session plugin (on_registered, init_app) needs a running Sanic app, and the package __init__ imports sanic_session backends at load time.

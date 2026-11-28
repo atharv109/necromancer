@@ -1,0 +1,1 @@
+Every method (start, get, run, kill) is an HTTP call to stratum-app.io; the only pure piece, the Response dataclass, is not exported by the package.

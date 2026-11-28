@@ -1,0 +1,1 @@
+Public API (find_best_fit and its checkpoint callback) needs a compiled Keras model and training data, and kbf.py imports keras at load time.

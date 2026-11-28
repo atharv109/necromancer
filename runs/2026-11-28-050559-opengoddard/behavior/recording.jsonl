@@ -1,0 +1,36 @@
+{"dropped_count": 0, "module_name": "OpenGoddard"}
+{"call": "OpenGoddard.optimize.Guess.zeros([0.0, 0.5, 1.0])", "index": 1, "kind": "value", "result": "array([0., 0., 0.])"}
+{"call": "OpenGoddard.optimize.Guess.zeros([])", "index": 2, "kind": "value", "result": "array([], dtype=float64)"}
+{"call": "OpenGoddard.optimize.Guess.zeros(None)", "index": 3, "kind": "raised", "result": "TypeError: object of type 'NoneType' has no len()"}
+{"call": "OpenGoddard.optimize.Guess.constant([0.0, 1.0, 2.0], 3.5)", "index": 4, "kind": "value", "result": "array([3.5, 3.5, 3.5])"}
+{"call": "OpenGoddard.optimize.Guess.constant([], 1)", "index": 5, "kind": "value", "result": "array([], dtype=float64)"}
+{"call": "OpenGoddard.optimize.Guess.linear([0.0, 1.0, 2.0], 0.0, 10.0)", "index": 6, "kind": "value", "result": "array([ 0.,  5., 10.])"}
+{"call": "OpenGoddard.optimize.Guess.linear([0.0, 2.0], 1.0, -1.0)", "index": 7, "kind": "value", "result": "array([ 1., -1.])"}
+{"call": "OpenGoddard.optimize.Guess.linear([0.0, 1.0, 4.0], 2, 2)", "index": 8, "kind": "value", "result": "array([2., 2., 2.])"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [5], [2], [1])", "index": 9, "kind": "value", "result": "---- parameter ----\nnodes = [5]\nnumber of states    = [2]\nnumber of controls  = [1]\nnumber of sections  = 1\nnumber of variables = 16\n---- algorithm ----\nmax iteration = 100\n---- function  ----\ndynamics        = [None]\ncost            = None\ncost_derivative = None\nequality        = None\ninequality      = None\nknot_states_smooth = [None]\n"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0, 2.0], [4, 4], [2, 1], [1, 1])", "index": 10, "kind": "value", "result": "---- parameter ----\nnodes = [4, 4]\nnumber of states    = [2, 1]\nnumber of controls  = [1, 1]\nnumber of sections  = 2\nnumber of variables = 22\n---- algorithm ----\nmax iteration = 100\n---- function  ----\ndynamics        = [None, None]\ncost            = None\ncost_derivative = None\nequality        = None\ninequality      = None\nknot_states_smooth = [None, None]\n"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [0])", "index": 11, "kind": "value", "result": "---- parameter ----\nnodes = [3]\nnumber of states    = [1]\nnumber of controls  = [0]\nnumber of sections  = 1\nnumber of variables = 4\n---- algorithm ----\nmax iteration = 100\n---- function  ----\ndynamics        = [None]\ncost            = None\ncost_derivative = None\nequality        = None\ninequality      = None\nknot_states_smooth = [None]\n"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1], 5)", "index": 12, "kind": "value", "result": "---- parameter ----\nnodes = [3]\nnumber of states    = [1]\nnumber of controls  = [1]\nnumber of sections  = 1\nnumber of variables = 7\n---- algorithm ----\nmax iteration = 5\n---- function  ----\ndynamics        = [None]\ncost            = None\ncost_derivative = None\nequality        = None\ninequality      = None\nknot_states_smooth = [None]\n"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1], 5, \"LGR\")", "index": 13, "kind": "value", "result": "---- parameter ----\nnodes = [3]\nnumber of states    = [1]\nnumber of controls  = [1]\nnumber of sections  = 1\nnumber of variables = 7\n---- algorithm ----\nmax iteration = 5\n---- function  ----\ndynamics        = [None]\ncost            = None\ncost_derivative = None\nequality        = None\ninequality      = None\nknot_states_smooth = [None]\n"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).states_all_section(0)", "index": 14, "kind": "value", "result": "array([0., 0., 0.])"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).controls_all_section(0)", "index": 15, "kind": "value", "result": "array([0., 0., 0.])"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).time_update()", "index": 16, "kind": "value", "result": "array([0. , 0.5, 1. ])"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).time_to_tau([0.0, 0.5, 1.0])", "index": 17, "kind": "value", "result": "array([-1.,  0.,  1.])"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).index_states(0, 0, 1)", "index": 18, "kind": "value", "result": "1"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).index_states(0, 0, -1)", "index": 19, "kind": "value", "result": "2"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).index_states(0, 0, 3)", "index": 20, "kind": "raised", "result": "AssertionError: Error, index out of range"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).index_controls(0, 0)", "index": 21, "kind": "value", "result": "3"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).index_controls(0, 0, 1)", "index": 22, "kind": "value", "result": "4"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).states(0, 0)", "index": 23, "kind": "value", "result": "array([0., 0., 0.])"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).controls(0, 0)", "index": 24, "kind": "value", "result": "array([0., 0., 0.])"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).set_unit_time(2.0)", "index": 25, "kind": "value", "result": "None"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).set_unit_time(4)", "index": 26, "kind": "value", "result": "None"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).set_time_final(0, 2.0)", "index": 27, "kind": "value", "result": "None"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0], [3], [1], [1]).set_time_final(0, 3)", "index": 28, "kind": "value", "result": "None"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0, 2.0], [3, 3], [1, 1], [1, 1]).states_all_section(1)", "index": 29, "kind": "raised", "result": "AssertionError: states argument out of own states range"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0, 2.0], [3, 3], [1, 1], [1, 1]).index_states(0, 1)", "index": 30, "kind": "value", "result": "6"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0, 2.0], [3, 3], [1, 1], [1, 1]).index_states(0, 1, 2)", "index": 31, "kind": "value", "result": "8"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0, 2.0], [3, 3], [1, 1], [1, 1]).time_update()", "index": 32, "kind": "value", "result": "array([0. , 0.5, 1. , 1. , 1.5, 2. ])"}
+{"call": "OpenGoddard.optimize.Problem((0.0, 1.0), [3], [1], [1])", "index": 33, "kind": "raised", "result": "AssertionError: error: time_init is not list"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0, 2.0], [3], [1], [1])", "index": 34, "kind": "raised", "result": "AssertionError: error: time_init length is not match nodes length"}
+{"call": "OpenGoddard.optimize.Problem([0.0, 1.0, 2.0], [3, 3], [1], [1, 1])", "index": 35, "kind": "raised", "result": "AssertionError: error: nodes length is not match states length"}

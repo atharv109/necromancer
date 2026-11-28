@@ -1,0 +1,1 @@
+widgets.py needs Django (django.forms.NumberInput, ugettext_lazy); its only pure method, get_min_max_value, is reachable only through a Django widget instance.

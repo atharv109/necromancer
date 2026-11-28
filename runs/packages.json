@@ -1,10 +1,24 @@
 [
   {
+    "name": "ab-decrypt",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-050935-ab-decrypt"
+  },
+  {
     "name": "ace",
     "version": "0.4.2",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-26-173320-ace"
+  },
+  {
+    "name": "aiohttp-oauthlib",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-050438-aiohttp-oauthlib"
   },
   {
     "name": "aiosocks",
@@ -91,6 +105,13 @@
     "latest_run_id": "2026-11-26-173325-attrdict"
   },
   {
+    "name": "autmux",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-045924-autmux"
+  },
+  {
     "name": "awesome-slugify",
     "version": "1.6.5",
     "category": "env",
@@ -145,6 +166,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-005028-bio2bel-drugbank"
+  },
+  {
+    "name": "blip-report-requisitor",
+    "version": "0.0.7",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-050632-blip-report-requisit"
   },
   {
     "name": "bootstrapped",
@@ -210,6 +238,27 @@
     "latest_run_id": "2026-11-26-122558-cfgraph"
   },
   {
+    "name": "channeling",
+    "version": "0.0.13",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-052018-channeling"
+  },
+  {
+    "name": "chiter",
+    "version": "1.0.0a2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-051917-chiter"
+  },
+  {
+    "name": "cipheydists",
+    "version": "0.3.35",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-050839-cipheydists"
+  },
+  {
     "name": "clanvas",
     "version": "0.3.0",
     "category": "env",
@@ -229,6 +278,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-122655-click-completion"
+  },
+  {
+    "name": "clip-values",
+    "version": "1.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-045209-clip-values"
   },
   {
     "name": "cloudml-hypertune",
@@ -259,6 +315,13 @@
     "latest_run_id": "2026-11-28-004734-colourettu"
   },
   {
+    "name": "combilog-handler",
+    "version": "1.0.16",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051308-combilog-handler"
+  },
+  {
     "name": "composex",
     "version": "0.0.1",
     "category": "env",
@@ -285,6 +348,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-27-063156-connexion-plus"
+  },
+  {
+    "name": "constload",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-051926-constload"
   },
   {
     "name": "contexttimer",
@@ -322,6 +392,13 @@
     "latest_run_id": "2026-11-26-173358-cumulocitypython"
   },
   {
+    "name": "data-engineering-extract-metadata",
+    "version": "2.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-045209-data-engineering-ext"
+  },
+  {
     "name": "dateformat",
     "version": "0.9.7",
     "category": "env",
@@ -341,6 +418,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124048-df2gspread"
+  },
+  {
+    "name": "dictbelt",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051409-dictbelt"
   },
   {
     "name": "dictobj",
@@ -448,6 +532,13 @@
     "latest_run_id": "2026-11-26-015954-dockerpty"
   },
   {
+    "name": "dotpruner",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-052907-dotpruner"
+  },
+  {
     "name": "dumbyaml",
     "version": "0.9.3",
     "category": "env",
@@ -460,6 +551,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123642-durations"
+  },
+  {
+    "name": "easycolors",
+    "version": "1.0.4",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051943-easycolors"
   },
   {
     "name": "easysnmp",
@@ -481,6 +579,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-015954-envparse"
+  },
+  {
+    "name": "epdnorway",
+    "version": "0.3",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051003-epdnorway"
   },
   {
     "name": "EvOAutoML",
@@ -665,6 +770,13 @@
     "latest_run_id": "2026-11-26-124538-fuzzy"
   },
   {
+    "name": "gencoder",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-050320-gencoder"
+  },
+  {
     "name": "GeoFire-Python",
     "version": "0.3",
     "category": "env",
@@ -677,6 +789,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-004154-ghscard"
+  },
+  {
+    "name": "gingerfy",
+    "version": "0.1.0b0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-045925-gingerfy"
   },
   {
     "name": "graphlib",
@@ -726,6 +845,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123538-hanziconv"
+  },
+  {
+    "name": "harikaharika",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-045527-harikaharika"
   },
   {
     "name": "hhpp",
@@ -861,6 +987,13 @@
     "latest_run_id": "2026-11-26-020020-japanize-matplotlib"
   },
   {
+    "name": "jgt-common",
+    "version": "1.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-050257-jgt-common"
+  },
+  {
     "name": "jiradls",
     "version": "1.0",
     "category": "env",
@@ -887,6 +1020,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173450-jprofile"
+  },
+  {
+    "name": "jpy-video",
+    "version": "0.4.0.dev1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-051431-jpy-video"
   },
   {
     "name": "json2xls",
@@ -924,11 +1064,25 @@
     "latest_run_id": "2026-11-26-020033-jws"
   },
   {
+    "name": "kort",
+    "version": "0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051436-kort"
+  },
+  {
     "name": "kraken-record",
     "version": "0.0.4",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-004014-kraken-record"
+  },
+  {
+    "name": "ladon",
+    "version": "1.0.7",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-050839-ladon"
   },
   {
     "name": "lambdachain",
@@ -1134,6 +1288,13 @@
     "latest_run_id": "2026-11-26-123437-numerize"
   },
   {
+    "name": "NumPyrett",
+    "version": "1.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-050727-numpyrett"
+  },
+  {
     "name": "nussl",
     "version": "1.1.9",
     "category": "env",
@@ -1167,6 +1328,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-020110-openapi-codec"
+  },
+  {
+    "name": "OpenGoddard",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-050559-opengoddard"
   },
   {
     "name": "openlocationcode",
@@ -1253,6 +1421,13 @@
     "latest_run_id": "2026-11-26-123237-pickle-mixin"
   },
   {
+    "name": "piickle",
+    "version": "1.1.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051037-piickle"
+  },
+  {
     "name": "pipfile",
     "version": "0.0.2",
     "category": "env",
@@ -1265,6 +1440,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-125004-pkcs7"
+  },
+  {
+    "name": "pksubmarine",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-050032-pksubmarine"
   },
   {
     "name": "polyglot",
@@ -1454,6 +1636,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-122558-pyric"
+  },
+  {
+    "name": "pysass",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-050532-pysass"
   },
   {
     "name": "pyscrypt",
@@ -1687,6 +1876,13 @@
     "latest_run_id": "2026-11-28-004335-randpy"
   },
   {
+    "name": "raobasiccalculator",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051200-raobasiccalculator"
+  },
+  {
     "name": "rdp",
     "version": "0.8",
     "category": "env",
@@ -1701,6 +1897,27 @@
     "latest_run_id": "2026-11-28-005212-rectify"
   },
   {
+    "name": "redforester",
+    "version": "0.1.8",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-051050-redforester"
+  },
+  {
+    "name": "RegexOrder",
+    "version": "0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-052951-regexorder"
+  },
+  {
+    "name": "repr-utils",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-051235-repr-utils"
+  },
+  {
     "name": "rest-condition",
     "version": "1.0.3",
     "category": "env",
@@ -1713,6 +1930,20 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-004923-roam"
+  },
+  {
+    "name": "rpi-7segment",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051453-rpi-7segment"
+  },
+  {
+    "name": "rqlmongo",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-045314-rqlmongo"
   },
   {
     "name": "Sanic-HTTPAuth",
@@ -1757,6 +1988,13 @@
     "latest_run_id": "2026-11-28-004347-shortstr"
   },
   {
+    "name": "siglab",
+    "version": "0.0.7",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-052047-siglab"
+  },
+  {
     "name": "signit",
     "version": "0.3.0",
     "category": "env",
@@ -1764,11 +2002,25 @@
     "latest_run_id": "2026-11-28-004608-signit"
   },
   {
+    "name": "SimConf",
+    "version": "0.1.6",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-052254-simconf"
+  },
+  {
     "name": "siphash",
     "version": "0.0.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124433-siphash"
+  },
+  {
+    "name": "skfdiff",
+    "version": "0.6.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-052907-skfdiff"
   },
   {
     "name": "slacker",
@@ -1897,6 +2149,13 @@
     "latest_run_id": "2026-11-28-004519-swap-inserter-talent"
   },
   {
+    "name": "sysmonmq",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051547-sysmonmq"
+  },
+  {
     "name": "tabula",
     "version": "1.0.5",
     "category": "env",
@@ -1946,6 +2205,13 @@
     "latest_run_id": "2026-11-28-004550-test-reader-alexisdo"
   },
   {
+    "name": "text-classification-keras",
+    "version": "0.1.4",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-051140-text-classification-"
+  },
+  {
     "name": "timeutils",
     "version": "0.3.2",
     "category": "env",
@@ -1972,6 +2238,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-125316-tree"
+  },
+  {
+    "name": "trigonometry",
+    "version": "1.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051213-trigonometry"
   },
   {
     "name": "tzwhere",
@@ -2028,6 +2301,34 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-020255-varint"
+  },
+  {
+    "name": "vctube",
+    "version": "1.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-051917-vctube"
+  },
+  {
+    "name": "vexmessage",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-051627-vexmessage"
+  },
+  {
+    "name": "visual-genome",
+    "version": "1.1.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-050257-visual-genome"
+  },
+  {
+    "name": "vmail-manager",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-28-050354-vmail-manager"
   },
   {
     "name": "volatile",

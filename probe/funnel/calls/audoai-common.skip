@@ -1,0 +1,1 @@
+Module audoai is a namespace directory with no __init__.py, so the validator cannot bind it as a top-level module; its usable API is audoai.common exceptions and try_get_json, which needs an HTTP response object.

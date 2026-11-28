@@ -1,0 +1,1 @@
+Skipped: the public API is a class decorator plus vals(); decorators need a class or function object, which a literal cannot express, and vals instances use default address-based reprs.

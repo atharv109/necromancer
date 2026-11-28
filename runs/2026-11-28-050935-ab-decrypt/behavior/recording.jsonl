@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "ab_decrypt"}
+{"call": "ab_decrypt.decryptor.utf8_encode([65, 66, 67])", "index": 1, "kind": "value", "result": "b'ABC'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([0, 127, 128, 255])", "index": 2, "kind": "value", "result": "b'\\x00\\x7f\\xef\\xbe\\x80\\xef\\xbf\\xbf'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([])", "index": 3, "kind": "value", "result": "b''"}
+{"call": "ab_decrypt.decryptor.utf8_encode([200, 1000])", "index": 4, "kind": "value", "result": "b'\\xef\\xbf\\x88\\xf0\\x90\\x8b\\xa8'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([104, 105, 33])", "index": 5, "kind": "value", "result": "b'hi!'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([-1])", "index": 6, "kind": "raised", "result": "ValueError: chr() arg not in range(0x110000)"}
+{"call": "ab_decrypt.decryptor.utf8_encode([127])", "index": 7, "kind": "value", "result": "b'\\x7f'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([128])", "index": 8, "kind": "value", "result": "b'\\xef\\xbe\\x80'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([255, 0])", "index": 9, "kind": "value", "result": "b'\\xef\\xbf\\xbf\\x00'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([1, 2, 3, 4, 5])", "index": 10, "kind": "value", "result": "b'\\x01\\x02\\x03\\x04\\x05'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([97])", "index": 11, "kind": "value", "result": "b'a'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([10, 13, 9])", "index": 12, "kind": "value", "result": "b'\\n\\r\\t'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([300])", "index": 13, "kind": "value", "result": "b'\\xf0\\x90\\x80\\xac'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([65535])", "index": 14, "kind": "value", "result": "b'\\xf0\\x9f\\xbb\\xbf'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([0])", "index": 15, "kind": "value", "result": "b'\\x00'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([1, 128, 256, 512])", "index": 16, "kind": "value", "result": "b'\\x01\\xef\\xbe\\x80\\xf0\\x90\\x80\\x80\\xf0\\x90\\x84\\x80'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([-5, 200])", "index": 17, "kind": "raised", "result": "ValueError: chr() arg not in range(0x110000)"}
+{"call": "ab_decrypt.decryptor.utf8_encode(\"abc\")", "index": 18, "kind": "raised", "result": "TypeError: '<' not supported between instances of 'str' and 'int'"}
+{"call": "ab_decrypt.decryptor.utf8_encode([1.5])", "index": 19, "kind": "raised", "result": "TypeError: integer argument expected, got float"}
+{"call": "ab_decrypt.decryptor.utf8_encode([True, False])", "index": 20, "kind": "value", "result": "b'\\x01\\x00'"}

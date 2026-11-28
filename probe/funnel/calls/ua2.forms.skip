@@ -1,0 +1,1 @@
+package __init__ does `from django.forms import *`, so it needs Django installed and configured; forms need a Django context, not literal calls

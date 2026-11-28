@@ -1,0 +1,25 @@
+{"dropped_count": 0, "module_name": "raobasiccalculator"}
+{"call": "raobasiccalculator.add_numbers(1, 2)", "index": 1, "kind": "value", "result": "3"}
+{"call": "raobasiccalculator.add_numbers(-5, 3.5)", "index": 2, "kind": "value", "result": "-1.5"}
+{"call": "raobasiccalculator.add_numbers(0, 0)", "index": 3, "kind": "value", "result": "0"}
+{"call": "raobasiccalculator.add_numbers(1000000000000, 7)", "index": 4, "kind": "value", "result": "1000000000007"}
+{"call": "raobasiccalculator.add_numbers(\"ab\", \"çd\")", "index": 5, "kind": "value", "result": "'abçd'"}
+{"call": "raobasiccalculator.add_numbers([1, 2], [3])", "index": 6, "kind": "value", "result": "[1, 2, 3]"}
+{"call": "raobasiccalculator.add_numbers(None, 1)", "index": 7, "kind": "raised", "result": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"}
+{"call": "raobasiccalculator.add_numbers(0.1, 0.2)", "index": 8, "kind": "value", "result": "0.30000000000000004"}
+{"call": "raobasiccalculator.subtract_numbers(10, 4)", "index": 9, "kind": "value", "result": "6"}
+{"call": "raobasiccalculator.subtract_numbers(2.5, 0.25)", "index": 10, "kind": "value", "result": "2.25"}
+{"call": "raobasiccalculator.subtract_numbers(-3, -7)", "index": 11, "kind": "value", "result": "4"}
+{"call": "raobasiccalculator.subtract_numbers({1, 2, 3}, {2})", "index": 12, "kind": "value", "result": "{1, 3}"}
+{"call": "raobasiccalculator.subtract_numbers(\"a\", \"b\")", "index": 13, "kind": "raised", "result": "TypeError: unsupported operand type(s) for -: 'str' and 'str'"}
+{"call": "raobasiccalculator.multiply_numbers(6, 7)", "index": 14, "kind": "value", "result": "42"}
+{"call": "raobasiccalculator.multiply_numbers(\"ab\", 3)", "index": 15, "kind": "value", "result": "'ababab'"}
+{"call": "raobasiccalculator.multiply_numbers(-2, 0.5)", "index": 16, "kind": "value", "result": "-1.0"}
+{"call": "raobasiccalculator.multiply_numbers([1, 2], 2)", "index": 17, "kind": "value", "result": "[1, 2, 1, 2]"}
+{"call": "raobasiccalculator.multiply_numbers(True, 4)", "index": 18, "kind": "value", "result": "4"}
+{"call": "raobasiccalculator.divide_numbers(7, 2)", "index": 19, "kind": "value", "result": "3.5"}
+{"call": "raobasiccalculator.divide_numbers(1, 3)", "index": 20, "kind": "value", "result": "0.3333333333333333"}
+{"call": "raobasiccalculator.divide_numbers(-9, 3)", "index": 21, "kind": "value", "result": "-3.0"}
+{"call": "raobasiccalculator.divide_numbers(5, 0)", "index": 22, "kind": "raised", "result": "ZeroDivisionError: division by zero"}
+{"call": "raobasiccalculator.divide_numbers(0, 5)", "index": 23, "kind": "value", "result": "0.0"}
+{"call": "raobasiccalculator.divide_numbers(10, 4.0)", "index": 24, "kind": "value", "result": "2.5"}

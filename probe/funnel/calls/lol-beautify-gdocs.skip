@@ -1,0 +1,1 @@
+Importing the package runs beautify_document.py, which imports static_data and calls ddragon.ddragon() at module load (network), and gdocs_utils needs Google API auth; no import-safe pure call exists.

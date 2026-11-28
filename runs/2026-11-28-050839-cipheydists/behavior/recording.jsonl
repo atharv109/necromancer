@@ -1,0 +1,21 @@
+{"dropped_count": 0, "module_name": "cipheydists"}
+{"call": "cipheydists.check_name(\"backup\")", "index": 1, "kind": "value", "result": "True"}
+{"call": "cipheydists.check_name(\"\")", "index": 2, "kind": "value", "result": "True"}
+{"call": "cipheydists.check_name(\"a/b\")", "index": 3, "kind": "value", "result": "False"}
+{"call": "cipheydists.check_name(\"a\\\\b\")", "index": 4, "kind": "value", "result": "False"}
+{"call": "cipheydists.check_name(\"../etc\")", "index": 5, "kind": "value", "result": "False"}
+{"call": "cipheydists.check_name(\"unicodé\")", "index": 6, "kind": "value", "result": "True"}
+{"call": "cipheydists.check_name(\"a/../b\")", "index": 7, "kind": "value", "result": "False"}
+{"call": "cipheydists.check_name(\"nested\\\\dir\\\\file\")", "index": 8, "kind": "value", "result": "False"}
+{"call": "cipheydists.check_name(\"plain-name_01\")", "index": 9, "kind": "value", "result": "True"}
+{"call": "cipheydists.check_name(\"/leading\")", "index": 10, "kind": "value", "result": "False"}
+{"call": "cipheydists.check_name(\"dot.dot\")", "index": 11, "kind": "value", "result": "True"}
+{"call": "cipheydists.check_name(\"with space\")", "index": 12, "kind": "value", "result": "True"}
+{"call": "cipheydists.check_name(\"ok_two\")", "index": 13, "kind": "value", "result": "True"}
+{"call": "cipheydists.check_name(\"trailing\\\\\")", "index": 14, "kind": "value", "result": "False"}
+{"call": "cipheydists.get_dist(\"a/b\")", "index": 15, "kind": "value", "result": "None"}
+{"call": "cipheydists.get_charset(\"..\\\\x\")", "index": 16, "kind": "value", "result": "None"}
+{"call": "cipheydists.get_list(\"x/../y\")", "index": 17, "kind": "value", "result": "None"}
+{"call": "cipheydists.get_model(\"a\\\\b\")", "index": 18, "kind": "value", "result": "None"}
+{"call": "cipheydists.get_brandon(\"p/q\")", "index": 19, "kind": "value", "result": "None"}
+{"call": "cipheydists.get_translate(\"r\\\\s\")", "index": 20, "kind": "value", "result": "None"}

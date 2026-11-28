@@ -1,0 +1,23 @@
+{"dropped_count": 0, "module_name": "vmail_manager"}
+{"call": "vmail_manager.helpers.split_email(\"alice@example.com\")", "index": 1, "kind": "value", "result": "('alice', 'example.com')"}
+{"call": "vmail_manager.helpers.split_email(\"bob.smith+tag@mail.example.org\")", "index": 2, "kind": "value", "result": "('bob.smith+tag', 'mail.example.org')"}
+{"call": "vmail_manager.helpers.split_email(\"@nohost\")", "index": 3, "kind": "value", "result": "('', 'nohost')"}
+{"call": "vmail_manager.helpers.split_email(\"nouser@\")", "index": 4, "kind": "value", "result": "('nouser', '')"}
+{"call": "vmail_manager.helpers.split_email(\"a@b@c\")", "index": 5, "kind": "raised", "result": "ValueError: too many values to unpack (expected 2)"}
+{"call": "vmail_manager.helpers.split_email(\"\")", "index": 6, "kind": "raised", "result": "ValueError: not enough values to unpack (expected 2, got 1)"}
+{"call": "vmail_manager.helpers.split_email(\"josé@ñandú.example\")", "index": 7, "kind": "value", "result": "('josé', 'ñandú.example')"}
+{"call": "vmail_manager.helpers.split_email(\"x@y\")", "index": 8, "kind": "value", "result": "('x', 'y')"}
+{"call": "vmail_manager.helpers.split_email(\"UPPER@CASE.COM\")", "index": 9, "kind": "value", "result": "('UPPER', 'CASE.COM')"}
+{"call": "vmail_manager.helpers.split_email(\"with space@host.net\")", "index": 10, "kind": "value", "result": "('with space', 'host.net')"}
+{"call": "vmail_manager.helpers.split_email(\"user@sub.domain.example.co.uk\")", "index": 11, "kind": "value", "result": "('user', 'sub.domain.example.co.uk')"}
+{"call": "vmail_manager.helpers.split_email(\"a.b-c_d@e-f.g\")", "index": 12, "kind": "value", "result": "('a.b-c_d', 'e-f.g')"}
+{"call": "vmail_manager.helpers.split_email(\"123@456\")", "index": 13, "kind": "value", "result": "('123', '456')"}
+{"call": "vmail_manager.helpers.split_email(\"tab\\tx@y\")", "index": 14, "kind": "value", "result": "('tab\\tx', 'y')"}
+{"call": "vmail_manager.helpers.split_email(42)", "index": 15, "kind": "raised", "result": "AttributeError: 'int' object has no attribute 'split'"}
+{"call": "vmail_manager.helpers.split_email(None)", "index": 16, "kind": "raised", "result": "AttributeError: 'NoneType' object has no attribute 'split'"}
+{"call": "vmail_manager.helpers.split_email([\"a@b\"])", "index": 17, "kind": "raised", "result": "AttributeError: 'list' object has no attribute 'split'"}
+{"call": "vmail_manager.helpers.split_email(\"@\")", "index": 18, "kind": "value", "result": "('', '')"}
+{"call": "vmail_manager.helpers.split_email(\"no-at-sign\")", "index": 19, "kind": "raised", "result": "ValueError: not enough values to unpack (expected 2, got 1)"}
+{"call": "vmail_manager.helpers.split_email(\"-5@-6\")", "index": 20, "kind": "value", "result": "('-5', '-6')"}
+{"call": "vmail_manager.helpers.split_email(1.5)", "index": 21, "kind": "raised", "result": "AttributeError: 'float' object has no attribute 'split'"}
+{"call": "vmail_manager.helpers.split_email(\"a@b@c@d\")", "index": 22, "kind": "raised", "result": "ValueError: too many values to unpack (expected 2)"}
