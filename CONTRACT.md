@@ -93,6 +93,9 @@ against the schemas and checks the `seq` / `ts` invariants
   or before the sdist release date whose non-test files equal the sdist byte
   for byte (CRLF→LF normalized; `setup.cfg` compared as parsed INI with the
   auto-stamped `[egg_info]` section dropped).
+  It may also be `"sdist missing <relpath>; present at tag <ref>"` when an
+  install-time `FileNotFoundError` names a file omitted from the sdist but
+  present in the release-tag checkout, causing the run to restart there.
 - `tests_run` and `baseline` may carry `runner: "pytest"|"unittest"` (default
   "pytest"): which test runner produced the counts. When pytest collects 0 tests
   (exit 5), the sandbox retries the author's own suite with

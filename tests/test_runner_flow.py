@@ -36,6 +36,7 @@ What is LEFT to integration (needs real Docker, not covered here):
 from pathlib import Path
 
 import sys
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -172,6 +173,16 @@ def test_missing_module_top_level():
     assert runner._missing_module_top_level("invalid mode: 'U'") is None
     assert runner._missing_module_top_level("") is None
     assert runner._missing_module_top_level(None) is None
+
+
+@pytest.mark.parametrize(("path", "expected"), [
+    ("requirements.txt", "requirements.txt"),
+    ("./requirements.txt", "requirements.txt"),
+    ("/work/src/x-1.0/VERSION", "VERSION"),
+])
+def test_missing_file_relpath_normalizes_sdist_paths(path, expected):
+    out = f"FileNotFoundError: [Errno 2] No such file or directory: '{path}'"
+    assert runner._missing_file_relpath(out) == expected
 
 
 # --------------------------------------------------------------------------- #
@@ -608,3 +619,95 @@ def test_revive_inner_git_fallback_judges_the_clone_output(tmp_path, monkeypatch
 
     assert result["status"] == "blocked", result
     assert "test/test_demo.py" in result["reason"]
+
+
+@pytest.mark.parametrize("tag_has_file", [True, False])
+def test_revive_inner_missing_sdist_file_switches_only_when_tag_has_it(
+        tmp_path, monkeypatch, tag_has_file):
+    clones = []
+    calls = []
+
+    def fake_clone(image, work, name, repo_url, ref):
+        root = work / "src_git" / sandbox.GIT_CHECKOUT
+        (root / "tests").mkdir(parents=True)
+        (root / "setup.py").write_text("from setuptools import setup\nsetup()\n",
+                                        encoding="utf-8")
+        (root / "tests" / "test_demo.py").write_text(
+            "def test_ok():\n    pass\n", encoding="utf-8")
+        if tag_has_file:
+            (root / "requirements.txt").write_text("", encoding="utf-8")
+        clones.append((repo_url, ref))
+
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        calls.append(name)
+        root = next(p for p in (work / "src").iterdir() if p.is_dir())
+        if (root / "requirements.txt").exists():
+            return 0, "===RUNNER===pytest\n1 passed in 0.01s\n"
+        return 32, ("FileNotFoundError: [Errno 2] No such file or directory: "
+                    "'requirements.txt'\n")
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, SIX_TEST_BODY)
+    monkeypatch.setattr(source, "resolve_git_source",
+                        lambda *a, **k: {"url": "https://github.com/o/demo", "ref": "v1.0"})
+    monkeypatch.setattr(sandbox, "clone_tagged_source", fake_clone)
+
+    result = runner._revive_inner("demo")
+
+    assert clones == [("https://github.com/o/demo", "v1.0")]
+    import json
+    rows = [json.loads(line) for line in (
+        tmp_path / "runs" / result["run_id"] / "events.jsonl"
+    ).read_text(encoding="utf-8").splitlines()]
+    starts = [row for row in rows if row["type"] == "run_started"]
+    if tag_has_file:
+        assert len(starts) == 2
+        assert starts[1]["source"] == {
+            "kind": "git", "url": "https://github.com/o/demo", "ref": "v1.0",
+            "note": "sdist missing requirements.txt; present at tag v1.0"}
+        assert len([row for row in rows if row["type"] == "baseline"]) == 2
+        assert result["status"] == "already_works"
+    else:
+        assert len(starts) == 1
+        assert len(calls) == 1
+        assert not (tmp_path / "runs" / result["run_id"] / "work" / "src_git").exists()
+
+
+def test_revive_inner_missing_sdist_file_without_tag_does_not_switch(
+        tmp_path, monkeypatch):
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        return 32, ("FileNotFoundError: [Errno 2] No such file or directory: "
+                    "'requirements.txt'\n")
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, SIX_TEST_BODY)
+    monkeypatch.setattr(source, "resolve_git_source",
+                        lambda *a, **k: (_ for _ in ()).throw(sandbox.SandboxError("no tag")))
+    monkeypatch.setattr(sandbox, "clone_tagged_source",
+                        lambda *a, **k: pytest.fail("must not clone without a tag"))
+
+    result = runner._revive_inner("demo")
+
+    import json
+    rows = [json.loads(line) for line in (
+        tmp_path / "runs" / result["run_id"] / "events.jsonl"
+    ).read_text(encoding="utf-8").splitlines()]
+    assert len([row for row in rows if row["type"] == "run_started"]) == 1
+
+
+def test_revive_inner_file_present_in_sdist_does_not_resolve_git(
+        tmp_path, monkeypatch):
+    def fake_extract(pkg, work, name):
+        root = _install_fake_sdist(work, SIX_TEST_BODY)
+        (root / "requirements.txt").write_text("", encoding="utf-8")
+        return "1.0"
+
+    def fake_run_tests(work, name, timeout_s=None, test_dependencies=None):
+        return 32, ("FileNotFoundError: [Errno 2] No such file or directory: "
+                    "'requirements.txt'\n")
+
+    _patch_sandbox_and_source(monkeypatch, tmp_path, fake_run_tests, SIX_TEST_BODY)
+    monkeypatch.setattr(sandbox, "extract_sdist", fake_extract)
+    monkeypatch.setattr(source, "resolve_git_source",
+                        lambda *a, **k: pytest.fail("present sdist file must not resolve git"))
+
+    result = runner._revive_inner("demo")
+    assert result["status"] in ("failed", "blocked")

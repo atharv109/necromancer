@@ -40,6 +40,9 @@ NO_TESTS_RE = re.compile(r"no tests ran")
 # the r010 test-dependency branch can derive the top-level (first dotted)
 # segment it carries in the `test_dependency` event's `module` field.
 NO_MODULE_RE = re.compile(r"No module named '([^']+)'")
+MISSING_FILE_RE = re.compile(
+    r"FileNotFoundError: \[Errno 2\] No such file or directory: '([^']+)'"
+)
 MAX_RULES = 8
 # Sandbox exit codes that mean the test environment never got far enough to run
 # the suite: 32 package install failed, 33 no sdist dir, 34 a requested
@@ -48,6 +51,21 @@ MAX_RULES = 8
 INSTALL_FAIL_CODES = (32, 33, 34, 124)
 RUNS_DIR = Path(__file__).resolve().parents[1] / "runs"
 LAST_RUN = {"id": None}
+
+
+def _missing_file_relpath(out):
+    """Return the sdist-relative path named by an install FileNotFoundError."""
+    match = MISSING_FILE_RE.search(out or "")
+    if not match:
+        return None
+    path = match.group(1).replace("\\", "/")
+    path = re.sub(r"^/work/src/[^/]+/", "", path)
+    while path.startswith("./"):
+        path = path[2:]
+    candidate = Path(path)
+    if not path or candidate.is_absolute() or ".." in candidate.parts:
+        return None
+    return candidate.as_posix()
 
 
 def work_dir(run_id):
@@ -443,7 +461,7 @@ def _revive_inner(package, log=None, era=None, calls=None):
         ctx["test_dependencies"] = []
         return test_env_deps
 
-    def try_git_restart(cname_base):
+    def try_git_restart(cname_base, missing_relpath=None):
         """Swap to the GitHub-tagged source (restart): events + state refresh.
 
         Returns "ok", "notag", "still-notests", or "verified" paths inside."""
@@ -488,6 +506,10 @@ def _revive_inner(package, log=None, era=None, calls=None):
         try:
             gs = source.resolve_git_source(pkg_info or {}, package, work, cname_base + "-git")
         except sandbox.SandboxError as exc:
+            if missing_relpath is not None:
+                if (work / "src_git").exists():
+                    shutil.rmtree(work / "src_git")
+                return "notag"
             # verified-commit fallback: ONLY a commit whose non-test files match the
             # sdist byte-for-byte may replace the "no tagged source" verdict.
             before = source.sdist_before_date(pkg_info or {})
@@ -524,6 +546,19 @@ def _revive_inner(package, log=None, era=None, calls=None):
             return "notag"
         sandbox.clone_tagged_source(sandbox.GIT_IMAGE, work, cname_base + "-clone",
                                     gs["url"], gs["ref"])
+        if missing_relpath is not None:
+            git_root = next(
+                (p for p in (work / "src_git").iterdir() if p.is_dir()), None)
+            if git_root is None or not (git_root / missing_relpath).exists():
+                if (work / "src_git").exists():
+                    shutil.rmtree(work / "src_git")
+                return "missing-at-tag"
+            note = f"sdist missing {missing_relpath}; present at tag {gs['ref']}"
+            log(f"[{run_id}] {note}; restarting from git source")
+            return _swap_and_rebaseline({
+                "version": version, "python": "3.13",
+                "source": {"kind": "git", "url": gs["url"], "ref": gs["ref"],
+                           "note": note}})
         return _swap_and_rebaseline({
             "version": version, "python": "3.13",
             "source": {"kind": "git", "url": gs["url"], "ref": gs["ref"]}})
@@ -543,6 +578,14 @@ def _revive_inner(package, log=None, era=None, calls=None):
             failed=b_counts["failed"], errors=b_counts["errors"],
             first_error=b_first_error, **run_meta(out))
     log(f"[{run_id}] baseline code={code} {b_counts} install_ok={b_install_ok}")
+    missing_relpath = _missing_file_relpath(out) if code in INSTALL_FAIL_CODES else None
+    if missing_relpath is not None:
+        missing_path = (sdist_root / missing_relpath).resolve()
+        if (missing_path.is_relative_to(sdist_root.resolve())
+                and not missing_path.exists()):
+            outcome = try_git_restart(cname, missing_relpath=missing_relpath)
+            if outcome == "ok":
+                out = state["git_out"]
     if b_no_tests and b_install_ok:
         # The sdist has no tests: try the GitHub repo pinned to the release tag.
         outcome = try_git_restart(cname)
