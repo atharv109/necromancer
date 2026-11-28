@@ -45,6 +45,50 @@ def _tree_modules(tree) -> set[str]:
     return {m for m in mods if m.isidentifier()}
 
 
+def _defined_names(tree) -> set[str]:
+    """Names the package's own source DEFINES: functions, classes, assignment
+    targets at any depth, and its module/package names. Names it only imports
+    (``import shutil``) are not included."""
+    import ast as _ast
+    names = set()
+    for rel in tree.relpaths(".py"):
+        parts = rel[:-3].split("/")
+        names.update(p for p in parts if p.isidentifier() and p != "__init__")
+        try:
+            mod = _ast.parse(tree.read(rel))
+        except (SyntaxError, ValueError):
+            continue
+        for node in _ast.walk(mod):
+            if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef, _ast.ClassDef)):
+                names.add(node.name)
+            elif isinstance(node, (_ast.Assign, _ast.AnnAssign, _ast.AugAssign)):
+                for t in (node.targets if isinstance(node, _ast.Assign) else [node.target]):
+                    for n in _ast.walk(t):
+                        if isinstance(n, _ast.Name):
+                            names.add(n.id)
+                        elif isinstance(n, _ast.Attribute) and isinstance(n.value, _ast.Name)                                 and n.value.id == "self":
+                            names.add(n.attr)
+    return names
+
+
+def check_supplied_against_tree(script, tree) -> None:
+    """A supplied script may only reach the package's own API: its root must be
+    a top-level module of the package and every attribute in it a name that
+    the package's source defines (an allowlist, not a denylist)."""
+    import ast as _ast
+    own = _tree_modules(tree)
+    if script.module_name not in own:
+        raise CallScriptRejected(
+            f"Call_Script rejected: {script.module_name!r} is not a top-level module "
+            f"of this package (has {sorted(own)})")
+    defined = _defined_names(tree)
+    for node in _ast.walk(_ast.parse(script.text)):
+        if isinstance(node, _ast.Attribute) and node.attr not in defined:
+            raise CallScriptRejected(
+                f"Call_Script rejected: {node.attr!r} at line {node.lineno} is not defined "
+                f"by the package's own source")
+
+
 def run_behavior_match(package, tree, ctx, w, run_id, pkg_info, apply_rules) -> dict:
     """Drive the behavior-match pipeline and return the verdict dict (Req 5-11).
 
@@ -73,11 +117,7 @@ def run_behavior_match(package, tree, ctx, w, run_id, pkg_info, apply_rules) -> 
         if supplied is not None:
             script = validate_supplied(supplied)
             module_name = script.module_name
-            own = _tree_modules(tree)
-            if module_name not in own:
-                raise CallScriptRejected(
-                    f"Call_Script rejected: {module_name!r} is not a top-level module "
-                    f"of this package (has {sorted(own)})")
+            check_supplied_against_tree(script, tree)
         else:
             module_name = callscript._module_name_from_pkg_info(pkg_info or {})
             targets = callscript.public_api(module_name, ctx=ctx,

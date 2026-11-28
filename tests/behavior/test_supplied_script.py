@@ -44,11 +44,27 @@ def test_non_public_attributes_rejected(bad):
 
 
 class FakeTree:
-    def __init__(self, rels):
-        self.rels = rels
+    def __init__(self, rels, texts=None):
+        self.rels, self.texts = rels, texts or {}
 
     def relpaths(self, suffix=".py"):
         return self.rels
+
+    def read(self, rel):
+        return self.texts.get(rel, "")
+
+
+def test_attributes_must_be_defined_by_the_package_source():
+    from engine.behavior import check_supplied_against_tree
+    tree = FakeTree(["slugify/__init__.py", "slugify/core.py"], {
+        "slugify/__init__.py": "import shutil\nfrom .core import slugify\n",
+        "slugify/core.py": "class Slugifier:\n    def run(self, s):\n        self.sep = 1\n"
+                           "def slugify(s):\n    return s\nMAX = 3\n"})
+    ok = validate_supplied(calls(20) + 'slugify.Slugifier().run("x")\nslugify.core.slugify("y")\n')
+    check_supplied_against_tree(ok, tree)
+    bad = validate_supplied(calls(20) + 'slugify.shutil.rmtree("/work")\n')
+    with pytest.raises(CallScriptRejected, match="'rmtree' at line 21 is not defined"):
+        check_supplied_against_tree(bad, tree)
 
 
 def test_supplied_root_must_be_a_module_of_the_package(tmp_path, monkeypatch):
