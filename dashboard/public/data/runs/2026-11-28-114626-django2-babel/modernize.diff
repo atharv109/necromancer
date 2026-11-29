@@ -1,0 +1,202 @@
+--- a/tests/test_extract.py
++++ b/tests/test_extract.py
+@@ -10,7 +10,7 @@
+ from django_babel.extract import extract_django
+ 
+ 
+-default_keys = extract.DEFAULT_KEYWORDS.keys()
++default_keys = list(extract.DEFAULT_KEYWORDS.keys())
+ 
+ 
+ class ExtractDjangoTestCase(unittest.TestCase):
+@@ -24,41 +24,41 @@
+     def test_extract_simple_double_quotes(self):
+         buf = BytesIO(b'{% trans "Bunny" %}')
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'Bunny', [])], messages)
++        self.assertEqual([(1, None, 'Bunny', [])], messages)
+ 
+     def test_extract_simple_single_quotes(self):
+         buf = BytesIO(b"{% trans 'Bunny' %}")
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'Bunny', [])], messages)
++        self.assertEqual([(1, None, 'Bunny', [])], messages)
+ 
+     def test_extract_simple_with_context_single_quotes(self):
+         buf = BytesIO(b"{% trans 'Bunny' context 'carrot' %}")
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual([(1, 'pgettext',
+-                           [u'carrot', u'Bunny'], [])], messages)
++                           ['carrot', 'Bunny'], [])], messages)
+ 
+     def test_extract_simple_with_context_double_quotes(self):
+         buf = BytesIO(b"{% trans 'Bunny' context \"carrot\" %}")
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual([(1, 'pgettext',
+-                           [u'carrot', u'Bunny'], [])], messages)
++                           ['carrot', 'Bunny'], [])], messages)
+ 
+     def test_extract_simple_with_context_with_single_quotes(self):
+         buf = BytesIO(b"{% trans 'Bunny' context \"'carrot'\" %}")
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual([(1, 'pgettext',
+-                           [u'\'carrot\'', u'Bunny'], [])], messages)
++                           ['\'carrot\'', 'Bunny'], [])], messages)
+ 
+     def test_extract_simple_with_context_with_double_quotes(self):
+         buf = BytesIO(b"{% trans 'Bunny' context '\"carrot\"' %}")
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual([(1, 'pgettext',
+-                           [u'"carrot"', u'Bunny'], [])], messages)
++                           ['"carrot"', 'Bunny'], [])], messages)
+ 
+     def test_extract_var(self):
+         buf = BytesIO(b'{% blocktrans %}{{ anton }}{% endblocktrans %}')
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'%(anton)s', [])], messages)
++        self.assertEqual([(1, None, '%(anton)s', [])], messages)
+ 
+     def test_extract_filter_with_filter(self):
+         test_tmpl = (
+@@ -67,23 +67,23 @@
+         )
+         buf = BytesIO(test_tmpl)
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'%(berta)s', [])], messages)
++        self.assertEqual([(1, None, '%(berta)s', [])], messages)
+ 
+     def test_extract_with_interpolation(self):
+         buf = BytesIO(b'{% blocktrans %}xxx{{ anton }}xxx{% endblocktrans %}')
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'xxx%(anton)sxxx', [])], messages)
++        self.assertEqual([(1, None, 'xxx%(anton)sxxx', [])], messages)
+ 
+     def test_extract_unicode(self):
+-        buf = BytesIO(u'{% trans "@ſðæ314“ſſ¶ÐĐÞ→SÆ^ĸŁ" %}'.encode('utf8'))
+-        messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'@ſðæ314“ſſ¶ÐĐÞ→SÆ^ĸŁ', [])], messages)
++        buf = BytesIO('{% trans "@ſðæ314“ſſ¶ÐĐÞ→SÆ^ĸŁ" %}'.encode('utf8'))
++        messages = list(extract_django(buf, default_keys, [], {}))
++        self.assertEqual([(1, None, '@ſðæ314“ſſ¶ÐĐÞ→SÆ^ĸŁ', [])], messages)
+ 
+     def test_extract_unicode_blocktrans(self):
+-        test_tmpl = u'{% blocktrans %}@ſðæ314“ſſ¶ÐĐÞ→SÆ^ĸŁ{% endblocktrans %}'
++        test_tmpl = '{% blocktrans %}@ſðæ314“ſſ¶ÐĐÞ→SÆ^ĸŁ{% endblocktrans %}'
+         buf = BytesIO(test_tmpl.encode('utf8'))
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'@ſðæ314“ſſ¶ÐĐÞ→SÆ^ĸŁ', [])], messages)
++        self.assertEqual([(1, None, '@ſðæ314“ſſ¶ÐĐÞ→SÆ^ĸŁ', [])], messages)
+ 
+     # TODO: Yet expected to not extract the comments.
+     def test_extract_ignored_comment(self):
+@@ -92,7 +92,7 @@
+         )
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual(
+-            [(1, None, u'Translatable literal #9a', [])], messages
++            [(1, None, 'Translatable literal #9a', [])], messages
+         )
+ 
+     def test_extract_ignored_comment2(self):
+@@ -103,7 +103,7 @@
+         buf = BytesIO(test_tmpl)
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual(
+-            [(1, None, u'Translatable literal #9a', [])], messages
++            [(1, None, 'Translatable literal #9a', [])], messages
+         )
+ 
+     def test_extract_valid_comment(self):
+@@ -115,7 +115,7 @@
+         buf = BytesIO(test_tmpl)
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual(
+-            [(1, None, u'Translatable literal #9h', [])], messages
++            [(1, None, 'Translatable literal #9h', [])], messages
+         )
+ 
+     def test_extract_singular_form(self):
+@@ -127,7 +127,7 @@
+         buf = BytesIO(test_tmpl)
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual(
+-            [(1, 'ngettext', (u'singular', u'%(counter)s plural'), [])],
++            [(1, 'ngettext', ('singular', '%(counter)s plural'), [])],
+             messages
+         )
+ 
+@@ -145,27 +145,27 @@
+     def test_extract_filters_default_translatable(self):
+         buf = BytesIO(b'{{ book.author|default:_("Unknown") }}')
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'Unknown', [])], messages)
++        self.assertEqual([(1, None, 'Unknown', [])], messages)
+ 
+     def test_extract_filters_default_translatable_single_quotes(self):
+         buf = BytesIO(b"{{ book.author|default:_('Unknown') }}")
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'Unknown', [])], messages)
++        self.assertEqual([(1, None, 'Unknown', [])], messages)
+ 
+     def test_extract_constant_single_quotes(self):
+         buf = BytesIO(b"{{ _('constant') }}")
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'constant', [])], messages)
++        self.assertEqual([(1, None, 'constant', [])], messages)
+ 
+     def test_extract_constant_double_quotes(self):
+         buf = BytesIO(b'{{ _("constant") }}')
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'constant', [])], messages)
++        self.assertEqual([(1, None, 'constant', [])], messages)
+ 
+     def test_extract_constant_block(self):
+         buf = BytesIO(b'{% _("constant") %}')
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(1, None, u'constant', [])], messages)
++        self.assertEqual([(1, None, 'constant', [])], messages)
+ 
+     def test_extract_constant_in_block(self):
+         test_tmpl = (
+@@ -174,7 +174,7 @@
+         buf = BytesIO(test_tmpl)
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual(
+-            [(1, None, u'constant', []), (1, None, u'%(foo)s', [])],
++            [(1, None, 'constant', []), (1, None, '%(foo)s', [])],
+             messages,
+         )
+ 
+@@ -185,7 +185,7 @@
+         buf = BytesIO(test_tmpl)
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual(
+-            [(1, 'pgettext', [u'banana', u'%(foo)s'], [])],
++            [(1, 'pgettext', ['banana', '%(foo)s'], [])],
+             messages,
+         )
+ 
+@@ -197,7 +197,7 @@
+         buf = BytesIO(test_tmpl)
+         messages = list(extract_django(buf, default_keys, [], {}))
+         self.assertEqual(
+-            [(1, 'npgettext', [u'banana', u'%(foo)s', u'%(bar)s'], [])],
++            [(1, 'npgettext', ['banana', '%(foo)s', '%(bar)s'], [])],
+             messages,
+         )
+ 
+@@ -207,7 +207,7 @@
+         )
+         buf = BytesIO(test_tmpl)
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(4, None, u'\n\tfoo\n\tbar\n', [])], messages)
++        self.assertEqual([(4, None, '\n\tfoo\n\tbar\n', [])], messages)
+ 
+     @pytest.mark.skipif(django.VERSION < (1, 7),
+                         reason='Trimmed whitespace is a Django >= 1.7 feature')
+@@ -217,4 +217,4 @@
+         )
+         buf = BytesIO(test_tmpl)
+         messages = list(extract_django(buf, default_keys, [], {}))
+-        self.assertEqual([(4, None, u'foo bar', [])], messages)
++        self.assertEqual([(4, None, 'foo bar', [])], messages)

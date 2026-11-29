@@ -1,0 +1,11 @@
+--- a/tests/test_mockupdb.py
++++ b/tests/test_mockupdb.py
+@@ -381,7 +381,7 @@
+         doc = SON([('foo', 1), ('$db', 'mydb')])
+         obj = BSON.encode(doc)
+ 
+-        for flag_name, flag_bit in OP_MSG_FLAGS.items():
++        for flag_name, flag_bit in list(OP_MSG_FLAGS.items()):
+             # MockupDB strips 16-byte header then calls unpack on body.
+             message_body = b''.join([
+                 Struct('<I').pack(flag_bit),  # flagBits

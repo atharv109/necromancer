@@ -1,0 +1,11 @@
+--- a/grimoire/test/test_toolbox.py
++++ b/grimoire/test/test_toolbox.py
+@@ -17,7 +17,7 @@
+ 		self.assertAlmostEqual(toolbox.sumlog(-1, -1), -0.3068528194400547)
+ 
+ 	def test_generate_kmers(self):
+-		k = ''.join(toolbox.generate_kmers(alphabet='nt', k=2).keys())
++		k = ''.join(list(toolbox.generate_kmers(alphabet='nt', k=2).keys()))
+ 		self.assertEqual(k, 'AAACAGATCACCCGCTGAGCGGGTTATCTGTT')
+ 	
+ 	def test_revcomp_str(self):

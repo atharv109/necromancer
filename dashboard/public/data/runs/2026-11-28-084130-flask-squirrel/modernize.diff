@@ -1,0 +1,31 @@
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -67,7 +67,7 @@
+         create_testing_db(config_dict['db_test_creation'], db_uri)
+ 
+     except Exception as e:
+-        print('Error parsing JSON file \'{0}\' and preparing test conditions: {1}'.format(current_filename, e))
++        print(('Error parsing JSON file \'{0}\' and preparing test conditions: {1}'.format(current_filename, e)))
+         traceback.print_exc(file=sys.stdout)
+         print()
+         sys.exit(2)
+@@ -101,7 +101,7 @@
+         # log.debug(result_rows)
+         # pass
+     except Exception as e:
+-        print('SQL database creation failed: {0}'.format(e))
++        print(('SQL database creation failed: {0}'.format(e)))
+         sys.exit(3)
+ 
+ 
+--- a/tests/test_view_spec.py
++++ b/tests/test_view_spec.py
+@@ -17,7 +17,7 @@
+         assert False, 'error parsing JSON data in resource-view-spec: {0}'.format(e)
+ 
+     assert resource_view_spec, 'resource-view-spec passes empty result'
+-    assert len(resource_view_spec.keys()) >= 3, 'resource-view-spec contains less than 3 tables'
++    assert len(list(resource_view_spec.keys())) >= 3, 'resource-view-spec contains less than 3 tables'
+ 
+     # now check every table!
+     for table_name in resource_view_spec:

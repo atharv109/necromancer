@@ -1,0 +1,22 @@
+--- a/tests/autotest/test_daemonize_unix.py
++++ b/tests/autotest/test_daemonize_unix.py
+@@ -616,7 +616,7 @@
+             except:
+                 with open(res_path,'w') as f:
+                     f.write(''.join(traceback.format_exc()))
+-                print(''.join(traceback.format_exc()))
++                print((''.join(traceback.format_exc())))
+                 raise
+             
+             finally:
+--- a/tests/logutils.py
++++ b/tests/logutils.py
+@@ -58,7 +58,7 @@
+             ext).exists():
+                 ii += 1
+         logname = prefix + suffix + '_' + date + '_' + str(ii) + ext
+-        print('USING LOGFILE: ' + logname)
++        print(('USING LOGFILE: ' + logname))
+         
+         # Make a log handler
+         loghandler = logging.FileHandler(logname)

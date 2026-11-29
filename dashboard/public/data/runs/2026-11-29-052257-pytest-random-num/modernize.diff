@@ -1,0 +1,20 @@
+--- a/tests/test_actual_test_runs.py
++++ b/tests/test_actual_test_runs.py
+@@ -166,7 +166,7 @@
+         '2': None,
+         '3': None,
+     }
+-    for seed in call_sequences.keys():
++    for seed in list(call_sequences.keys()):
+         result = testdir.runpytest('--random-order-seed={0}'.format(seed))
+ 
+         result.stdout.fnmatch_lines([
+@@ -176,7 +176,7 @@
+         result.assert_outcomes(passed=20)
+         call_sequences[seed] = get_test_calls(result)
+ 
+-    for seed in call_sequences.keys():
++    for seed in list(call_sequences.keys()):
+         result = testdir.runpytest('--random-order-seed={0}'.format(seed))
+         result.assert_outcomes(passed=20)
+         assert call_sequences[seed] == get_test_calls(result)

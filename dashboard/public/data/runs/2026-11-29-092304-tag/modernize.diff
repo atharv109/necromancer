@@ -1,0 +1,22 @@
+--- a/tag/tests/test_bae.py
++++ b/tag/tests/test_bae.py
+@@ -52,7 +52,7 @@
+         'AUGUSTUS', 'GeneMark.hmm,MetaGeneAnnotator,Prodigal_v2.6.3',
+         'Glimmer3', 'BBTools'
+     ]
+-    print(supports, test_supports)
++    print((supports, test_supports))
+     assert sorted(supports) == sorted(test_supports)
+ 
+     feats = list(tag.bae.collapse_locus(loci[2]))
+--- a/tag/tests/test_index.py
++++ b/tag/tests/test_index.py
+@@ -101,7 +101,7 @@
+     index = tag.index.NamedIndex()
+     index.consume_file(data_file('oluc-20kb.gff3'), attribute='Name')
+     assert index['OSTLU_40358'].slug == 'gene@NC_009355.1[18192, 18755]'
+-    print(list(index.names))
++    print((list(index.names)))
+     assert list(index.names) == [
+         'OSTLU_23817', 'OSTLU_23818', 'OSTLU_23820', 'OSTLU_23821',
+         'OSTLU_28610', 'OSTLU_28615', 'OSTLU_28616', 'OSTLU_40330',

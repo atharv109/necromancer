@@ -1,0 +1,378 @@
+--- a/src/tests/test_common.py
++++ b/src/tests/test_common.py
+@@ -14,7 +14,7 @@
+ SET = {1, 2, 3, 4, 5}
+ STRING = "string"
+ B_STRING = b"string"
+-U_STRING = u"string"
++U_STRING = "string"
+ TUPLE = (1, 2, 3, 4, 5)
+ 
+ 
+--- a/src/tests/test_decorators.py
++++ b/src/tests/test_decorators.py
+@@ -63,7 +63,7 @@
+ def test_parser():
+     assert "string" == parse("string")
+     assert b"string" == parse(b"string")
+-    assert u"string" == parse(u"string")
++    assert "string" == parse("string")
+ 
+     with raises(TypeError, message="'NoneType' object is not a string"):
+         parse(None)
+@@ -72,7 +72,7 @@
+ def test_spliter():
+     assert ["string"] == split("string")
+     assert [b"string"] == split(b"string")
+-    assert [u"string"] == split(u"string")
++    assert ["string"] == split("string")
+     assert [1] == split(1)
+     assert [1.5] == split(1.5)
+     assert [] == split(None)
+--- a/src/tests/test_json.py
++++ b/src/tests/test_json.py
+@@ -285,7 +285,7 @@
+     assert obj1 == obj3
+     assert obj1 is not obj3
+ 
+-    for key, value in obj3.items():
++    for key, value in list(obj3.items()):
+         assert value == obj1[key]
+         assert value is not obj1[key]
+         assert value is obj2[key]
+@@ -296,7 +296,7 @@
+     assert obj3 == obj4
+     assert obj3 is not obj4
+ 
+-    for key, value in obj4.items():
++    for key, value in list(obj4.items()):
+         assert value is obj3[key]
+         assert value is obj2[key]
+ 
+@@ -345,7 +345,7 @@
+     assert obj1 == obj2
+     assert obj1 is not obj2
+ 
+-    for key, value in obj1.items():
++    for key, value in list(obj1.items()):
+         assert value is obj2[key]
+ 
+ 
+@@ -356,7 +356,7 @@
+     assert obj1 == obj2
+     assert obj1 is not obj2
+ 
+-    for key, value in obj1.items():
++    for key, value in list(obj1.items()):
+         assert value == obj2[key]
+         assert value is not obj2[key]
+ 
+@@ -384,7 +384,7 @@
+ 
+ def test_object_items():
+     obj = Object(DICT_INT)
+-    assert all(item in MAPPABLE for item in obj.items())
++    assert all(item in MAPPABLE for item in list(obj.items()))
+     assert all(item in MAPPABLE_INT for item in obj.items(parse=True))
+     assert all(item in MAPPABLE_INT for item in obj.items(parse=int))
+ 
+--- a/src/tests/test_parse.py
++++ b/src/tests/test_parse.py
+@@ -11,7 +11,7 @@
+     parser = create_lazy_parser(False)
+     assert "string" == parser("string")
+     assert b"string" == parser(b"string")
+-    assert u"string" == parser(u"string")
++    assert "string" == parser("string")
+     assert lazy_parse is create_lazy_parser(True)
+     assert fun is create_lazy_parser(fun)
+ 
+@@ -20,7 +20,7 @@
+     parser = create_parser(False)
+     assert "string" == parser("string")
+     assert b"string" == parser(b"string")
+-    assert u"string" == parser(u"string")
++    assert "string" == parser("string")
+     assert parse is create_parser(True)
+     assert fun is create_parser(fun)
+ 
+@@ -31,7 +31,7 @@
+     assert False is lazy_parse("False")
+     assert None is lazy_parse("None")
+     assert True is lazy_parse("True")
+-    assert {u"key": b"value"} == lazy_parse("{u'key': b'value'}")
++    assert {"key": b"value"} == lazy_parse("{u'key': b'value'}")
+     assert [1, 1.5] == lazy_parse("[1, 1.5]")
+     assert {True, False, None} == lazy_parse("{True, False,  None}")
+     assert ("1", "2") == lazy_parse("('1', '2')")
+@@ -43,22 +43,22 @@
+     assert False is lazy_parse(b"False")
+     assert None is lazy_parse(b"None")
+     assert True is lazy_parse(b"True")
+-    assert {u"key": b"value"} == lazy_parse(b"{u'key': b'value'}")
++    assert {"key": b"value"} == lazy_parse(b"{u'key': b'value'}")
+     assert [1, 1.5] == lazy_parse(b"[1, 1.5]")
+     assert {True, False, None} == lazy_parse(b"{True, False, None}")
+     assert ("1", "2") == lazy_parse(b"('1', '2')")
+ 
+ 
+ def test_lazy_parse_unicode():
+-    assert 1 == lazy_parse(u"1")
+-    assert -1.5 == lazy_parse(u"-3 / 2")
+-    assert False is lazy_parse(u"False")
+-    assert None is lazy_parse(u"None")
+-    assert True is lazy_parse(u"True")
+-    assert {u"key": b"value"} == lazy_parse(u"{u'key': b'value'}")
+-    assert [1, 1.5] == lazy_parse(u"[1, 1.5]")
+-    assert {True, False, None} == lazy_parse(u"{True, False, None}")
+-    assert ("1", "2") == lazy_parse(u"('1', '2')")
++    assert 1 == lazy_parse("1")
++    assert -1.5 == lazy_parse("-3 / 2")
++    assert False is lazy_parse("False")
++    assert None is lazy_parse("None")
++    assert True is lazy_parse("True")
++    assert {"key": b"value"} == lazy_parse("{u'key': b'value'}")
++    assert [1, 1.5] == lazy_parse("[1, 1.5]")
++    assert {True, False, None} == lazy_parse("{True, False, None}")
++    assert ("1", "2") == lazy_parse("('1', '2')")
+ 
+ 
+ def test_lazy_parse_exception():
+@@ -99,20 +99,20 @@
+ 
+ def test_lazy_parse_exception_unicode():
+     with raises(ValueError, message="could not parse string: 'string'"):
+-        lazy_parse(u"string", errors=True)
+-    assert lazy_parse(u"string") == "string"
++        lazy_parse("string", errors=True)
++    assert lazy_parse("string") == "string"
+ 
+     with raises(ValueError, message="could not parse string: 'string + 5'"):
+-        lazy_parse(u"string + 5", errors=True)
+-    assert lazy_parse(u"string + 5") == u"string + 5"
++        lazy_parse("string + 5", errors=True)
++    assert lazy_parse("string + 5") == "string + 5"
+ 
+     with raises(ValueError, message="could not parse string: '[1, 2)'"):
+-        lazy_parse(u"[1, 2)", errors=True)
+-    assert lazy_parse(u"[1, 2)") == u"[1, 2)"
++        lazy_parse("[1, 2)", errors=True)
++    assert lazy_parse("[1, 2)") == "[1, 2)"
+ 
+     with raises(ValueError, message="could not parse string: 'a = 5'"):
+-        lazy_parse(u"a = 5", errors=True)
+-    assert lazy_parse(u"a = 5") == u"a = 5"
++        lazy_parse("a = 5", errors=True)
++    assert lazy_parse("a = 5") == "a = 5"
+ 
+ 
+ def test_parse():
+@@ -121,7 +121,7 @@
+     assert False is parse("false")
+     assert None is parse("null")
+     assert True is parse("true")
+-    assert {u"key": b"value"} == parse("{u'key': b'value'}")
++    assert {"key": b"value"} == parse("{u'key': b'value'}")
+     assert [1, 1.5] == parse("[1, 1.5]")
+     assert {True, False, None} == parse("{True, False, None}")
+     assert ("1", "2") == parse("('1', '2')")
+@@ -134,7 +134,7 @@
+     assert False is parse(b"false")
+     assert None is parse(b"null")
+     assert True is parse(b"true")
+-    assert {u"key": b"value"} == parse(b"{u'key': b'value'}")
++    assert {"key": b"value"} == parse(b"{u'key': b'value'}")
+     assert [1, 1.5] == parse(b"[1, 1.5]")
+     assert {True, False, None} == parse(b"{True, False, None}")
+     assert ("1", "2") == parse(b"('1', '2')")
+@@ -142,16 +142,16 @@
+ 
+ 
+ def test_parse_unicode():
+-    assert 1 == parse(u"1")
+-    assert -1.5 == parse(u"-3 / 2")
+-    assert False is parse(u"false")
+-    assert None is parse(u"null")
+-    assert True is parse(u"true")
+-    assert {u"key": b"value"} == parse(u"{u'key': b'value'}")
+-    assert [1, 1.5] == parse(u"[1, 1.5]")
+-    assert {True, False, None} == parse(u"{True, False, None}")
+-    assert ("1", "2") == parse(u"('1', '2')")
+-    assert u"string" == parse(u"string")
++    assert 1 == parse("1")
++    assert -1.5 == parse("-3 / 2")
++    assert False is parse("false")
++    assert None is parse("null")
++    assert True is parse("true")
++    assert {"key": b"value"} == parse("{u'key': b'value'}")
++    assert [1, 1.5] == parse("[1, 1.5]")
++    assert {True, False, None} == parse("{True, False, None}")
++    assert ("1", "2") == parse("('1', '2')")
++    assert "string" == parse("string")
+ 
+ 
+ def test_parse_exception():
+@@ -176,12 +176,12 @@
+ 
+ def test_parse_exception_unicode():
+     with raises(ValueError, message="could not parse string: 'string'"):
+-        parse(u"string", errors=True)
+-    assert parse(u"string") == u"string"
++        parse("string", errors=True)
++    assert parse("string") == "string"
+ 
+     with raises(ValueError, message="could not parse string: 'x'"):
+-        parse(u"x", errors=True)
+-    assert parse(u"x") == u"x"
++        parse("x", errors=True)
++    assert parse("x") == "x"
+ 
+ 
+ def test_parser_bool():
+@@ -203,12 +203,12 @@
+ 
+ 
+ def test_parser_bool_unicode():
+-    assert True is parse_bool(u"True")
+-    assert True is parse_bool(u"true")
+-    assert True is parse_bool(u"TRUE")
+-    assert False is parse_bool(u"False")
+-    assert False is parse_bool(u"false")
+-    assert False is parse_bool(u"FALSE")
++    assert True is parse_bool("True")
++    assert True is parse_bool("true")
++    assert True is parse_bool("TRUE")
++    assert False is parse_bool("False")
++    assert False is parse_bool("false")
++    assert False is parse_bool("FALSE")
+ 
+ 
+ def test_parse_bool_exception():
+@@ -241,16 +241,16 @@
+ 
+ def test_parse_bool_exception_unicode():
+     with raises(ValueError, message="could not convert string to bool: '0'"):
+-        parse_bool(u"0", errors=True)
+-    assert parse_bool(u"0") == u"0"
++        parse_bool("0", errors=True)
++    assert parse_bool("0") == "0"
+ 
+     with raises(ValueError, message="could not convert string to bool: 'T'"):
+-        parse_bool(u"T", errors=True)
+-    assert parse_bool(u"T") == u"T"
++        parse_bool("T", errors=True)
++    assert parse_bool("T") == "T"
+ 
+     with raises(ValueError, message="could not convert string to bool: 'None'"):
+-        parse_bool(u"None", errors=True)
+-    assert parse_bool(u"None") == u"None"
++        parse_bool("None", errors=True)
++    assert parse_bool("None") == "None"
+ 
+ 
+ def test_parse_none():
+@@ -270,11 +270,11 @@
+ 
+ 
+ def test_parse_none_unicode():
+-    assert None is parse_none(u"")
+-    assert None is parse_none(u"#N/A")
+-    assert None is parse_none(u"None")
+-    assert None is parse_none(u"null")
+-    assert None is parse_none(u"undefined")
++    assert None is parse_none("")
++    assert None is parse_none("#N/A")
++    assert None is parse_none("None")
++    assert None is parse_none("null")
++    assert None is parse_none("undefined")
+ 
+ 
+ def test_parse_none_exception():
+@@ -307,13 +307,13 @@
+ 
+ def test_parse_none_exception_unicode():
+     with raises(ValueError, message="could not convert string to None: '0'"):
+-        parse_none(u"0", errors=True)
+-    assert parse_none(u"0") == u"0"
++        parse_none("0", errors=True)
++    assert parse_none("0") == "0"
+ 
+     with raises(ValueError, message="could not convert string to None: 'False'"):
+-        parse_none(u"False", errors=True)
+-    assert parse_none(u"False") == u"False"
++        parse_none("False", errors=True)
++    assert parse_none("False") == "False"
+ 
+     with raises(ValueError, message="could not convert string to None: 'n'"):
+-        parse_none(u"n", errors=True)
+-    assert parse_none(u"n") == u"n"
++        parse_none("n", errors=True)
++    assert parse_none("n") == "n"
+--- a/src/tests/test_string.py
++++ b/src/tests/test_string.py
+@@ -13,8 +13,8 @@
+ ]
+ 
+ U_STRINGS = [
+-    u"TestCase", u"test_case", u"Test Case", u"testCase", u"_test_case", u"test-case", u"test+Case", u"Test.case",
+-    u"Test, Case", u"0%Test_Case", u"#1Test_Case"
++    "TestCase", "test_case", "Test Case", "testCase", "_test_case", "test-case", "test+Case", "Test.case",
++    "Test, Case", "0%Test_Case", "#1Test_Case"
+ ]
+ 
+ 
+@@ -37,12 +37,12 @@
+ 
+ 
+ def test_alias_unicode():
+-    assert [u"key1", u"key2", u"key3"] == alias2keys(u"key1.key2.key3")
+-    assert [u"key1", u"key2", u"key3"] == alias2keys(u"key1/key2/key3")
+-    assert [u"key1", u"key2", u"key3"] == alias2keys(u"key1\key2\key3")
+-    assert [u"key1", u"key2", u"key3"] == alias2keys(u"key1>key2>key3")
+-    assert [u"key1", 2, u"key3"] == alias2keys(u"key1[2].key3")
+-    assert [u"key1", 2, 3] == alias2keys(u"key1>2>3")
++    assert ["key1", "key2", "key3"] == alias2keys("key1.key2.key3")
++    assert ["key1", "key2", "key3"] == alias2keys("key1/key2/key3")
++    assert ["key1", "key2", "key3"] == alias2keys("key1\key2\key3")
++    assert ["key1", "key2", "key3"] == alias2keys("key1>key2>key3")
++    assert ["key1", 2, "key3"] == alias2keys("key1[2].key3")
++    assert ["key1", 2, 3] == alias2keys("key1>2>3")
+ 
+ 
+ def test_alias_other():
+@@ -66,7 +66,7 @@
+ 
+ def test_camel_case_unicode():
+     for string in U_STRINGS:
+-        assert u"TestCase" == camel_case(string)
++        assert "TestCase" == camel_case(string)
+ 
+ 
+ def test_camel_case_lower():
+@@ -81,7 +81,7 @@
+ 
+ def test_camel_case_lower_unicode():
+     for string in U_STRINGS:
+-        assert u"testCase" == camel_case(string, title=False)
++        assert "testCase" == camel_case(string, title=False)
+ 
+ 
+ def test_snake_case():
+@@ -96,7 +96,7 @@
+ 
+ def test_snake_case_unicode():
+     for string in U_STRINGS:
+-        assert u"test_case" == snake_case(string)
++        assert "test_case" == snake_case(string)
+ 
+ 
+ def test_title_case():
+@@ -111,7 +111,7 @@
+ 
+ def test_title_case_unicode():
+     for string in U_STRINGS:
+-        assert u"Test Case" == title_case(string)
++        assert "Test Case" == title_case(string)
+ 
+ 
+ if __name__ == "__main__":

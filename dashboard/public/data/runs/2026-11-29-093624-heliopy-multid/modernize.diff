@@ -1,0 +1,10 @@
+--- a/heliopy_multid/data/test/util.py
++++ b/heliopy_multid/data/test/util.py
+@@ -25,6 +25,6 @@
+     if not data.attrs['Units']:
+         warnings.warn("Function has no units attached", RuntimeWarning)
+     else:
+-        for unit in data.attrs['Units'].values():
++        for unit in list(data.attrs['Units'].values()):
+             assert isinstance(unit, (u.Unit, u.UnrecognizedUnit,
+                                      u.IrreducibleUnit, u.CompositeUnit))

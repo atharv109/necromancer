@@ -1,0 +1,51 @@
+--- a/tests/mixin_test_api.py
++++ b/tests/mixin_test_api.py
+@@ -394,7 +394,7 @@
+             'returns': (False, True),
+             'ignore_exceptions': (True, False),
+         }
+-        for attr_name, (default_value, test_value) in defaults.items():
++        for attr_name, (default_value, test_value) in list(defaults.items()):
+             value = getattr(self.w.this, attr_name)
+             self.assertEqual(
+                 value,
+--- a/tests/mixin_test_coupling.py
++++ b/tests/mixin_test_coupling.py
+@@ -98,7 +98,7 @@
+             self.w = Wires(**ita)
+ 
+         # Set per-callable settings.
+-        for callable_setting, callable_value in pca.items():
++        for callable_setting, callable_value in list(pca.items()):
+             setattr(self.w.this, callable_setting, callable_value)
+ 
+         # Wire all wirings in `wire`, assumed to be helpers.CallTrackers.
+@@ -133,7 +133,7 @@
+     # and values.
+ 
+     def _dict_to_method_name_part(arg_dict):
+-        return '_'.join('%s_%s' % (k, v) for k, v in arg_dict.items())
++        return '_'.join('%s_%s' % (k, v) for k, v in list(arg_dict.items()))
+ 
+     return 'test_ita_%s_pca_%s_cta_%s_%s' % (
+         _dict_to_method_name_part(ita),
+@@ -270,7 +270,7 @@
+                 continue
+         else:
+             skip = False
+-            for arg, value in ita_filter.items():
++            for arg, value in list(ita_filter.items()):
+                 if ita.get(arg) != value:
+                     # skip test sets with differet wiring args
+                     skip = True
+--- a/tests/test_coupling_custom.py
++++ b/tests/test_coupling_custom.py
+@@ -35,7 +35,7 @@
+ 
+     class_name_part = ''.join(
+         '%s%s' % (str(k).capitalize(), str(v).capitalize())
+-        for k, v in ita.items()
++        for k, v in list(ita.items())
+     )
+     return 'TestCoupling%s' % (class_name_part,)
+ 

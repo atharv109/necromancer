@@ -1,0 +1,192 @@
+--- a/xcmd/tests/test_complete.py
++++ b/xcmd/tests/test_complete.py
+@@ -27,14 +27,14 @@
+     def test_complete(self):
+         completers = [partial(complete_values, ['/foo'])]
+         results = complete(completers, '/fo', 'ls /fo')
+-        self.assertEquals(results, ['/foo'])
++        self.assertEqual(results, ['/foo'])
+ 
+     def test_complete_boolean(self):
+         completers = [complete_boolean]
+         results = complete(completers, 'tru', 'debug tru')
+-        self.assertEquals(results, ['true'])
++        self.assertEqual(results, ['true'])
+ 
+     def test_complete_labeled_boolean(self):
+         completers = [complete_labeled_boolean('verbose')]
+         results = complete(completers, 'verbose=f', 'debug verbose=f')
+-        self.assertEquals(results, ['verbose=false'])
++        self.assertEqual(results, ['verbose=false'])
+--- a/xcmd/tests/test_params_parsing.py
++++ b/xcmd/tests/test_params_parsing.py
+@@ -34,7 +34,7 @@
+ 
+         @ensure_params(Required('path'))
+         def cat(self, params):
+-            self.assertEquals(params.path, '/etc/passwd')
++            self.assertEqual(params.path, '/etc/passwd')
+             called.set()
+ 
+         cat(self, '/etc/passwd')
+@@ -50,7 +50,7 @@
+ 
+         @ensure_params(IntegerRequired('number'))
+         def square_root(self, params):
+-            self.assertEquals(params.number, 49)
++            self.assertEqual(params.number, 49)
+             called.set()
+ 
+         square_root(self, '49')
+@@ -66,7 +66,7 @@
+ 
+         @ensure_params(IntegerOptional('number'))
+         def square_root(self, params):
+-            self.assertEquals(params.number, 49)
++            self.assertEqual(params.number, 49)
+             called.set()
+ 
+         square_root(self, '49')
+@@ -75,7 +75,7 @@
+         # now, try without an optional int
+         @ensure_params(IntegerOptional('number'))
+         def square_root(self, params):
+-            self.assertEquals(params.number, 0)
++            self.assertEqual(params.number, 0)
+             called.set()
+ 
+         called.clear()
+@@ -87,7 +87,7 @@
+ 
+         @ensure_params(FloatRequired('number'))
+         def absolute_value(self, params):
+-            self.assertEquals(params.number, -1.0)
++            self.assertEqual(params.number, -1.0)
+             called.set()
+ 
+         absolute_value(self, '-1.0')
+@@ -101,16 +101,16 @@
+     def test_optional(self):
+         @ensure_params(Optional('path', '-'))
+         def cat(self, params):
+-            self.assertEquals(params.path, '-')
++            self.assertEqual(params.path, '-')
+ 
+         cat(self, '  ')
+ 
+     def test_multi(self):
+         @ensure_params(Multi('cmds'))
+         def cat(self, params):
+-            self.assertEquals(len(params.cmds), 2)
+-            self.assertEquals(params.cmds[0], 'foo')
+-            self.assertEquals(params.cmds[1], 'bar')
++            self.assertEqual(len(params.cmds), 2)
++            self.assertEqual(params.cmds[0], 'foo')
++            self.assertEqual(params.cmds[1], 'bar')
+ 
+         cat(self, 'foo bar')
+ 
+@@ -119,9 +119,9 @@
+ 
+         @ensure_params(MultiOptional('args'))
+         def cat(self, params):
+-            self.assertEquals(len(params.args), 2)
+-            self.assertEquals(params.args[0], 'foo')
+-            self.assertEquals(params.args[1], 'bar')
++            self.assertEqual(len(params.args), 2)
++            self.assertEqual(params.args[0], 'foo')
++            self.assertEqual(params.args[1], 'bar')
+             called.set()
+ 
+         cat(self, 'foo bar')
+@@ -130,7 +130,7 @@
+         # without the optional multi args
+         @ensure_params(MultiOptional('args'))
+         def cat(self, params):
+-            self.assertEquals(len(params.args), 0)
++            self.assertEqual(len(params.args), 0)
+             called.set()
+ 
+         called.clear()
+@@ -142,8 +142,8 @@
+ 
+         @ensure_params(Required('path'), BooleanOptional('verbose'))
+         def delete(self, params):
+-            self.assertEquals(params.path, '/etc/passwd')
+-            self.assertEquals(params.verbose, False)
++            self.assertEqual(params.path, '/etc/passwd')
++            self.assertEqual(params.verbose, False)
+             called.set()
+ 
+         delete(self, '/etc/passwd ')
+@@ -152,8 +152,8 @@
+         # set the optional param
+         @ensure_params(Required('path'), BooleanOptional('verbose'))
+         def delete(self, params):
+-            self.assertEquals(params.path, '/etc/passwd')
+-            self.assertEquals(params.verbose, True)
++            self.assertEqual(params.path, '/etc/passwd')
++            self.assertEqual(params.verbose, True)
+             called.set()
+ 
+         called.clear()
+@@ -165,8 +165,8 @@
+ 
+         @ensure_params(Required('path'), LabeledBooleanOptional('verbose'))
+         def delete(self, params):
+-            self.assertEquals(params.path, '/etc/passwd')
+-            self.assertEquals(params.verbose, False)
++            self.assertEqual(params.path, '/etc/passwd')
++            self.assertEqual(params.verbose, False)
+             called.set()
+ 
+         delete(self, '/etc/passwd ')
+@@ -175,8 +175,8 @@
+         # set the optional param
+         @ensure_params(Required('path'), LabeledBooleanOptional('verbose'))
+         def delete(self, params):
+-            self.assertEquals(params.path, '/etc/passwd')
+-            self.assertEquals(params.verbose, True)
++            self.assertEqual(params.path, '/etc/passwd')
++            self.assertEqual(params.verbose, True)
+             called.set()
+ 
+         called.clear()
+--- a/xcmd/tests/test_util.py
++++ b/xcmd/tests/test_util.py
+@@ -20,6 +20,6 @@
+     def test_matches(self):
+         commands = ['ls', 'cat', 'catz']
+         results = list(matches(commands, 'ca', 0.85))
+-        self.assertEquals(len(results), 2)
++        self.assertEqual(len(results), 2)
+         self.assertIn('cat', results)
+         self.assertIn('catz', results)
+--- a/xcmd/tests/test_xcmd.py
++++ b/xcmd/tests/test_xcmd.py
+@@ -47,18 +47,18 @@
+ 
+         regular = ['cat', 'conf', 'help', 'history', 'pipe']
+         special = ['!!', '$?']
+-        self.assertEquals(regular, sorted(shell.commands))
+-        self.assertEquals(special, sorted(shell.special_commands))
+-        self.assertEquals(special + regular, sorted(shell.all_commands))
++        self.assertEqual(regular, sorted(shell.commands))
++        self.assertEqual(special, sorted(shell.special_commands))
++        self.assertEqual(special + regular, sorted(shell.all_commands))
+ 
+         shell.do_cat('/etc/passwd')
+         self.assertEqual('cat called with /etc/passwd\n', output.getvalue())
+ 
+         # test resolving paths
+-        self.assertEquals(shell.resolve_path(''), '/')
+-        self.assertEquals(shell.resolve_path('.'), '/')
+-        self.assertEquals(shell.resolve_path('..'), '/')
+-        self.assertEquals(shell.resolve_path('foo'), '/foo')
++        self.assertEqual(shell.resolve_path(''), '/')
++        self.assertEqual(shell.resolve_path('.'), '/')
++        self.assertEqual(shell.resolve_path('..'), '/')
++        self.assertEqual(shell.resolve_path('foo'), '/foo')
+ 
+     def test_pipe(self):
+         class Shell(XCmd):

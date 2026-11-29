@@ -1,0 +1,11 @@
+--- a/chandl/tests/test_util.py
++++ b/chandl/tests/test_util.py
+@@ -98,7 +98,7 @@
+ 
+     def test_empty(self):
+         with self.assertRaises(ValueError):
+-            print(util.make_filename('$$$'))
++            print((util.make_filename('$$$')))
+ 
+     def test_no_change(self):
+         for name in self._NO_CHANGE:

@@ -1,0 +1,11 @@
+--- a/tests/test_model_organization.py
++++ b/tests/test_model_organization.py
+@@ -216,7 +216,7 @@
+         d = copy.deepcopy(OrderedDict(self.organizer.config.experiments))
+         self.organizer.config.save()
+         organizer = ModelOrganizer()
+-        for key, val in d.items():
++        for key, val in list(d.items()):
+             self.assertEqual(organizer.config.experiments[key], val)
+ 
+     def test_square(self):

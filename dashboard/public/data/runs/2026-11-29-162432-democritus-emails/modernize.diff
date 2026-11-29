@@ -1,0 +1,11 @@
+--- a/tests/test_emails.py
++++ b/tests/test_emails.py
+@@ -64,7 +64,7 @@
+     assert email_object['From'].addresses[0].display_name == 'Bob Bradbury'
+ 
+     email_object = email_read('foo bar - this is definitely not an email!')
+-    assert len(email_object.items()) == 0
++    assert len(list(email_object.items())) == 0
+ 
+ 
+ def test_email_read_odd_line_endings():

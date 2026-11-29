@@ -1,0 +1,44 @@
+--- a/tests/test_mako.py
++++ b/tests/test_mako.py
+@@ -10,7 +10,7 @@
+ 
+ import flask
+ from flask import Flask, Blueprint, g
+-from flask.ext.mako import (MakoTemplates, TemplateError, render_template,
++from flask_mako import (MakoTemplates, TemplateError, render_template,
+                             render_template_string, render_template_def)
+ 
+ from mako.exceptions import CompileException
+@@ -30,7 +30,7 @@
+ 
+         @app.route('/context')
+         def context():
+-            return render_template_string(u"${ g.test_g }")
++            return render_template_string("${ g.test_g }")
+ 
+         @app.route('/templatefile')
+         def template_file():
+@@ -139,8 +139,8 @@
+ 
+     def test_encoding(self):
+         """ Tests that the Mako templates properly handle Unicode. """
+-        utf = u'\xA2'
+-        self._add_template("unicode", utf + u'${arg}')
++        utf = '\xA2'
++        self._add_template("unicode", utf + '${arg}')
+ 
+         with self.test_renderer() as (_, mako):
+             result = render_template('unicode', arg=utf)
+@@ -299,10 +299,10 @@
+             self.locale = "en"
+             c = self.app.test_client()
+             result = c.get('/')
+-            self.assertEqual(result.data, u"Something")
++            self.assertEqual(result.data, "Something")
+             self.locale = "fr"
+             result = c.get('/')
+-            self.assertEqual(result.data, u"Quelque chose")
++            self.assertEqual(result.data, "Quelque chose")
+ 
+ except ImportError:
+     MakoBabelTestCase = None

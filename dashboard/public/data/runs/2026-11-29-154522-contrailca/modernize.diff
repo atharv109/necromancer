@@ -1,0 +1,55 @@
+--- a/contrail/security/ca/test/test_ca_callout_impl.py
++++ b/contrail/security/ca/test/test_ca_callout_impl.py
+@@ -44,7 +44,7 @@
+                             key_filepath=self.__class__.CA_KEY_FILEPATH, 
+                             key_passwd=self.__class__.CA_KEY_FILE_PASSWD,
+                             cert_issue_cmd=cert_issue_cmd)
+-        self.assert_(ca, 'null ca object')
++        self.assertTrue(ca, 'null ca object')
+         
+         self.assertEqual(ca.min_key_nbits, 4096, 
+                          'Error setting serial_num_counter')
+@@ -62,7 +62,7 @@
+                             self.__class__.CA_CERT_FILEPATH, 
+                             self.__class__.CA_KEY_FILEPATH, 
+                             key_file_passwd=self.__class__.CA_KEY_FILE_PASSWD)
+-        self.assert_(ca, 'null ca object')
++        self.assertTrue(ca, 'null ca object')
+         self.assertIsInstance(ca.cert, crypto.X509, 
+                               'ca.cert is not an X509 instance')
+         self.assertIsInstance(ca.key, crypto.PKey, 
+@@ -71,12 +71,12 @@
+     def test03_create_from_config(self):
+         ca = CertificateAuthorityWithCallout.from_config(
+                                                 self.__class__.CFG_FILEPATH)
+-        self.assert_(ca, 'null ca object')
++        self.assertTrue(ca, 'null ca object')
+         self.assertIsInstance(ca.cert, crypto.X509, 
+                               'ca.cert is not an X509 instance')
+         self.assertIsInstance(ca.key, crypto.PKey, 
+                               'ca.key is not an PKey instance')
+-        self.assert_(ca.cert_issue_cmd, 'Missing openssl issuing command')
++        self.assertTrue(ca.cert_issue_cmd, 'Missing openssl issuing command')
+     
+     def test04_issue_certificate(self):
+         # Use random dn to avoid error overwriting existing entry in the db
+@@ -85,7 +85,7 @@
+         ca = CertificateAuthorityWithCallout.from_config(
+                                                 self.__class__.CFG_FILEPATH)
+         cert = ca.issue_certificate(cert_req)
+-        self.assert_(cert, 'Null output certificate')
++        self.assertTrue(cert, 'Null output certificate')
+         log.debug('Issued new certificate: %r', cert.get_subject())
+ 
+ 
+--- a/contrail/security/ca/test/test_ca_impl.py
++++ b/contrail/security/ca/test/test_ca_impl.py
+@@ -77,7 +77,7 @@
+                     print(ext_dat)
+                     dec = decode(ext_dat, asn1Spec=GeneralNames())
+                     print(dec)
+-                    print(dec[0].prettyPrint())
++                    print((dec[0].prettyPrint()))
+                     for i in range(len(dec[0])):
+                         dns_name = str(
+                                 dec[0].getComponentByPosition(i).getComponent())

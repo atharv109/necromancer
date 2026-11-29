@@ -1,0 +1,11 @@
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -53,7 +53,7 @@
+     }
+ 
+     def _make_changelog(**kwargs):
+-        for key, value in kwargs.items():
++        for key, value in list(kwargs.items()):
+             assert hasattr(command, key)
+             setattr(command, key, value)
+         command.finalize_options()

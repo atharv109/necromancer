@@ -1,0 +1,439 @@
+--- a/addm_toolbox/addm_mla_test.py
++++ b/addm_toolbox/addm_mla_test.py
+@@ -88,19 +88,19 @@
+ 
+     # Load experimental data from CSV file.
+     if verbose:
+-        print(u"Loading experimental data...")
++        print("Loading experimental data...")
+     if not expdataFileName:
+         expdataFileName = pkg_resources.resource_filename(
+-            u"addm_toolbox", u"data/expdata.csv")
++            "addm_toolbox", "data/expdata.csv")
+     if not fixationsFileName:
+         fixationsFileName = pkg_resources.resource_filename(
+-            u"addm_toolbox", u"data/fixations.csv")
++            "addm_toolbox", "data/fixations.csv")
+     data = load_data_from_csv(expdataFileName, fixationsFileName,
+                               convertItemValues=convert_item_values)
+ 
+     # Get fixation distributions.
+     if verbose:
+-        print(u"Getting fixation distributions...")
++        print("Getting fixation distributions...")
+     fixationData = get_empirical_distributions(data, subjectIds=subjectIds)
+ 
+     histBins = list(range(0, maxRT + binStep, binStep))
+@@ -108,7 +108,7 @@
+     # Load trial conditions.
+     if not trialsFileName:
+         trialsFileName = pkg_resources.resource_filename(
+-            u"addm_toolbox", u"test_data/test_trial_conditions.csv")
++            "addm_toolbox", "test_data/test_trial_conditions.csv")
+     trialConditions = load_trial_conditions_from_csv(trialsFileName)
+ 
+     # Generate histograms for artificial data.
+@@ -124,10 +124,10 @@
+                 trial = model.simulate_trial(
+                     trialCondition[0], trialCondition[1], fixationData)
+             except:
+-                print(u"An exception occurred while generating artificial "
+-                      "trial " + str(t) + u" for condition " +
+-                      str(trialCondition[0]) + u", " + str(trialCondition[1]) +
+-                      u".")
++                print(("An exception occurred while generating artificial "
++                      "trial " + str(t) + " for condition " +
++                      str(trialCondition[0]) + ", " + str(trialCondition[1]) +
++                      "."))
+                 raise
+             if trial.choice == -1:
+                 RTsLeft.append(trial.RT)
+@@ -139,11 +139,11 @@
+             RTsRight, bins=histBins)[0]
+ 
+     if verbose:
+-        print(u"Done generating histograms of artificial data!")
++        print("Done generating histograms of artificial data!")
+     
+     # Grid search on the parameters of the model.
+     if verbose:
+-        print(u"Performing grid search over the model parameters...")
++        print("Performing grid search over the model parameters...")
+     listParams = list()
+     models = list()
+     for d in rangeD:
+@@ -159,6 +159,6 @@
+ 
+     if verbose:
+         for i, model in enumerate(models):
+-            print(u"L" + str(model.params) + u" = " + str(logLikelihoods[i]))
++            print(("L" + str(model.params) + " = " + str(logLikelihoods[i])))
+         bestIndex = logLikelihoods.index(max(logLikelihoods))
+-        print(u"Best fit: " + str(models[bestIndex].params))
++        print(("Best fit: " + str(models[bestIndex].params)))
+--- a/addm_toolbox/addm_pta_test.py
++++ b/addm_toolbox/addm_pta_test.py
+@@ -66,29 +66,29 @@
+     # Load trial conditions.
+     if not trialsFileName:
+         trialsFileName = pkg_resources.resource_filename(
+-            u"addm_toolbox", u"test_data/test_trial_conditions.csv")
++            "addm_toolbox", "test_data/test_trial_conditions.csv")
+     trialConditions = load_trial_conditions_from_csv(trialsFileName)
+ 
+     # Load experimental data from CSV file.
+     if verbose:
+-        print(u"Loading experimental data...")
++        print("Loading experimental data...")
+     if not expdataFileName:
+         expdataFileName = pkg_resources.resource_filename(
+-            u"addm_toolbox", u"data/expdata.csv")
++            "addm_toolbox", "data/expdata.csv")
+     if not fixationsFileName:
+         fixationsFileName = pkg_resources.resource_filename(
+-            u"addm_toolbox", u"data/fixations.csv")
++            "addm_toolbox", "data/fixations.csv")
+     data = load_data_from_csv(expdataFileName, fixationsFileName,
+                               convertItemValues=convert_item_values)
+ 
+     # Get fixation distributions.
+     if verbose:
+-        print(u"Getting fixation distributions...")
++        print("Getting fixation distributions...")
+     fixationData = get_empirical_distributions(data, subjectIds=subjectIds)
+ 
+     # Generate artificial data.
+     if verbose:
+-        print(u"Generating artificial data...")
++        print("Generating artificial data...")
+     model = aDDM(d, sigma, theta)
+     trials = list()
+     for (valueLeft, valueRight) in trialConditions:
+@@ -97,9 +97,9 @@
+                 trials.append(
+                     model.simulate_trial(valueLeft, valueRight, fixationData))
+             except:
+-                print(u"An exception occurred while generating artificial "
+-                      "trial " + str(t) + u" for condition (" +
+-                      str(valueLeft) + u", " + str(valueRight) + u").")
++                print(("An exception occurred while generating artificial "
++                      "trial " + str(t) + " for condition (" +
++                      str(valueLeft) + ", " + str(valueRight) + ")."))
+                 raise
+ 
+     # Get likelihoods for all models and all artificial trials.
+@@ -112,14 +112,14 @@
+             for theta in rangeTheta:
+                 model = aDDM(d, sigma, theta)
+                 if verbose:
+-                    print(u"Computing likelihoods for model " +
+-                          str(model.params) + u"...")
++                    print(("Computing likelihoods for model " +
++                          str(model.params) + "..."))
+                 try:
+                     likelihoods[model.params] = model.parallel_get_likelihoods(
+                         trials, numThreads=numThreads)
+                 except:
+-                    print(u"An exception occurred during the likelihood "
+-                          "computations for model " + str(model.params) + u".")
++                    print(("An exception occurred during the likelihood "
++                          "computations for model " + str(model.params) + "."))
+                     raise
+                 models.append(model)
+                 posteriors[model.params] = 1 / numModels
+@@ -142,6 +142,6 @@
+ 
+     if verbose:
+         for model in models:
+-            print(u"P" + str(model.params) +  u" = " +
+-                  str(posteriors[model.params]))
+-        print(u"Sum: " + str(sum(list(posteriors.values()))))
++            print(("P" + str(model.params) +  " = " +
++                  str(posteriors[model.params])))
++        print(("Sum: " + str(sum(list(posteriors.values())))))
+--- a/addm_toolbox/ddm_mla_test.py
++++ b/addm_toolbox/ddm_mla_test.py
+@@ -83,7 +83,7 @@
+     # Load trial conditions.
+     if not trialsFileName:
+         trialsFileName = pkg_resources.resource_filename(
+-            u"addm_toolbox", u"test_data/test_trial_conditions.csv")
++            "addm_toolbox", "test_data/test_trial_conditions.csv")
+     trialConditions = load_trial_conditions_from_csv(trialsFileName)
+ 
+     # Generate artificial data.
+@@ -100,10 +100,10 @@
+                 trial = model.simulate_trial(
+                     trialCondition[0], trialCondition[1])
+             except:
+-                print(u"An exception occurred while generating artificial "
+-                      "trial " + str(t) + u" for condition " +
+-                      str(trialCondition[0]) + u", " + str(trialCondition[1]) +
+-                      u".")
++                print(("An exception occurred while generating artificial "
++                      "trial " + str(t) + " for condition " +
++                      str(trialCondition[0]) + ", " + str(trialCondition[1]) +
++                      "."))
+                 raise
+             if trial.choice == -1:
+                 dataRTLeft[trialCondition].append(trial.RT)
+@@ -122,7 +122,7 @@
+ 
+     # Grid search on the parameters of the model.
+     if verbose:
+-        print(u"Performing grid search over the model parameters...")
++        print("Performing grid search over the model parameters...")
+     listParams = list()
+     models = list()
+     for d in rangeD:
+@@ -136,6 +136,6 @@
+ 
+     if verbose:
+         for i, model in enumerate(models):
+-            print(u"L" + str(model.params) + u" = " + str(logLikelihoods[i]))
++            print(("L" + str(model.params) + " = " + str(logLikelihoods[i])))
+         bestIndex = logLikelihoods.index(max(logLikelihoods))
+-        print(u"Best fit: " + str(models[bestIndex].params))
++        print(("Best fit: " + str(models[bestIndex].params)))
+--- a/addm_toolbox/ddm_pta_test.py
++++ b/addm_toolbox/ddm_pta_test.py
+@@ -55,7 +55,7 @@
+     # Load trial conditions.
+     if not trialsFileName:
+         trialsFileName = pkg_resources.resource_filename(
+-            u"addm_toolbox", u"test_data/test_trial_conditions.csv")
++            "addm_toolbox", "test_data/test_trial_conditions.csv")
+     trialConditions = load_trial_conditions_from_csv(trialsFileName)
+ 
+     # Generate artificial data.
+@@ -66,9 +66,9 @@
+             try:
+                 trials.append(model.simulate_trial(valueLeft, valueRight))
+             except:
+-                print(u"An exception occurred while generating artificial "
+-                      "trial " + str(t) + u" for condition (" +
+-                      str(valueLeft) + u", " + str(valueRight) + u").")
++                print(("An exception occurred while generating artificial "
++                      "trial " + str(t) + " for condition (" +
++                      str(valueLeft) + ", " + str(valueRight) + ")."))
+                 raise
+ 
+     # Get likelihoods for all models and all artificial trials.
+@@ -80,14 +80,14 @@
+         for sigma in rangeSigma:
+             model = DDM(d, sigma)
+             if verbose:
+-                print(u"Computing likelihoods for model " + str(model.params) +
+-                      u"...")
++                print(("Computing likelihoods for model " + str(model.params) +
++                      "..."))
+             try:
+                 likelihoods[model.params] = model.parallel_get_likelihoods(
+                     trials, numThreads=numThreads)
+             except:
+-                print(u"An exception occurred during the likelihood "
+-                      "computations for model " + str(model.params) + u".")
++                print(("An exception occurred during the likelihood "
++                      "computations for model " + str(model.params) + "."))
+                 raise
+             models.append(model)
+             posteriors[model.params] = 1 / numModels
+@@ -110,6 +110,6 @@
+ 
+     if verbose:
+         for model in models:
+-            print(u"P" + str(model.params) +  u" = " +
+-                  str(posteriors[model.params]))
+-        print(u"Sum: " + str(sum(list(posteriors.values()))))
++            print(("P" + str(model.params) +  " = " +
++                  str(posteriors[model.params])))
++        print(("Sum: " + str(sum(list(posteriors.values())))))
+--- a/addm_toolbox/util_test.py
++++ b/addm_toolbox/util_test.py
+@@ -42,22 +42,22 @@
+ 
+ class TestLoadTrialConditions(unittest.TestCase):
+     def test_load_trials_from_nonexistent_file(self):
+-        self.assertRaisesRegexp(
+-            Exception, u"No such file or directory: 'addm_toolbox/test_data/"
++        self.assertRaisesRegex(
++            Exception, "No such file or directory: 'addm_toolbox/test_data/"
+             "dummy_file.csv'", load_trial_conditions_from_csv,
+-            u"addm_toolbox/test_data/dummy_file.csv")
++            "addm_toolbox/test_data/dummy_file.csv")
+ 
+     def test_load_trials_from_empty_file(self):
+-        self.assertRaisesRegexp(
+-            Exception, u"argument of type 'NoneType' is not iterable",
++        self.assertRaisesRegex(
++            Exception, "argument of type 'NoneType' is not iterable",
+             load_trial_conditions_from_csv,
+-            u"addm_toolbox/test_data/empty_file.csv")
++            "addm_toolbox/test_data/empty_file.csv")
+ 
+     def test_load_trials_from_file_with_missing_field(self):
+-        self.assertRaisesRegexp(
+-            RuntimeError, u"Missing field in trial conditions file.",
++        self.assertRaisesRegex(
++            RuntimeError, "Missing field in trial conditions file.",
+             load_trial_conditions_from_csv,
+-            u"addm_toolbox/test_data/sample_trial_conditions_incomplete.csv")
++            "addm_toolbox/test_data/sample_trial_conditions_incomplete.csv")
+ 
+ 
+ class TestLoadData(unittest.TestCase):
+@@ -73,77 +73,77 @@
+                          trial2.uninterruptedLastFixTime)
+ 
+     def test_load_data_from_nonexistent_data_file(self):
+-        self.assertRaisesRegexp(
+-            Exception, u"File (b')?addm_toolbox/test_data/dummy_file.csv'? "
++        self.assertRaisesRegex(
++            Exception, "File (b')?addm_toolbox/test_data/dummy_file.csv'? "
+             "does not exist", load_data_from_csv,
+-            u"addm_toolbox/test_data/dummy_file.csv",
+-            u"addm_toolbox/test_data/sample_fixations.csv")
++            "addm_toolbox/test_data/dummy_file.csv",
++            "addm_toolbox/test_data/sample_fixations.csv")
+ 
+     def test_load_data_from_nonexistent_fixations_file(self):
+-        self.assertRaisesRegexp(
+-            Exception, u"File (b')?addm_toolbox/test_data/dummy_file.csv'? "
++        self.assertRaisesRegex(
++            Exception, "File (b')?addm_toolbox/test_data/dummy_file.csv'? "
+             "does not exist", load_data_from_csv,
+-            u"addm_toolbox/test_data/sample_trial_data.csv",
+-            u"addm_toolbox/test_data/dummy_file.csv")
++            "addm_toolbox/test_data/sample_trial_data.csv",
++            "addm_toolbox/test_data/dummy_file.csv")
+ 
+     def test_load_data_from_empty_data_file(self):
+-        self.assertRaisesRegexp(
+-            Exception, u"No columns to parse from file",
++        self.assertRaisesRegex(
++            Exception, "No columns to parse from file",
+             load_data_from_csv,
+-            u"addm_toolbox/test_data/empty_file.csv",
+-            u"addm_toolbox/test_data/sample_fixations.csv")
++            "addm_toolbox/test_data/empty_file.csv",
++            "addm_toolbox/test_data/sample_fixations.csv")
+ 
+     def test_load_data_from_empty_fixations_file(self):
+-        self.assertRaisesRegexp(
+-            Exception, u"No columns to parse from file",
++        self.assertRaisesRegex(
++            Exception, "No columns to parse from file",
+             load_data_from_csv,
+-            u"addm_toolbox/test_data/sample_trial_data.csv",
+-            u"addm_toolbox/test_data/empty_file.csv")
++            "addm_toolbox/test_data/sample_trial_data.csv",
++            "addm_toolbox/test_data/empty_file.csv")
+ 
+     def test_load_data_from_data_file_with_missing_field(self):
+-        self.assertRaisesRegexp(
+-            RuntimeError, u"Missing field in experimental data file.",
++        self.assertRaisesRegex(
++            RuntimeError, "Missing field in experimental data file.",
+             load_data_from_csv,
+-            u"addm_toolbox/test_data/sample_trial_data_incomplete.csv",
+-            u"addm_toolbox/test_data/sample_fixations.csv")
++            "addm_toolbox/test_data/sample_trial_data_incomplete.csv",
++            "addm_toolbox/test_data/sample_fixations.csv")
+ 
+     def test_load_data_from_fixations_file_with_missing_field(self):
+-        self.assertRaisesRegexp(
+-            RuntimeError, u"Missing field in fixations file.",
++        self.assertRaisesRegex(
++            RuntimeError, "Missing field in fixations file.",
+             load_data_from_csv,
+-            u"addm_toolbox/test_data/sample_trial_data.csv",
+-            u"addm_toolbox/test_data/sample_fixations_incomplete.csv")
++            "addm_toolbox/test_data/sample_trial_data.csv",
++            "addm_toolbox/test_data/sample_fixations_incomplete.csv")
+ 
+     def test_load_data_from_csv_economic_choice(self):
+         data = load_data_from_csv(
+-            u"addm_toolbox/test_data/sample_trial_data.csv",
+-            u"addm_toolbox/test_data/sample_fixations.csv")
++            "addm_toolbox/test_data/sample_trial_data.csv",
++            "addm_toolbox/test_data/sample_fixations.csv")
+ 
+         expectedData = {}
+-        expectedData[u"abc"] = [aDDMTrial(RT=100, choice=1, valueLeft=1,
++        expectedData["abc"] = [aDDMTrial(RT=100, choice=1, valueLeft=1,
+                                          valueRight=0, fixItem=[1, 2],
+                                          fixTime=[50, 50])]
+-        expectedData[u"xyz"] = [aDDMTrial(RT=200, choice=-1, valueLeft=2,
++        expectedData["xyz"] = [aDDMTrial(RT=200, choice=-1, valueLeft=2,
+                                          valueRight=1, fixItem=[1, 2, 1],
+                                          fixTime=[100, 50, 50])]
+-        self.compare_trials(expectedData[u"abc"][0], data[u"abc"][0])
+-        self.compare_trials(expectedData[u"xyz"][0], data[u"xyz"][0])
++        self.compare_trials(expectedData["abc"][0], data["abc"][0])
++        self.compare_trials(expectedData["xyz"][0], data["xyz"][0])
+ 
+     def test_load_data_from_csv_perceptual_choice(self):
+         data = load_data_from_csv(
+-            u"addm_toolbox/test_data/sample_trial_data_perceptual.csv",
+-            u"addm_toolbox/test_data/sample_fixations.csv",
++            "addm_toolbox/test_data/sample_trial_data_perceptual.csv",
++            "addm_toolbox/test_data/sample_fixations.csv",
+             convertItemValues=convert_item_values)
+ 
+         expectedData = {}
+-        expectedData[u"abc"] = [aDDMTrial(RT=100, choice=1, valueLeft=1,
++        expectedData["abc"] = [aDDMTrial(RT=100, choice=1, valueLeft=1,
+                                          valueRight=0, fixItem=[1, 2],
+                                          fixTime=[50, 50])]
+-        expectedData[u"xyz"] = [aDDMTrial(RT=200, choice=-1, valueLeft=2,
++        expectedData["xyz"] = [aDDMTrial(RT=200, choice=-1, valueLeft=2,
+                                          valueRight=1, fixItem=[1, 2, 1],
+                                          fixTime=[100, 50, 50])]
+-        self.compare_trials(expectedData[u"abc"][0], data[u"abc"][0])
+-        self.compare_trials(expectedData[u"xyz"][0], data[u"xyz"][0])
++        self.compare_trials(expectedData["abc"][0], data["abc"][0])
++        self.compare_trials(expectedData["xyz"][0], data["xyz"][0])
+ 
+ 
+ class TestSaveSimulationsToCSV(unittest.TestCase):
+@@ -153,26 +153,26 @@
+                   aDDMTrial(RT=200, choice=-1, valueLeft=2, valueRight=1,
+                             fixItem=[1, 2, 1], fixTime=[100, 50, 50])]
+ 
+-        currTime = datetime.now().strftime(u"%Y-%m-%d_%H:%M:%S")
+-        expdataFileName = u"simul_expdata_" + currTime + u".csv"
+-        fixationsFileName = u"simul_fixations_" + currTime + u".csv"
++        currTime = datetime.now().strftime("%Y-%m-%d_%H:%M:%S")
++        expdataFileName = "simul_expdata_" + currTime + ".csv"
++        fixationsFileName = "simul_fixations_" + currTime + ".csv"
+         save_simulations_to_csv(trials, expdataFileName, fixationsFileName)
+ 
+-        expdataFile = open(expdataFileName, u"r")
+-        self.assertEqual(u"parcode,trial,rt,choice,item_left,item_right\n",
++        expdataFile = open(expdataFileName, "r")
++        self.assertEqual("parcode,trial,rt,choice,item_left,item_right\n",
+                          expdataFile.readline())
+-        self.assertEqual(u"0,0,100,1,1,0\n", expdataFile.readline())
+-        self.assertEqual(u"0,1,200,-1,2,1\n",
++        self.assertEqual("0,0,100,1,1,0\n", expdataFile.readline())
++        self.assertEqual("0,1,200,-1,2,1\n",
+                          expdataFile.readline())
+ 
+-        fixationsFile = open(fixationsFileName, u"r")
+-        self.assertEqual(u"parcode,trial,fix_item,fix_time\n",
++        fixationsFile = open(fixationsFileName, "r")
++        self.assertEqual("parcode,trial,fix_item,fix_time\n",
+                          fixationsFile.readline())
+-        self.assertEqual(u"0,0,1,50\n", fixationsFile.readline())
+-        self.assertEqual(u"0,0,2,50\n", fixationsFile.readline())
+-        self.assertEqual(u"0,1,1,100\n", fixationsFile.readline())
+-        self.assertEqual(u"0,1,2,50\n", fixationsFile.readline())
+-        self.assertEqual(u"0,1,1,50\n", fixationsFile.readline())
++        self.assertEqual("0,0,1,50\n", fixationsFile.readline())
++        self.assertEqual("0,0,2,50\n", fixationsFile.readline())
++        self.assertEqual("0,1,1,100\n", fixationsFile.readline())
++        self.assertEqual("0,1,2,50\n", fixationsFile.readline())
++        self.assertEqual("0,1,1,50\n", fixationsFile.readline())
+ 
+         os.remove(expdataFileName)
+         os.remove(fixationsFileName)

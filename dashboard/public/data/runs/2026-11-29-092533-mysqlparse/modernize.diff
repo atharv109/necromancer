@@ -1,0 +1,334 @@
+--- a/tests/grammar/test_data_type.py
++++ b/tests/grammar/test_data_type.py
+@@ -11,9 +11,9 @@
+ class DataTypeSyntaxTest(unittest.TestCase):
+ 
+     def test_bit(self):
+-        self.assertEquals(data_type_syntax.parseString("BIT").data_type, 'BIT')
+-        self.assertEquals(data_type_syntax.parseString("BIT(8)").data_type, 'BIT')
+-        self.assertEquals(data_type_syntax.parseString("BIT(8)").length[0], '8')
++        self.assertEqual(data_type_syntax.parseString("BIT").data_type, 'BIT')
++        self.assertEqual(data_type_syntax.parseString("BIT(8)").data_type, 'BIT')
++        self.assertEqual(data_type_syntax.parseString("BIT(8)").length[0], '8')
+ 
+     def test_integers(self):
+         type_list = ['TINYINT', 'SMALLINT', 'MEDIUMINT', 'INT', 'INTEGER', 'BIGINT']
+@@ -25,16 +25,16 @@
+         type_with_all_modifiers = "{type_name}(8) UNSIGNED ZEROFILL".format
+ 
+         for type_name in type_list:
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_plain(type_name=type_name)).data_type,
+                 type_name,
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_with_length(type_name=type_name)).data_type,
+                 type_name,
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_with_length(type_name=type_name)).length[0],
+                 '8',
+             )
+@@ -45,11 +45,11 @@
+                 data_type_syntax.parseString(type_with_length(type_name=type_name)).zerofill,
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_with_unsigned(type_name=type_name)).data_type,
+                 type_name,
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_with_unsigned(type_name=type_name)).length[0],
+                 '8',
+             )
+@@ -57,11 +57,11 @@
+                 data_type_syntax.parseString(type_with_unsigned(type_name=type_name)).unsigned,
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_with_zerofill(type_name=type_name)).data_type,
+                 type_name,
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_with_zerofill(type_name=type_name)).length[0],
+                 '8',
+             )
+@@ -69,11 +69,11 @@
+                 data_type_syntax.parseString(type_with_zerofill(type_name=type_name)).zerofill,
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_with_all_modifiers(type_name=type_name)).data_type,
+                 type_name,
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_with_all_modifiers(type_name=type_name)).length[0],
+                 '8',
+             )
+@@ -88,20 +88,20 @@
+         type_list = ['REAL', 'DOUBLE', 'FLOAT', 'DECIMAL', 'NUMERIC']
+ 
+         for type_name in type_list:
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString("{type_name}".format(type_name=type_name)).data_type,
+                 type_name,
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString("{type_name}(10)".format(type_name=type_name)).data_type,
+                 type_name,
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString("{type_name}(10)".format(type_name=type_name)).length,
+                 '10',
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString("{type_name}(10, 2)".format(type_name=type_name)).decimals,
+                 '2',
+             )
+@@ -127,8 +127,8 @@
+             )
+ 
+     def test_datetimes(self):
+-        self.assertEquals(data_type_syntax.parseString("DATE").data_type, 'DATE')
+-        self.assertEquals(data_type_syntax.parseString("YEAR").data_type, 'YEAR')
++        self.assertEqual(data_type_syntax.parseString("DATE").data_type, 'DATE')
++        self.assertEqual(data_type_syntax.parseString("YEAR").data_type, 'YEAR')
+ 
+         type_list = ['TIME', 'TIMESTAMP', 'DATETIME']
+ 
+@@ -136,34 +136,34 @@
+         type_with_precision = "{type_name}(6)".format
+ 
+         for type_name in type_list:
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_plain(type_name=type_name)).data_type,
+                 type_name,
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_with_precision(type_name=type_name)).data_type,
+                 type_name,
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(type_with_precision(type_name=type_name)).precision[0],
+                 '6',
+             )
+ 
+     def test_chars(self):
+-        self.assertEquals(data_type_syntax.parseString("CHAR").data_type, 'CHAR')
+-        self.assertEquals(data_type_syntax.parseString("CHAR(8)").length[0], '8')
+-        self.assertEquals(data_type_syntax.parseString("CHAR(8) BINARY").length[0], '8')
+-        self.assertEquals(data_type_syntax.parseString("CHAR(8) BINARY").binary, True)
+-        self.assertEquals(data_type_syntax.parseString("CHAR(8) CHARACTER SET 'utf8'").character_set, "utf8")
+-        self.assertEquals(data_type_syntax.parseString("CHAR(8) COLLATE 'utf8_general'").collation_name, "utf8_general")
+-        self.assertEquals(
++        self.assertEqual(data_type_syntax.parseString("CHAR").data_type, 'CHAR')
++        self.assertEqual(data_type_syntax.parseString("CHAR(8)").length[0], '8')
++        self.assertEqual(data_type_syntax.parseString("CHAR(8) BINARY").length[0], '8')
++        self.assertEqual(data_type_syntax.parseString("CHAR(8) BINARY").binary, True)
++        self.assertEqual(data_type_syntax.parseString("CHAR(8) CHARACTER SET 'utf8'").character_set, "utf8")
++        self.assertEqual(data_type_syntax.parseString("CHAR(8) COLLATE 'utf8_general'").collation_name, "utf8_general")
++        self.assertEqual(
+             data_type_syntax.parseString(
+                 "CHAR(8) BINARY CHARACTER SET 'utf8' COLLATE 'utf8_general'"
+             ).character_set,
+             "utf8"
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             data_type_syntax.parseString(
+                 "CHAR(8) BINARY CHARACTER SET 'utf8' COLLATE 'utf8_general'"
+             ).collation_name,
+@@ -179,21 +179,21 @@
+         with self.assertRaises(pyparsing.ParseException):
+             data_type_syntax.parseString("VARCHAR").data_type
+ 
+-        self.assertEquals(data_type_syntax.parseString("VARCHAR(8)").length[0], '8')
+-        self.assertEquals(data_type_syntax.parseString("VARCHAR(8) BINARY").length[0], '8')
+-        self.assertEquals(data_type_syntax.parseString("VARCHAR(8) BINARY").binary, True)
+-        self.assertEquals(data_type_syntax.parseString("VARCHAR(8) CHARACTER SET 'utf8'").character_set, "utf8")
+-        self.assertEquals(
++        self.assertEqual(data_type_syntax.parseString("VARCHAR(8)").length[0], '8')
++        self.assertEqual(data_type_syntax.parseString("VARCHAR(8) BINARY").length[0], '8')
++        self.assertEqual(data_type_syntax.parseString("VARCHAR(8) BINARY").binary, True)
++        self.assertEqual(data_type_syntax.parseString("VARCHAR(8) CHARACTER SET 'utf8'").character_set, "utf8")
++        self.assertEqual(
+             data_type_syntax.parseString("VARCHAR(8) COLLATE 'utf8_general'").collation_name,
+             "utf8_general",
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             data_type_syntax.parseString(
+                 "VARCHAR(8) BINARY CHARACTER SET 'utf8' COLLATE 'utf8_general'"
+             ).character_set,
+             "utf8"
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             data_type_syntax.parseString(
+                 "VARCHAR(8) BINARY CHARACTER SET 'utf8' COLLATE 'utf8_general'"
+             ).collation_name,
+@@ -206,29 +206,29 @@
+         )
+ 
+     def test_binary(self):
+-        self.assertEquals(data_type_syntax.parseString("BINARY").data_type, 'BINARY')
+-        self.assertEquals(data_type_syntax.parseString("BINARY(8)").data_type, 'BINARY')
+-        self.assertEquals(data_type_syntax.parseString("BINARY(8)").length[0], '8')
++        self.assertEqual(data_type_syntax.parseString("BINARY").data_type, 'BINARY')
++        self.assertEqual(data_type_syntax.parseString("BINARY(8)").data_type, 'BINARY')
++        self.assertEqual(data_type_syntax.parseString("BINARY(8)").length[0], '8')
+ 
+     def test_varbinary(self):
+         with self.assertRaises(pyparsing.ParseException):
+             data_type_syntax.parseString("VARBINARY").data_type
+ 
+-        self.assertEquals(data_type_syntax.parseString("VARBINARY(8)").length[0], '8')
++        self.assertEqual(data_type_syntax.parseString("VARBINARY(8)").length[0], '8')
+ 
+     def test_blobs(self):
+         type_list = ['TINYBLOB', 'BLOB', 'MEDIUMBLOB', 'LONGBLOB']
+ 
+         for type_name in type_list:
+-            self.assertEquals(data_type_syntax.parseString(type_name).data_type, type_name)
++            self.assertEqual(data_type_syntax.parseString(type_name).data_type, type_name)
+ 
+     def test_texts(self):
+         type_list = ['TINYTEXT', 'TEXT', 'MEDIUMTEXT', 'LONGTEXT']
+ 
+         for type_name in type_list:
+-            self.assertEquals(data_type_syntax.parseString(type_name).data_type, type_name)
+-
+-            self.assertEquals(
++            self.assertEqual(data_type_syntax.parseString(type_name).data_type, type_name)
++
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name} BINARY".format(type_name=type_name)
+                 ).data_type,
+@@ -240,26 +240,26 @@
+                 ).binary,
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name} CHARACTER SET 'utf8'".format(type_name=type_name)
+                 ).data_type,
+                 type_name,
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name} CHARACTER SET 'utf8'".format(type_name=type_name)
+                 ).character_set,
+                 'utf8',
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name} COLLATE 'utf8_general_ci'".format(type_name=type_name)
+                 ).data_type,
+                 type_name,
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name} COLLATE 'utf8_general_ci'".format(type_name=type_name)
+                 ).collation_name,
+@@ -271,19 +271,19 @@
+                 ).binary,
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name} BINARY CHARACTER SET 'utf8' COLLATE 'utf8_general_ci'".format(type_name=type_name)
+                 ).data_type,
+                 type_name,
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name} BINARY CHARACTER SET 'utf8' COLLATE 'utf8_general_ci'".format(type_name=type_name)
+                 ).character_set,
+                 'utf8',
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name} BINARY CHARACTER SET 'utf8' COLLATE 'utf8_general_ci'".format(type_name=type_name)
+                 ).collation_name,
+@@ -299,46 +299,46 @@
+         type_list = ['ENUM', 'SET']
+ 
+         for type_name in type_list:
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name}('option1', 'option2', 'option3')".format(type_name=type_name)
+                 ).data_type,
+                 type_name,
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name}('option1', 'option2', 'option3')".format(type_name=type_name)
+                 ).value_list.asList(),
+                 ['option1', 'option2', 'option3'],
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name}('option1', 'option2', 'option3') CHARACTER SET 'utf8'".format(type_name=type_name)
+                 ).value_list.asList(),
+                 ['option1', 'option2', 'option3'],
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name}('option1', 'option2', 'option3') CHARACTER SET 'utf8'".format(type_name=type_name)
+                 ).character_set,
+                 'utf8',
+             )
+ 
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name}('option1', 'option2', 'option3') CHARACTER SET 'utf8'".format(type_name=type_name)
+                 ).value_list.asList(),
+                 ['option1', 'option2', 'option3'],
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name}('option1', 'option2', 'option3') CHARACTER SET 'utf8'".format(type_name=type_name)
+                 ).character_set,
+                 'utf8',
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 data_type_syntax.parseString(
+                     "{type_name}('option1', 'option2', 'option3') CHARACTER SET 'utf8' COLLATE 'utf8_general_ci'".format(
+                         type_name=type_name

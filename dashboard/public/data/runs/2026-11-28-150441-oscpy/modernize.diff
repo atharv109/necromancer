@@ -1,0 +1,236 @@
+--- a/tests/performances.py
++++ b/tests/performances.py
+@@ -20,11 +20,11 @@
+     list(range(500)),
+ ]
+ 
+-print("#" * 80)
++print(("#" * 80))
+ print("format/parse test")
+ 
+ for i, pattern in enumerate(patterns):
+-    print("*" * 100)
++    print(("*" * 100))
+     print(f"pattern: {i}")
+     n = 0
+     timeout = time() + DURATION
+@@ -65,7 +65,7 @@
+     )
+ 
+ 
+-print("#" * 80)
++print(("#" * 80))
+ print("sending/receiving test")
+ # address, port = osc.getaddress()
+ 
+@@ -106,12 +106,12 @@
+ 
+             size = len(format_message(b'/count', pattern)[0]) / 1000.
+ 
+-            print(
++            print((
+                 f"{i}: safe: {safer}\t",
+                 f"sent:\t{sent}\t({sent / DURATION}/s)\t({sent * size / DURATION:.2f}MB/s)\t"                  # noqa
+                 f"received:\t{received}\t({received / DURATION}/s)\t({received * size / DURATION:.2f}MB/s)\t"  # noqa
+                 f"loss {((sent - received) / sent) * 100}%"
+-            )
++            ))
+ 
+     if family == 'unix':
+         os.unlink(address)
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -69,6 +69,6 @@
+     out, err = capsys.readouterr()
+     assert err == ''
+     lines = out.split('\n')
+-    assert lines[0] == u"/test: 1, 2, 3, 4, hello world"
++    assert lines[0] == "/test: 1, 2, 3, 4, hello world"
+ 
+     osc.stop()
+--- a/tests/test_client.py
++++ b/tests/test_client.py
+@@ -180,8 +180,8 @@
+ def test_encoding_errors_strict():
+     with pytest.raises(UnicodeEncodeError) as e_info:  # noqa
+         send_message(
+-            u'/encoded',
+-            [u'ééééé ààààà'],
++            '/encoded',
++            ['ééééé ààààà'],
+             '', 9000,
+             encoding='ascii',
+         )
+@@ -189,8 +189,8 @@
+ 
+ def test_encoding_errors_ignore():
+     send_message(
+-        u'/encoded',
+-        [u'ééééé ààààà'],
++        '/encoded',
++        ['ééééé ààààà'],
+         'localhost', 9000,
+         encoding='ascii',
+         encoding_errors='ignore'
+@@ -199,8 +199,8 @@
+ 
+ def test_encoding_errors_replace():
+     send_message(
+-        u'/encoded',
+-        [u'ééééé ààààà'],
++        '/encoded',
++        ['ééééé ààààà'],
+         'localhost', 9000,
+         encoding='ascii',
+         encoding_errors='replace'
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -72,11 +72,11 @@
+ 
+ def test_parse_string_encoded():
+     assert parse(
+-        b's', struct.pack('%is' % padded(len('t')), u'é'.encode('utf8')),
++        b's', struct.pack('%is' % padded(len('t')), 'é'.encode('utf8')),
+         encoding='utf8'
+-    )[0] == u'é'
+-
+-    s = u'aééééààààa'
++    )[0] == 'é'
++
++    s = 'aééééààààa'
+     s_ = s.encode('utf8')
+     assert parse(
+         b's',
+@@ -96,7 +96,7 @@
+         struct.pack('%is' % padded(len(s_) + 1), s_ + b'\0'),
+         encoding='ascii',
+         encoding_errors='replace'
+-    )[0] == u'a����������������a'
++    )[0] == 'a����������������a'
+ 
+     assert parse(
+         b's',
+@@ -242,7 +242,7 @@
+ 
+ def test_format_wrong_types():
+     with raises(TypeError):
+-        format_message(b'/test', values=[u'test'])
++        format_message(b'/test', values=['test'])
+ 
+ 
+ def test_format_unknown_type():
+@@ -279,7 +279,7 @@
+ 
+ 
+ def test_format_encoding():
+-    s = u'éééààà'
++    s = 'éééààà'
+     with raises(TypeError):
+         read_message(format_message('/test', [s])[0])
+ 
+@@ -300,4 +300,4 @@
+     assert read_message(
+         format_message('/test', [s], encoding='utf8')[0],
+         encoding='ascii', encoding_errors='replace'
+-    )[2][0] == u'������������'
++    )[2][0] == '������������'
+--- a/tests/test_server.py
++++ b/tests/test_server.py
+@@ -629,7 +629,7 @@
+     timeout = time() + 5
+     while result != expected:
+         if time() > timeout:
+-            print("expected: {}\n result: {}\n".format(expected, result))
++            print(("expected: {}\n result: {}\n".format(expected, result)))
+             raise OSError('timeout while waiting for expected result.')
+         sleep(10e-9)
+ 
+@@ -734,8 +734,8 @@
+         values.append(val)
+ 
+     send_message(
+-        u'/encoded',
+-        ['hello world', u'ééééé ààààà'],
++        '/encoded',
++        ['hello world', 'ééééé ààààà'],
+         *osc.getaddress(), encoding='utf8')
+ 
+     timeout = time() + 2
+@@ -751,7 +751,7 @@
+ 
+     values = []
+ 
+-    @osc.address(u'/encoded')
++    @osc.address('/encoded')
+     def encoded(*val):
+         for v in val:
+             assert not isinstance(v, bytes)
+@@ -761,7 +761,7 @@
+         b'/encoded',
+         [
+             b'hello world',
+-            u'ééééé ààààà'.encode('utf8')
++            'ééééé ààààà'.encode('utf8')
+         ],
+         *osc.getaddress())
+ 
+@@ -778,15 +778,15 @@
+ 
+     values = []
+ 
+-    @osc.address(u'/encoded')
++    @osc.address('/encoded')
+     def encoded(*val):
+         for v in val:
+             assert not isinstance(v, bytes)
+         values.append(val)
+ 
+     send_message(
+-        u'/encoded',
+-        ['hello world', u'ééééé ààààà'],
++        '/encoded',
++        ['hello world', 'ééééé ààààà'],
+         *osc.getaddress(), encoding='utf8')
+ 
+     timeout = time() + 2
+@@ -839,7 +839,7 @@
+ 
+     values = []
+ 
+-    @osc.address(u'/_oscpy/version/answer')
++    @osc.address('/_oscpy/version/answer')
+     def cb(val):
+         print(val)
+         values.append(val)
+@@ -869,11 +869,11 @@
+ 
+     values = []
+ 
+-    @osc.address(u'/test_route')
++    @osc.address('/test_route')
+     def dummy(*val):
+         pass
+ 
+-    @osc.address(u'/_oscpy/routes/answer')
++    @osc.address('/_oscpy/routes/answer')
+     def cb(*routes):
+         values.extend(routes)
+ 
+@@ -893,7 +893,7 @@
+             raise OSError('timeout while waiting for success message.')
+         sleep(10e-9)
+ 
+-    assert u'/test_route' in values
++    assert '/test_route' in values
+ 
+ 
+ def test_get_sender():
+@@ -902,7 +902,7 @@
+ 
+     values = []
+ 
+-    @osc.address(u'/test_route')
++    @osc.address('/test_route')
+     def callback(*val):
+         values.append(osc.get_sender())
+ 

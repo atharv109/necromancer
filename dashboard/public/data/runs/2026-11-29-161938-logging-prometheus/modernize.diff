@@ -1,0 +1,35 @@
+--- a/tests/test_logging.py
++++ b/tests/test_logging.py
+@@ -8,7 +8,7 @@
+     def test_rootLoggerExports(self):
+         logging.error('There was an error.')
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             1, REGISTRY.get_sample_value('python_logging_messages_total',
+                                          labels={'logger': 'test_levels',
+                                                  'level': 'ERROR'}))
+@@ -22,7 +22,7 @@
+         logger.error('error message')
+         logger.critical('critical message')
+         for level in ('DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'):
+-            self.assertEquals(
++            self.assertEqual(
+                 1, REGISTRY.get_sample_value('python_logging_messages_total',
+                                              labels={'logger': 'test_levels',
+                                                      'level': level}))
+@@ -36,12 +36,12 @@
+         logger.error('error message')
+         logger.critical('critical message')
+         for level in ('DEBUG', 'INFO', 'WARNING', 'ERROR'):
+-            self.assertEquals(
++            self.assertEqual(
+                 None,
+                 REGISTRY.get_sample_value('python_logging_messages_total',
+                                           labels={'logger': 'test_setLevel',
+                                                   'level': level}))
+-        self.assertEquals(
++        self.assertEqual(
+             1, REGISTRY.get_sample_value('python_logging_messages_total',
+                                          labels={'logger': 'test_levels',
+                                                  'level': 'CRITICAL'}))

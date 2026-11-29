@@ -1,0 +1,11 @@
+--- a/resonance/tests/test_nonlinear_systems.py
++++ b/resonance/tests/test_nonlinear_systems.py
+@@ -358,7 +358,7 @@
+ 
+     traj = sys.free_response(5.0)
+ 
+-    for s in sys.states.keys():
++    for s in list(sys.states.keys()):
+         assert s in traj.columns
+ 
+     # NOTE : The two integrators do not give the same answer, but they can be

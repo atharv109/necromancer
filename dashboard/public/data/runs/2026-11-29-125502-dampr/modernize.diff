@@ -1,0 +1,242 @@
+--- a/tests/test_dampr.py
++++ b/tests/test_dampr.py
+@@ -21,11 +21,11 @@
+ 
+     def test_identity(self):
+         results = self.items.run()
+-        self.assertEquals(list(range(10, 20)), list(results))
++        self.assertEqual(list(range(10, 20)), list(results))
+ 
+     def test_map(self):
+         results = self.items.map(lambda x: x + 1).run()
+-        self.assertEquals(list(range(11, 21)), list(results))
++        self.assertEqual(list(range(11, 21)), list(results))
+ 
+     def test_count(self):
+         res = self.items \
+@@ -33,14 +33,14 @@
+                 .reduce(lambda k, it: sum(it)) \
+                 .run()
+ 
+-        self.assertEquals(10, next(iter(res))[1])
++        self.assertEqual(10, next(iter(res))[1])
+ 
+     def test_count_red(self):
+         res = self.items \
+                 .count(lambda x: None) \
+                 .run()
+ 
+-        self.assertEquals((None, 10), next(iter(res)))
++        self.assertEqual((None, 10), next(iter(res)))
+ 
+     def test_sum(self):
+         res = self.items \
+@@ -48,7 +48,7 @@
+                 .reduce(lambda k, it: sum(it)) \
+                 .run()
+ 
+-        self.assertEquals(sum(range(10, 20)), next(iter(res))[1])
++        self.assertEqual(sum(range(10, 20)), next(iter(res))[1])
+ 
+         # Sum odds/evens
+         res = self.items \
+@@ -57,7 +57,7 @@
+                 .run()
+ 
+         evens_odds = [kv[1] for kv in res]
+-        self.assertEquals([10+12+14+16+18, 11+13+15+17+19], evens_odds)
++        self.assertEqual([10+12+14+16+18, 11+13+15+17+19], evens_odds)
+ 
+     def test_filter(self):
+         odds = self.items \
+@@ -65,11 +65,11 @@
+                 .run()
+ 
+         odds = list(odds)
+-        self.assertEquals([11, 13, 15, 17, 19], odds)
++        self.assertEqual([11, 13, 15, 17, 19], odds)
+ 
+     def test_sort(self):
+         res = self.items.sort_by(lambda x: -x).run()
+-        self.assertEquals([19,18,17,16,15,14,13,12,11,10],list(res))
++        self.assertEqual([19,18,17,16,15,14,13,12,11,10],list(res))
+ 
+     def test_reduce_join(self):
+         items2 = Dampr.memory(list(range(10)))
+@@ -80,8 +80,8 @@
+                 .run()
+ 
+         output = list(res)
+-        self.assertEquals((0, [0,2,4,6,8,10,12,14,16,18]), output[0])
+-        self.assertEquals((1, [1,3,5,7,9,11,13,15,17,19]), output[1])
++        self.assertEqual((0, [0,2,4,6,8,10,12,14,16,18]), output[0])
++        self.assertEqual((1, [1,3,5,7,9,11,13,15,17,19]), output[1])
+ 
+     def test_disjoint(self):
+         items2 = Dampr.memory(list(range(10))) \
+@@ -90,7 +90,7 @@
+                 .join(items2) \
+                 .run()
+         output = [v for k,v in output]
+-        self.assertEquals([], output)
++        self.assertEqual([], output)
+ 
+     def test_repartition(self):
+         items2 = Dampr.memory(list(range(10))) \
+@@ -102,7 +102,7 @@
+                 .run()
+ 
+         output = [v for k,v in output]
+-        self.assertEquals([], output)
++        self.assertEqual([], output)
+ 
+     def test_associative_reduce(self):
+         output = self.items \
+@@ -111,8 +111,8 @@
+                 .run()
+ 
+         output = list(output)
+-        self.assertEquals(10 + 12 + 14 + 16 + 18, output[0][1])
+-        self.assertEquals(11 + 13 + 15 + 17 + 19, output[1][1])
++        self.assertEqual(10 + 12 + 14 + 16 + 18, output[0][1])
++        self.assertEqual(11 + 13 + 15 + 17 + 19, output[1][1])
+         
+     def test_left_join(self):
+         to_remove = Dampr.memory(list(range(10, 13)))
+@@ -126,15 +126,15 @@
+                 .run()
+ 
+         output = list(output)
+-        self.assertEquals(list(range(13,20)), output)
++        self.assertEqual(list(range(13,20)), output)
+ 
+     def test_combine(self):
+         even = self.items.filter(lambda x: x % 2 == 0)
+         odd  = self.items.filter(lambda x: x % 2 == 1)
+ 
+         even_ve, odd_ve = Dampr.run(even, odd)
+-        self.assertEquals([10,12,14,16,18], list(even_ve))
+-        self.assertEquals([11,13,15,17,19], list(odd_ve))
++        self.assertEqual([10,12,14,16,18], list(even_ve))
++        self.assertEqual([11,13,15,17,19], list(odd_ve))
+ 
+     def test_reduce_many(self):
+         even = self.items.filter(lambda x: x % 2 == 0)
+@@ -155,7 +155,7 @@
+         e = [10,12,14,16,18]
+         o = [11,13,15,17,19]
+         expected = sorted([(1, ei * oi) for ei in e for oi in o])
+-        self.assertEquals(results, expected)
++        self.assertEqual(results, expected)
+ 
+     def test_fold_by(self):
+         output = self.items \
+@@ -164,7 +164,7 @@
+                         binop=lambda x, y: x + y)
+ 
+         results = list(output.run())
+-        self.assertEquals([(1, 5)], results)
++        self.assertEqual([(1, 5)], results)
+ 
+     def test_empty_map(self):
+         """
+@@ -177,7 +177,7 @@
+                         binop=lambda x, y: x + y)
+ 
+         results = list(output.run())
+-        self.assertEquals([], results)
++        self.assertEqual([], results)
+ 
+     def test_sink(self):
+         """
+@@ -190,7 +190,7 @@
+         output = sink.count()
+ 
+         results = sorted(list(output.run()))
+-        self.assertEquals([('{}'.format(i), 1) for i in range(10, 20)], results)
++        self.assertEqual([('{}'.format(i), 1) for i in range(10, 20)], results)
+ 
+         shutil.rmtree(path)
+ 
+@@ -205,7 +205,7 @@
+         output = sink.count()
+ 
+         results = sorted(list(output.run()))
+-        self.assertEquals([(str(i), 1) for i in range(10, 20)], results)
++        self.assertEqual([(str(i), 1) for i in range(10, 20)], results)
+ 
+     def test_cross_join(self):
+         """
+@@ -222,7 +222,7 @@
+         results = sorted(list(output.run()))
+         count = sum(range(10, 20))
+         expected = [round(i / float(count), 4) for i in range(10, 20)]
+-        self.assertEquals(expected, results)
++        self.assertEqual(expected, results)
+ 
+     def test_cross_join_multi(self):
+         """
+@@ -233,7 +233,7 @@
+ 
+         results = sorted(list(output.run()))
+         expected = sorted([i * k for i in range(10, 20) for k in range(10, 20)])
+-        self.assertEquals(expected, results)
++        self.assertEqual(expected, results)
+ 
+     def test_blocks(self):
+         """
+@@ -278,7 +278,7 @@
+                 .custom_reducer(TopKReducer(2))
+ 
+         results = sorted(list(topk.run()))
+-        self.assertEquals(results, [('a', 4), ('i', 7)])
++        self.assertEqual(results, [('a', 4), ('i', 7)])
+ 
+     def test_stream_blocks(self):
+         """
+@@ -307,7 +307,7 @@
+                 .partition_reduce(reduce_topk)
+ 
+         results = sorted(list(topk.run()))
+-        self.assertEquals(results, [('a', 4), ('i', 7)])
++        self.assertEqual(results, [('a', 4), ('i', 7)])
+ 
+     def test_cross_map(self):
+         """
+@@ -326,15 +326,15 @@
+ 
+         results.sort()
+ 
+-        self.assertEquals(results, [(i , 1 / float(10)) for i in range(10, 20)])
++        self.assertEqual(results, [(i , 1 / float(10)) for i in range(10, 20)])
+ 
+     def test_len(self):
+         """
+         Tests the number of items in a collection.
+         """
+ 
+-        self.assertEquals(self.items.len().read(), [10])
+-        self.assertEquals(Dampr.memory([]).len().read(), [0])
++        self.assertEqual(self.items.len().read(), [10])
++        self.assertEqual(Dampr.memory([]).len().read(), [0])
+ 
+     def test_read_input(self):
+         """
+@@ -409,7 +409,7 @@
+                 .topk(5, lambda x: x[1])
+ 
+         results = sorted(list(topk.run()))
+-        self.assertEquals(results, [('a', 4), ('c', 3), ('i', 7), ('l', 3), ('s', 3)])
++        self.assertEqual(results, [('a', 4), ('c', 3), ('i', 7), ('l', 3), ('s', 3)])
+ 
+     def test_file_link(self):
+         """
+@@ -469,7 +469,7 @@
+         word1.concat(Dampr.memory("hijklmn"))
+ 
+         results = sorted(list(word1.run()))
+-        self.assertEquals(results, list('abcdefghijklmn'))
++        self.assertEqual(results, list('abcdefghijklmn'))
+ 
+     def test_map_values(self):
+         """

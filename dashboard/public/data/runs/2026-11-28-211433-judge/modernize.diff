@@ -1,0 +1,10 @@
+--- a/tests/test_decide.py
++++ b/tests/test_decide.py
+@@ -39,6 +39,6 @@
+ 
+     def test_partial_application(self):
+         positivity = decide(self.positivity_rules)
+-        self.assertIsInstance(positivity, collections.Callable)
++        self.assertIsInstance(positivity, collections.abc.Callable)
+         value = positivity(10)
+         self.assertEqual(value, 'positive')

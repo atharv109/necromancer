@@ -3,66 +3,54 @@ import path from 'node:path'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 
-const PORT = 4173
-const BASE = `http://localhost:${PORT}`
+const port = 4173
+const base = `http://127.0.0.1:${port}`
 const outDir = path.resolve('screenshots')
 mkdirSync(outDir, { recursive: true })
-
-async function waitReady(url, tries = 60) {
-  for (let i = 0; i < tries; i++) {
-    try {
-      const res = await fetch(url)
-      if (res.ok) return
-    } catch {
-      /* not up yet */
-    }
-    await new Promise((r) => setTimeout(r, 500))
-  }
-  throw new Error(`preview server did not come up at ${url}`)
-}
-
-const server = await preview({ preview: { port: PORT, strictPort: true } })
-let browser = null
+const server = process.env.PREVIEW_URL ? null : await preview({ preview: { host: '127.0.0.1', port, strictPort: true } })
+let browser
 try {
-  await waitReady(`${BASE}/`)
   browser = await chromium.launch()
-  const page = await browser.newPage({
-    viewport: { width: 1920, height: 1080 },
-    deviceScaleFactor: 1,
-  })
-
-  // 1) graveyard over real data — wait until the grouped stones render
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' })
-  await page.waitForSelector('[data-group]', { timeout: 30_000 })
-  await page.waitForTimeout(2000)
-  await page.screenshot({ path: path.join(outDir, 'graveyard-real.png') })
-  console.log('shot: graveyard-real.png')
-
-  // 2) scoreboard
-  await page.goto(`${BASE}/score`, { waitUntil: 'networkidle' })
-  await page.waitForSelector('.sc-bar-row', { timeout: 30_000 })
-  await page.waitForTimeout(1500)
-  await page.screenshot({ path: path.join(outDir, 'scoreboard-real.png') })
-  console.log('shot: scoreboard-real.png')
-
-  // 3) metaphone final state (failed run — the honest majority)
-  await page.goto(`${BASE}/pkg/metaphone`, { waitUntil: 'networkidle' })
-  await page.waitForTimeout(1500)
-  await page.screenshot({ path: path.join(outDir, 'detail-real.png') })
-  console.log('shot: detail-real.png')
-
-  // 4) phonetics — the one revived (tests modernized) run: fifth pane with
-  //    the reconstructed modernize diff
-  await page.goto(`${BASE}/pkg/phonetics`, { waitUntil: 'networkidle' })
-  await page.waitForSelector('.pane-modernize', { timeout: 30_000 })
-  await page.waitForTimeout(1500)
-  await page.screenshot({ path: path.join(outDir, 'detail-real-modernize.png') })
-  console.log('shot: detail-real-modernize.png')
-
-  console.log('done')
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, reducedMotion: 'reduce' })
+  const routes = [
+    ['/', 'graveyard', '[data-group]'],
+    ['/score', 'scoreboard', '.funnel-stage'],
+    ['/pkg/Flask-Seeder', 'flask-seeder', '.test-columns'],
+    ['/versioneer', 'versioneer', 'a[href*="r012-configparser"]'],
+    ['/kiro', 'kiro', '.ledger-table'],
+  ]
+  for (const [route, name, selector] of routes) {
+    await page.goto(`${process.env.PREVIEW_URL ?? base}${route}`)
+    await page.locator(selector).first().waitFor()
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
+    if (route === '/score' && await page.locator('.funnel-stage').first().evaluate(
+      (stage) => getComputedStyle(stage).animationName !== 'none',
+    )) throw new Error('The reduced-motion scoreboard is animating')
+    if (name === 'flask-seeder') {
+      const columns = await page.locator('.test-column h2').allTextContents()
+      const collected = page.locator('.test-column').last().locator('dd').last()
+      await collected.filter({ hasText: /^85$/ }).waitFor()
+      if (columns.join('|') !== '3.8 era run|3.13 before|3.13 after') throw new Error(columns.join(', '))
+      const counts = await page.locator('.test-column dd').allTextContents()
+      if (counts.join(',') !== '85,0,0,85,0,0,13,13,85,0,0,85') {
+        throw new Error(`Unexpected Flask-Seeder counts: ${counts.join(', ')}`)
+      }
+      await page.locator('a.chip[href$="/r011-pkg-resources"]').waitFor()
+      console.log(`Flask-Seeder columns: ${columns.join(', ')}`)
+    }
+    await page.screenshot({ path: path.join(outDir, `polish-${name}.png`) })
+    if (route === '/') {
+      const rendered = await page.locator('.catalog-stone').count()
+      if (rendered === 0 || rendered > 100) throw new Error(`Expected a virtualized list, saw ${rendered} cards`)
+      await page.getByRole('searchbox').fill('fLaSk-SeEdEr')
+      await page.getByRole('heading', { name: /Prefix matches/ }).waitFor()
+      const match = page.getByRole('link', { name: /Flask-Seeder/ }).first()
+      await match.waitFor()
+      if (await match.getAttribute('href') !== '/pkg/Flask-Seeder') throw new Error('Wrong package search target')
+    }
+    console.log(`Captured ${route}`)
+  }
 } finally {
   await browser?.close()
-  server.httpServer?.close()
-  await new Promise((r) => setTimeout(r, 200))
+  if (server?.httpServer) await new Promise((resolve, reject) => server.httpServer.close((error) => error ? reject(error) : resolve()))
 }
-process.exit(0)

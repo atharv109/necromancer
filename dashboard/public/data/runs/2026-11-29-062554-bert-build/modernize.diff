@@ -1,0 +1,57 @@
+--- a/functests/test_main.py
++++ b/functests/test_main.py
+@@ -82,7 +82,7 @@
+             vars['functest_temp_dir'] = td.name
+ 
+         if tconfig.files:
+-            for fin, fic in tconfig.files.items():
++            for fin, fic in list(tconfig.files.items()):
+                 with open(os.path.join(td.name, fin), "w") as f:
+                     f.write(fic)
+ 
+@@ -102,7 +102,7 @@
+             try:
+                 exec(code, globals(), env)
+             except Exception:
+-                print("Vars: {}".format(result.vars))
++                print(("Vars: {}".format(result.vars)))
+                 raise
+     finally:
+         if td is not None:
+--- a/tests/tasks/test_patch.py
++++ b/tests/tasks/test_patch.py
+@@ -8,7 +8,7 @@
+ def make_layout(root, input):
+     import shutil
+ 
+-    for dest, src in input.items():
++    for dest, src in list(input.items()):
+         fn = os.path.join(root, dest)
+         with open(fn, "wb") as f:
+             with open(os.path.join(PATCH_DATA, src), "rb") as f2:
+@@ -27,7 +27,7 @@
+     return data
+ 
+ def assert_layout(layout, expected):
+-    for fn, src in expected.items():
++    for fn, src in list(expected.items()):
+         with open(os.path.join(PATCH_DATA, src), "rb") as f:
+             assert layout[fn].split(b"\n") == f.read().split(b"\n")
+ 
+--- a/tests/test_targlob.py
++++ b/tests/test_targlob.py
+@@ -18,10 +18,10 @@
+         assert self.static_prefix(r"regex:/abcd") == self.Prefix('/', 'abcd')
+         assert self.static_prefix(r"regex:/abcd/") == '/abcd'
+         assert self.static_prefix(r"regex:/abc[q4]/") == self.Prefix('/', 'abc')
+-        assert self.static_prefix(r"regex:/abc\u4e10/") == "/abc\u4e10"
+-        assert self.static_prefix(r"regex:/abc\u4e10ef/") == "/abc\u4e10ef"
+-        assert self.static_prefix(r"regex:/abc\u4e10ef\d/") == self.Prefix("/", "abc\u4e10ef")
+-        assert self.static_prefix(r"regex:/abc\u4e10ef\[/") == self.Prefix("/abc\u4e10ef[")
++        assert self.static_prefix(r"regex:/abc\u4e10/") == "/abc\\u4e10"
++        assert self.static_prefix(r"regex:/abc\u4e10ef/") == "/abc\\u4e10ef"
++        assert self.static_prefix(r"regex:/abc\u4e10ef\d/") == self.Prefix("/", "abc\\u4e10ef")
++        assert self.static_prefix(r"regex:/abc\u4e10ef\[/") == self.Prefix("/abc\\u4e10ef[")
+         assert self.static_prefix(r"regex:/\dabc/") == self.Prefix("/", "")
+         assert self.static_prefix(r"regex:/abc\def/") == self.Prefix("/", "abc")
+         assert self.static_prefix(r"regex:/abc\nk/") == self.Prefix("/abc\nk")

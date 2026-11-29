@@ -1,0 +1,22 @@
+--- a/tests/utilities.py
++++ b/tests/utilities.py
+@@ -114,7 +114,7 @@
+ 			('192.168.4.0', 32): [],
+ 			('192.168.5.0', 30): ['192.168.5.1', '192.168.5.2'],
+ 		}
+-		for (ip_network, mask), ip_list in cases.items():
++		for (ip_network, mask), ip_list in list(cases.items()):
+ 			returned_ip_list = utilities.get_ip_list(ip_network, mask=mask)
+ 			self.assertEqual(returned_ip_list, ip_list, msg=("get_ip_list({!r}, mask={!r}) != {!r}".format(ip_network, mask, ip_list)))
+ 
+@@ -190,8 +190,8 @@
+ 			(['11.22.33.44', '2.3.4.5'], ['2.3.4.5', '11.22.33.44']),
+ 		]
+ 		for in_list, out_list in cases:
+-			self.assertEquals(utilities.sort_ipv4_list(in_list), out_list)
+-		self.assertEquals(utilities.sort_ipv4_list(['1.2.3.4', '1.2.3.4'], unique=True), ['1.2.3.4'])
++			self.assertEqual(utilities.sort_ipv4_list(in_list), out_list)
++		self.assertEqual(utilities.sort_ipv4_list(['1.2.3.4', '1.2.3.4'], unique=True), ['1.2.3.4'])
+ 
+ 	def test_unescape_single_quote(self):
+ 		unescaped_string = utilities.unescape_single_quote(SINGLE_QUOTE_STRING_ESCAPED)

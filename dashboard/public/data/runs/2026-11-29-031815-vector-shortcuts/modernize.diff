@@ -1,0 +1,41 @@
+--- a/vx/test_core.py
++++ b/vx/test_core.py
+@@ -139,7 +139,7 @@
+ 
+     def test_pad_with_wrong_dimensions(self):
+         # NB: on windows, the sizes here will render as 3L, not 3:
+-        with self.assertRaisesRegexp(
++        with self.assertRaisesRegex(
+             ValueError, "^Invalid shape \(3L?, 4L?\): pad expects nx3$"
+         ):
+             vx.pad_with_ones(
+@@ -152,7 +152,7 @@
+                 )
+             )
+ 
+-        with self.assertRaisesRegexp(
++        with self.assertRaisesRegex(
+             ValueError, "^Invalid shape \(3L?,\): pad expects nx3$"
+         ):
+             vx.pad_with_ones(np.array([1.0, 2.0, 3.0]))
+@@ -168,17 +168,17 @@
+         )
+ 
+         # NB: on windows, the sizes here will render as 3L, not 3:
+-        with self.assertRaisesRegexp(
++        with self.assertRaisesRegex(
+             ValueError, "^Invalid shape \(3L?, 3L?\): unpad expects nx4$"
+         ):
+             vx.unpad(np.array([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0], [5.0, 6.0, 7.0]]))
+ 
+-        with self.assertRaisesRegexp(
++        with self.assertRaisesRegex(
+             ValueError, "^Invalid shape \(4L?,\): unpad expects nx4$"
+         ):
+             vx.unpad(np.array([1.0, 2.0, 3.0, 4.0]))
+ 
+-        with self.assertRaisesRegexp(ValueError, "^Expected a column of ones$"):
++        with self.assertRaisesRegex(ValueError, "^Expected a column of ones$"):
+             vx.unpad(
+                 np.array(
+                     [[1.0, 2.0, 3.0, 1.0], [2.0, 3.0, 4.0, 1.0], [5.0, 6.0, 7.0, 3.0]]

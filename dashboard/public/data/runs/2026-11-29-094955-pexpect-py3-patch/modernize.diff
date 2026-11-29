@@ -1,0 +1,708 @@
+--- a/tests/depricated_test_filedescriptor.py
++++ b/tests/depricated_test_filedescriptor.py
+@@ -25,7 +25,7 @@
+ 
+ class ExpectTestCase(PexpectTestCase.PexpectTestCase):
+     def setUp(self):
+-        print(self.id())
++        print((self.id()))
+         PexpectTestCase.PexpectTestCase.setUp(self)
+ 
+     def test_fd (self):
+--- a/tests/list100.py
++++ b/tests/list100.py
+@@ -1,2 +1,2 @@
+ # -*- coding: utf-8 -*-
+-print(list(range(100)))
++print((list(range(100))))
+--- a/tests/pexpectTest.py
++++ b/tests/pexpectTest.py
+@@ -41,13 +41,13 @@
+       # will mess up the formatting for the viewer
+       output += child.read_nonblocking(timeout=timeLimit).replace("\r","")
+     except pexpect.EOF as e:
+-      print(str(e))
++      print((str(e)))
+       # process terminated normally
+       break
+     except pexpect.TIMEOUT as e:
+-      print(str(e))
++      print((str(e)))
+       output += "\nProcess aborted by FlashTest after %s seconds.\n" % timeLimit
+-      print(child.isalive())
++      print((child.isalive()))
+       child.kill(9)
+       break
+ 
+@@ -63,7 +63,7 @@
+ 
+ result, duration, exitStatus = getProcessResults(cmd)
+ 
+-print("result: %s" % result)
+-print("duration: %s" % duration)
+-print("exit-status: %s" % exitStatus)
++print(("result: %s" % result))
++print(("duration: %s" % duration))
++print(("exit-status: %s" % exitStatus))
+ 
+--- a/tests/platform_checks/check.py
++++ b/tests/platform_checks/check.py
+@@ -5,24 +5,24 @@
+ import pty
+ 
+ def signal_handler (signum, frame):
+-    print 'Signal handler called with signal:', signum
+-    print 'signal.SIGCHLD=', signal.SIGKILL
++    print('Signal handler called with signal:', signum)
++    print('signal.SIGCHLD=', signal.SIGKILL)
+ 
+ # First thing we do is set up a handler for SIGCHLD.
+ signal.signal (signal.SIGCHLD, signal.SIG_IGN)
+ 
+-print 'PART 1 -- Test signal handling with empty pipe.'
++print('PART 1 -- Test signal handling with empty pipe.')
+ # Create a child process for us to kill.
+ try:
+     pid, fd = pty.fork()
+ except Exception as e:
+-    print str(e)
++    print(str(e))
+ 
+ if pid == 0:
+ #    os.write (sys.stdout.fileno(), 'This is a test.\n This is a test.')
+     time.sleep(10000)
+ 
+-print 'Sending SIGKILL to child pid:', pid
++print('Sending SIGKILL to child pid:', pid)
+ os.kill (pid, signal.SIGKILL)
+ 
+ # SIGCHLD should interrupt sleep.
+@@ -30,31 +30,31 @@
+ # It is possible that the signal handler will get called
+ # before we try to sleep, but this has not happened yet.
+ # But in that case we can only tell by order of printed output.
+-print 'Entering sleep...'
++print('Entering sleep...')
+ try:
+     time.sleep(10)
+ except:
+-    print 'sleep was interrupted by signal.'
++    print('sleep was interrupted by signal.')
+ 
+ # Just for fun let's see if the process is alive.
+ try:
+     os.kill(pid, 0)
+-    print 'Child is alive. This is ambiguous because it may be a Zombie.'
++    print('Child is alive. This is ambiguous because it may be a Zombie.')
+ except OSError as e:
+-    print 'Child appears to be dead.'
++    print('Child appears to be dead.')
+ 
+-print 'PART 2 -- Test signal handling with full pipe.'
++print('PART 2 -- Test signal handling with full pipe.')
+ # Create a child process for us to kill.
+ try:
+     pid, fd = pty.fork()
+ except Exception as e:
+-    print str(e)
++    print(str(e))
+ 
+ if pid == 0:
+     os.write (sys.stdout.fileno(), 'This is a test.\n This is a test.')
+     time.sleep(10000)
+ 
+-print 'Sending SIGKILL to child pid:', pid
++print('Sending SIGKILL to child pid:', pid)
+ os.kill (pid, signal.SIGKILL)
+ 
+ # SIGCHLD should interrupt sleep.
+@@ -62,16 +62,16 @@
+ # It is possible that the signal handler will get called
+ # before we try to sleep, but this has not happened yet.
+ # But in that case we can only tell by order of printed output.
+-print 'Entering sleep...'
++print('Entering sleep...')
+ try:
+     time.sleep(10)
+ except:
+-    print 'sleep was interrupted by signal.'
++    print('sleep was interrupted by signal.')
+ 
+ # Just for fun let's see if the process is alive.
+ try:
+     os.kill(pid, 0)
+-    print 'Child is alive. This is ambiguous because it may be a Zombie.'
++    print('Child is alive. This is ambiguous because it may be a Zombie.')
+ except OSError as e:
+-    print 'Child appears to be dead.'
++    print('Child appears to be dead.')
+ 
+--- a/tests/platform_checks/check2.py
++++ b/tests/platform_checks/check2.py
+@@ -4,8 +4,8 @@
+ import time
+ 
+ def signal_handler (signum, frame):
+-	print 'Signal handler called with signal:', signum
+-	print 'signal.SIGCHLD=', signal.SIGKILL
++	print('Signal handler called with signal:', signum)
++	print('signal.SIGCHLD=', signal.SIGKILL)
+ 
+ # Create a child process for us to kill.
+ pid = os.fork()
+@@ -15,7 +15,7 @@
+ #signal.signal (signal.SIGCHLD, signal.SIG_IGN)
+ signal.signal (signal.SIGCHLD, signal_handler)
+ 
+-print 'Sending SIGKILL to child pid:', pid
++print('Sending SIGKILL to child pid:', pid)
+ os.kill (pid, signal.SIGKILL)
+ 
+ # SIGCHLD should interrupt sleep.
+@@ -27,18 +27,18 @@
+ try:
+ 	time.sleep(10)
+ except:
+-	print 'sleep was interrupted by signal.'
++	print('sleep was interrupted by signal.')
+ 	interrupted = 1
+ 
+ if not interrupted:
+-	print 'ERROR. Signal did not interrupt sleep.'
++	print('ERROR. Signal did not interrupt sleep.')
+ else:
+-	print 'Signal interrupted sleep. This is good.'
++	print('Signal interrupted sleep. This is good.')
+ 
+ # Let's see if the process is alive.
+ try:
+ 	os.kill(pid, 0)
+-	print 'Child is alive. This is ambiguous because it may be a Zombie.'
++	print('Child is alive. This is ambiguous because it may be a Zombie.')
+ except OSError as e:
+-	print 'Child appears to be dead.'
++	print('Child appears to be dead.')
+ 
+--- a/tests/platform_checks/check_control_terminal.py
++++ b/tests/platform_checks/check_control_terminal.py
+@@ -12,8 +12,8 @@
+ 	# Assume ws_xpixel and ws_ypixel are zero.
+ 	s = struct.pack("HHHH", r,c,0,0)
+ 	x = fcntl.ioctl(sys.stdout.fileno(), termios.TIOCSWINSZ, s)
+-print 'stdin tty:', os.ttyname(0)
+-print 'stdout tty:', os.ttyname(1)
+-print 'controlling terminal:', os.ctermid() 
+-print 'winsize %d,%d' % getwinsize()
+-print 'ENDTEST'
++print('stdin tty:', os.ttyname(0))
++print('stdout tty:', os.ttyname(1))
++print('controlling terminal:', os.ctermid()) 
++print('winsize %d,%d' % getwinsize())
++print('ENDTEST')
+--- a/tests/platform_checks/check_handler.py
++++ b/tests/platform_checks/check_handler.py
+@@ -17,15 +17,15 @@
+ 	return original_flags
+ 
+ def signal_handler (signum, frame):
+-	print '<HANDLER>'
++	print('<HANDLER>')
+ 	global GLOBAL_SIGCHLD_RECEIVED
+ 	status = os.waitpid (-1, os.WNOHANG)
+ 	if status[0] == 0:
+-		print 'No process for waitpid:', status
++		print('No process for waitpid:', status)
+ 	else:
+-		print 'Status:', status
+-	print 'WIFEXITED(status):', os.WIFEXITED(status[1])
+-	print 'WEXITSTATUS(status):', os.WEXITSTATUS(status[1]) 
++		print('Status:', status)
++	print('WIFEXITED(status):', os.WIFEXITED(status[1]))
++	print('WEXITSTATUS(status):', os.WEXITSTATUS(status[1])) 
+ 	GLOBAL_SIGCHLD_RECEIVED = 1
+ 
+ def main ():
+@@ -36,23 +36,23 @@
+ 		time.sleep(10000)
+ 	nonblock (fd)
+ 	tty.setraw(fd) #STDIN_FILENO)
+-	print 'Sending SIGKILL to child pid:', pid
++	print('Sending SIGKILL to child pid:', pid)
+ 	time.sleep(2)
+ 	os.kill (pid, signal.SIGKILL)
+ 
+-	print 'Entering to sleep...'
++	print('Entering to sleep...')
+ 	try:
+ 		time.sleep(2)
+ 	except:
+-		print 'Sleep interrupted'
++		print('Sleep interrupted')
+ 	try:
+ 		os.kill(pid, 0)
+-		print '\tChild is alive. This is ambiguous because it may be a Zombie.'
++		print('\tChild is alive. This is ambiguous because it may be a Zombie.')
+ 	except OSError as e:
+-		print '\tChild appears to be dead.'
++		print('\tChild appears to be dead.')
+ #		print str(e)
+-	print
+-	print 'Reading from master fd:', os.read (fd, 1000)
++	print()
++	print('Reading from master fd:', os.read (fd, 1000))
+ 
+ 
+ 
+--- a/tests/platform_checks/check_read.py
++++ b/tests/platform_checks/check_read.py
+@@ -1,35 +1,35 @@
+ import os
+ 
+ filename = os.tmpnam()
+-print 'filename:', filename
++print('filename:', filename)
+ 
+ fd_out = os.open(filename, os.O_CREAT | os.O_WRONLY)
+-print 'fd_out:', fd_out
++print('fd_out:', fd_out)
+ os.write (fd_out, 'This is a test.\n')
+ os.close(fd_out)
+-print
+-print 'testing read on good fd...'
++print()
++print('testing read on good fd...')
+ fd_in = os.open (filename, os.O_RDONLY)
+-print 'fd_in:', fd_in
++print('fd_in:', fd_in)
+ while 1:
+ 	data_in = os.read(fd_in, 1)
+-	print 'data_in:', data_in
++	print('data_in:', data_in)
+ 	if data_in == '':
+-		print 'data_in was empty'
++		print('data_in was empty')
+ 		break #sys.exit(1)
+ os.close(fd_in)
+-print
+-print
+-print 'testing read on closed fd...'
++print()
++print()
++print('testing read on closed fd...')
+ fd_in = os.open ('test_read.py', os.O_RDONLY)
+-print 'fd_in:', fd_in
++print('fd_in:', fd_in)
+ while 1:
+ 	data_in = os.read(fd_in, 1)
+-	print 'data_in:', data_in
++	print('data_in:', data_in)
+ 	if data_in == '':
+-		print 'data_in was empty'
++		print('data_in was empty')
+ 		break
+ os.close(fd_in)
+ d = os.read(fd_in, 1) # fd_in should be closed now...
+ if s == '':
+-	print 'd is empty. good.'
++	print('d is empty. good.')
+--- a/tests/platform_checks/check_signals.py
++++ b/tests/platform_checks/check_signals.py
+@@ -7,11 +7,11 @@
+ GLOBAL_SIGCHLD_RECEIVED = 0
+ 
+ def signal_handler (signum, frame):
+-    print '<HANDLER>'
++    print('<HANDLER>')
+     global GLOBAL_SIGCHLD_RECEIVED
+     status = os.waitpid (-1, os.WNOHANG)
+-    print 'WIFEXITED(status):', os.WIFEXITED(status)
+-    print 'WEXITSTATUS(status):', os.WEXITSTATUS(status) 
++    print('WIFEXITED(status):', os.WIFEXITED(status))
++    print('WEXITSTATUS(status):', os.WEXITSTATUS(status)) 
+     GLOBAL_SIGCHLD_RECEIVED = 1
+ 
+ def main ():
+@@ -25,10 +25,10 @@
+ #	sig_test ('handler', 'osfork', 'no')
+ 
+ def sig_test (sig_handler_type, fork_type, child_output):
+-	print 'Testing with:'
+-	print '\tsig_handler_type:', sig_handler_type
+-	print '\tfork_type:', fork_type
+-	print '\tchild_output:', child_output
++	print('Testing with:')
++	print('\tsig_handler_type:', sig_handler_type)
++	print('\tfork_type:', fork_type)
++	print('\tchild_output:', child_output)
+ 
+ 	if sig_handler_type == 'SIG_IGN':
+ 		signal.signal (signal.SIGCHLD, signal.SIG_IGN)
+@@ -57,11 +57,11 @@
+ 		pass
+ 	try:
+ 		os.kill(pid, 0)
+-		print '\tChild is alive. This is ambiguous because it may be a Zombie.'
++		print('\tChild is alive. This is ambiguous because it may be a Zombie.')
+ 	except OSError as e:
+-		print '\tChild appears to be dead.'
++		print('\tChild appears to be dead.')
+ #		print str(e)
+-	print
++	print()
+ 
+ if __name__ == '__main__':
+ 	main ()
+--- a/tests/qa.py
++++ b/tests/qa.py
+@@ -22,5 +22,5 @@
+ import signal
+ 
+ signal.signal(signal.SIGCHLD, signal.SIG_IGN)
+-print(commands.getoutput('/bin/ls -l'))
++print((commands.getoutput('/bin/ls -l')))
+ 
+--- a/tests/swapcase_echo.py
++++ b/tests/swapcase_echo.py
+@@ -22,5 +22,5 @@
+ while True:
+     x = raw_input ()
+     time.sleep(1) # without this delay the test would fail about 75% of the time. Why?
+-    print(x.swapcase())
++    print((x.swapcase()))
+     sys.stdout.flush()
+--- a/tests/test_ansi.py
++++ b/tests/test_ansi.py
+@@ -180,28 +180,28 @@
+         s.write(b'\xe2\x8c')
+         s.write(b'\xa8')
+         if PY3:
+-            assert str(s) == u'\u231b\u2328        \n          '
++            assert str(s) == '\u231b\u2328        \n          '
+         else:
+-            assert unicode(s) == u'\u231b\u2328        \n          '
++            assert str(s) == '\u231b\u2328        \n          '
+             assert str(s) == b'\xe2\x8c\x9b\xe2\x8c\xa8        \n          '
+-        assert s.dump() == u'\u231b\u2328                  '
+-        assert s.pretty() == u'+----------+\n|\u231b\u2328        |\n|          |\n+----------+\n'
+-        assert s.get_abs(1, 1) == u'\u231b'
+-        assert s.get_region(1, 1, 1, 5) == [u'\u231b\u2328   ']
++        assert s.dump() == '\u231b\u2328                  '
++        assert s.pretty() == '+----------+\n|\u231b\u2328        |\n|          |\n+----------+\n'
++        assert s.get_abs(1, 1) == '\u231b'
++        assert s.get_region(1, 1, 1, 5) == ['\u231b\u2328   ']
+ 
+     def test_unicode(self):
+         """Test passing in of a unicode string."""
+         s = ANSI.ANSI(2, 10, encoding="utf-8")
+-        s.write(u'\u231b\u2328')
++        s.write('\u231b\u2328')
+         if PY3:
+-            assert str(s) == u'\u231b\u2328        \n          '
++            assert str(s) == '\u231b\u2328        \n          '
+         else:
+-            assert unicode(s) == u'\u231b\u2328        \n          '
++            assert str(s) == '\u231b\u2328        \n          '
+             assert str(s) == b'\xe2\x8c\x9b\xe2\x8c\xa8        \n          '
+-        assert s.dump() == u'\u231b\u2328                  '
+-        assert s.pretty() == u'+----------+\n|\u231b\u2328        |\n|          |\n+----------+\n'
+-        assert s.get_abs(1, 1) == u'\u231b'
+-        assert s.get_region(1, 1, 1, 5) == [u'\u231b\u2328   ']
++        assert s.dump() == '\u231b\u2328                  '
++        assert s.pretty() == '+----------+\n|\u231b\u2328        |\n|          |\n+----------+\n'
++        assert s.get_abs(1, 1) == '\u231b'
++        assert s.get_region(1, 1, 1, 5) == ['\u231b\u2328   ']
+ 
+     def test_decode_error(self):
+         """Test that default handling of decode errors replaces the
+@@ -211,14 +211,14 @@
+         # In unicode, the non-ASCII character is replaced with
+         # REPLACEMENT CHARACTER.
+         if PY3:
+-            assert str(s) == u'\ufffd         \n          '
++            assert str(s) == '\ufffd         \n          '
+         else:
+-            assert unicode(s) == u'\ufffd         \n          '
++            assert str(s) == '\ufffd         \n          '
+             assert str(s) == b'?         \n          '
+-        assert s.dump() == u'\ufffd                   '
+-        assert s.pretty() == u'+----------+\n|\ufffd         |\n|          |\n+----------+\n'
+-        assert s.get_abs(1, 1) == u'\ufffd'
+-        assert s.get_region(1, 1, 1, 5) == [u'\ufffd    ']
++        assert s.dump() == '\ufffd                   '
++        assert s.pretty() == '+----------+\n|\ufffd         |\n|          |\n+----------+\n'
++        assert s.get_abs(1, 1) == '\ufffd'
++        assert s.get_region(1, 1, 1, 5) == ['\ufffd    ']
+ 
+ 
+ if __name__ == '__main__':
+--- a/tests/test_async.py
++++ b/tests/test_async.py
+@@ -54,21 +54,21 @@
+ 
+     def test_async_utf8(self):
+         p = pexpect.spawn('%s list100.py' % sys.executable, encoding='utf8')
+-        assert run(p.expect_exact(u'5', async_=True)) == 0
+-        assert run(p.expect_exact([u'wpeok', u'11'], async_=True)) == 1
+-        assert run(p.expect_exact([u'foo', pexpect.EOF], async_=True)) == 1
++        assert run(p.expect_exact('5', async_=True)) == 0
++        assert run(p.expect_exact(['wpeok', '11'], async_=True)) == 1
++        assert run(p.expect_exact(['foo', pexpect.EOF], async_=True)) == 1
+ 
+     def test_async_and_gc(self):
+         p = pexpect.spawn('%s sleep_for.py 1' % sys.executable, encoding='utf8')
+-        assert run(p.expect_exact(u'READY', async_=True)) == 0
++        assert run(p.expect_exact('READY', async_=True)) == 0
+         gc.collect()
+-        assert run(p.expect_exact(u'END', async_=True)) == 0
++        assert run(p.expect_exact('END', async_=True)) == 0
+ 
+     def test_async_and_sync(self):
+         p = pexpect.spawn('echo 1234', encoding='utf8', maxread=1)
+-        assert run(p.expect_exact(u'1', async_=True)) == 0
+-        assert p.expect_exact(u'2') == 0
+-        assert run(p.expect_exact(u'3', async_=True)) == 0
++        assert run(p.expect_exact('1', async_=True)) == 0
++        assert p.expect_exact('2') == 0
++        assert run(p.expect_exact('3', async_=True)) == 0
+ 
+     def test_async_replwrap(self):
+         bash = replwrap.bash()
+--- a/tests/test_expect.py
++++ b/tests/test_expect.py
+@@ -528,13 +528,13 @@
+ 
+     def test_bad_arg(self):
+         p = pexpect.spawn('cat')
+-        with self.assertRaisesRegexp(TypeError, '.*must be one of'):
++        with self.assertRaisesRegex(TypeError, '.*must be one of'):
+             p.expect(1)
+-        with self.assertRaisesRegexp(TypeError, '.*must be one of'):
++        with self.assertRaisesRegex(TypeError, '.*must be one of'):
+             p.expect([1, b'2'])
+-        with self.assertRaisesRegexp(TypeError, '.*must be one of'):
++        with self.assertRaisesRegex(TypeError, '.*must be one of'):
+             p.expect_exact(1)
+-        with self.assertRaisesRegexp(TypeError, '.*must be one of'):
++        with self.assertRaisesRegex(TypeError, '.*must be one of'):
+             p.expect_exact([1, b'2'])
+ 
+     def test_timeout_none(self):
+--- a/tests/test_filedescriptor.py
++++ b/tests/test_filedescriptor.py
+@@ -26,7 +26,7 @@
+ 
+ class ExpectTestCase(PexpectTestCase.PexpectTestCase):
+     def setUp(self):
+-        print(self.id())
++        print((self.id()))
+         PexpectTestCase.PexpectTestCase.setUp(self)
+ 
+     def test_fd (self):
+--- a/tests/test_misc.py
++++ b/tests/test_misc.py
+@@ -214,7 +214,7 @@
+         # Force an invalid state to test isalive
+         child.ptyproc.terminated = 0
+         try:
+-            with self.assertRaisesRegexp(pexpect.ExceptionPexpect,
++            with self.assertRaisesRegex(pexpect.ExceptionPexpect,
+                                          ".*" + expect_errmsg):
+                 child.isalive()
+         finally:
+@@ -224,7 +224,7 @@
+     def test_bad_arguments_suggest_fdpsawn(self):
+         " assert custom exception for spawn(int). "
+         expect_errmsg = "maybe you want to use fdpexpect.fdspawn"
+-        with self.assertRaisesRegexp(pexpect.ExceptionPexpect,
++        with self.assertRaisesRegex(pexpect.ExceptionPexpect,
+                                      ".*" + expect_errmsg):
+             pexpect.spawn(1)
+ 
+--- a/tests/test_popen_spawn.py
++++ b/tests/test_popen_spawn.py
+@@ -110,13 +110,13 @@
+ 
+     def test_bad_arg(self):
+         p = PopenSpawn('cat')
+-        with self.assertRaisesRegexp(TypeError, '.*must be one of'):
++        with self.assertRaisesRegex(TypeError, '.*must be one of'):
+             p.expect(1)
+-        with self.assertRaisesRegexp(TypeError, '.*must be one of'):
++        with self.assertRaisesRegex(TypeError, '.*must be one of'):
+             p.expect([1, b'2'])
+-        with self.assertRaisesRegexp(TypeError, '.*must be one of'):
++        with self.assertRaisesRegex(TypeError, '.*must be one of'):
+             p.expect_exact(1)
+-        with self.assertRaisesRegexp(TypeError, '.*must be one of'):
++        with self.assertRaisesRegex(TypeError, '.*must be one of'):
+             p.expect_exact([1, b'2'])
+ 
+     def test_timeout_none(self):
+--- a/tests/test_replwrap.py
++++ b/tests/test_replwrap.py
+@@ -110,8 +110,8 @@
+ 
+         child = pexpect.spawn('python', echo=False, timeout=5, encoding='utf-8')
+         # prompt_change=None should mean no prompt change
+-        py = replwrap.REPLWrapper(child, u">>> ", prompt_change=None,
+-                                  continuation_prompt=u"... ")
++        py = replwrap.REPLWrapper(child, ">>> ", prompt_change=None,
++                                  continuation_prompt="... ")
+         assert py.prompt == ">>> "
+ 
+         res = py.run_command("for a in range(3): print(a)\n")
+--- a/tests/test_run.py
++++ b/tests/test_run.py
+@@ -27,7 +27,7 @@
+ import os
+ from . import PexpectTestCase
+ 
+-unicode_type = str if pexpect.PY3 else unicode
++unicode_type = str if pexpect.PY3 else str
+ 
+ 
+ def timeout_callback(values):
+@@ -172,7 +172,7 @@
+             char = chr(254)   # þ
+             pattern = '<in >'
+         else:
+-            char = unichr(254)  # analysis:ignore
++            char = chr(254)  # analysis:ignore
+             pattern = '<in >'.decode('ascii')
+ 
+         def callback(values):
+--- a/tests/test_screen.py
++++ b/tests/test_screen.py
+@@ -80,8 +80,8 @@
+ 'ZZ/2.4.6ZZ'
+ get_region_target = ['......', '.\\/...', './\\...', '......']
+ 
+-unicode_box_unicode_result = u'\u2554\u2557\n\u255A\u255D'
+-unicode_box_pretty_result = u'''\
++unicode_box_unicode_result = '\u2554\u2557\n\u255A\u255D'
++unicode_box_pretty_result = '''\
+ +--+
+ |\u2554\u2557|
+ |\u255A\u255D|
+@@ -189,10 +189,10 @@
+         line drawing characters. The characters are fed in as
+         unicode. '''
+         s = screen.screen (2,2,*args,**kwargs)
+-        s.put_abs (1,1,u'\u2554')
+-        s.put_abs (1,2,u'\u2557')
+-        s.put_abs (2,1,u'\u255A')
+-        s.put_abs (2,2,u'\u255D')
++        s.put_abs (1,1,'\u2554')
++        s.put_abs (1,2,'\u2557')
++        s.put_abs (2,1,'\u255A')
++        s.put_abs (2,2,'\u255D')
+         return s
+ 
+     def make_screen_with_box_cp437(self, *args, **kwargs):
+@@ -224,7 +224,7 @@
+         if PY3:
+             assert str(s) == unicode_box_unicode_result
+         else:
+-            assert unicode(s) == unicode_box_unicode_result
++            assert str(s) == unicode_box_unicode_result
+             # And we should still get something for Python 2 str(), though
+             # it might not be very useful
+             str(s)
+@@ -238,11 +238,11 @@
+ 
+         # replace should turn them into unicode replacement characters, U+FFFD
+         s = self.make_screen_with_box_cp437('ascii', 'replace')
+-        expected = u'\ufffd\ufffd\n\ufffd\ufffd'
++        expected = '\ufffd\ufffd\n\ufffd\ufffd'
+         if PY3:
+             assert str(s) == expected
+         else:
+-            assert unicode(s) == expected
++            assert str(s) == expected
+ 
+     def test_unicode_cp437 (self):
+         # Verify decoding from and re-encoding to CP437.
+@@ -250,7 +250,7 @@
+         if PY3:
+             assert str(s) == unicode_box_unicode_result
+         else:
+-            assert unicode(s) == unicode_box_unicode_result
++            assert str(s) == unicode_box_unicode_result
+             assert str(s) == unicode_box_cp437_bytes_result
+         assert s.pretty() == unicode_box_pretty_result
+ 
+@@ -260,22 +260,22 @@
+         if PY3:
+             assert str(s) == unicode_box_unicode_result
+         else:
+-            assert unicode(s) == unicode_box_unicode_result
++            assert str(s) == unicode_box_unicode_result
+             assert str(s) == unicode_box_utf8_bytes_result
+         assert s.pretty() == unicode_box_pretty_result
+ 
+     def test_no_bytes(self):
+         s = screen.screen(2, 2, encoding=None)
+-        s.put_abs(1, 1, u'A')
+-        s.put_abs(2, 2, u'D')
++        s.put_abs(1, 1, 'A')
++        s.put_abs(2, 2, 'D')
+ 
+         with self.assertRaises(TypeError):
+             s.put_abs(1, 2, b'B')
+ 
+         if PY3:
+-            assert str(s) == u'A \n D'
+-        else:
+-            assert unicode(s) == u'A \n D'
++            assert str(s) == 'A \n D'
++        else:
++            assert str(s) == 'A \n D'
+             # This will still work if it's limited to ascii
+             assert str(s) == b'A \n D'
+ 
+--- a/tests/test_socket.py
++++ b/tests/test_socket.py
+@@ -37,7 +37,7 @@
+ class ExpectTestCase(PexpectTestCase.PexpectTestCase):
+ 
+     def setUp(self):
+-        print(self.id())
++        print((self.id()))
+         PexpectTestCase.PexpectTestCase.setUp(self)
+         self.host = '127.0.0.1'
+         self.port = 49152 + 10000
+--- a/tests/test_unicode.py
++++ b/tests/test_unicode.py
+@@ -175,8 +175,8 @@
+ 
+     def test_unicode_argv(self):
+         """ Ensure a program can be executed with unicode arguments. """
+-        p = pexpect.spawn(u'echo ǝpoɔıun', timeout=5, encoding='utf8')
+-        p.expect(u'ǝpoɔıun')
++        p = pexpect.spawn('echo ǝpoɔıun', timeout=5, encoding='utf8')
++        p.expect('ǝpoɔıun')
+         p.expect(pexpect.EOF)
+         assert not p.isalive()
+         assert p.exitstatus == 0
+--- a/tests/test_which.py
++++ b/tests/test_which.py
+@@ -42,7 +42,7 @@
+ 
+         bin_dir = tempfile.mkdtemp()
+         temp_obj = tempfile.NamedTemporaryFile(
+-            suffix=u'.sh', prefix=u'ǝpoɔıun-',
++            suffix='.sh', prefix='ǝpoɔıun-',
+             dir=bin_dir, delete=False)
+         bin_path = temp_obj.name
+         fname = os.path.basename(temp_obj.name)
+--- a/tests/ticker.py
++++ b/tests/ticker.py
+@@ -22,7 +22,7 @@
+ import time, sys
+ 
+ for i in range(5):
+-  print "tick"
++  print("tick")
+   time.sleep(1)
+ 
+ sys.exit(0)

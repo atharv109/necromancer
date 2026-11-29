@@ -1,0 +1,11 @@
+--- a/tests/test.py
++++ b/tests/test.py
+@@ -39,7 +39,7 @@
+         sample_obj = self.create_sample_object()
+         serialized = sample_obj.serialize()
+         deserialized = jsonut.deserialize(serialized, SampleObject)
+-        self.assert_(sample_obj == deserialized)
++        self.assertTrue(sample_obj == deserialized)
+ 
+ 
+ if __name__ == '__main__':

@@ -1,0 +1,10 @@
+--- a/tests/test_python_dynamodb_lock.py
++++ b/tests/test_python_dynamodb_lock.py
+@@ -420,6 +420,6 @@
+             self.assertIsNotNone(lock)
+             self.ddb_table.get_item.assert_called()
+             self.ddb_table.put_item.assert_called()
+-            print('Lock: %s' % (str(lock)))
++            print(('Lock: %s' % (str(lock))))
+         self.ddb_table.delete_item.assert_called()
+ 

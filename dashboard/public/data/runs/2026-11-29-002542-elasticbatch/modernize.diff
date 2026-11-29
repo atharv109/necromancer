@@ -1,0 +1,110 @@
+--- a/tests/test_buffer.py
++++ b/tests/test_buffer.py
+@@ -136,7 +136,7 @@
+             ),
+         }
+ 
+-        for test_name, test in tests.items():
++        for test_name, test in list(tests.items()):
+             mock_flush.reset_mock()
+             mock_flush.side_effect = test.eb._clear_buffer
+ 
+@@ -215,7 +215,7 @@
+             ),
+         }
+ 
+-        for test_name, test in tests.items():
++        for test_name, test in list(tests.items()):
+             mock_bulk.reset_mock()
+             mock_bulk.return_value = test.return_value
+             mock_bulk.side_effect = test.side_effect
+@@ -279,7 +279,7 @@
+             ),
+         }
+ 
+-        for test_name, test in tests.items():
++        for test_name, test in list(tests.items()):
+             eb = ElasticBuffer(**test.metadata_funcs)
+             docs_out = eb._apply_metadata_funcs(test.docs_in)
+             self.assertListEqual(docs_out, test.expected_docs, test_name)
+@@ -313,11 +313,11 @@
+             ),
+         }
+ 
+-        for test_name, test in tests_success.items():
++        for test_name, test in list(tests_success.items()):
+             docs_out = ElasticBuffer._ensure_list(test.docs_in)
+             self.assertListEqual(docs_out, test.expected_docs, test_name)
+ 
+-        for test_name, test in tests_fail.items():
++        for test_name, test in list(tests_fail.items()):
+             with self.assertRaises(ValueError, msg=test_name):
+                 _ = ElasticBuffer._ensure_list(test.docs_in)
+ 
+@@ -382,7 +382,7 @@
+             ),
+         }
+ 
+-        for test_name, test in tests.items():
++        for test_name, test in list(tests.items()):
+             docs_out = ElasticBuffer._ensure_list(test.docs_in)
+             self.assertListEqual(docs_out, test.expected_docs, test_name)
+ 
+@@ -413,7 +413,7 @@
+             ),
+         }
+ 
+-        for test_name, test in tests.items():
++        for test_name, test in list(tests.items()):
+             mock_flush.reset_mock()
+ 
+             docs = ['a'] * test.n_docs
+@@ -452,7 +452,7 @@
+ 
+         default_err = ValueError
+ 
+-        for test_name, test in tests.items():
++        for test_name, test in list(tests.items()):
+             mock_flush.reset_mock()
+             mock_flush.side_effect = ElasticBufferFlushError
+             err = ElasticBufferFlushError if test.n_expected_flush_calls > 0 else default_err
+@@ -533,11 +533,11 @@
+             ),
+         }
+ 
+-        for test_name, test in tests_success.items():
++        for test_name, test in list(tests_success.items()):
+             result = test.eb._get_oldest_elapsed_time_from(test.timestamp)
+             self.assertAlmostEqual(result, test.expected, places=3, msg=test_name)
+ 
+-        for test_name, test in tests_error.items():
++        for test_name, test in list(tests_error.items()):
+             with self.assertRaises(TypeError, msg=test_name):
+                 _ = test.eb._get_oldest_elapsed_time_from(test.timestamp)
+ 
+@@ -562,7 +562,7 @@
+             )
+         }
+ 
+-        for test_name, test in tests.items():
++        for test_name, test in list(tests.items()):
+ 
+             test.eb._clear_buffer()
+             self.assertListEqual(test.eb._buffer, [], test_name)
+@@ -583,5 +583,5 @@
+             'multiple items in buffer': TestCase(n_items=1234),
+         }
+ 
+-        for test_name, test in tests.items():
++        for test_name, test in list(tests.items()):
+             self.assertEqual(len(test.eb), test.n_items, test_name)
+--- a/tests/test_exceptions.py
++++ b/tests/test_exceptions.py
+@@ -92,6 +92,6 @@
+             ),
+         }
+ 
+-        for test_name, test in tests.items():
++        for test_name, test in list(tests.items()):
+             err = ElasticBufferFlushError(msg=test.msg, err=test.err, verbose=test.verbose)
+             self.assertEqual(str(err), test.expected_str, test_name)
