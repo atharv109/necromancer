@@ -1,0 +1,24 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: proc.tests (unittest.loader._FailedTest.proc.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: proc.tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/proc-1.0/proc/tests.py", line 22, in <module>
+    from executor import ExternalCommand, which
+  File "/tmp/.local/lib/python3.13/site-packages/executor/__init__.py", line 47, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

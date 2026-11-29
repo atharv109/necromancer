@@ -1,0 +1,19 @@
+E......                                                                  [100%]
+==================================== ERRORS ====================================
+_________________________ ERROR at setup of test_init __________________________
+file /work/src/sphinx_advanced-0.3.0/tests/integration/sphinx_advanced/test_integation_sphinx_advanced.py, line 10
+  def test_init(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/sphinx_advanced-0.3.0/tests/integration/sphinx_advanced/test_integation_sphinx_advanced.py:10
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/integration/sphinx_advanced/test_integation_sphinx_advanced.py::test_init
+6 passed, 1 warning, 1 error in 0.28s
+===RUNNER===pytest
+===DONE===

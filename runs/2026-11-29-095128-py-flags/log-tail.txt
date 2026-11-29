@@ -1,0 +1,44 @@
+..............FFFF...................................................... [ 51%]
+.....................................................................    [100%]
+=================================== FAILURES ===================================
+_______________ PicklingSuccessTestBase.test_pickling_all_flags ________________
+self = <tests.test_base.PicklingSuccessTestBase testMethod=test_pickling_all_flags>
+    def test_pickling_all_flags(self):
+>       self._pickle_and_unpickle(self.FlagsClass.all_flags)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'all_flags'
+tests/test_base.py:34: AttributeError
+______________ PicklingSuccessTestBase.test_pickling_single_flag _______________
+self = <tests.test_base.PicklingSuccessTestBase testMethod=test_pickling_single_flag>
+    def test_pickling_single_flag(self):
+>       self._pickle_and_unpickle(self.FlagsClass.f0)
+                                  ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'f0'
+tests/test_base.py:37: AttributeError
+_______________ PicklingSuccessTestBase.test_pickling_two_flags ________________
+self = <tests.test_base.PicklingSuccessTestBase testMethod=test_pickling_two_flags>
+    def test_pickling_two_flags(self):
+>       self._pickle_and_unpickle(self.FlagsClass.f1 | self.FlagsClass.f2)
+                                  ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'f1'
+tests/test_base.py:43: AttributeError
+_______________ PicklingSuccessTestBase.test_pickling_zero_flags _______________
+self = <tests.test_base.PicklingSuccessTestBase testMethod=test_pickling_zero_flags>
+    def test_pickling_zero_flags(self):
+>       self._pickle_and_unpickle(self.FlagsClass.no_flags)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'no_flags'
+tests/test_base.py:31: AttributeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/unittest/suite.py:92
+  /usr/local/lib/python3.13/unittest/suite.py:92: PytestCollectionWarning: cannot collect test class 'TestSuite' because it has a __init__ constructor (from: tests/test_base.py)
+    class TestSuite(BaseTestSuite):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_base.py::PicklingSuccessTestBase::test_pickling_all_flags
+FAILED tests/test_base.py::PicklingSuccessTestBase::test_pickling_single_flag
+FAILED tests/test_base.py::PicklingSuccessTestBase::test_pickling_two_flags
+FAILED tests/test_base.py::PicklingSuccessTestBase::test_pickling_zero_flags
+4 failed, 137 passed, 1 warning in 0.14s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,44 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: yflive (unittest.loader._FailedTest.yflive)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: yflive
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/yflive-1.0.0/yflive/__init__.py", line 16, in <module>
+    from yflive.streamer import QuoteStreamer
+  File "/work/src/yflive-1.0.0/yflive/streamer.py", line 24, in <module>
+    from ._reader import _QuoteReader
+  File "/work/src/yflive-1.0.0/yflive/_reader.py", line 19, in <module>
+    from yflive.yfquote_pb2 import YFQuote
+  File "/work/src/yflive-1.0.0/yflive/yfquote_pb2.py", line 36, in <module>
+    _descriptor.FieldDescriptor(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+      name='identifier', full_name='YFQuote.identifier', index=0,
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+      is_extension=False, extension_scope=None,
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/google/protobuf/descriptor.py", line 679, in __new__
+    _message.Message._CheckCalledFromGeneratedFile()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: Descriptors cannot be created directly.
+If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
+If you cannot immediately regenerate your protos, some other possible workarounds are:
+ 1. Downgrade the protobuf package to 3.20.x or lower.
+ 2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

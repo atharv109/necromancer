@@ -1,0 +1,33 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting roca/tests/test_fingerprint.py ________________
+ImportError while importing test module '/work/src/roca-detect-1.2.12/roca/tests/test_fingerprint.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+roca/tests/test_fingerprint.py:8: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+___________________ ERROR collecting roca/tests/test_tls.py ____________________
+ImportError while importing test module '/work/src/roca-detect-1.2.12/roca/tests/test_tls.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+roca/tests/test_tls.py:8: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=============================== warnings summary ===============================
+roca/detect.py:1944
+  /work/src/roca-detect-1.2.12/roca/detect.py:1944: SyntaxWarning: invalid escape sequence '\s'
+    match = re.sub('[\r\t\n\s]', '', match)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR roca/tests/test_fingerprint.py
+ERROR roca/tests/test_tls.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 2 errors in 0.10s
+===RUNNER===pytest
+===DONE===

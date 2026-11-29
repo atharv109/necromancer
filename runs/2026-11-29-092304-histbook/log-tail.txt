@@ -1,0 +1,60 @@
+tests/test_proj.py: 993 warnings
+  /work/src/histbook-1.2.5/histbook/expr.py:130: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    elif isinstance(node, ast.Str):
+tests/test_book.py: 30 warnings
+tests/test_hist.py: 32 warnings
+tests/test_proj.py: 2 warnings
+  /work/src/histbook-1.2.5/histbook/calc/__init__.py:229: DeprecationWarning: Passing more than 2 positional arguments to np.maximum and np.minimum is deprecated. If you meant to use the third argument as an output, use the `out` keyword argument instead. If you hoped to work with more than 2 inputs, combine them into a single array and get the extrema for the relevant axis.
+    numpy.maximum(out, 0, out)
+tests/test_book.py: 30 warnings
+tests/test_hist.py: 32 warnings
+tests/test_proj.py: 2 warnings
+  /work/src/histbook-1.2.5/histbook/calc/__init__.py:233: DeprecationWarning: Passing more than 2 positional arguments to np.maximum and np.minimum is deprecated. If you meant to use the third argument as an output, use the `out` keyword argument instead. If you hoped to work with more than 2 inputs, combine them into a single array and get the extrema for the relevant axis.
+    numpy.minimum(out, shift + numbins, out)
+tests/test_book.py: 3 warnings
+tests/test_expr.py: 361 warnings
+tests/test_hist.py: 86 warnings
+tests/test_proj.py: 407 warnings
+  /work/src/histbook-1.2.5/histbook/expr.py:155: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    elif isinstance(node, getattr(ast, "NameConstant", tuple)):  # node will never be tuple
+tests/test_expr.py: 137 warnings
+tests/test_hist.py: 79 warnings
+tests/test_proj.py: 299 warnings
+  /work/src/histbook-1.2.5/histbook/expr.py:128: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead
+    return Const(node.n)
+tests/test_expr.py: 1 warning
+tests/test_proj.py: 13 warnings
+  /work/src/histbook-1.2.5/histbook/expr.py:131: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+    return Const(node.s)
+tests/test_hist.py::TestHist::test_bin
+tests/test_hist.py::TestHist::test_bin_big
+  /tmp/.local/lib/python3.13/site-packages/numpy/ma/core.py:2903: RuntimeWarning: invalid value encountered in cast
+    _data = np.array(data, dtype=dtype, copy=copy,
+tests/test_hist.py::TestHist::test_intbin
+tests/test_hist.py::TestHist::test_intbin
+tests/test_proj.py::TestProj::test_select_intbin
+  /work/src/histbook-1.2.5/histbook/calc/__init__.py:268: DeprecationWarning: Passing more than 2 positional arguments to np.maximum and np.minimum is deprecated. If you meant to use the third argument as an output, use the `out` keyword argument instead. If you hoped to work with more than 2 inputs, combine them into a single array and get the extrema for the relevant axis.
+    numpy.maximum(indexes, 0, indexes)
+tests/test_hist.py::TestHist::test_intbin
+tests/test_hist.py::TestHist::test_intbin
+tests/test_proj.py::TestProj::test_select_intbin
+  /work/src/histbook-1.2.5/histbook/calc/__init__.py:273: DeprecationWarning: Passing more than 2 positional arguments to np.maximum and np.minimum is deprecated. If you meant to use the third argument as an output, use the `out` keyword argument instead. If you hoped to work with more than 2 inputs, combine them into a single array and get the extrema for the relevant axis.
+    numpy.minimum(indexes, (shift + 1 + max - min), indexes)
+tests/test_proj.py::TestProj::test_select_cut
+tests/test_proj.py::TestProj::test_select_cut
+tests/test_proj.py::TestProj::test_select_cut
+tests/test_proj.py::TestProj::test_select_cut
+tests/test_proj.py::TestProj::test_select_cut
+tests/test_proj.py::TestProj::test_select_cut
+tests/test_proj.py::TestProj::test_select_cut
+  /work/src/histbook-1.2.5/histbook/proj.py:487: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    out.shape = tuple(sh for sh, sl in zip(out.shape, slc) if sl is not cutslice)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_proj.py::TestProj::test_rebin_split - IndexError: only inte...
+FAILED tests/test_proj.py::TestProj::test_rebin_split_bin - IndexError: only ...
+FAILED tests/test_proj.py::TestProj::test_rebin_split_groupby - IndexError: o...
+3 failed, 59 passed, 6042 warnings in 0.93s
+===RUNNER===pytest
+===DONE===

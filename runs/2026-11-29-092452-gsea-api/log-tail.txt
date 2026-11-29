@@ -1,0 +1,23 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting gsea_api/gsea/test_gsea_java.py _______________
+ImportError while importing test module '/work/src/gsea_api-0.3.4/gsea_api/gsea/test_gsea_java.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gsea_api/__init__.py:1: in <module>
+    from .gsea import GSEADesktop, GSEApy, cudaGSEA
+gsea_api/gsea/__init__.py:1: in <module>
+    from .cuda import cudaGSEA
+gsea_api/gsea/cuda.py:10: in <module>
+    from ..expression_set import ExpressionSet
+gsea_api/expression_set.py:4: in <module>
+    from typing.io import TextIO
+E   ModuleNotFoundError: No module named 'typing.io'; 'typing' is not a package
+=========================== short test summary info ============================
+ERROR gsea_api/gsea/test_gsea_java.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.58s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,30 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+.F........F....
+======================================================================
+FAIL: testCustomObjectSerialization (tests.tests.TestJsonLogger.testCustomObjectSerialization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/chili-python-json-logger-2.1.0/tests/tests.py", line 245, in testCustomObjectSerialization
+    self.assertEqual(msg, "{\"message\": \" message\", \"special\": [3.0, 8.0]}\n")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '{"message": " message", "taskName": null, "special": [3.0, 8.0]}\n' != '{"message": " message", "special": [3.0, 8.0]}\n'
+- {"message": " message", "taskName": null, "special": [3.0, 8.0]}
+?                        ------------------
++ {"message": " message", "special": [3.0, 8.0]}
+======================================================================
+FAIL: testJsonDefaultEncoderWithTimestamp (tests.tests.TestJsonLogger.testJsonDefaultEncoderWithTimestamp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1432, in patched
+    return func(*newargs, **newkeywargs)
+  File "/work/src/chili-python-json-logger-2.1.0/tests/tests.py", line 165, in testJsonDefaultEncoderWithTimestamp
+    self.assertTrue(time_mock.called)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+----------------------------------------------------------------------
+Ran 15 tests in 0.003s
+FAILED (failures=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

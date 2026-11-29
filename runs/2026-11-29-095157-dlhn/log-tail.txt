@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_dlhn.py ______________________
+tests/test_dlhn.py:12: in <module>
+    from dlhn import dlhn
+dlhn/dlhn.py:160: in <module>
+    ALLOWED_TAGS = bleach.sanitizer.ALLOWED_TAGS[:]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'frozenset' object is not subscriptable
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_dlhn.py - TypeError: 'frozenset' object is not subscriptable
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.30s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+>                   return RegisteredSchema(
+                        schema_id=schema_id,
+                        schema=self.schemas[schema_id],
+                        subject=subject_name,
+                        version=version,
+                    )
+E                   TypeError: RegisteredSchema.__init__() missing 1 required positional argument: 'guid'
+tests/mock_sr.py:30: TypeError
+----------------------------- Captured stdout call -----------------------------
+Registerin schema test1-key Schema(schema_str='"\\n{\\n    \\"type\\" : \\"record\\",\\n    \\"name\\" : \\"userInfo\\",\\n    \\"namespace\\" : \\"my.example\\",\\n    \\"fields\\" : [{\\"name\\" : \\"age\\", \\"type\\" : \\"int\\", \\"default\\" : -1},\\n    {\\"name\\": \\"height\\",\\"type\\":\\"int\\"}]\\n    }\\n"', schema_type='AVRO', references=[], metadata=None, rule_set=None)
+Returning id: 1
+_________________________ test_get_subjects_to_update __________________________
+    def test_get_subjects_to_update():
+        client = SchemaAdmin(MockSRClient({}))
+        parser = InputParser(SAMPLE_PATH)
+        schemas = parser.get_schemas()
+        to_update = client.get_subjects_to_update(schemas)
+        assert len(to_update) == 3
+        client.reconcile_schemas(schemas)
+>       to_update = client.get_subjects_to_update(schemas)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_schema.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+kafkalo/schemas.py:98: in get_subjects_to_update
+    found_schema = self.client.lookup_schema(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <tests.mock_sr.MockSRClient object at 0x7f6c07975370>
+subject_name = 'SKATA.VROMIA.POLY-key'
+schema = Schema(schema_str='{\n\t"type" : "record",\n\t\t"name" : "userInfo",\n\t\t"namespace" : "my.example",\n\t\t"fields" : [{"name" : "age", "type" : "int", "default" : -1}]\n}\n', schema_type='AVRO', references=[], metadata=None, rule_set=None)
+    def lookup_schema(self, subject_name, schema):
+        if subject_name in self.subjects:
+            for version, schema_id in self.subjects[subject_name]["versions"].items():
+                existing_schema = self.schemas[schema_id]
+                if schema == existing_schema:
+>                   return RegisteredSchema(
+                        schema_id=schema_id,
+                        schema=self.schemas[schema_id],
+                        subject=subject_name,
+                        version=version,
+                    )
+E                   TypeError: RegisteredSchema.__init__() missing 1 required positional argument: 'guid'
+tests/mock_sr.py:30: TypeError
+----------------------------- Captured stdout call -----------------------------
+Returning subjects: dict_keys([])
+Registerin schema SKATA.VROMIA.POLY-key Schema(schema_str='{\n\t"type" : "record",\n\t\t"name" : "userInfo",\n\t\t"namespace" : "my.example",\n\t\t"fields" : [{"name" : "age", "type" : "int", "default" : -1}]\n}\n', schema_type='AVRO', references=[], metadata=None, rule_set=None)
+Returning id: 1
+Got error Subject not found (HTTP status code 404, SR code 40401)
+Will update compat for SKATA.VROMIA.POLY-key from None to backward
+Registerin schema SKATA.VROMIA.POLY-value Schema(schema_str='{\n    "type" : "record",\n    "name" : "userInfo",\n    "namespace" : "my.example",\n    "fields" : [{"name" : "username", \n                 "type" : "string", \n                 "default" : "NONE"},\n\n                {"name" : "age", \n                 "type" : "int",\n                 "default" : -1},\n\n                 {"name" : "phone", \n                  "type" : "string", \n                  "default" : "NONE"},\n\n                 {"name" : "housenum", \n                  "type" : "string", \n                  "default" : "NONE"},\n\n                  {"name" : "address", \n                   "type" : {\n                         "type" : "record",\n                         "name" : "mailing_address",\n                         "fields" : [\n                            {"name" : "street", \n                             "type" : "string", \n                             "default" : "NONE"},\n\n                            {"name" : "city", \n                             "type" : "string", \n                             "default" : "NONE"},\n\n                            {"name" : "state_prov", \n                             "type" : "string", \n                             "default" : "NONE"},\n\n                            {"name" : "country", \n                             "type" : "string", \n                             "default" : "NONE"},\n\n                            {"name" : "zip", \n                             "type" : "string", \n                             "default" : "NONE"}\n                          ]},\n                          "default" : {}\n                }\n    ]\n} \n', schema_type='AVRO', references=[], metadata=None, rule_set=None)
+Returning id: 2
+Got error Subject not found (HTTP status code 404, SR code 40401)
+Will update compat for SKATA.VROMIA.POLY-value from None to none
+Registerin schema SKATA.VROMIA.LIGO-key Schema(schema_str='{\n\t"type" : "record",\n\t\t"name" : "userInfo",\n\t\t"namespace" : "my.example",\n\t\t"fields" : [{"name" : "age", "type" : "int", "default" : -1}]\n}\n', schema_type='AVRO', references=[], metadata=None, rule_set=None)
+Returning id: 1
+=========================== short test summary info ============================
+FAILED tests/test_mocksr.py::test_lookup_schema - TypeError: RegisteredSchema...
+FAILED tests/test_schema.py::test_get_subjects_to_update - TypeError: Registe...
+2 failed, 18 passed in 0.30s
+===RUNNER===pytest
+===DONE===

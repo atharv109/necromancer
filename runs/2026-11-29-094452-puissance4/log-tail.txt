@@ -1,0 +1,9 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+puissance4/env/win_conditions.py:81
+  /work/src/puissance4-0.6.1/puissance4/env/win_conditions.py:81: SyntaxWarning: invalid escape sequence '\)'
+    """Alignements diagonaux descendants (\) : allant du coin haut gauche au coin bas droit"""
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 31.66s
+===RUNNER===pytest
+===DONE===

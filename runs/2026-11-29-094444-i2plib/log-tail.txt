@@ -1,0 +1,60 @@
+                client_reader, client_writer = await i2plib.stream_connect("unknowntest",
+                        UNKNOWN_DEST, sam_address=self.sam_address, loop=self.loop)
+                client_writer.close()
+            client_session_writer.close()
+>       self.runner(coro)
+test/test_func.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_func.py:111: in runner
+    self.loop.run_until_complete(_runner(coro, *args, **kwargs))
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+test/test_func.py:98: in _runner
+    sam_server = await asyncio.start_server(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+client_connected_cb = <function fake_sam_server_handler at 0x78e102627240>
+host = '127.0.0.1', port = 19132, limit = 65536
+kwds = {'loop': <_UnixSelectorEventLoop running=False closed=True debug=False>}
+    async def start_server(client_connected_cb, host=None, port=None, *,
+                           limit=_DEFAULT_LIMIT, **kwds):
+        """Start a socket server, call back for each client connected.
+        The first parameter, `client_connected_cb`, takes two parameters:
+        client_reader, client_writer.  client_reader is a StreamReader
+        object, while client_writer is a StreamWriter object.  This
+        parameter can either be a plain callback function or a coroutine;
+        if it is a coroutine, it will be automatically converted into a
+        Task.
+        The rest of the arguments are all the usual arguments to
+        loop.create_server() except protocol_factory; most common are
+        positional host and port, with various optional keyword arguments
+        following.  The return value is the same as loop.create_server().
+        Additional optional keyword argument is limit (to set the buffer
+        limit passed to the StreamReader).
+        The return value is the same as loop.create_server(), i.e. a
+        Server object which can be used to stop the service.
+        """
+        loop = events.get_running_loop()
+        def factory():
+            reader = StreamReader(limit=limit, loop=loop)
+            protocol = StreamReaderProtocol(reader, client_connected_cb,
+                                            loop=loop)
+            return protocol
+>       return await loop.create_server(factory, host, port, **kwds)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: BaseEventLoop.create_server() got an unexpected keyword argument 'loop'
+/usr/local/lib/python3.13/asyncio/streams.py:84: TypeError
+=========================== short test summary info ============================
+FAILED test/test_address.py::TestDestination::test_private_key - FileNotFound...
+FAILED test/test_func.py::TestFuncPingPong::test_context_managers_ping_pong
+FAILED test/test_func.py::TestFuncPingPong::test_coroutines_ping_pong - TypeE...
+FAILED test/test_func.py::TestFuncPingPong::test_create_session_with_base64_destination
+FAILED test/test_func.py::TestFuncPingPong::test_dest_generate - TypeError: B...
+FAILED test/test_func.py::TestFuncPingPong::test_duplicated_id - TypeError: B...
+FAILED test/test_func.py::TestFuncPingPong::test_fail_accept - TypeError: Bas...
+FAILED test/test_func.py::TestFuncPingPong::test_offline_dest - TypeError: Ba...
+FAILED test/test_func.py::TestFuncPingPong::test_ping_pong_tunnel - TypeError...
+FAILED test/test_func.py::TestFuncPingPong::test_unknown_dest - TypeError: Ba...
+10 failed, 6 passed in 0.37s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,29 @@
+F...........                                                             [100%]
+=================================== FAILURES ===================================
+___________________ TestBeamAnalysis.test_balanced_analysis ____________________
+self = <pyrca.analysis.beam.test.test_beam_analysis.TestBeamAnalysis testMethod=test_balanced_analysis>
+    def test_balanced_analysis(self):
+        _nodes = [Node(0, 0), Node(0, 540), Node(250, 540), Node(250, 0)]
+        # Section object
+        _section = Section()
+        _section.set_main_section(_nodes)
+        # Beam section object
+        _bs = BeamSection()
+        _bs.set_fc_prime(28)
+        _bs.set_fy(415)
+        _bs.set_effective_depth(500)
+        _bs.section = _section
+        _bs.steel_tension = SteelTension()
+        # Define analyses object to be able to use the different analysis (e.g. uncrack, capacity/nominal)
+        _analysis = BeamAnalyses()
+        _analysis.beam_section = _bs
+        _result = _analysis.beam_balanced_analysis(StressDistribution.PARABOLIC)
+        _Asb = _analysis.balanced_steel_tension
+>       self.assertAlmostEqual(_Asb, 3602, 0, msg='Wrong calculation!')
+E       AssertionError: 3334.340068168859 != 3602 within 0 places (267.65993183114097 difference) : Wrong calculation!
+pyrca/analysis/beam/test/test_beam_analysis.py:80: AssertionError
+=========================== short test summary info ============================
+FAILED pyrca/analysis/beam/test/test_beam_analysis.py::TestBeamAnalysis::test_balanced_analysis
+1 failed, 11 passed in 0.33s
+===RUNNER===pytest
+===DONE===

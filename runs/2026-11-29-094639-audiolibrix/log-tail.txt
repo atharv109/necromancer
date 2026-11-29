@@ -1,0 +1,26 @@
+===INSTALLFAIL===
+Processing ./src/audiolibrix-0.3.4
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [14 lines of output]
+      <string>:7: SetuptoolsDeprecationWarning: The test command is disabled and references to it are deprecated.
+      !!
+              ********************************************************************************
+              Please remove any references to `setuptools.command.test` in all supported versions of the affected package.
+              This deprecation is overdue, please update your project and remove deprecated
+              calls to avoid build errors in the future.
+              ********************************************************************************
+      !!
+      /tmp/pip-build-env-ezvjefyn/overlay/lib/python3.13/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+        warnings.warn(msg)
+      error in audiolibrix setup command: 'python_requires' must be a string containing valid version specifiers; Invalid specifier: '>=3.6.*'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/audiolibrix-0.3.4' when getting requirements to build wheel

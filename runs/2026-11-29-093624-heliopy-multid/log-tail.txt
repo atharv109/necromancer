@@ -1,0 +1,38 @@
+==================================== ERRORS ====================================
+__________ ERROR collecting heliopy_multid/data/test/test_cluster.py ___________
+ImportError while importing test module '/work/src/heliopy_multid-0.0.3/heliopy_multid/data/test/test_cluster.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+heliopy_multid/data/test/test_cluster.py:4: in <module>
+    from heliopy import config
+E   ImportError: cannot import name 'config' from 'heliopy' (/tmp/.local/lib/python3.13/site-packages/heliopy/__init__.py)
+____________ ERROR collecting heliopy_multid/data/test/test_mms.py _____________
+ImportError while importing test module '/work/src/heliopy_multid-0.0.3/heliopy_multid/data/test/test_mms.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+heliopy_multid/data/test/test_mms.py:6: in <module>
+    import heliopy_multid.data.mms as mms
+heliopy_multid/data/mms.py:6: in <module>
+    from heliopy.data import util
+/tmp/.local/lib/python3.13/site-packages/heliopy/data/__init__.py:3: in <module>
+    raise_import_error()
+/tmp/.local/lib/python3.13/site-packages/heliopy/__init__.py:10: in raise_import_error
+    raise ImportError(
+E   ImportError: HelioPy is no longer maintained or supported.
+E   Most functionality is now available elsewhere.
+E   See https://github.com/heliopython/heliopy/blob/main/README.md for more info.
+E   
+E   Downgrade to heliopy<1 to continue using the legacy code.
+=========================== short test summary info ============================
+ERROR heliopy_multid/data/test/test_cluster.py
+ERROR heliopy_multid/data/test/test_mms.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.57s
+===RUNNER===pytest
+===DONE===

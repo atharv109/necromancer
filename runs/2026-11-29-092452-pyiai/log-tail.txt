@@ -1,0 +1,60 @@
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+iai/Axis.py:172: in send_and_receive_command
+    self._controller.send_command(command)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <iai.Controller.CONController object at 0x7e54d7e21310>
+command = '01050427FF00'
+    def send_command(self, command):
+        raw_check_sum = 0
+>       for i in range(len(command) / 2):
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'float' object cannot be interpreted as an integer
+iai/Controller.py:79: TypeError
+____________________________ TestCONAxis.test_servo ____________________________
+self = <tests.test_axis.TestCONAxis testMethod=test_servo>
+    def setUp(self):
+        self.controller = Controller.CONController()
+        self.controller._serial = MagicMock()
+>       self.axis =Axis.CONAxis(self.controller, 1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_axis.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+iai/Axis.py:166: in __init__
+    self.disable_PIO()
+iai/Axis.py:176: in disable_PIO
+    self.send_and_receive_command("050427FF00")  # Disable PIO
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+iai/Axis.py:172: in send_and_receive_command
+    self._controller.send_command(command)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <iai.Controller.CONController object at 0x7e54d7dde060>
+command = '01050427FF00'
+    def send_command(self, command):
+        raw_check_sum = 0
+>       for i in range(len(command) / 2):
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'float' object cannot be interpreted as an integer
+iai/Controller.py:79: TypeError
+_____________________ TestCONController.test_send_command ______________________
+self = <tests.test_controller.TestCONController testMethod=test_send_command>
+    def test_send_command(self):
+>       self.controller.send_command("00039000000A")
+tests/test_controller.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <iai.Controller.CONController object at 0x7e54d80010f0>
+command = '00039000000A'
+    def send_command(self, command):
+        raw_check_sum = 0
+>       for i in range(len(command) / 2):
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'float' object cannot be interpreted as an integer
+iai/Controller.py:79: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_axis.py::TestCONAxis::test_go_home - TypeError: 'float' obj...
+FAILED tests/test_axis.py::TestCONAxis::test_init_command - TypeError: 'float...
+FAILED tests/test_axis.py::TestCONAxis::test_move_absolute - TypeError: 'floa...
+FAILED tests/test_axis.py::TestCONAxis::test_servo - TypeError: 'float' objec...
+FAILED tests/test_controller.py::TestCONController::test_send_command - TypeE...
+5 failed, 22 passed in 1.11s
+===RUNNER===pytest
+===DONE===

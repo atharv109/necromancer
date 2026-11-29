@@ -1,0 +1,26 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_population.py ___________________
+ImportError while importing test module '/work/src/bio2bel_mesh-0.2.0/tests/test_population.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_population.py:5: in <module>
+    from tests.cases import TemporaryCacheClass
+tests/cases.py:5: in <module>
+    from bio2bel.testing import AbstractTemporaryCacheClassMixin
+/tmp/.local/lib/python3.13/site-packages/bio2bel/__init__.py:46: in <module>
+    from .manager import abstract_manager  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/bio2bel/manager/__init__.py:5: in <module>
+    from .abstract_manager import AbstractManager
+/tmp/.local/lib/python3.13/site-packages/bio2bel/manager/abstract_manager.py:13: in <module>
+    from sqlalchemy.ext.declarative.api import DeclarativeMeta
+E   ModuleNotFoundError: No module named 'sqlalchemy.ext.declarative.api'
+=========================== short test summary info ============================
+ERROR tests/test_population.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.90s
+===RUNNER===pytest
+===DONE===

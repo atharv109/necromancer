@@ -1,0 +1,60 @@
+self = <test_logstore.TestLogStore object at 0x73dcd7449f30>
+    def test_delete_run(self):
+        with tempfile.TemporaryDirectory() as tempdir:
+            rootdir = Path(tempdir)
+            store = LogStore(rootdir)
+>           experiment_id = store.create_experiment(self.experiment)
+                                                    ^^^^^^^^^^^^^^^
+E           AttributeError: 'TestLogStore' object has no attribute 'experiment'
+tests/test_logstore.py:123: AttributeError
+_________________________ TestParams.test_set_and_get __________________________
+self = <test_params.TestParams object at 0x73dcd74965d0>
+    def test_set_and_get(self):
+>       self.params["bar"] = "abc"
+        ^^^^^^^^^^^
+E       AttributeError: 'TestParams' object has no attribute 'params'
+tests/test_params.py:9: AttributeError
+___________________________ TestParams.test_to_json ____________________________
+self = <test_params.TestParams object at 0x73dcd7496710>
+    def test_to_json(self):
+>       params_json = self.params.to_json()
+                      ^^^^^^^^^^^
+E       AttributeError: 'TestParams' object has no attribute 'params'
+tests/test_params.py:15: AttributeError
+____________________________ TestWorker.test_config ____________________________
+self = <test_worker.TestWorker object at 0x73dcd7496c10>
+    def test_config(self):
+>       assert self.worker.message == "hello world"
+               ^^^^^^^^^^^
+E       AttributeError: 'TestWorker' object has no attribute 'worker'
+tests/test_worker.py:17: AttributeError
+_________________________ TestWorker.test_setup_params _________________________
+self = <test_worker.TestWorker object at 0x73dcd7496d50>
+    def test_setup_params(self):
+        params = Params({"message": "good morning"})
+>       self.worker.setup(params=params)
+        ^^^^^^^^^^^
+E       AttributeError: 'TestWorker' object has no attribute 'worker'
+tests/test_worker.py:22: AttributeError
+=========================== short test summary info ============================
+FAILED tests/cli/test_deletecommand.py::TestDeleteCommand::test_runcommand - ...
+FAILED tests/cli/test_initcommand.py::TestInitCommand::test_runcommand - Attr...
+FAILED tests/cli/test_listcommand.py::TestListCommand::test_runcommand - Modu...
+FAILED tests/cli/test_logscommand.py::TestLogsCommand::test_runcommand - Modu...
+FAILED tests/cli/test_paramscommand.py::TestParamsCommand::test_runcommand - ...
+FAILED tests/cli/test_paramscommand.py::TestParamsCommand::test_runcommand_by_run
+FAILED tests/cli/test_prunecommand.py::TestPruneCommand::test_runcommand - At...
+FAILED tests/cli/test_renamecommand.py::TestRenameCommand::test_runcommand - ...
+FAILED tests/cli/test_runcommand.py::TestRunCommand::test_runcommand - Module...
+FAILED tests/cli/test_showcommand.py::TestShowCommand::test_runcommand - Modu...
+FAILED tests/test_logstore.py::TestLogStore::test_create_and_get_experiment
+FAILED tests/test_logstore.py::TestLogStore::test_save_and_load_run - Attribu...
+FAILED tests/test_logstore.py::TestLogStore::test_get_runs - AttributeError: ...
+FAILED tests/test_logstore.py::TestLogStore::test_delete_run - AttributeError...
+FAILED tests/test_params.py::TestParams::test_set_and_get - AttributeError: '...
+FAILED tests/test_params.py::TestParams::test_to_json - AttributeError: 'Test...
+FAILED tests/test_worker.py::TestWorker::test_config - AttributeError: 'TestW...
+FAILED tests/test_worker.py::TestWorker::test_setup_params - AttributeError: ...
+18 failed, 7 passed in 0.26s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,9 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+pyodide_importer/import_hook.py:13
+  /work/src/pyodide-importer-0.0.2/pyodide_importer/import_hook.py:13: UserWarning: Pyodide not found, running in native mode
+    warnings.warn("Pyodide not found, running in native mode")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 0.55s
+===RUNNER===pytest
+===DONE===

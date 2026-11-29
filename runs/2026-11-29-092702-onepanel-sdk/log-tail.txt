@@ -1,0 +1,60 @@
+                                    value = '0', )
+                                ], )
+                        ],
+                    workflow_template = onepanel.core.api.models.workflow_template.WorkflowTemplate(
+                        created_at = '0',
+                        modified_at = '0',
+                        uid = '0',
+                        name = '0',
+                        version = '0',
+                        versions = '0',
+                        manifest = '0',
+                        is_latest = True,
+                        is_archived = True,
+                        labels = [
+                            onepanel.core.api.models.key_value.KeyValue(
+                                key = '0',
+                                value = '0', )
+                            ],
+                        stats = onepanel.core.api.models.workflow_execution_statistic_report.WorkflowExecutionStatisticReport(
+                            total = 56,
+                            last_executed = '0',
+                            running = 56,
+                            completed = 56,
+                            failed = 56,
+                            terminated = 56, ),
+                        cron_stats = onepanel.core.api.models.cron_workflow_statistics_report.CronWorkflowStatisticsReport(
+                            total = 56, ),
+                        description = '0', ),
+                    labels = [
+                        onepanel.core.api.models.key_value.KeyValue(
+                            key = '0',
+                            value = '0', )
+                        ],
+                    metadata = onepanel.core.api.models.workflow_execution_metadata.WorkflowExecutionMetadata(
+                        url = '0', ),
+                    metrics = [
+                        onepanel.core.api.models.metric.Metric(
+                            name = '0',
+                            value = 1.337,
+                            format = '0', )
+                        ], ),
+>               error = onepanel.core.api.models.google/rpc/status.google.rpc.Status(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    code = 56,
+                    message = '0',
+                    details = [
+                        onepanel.core.api.models.google/protobuf/any.google.protobuf.Any(
+                            type_url = '0',
+                            value = 'YQ==', )
+                        ], )
+            )
+E           AttributeError: module 'onepanel.core.api.models' has no attribute 'google'
+test/test_stream_result_of_workflow_execution.py:100: AttributeError
+=========================== short test summary info ============================
+FAILED test/test_google_rpc_status.py::TestGoogleRpcStatus::testGoogleRpcStatus
+FAILED test/test_stream_result_of_log_stream_response.py::TestStreamResultOfLogStreamResponse::testStreamResultOfLogStreamResponse
+FAILED test/test_stream_result_of_workflow_execution.py::TestStreamResultOfWorkflowExecution::testStreamResultOfWorkflowExecution
+3 failed, 157 passed in 0.60s
+===RUNNER===pytest
+===DONE===

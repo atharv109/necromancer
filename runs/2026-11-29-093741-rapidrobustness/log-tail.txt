@@ -1,0 +1,60 @@
+            worse.
+        Returns
+        -------
+        np.ndarray, shape=(m, n')
+            The selected n' performance values
+            n' is given by the percentiles parameter
+        """
+        _f = np.transpose(
+>           np.quantile(f, percentiles, axis=1, interpolation='nearest'))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: quantile() got an unexpected keyword argument 'interpolation'
+rapid/robustness/metrics/transforms/t2.py:130: TypeError
+___________________________ test_percentile_kurtosis ___________________________
+    def test_percentile_kurtosis():
+        """Tests the percentile kurtosis fn"""
+        f = np.asarray([
+            [0.99, 1.0, 0.5, 0.52],
+            [0.69, 0.6, 0.61, 1.0]])
+>       R = common_metrics.percentile_kurtosis(f, maximise=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rapid/robustness/metrics/test/test_metrics.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rapid/robustness/metrics/common_metrics.py:400: in percentile_kurtosis
+    _f = t2.select_percentiles(_f, percentiles)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+f = array([[0.99, 1.  , 0.5 , 0.52],
+       [0.69, 0.6 , 0.61, 1.  ]])
+percentiles = array([0.1 , 0.25, 0.75, 0.9 ])
+    def select_percentiles(f, percentiles):
+        """Select particular percentiles of f for each decision alternative.
+        Parameters
+        ----------
+        f : np.ndarray, shape=(m, n)
+            Transformed performance values to be maximised.
+            m decision alternatives and n scenarios
+        percentiles : np.ndarray, shape=(n', ), dtype=float
+            Which percentile of to select for each decision alternative.
+            E.g. [0.2, 0.75] would get the 20th and 75th percentiles for
+            each decision alternative. That is to say, the f values for
+            each decision alternative where 20% and 75% of values are
+            worse.
+        Returns
+        -------
+        np.ndarray, shape=(m, n')
+            The selected n' performance values
+            n' is given by the percentiles parameter
+        """
+        _f = np.transpose(
+>           np.quantile(f, percentiles, axis=1, interpolation='nearest'))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: quantile() got an unexpected keyword argument 'interpolation'
+rapid/robustness/metrics/transforms/t2.py:130: TypeError
+=========================== short test summary info ============================
+FAILED rapid/robustness/metrics/test/test_metrics.py::test_percentile_regret
+FAILED rapid/robustness/metrics/test/test_metrics.py::test_percentile_skew - ...
+FAILED rapid/robustness/metrics/test/test_metrics.py::test_percentile_kurtosis
+3 failed, 27 passed in 1.45s
+===RUNNER===pytest
+===DONE===

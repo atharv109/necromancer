@@ -1,0 +1,14 @@
+....................................                                     [100%]
+=============================== warnings summary ===============================
+pymsascoring/substitutionmatrix.py:21
+pymsascoring/substitutionmatrix.py:21
+  /work/src/pyMSAScoring-0.1.2/pymsascoring/substitutionmatrix.py:21: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if char1 is '-' and char2 is '-':
+pymsascoring/substitutionmatrix.py:23
+pymsascoring/substitutionmatrix.py:23
+  /work/src/pyMSAScoring-0.1.2/pymsascoring/substitutionmatrix.py:23: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    elif char1 is '-' or char2 is '-':
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 4 warnings in 0.04s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+ImportError while importing test module '/work/src/nunja-0.1.0/src/nunja/tests/test_mold_table.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+src/nunja/tests/test_mold_table.py:4: in <module>
+    from nunja.engine import Engine
+/tmp/.local/lib/python3.13/site-packages/nunja/engine.py:8: in <module>
+    from calmjs.registry import get
+/tmp/.local/lib/python3.13/site-packages/calmjs/registry.py:25: in <module>
+    from pkg_resources import working_set
+E   ModuleNotFoundError: No module named 'pkg_resources'
+______________ ERROR collecting src/nunja/tests/test_registry.py _______________
+ImportError while importing test module '/work/src/nunja-0.1.0/src/nunja/tests/test_registry.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+src/nunja/tests/test_registry.py:8: in <module>
+    from pkg_resources import Distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_______________ ERROR collecting src/nunja/tests/test_render.py ________________
+ImportError while importing test module '/work/src/nunja-0.1.0/src/nunja/tests/test_render.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+src/nunja/tests/test_render.py:5: in <module>
+    from nunja.engine import Engine
+/tmp/.local/lib/python3.13/site-packages/nunja/engine.py:8: in <module>
+    from calmjs.registry import get
+/tmp/.local/lib/python3.13/site-packages/calmjs/registry.py:25: in <module>
+    from pkg_resources import working_set
+E   ModuleNotFoundError: No module named 'pkg_resources'
+________________ ERROR collecting src/nunja/tests/test_spec.py _________________
+ImportError while importing test module '/work/src/nunja-0.1.0/src/nunja/tests/test_spec.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+src/nunja/tests/test_spec.py:8: in <module>
+    from pkg_resources import resource_filename
+E   ModuleNotFoundError: No module named 'pkg_resources'
+____________ ERROR collecting src/nunja/tests/test_testing_mocks.py ____________
+ImportError while importing test module '/work/src/nunja-0.1.0/src/nunja/tests/test_testing_mocks.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+src/nunja/tests/test_testing_mocks.py:6: in <module>
+    from nunja.testing import mocks
+/tmp/.local/lib/python3.13/site-packages/nunja/testing/mocks.py:8: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR src/nunja/tests/test_core.py
+ERROR src/nunja/tests/test_engine.py
+ERROR src/nunja/tests/test_indexer.py
+ERROR src/nunja/tests/test_loader.py
+ERROR src/nunja/tests/test_mold_navtable.py
+ERROR src/nunja/tests/test_mold_table.py
+ERROR src/nunja/tests/test_registry.py
+ERROR src/nunja/tests/test_render.py
+ERROR src/nunja/tests/test_spec.py
+ERROR src/nunja/tests/test_testing_mocks.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 10 errors during collection !!!!!!!!!!!!!!!!!!!
+10 errors in 0.24s
+===PYTEST_FLAGS===--import-mode=importlib
+===RUNNER===pytest
+===DONE===

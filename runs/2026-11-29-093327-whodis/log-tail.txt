@@ -1,0 +1,14 @@
+....E                                                                    [100%]
+==================================== ERRORS ====================================
+_______ ERROR at setup of test_parse_properly_filters_nested_directories _______
+file /work/src/whodis-1.0.2/tests/test_whodis.py, line 100
+  def test_parse_properly_filters_nested_directories(fs):
+E       fixture 'fs' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/whodis-1.0.2/tests/test_whodis.py:100
+=========================== short test summary info ============================
+ERROR tests/test_whodis.py::test_parse_properly_filters_nested_directories
+4 passed, 1 error in 0.13s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/vigil-cli-0.3/tests/conftest.py'.
+tests/conftest.py:13: in <module>
+    from vigil.config import Config
+vigil/config.py:12: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,37 @@
+===INSTALLFAIL===
+      The above exception was the direct cause of the following exception:
+      Traceback (most recent call last):
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+          ~~~~^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File "/tmp/pip-build-env-50n_ico_/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-50n_ico_/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-50n_ico_/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-50n_ico_/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 4, in <module>
+        File "/tmp/pip-build-env-50n_ico_/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 772, in fetch_build_eggs
+          return _fetch_build_eggs(self, requires)
+        File "/tmp/pip-build-env-50n_ico_/overlay/lib/python3.13/site-packages/setuptools/installer.py", line 54, in _fetch_build_eggs
+          resolved_dists = [_fetch_build_egg_no_warn(dist, req) for req in needed_reqs]
+                            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+        File "/tmp/pip-build-env-50n_ico_/overlay/lib/python3.13/site-packages/setuptools/installer.py", line 123, in _fetch_build_egg_no_warn
+          raise DistutilsError(str(e)) from e
+      distutils.errors.DistutilsError: Command '['/usr/local/bin/python3.13', '-m', 'pip', '--disable-pip-version-check', 'wheel', '--no-deps', '-w', '/tmp/tmpdwexx1et', '--quiet', 'Cython']' returned non-zero exit status 1.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/canrevan-4.0.0' when getting requirements to build wheel

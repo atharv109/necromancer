@@ -1,0 +1,60 @@
+       ...,
+       [ 1.,  2., -2.,  1.],
+       [ 1.,  2., -2.,  1.],
+       [ 1.,  2., -2.,  1.]], shape=(1000, 4))
+post_intervention_deterministic_scm_adjacency_matrix = array([[0, 1, 0, 1],
+       [0, 0, 1, 0],
+       [0, 0, 0, 0],
+       [0, 1, 0, 0]])
+    def test_perform_intervention(
+            deterministic_scm, new_structural_equation, nb_samples,
+            post_intervention_deterministic_scm_data_generation_function,
+            post_intervention_deterministic_scm_adjacency_matrix):
+        new_scm = deterministic_scm.perform_intervention(new_structural_equation)
+        # Check the data generated is what is expected
+>       actual_data = new_scm.generate_data(nb_samples).values
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StructuralCausalModels/test/test_structural_causal_model.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <StructuralCausalModels.structural_causal_model.StructuralCausalModel object at 0x7387e5884b90>
+nb_samples = 1000
+    def generate_data(self, nb_samples):
+        """Generates samples from an SCM.
+        Parameters
+        ----------
+        nb_samples : int
+            The number of samples to generate.
+        Returns
+        -------
+        pandas.DataFrame
+            A dataframe containing the samples.
+            The column names correspond to the variables in the SCM. Thus column
+            0 contains the samples for :math:`X_0`, column 1 the samples for
+            :math:`X_1` etc.
+        """
+        index = range(nb_samples)
+        columns = [i for i in range(self.nb_var)]
+        data = pd.DataFrame(
+            np.empty((nb_samples, self.nb_var,)),
+            index=index,
+            columns=columns
+        )
+>       data.values[:] = np.nan
+        ^^^^^^^^^^^^^^
+E       ValueError: assignment destination is read-only
+StructuralCausalModels/structural_causal_model.py:92: ValueError
+=============================== warnings summary ===============================
+StructuralCausalModels/graph_via_edges.py:43
+  /work/src/StructuralCausalModels-3.2.0/StructuralCausalModels/graph_via_edges.py:43: SyntaxWarning: invalid escape sequence '\l'
+    :math:`X_i \longrightarrow X_j` or a backward edge
+StructuralCausalModels/structural_equation.py:8
+  /work/src/StructuralCausalModels-3.2.0/StructuralCausalModels/structural_equation.py:8: SyntaxWarning: invalid escape sequence '\i'
+    X_{i} := g((X_j)_{j ~\in ~J}, U_i),
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED StructuralCausalModels/test/test_linear_structural_causal_model.py::test_create_from_coefficient_matrix
+FAILED StructuralCausalModels/test/test_structural_causal_model.py::test_correct_functionals
+FAILED StructuralCausalModels/test/test_structural_causal_model.py::test_perform_intervention
+3 failed, 69 passed, 2 warnings in 1.35s
+===RUNNER===pytest
+===DONE===

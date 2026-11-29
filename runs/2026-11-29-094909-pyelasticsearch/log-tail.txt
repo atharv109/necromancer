@@ -1,0 +1,60 @@
+    @es_kwargs('routing', 'parent', 'timestamp', 'ttl', 'percolate',
+pyelasticsearch/client.py:78: in decorator
+    _add_es_kwarg_docs(args_to_convert, func)
+pyelasticsearch/client.py:54: in _add_es_kwarg_docs
+    re.MULTILINE | re.DOTALL).end()
+                              ^^^
+E   AttributeError: 'NoneType' object has no attribute 'end'
+____________ ERROR collecting pyelasticsearch/tests/utils_tests.py _____________
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+pyelasticsearch/__init__.py:3: in <module>
+    from pyelasticsearch.client import ElasticSearch
+pyelasticsearch/client.py:111: in <module>
+    class ElasticSearch(object):
+pyelasticsearch/client.py:310: in ElasticSearch
+    @es_kwargs('routing', 'parent', 'timestamp', 'ttl', 'percolate',
+pyelasticsearch/client.py:78: in decorator
+    _add_es_kwarg_docs(args_to_convert, func)
+pyelasticsearch/client.py:54: in _add_es_kwarg_docs
+    re.MULTILINE | re.DOTALL).end()
+                              ^^^
+E   AttributeError: 'NoneType' object has no attribute 'end'
+=========================== short test summary info ============================
+ERROR pyelasticsearch/tests/client_tests.py - AttributeError: 'NoneType' obje...
+ERROR pyelasticsearch/tests/es_kwargs_tests.py - AttributeError: 'NoneType' o...
+ERROR pyelasticsearch/tests/json_tests.py - AttributeError: 'NoneType' object...
+ERROR pyelasticsearch/tests/utils_tests.py - AttributeError: 'NoneType' objec...
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.22s
+===RUNNER===pytest
+===DONE===

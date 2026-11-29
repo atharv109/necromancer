@@ -1,0 +1,60 @@
+        form = self._makeForm(schema)
+        html = form.render()
+>       soup = self._soupify(html)
+               ^^^^^^^^^^^^^^^^^^^
+deform/tests/test_functional.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <deform.tests.test_functional.TestFunctional testMethod=test_render_empty>
+html = '<form\n  id="myform"\n  method="POST"\n  enctype="multipart/form-data"\n  accept-charset="utf-8" class="deform"\n  >\...\n  </div>\n  \n\n  \n\n  \n\n\n\n    <div class="form-group">\n      \n    </div>\n\n  </fieldset>\n\n  \n\n</form>\n'
+    def _soupify(self, html):
+>       from bs4 import BeautifulSoup
+E       ModuleNotFoundError: No module named 'bs4'
+deform/tests/test_functional.py:36: ModuleNotFoundError
+_____________________ TestFunctional.test_render_not_empty _____________________
+self = <deform.tests.test_functional.TestFunctional testMethod=test_render_not_empty>
+    def test_render_not_empty(self):
+        schema = self._makeSchema()
+        form = self._makeForm(schema)
+        appstruct =  {
+            'cool':False,
+            'series':{
+                'dates':[datetime.date(2010, 3, 21)],
+                }
+            }
+        html = form.render(appstruct)
+>       soup = self._soupify(html)
+               ^^^^^^^^^^^^^^^^^^^
+deform/tests/test_functional.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <deform.tests.test_functional.TestFunctional testMethod=test_render_not_empty>
+html = '<form\n  id="myform"\n  method="POST"\n  enctype="multipart/form-data"\n  accept-charset="utf-8" class="deform"\n  >\...\n  </div>\n  \n\n  \n\n  \n\n\n\n    <div class="form-group">\n      \n    </div>\n\n  </fieldset>\n\n  \n\n</form>\n'
+    def _soupify(self, html):
+>       from bs4 import BeautifulSoup
+E       ModuleNotFoundError: No module named 'bs4'
+deform/tests/test_functional.py:36: ModuleNotFoundError
+_____________________ TestSchemas.test_int_on_radio_widget _____________________
+self = <deform.tests.test_functional.TestSchemas testMethod=test_int_on_radio_widget>
+    def test_int_on_radio_widget(self):
+        schema = IntSchema()
+        form = deform.Form(schema, buttons=('submit',))
+        result_without_checked = form.render()
+        self.assertFalse('checked' in result_without_checked)
+        result_with_checked = form.render({'int_field': 1})
+        value_index = result_with_checked.index('value="1"')
+>       checked_index = result_with_checked.index('checked="True"', value_index)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: substring not found
+deform/tests/test_functional.py:247: ValueError
+=============================== warnings summary ===============================
+deform/template.py:2
+  /work/src/deform2000-2.0.1/deform/template.py:2: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import resource_filename
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED deform/tests/test_form.py::TestIssues::test_issue_71 - ModuleNotFoundE...
+FAILED deform/tests/test_functional.py::TestFunctional::test_render_empty - M...
+FAILED deform/tests/test_functional.py::TestFunctional::test_render_not_empty
+FAILED deform/tests/test_functional.py::TestSchemas::test_int_on_radio_widget
+4 failed, 376 passed, 1 warning in 1.12s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,36 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ TestKeyringOTP.test_run ____________________________
+self = <kotp.tests.test_kotp.TestKeyringOTP testMethod=test_run>
+    def test_run(self):
+>       kotp.KeyringOTP("SECRETS", console_output=True, run_duration=0.1).run()
+kotp/tests/test_kotp.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+kotp/kotp.py:16: in run
+    totp = pyotp.TOTP(self.secret)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pyotp/totp.py:51: in __init__
+    super().__init__(s=s, digits=digits, digest=digest, name=name, issuer=issuer)
+/tmp/.local/lib/python3.13/site-packages/pyotp/otp.py:38: in __init__
+    self.byte_secret()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <pyotp.totp.TOTP object at 0x741189fa78c0>
+    def byte_secret(self) -> bytes:
+        """Decode the secret and enforce ``min_secret_length_bits`` (112 bits by default).
+        See NIST SP 800-63B-4, sections 3.1.4.1 and 3.1.4.2:
+        https://pages.nist.gov/800-63-4/sp800-63b.html
+        """
+        secret = self.secret
+        missing_padding = len(secret) % 8
+        if missing_padding != 0:
+            secret += "=" * (8 - missing_padding)
+        decoded = base64.b32decode(secret, casefold=True)
+        if len(decoded) * 8 < self.min_secret_length_bits:
+>           raise ValueError(f"Secrets must be at least {self.min_secret_length_bits} bits after decoding")
+E           ValueError: Secrets must be at least 112 bits after decoding
+/tmp/.local/lib/python3.13/site-packages/pyotp/otp.py:73: ValueError
+=========================== short test summary info ============================
+FAILED kotp/tests/test_kotp.py::TestKeyringOTP::test_run - ValueError: Secret...
+1 failed in 0.03s
+===RUNNER===pytest
+===DONE===

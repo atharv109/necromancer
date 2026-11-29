@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+___________ ERROR collecting napari_dzi_zarr/_tests/test_dzi_zarr.py ___________
+ImportError while importing test module '/work/src/napari-dzi-zarr-0.1.2/napari_dzi_zarr/_tests/test_dzi_zarr.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+napari_dzi_zarr/__init__.py:7: in <module>
+    from .dzi_zarr import init_zarr_store, napari_get_reader
+napari_dzi_zarr/dzi_zarr.py:7: in <module>
+    from .store import DZIStore
+napari_dzi_zarr/store.py:7: in <module>
+    from zarr.storage import init_array, init_group
+E   ImportError: cannot import name 'init_array' from 'zarr.storage' (/tmp/.local/lib/python3.13/site-packages/zarr/storage/__init__.py)
+=========================== short test summary info ============================
+ERROR napari_dzi_zarr/_tests/test_dzi_zarr.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.46s
+===RUNNER===pytest
+===DONE===

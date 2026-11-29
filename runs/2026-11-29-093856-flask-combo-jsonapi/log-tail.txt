@@ -1,0 +1,17 @@
+ImportError while loading conftest '/work/src/repo/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from flask import Flask
+/tmp/.local/lib/python3.13/site-packages/flask/__init__.py:14: in <module>
+    from jinja2 import escape
+/tmp/.local/lib/python3.13/site-packages/jinja2/__init__.py:12: in <module>
+    from .environment import Environment
+/tmp/.local/lib/python3.13/site-packages/jinja2/environment.py:25: in <module>
+    from .defaults import BLOCK_END_STRING
+/tmp/.local/lib/python3.13/site-packages/jinja2/defaults.py:3: in <module>
+    from .filters import FILTERS as DEFAULT_FILTERS  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/jinja2/filters.py:13: in <module>
+    from markupsafe import soft_unicode
+E   ImportError: cannot import name 'soft_unicode' from 'markupsafe' (/tmp/.local/lib/python3.13/site-packages/markupsafe/__init__.py)
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,25 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_rtd_phylogeny.py _________________
+ImportError while importing test module '/work/src/rtd_phylogeny-0.0.51/tests/test_rtd_phylogeny.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rtd_phylogeny.py:1: in <module>
+    import rtd_phylogeny as rtd
+/tmp/.local/lib/python3.13/site-packages/rtd_phylogeny.py:11: in <module>
+    from ete3 import Tree
+/tmp/.local/lib/python3.13/site-packages/ete3/__init__.py:51: in <module>
+    from .ncbi_taxonomy import *
+/tmp/.local/lib/python3.13/site-packages/ete3/ncbi_taxonomy/__init__.py:40: in <module>
+    from .ncbiquery import *
+/tmp/.local/lib/python3.13/site-packages/ete3/ncbi_taxonomy/ncbiquery.py:61: in <module>
+    import six
+E   ModuleNotFoundError: No module named 'six'
+=========================== short test summary info ============================
+ERROR tests/test_rtd_phylogeny.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.49s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,37 @@
+===INSTALLFAIL===
+  Downloading cffi-1.17.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting lark-parser==0.12.0 (from tartiflette<2.0.0,>=1.0.0->tartiflette-plugin-scalars==0.3.1)
+  Downloading lark_parser-0.12.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting pycparser (from cffi<2.0.0,>=1.0.0->tartiflette<2.0.0,>=1.0.0->tartiflette-plugin-scalars==0.3.1)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading geojson-2.5.0-py2.py3-none-any.whl (14 kB)
+Downloading python_dateutil-2.8.2-py2.py3-none-any.whl (247 kB)
+Downloading lark_parser-0.12.0-py2.py3-none-any.whl (103 kB)
+Downloading cffi-1.17.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (479 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Building wheels for collected packages: tartiflette-plugin-scalars, tartiflette
+  Building wheel for tartiflette-plugin-scalars (pyproject.toml): started
+  Building wheel for tartiflette-plugin-scalars (pyproject.toml): finished with status 'done'
+  Created wheel for tartiflette-plugin-scalars: filename=tartiflette_plugin_scalars-0.3.1-py3-none-any.whl size=35805 sha256=1aa3eb89f1e117c74d976ff44293975e2178d7a842a37affa6ff0b30c41e65a4
+  Stored in directory: /tmp/pip-ephem-wheel-cache-thibivzk/wheels/5a/f7/90/bf46326b2145fb0d7c7662dcf45a83a360b53853bf599c82e3
+  Building wheel for tartiflette (pyproject.toml): started
+  Building wheel for tartiflette (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  × Building wheel for tartiflette (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [4 lines of output]
+      running bdist_wheel
+      running build
+      running build_py
+      error: [Errno 2] No such file or directory: 'cmake'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for tartiflette
+Successfully built tartiflette-plugin-scalars
+Failed to build tartiflette
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> tartiflette

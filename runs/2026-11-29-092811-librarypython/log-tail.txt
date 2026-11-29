@@ -1,0 +1,17 @@
+.........E...                                                            [100%]
+==================================== ERRORS ====================================
+_____________________ ERROR at setup of test_buscar_avatar _____________________
+file /work/src/librarypython-0.2/librarypython/tests/test_spam/test_librarypythoncodigos.py, line 21
+  def test_buscar_avatar(avatar_url):
+file /work/src/librarypython-0.2/librarypython/tests/test_spam/test_librarypythoncodigos.py, line 8
+  @pytest.fixture
+  def avatar_url(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: avatar_url, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, conexao, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sessao, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/librarypython-0.2/librarypython/tests/test_spam/test_librarypythoncodigos.py:8
+=========================== short test summary info ============================
+ERROR librarypython/tests/test_spam/test_librarypythoncodigos.py::test_buscar_avatar
+12 passed, 1 error in 10.42s
+===RUNNER===pytest
+===DONE===

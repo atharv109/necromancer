@@ -1,0 +1,9 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+tests/saga_test.py::TestSaga::test_run_step_succeeds
+  /work/src/pysagas-0.0.3/tests/conftest.py:12: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 0.03s
+===RUNNER===pytest
+===DONE===

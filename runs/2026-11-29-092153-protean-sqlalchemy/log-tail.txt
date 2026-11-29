@@ -1,0 +1,23 @@
+............................                                             [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/dateutil/tz/tz.py:32
+  /tmp/.local/lib/python3.13/site-packages/dateutil/tz/tz.py:32: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+../../../tmp/.local/lib/python3.13/site-packages/sqlalchemy/sql/sqltypes.py:1843
+  /tmp/.local/lib/python3.13/site-packages/sqlalchemy/sql/sqltypes.py:1843: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    epoch = dt.datetime.utcfromtimestamp(0)
+tests/test_filters_lookups.py::TestFiltersLookups::test_iexact_lookup
+tests/test_filters_lookups.py::TestFiltersLookups::test_iexact_lookup
+tests/test_provider.py::TestSAProvider::test_init
+tests/test_provider.py::TestSAProvider::test_connection
+tests/test_provider.py::TestSAProvider::test_raw
+  /tmp/.local/lib/python3.13/site-packages/sqlalchemy/dialects/sqlite/pysqlite.py:324: DeprecationWarning: version_info is deprecated and will be removed in Python 3.14
+    sqlite_ver = self.dbapi.version_info
+tests/test_filters_lookups.py: 48 warnings
+tests/test_repo_ext.py: 1 warning
+  /tmp/.local/lib/python3.13/site-packages/protean/core/field/base.py:182: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    value = default() if callable(default) else default
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+28 passed, 56 warnings in 1.66s
+===RUNNER===pytest
+===DONE===

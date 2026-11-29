@@ -1,0 +1,43 @@
+.............EF                                                          [100%]
+==================================== ERRORS ====================================
+__________________ ERROR at setup of test_populated_pdf_paths __________________
+tmpdir = local('/tmp/pytest-of-unknown/pytest-0/test_populated_pdf_paths0')
+    @pytest.fixture
+    def init_populated_scihub(tmpdir):
+        # create new folder and move data from tests/data/demo_pdfs
+        test_output_path = Path(tmpdir.mkdir("output"))
+        demo_path = Path("data/demo_pdfs")
+        demo_files = [
+>           demo_file for demo_file in Path(demo_path).iterdir() if demo_file.is_file()
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+        ]
+tests/test_pyscihub.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = PosixPath('data/demo_pdfs')
+    def iterdir(self):
+        """Yield path objects of the directory contents.
+        The children are yielded in arbitrary order, and the
+        special entries '.' and '..' are not included.
+        """
+        root_dir = str(self)
+>       with os.scandir(root_dir) as scandir_it:
+             ^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'data/demo_pdfs'
+/usr/local/lib/python3.13/pathlib/_local.py:575: FileNotFoundError
+=================================== FAILURES ===================================
+_________________________ test_command_line_interface __________________________
+    def test_command_line_interface():
+        """Test the CLI."""
+        runner = CliRunner()
+        # check if main program shows all commands
+        result = runner.invoke(cli.cli)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_pyscihub.py:173: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pyscihub.py::test_command_line_interface - assert 2 == 0
+ERROR tests/test_pyscihub.py::test_populated_pdf_paths - FileNotFoundError: [...
+1 failed, 13 passed, 1 error in 0.27s
+===RUNNER===pytest
+===DONE===

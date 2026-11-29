@@ -1,0 +1,37 @@
+.F....                                                                   [100%]
+=================================== FAILURES ===================================
+_____________________ ImageDerivativeTest.test_transforms ______________________
+self = <tests.test_image_process.ImageDerivativeTest testMethod=test_transforms>
+    def test_transforms(self):
+        settings = get_settings(IMAGE_PROCESS=self.transforms)
+        def test_transform(d, i, tmpdir):
+            path, name = os.path.split(i)
+            destination = os.path.join(tmpdir, d, name)
+            image = (i, destination, settings["IMAGE_PROCESS"][d])
+            process_image(image, settings)
+            transformed = Image.open(destination)
+            expected_path = os.path.join(path, "results", d, name)
+            expected = Image.open(expected_path)
+            img_diff = ImageChops.difference(transformed, expected).getbbox()
+            self.assertEqual(img_diff, None)
+        with temporary_folder() as tmpdir:
+            [
+>               test_transform(d, i, tmpdir)
+                for d in self.transforms
+                for i in TEST_IMAGES
+            ]
+tests/test_image_process.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_image_process.py:139: in test_transform
+    self.assertEqual(img_diff, None)
+E   AssertionError: (0, 0, 80, 180) != None
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/minchin/pelican/plugins/image_process.py:38
+  /tmp/.local/lib/python3.13/site-packages/minchin/pelican/plugins/image_process.py:38: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_image_process.py::ImageDerivativeTest::test_transforms - As...
+1 failed, 5 passed, 1 warning in 0.28s
+===RUNNER===pytest
+===DONE===

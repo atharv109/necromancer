@@ -1,0 +1,16 @@
+.......F                                                                 [100%]
+=================================== FAILURES ===================================
+____________________________ test_hasher_signatures ____________________________
+    @pytest.mark.skipif("sys.version_info < (2,7)")
+    def test_hasher_signatures():
+        # use inspect.getcallargs to make signatures that dont vary
+        # alternate way of constructing hash key - seems more generally applicable
+        from inspect import getcallargs
+>       from collections import Mapping, Iterable
+E       ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+test/test.py:201: ImportError
+=========================== short test summary info ============================
+FAILED test/test.py::test_hasher_signatures - ImportError: cannot import name...
+1 failed, 7 passed in 0.06s
+===RUNNER===pytest
+===DONE===

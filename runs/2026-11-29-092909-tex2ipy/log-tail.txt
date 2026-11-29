@@ -1,0 +1,60 @@
+        src = cells[0]['source']
+>       assert src[0] == '### Test block\n'
+E       AssertionError: assert '### {Test block}\n' == '### Test block\n'
+E         
+E         - ### Test block
+E         + ### {Test block}
+E         ?     +          +
+tex2ipy/tests/test_tex2cells.py:706: AssertionError
+___________________ test_title_can_have_text_embellishments ____________________
+    def test_title_can_have_text_embellishments():
+        # Given
+        doc = dedent(r"""
+        \begin{document}
+        \begin{frame}
+        \frametitle{\emph{emph} \textbf{bold} $\alpha$  \lstinline{print}}
+        \end{frame}
+        \end{document}
+        """)
+        # When
+        t2c = Tex2Cells(doc)
+        cells = t2c.parse()
+        # Then
+        assert len(cells) == 1
+        assert cells[0]['cell_type'] == 'markdown'
+        src = cells[0]['source']
+        print(src)
+>       assert src[0] == '## *emph*  **bold**  $\\alpha$  `print` \n'
+E       AssertionError: assert '## *emph* **...ha `print` \n' == '## *emph*  *...$  `print` \n'
+E         
+E         - ## *emph*  **bold**  $\alpha$  `print` 
+E         ?          -          ^       --
+E         + ## *emph* **bold** \$ \alpha `print` 
+E         ?                    ^ +
+tex2ipy/tests/test_tex2cells.py:729: AssertionError
+----------------------------- Captured stdout call -----------------------------
+No handler for  $
+No handler for  alpha
+['## *emph* **bold** \\$ \\alpha `print` \n', '']
+=============================== warnings summary ===============================
+tex2ipy/tests/test_tex2cells.py:84
+  /work/src/tex2ipy-0.3/tex2ipy/tests/test_tex2cells.py:84: SyntaxWarning: invalid escape sequence '\e'
+    expect = '\nhello \nworld \n\n\emph{\\%s} is correct\n'
+tex2ipy/tests/test_tex2ipy.py::test_tex2ipy_should_make_notebook
+tex2ipy/tests/test_tex2ipy.py::test_main_with_no_options
+tex2ipy/tests/test_tex2ipy.py::test_main_with_options
+  /tmp/.local/lib/python3.13/site-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+    _validate(nbdict, ref, version, version_minor, relax_add_props)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tex2ipy/tests/test_tex2cells.py::test_multiple_lstlistings - Assertion...
+FAILED tex2ipy/tests/test_tex2cells.py::test_lstlistings_inside_itemize - Ass...
+FAILED tex2ipy/tests/test_tex2cells.py::test_itemize_enumerate_works - Assert...
+FAILED tex2ipy/tests/test_tex2cells.py::test_inline_equations - AssertionErro...
+FAILED tex2ipy/tests/test_tex2cells.py::test_equations - AssertionError: asse...
+FAILED tex2ipy/tests/test_tex2cells.py::test_pause_should_add_new_fragment - ...
+FAILED tex2ipy/tests/test_tex2cells.py::test_block_is_handled - AssertionErro...
+FAILED tex2ipy/tests/test_tex2cells.py::test_title_can_have_text_embellishments
+8 failed, 20 passed, 4 warnings in 0.52s
+===RUNNER===pytest
+===DONE===

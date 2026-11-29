@@ -1,0 +1,28 @@
+........................................................................ [ 91%]
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+tests/test_object_validator.py::TestObjectValidator::test_it_validates_keys
+  /work/src/valeera-0.6.9/tests/test_object_validator.py:39: DeprecationWarning: schema.number is deprecated, use schema.one_of(schema.integer, schema.float) instead
+    'number':       schema.number(42),
+tests/test_object_validator.py::TestObjectValidator::test_it_validates_keys
+tests/test_object_validator.py::TestObjectValidator::test_it_validates_keys
+  /work/src/valeera-0.6.9/tests/test_object_validator.py:40: DeprecationWarning: schema.number is deprecated, use schema.one_of(schema.integer, schema.float) instead
+    'array':        schema.array([schema.number(0), schema.number(1)]),
+tests/test_one_of_validator.py::TestOneOfValidator::test_it_validates_options_with_nullable_type
+  /work/src/valeera-0.6.9/tests/test_one_of_validator.py:33: DeprecationWarning: .nullable is deprecated, use "schema.one_of(schema.object({
+      'id': schema.integer
+  }), schema.object({
+      'id': schema.string.numeric
+  }), schema.null) | schema.null" instead
+    self.assertValidationPasses(None, schema.one_of(option1, option2, schema.null).nullable)
+tests/test_timestamp_validator.py::TestTimestampValidator::test_it_validates_ambiguous_cases
+tests/test_timestamp_validator.py::TestTimestampValidator::test_it_validates_format
+  /tmp/.local/lib/python3.13/site-packages/delorean/interface.py:105: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    dt = datetime.utcfromtimestamp(s)
+tests/test_timestamp_validator.py: 32 warnings
+  /tmp/.local/lib/python3.13/site-packages/delorean/dates.py:371: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    epoch = utc.localize(datetime.utcfromtimestamp(0))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+79 passed, 38 warnings in 0.19s
+===RUNNER===pytest
+===DONE===

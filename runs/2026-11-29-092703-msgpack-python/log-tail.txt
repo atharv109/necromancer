@@ -1,0 +1,60 @@
+            obj = array.array('d')
+            obj.fromstring(data)
+            return obj
+        obj = [42, b'hello', array.array('d', [1.1, 2.2, 3.3])]
+>       s = msgpack.packb(obj, default=default)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_extension.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+msgpack/__init__.py:47: in packb
+    return Packer(**kwargs).pack(o)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+msgpack/fallback.py:848: in pack
+    self._pack(obj)
+msgpack/fallback.py:835: in _pack
+    self._pack(obj[i], nest_limit - 1)
+msgpack/fallback.py:841: in _pack
+    obj = self._default(obj)
+          ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+obj = array('d', [1.1, 2.2, 3.3])
+    def default(obj):
+        print('default called', obj)
+        if isinstance(obj, array.array):
+            typecode = 123 # application specific typecode
+>           data = obj.tostring()
+                   ^^^^^^^^^^^^
+E           AttributeError: 'array.array' object has no attribute 'tostring'
+test/test_extension.py:43: AttributeError
+----------------------------- Captured stdout call -----------------------------
+default called array('d', [1.1, 2.2, 3.3])
+=============================== warnings summary ===============================
+test/test_pack.py::testPackUTF32
+test/test_pack.py::testPackUTF32
+test/test_pack.py::testPackUTF32
+test/test_pack.py::testPackUTF32
+test/test_pack.py::testStrictUnicodePack
+test/test_pack.py::testIgnoreErrorsPack
+  /work/src/msgpack-python-0.5.6/msgpack/fallback.py:717: PendingDeprecationWarning: encoding is deprecated, Use raw=False instead.
+    warnings.warn(
+test/test_pack.py::testPackUTF32
+test/test_pack.py::testPackUTF32
+test/test_pack.py::testPackUTF32
+test/test_pack.py::testPackUTF32
+test/test_pack.py::testIgnoreUnicodeErrors
+  /work/src/msgpack-python-0.5.6/msgpack/fallback.py:220: PendingDeprecationWarning: encoding is deprecated, Use raw=False instead.
+    warnings.warn(
+test/test_unpack_raw.py::test_write_bytes
+test/test_unpack_raw.py::test_write_bytes_multi_buffer
+  /work/src/msgpack-python-0.5.6/msgpack/fallback.py:645: DeprecationWarning: `write_bytes` option is deprecated.  Use `.tell()` instead.
+    warnings.warn("`write_bytes` option is deprecated.  Use `.tell()` instead.", DeprecationWarning)
+test/test_unpack_raw.py::test_write_bytes
+  /work/src/msgpack-python-0.5.6/msgpack/fallback.py:638: DeprecationWarning: `write_bytes` option is deprecated.  Use `.tell()` instead.
+    warnings.warn("`write_bytes` option is deprecated.  Use `.tell()` instead.", DeprecationWarning)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_buffer.py::test_unpack_buffer - AttributeError: 'array.array...
+FAILED test/test_extension.py::test_extension_type - AttributeError: 'array.a...
+2 failed, 103 passed, 14 warnings in 0.33s
+===RUNNER===pytest
+===DONE===

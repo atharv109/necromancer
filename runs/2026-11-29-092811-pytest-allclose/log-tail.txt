@@ -1,0 +1,60 @@
+/work/src/pytest-allclose-1.0.0/pytest_allclose/plugin.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+request = <SubRequest 'allclose' for <Function test_dummy>>
+    def _get_allclose_overrides(request):
+        nodename = request.node.nodeid
+        tol_cfg = request.config.inicfg.get("allclose_tolerances", "")
+        # multiple overrides will match subsequent ``allclose`` calls
+        overrides = []
+        # we only match one pattern, the first one encountered
+        matched = None
+        for line in (x for x in tol_cfg.split("\n") if len(x) > 0):
+            # each line contains a pattern and list of kwargs (e.g. `atol=0.1`)
+            split_line = line.split()
+            pattern = "*" + split_line[0]
+            # escape special characters in pattern
+            replace = {"[": "[[]", "]": "[]]", "?": "[?]"}
+            pattern = "".join(replace.get(s, s) for s in pattern)
+            if matched is None and fnmatch(nodename, pattern) or pattern == matched:
+                matched = pattern
+                kwargs = {}
+                for entry in split_line[1:]:
+                    if entry.startswith("#"):
+                        break
+                    k, v = entry.split("=")
+                    if k not in _allclose_arg_types:
+>                       raise ValueError("Unrecognized argument %r" % k)
+E                       ValueError: Unrecognized argument 'notaparam'
+/work/src/pytest-allclose-1.0.0/pytest_allclose/plugin.py:173: ValueError
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: allclose_tolerances
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+test_bad_override_parameter.py::test_dummy
+  /work/src/pytest-allclose-1.0.0/pytest_allclose/plugin.py:147: PytestRemovedIn10Warning: config.inicfg is deprecated, use config.getini() to access configuration values instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#config-inicfg
+    tol_cfg = request.config.inicfg.get("allclose_tolerances", "")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test_bad_override_parameter.py::test_dummy - ValueError: Unrecognized a...
+========================= 2 warnings, 1 error in 0.02s =========================
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: allclose_tolerances
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+pytest_allclose/tests/test_allclose.py: 12 warnings
+  /work/src/pytest-allclose-1.0.0/pytest_allclose/plugin.py:147: PytestRemovedIn10Warning: config.inicfg is deprecated, use config.getini() to access configuration values instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#config-inicfg
+    tol_cfg = request.config.inicfg.get("allclose_tolerances", "")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED pytest_allclose/tests/test_pytest.py::test_rmse_output[False-offsets0]
+FAILED pytest_allclose/tests/test_pytest.py::test_rmse_output[False-offsets1]
+FAILED pytest_allclose/tests/test_pytest.py::test_rmse_output[True-offsets0]
+FAILED pytest_allclose/tests/test_pytest.py::test_rmse_output[True-offsets1]
+FAILED pytest_allclose/tests/test_pytest.py::test_print_fail_output[1.00101-5]
+FAILED pytest_allclose/tests/test_pytest.py::test_print_fail_output[1.0011-6]
+FAILED pytest_allclose/tests/test_pytest.py::test_bad_override_parameter - As...
+7 failed, 12 passed, 13 warnings in 0.47s
+===RUNNER===pytest
+===DONE===

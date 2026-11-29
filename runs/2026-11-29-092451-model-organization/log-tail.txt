@@ -1,0 +1,60 @@
+collected 12 items
+tests/test_model_organization.py ...........F                            [100%]
+=================================== FAILURES ===================================
+__________________________ OrganizerTest.test_square ___________________________
+self = <test_model_organization.OrganizerTest testMethod=test_square>
+    def test_square(self):
+        """Test the square model from the documentation"""
+        import subprocess as spr
+        import sys
+        os.environ['SQUARECONFIGDIR'] = self.config_dir
+        script = osp.join(osp.dirname(__file__), 'square.py')
+        spr.call(
+            [sys.executable, script] +
+            ('-v -id sine setup %s -p trigo init preproc run postproc '
+             'archive -p trigo -rm remove -ay' % self.test_dir).split())
+>       self.assertTrue(osp.exists('trigo.tar'), msg='Archive not found!')
+E       AssertionError: False is not true : Archive not found!
+tests/test_model_organization.py:232: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/work/src/repo/tests/square.py", line 4, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+=============================== warnings summary ===============================
+model_organization/config.py:357
+  /work/src/repo/model_organization/config.py:357: DeprecationWarning: The get_sectionsf method is deprecated, use the get_sections method instead. get_sectionsf will be removed in 0.4.0
+    @docstrings.get_sectionsf('ExperimentsConfig.fix_paths',
+model_organization/config.py:405
+  /work/src/repo/model_organization/config.py:405: DeprecationWarning: The get_sectionsf method is deprecated, use the get_sections method instead. get_sectionsf will be removed in 0.4.0
+    @docstrings.get_sectionsf('ExperimentsConfig.rel_paths',
+model_organization/config.py:649
+  /work/src/repo/model_organization/config.py:649: DeprecationWarning: The get_sectionsf method is deprecated, use the get_sections method instead. get_sectionsf will be removed in 0.4.0
+    @docstrings.get_sectionsf('ExperimentsConfig.rel_paths',
+model_organization/__init__.py:157
+  /work/src/repo/model_organization/__init__.py:157: DeprecationWarning: The get_sectionsf method is deprecated, use the get_sections method instead. get_sectionsf will be removed in 0.4.0
+    @docstrings.get_sectionsf('ModelOrganizer.start', sections=['Returns'])
+model_organization/__init__.py:246
+  /work/src/repo/model_organization/__init__.py:246: DeprecationWarning: The get_sectionsf method is deprecated, use the get_sections method instead. get_sectionsf will be removed in 0.4.0
+    @docstrings.get_sectionsf('ModelOrganizer.app_main')
+model_organization/__init__.py:416
+  /work/src/repo/model_organization/__init__.py:416: DeprecationWarning: The get_sectionsf method is deprecated, use the get_sections method instead. get_sectionsf will be removed in 0.4.0
+    @docstrings.get_sectionsf('ModelOrganizer.init')
+model_organization/__init__.py:998
+  /work/src/repo/model_organization/__init__.py:998: DeprecationWarning: The get_sectionsf method is deprecated, use the get_sections method instead. get_sectionsf will be removed in 0.4.0
+    @docstrings.get_sectionsf('ModelOrganizer.info')
+model_organization/__init__.py:1257
+  /work/src/repo/model_organization/__init__.py:1257: DeprecationWarning: The get_sectionsf method is deprecated, use the get_sections method instead. get_sectionsf will be removed in 0.4.0
+    @docstrings.get_sectionsf('ModelOrganizer.configure')
+model_organization/__init__.py:1329
+  /work/src/repo/model_organization/__init__.py:1329: DeprecationWarning: The get_sectionsf method is deprecated, use the get_sections method instead. get_sectionsf will be removed in 0.4.0
+    @docstrings.get_sectionsf('ModelOrganizer.set_value')
+tests/test_model_organization.py::OrganizerTest::test_archive
+  /work/src/repo/model_organization/__init__.py:861: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+    file_obj.extractall(root, members=members)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_model_organization.py::OrganizerTest::test_square - Asserti...
+================== 1 failed, 11 passed, 10 warnings in 0.19s ===================
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,9 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+terrascan/embedded/terraform_validate/terraform_validate.py:491
+  /work/src/Terrascan-0.2.3/terrascan/embedded/terraform_validate/terraform_validate.py:491: SyntaxWarning: invalid escape sequence '\s'
+    REGEX_COLON_BRACKET = re.compile('.*:\s*\[.*', re.DOTALL)           # any characters : whitespace [ any characters
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 0.52s
+===RUNNER===pytest
+===DONE===

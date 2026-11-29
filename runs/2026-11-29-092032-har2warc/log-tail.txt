@@ -1,0 +1,54 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+________________________ TestHar2WARC.test_example_har _________________________
+self = <test_har2warc.TestHar2WARC object at 0x7af10dcb6fd0>
+    def test_example_har(self):
+>       assert self.load_har('example.har') == EXAMPLE_INDEX
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_har2warc.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_har2warc.py:25: in load_har
+    with patch_stdout() as buff:
+         ^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    @contextmanager
+    def patch_stdout():
+        buff = BytesIO()
+        if hasattr(sys.stdout, 'buffer'):
+            orig = sys.stdout.buffer
+>           sys.stdout.buffer = buff
+            ^^^^^^^^^^^^^^^^^
+E           AttributeError: readonly attribute
+test/test_har2warc.py:112: AttributeError
+_________________________ TestHar2WARC.test_http2_har __________________________
+self = <test_har2warc.TestHar2WARC object at 0x7af10dc9f750>
+    def test_http2_har(self):
+>       assert self.load_har('http2.github.io.har').startswith(HTTP2_INDEX)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_har2warc.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_har2warc.py:25: in load_har
+    with patch_stdout() as buff:
+         ^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    @contextmanager
+    def patch_stdout():
+        buff = BytesIO()
+        if hasattr(sys.stdout, 'buffer'):
+            orig = sys.stdout.buffer
+>           sys.stdout.buffer = buff
+            ^^^^^^^^^^^^^^^^^
+E           AttributeError: readonly attribute
+test/test_har2warc.py:112: AttributeError
+=========================== short test summary info ============================
+FAILED test/test_har2warc.py::TestHar2WARC::test_example_har - AttributeError...
+FAILED test/test_har2warc.py::TestHar2WARC::test_http2_har - AttributeError: ...
+2 failed, 1 passed in 0.13s
+===RUNNER===pytest
+===DONE===

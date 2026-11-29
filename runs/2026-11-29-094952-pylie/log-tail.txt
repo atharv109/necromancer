@@ -1,0 +1,28 @@
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+______________________ Testso3.test_matrix_representation ______________________
+self = <pylie.test.test_so3.Testso3 testMethod=test_matrix_representation>
+    def test_matrix_representation(self):
+        # Matrix-multiplication should be equal to the cross product
+        so3 = soLieAlgebra(SOLieGroup())
+        for _ in range(20):
+            x = np.random.random(3)
+            y = np.random.random(3)
+            x_hat = so3.matrix(x)
+>           np.testing.assert_array_equal(x_hat @ y, np.cross(x, y))
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 1 / 3 (33.3%)
+E           Mismatch at index:
+E            [2]: -0.1075859660265719 (ACTUAL), -0.10758596602657192 (DESIRED)
+E           Max absolute difference among violations: 1.38777878e-17
+E           Max relative difference among violations: 1.28992547e-16
+E            ACTUAL: array([ 0.074655, -0.062697, -0.107586])
+E            DESIRED: array([ 0.074655, -0.062697, -0.107586])
+src/pylie/test/test_so3.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED src/pylie/test/test_so3.py::Testso3::test_matrix_representation - Asse...
+1 failed, 4 passed in 1.34s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+fh_immuta_utils/data_source.py:357: ValidationError
+=============================== warnings summary ===============================
+fh_immuta_utils/data_source.py:160
+  /work/src/fh-immuta-utils-0.5.2/fh_immuta_utils/data_source.py:160: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class HandlerMetadata(BaseModel):
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_config.py:408
+  /tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_config.py:408: UserWarning: Valid config keys have changed in V2:
+  * 'fields' has been removed
+    warnings.warn(message, UserWarning)
+fh_immuta_utils/policy.py:118
+  /work/src/fh-immuta-utils-0.5.2/fh_immuta_utils/policy.py:118: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'required'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    policy_fields: Optional[List[ColumnTag]] = Field(required=False, alias="fields")
+fh_immuta_utils/tests/test_tagging.py::test_create_message_body_for_tag_creation[foo-children0-expected0]
+  /work/src/fh-immuta-utils-0.5.2/fh_immuta_utils/tagging.py:138: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    "tags": [Tag(name=root_tag).dict(by_alias=True, exclude_unset=True)]
+fh_immuta_utils/tests/test_tagging.py::test_create_message_body_for_tag_creation[bar-children1-expected1]
+fh_immuta_utils/tests/test_tagging.py::test_create_message_body_for_tag_creation[foobar-children2-expected2]
+fh_immuta_utils/tests/test_tagging.py::test_create_message_body_for_tag_creation[foobar-children2-expected2]
+  /work/src/fh-immuta-utils-0.5.2/fh_immuta_utils/tagging.py:144: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    Tag(name=child).dict(by_alias=True, exclude_unset=True)
+fh_immuta_utils/tests/test_tagging.py::test_enrich_columns_with_tagging
+fh_immuta_utils/tests/test_tagging.py::test_enrich_columns_with_tagging
+fh_immuta_utils/tests/test_tagging.py::test_enrich_columns_with_tagging
+  /work/src/fh-immuta-utils-0.5.2/fh_immuta_utils/tagging.py:172: PydanticDeprecatedSince20: The `copy` method is deprecated; use `model_copy` instead. See the docstring of `BaseModel.copy` for details about how to handle `include` and `exclude`. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    column = c.copy(deep=True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_handler_metadata[db_keys0-PostgreSQL-PostgresHandlerMetadata-kwargs0]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_handler_metadata[db_keys1-Redshift-PostgresHandlerMetadata-kwargs1]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_handler_metadata[db_keys2-Snowflake-SnowflakeHandlerMetadata-kwargs2]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_handler_metadata[db_keys3-Amazon Athena-AthenaHandlerMetadata-kwargs3]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_handler_metadata[db_keys4-PostgreSQL-PostgresHandlerMetadata-kwargs4]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_to_immuta_objects[db_keys0-PostgreSQL-PostgresHandlerMetadata-columns0--False-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_to_immuta_objects[db_keys1-Redshift-PostgresHandlerMetadata-columns1--False-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_to_immuta_objects[db_keys2-Amazon Athena-AthenaHandlerMetadata-columns2--False-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_to_immuta_objects[db_keys3-Snowflake-SnowflakeHandlerMetadata-columns3--False-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_to_immuta_objects[db_keys4-PostgreSQL-PostgresHandlerMetadata-columns4-foo_schema-False-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_to_immuta_objects[db_keys5-PostgreSQL-PostgresHandlerMetadata-columns5--True-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_to_immuta_objects[db_keys6-PostgreSQL-PostgresHandlerMetadata-columns6--False-True]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_to_immuta_objects[db_keys7-PostgreSQL-PostgresHandlerMetadata-columns7--True-True]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_bulk_create_objects[db_keys1-PostgreSQL-PostgresHandlerMetadata-tables1--False-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_bulk_create_objects[db_keys2-Redshift-PostgresHandlerMetadata-tables2--False-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_bulk_create_objects[db_keys3-Redshift-PostgresHandlerMetadata-tables3-foo_schema-False-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_bulk_create_objects[db_keys4-Redshift-PostgresHandlerMetadata-tables4--True-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_bulk_create_objects[db_keys5-Redshift-PostgresHandlerMetadata-tables5--False-True]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_bulk_create_objects[db_keys6-Redshift-PostgresHandlerMetadata-tables6--True-True]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_bulk_create_objects[db_keys7-Amazon Athena-AthenaHandlerMetadata-tables7--False-False]
+FAILED fh_immuta_utils/tests/test_data_source.py::test_make_bulk_create_objects[db_keys8-Snowflake-SnowflakeHandlerMetadata-tables8--False-False]
+ERROR fh_immuta_utils/tests/test_policy.py::test_make_policy_exceptions - Key...
+ERROR fh_immuta_utils/tests/test_policy.py::test_make_policy_circumstance - K...
+ERROR fh_immuta_utils/tests/test_policy.py::test_make_policy_circumstance_bad_type
+ERROR fh_immuta_utils/tests/test_policy.py::test_make_policy_rule - KeyError:...
+ERROR fh_immuta_utils/tests/test_policy.py::test_make_data_policy_action - Ke...
+ERROR fh_immuta_utils/tests/test_policy.py::test_make_data_policy_action_bad_type
+ERROR fh_immuta_utils/tests/test_policy.py::test_make_subscription_policy_action
+ERROR fh_immuta_utils/tests/test_policy.py::test_subscription_policy_staged
+21 failed, 46 passed, 10 warnings, 8 errors in 0.67s
+===RUNNER===pytest
+===DONE===

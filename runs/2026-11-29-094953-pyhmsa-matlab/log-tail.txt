@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+______ ERROR collecting pyhmsa_matlab/fileformat/exporter/test_matlab.py _______
+ImportError while importing test module '/work/src/pyHMSA-matlab-0.1.0/pyhmsa_matlab/fileformat/exporter/test_matlab.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyhmsa_matlab/fileformat/exporter/test_matlab.py:21: in <module>
+    from pyhmsa.datafile import DataFile
+/tmp/.local/lib/python3.13/site-packages/pyhmsa/datafile.py:12: in <module>
+    from pyhmsa.spec.header import Header
+/tmp/.local/lib/python3.13/site-packages/pyhmsa/spec/header.py:6: in <module>
+    from collections import MutableMapping
+E   ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR pyhmsa_matlab/fileformat/exporter/test_matlab.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.35s
+===RUNNER===pytest
+===DONE===

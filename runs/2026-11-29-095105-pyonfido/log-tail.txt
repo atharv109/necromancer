@@ -1,0 +1,12 @@
+Error while loading plugin "pytest11".
+/tmp/.local/lib/python3.13/site-packages/requests_mock/__init__.py:13: in <module>
+    from requests_mock.adapter import Adapter, ANY
+/tmp/.local/lib/python3.13/site-packages/requests_mock/adapter.py:15: in <module>
+    from requests.adapters import BaseAdapter
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:60: in <module>
+    from .packages.urllib3.exceptions import DependencyWarning
+/tmp/.local/lib/python3.13/site-packages/requests/packages/__init__.py:29: in <module>
+    import urllib3
+E   ModuleNotFoundError: No module named 'urllib3'
+===RUNNER===pytest
+===DONE===

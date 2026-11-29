@@ -1,0 +1,60 @@
+E       ?                                            ^
+tests/test_dataparser_reader.py:55: AssertionError
+_ CMCAPI_configuration_setting_and_checking.test_query_not_existant_output_type_recoves_with_simple_error_message _
+self = <tests.test_dataparser_reader.CMCAPI_configuration_setting_and_checking testMethod=test_query_not_existant_output_type_recoves_with_simple_error_message>
+    def test_query_not_existant_output_type_recoves_with_simple_error_message(self):
+        request = dict(requestFormat)
+        request[settings.data_query_type] = settings.data_query_type_price
+        request[settings.data_query_tag] = "BTC"
+        request[settings.data_query_format] = settings.data_query_format_json
+        request[settings.data_query_detail] = "Unknown detail"
+        output = self.reader.processRequest(request)
+        expectedOutput = "{} is an invalid output detail request.".format(request[settings.data_query_detail])
+>       self.assertEqual(output,expectedOutput)
+E       AssertionError: 'BTC not a valid stored cryptocurreny symbol.' != 'Unknown detail is an invalid output detail request.'
+E       - BTC not a valid stored cryptocurreny symbol.
+E       + Unknown detail is an invalid output detail request.
+tests/test_dataparser_reader.py:204: AssertionError
+_ CMCAPI_configuration_setting_and_checking.test_query_not_existant_price_format_recoves_with_simple_error_message _
+self = <tests.test_dataparser_reader.CMCAPI_configuration_setting_and_checking testMethod=test_query_not_existant_price_format_recoves_with_simple_error_message>
+    def test_query_not_existant_price_format_recoves_with_simple_error_message(self):
+        request = dict(requestFormat)
+        request[settings.data_query_type] = settings.data_query_type_price
+        request[settings.data_query_tag] = "BTC"
+        request[settings.data_query_format] = "Unknown format"
+        request[settings.data_query_detail] = settings.data_query_detail_short
+        output = self.reader.processRequest(request)
+        expectedOutput = "{} is an invalid price request format".format(request[settings.data_query_format])
+>       self.assertEqual(output,expectedOutput)
+E       AssertionError: 'BTC not a valid stored cryptocurreny symbol.' != 'Unknown format is an invalid price request format'
+E       - BTC not a valid stored cryptocurreny symbol.
+E       + Unknown format is an invalid price request format
+tests/test_dataparser_reader.py:194: AssertionError
+_ CMCAPI_configuration_setting_and_checking.test_query_not_existant_price_format_recoves_with_simple_error_message_long_detail _
+self = <tests.test_dataparser_reader.CMCAPI_configuration_setting_and_checking testMethod=test_query_not_existant_price_format_recoves_with_simple_error_message_long_detail>
+    def test_query_not_existant_price_format_recoves_with_simple_error_message_long_detail(self):
+        request = dict(requestFormat)
+        request[settings.data_query_type] = settings.data_query_type_price
+        request[settings.data_query_tag] = "BTC"
+        request[settings.data_query_format] = "Unknown format again"
+        request[settings.data_query_detail] = settings.data_query_detail_long
+        output = self.reader.processRequest(request)
+        expectedOutput = "{} is an invalid price request format".format(request[settings.data_query_format])
+>       self.assertEqual(output,expectedOutput)
+E       AssertionError: 'BTC not a valid stored cryptocurreny symbol.' != 'Unknown format again is an invalid price request format'
+E       - BTC not a valid stored cryptocurreny symbol.
+E       + Unknown format again is an invalid price request format
+tests/test_dataparser_reader.py:184: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_dataparser_reader.py::CMCAPI_configuration_setting_and_checking::test_getting_the_latest_price_single_tag_long_version_json
+FAILED tests/test_dataparser_reader.py::CMCAPI_configuration_setting_and_checking::test_getting_the_latest_price_single_tag_long_version_stdout
+FAILED tests/test_dataparser_reader.py::CMCAPI_configuration_setting_and_checking::test_getting_the_latest_price_single_tag_short_version_json
+FAILED tests/test_dataparser_reader.py::CMCAPI_configuration_setting_and_checking::test_getting_the_latest_price_single_tag_short_version_stdout
+FAILED tests/test_dataparser_reader.py::CMCAPI_configuration_setting_and_checking::test_getting_the_status_short_version_json
+FAILED tests/test_dataparser_reader.py::CMCAPI_configuration_setting_and_checking::test_getting_the_status_short_version_stdout
+FAILED tests/test_dataparser_reader.py::CMCAPI_configuration_setting_and_checking::test_query_not_existant_output_type_recoves_with_simple_error_message
+FAILED tests/test_dataparser_reader.py::CMCAPI_configuration_setting_and_checking::test_query_not_existant_price_format_recoves_with_simple_error_message
+FAILED tests/test_dataparser_reader.py::CMCAPI_configuration_setting_and_checking::test_query_not_existant_price_format_recoves_with_simple_error_message_long_detail
+9 failed, 58 passed in 1.26s
+===RUNNER===pytest
+===DONE===

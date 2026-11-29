@@ -1,0 +1,60 @@
+    from xdist.dsession import DSession, get_default_max_worker_restart
+/tmp/.local/lib/python3.13/site-packages/xdist/dsession.py:5: in <module>
+    from xdist.scheduler import (
+/tmp/.local/lib/python3.13/site-packages/xdist/scheduler/__init__.py:1: in <module>
+    from xdist.scheduler.each import EachScheduling  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/xdist/scheduler/each.py:1: in <module>
+    from py.log import Producer
+E   ModuleNotFoundError: No module named 'py.log'; 'py' is not a package
+_________________ ERROR collecting testing/test_looponfail.py __________________
+ImportError while importing test module '/work/src/pytest-xdist-forked-0.0.1/testing/test_looponfail.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+testing/test_looponfail.py:3: in <module>
+    from pkg_resources import parse_version
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_________________ ERROR collecting testing/test_slavemanage.py _________________
+testing/test_slavemanage.py:162: in <module>
+    class TestNodeManager:
+testing/test_slavemanage.py:163: in TestNodeManager
+    @py.test.mark.xfail(run=False)
+     ^^^^^^^
+E   AttributeError: module 'py' has no attribute 'test'
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/xdist/plugin.py:179
+  /tmp/.local/lib/python3.13/site-packages/xdist/plugin.py:179: PytestRemovedIn10Warning: The hookimpl pytest_cmdline_main uses old-style configuration options (marks or attributes).
+  Please use the pytest.hookimpl(tryfirst=True) decorator instead
+   to configure the hooks.
+   See https://docs.pytest.org/en/latest/deprecations.html#configuring-hook-specs-impls-using-markers
+    @pytest.mark.tryfirst
+../../../tmp/.local/lib/python3.13/site-packages/xdist/plugin.py:165
+  /tmp/.local/lib/python3.13/site-packages/xdist/plugin.py:165: PytestRemovedIn10Warning: The hookimpl pytest_configure uses old-style configuration options (marks or attributes).
+  Please use the pytest.hookimpl(trylast=True) decorator instead
+   to configure the hooks.
+   See https://docs.pytest.org/en/latest/deprecations.html#configuring-hook-specs-impls-using-markers
+    @pytest.mark.trylast
+../../../tmp/.local/lib/python3.13/site-packages/xdist/newhooks.py:33
+  /tmp/.local/lib/python3.13/site-packages/xdist/newhooks.py:33: PytestRemovedIn10Warning: The hookspec pytest_xdist_getremotemodule uses old-style configuration options (marks or attributes).
+  Please use the pytest.hookspec(firstresult=True) decorator instead
+   to configure the hooks.
+   See https://docs.pytest.org/en/latest/deprecations.html#configuring-hook-specs-impls-using-markers
+    @pytest.mark.firstresult
+../../../tmp/.local/lib/python3.13/site-packages/xdist/newhooks.py:55
+  /tmp/.local/lib/python3.13/site-packages/xdist/newhooks.py:55: PytestRemovedIn10Warning: The hookspec pytest_xdist_make_scheduler uses old-style configuration options (marks or attributes).
+  Please use the pytest.hookspec(firstresult=True) decorator instead
+   to configure the hooks.
+   See https://docs.pytest.org/en/latest/deprecations.html#configuring-hook-specs-impls-using-markers
+    @pytest.mark.firstresult
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR testing/test_dsession.py
+ERROR testing/test_looponfail.py
+ERROR testing/test_slavemanage.py - AttributeError: module 'py' has no attrib...
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 warnings, 3 errors in 0.27s
+===RUNNER===pytest
+===DONE===

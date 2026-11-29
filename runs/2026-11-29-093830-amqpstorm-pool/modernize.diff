@@ -1,0 +1,11 @@
+--- a/amqpstorm_pool/tests/__init__.py
++++ b/amqpstorm_pool/tests/__init__.py
+@@ -64,7 +64,7 @@
+         )
+ 
+         with pool.acquire() as cxn:
+-            self.assertRegexpMatches(
++            self.assertRegex(
+                 str(cxn.fairy),
+                 'cxn=localhost:1234/None, channel=None, '
+                 'created_at=.*, released_at=.*'

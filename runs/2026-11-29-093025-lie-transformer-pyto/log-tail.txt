@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/lie-transformer-pytorch-0.0.17
+configfile: setup.cfg
+collected 0 items
+============================ no tests ran in 0.01s =============================
+===RUNNER===pytest
+/tmp/.local/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/work/src/lie-transformer-pytorch-0.0.17/lie_transformer_pytorch/se3.py:101: SyntaxWarning: invalid escape sequence '\s'
+  ie out = exp(\sum_i a_i A_i) where A_i are the exponential generators of G.
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+/tmp/.local/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

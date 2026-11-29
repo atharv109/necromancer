@@ -1,0 +1,9 @@
+Error while loading plugin "pytest11".
+/tmp/.local/lib/python3.13/site-packages/simplebot/__init__.py:1: in <module>
+    from .bot import DeltaBot  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/simplebot/bot.py:12: in <module>
+    from deltachat.message import parse_system_add_remove
+E   ImportError: cannot import name 'parse_system_add_remove' from 'deltachat.message' (/tmp/.local/lib/python3.13/site-packages/deltachat/message.py)
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,51 @@
+==================================== ERRORS ====================================
+______________ ERROR collecting dictalchemy/tests/test_asdict.py _______________
+ImportError while importing test module '/work/src/dictalchemy3-1.0.0/dictalchemy/tests/test_asdict.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+dictalchemy/__init__.py:9: in <module>
+    from dictalchemy.classes import DictableModel
+dictalchemy/classes.py:11: in <module>
+    from dictalchemy import utils
+dictalchemy/utils.py:11: in <module>
+    from sqlalchemy.orm.dynamic import AppenderMixin
+E   ImportError: cannot import name 'AppenderMixin' from 'sqlalchemy.orm.dynamic' (/tmp/.local/lib/python3.13/site-packages/sqlalchemy/orm/dynamic.py)
+_____________ ERROR collecting dictalchemy/tests/test_fromdict.py ______________
+ImportError while importing test module '/work/src/dictalchemy3-1.0.0/dictalchemy/tests/test_fromdict.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+dictalchemy/__init__.py:9: in <module>
+    from dictalchemy.classes import DictableModel
+dictalchemy/classes.py:11: in <module>
+    from dictalchemy import utils
+dictalchemy/utils.py:11: in <module>
+    from sqlalchemy.orm.dynamic import AppenderMixin
+E   ImportError: cannot import name 'AppenderMixin' from 'sqlalchemy.orm.dynamic' (/tmp/.local/lib/python3.13/site-packages/sqlalchemy/orm/dynamic.py)
+_______________ ERROR collecting dictalchemy/tests/test_utils.py _______________
+ImportError while importing test module '/work/src/dictalchemy3-1.0.0/dictalchemy/tests/test_utils.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+dictalchemy/__init__.py:9: in <module>
+    from dictalchemy.classes import DictableModel
+dictalchemy/classes.py:11: in <module>
+    from dictalchemy import utils
+dictalchemy/utils.py:11: in <module>
+    from sqlalchemy.orm.dynamic import AppenderMixin
+E   ImportError: cannot import name 'AppenderMixin' from 'sqlalchemy.orm.dynamic' (/tmp/.local/lib/python3.13/site-packages/sqlalchemy/orm/dynamic.py)
+=========================== short test summary info ============================
+ERROR dictalchemy/tests/test_asdict.py
+ERROR dictalchemy/tests/test_fromdict.py
+ERROR dictalchemy/tests/test_utils.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.39s
+===RUNNER===pytest
+===DONE===

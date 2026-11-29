@@ -1,0 +1,39 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_xestore.py ____________________
+ImportError while importing test module '/work/src/xestore-0.1.1/tests/test_xestore.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_xestore.py:8: in <module>
+    from xestore import cli
+xestore/__init__.py:8: in <module>
+    from .client import XeStore
+xestore/client/__init__.py:1: in <module>
+    from .frontend import XeStore
+xestore/client/frontend.py:3: in <module>
+    import panel as pn
+/tmp/.local/lib/python3.13/site-packages/panel/__init__.py:3: in <module>
+    from . import layout # noqa
+    ^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/panel/layout/__init__.py:1: in <module>
+    from .accordion import Accordion # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/panel/layout/accordion.py:5: in <module>
+    from .base import NamedListPanel
+/tmp/.local/lib/python3.13/site-packages/panel/layout/base.py:13: in <module>
+    from ..io.model import hold
+/tmp/.local/lib/python3.13/site-packages/panel/io/__init__.py:8: in <module>
+    from ..config import config
+/tmp/.local/lib/python3.13/site-packages/panel/config.py:20: in <module>
+    from .io.notebook import load_notebook
+/tmp/.local/lib/python3.13/site-packages/panel/io/notebook.py:13: in <module>
+    from six import string_types
+E   ModuleNotFoundError: No module named 'six'
+=========================== short test summary info ============================
+ERROR tests/test_xestore.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.57s
+===RUNNER===pytest
+===DONE===

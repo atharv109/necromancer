@@ -1,0 +1,60 @@
+E       AttributeError: module 'logging' has no attribute '_acquireLock'
+prolog/__init__.py:46: AttributeError
+__________________________________ test_file ___________________________________
+cfg = <prolog.config.PrologConfig object at 0x7f85a6c47100>
+    def test_file(cfg):
+        filename = os.path.join(HERE, 'test_prolog_file.log')
+        file_hdlr = file_handler(level='ERROR', formatter='short', filename=filename)
+>       basic_config('file', 'DEBUG', handlers=[file_hdlr], cfg=cfg)
+tests/test_prolog.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+loggers = 'file', level = 'DEBUG'
+handlers = [<PrologFileHandler /work/src/prolog-0.3.1/tests/test_prolog_file.log (ERROR)>]
+propagate = None, reset_handlers = None
+cfg = <prolog.config.PrologConfig object at 0x7f85a6c47100>
+    def basic_config(
+        loggers=None,
+        level=None,
+        handlers=None,
+        propagate=None,
+        reset_handlers=None,
+        cfg=None
+    ):
+        '''
+        Configure and initialize loggers and handlers, based on the following
+        options::
+            ``loggers``
+                The desired loggers to configure; can be either a comma-separated
+                string of logger names, a list of ``Logger`` instances, or ``None``
+                for the root logger.
+            ``level``
+                Specify the logging level for all loggers and handlers. Can be
+                either the numeric value or string name for the desired level.
+            ``handlers``
+                The handlers to add to the given ``loggers``; can be a comma-separated
+                string of shortcut names ('stream' or 'file', by default) or a list
+                of ``Handler`` instances.
+            ``propagate``
+                Indicates whether each ``logger`` instance will be set to propagte.
+            ``reset_handlers``
+                If True, force a reset of all currently configured handlers.
+            ``cfg``
+                The ``prolog.config.PrologConfig`` instance to use. If not given,
+                the default will be used (``prolog.config.config``). For all
+                preceding parameters except for ``loggers`` set to None (the default),
+                ``cfg`` will be used to determine the appropriate setting.
+        '''
+        cfg = cfg or config
+        level = cfg.resolve('LEVEL', level, 'INFO')
+>       logging._acquireLock()
+        ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'logging' has no attribute '_acquireLock'
+prolog/__init__.py:46: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_prolog.py::test_color_stream - AttributeError: module 'logg...
+FAILED tests/test_prolog.py::test_bytes_and_exc - AttributeError: module 'log...
+FAILED tests/test_prolog.py::test_io_stream - AttributeError: module 'logging...
+FAILED tests/test_prolog.py::test_file - AttributeError: module 'logging' has...
+4 failed, 5 passed in 0.05s
+===RUNNER===pytest
+===DONE===

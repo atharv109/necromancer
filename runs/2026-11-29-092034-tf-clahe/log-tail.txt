@@ -1,0 +1,15 @@
+===INSTALLFAIL===
+Processing ./src/tf_clahe-0.1.0
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting tensorflow>=2.3 (from tf_clahe==0.1.0)
+  Downloading tensorflow-2.21.0-cp313-cp313-manylinux_2_27_x86_64.whl.metadata (4.4 kB)
+INFO: pip is looking at multiple versions of tf-clahe to determine which version is compatible with other requirements. This could take a while.
+ERROR: Could not find a version that satisfies the requirement tensorflow_addons>=0.10 (from tf-clahe) (from versions: none)
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: No matching distribution found for tensorflow_addons>=0.10

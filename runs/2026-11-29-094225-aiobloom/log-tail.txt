@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting test/test_bloom.py ______________________
+test/test_bloom.py:3: in <module>
+    import aioredis
+/tmp/.local/lib/python3.13/site-packages/aioredis/__init__.py:1: in <module>
+    from aioredis.client import Redis, StrictRedis
+/tmp/.local/lib/python3.13/site-packages/aioredis/client.py:32: in <module>
+    from aioredis.connection import (
+/tmp/.local/lib/python3.13/site-packages/aioredis/connection.py:33: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/aioredis/exceptions.py:14: in <module>
+    class TimeoutError(asyncio.TimeoutError, builtins.TimeoutError, RedisError):
+E   TypeError: duplicate base class TimeoutError
+=========================== short test summary info ============================
+ERROR test/test_bloom.py - TypeError: duplicate base class TimeoutError
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.27s
+===RUNNER===pytest
+===DONE===

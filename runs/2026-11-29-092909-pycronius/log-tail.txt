@@ -1,0 +1,25 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/pycronius-0.0.2/pycronius/rules.py:20: SyntaxWarning: invalid escape sequence '\*'
+  holiday_re = "[\*]\s[\*]\s(\d{1,2})\s(\d{1,2})\s[\*]\s(\d{4})"
+/work/src/pycronius-0.0.2/pycronius/rules.py:46: SyntaxWarning: invalid escape sequence '\d'
+  ("^(\d{1,2})$", lambda d: {int(d)}),
+/work/src/pycronius-0.0.2/pycronius/rules.py:47: SyntaxWarning: invalid escape sequence '\d'
+  ("^(\d{1,2})-(\d{1,2})$", lambda t: set(range(int(t[0]), int(t[1])+1))),
+/work/src/pycronius-0.0.2/pycronius/rules.py:48: SyntaxWarning: invalid escape sequence '\d'
+  ("^(\d{1,2})-(\d{1,2})\/(\d{1,2})$", lambda t: set(range(int(t[0]), int(t[1])+1, int(t[2])))),
+/work/src/pycronius-0.0.2/pycronius/rules.py:49: SyntaxWarning: invalid escape sequence '\*'
+  ("^\*$", lambda wc: set(range(minimum, maximum+1))),
+/work/src/pycronius-0.0.2/pycronius/rules.py:50: SyntaxWarning: invalid escape sequence '\*'
+  ("^\*\/(\d{1,2})$", lambda d: set(range(minimum, maximum+1, int(d)))),
+/work/src/pycronius-0.0.2/pycronius/rules.py:51: SyntaxWarning: invalid escape sequence '\d'
+  ("^([\d\-\/]+),([\d\-\/,]+)$", lambda t: cls.parse_field(t[0]).union(cls.parse_field(t[1])))
+/work/src/pycronius-0.0.2/pycronius/rules.py:155: SyntaxWarning: invalid escape sequence '\d'
+  hhmm_re = "(\d{1,2}):(\d{1,2})"
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

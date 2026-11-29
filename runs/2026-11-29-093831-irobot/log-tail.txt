@@ -1,0 +1,60 @@
+    @classmethod
+    def setUpClass(self):
+        global rule
+        logger = logging.getLogger()
+        logger.setLevel("DEBUG")
+>       rule = Rule("/usr/local/etc/irobot/xgamerule.txt", logger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rule.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+irobot/core/rule.py:40: in __init__
+    self.load()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <irobot.core.rule.Rule object at 0x7cc730c2e660>
+    def load(self):
+        """
+        load or reload rule file
+        """
+>       with open(self.path, "r", encoding='utf-8') as fd:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/usr/local/etc/irobot/xgamerule.txt'
+irobot/core/rule.py:57: FileNotFoundError
+------------------------------ Captured log setup ------------------------------
+ERROR    root:rule.py:42 Rule.load fail, path = /usr/local/etc/irobot/xgamerule.txt
+Traceback (most recent call last):
+  File "/work/src/irobot-1.0.5/irobot/core/rule.py", line 40, in __init__
+    self.load()
+    ~~~~~~~~~^^
+  File "/work/src/irobot-1.0.5/irobot/core/rule.py", line 57, in load
+    with open(self.path, "r", encoding='utf-8') as fd:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/usr/local/etc/irobot/xgamerule.txt'
+__________________ ERROR at setup of TestRule.test_not_exist ___________________
+self = <class 'test_rule.TestRule'>
+    @classmethod
+    def setUpClass(self):
+        global rule
+        logger = logging.getLogger()
+        logger.setLevel("DEBUG")
+>       rule = Rule("/usr/local/etc/irobot/xgamerule.txt", logger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rule.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+irobot/core/rule.py:40: in __init__
+    self.load()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <irobot.core.rule.Rule object at 0x7cc730c2e660>
+    def load(self):
+        """
+        load or reload rule file
+        """
+>       with open(self.path, "r", encoding='utf-8') as fd:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/usr/local/etc/irobot/xgamerule.txt'
+irobot/core/rule.py:57: FileNotFoundError
+=========================== short test summary info ============================
+ERROR tests/test_rule.py::TestRule::test_exist - FileNotFoundError: [Errno 2]...
+ERROR tests/test_rule.py::TestRule::test_not_exist - FileNotFoundError: [Errn...
+8 passed, 2 errors in 0.58s
+===RUNNER===pytest
+===DONE===

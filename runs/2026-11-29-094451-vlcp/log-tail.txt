@@ -1,0 +1,60 @@
+    ...<574 lines>...
+                del cls._container_cache[scheduler]
+  File "/work/src/vlcp-2.2.1/vlcp/event/runnable.py", line 509, in RoutineContainer
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+======================================================================
+ERROR: vlcp.protocol (unittest.loader._FailedTest.vlcp.protocol)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: vlcp.protocol
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/vlcp-2.2.1/vlcp/protocol/__init__.py", line 1, in <module>
+    from .protocol import Protocol
+  File "/work/src/vlcp-2.2.1/vlcp/protocol/protocol.py", line 7, in <module>
+    from vlcp.event.connection import ConnectionWriteEvent
+  File "/work/src/vlcp-2.2.1/vlcp/event/__init__.py", line 4, in <module>
+    from .runnable import RoutineContainer, RoutineControlEvent, RoutineException, EventHandler
+  File "/work/src/vlcp-2.2.1/vlcp/event/runnable.py", line 311, in <module>
+    class RoutineContainer(object):
+    ...<574 lines>...
+                del cls._container_cache[scheduler]
+  File "/work/src/vlcp-2.2.1/vlcp/event/runnable.py", line 509, in RoutineContainer
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+======================================================================
+ERROR: vlcp.server (unittest.loader._FailedTest.vlcp.server)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: vlcp.server
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/vlcp-2.2.1/vlcp/server/__init__.py", line 1, in <module>
+    from .server import Server, main
+  File "/work/src/vlcp-2.2.1/vlcp/server/server.py", line 7, in <module>
+    from vlcp.event import Scheduler, DefaultPolling, RoutineControlEvent, CBQueue
+  File "/work/src/vlcp-2.2.1/vlcp/event/__init__.py", line 4, in <module>
+    from .runnable import RoutineContainer, RoutineControlEvent, RoutineException, EventHandler
+  File "/work/src/vlcp-2.2.1/vlcp/event/runnable.py", line 311, in <module>
+    class RoutineContainer(object):
+    ...<574 lines>...
+                del cls._container_cache[scheduler]
+  File "/work/src/vlcp-2.2.1/vlcp/event/runnable.py", line 509, in RoutineContainer
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+FAILED (errors=3)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

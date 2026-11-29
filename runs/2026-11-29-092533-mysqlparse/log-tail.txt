@@ -1,0 +1,60 @@
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:229: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    self.assertEqual(data_type_syntax.parseString(type_name).data_type, type_name)
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varbinary
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:215: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    data_type_syntax.parseString("VARBINARY").data_type
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varbinary
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:217: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    self.assertEqual(data_type_syntax.parseString("VARBINARY(8)").length[0], '8')
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varchar
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:180: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    data_type_syntax.parseString("VARCHAR").data_type
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varchar
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:182: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    self.assertEqual(data_type_syntax.parseString("VARCHAR(8)").length[0], '8')
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varchar
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:183: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    self.assertEqual(data_type_syntax.parseString("VARCHAR(8) BINARY").length[0], '8')
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varchar
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:184: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    self.assertEqual(data_type_syntax.parseString("VARCHAR(8) BINARY").binary, True)
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varchar
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:185: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    self.assertEqual(data_type_syntax.parseString("VARCHAR(8) CHARACTER SET 'utf8'").character_set, "utf8")
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varchar
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:187: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    data_type_syntax.parseString("VARCHAR(8) COLLATE 'utf8_general'").collation_name,
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varchar
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:191: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    data_type_syntax.parseString(
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varchar
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:197: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    data_type_syntax.parseString(
+tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_varchar
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_data_type.py:203: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    data_type_syntax.parseString(
+tests/grammar/test_sql_file.py::SqlFileSyntaxTest::test_multiple_statements
+  /work/src/mysqlparse-0.1.6/tests/grammar/test_sql_file.py:12: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    sql_file = sql_file_syntax.parseString("""
+tests/test_mysqlparse.py::ParseTest::test_file
+  /work/src/mysqlparse-0.1.6/mysqlparse/__init__.py:23: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return sql_file_syntax.parseString(file_or_string.read())
+tests/test_mysqlparse.py::ParseTest::test_string
+  /work/src/mysqlparse-0.1.6/mysqlparse/__init__.py:25: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return sql_file_syntax.parseString(file_or_string)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/grammar/test_column_definition.py::ColumnDefinitionSyntax::test_primary_key
+FAILED tests/grammar/test_column_definition.py::ColumnDefinitionSyntax::test_unique_index
+FAILED tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_binary - Ass...
+FAILED tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_bit - Assert...
+FAILED tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_blobs - Asse...
+FAILED tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_chars - Asse...
+FAILED tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_datetimes - ...
+FAILED tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_decimals - A...
+FAILED tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_enumerables
+FAILED tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_integers - A...
+FAILED tests/grammar/test_data_type.py::DataTypeSyntaxTest::test_texts - Asse...
+11 failed, 30 passed, 323 warnings in 0.24s
+===RUNNER===pytest
+===DONE===

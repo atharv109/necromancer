@@ -1,0 +1,15 @@
+..............................................................           [100%]
+=============================== warnings summary ===============================
+adblockparser/parser.py:247
+  /work/src/adblockparser-0.7/adblockparser/parser.py:247: SyntaxWarning: invalid escape sequence '\w'
+    rule = rule.replace("^", "(?:[^\w\d_\-.%]|$)")
+adblockparser/parser.py:272
+  /work/src/adblockparser-0.7/adblockparser/parser.py:272: SyntaxWarning: invalid escape sequence '\|'
+    rule = re.sub("(\|)[^$]", r"\|", rule)
+tests/test_parsing.py:266
+  /work/src/adblockparser-0.7/tests/test_parsing.py:266: SyntaxWarning: invalid escape sequence '\d'
+    rules = AdblockRules(["/banner\d+/"])
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+62 passed, 3 warnings in 0.06s
+===RUNNER===pytest
+===DONE===

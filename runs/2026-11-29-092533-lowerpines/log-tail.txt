@@ -1,0 +1,43 @@
+....FFF.F...........................                                     [100%]
+=================================== FAILURES ===================================
+________________________ TestAbstractObject.test_fields ________________________
+self = <test.endpoints.test_abstract_object.TestAbstractObject testMethod=test_fields>
+    def setUp(self) -> None:
+        self.gmi = GMI("mock_api_key")
+>       with open(JSON_TEST_DATA_1) as file:
+             ^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/lowerpines-0.6.0/test/endpoints/mock_abstract_object_1.json'
+test/endpoints/test_abstract_object.py:78: FileNotFoundError
+_______________ TestAbstractObject.test_on_fields_loaded_called ________________
+self = <test.endpoints.test_abstract_object.TestAbstractObject testMethod=test_on_fields_loaded_called>
+    def setUp(self) -> None:
+        self.gmi = GMI("mock_api_key")
+>       with open(JSON_TEST_DATA_1) as file:
+             ^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/lowerpines-0.6.0/test/endpoints/mock_abstract_object_1.json'
+test/endpoints/test_abstract_object.py:78: FileNotFoundError
+__________________ TestAbstractObject.test_refresh_from_other __________________
+self = <test.endpoints.test_abstract_object.TestAbstractObject testMethod=test_refresh_from_other>
+    def setUp(self) -> None:
+        self.gmi = GMI("mock_api_key")
+>       with open(JSON_TEST_DATA_1) as file:
+             ^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/lowerpines-0.6.0/test/endpoints/mock_abstract_object_1.json'
+test/endpoints/test_abstract_object.py:78: FileNotFoundError
+____________________________ TestReplayAll.test_all ____________________________
+self = <test.endpoints.test_replay_data.TestReplayAll testMethod=test_all>
+    def setUp(self) -> None:
+        test_data_dir = "test_data"
+        self.json_data = {}  # type: ignore
+>       for file_name in os.listdir(test_data_dir):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'test_data'
+test/endpoints/test_replay_data.py:27: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/endpoints/test_abstract_object.py::TestAbstractObject::test_fields
+FAILED test/endpoints/test_abstract_object.py::TestAbstractObject::test_on_fields_loaded_called
+FAILED test/endpoints/test_abstract_object.py::TestAbstractObject::test_refresh_from_other
+FAILED test/endpoints/test_replay_data.py::TestReplayAll::test_all - FileNotF...
+4 failed, 32 passed in 0.25s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,35 @@
+sssssssss..............ss..F................................ssssssssssss [ 49%]
+ssss........................................s.........ss..ss............ [ 98%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+____________________ Test.test_capacities_pagerank_gravity _____________________
+self = <test_capacities.Test testMethod=test_capacities_pagerank_gravity>
+    def test_capacities_pagerank_gravity(self):
+>       fnss.set_capacities_pagerank_gravity(self.topo, self.capacities)
+test/test/test_netconfig/test_capacities.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fnss/netconfig/capacities.py:357: in set_capacities_pagerank_gravity
+    centrality = nx.pagerank_numpy(topology, alpha=alpha, personalization=None,
+                 ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+name = 'pagerank_numpy'
+    def __getattr__(name):
+        if name == "random_tree":
+            raise AttributeError(
+                "nx.random_tree was removed in version 3.4. Use `nx.random_labeled_tree` instead.\n"
+                "See: https://networkx.org/documentation/latest/release/release_3.4.html"
+            )
+>       raise AttributeError(f"module 'networkx' has no attribute '{name}'")
+E       AttributeError: module 'networkx' has no attribute 'pagerank_numpy'
+/tmp/.local/lib/python3.13/site-packages/networkx/__init__.py:62: AttributeError
+=============================== warnings summary ===============================
+test/test/test_netconfig/test_capacities.py::Test::test_capacities_communicability_gravity
+test/test/test_netconfig/test_capacities.py::Test::test_capacities_communicability_gravity
+  /work/src/fnss-0.9.1/fnss/netconfig/capacities.py:377: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(nx.__version__) < LooseVersion("2.0"):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test/test_netconfig/test_capacities.py::Test::test_capacities_pagerank_gravity
+1 failed, 113 passed, 32 skipped, 2 warnings in 5.35s
+===RUNNER===pytest
+===DONE===

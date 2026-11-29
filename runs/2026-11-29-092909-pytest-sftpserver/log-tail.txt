@@ -1,0 +1,16 @@
+=============================== warnings summary ===============================
+pytest_sftpserver/plugin.py:9
+  /work/src/pytest-sftpserver-1.3.0/pytest_sftpserver/plugin.py:9: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture(scope="session")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 warning in 0.00s
+===RUNNER===pytest
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

@@ -1,0 +1,60 @@
+        cfg = logtailor.Configuration("scratch/test.ini")
+>       assert "log_1" in cfg.logs and "log_2" in cfg.logs and "log_3" in cfg.logs
+E       AssertionError: assert ('log_1' in {})
+E        +  where {} = <logtailor.logtailor.Configuration object at 0x770472431d10>.logs
+tests/test_logtailor.py:43: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Configuration error. Falling back to default configuration. (Missing or empty configuration file at 'scratch/test.ini')
+_________________________ test_validate_valid_logfile __________________________
+    def test_validate_valid_logfile():
+        """Call validate with a valid log file."""
+        log_file = "scratch/example.log"
+>       result = logtailor.validate_log(False, log_file, {})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_logtailor.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/loguru/_logger.py:1383: in catch_wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+parse_all = False, log = 'scratch/example.log', logs = {}
+    @logger.catch
+    def validate_log(parse_all: bool, log: str, logs: Dict[str, Path]):
+        """Validate given log.
+        :param parse_all: parse all configured log files.
+        :type parse_all: boolean
+        :param log: path or reference to a logfile to parse.
+        :type log: str
+        :param logs: a map of references to configured log files for convenience.
+        :type logs: Dict[str, Path]
+        :return: one or more logfiles to parse.
+        :rtype:  List[Path]
+        """
+        if parse_all:
+            return list(logs.values())
+        if log is None:
+            sys.stderr.write(
+                "Please specify at least a log file. Try --help for additional "
+                "information.\n|n"
+            )
+            sys.exit(1)
+        if log in logs:
+            return [Path(logs[log])]
+        path = Path(log)
+        if path.exists():
+            return [path]
+        sys.stderr.write(
+            "Logfile {} does not exist and is not a known log key. Please "
+            "use one of: {}\n\n".format(log, ", ".join(logs.keys()))
+        )
+>       sys.exit(1)
+E       SystemExit: 1
+logtailor/logtailor.py:194: SystemExit
+----------------------------- Captured stderr call -----------------------------
+Logfile scratch/example.log does not exist and is not a known log key. Please use one of: 
+=========================== short test summary info ============================
+FAILED tests/test_logtailor.py::test_valid_config - AssertionError: assert ('...
+FAILED tests/test_logtailor.py::test_validate_valid_logfile - SystemExit: 1
+2 failed, 13 passed in 2.13s
+===RUNNER===pytest
+===DONE===

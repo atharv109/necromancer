@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /work/src/pyspooler-0.1.2
+configfile: setup.cfg
+testpaths: tests
+collecting ... collected 7 items
+tests/connectors/file_system.py::test_fs_connector ERROR                 [ 14%]
+tests/spooler.py::test_spooler PASSED                                    [ 28%]
+tests/task.py::test_name_constraint[print] PASSED                        [ 42%]
+tests/task.py::test_name_constraint[filter] PASSED                       [ 57%]
+tests/task.py::test_name_constraint[execute] PASSED                      [ 71%]
+tests/task.py::test_name_constraint[map] PASSED                          [ 85%]
+tests/task.py::test_task_execute PASSED                                  [100%]
+==================================== ERRORS ====================================
+_____________________ ERROR at setup of test_fs_connector ______________________
+file /work/src/pyspooler-0.1.2/tests/connectors/file_system.py, line 5
+  def test_fs_connector(tempdir):
+E       fixture 'tempdir' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pyspooler-0.1.2/tests/connectors/file_system.py:5
+=========================== short test summary info ============================
+ERROR tests/connectors/file_system.py::test_fs_connector
+========================== 6 passed, 1 error in 0.12s ==========================
+===RUNNER===pytest
+===DONE===

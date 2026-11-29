@@ -1,0 +1,60 @@
+            + "MERGE (start)<-[:SOURCE]-"
+            + '(trans:Transition {id:"test-id", version:2})-[:TARGET]->(end) '
+            + 'MERGE (cond:Condition {cond:"high", id:"test-id", version:2})'
+            + "-[:CAUSES]->(trans);"
+        )
+>       self.assertEqual(six.next(query_iter).statement, query1.statement)
+                         ^^^^^^^^^^^^^^^^^^^^
+tests/test_tabproc.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cymod/tabproc.py:293: in iterqueries
+    yield self._row_to_cypher_query(i, row)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cymod/tabproc.py:287: in _row_to_cypher_query
+    statement = self._row_to_query_statement_string(row)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cymod/tabproc.py:272: in _row_to_query_statement_string
+    cond_str=_conditions_str(row, self.start_state_col, self.end_state_col),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cymod/tabproc.py:256: in _conditions_str
+    for i, val in row.iteritems():
+                  ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = cond    low
+Name: 0, dtype: str, name = 'iteritems'
+    @final
+    def __getattr__(self, name: str):
+        """
+        After regular attribute access, try looking up the name
+        This allows simpler access to columns for interactive use.
+        """
+        # Note: obj.x will always call obj.__getattribute__('x') prior to
+        # calling obj.__getattr__('x').
+        if (
+            name not in self._internal_names_set
+            and name not in self._metadata
+            and name not in self._accessors
+            and self._info_axis._can_hold_identifiers_and_holds_name(name)
+        ):
+            return self[name]
+>       return object.__getattribute__(self, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Series' object has no attribute 'iteritems'
+/tmp/.local/lib/python3.13/site-packages/pandas/core/generic.py:6434: AttributeError
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/neo4j/__init__.py:233
+  /tmp/.local/lib/python3.13/site-packages/neo4j/__init__.py:233: DeprecationWarning: The neo4j driver was installed under the package name `noe4j-driver` which is deprecated and will stop receiving updates starting with version 6.0.0. Please install `neo4j` instead (which is an alias, i.e., a drop-in replacement). See https://pypi.org/project/neo4j/ .
+    _deprecation_warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cyproc.py::CypherFileFinderTestCase::test_repr_is_as_expected
+FAILED tests/test_load.py::GraphLoaderTestCase::test_custom_labels_applied_for_tabular
+FAILED tests/test_load.py::GraphLoaderTestCase::test_global_params_specified_for_tabular
+FAILED tests/test_tabproc.py::TransTableProcessorTestCase::test_coded_queries_correct
+FAILED tests/test_tabproc.py::TransTableProcessorTestCase::test_custom_labels_can_be_applied
+FAILED tests/test_tabproc.py::TransTableProcessorTestCase::test_explicit_codes_queries_correct
+FAILED tests/test_tabproc.py::TransTableProcessorTestCase::test_explicit_codes_queries_multiple_conds_correct
+FAILED tests/test_tabproc.py::TransTableProcessorTestCase::test_global_params_included_in_node_properties
+8 failed, 42 passed, 1 warning in 1.87s
+===RUNNER===pytest
+===DONE===

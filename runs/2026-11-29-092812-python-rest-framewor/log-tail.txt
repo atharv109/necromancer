@@ -1,0 +1,53 @@
+no tests ran in 0.03s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: rest_framework.serializers (unittest.loader._FailedTest.rest_framework.serializers)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: rest_framework.serializers
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/Python-Rest-Framework-0.3.14/rest_framework/serializers/__init__.py", line 5, in <module>
+    from .serializers import Serializer, ListSerializer
+  File "/work/src/Python-Rest-Framework-0.3.14/rest_framework/serializers/serializers.py", line 16, in <module>
+    from rest_framework.serializers.fields import Field, SerializerMethodField
+  File "/work/src/Python-Rest-Framework-0.3.14/rest_framework/serializers/fields.py", line 22, in <module>
+    from rest_framework.serializers.helpers import get_class_name
+  File "/work/src/Python-Rest-Framework-0.3.14/rest_framework/serializers/helpers.py", line 5, in <module>
+    from collections import OrderedDict, MutableMapping
+ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+======================================================================
+ERROR: rest_framework.views (unittest.loader._FailedTest.rest_framework.views)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: rest_framework.views
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/Python-Rest-Framework-0.3.14/rest_framework/views/__init__.py", line 2, in <module>
+    from .mixins import (
+        GetSerializerMixin, GetResponseMixin
+    )
+  File "/work/src/Python-Rest-Framework-0.3.14/rest_framework/views/mixins.py", line 10, in <module>
+    from rest_framework.serializers import Serializer
+  File "/work/src/Python-Rest-Framework-0.3.14/rest_framework/serializers/__init__.py", line 5, in <module>
+    from .serializers import Serializer, ListSerializer
+  File "/work/src/Python-Rest-Framework-0.3.14/rest_framework/serializers/serializers.py", line 16, in <module>
+    from rest_framework.serializers.fields import Field, SerializerMethodField
+  File "/work/src/Python-Rest-Framework-0.3.14/rest_framework/serializers/fields.py", line 22, in <module>
+    from rest_framework.serializers.helpers import get_class_name
+  File "/work/src/Python-Rest-Framework-0.3.14/rest_framework/serializers/helpers.py", line 5, in <module>
+    from collections import OrderedDict, MutableMapping
+ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

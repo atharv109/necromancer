@@ -1,0 +1,34 @@
+===INSTALLFAIL===
+        × Preparing metadata (pyproject.toml) did not run successfully.
+        │ exit code: 1
+        ╰─> [20 lines of output]
+            + meson setup /tmp/pip-install-yxzlvo2_/pycairo_e5751d01476d43bca856b60bdfce40c9 /tmp/pip-install-yxzlvo2_/pycairo_e5751d01476d43bca856b60bdfce40c9/.mesonpy-96ypfvdx -Dbuildtype=release -Db_ndebug=if-release -Db_vscrt=md -Dwheel=true -Dtests=false --native-file=/tmp/pip-install-yxzlvo2_/pycairo_e5751d01476d43bca856b60bdfce40c9/.mesonpy-96ypfvdx/meson-python-native-file.ini
+            The Meson build system
+            Version: 1.12.1
+            Source dir: /tmp/pip-install-yxzlvo2_/pycairo_e5751d01476d43bca856b60bdfce40c9
+            Build dir: /tmp/pip-install-yxzlvo2_/pycairo_e5751d01476d43bca856b60bdfce40c9/.mesonpy-96ypfvdx
+            Build type: native build
+            Project name: pycairo
+            Project version: 1.29.2
+            ../meson.build:1:0: ERROR: Unknown compiler(s): [['cc'], ['gcc'], ['clang'], ['nvc'], ['pgcc'], ['icc'], ['icx']]
+            The following exception(s) were encountered:
+            Running `cc --version` gave "[Errno 2] No such file or directory: 'cc'"
+            Running `gcc --version` gave "[Errno 2] No such file or directory: 'gcc'"
+            Running `clang --version` gave "[Errno 2] No such file or directory: 'clang'"
+            Running `nvc --version` gave "[Errno 2] No such file or directory: 'nvc'"
+            Running `pgcc --version` gave "[Errno 2] No such file or directory: 'pgcc'"
+            Running `icc --version` gave "[Errno 2] No such file or directory: 'icc'"
+            Running `icx --version` gave "[Errno 2] No such file or directory: 'icx'"
+            A full log can be found at /tmp/pip-install-yxzlvo2_/pycairo_e5751d01476d43bca856b60bdfce40c9/.mesonpy-96ypfvdx/meson-logs/meson-log.txt
+            [end of output]
+        note: This error originates from a subprocess, and is likely not a problem with pip.
+      error: metadata-generation-failed
+      × Encountered error while generating package metadata.
+      ╰─> pycairo
+      note: This is an issue with the package mentioned above, not pip.
+      hint: See above for details.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'pygobject' when installing build dependencies for pygobject

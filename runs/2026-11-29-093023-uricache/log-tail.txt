@@ -1,0 +1,9 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+tests/test_uricache.py:109
+  /work/src/uricache-0.0.1/tests/test_uricache.py:109: SyntaxWarning: invalid escape sequence '\l'
+    uri = 'level1\level2\level3\\a123'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning in 0.03s
+===RUNNER===pytest
+===DONE===

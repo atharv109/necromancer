@@ -1,0 +1,21 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ TestGarbagetruck.test_command_line_interface _________________
+self = <tests.test_garbagetruck.TestGarbagetruck object at 0x753099cbd310>
+    def test_command_line_interface(self):
+        runner = CliRunner()
+        result = runner.invoke(cli.main)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_garbagetruck.py:31: AssertionError
+=============================== warnings summary ===============================
+garbagetruck/garbagetruck.py:146
+  /work/src/garbagetruck-0.1.0/garbagetruck/garbagetruck.py:146: SyntaxWarning: invalid escape sequence '\s'
+    _PERIOD_RE = re.compile('^\s*(\d*)\s*(.+?)s?\s*$')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_garbagetruck.py::TestGarbagetruck::test_command_line_interface
+1 failed, 1 passed, 1 warning in 0.18s
+===RUNNER===pytest
+===DONE===

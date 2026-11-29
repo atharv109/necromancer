@@ -1,0 +1,60 @@
+    self.isDocstring(node)):
+    ^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pyflakes/checker.py:1373: in isDocstring
+    return isinstance(node, ast.Str) or (isinstance(node, ast.Expr) and
+                            ^^^^^^^
+/usr/local/lib/python3.13/ast.py:1829: in __getattr__
+    warnings._deprecated(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+name = 'ast.Str'
+message = '{name} is deprecated and will be removed in Python {remove}; use ast.Constant instead'
+remove = (3, 14)
+_version = sys.version_info(major=3, minor=13, micro=18, releaselevel='final', serial=0)
+    def _deprecated(name, message=_DEPRECATED_MSG, *, remove, _version=sys.version_info):
+        """Warn that *name* is deprecated or should be removed.
+        RuntimeError is raised if *remove* specifies a major/minor tuple older than
+        the current Python version or the same version but past the alpha.
+        The *message* argument is formatted with *name* and *remove* as a Python
+        version tuple (e.g. (3, 11)).
+        """
+        remove_formatted = f"{remove[0]}.{remove[1]}"
+        if (_version[:2] > remove) or (_version[:2] == remove and _version[3] != "alpha"):
+            msg = f"{name!r} was slated for removal after Python {remove_formatted} alpha"
+            raise RuntimeError(msg)
+        else:
+            msg = message.format(name=name, remove=remove_formatted)
+>           warn(msg, DeprecationWarning, stacklevel=3)
+E           DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+/usr/local/lib/python3.13/warnings.py:669: DeprecationWarning
+=========================== short test summary info ============================
+FAILED tests/integration/test_api_legacy.py::test_legacy_api - AttributeError...
+FAILED tests/integration/test_main.py::test_diff_option - AttributeError: 'En...
+FAILED tests/integration/test_main.py::test_form_feed_line_split - AttributeE...
+FAILED tests/integration/test_main.py::test_e101_indent_char_does_not_reset
+FAILED tests/integration/test_main.py::test_statistics_option - AttributeErro...
+FAILED tests/integration/test_main.py::test_show_source_option - AttributeErr...
+FAILED tests/integration/test_main.py::test_extend_exclude - AttributeError: ...
+FAILED tests/integration/test_main.py::test_malformed_per_file_ignores_error
+FAILED tests/integration/test_main.py::test_tokenization_error_but_not_syntax_error
+FAILED tests/integration/test_main.py::test_tokenization_error_is_a_syntax_error
+FAILED tests/integration/test_main.py::test_bug_report_successful - Attribute...
+FAILED tests/integration/test_main.py::test_specific_noqa_does_not_clobber_pycodestyle_noqa
+FAILED tests/integration/test_main.py::test_specific_noqa_on_line_with_continuation
+FAILED tests/integration/test_main.py::test_physical_line_file_not_ending_in_newline
+FAILED tests/integration/test_main.py::test_physical_line_file_not_ending_in_newline_trailing_ws
+FAILED tests/integration/test_main.py::test_obtaining_args_from_sys_argv_when_not_explicity_provided
+FAILED tests/integration/test_main.py::test_cli_config_option_respected - Att...
+FAILED tests/integration/test_main.py::test_cli_isolated_overrides_config_option
+FAILED tests/integration/test_main.py::test_file_not_found - AttributeError: ...
+FAILED tests/integration/test_main.py::test_output_file - AttributeError: 'En...
+FAILED tests/integration/test_plugins.py::test_enable_local_plugin_from_config
+FAILED tests/integration/test_plugins.py::test_local_plugin_can_add_option - ...
+FAILED tests/integration/test_plugins.py::test_enable_local_plugin_at_non_installed_path
+FAILED tests/unit/test_config_file_finder.py::test_cli_config[tests/fixtures/config_files/cli-specified-pyproject.toml]
+FAILED tests/unit/test_merged_config_parser.py::test_parsed_configs_are_equivalent[tests/fixtures/config_files/cli-specified-pyproject.toml]
+FAILED tests/unit/test_plugin_type_manager.py::test_proxy_contains_to_managers_plugins_dict
+FAILED tests/unit/test_plugin_type_manager.py::test_proxies_getitem_to_managers_plugins_dict
+FAILED tests/unit/test_pyflakes_codes.py::test_undefined_local_code - Depreca...
+28 failed, 458 passed in 1.74s
+===RUNNER===pytest
+===DONE===

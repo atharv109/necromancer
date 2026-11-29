@@ -1,0 +1,60 @@
+            error(exc_info=ex, message=MOCK_MESSAGE)
+        log_msg["exception"] = {"class": "KeyError", "message": "'INCORRECT'"}
+        out, _ = capsys.readouterr()
+        out_json = json.loads(out)
+        trace_wo_newline = "".join(out_json["exception"].pop("stacktrace").split("\n"))
+>       assert json.dumps(out_json) == json.dumps(sort_dict(log_msg))
+E       assert '{"exception"...145237+0000"}' == '{"exception"...000000+0000"}'
+E         
+E         Skipping 160 identical leading characters in diff, use -v to show
+E         - tamp": "2019-08-18T11:55:26.000000+0000"}
+E         + tamp": "2026-11-29T09:49:58.145237+0000"}
+tests/test_logger.py:214: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    test_service:logger.py:139 this is the logged message.
+Traceback (most recent call last):
+  File "/work/src/python_logger-0.0.1/tests/test_logger.py", line 207, in test_tuple_exception_formatting
+    log_msg["INCORRECT"]
+    ~~~~~~~^^^^^^^^^^^^^
+KeyError: 'INCORRECT'
+_________________ TestLogging.test_merging_dictionaries_in_mdc _________________
+capsys = <_pytest.capture.CaptureFixture object at 0x714f8e555e10>
+    @staticmethod
+    def test_merging_dictionaries_in_mdc(capsys):
+        initialize(MOCK_SERVICE, "DEBUG")
+        log_msg = copy.deepcopy(MOCK_LOGGED_MESSAGE)
+        dictionary = {"param_b": "bb", "param_c": "cc"}
+        get_logger().mdc()["dict"] = {"param_a": "aa"}
+        debug(dict=dictionary, message=MOCK_MESSAGE)
+        log_msg["dict"] = {"param_a": "aa", "param_b": "bb", "param_c": "cc"}
+        out, _ = capsys.readouterr()
+>       assert out[:-1] == json.dumps(sort_dict(log_msg))  # [:-1] removes the newline
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert '{"dict": {"p...160317+0000"}' == '{"dict": {"p...000000+0000"}'
+E         
+E         Skipping 159 identical leading characters in diff, use -v to show
+E         - tamp": "2019-08-18T11:55:26.000000+0000"}
+E         + tamp": "2026-11-29T09:49:58.160317+0000"}
+tests/test_logger.py:260: AssertionError
+=============================== warnings summary ===============================
+tests/test_logger.py:39
+  /work/src/python_logger-0.0.1/tests/test_logger.py:39: PytestWarning: fixture 'run_around_tests' is wrapped by @staticmethod above @pytest.fixture; place @pytest.fixture above @staticmethod
+    @staticmethod
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_logger.py::TestLogging::test_log_message_debug - assert '{"...
+FAILED tests/test_logger.py::TestLogging::test_log_message_info - assert '{"l...
+FAILED tests/test_logger.py::TestLogging::test_log_message_warning - assert '...
+FAILED tests/test_logger.py::TestLogging::test_log_message_error - assert '{"...
+FAILED tests/test_logger.py::TestLogging::test_log_message_critical - assert ...
+FAILED tests/test_logger.py::TestLogging::test_log_dictionary_with_more_params
+FAILED tests/test_logger.py::TestLogging::test_log_of_deep_structure - assert...
+FAILED tests/test_logger.py::TestLogging::test_basic_mdc - assert '{"log_leve...
+FAILED tests/test_logger.py::TestLogging::test_scoped_mdc - assert '{"added_m...
+FAILED tests/test_logger.py::TestLogging::test_added_mdc_in_scoped_block_is_purged_after_the_block
+FAILED tests/test_logger.py::TestLogging::test_exception_formatting - assert ...
+FAILED tests/test_logger.py::TestLogging::test_tuple_exception_formatting - a...
+FAILED tests/test_logger.py::TestLogging::test_merging_dictionaries_in_mdc - ...
+13 failed, 9 passed, 1 warning in 0.18s
+===RUNNER===pytest
+===DONE===

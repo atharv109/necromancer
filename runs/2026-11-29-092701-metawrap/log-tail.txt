@@ -1,0 +1,60 @@
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_metawrap.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+metawrap/metawrap.py:434: in repack_call_args
+    callargs, new_args, new_kwargs = tied_call_args(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+a_callable = <function TestWrappers.test_repack_call_args.<locals>.func_0 at 0x7b80fa7e9260>
+args = (1,), kwargs = {}
+    def tied_call_args(a_callable, *args, **kwargs):
+        """
+            Ties all the args to their respective variable names.
+            Args:
+                a_callable(callable):     some callable.
+                *args(callable):          positional arguments for the callable.
+                **kwargs(callable):       keyword arguments for the callable.
+            Returns:
+                args (tuple):             ordered dictionary of arguments name and
+                                          their values, all variadic position
+                                          arguments, all variadic keyword
+                                          arguments.
+        """
+>       sig = inspect.getargspec(a_callable)
+              ^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?
+metawrap/metawrap.py:399: AttributeError
+_______________________ TestWrappers.test_tied_call_args _______________________
+self = <tests.test_metawrap.TestWrappers testMethod=test_tied_call_args>
+    def test_tied_call_args(self):
+        def func_0(a, b=5, *v, **k):
+            return(a + b + sum(v) + sum(list(k.values())))
+>       tied_args, args, kwargs = metawrap.tied_call_args(
+            func_0, 1
+        )
+tests/test_metawrap.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+a_callable = <function TestWrappers.test_tied_call_args.<locals>.func_0 at 0x7b80fa813740>
+args = (1,), kwargs = {}
+    def tied_call_args(a_callable, *args, **kwargs):
+        """
+            Ties all the args to their respective variable names.
+            Args:
+                a_callable(callable):     some callable.
+                *args(callable):          positional arguments for the callable.
+                **kwargs(callable):       keyword arguments for the callable.
+            Returns:
+                args (tuple):             ordered dictionary of arguments name and
+                                          their values, all variadic position
+                                          arguments, all variadic keyword
+                                          arguments.
+        """
+>       sig = inspect.getargspec(a_callable)
+              ^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?
+metawrap/metawrap.py:399: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_metawrap.py::TestWrappers::test_repack_call_args - Attribut...
+FAILED tests/test_metawrap.py::TestWrappers::test_tied_call_args - AttributeE...
+2 failed, 19 passed in 0.08s
+===RUNNER===pytest
+===DONE===

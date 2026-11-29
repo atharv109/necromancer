@@ -1,0 +1,723 @@
+--- a/test/test_html_linter.py
++++ b/test/test_html_linter.py
+@@ -33,93 +33,93 @@
+ class TestHTML5Linter(unittest.TestCase):
+     def test_doctype(self):
+         # Non HTML5 doctype
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.DocumentTypeMessage(
+                 line=1, column=1, declaration='<!DOCTYPE html PUBLIC>')],
+             html_linter.HTML5Linter('<!DOCTYPE html PUBLIC>').messages
+         )
+         # Extra whitespace
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.DocumentTypeMessage(
+                 line=1, column=1, declaration='<!DOCTYPE  html>')],
+             html_linter.HTML5Linter('<!DOCTYPE  html>').messages
+         )
+         # The right doctype
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter('<!DOCTYPE html>').messages
+         )
+ 
+     def test_entity_references(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.EntityReferenceMessage(
+                 line=1, column=2, entity='&aacute;')],
+             html_linter.HTML5Linter(' &aacute; ').messages
+         )
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(' &lt; &gt; &nbsp; &amp; ').messages
+         )
+ 
+     def test_entity_references_in_attributes(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.EntityReferenceMessage(
+                 line=1, column=11, entity='&aacute;')],
+             html_linter.HTML5Linter('<a href=" &aacute; ">').messages
+         )
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<a href="&lt; &gt; &nbsp; &amp;">').messages
+         )
+ 
+     def test_entity_reference_must_have_semicolon(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<a href="foo?foo=foo&bar=bar&baz=baz">').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter('<a href=" &aacute= ">').messages
+         )
+ 
+     def test_char_references(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.EntityReferenceMessage(
+                 line=1, column=2, entity='&#32;')],
+             html_linter.HTML5Linter(' &#32; ').messages
+         )
+ 
+     def test_char_references_in_attributes(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.EntityReferenceMessage(
+                 line=1, column=11, entity='&#32;')],
+             html_linter.HTML5Linter('<a href=" &#32; ">').messages
+         )
+ 
+     def test_char_reference_must_have_semicolon(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter('<a href=" &#32= ">').messages
+         )
+ 
+     def test_trailing_whitespace(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.TrailingWhitespaceMessage(
+                 line=1, column=4, whitespace=' ')],
+             html_linter.HTML5Linter('foo \n').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.TrailingWhitespaceMessage(
+                 line=1, column=4, whitespace=' '),
+              html_linter.TrailingWhitespaceMessage(
+                 line=2, column=5, whitespace='  ')],
+             html_linter.HTML5Linter('foo \nbarz  \n').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.TrailingWhitespaceMessage(
+                 line=1, column=4, whitespace='\t \t'),
+              html_linter.TabMessage(line=1, column=4),
+@@ -127,49 +127,49 @@
+             html_linter.HTML5Linter('foo\t \t\r').messages
+         )
+         # Only complaint before a newline
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter('a  ').messages
+         )
+ 
+     def test_tabs(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.TabMessage(line=1, column=3)],
+             html_linter.HTML5Linter('  \t\t').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.TabMessage(line=1, column=3),
+              html_linter.TabMessage(line=2, column=1)],
+             html_linter.HTML5Linter('  \ta\n\ta').messages
+         )
+ 
+     def test_charset(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.CharsetMessage(line=1, column=16, charset='foo')],
+             html_linter.HTML5Linter('<meta charset="foo">').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.CharsetMessage(line=1, column=16, charset='UTF-8')],
+             html_linter.HTML5Linter('<meta charset="UTF-8">').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter('<meta charset="utf-8">').messages
+         )
+ 
+     def test_charset_not_present(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.CharsetMessage(line=1, column=1)],
+             html_linter.HTML5Linter('<meta description="foo">').messages
+         )
+         # We add the attribute so the optional tag check is not raised
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.CharsetMessage(line=2, column=22)],
+             html_linter.HTML5Linter('\n<head data-lang="en">').messages
+         )
+ 
+     def test_close_void_tags(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.VoidElementMessage(
+                 line=1, column=4, tag='br', trailing_chars='/'),
+              html_linter.VoidElementMessage(
+@@ -181,7 +181,7 @@
+         )
+ 
+     def test_close_optional_tags(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.OptionalTagMessage(line=1, column=7, tag='p'),
+              html_linter.OptionalTagMessage(line=2, column=3, tag='body'),
+              html_linter.OptionalTagMessage(line=3, column=1, tag='html')],
+@@ -189,26 +189,26 @@
+         )
+ 
+     def test_open_optional_tag(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.OptionalTagMessage(
+                 line=1, column=1, tag='html', opening=True),
+              html_linter.OptionalTagMessage(
+                 line=1, column=10, tag='body', opening=True)],
+             html_linter.HTML5Linter('<html>foo<body>').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<html data-lang="en">foo<body data-lang="en">').messages
+         )
+ 
+     def test_link_type(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.TypeAttributeMessage(line=1, column=7, tag='link')],
+             html_linter.HTML5Linter(
+                 '<link type="text/css" href="foo.css">').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<link href="foo.css">\n' +
+@@ -216,7 +216,7 @@
+         )
+ 
+     def test_style_type(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ConcernsSeparationMessage(
+                 line=1, column=1, tag='style'),
+              html_linter.TypeAttributeMessage(line=1, column=8, tag='style')],
+@@ -224,12 +224,12 @@
+         )
+ 
+     def test_script_type(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.TypeAttributeMessage(line=1, column=9, tag='script')],
+             html_linter.HTML5Linter(
+                 '<script type="text/javascript" src="foo.js">').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<script src="foo.js">\n' +
+@@ -237,18 +237,18 @@
+         )
+ 
+     def test_script_with_content(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ConcernsSeparationMessage(
+                 line=1, column=1, tag='script')],
+             html_linter.HTML5Linter('<script></script>').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter('<script src="foo.js"></script>').messages
+         )
+ 
+     def test_inline_script_with_charset(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ConcernsSeparationMessage(
+                 line=1, column=1, tag='script'),
+              html_linter.InvalidAttributeMessage(
+@@ -256,14 +256,14 @@
+             html_linter.HTML5Linter(
+                 '<script charset="utf-8"></script>').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<script src="foo.js" charset="utf-8"></script>').messages
+         )
+ 
+     def test_script_with_obsolete_language(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ConcernsSeparationMessage(
+                 line=1, column=1, tag='script'),
+              html_linter.InvalidAttributeMessage(
+@@ -271,7 +271,7 @@
+             html_linter.HTML5Linter(
+                 '<script language="foo"></script>').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.InvalidAttributeMessage(
+                 line=1, column=22, attribute='language')],
+             html_linter.HTML5Linter(
+@@ -279,32 +279,32 @@
+         )
+ 
+     def test_style_tag(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ConcernsSeparationMessage(
+                 line=1, column=1, tag='style')],
+             html_linter.HTML5Linter('<style></style>').messages
+         )
+ 
+     def test_style_attribute(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ConcernsSeparationMessage(
+                 line=1, column=4, tag='a', attribute='style')],
+             html_linter.HTML5Linter('<a style="color:red">a</a>').messages
+         )
+ 
+     def test_a_tag_with_javascript(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ConcernsSeparationMessage(
+                 line=1, column=10, tag='a', attribute='href')],
+             html_linter.HTML5Linter('<a href="javascript:foo();">').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter('<a href="foo">').messages
+         )
+ 
+     def test_a_tag_with_void_zero(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.VoidZeroMessage(line=1, column=10),
+              html_linter.VoidZeroMessage(line=2, column=10),
+              html_linter.VoidZeroMessage(line=3, column=10)],
+@@ -315,21 +315,21 @@
+         )
+ 
+     def test_a_tag_with_name_attribute(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.InvalidAttributeMessage(
+                 line=1, column=4, attribute='name')],
+             html_linter.HTML5Linter('<a name="foo">').messages
+         )
+ 
+     def test_tag_with_event_handler(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ConcernsSeparationMessage(
+                 line=1, column=7, tag='body', attribute='onload')],
+             html_linter.HTML5Linter('<body onload="foo();">').messages
+         )
+ 
+     def test_tag_with_event_handler_and_js_protocol(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ConcernsSeparationMessage(
+                 line=1, column=7, tag='body', attribute='onload'),
+              html_linter.InvalidHandlerMessage(
+@@ -339,7 +339,7 @@
+         )
+ 
+     def test_urls_have_protocol(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ProtocolMessage(line=1, column=10, protocol='http:'),
+              html_linter.ProtocolMessage(
+                 line=2, column=11, protocol='https:')],
+@@ -347,14 +347,14 @@
+                 '<a href="http://foo.com">\n' +
+                 '<img src="https://foo.com">').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<a href="//foo.com">\n<img src="//foo.com">').messages
+         )
+ 
+     def test_names(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.NameMessage(
+                 line=1, column=10, attribute='id', value='a_b'),
+              html_linter.NameMessage(
+@@ -368,14 +368,14 @@
+                 '<img class="Foo">\n' +
+                 '<div class="a_b" id="Foo">').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<div id="a-b">\n<img class="foo">').messages
+         )
+ 
+     def test_case(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.CapitalizationMessage(line=1, column=2, tag='A'),
+              html_linter.CapitalizationMessage(
+                 line=1, column=4, tag='A', attribute='HREF'),
+@@ -390,21 +390,21 @@
+     def test_case_with_numeric_attribute(self):
+         # Tests https://github.com/deezer/html-linter/issues/3, because of
+         # python bug http://bugs.python.org/issue13822.
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<a href="" 0>foo</a>').messages
+         )
+ 
+     def test_quotation(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.QuotationMessage(line=1, column=9, quotation="'"),
+              html_linter.QuotationMessage(line=1, column=22, quotation='')],
+             html_linter.HTML5Linter('<a href=\'foo\' target=_blank>').messages
+         )
+ 
+     def test_indentation(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.IndentationMessage(
+                 line=2, column=1, indent=3, max_indent=2)],
+             html_linter.HTML5Linter('<div>\n   <a>').messages
+@@ -412,26 +412,26 @@
+         # If we indented by something that is not a multiple of two, we
+         # normalize it to a multiple of two so to minimize subsequent
+         # false positives.
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.IndentationMessage(
+                 line=2, column=1, indent=1, max_indent=2)],
+             html_linter.HTML5Linter('<div>\n <a>\n</div>').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.IndentationMessage(
+                 line=2, column=1, indent=1, max_indent=4)],
+             html_linter.HTML5Linter('  <a></a>\n </div>\n<div>').messages
+         )
+         # If we indented by something greater than the maximum allowed we
+         # normalize it to the previous maximum.
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.IndentationMessage(
+                 line=2, column=1, indent=3, max_indent=2)],
+             html_linter.HTML5Linter('<a></a>\n   </div>\n    <div>').messages
+         )
+         # This case should raise two warnings, because the first indentation is
+         # normalized to 2 spaces and the second is 6 spaces.
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.IndentationMessage(
+                 line=2, column=1, indent=3, max_indent=2),
+              html_linter.IndentationMessage(
+@@ -439,24 +439,24 @@
+             html_linter.HTML5Linter('<a></a>\n   </div>\n      <div>').messages
+         )
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter('<div>\n  <a>').messages
+         )
+         # Tabs are replaced by two spaces, so we are only getting the Tab error.
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.TabMessage(line=2, column=1)],
+             html_linter.HTML5Linter('<div>\n\t<a>').messages
+         )
+ 
+     def test_spaces_between_tags(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter('<div> <a>   <img>').messages
+         )
+ 
+     def test_formatting(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.FormattingMessage(line=1, column=5, tag='li'),
+              html_linter.FormattingMessage(line=1, column=9, tag='div'),
+              html_linter.FormattingMessage(line=1, column=14, tag='table'),
+@@ -466,7 +466,7 @@
+         )
+ 
+     def test_boolean_attribute(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.BooleanAttributeMessage(
+                 line=1, column=21, attribute='checked', value='checked'),
+              html_linter.BooleanAttributeMessage(
+@@ -475,14 +475,14 @@
+                 '<input type="radio" checked="checked">\n' +
+                 '<video autoplay="">').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<input type="radio" checked>\n<video autoplay>').messages
+         )
+ 
+     def test_http_equiv(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.HTTPEquivMessage(
+                 line=2, column=7, http_equiv='content-type'),
+              html_linter.HTTPEquivMessage(
+@@ -503,7 +503,7 @@
+                 '<meta http-equiv="set-cookie">\n' +
+                 '<meta http-equiv="foo">').messages
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<meta charset="utf-8">\n' +
+@@ -513,7 +513,7 @@
+         )
+ 
+     def test_whitespaces(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [html_linter.ExtraWhitespaceMessage(line=1, column=4),
+              html_linter.ExtraWhitespaceMessage(line=1, column=10),
+              html_linter.ExtraWhitespaceMessage(line=1, column=12),
+@@ -529,13 +529,13 @@
+         # ExtraWhitespaceMessage because we want to reduce the number of
+         # messages and the VoidElementMessage alreadys asks to remove the
+         # whitespace.
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter('<a href="foo">Foo</a>').messages
+         )
+ 
+     def test_multiline_tag_whitespaces(self):
+-        self.assertEquals(
++        self.assertEqual(
+             [],
+             html_linter.HTML5Linter(
+                 '<a href="foo"\n  target="_blank">Foo</a>').messages
+@@ -553,14 +553,14 @@
+                                               'valid.html')).read()
+ 
+     def test_invalid(self):
+-        self.assertEquals(
++        self.assertEqual(
+             49, len(html_linter.lint(self.invalid_html).split('\n')))
+-        self.assertEquals(
++        self.assertEqual(
+             48,
+             len(html_linter.lint(
+                 self.invalid_html,
+                 exclude=[html_linter.HTTPEquivMessage]).split('\n')))
+-        self.assertEquals(
++        self.assertEqual(
+             43,
+             len(html_linter.lint(
+                 self.invalid_html,
+@@ -568,7 +568,7 @@
+                          html_linter.OptionalTagMessage]).split('\n')))
+ 
+     def test_valid(self):
+-        self.assertEquals('', html_linter.lint(self.valid_html))
++        self.assertEqual('', html_linter.lint(self.valid_html))
+ 
+ 
+ class TestHTML5LinterMain(unittest.TestCase):
+@@ -587,32 +587,32 @@
+     def test_valid(self):
+         files = [self.valid]
+         output, exit_code = self.call_main(FILENAME=files)
+-        self.assertEquals(0, len(output))
+-        self.assertEquals(exit_code, 0)
++        self.assertEqual(0, len(output))
++        self.assertEqual(exit_code, 0)
+ 
+     def test_invalid(self):
+         files = [self.invalid]
+         output, exit_code = self.call_main(FILENAME=files)
+-        self.assertEquals(49, len(output))
+-        self.assertEquals(exit_code, 2)
++        self.assertEqual(49, len(output))
++        self.assertEqual(exit_code, 2)
+ 
+     def test_multiple(self):
+         files = [self.valid, self.invalid, self.more_invalid]
+         output, exit_code = self.call_main(FILENAME=files)
+-        self.assertEquals(50, len(output))
+-        self.assertEquals(exit_code, 2)
++        self.assertEqual(50, len(output))
++        self.assertEqual(exit_code, 2)
+ 
+     def test_invalid_disable(self):
+         output, exit_code = self.call_main(**{'--disable': 'foobar'})
+-        self.assertEquals(exit_code, 1)
++        self.assertEqual(exit_code, 1)
+ 
+     def test_printfilename(self):
+         files = [self.more_invalid]
+         output, exit_code = self.call_main(
+             **{'FILENAME': files, '--printfilename': True})
+-        self.assertEquals(1, len(output))
++        self.assertEqual(1, len(output))
+         self.assertTrue(self.more_invalid in output[0])
+-        self.assertEquals(exit_code, 2)
++        self.assertEqual(exit_code, 2)
+ 
+ 
+ class TestHTML5LinterUtils(unittest.TestCase):
+@@ -626,56 +626,56 @@
+         return linter
+ 
+     def test_get_indentation(self):
+-        self.assertEquals(
++        self.assertEqual(
+             None, self.get_linter(' ', (1, 0))._get_indentation())
+-        self.assertEquals(
++        self.assertEqual(
+             None, self.get_linter(' ', (1, 2))._get_indentation())
+-        self.assertEquals(
++        self.assertEqual(
+             None, self.get_linter(' a', (1, 1))._get_indentation())
+-        self.assertEquals(
++        self.assertEqual(
+             1, self.get_linter(' ', (1, 1))._get_indentation())
+-        self.assertEquals(
++        self.assertEqual(
+             2, self.get_linter('  ', (1, 1))._get_indentation())
+-        self.assertEquals(
++        self.assertEqual(
+             2, self.get_linter('\t', (1, 1))._get_indentation())
+-        self.assertEquals(
++        self.assertEqual(
+             4, self.get_linter('\t\t', (1, 1))._get_indentation())
+-        self.assertEquals(
++        self.assertEqual(
+             5, self.get_linter('\t \t', (1, 1))._get_indentation())
+-        self.assertEquals(
++        self.assertEqual(
+             3, self.get_linter(' \n \n   ', (1, 2))._get_indentation())
+-        self.assertEquals(
++        self.assertEqual(
+             None, self.get_linter(' \n \n   a', (1, 2))._get_indentation())
+ 
+     def test_get_line_column(self):
+-        self.assertEquals((2, 10),
++        self.assertEqual((2, 10),
+                           html_linter.get_line_column('foo', 2, 8, 2))
+-        self.assertEquals((3, 3),
++        self.assertEqual((3, 3),
+                           html_linter.get_line_column('foo\nbar', 2, 8, 6))
+-        self.assertEquals((3, 3),
++        self.assertEqual((3, 3),
+                           html_linter.get_line_column('foo\nbar\n', 2, 8, 6))
+-        self.assertEquals((3, 4),
++        self.assertEqual((3, 4),
+                           html_linter.get_line_column('foo\nbar\n', 2, 8, 7))
+-        self.assertEquals((4, 1),
++        self.assertEqual((4, 1),
+                           html_linter.get_line_column('foo\nbar\n', 2, 8, 8))
+ 
+     def test_get_attribute_line_column(self):
+-        self.assertEquals(
++        self.assertEqual(
+             (2, 11),
+             html_linter.get_attribute_line_column(
+                 '<a href="foo">', 2, 8, 'href'))
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             (3, 3),
+             html_linter.get_attribute_line_column(
+                 '<a href="foo"\n  target="_blank">', 2, 8, 'target'))
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             (3, 19),
+             html_linter.get_attribute_line_column(
+                 '<a href="foo"\n  target="_blank" itemprop>', 2, 8, 'itemprop'))
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             (3, 2),
+             html_linter.get_attribute_line_column(
+                 '<a href=" itemprop "\n itemprop>', 2, 8, 'itemprop'))
+@@ -685,37 +685,37 @@
+                 '<a href=" itemprop "\n itemprop>', 2, 8, 'target')
+ 
+     def test_get_value_line_column(self):
+-        self.assertEquals(
++        self.assertEqual(
+             (2, 17),
+             html_linter.get_value_line_column(
+                 '<a href="foo">', 2, 8, 'href'))
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             (2, 17),
+             html_linter.get_value_line_column(
+                 '<a href=\'foo\'>', 2, 8, 'href'))
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             (2, 16),
+             html_linter.get_value_line_column(
+                 '<a href=foo>', 2, 8, 'href'))
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             (2, 18),
+             html_linter.get_value_line_column(
+                 '<a href= "foo">', 2, 8, 'href'))
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             (3, 11),
+             html_linter.get_value_line_column(
+                 '<a href="foo"\n  target="_blank">', 2, 8, 'target'))
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             (3, 27),
+             html_linter.get_value_line_column(
+                 '<a href="foo"\n  target="_blank" itemprop>', 2, 8, 'itemprop'))
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             (3, 10),
+             html_linter.get_value_line_column(
+                 '<a href=" itemprop "\n itemprop>', 2, 8, 'itemprop'))

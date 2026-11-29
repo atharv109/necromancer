@@ -1,0 +1,60 @@
+=============================== warnings summary ===============================
+hydrobox/tests/test_geostat.py::test_gridsearch_variogram
+  /tmp/.local/lib/python3.13/site-packages/sklearn/model_selection/_validation.py:960: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+  Traceback (most recent call last):
+    File "/tmp/.local/lib/python3.13/site-packages/sklearn/model_selection/_validation.py", line 949, in _score
+      scores = scorer(estimator, X_test, y_test, **score_params)
+    File "/tmp/.local/lib/python3.13/site-packages/sklearn/metrics/_scorer.py", line 537, in __call__
+      return estimator.score(*args, **kwargs)
+             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/skgstat/interfaces/variogram_estimator.py", line 176, in score
+      return self.variogram.cross_validate(
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+          n=n,
+          ^^^^
+          metric=self.use_score,
+          ^^^^^^^^^^^^^^^^^^^^^^
+          seed=self._kwargs.get('seed')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      )
+      ^
+    File "/tmp/.local/lib/python3.13/site-packages/skgstat/Variogram.py", line 2674, in cross_validate
+      return cross_validation.jacknife(
+             ~~~~~~~~~~~~~~~~~~~~~~~~~^
+          self,
+          ^^^^^
+      ...<2 lines>...
+          seed=seed
+          ^^^^^^^^^
+      )
+      ^
+    File "/tmp/.local/lib/python3.13/site-packages/skgstat/util/cross_validation.py", line 66, in jacknife
+      deviations = np.fromiter(cros_val_map, dtype=float)
+    File "/tmp/.local/lib/python3.13/site-packages/skgstat/util/cross_validation.py", line 13, in _interpolate
+      ok = OrdinaryKriging(variogram, coordinates=c, values=v)
+    File "/tmp/.local/lib/python3.13/site-packages/skgstat/Kriging.py", line 264, in __init__
+      self.precision = precision
+      ^^^^^^^^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/skgstat/Kriging.py", line 365, in precision
+      self._precalculate_matrix()
+      ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+    File "/tmp/.local/lib/python3.13/site-packages/skgstat/Kriging.py", line 664, in _precalculate_matrix
+      self._prec_g = self.gamma_model(self._prec_dist)
+                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/skgstat/Variogram.py", line 1903, in fitted_model
+      return model(x, *cof)
+    File "/tmp/.local/lib/python3.13/site-packages/skgstat/models.py", line 15, in wrapper
+      return np.fromiter(mapping, dtype=float)
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/skgstat/models.py", line 14, in <lambda>
+      mapping = map(lambda h: func(h, *new_args, **kwargs), args[0])
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  ZeroDivisionError: division by zero
+    warnings.warn(
+hydrobox/tests/test_geostat.py::test_gridsearch_variogram
+  /tmp/.local/lib/python3.13/site-packages/sklearn/model_selection/_search.py:1237: UserWarning: One or more of the test scores are non-finite: [12.90039421 12.90040393         nan]
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 2 warnings in 32.58s
+===RUNNER===pytest
+===DONE===

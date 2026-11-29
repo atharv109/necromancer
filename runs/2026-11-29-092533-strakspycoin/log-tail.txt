@@ -1,0 +1,60 @@
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/strakspycoin-0.80/pycoin/services/__init__.py", line 1, in <module>
+    from .providers import (spendables_for_address, get_tx_db,
+                            get_default_providers_for_netcode, set_default_providers_for_netcode)
+  File "/work/src/strakspycoin-0.80/pycoin/services/providers.py", line 5, in <module>
+    from pycoin.networks.default import get_current_netcode
+  File "/work/src/strakspycoin-0.80/pycoin/networks/__init__.py", line 2, in <module>
+    from .registry import (  # noqa
+    ...<5 lines>...
+    )
+  File "/work/src/strakspycoin-0.80/pycoin/networks/registry.py", line 1, in <module>
+    from .all import BUILT_IN_NETWORKS
+  File "/work/src/strakspycoin-0.80/pycoin/networks/all.py", line 5, in <module>
+    from pycoin.tx.Tx import Tx as BitcoinTx
+  File "/work/src/strakspycoin-0.80/pycoin/tx/Tx.py", line 41, in <module>
+    from .TxIn import TxIn
+  File "/work/src/strakspycoin-0.80/pycoin/tx/TxIn.py", line 34, in <module>
+    from .script.vm import verify_script
+  File "/work/src/strakspycoin-0.80/pycoin/tx/script/vm.py", line 40, in <module>
+    from .eval_script import eval_script
+  File "/work/src/strakspycoin-0.80/pycoin/tx/script/eval_script.py", line 38, in <module>
+    from .check_signature import op_checksig, op_checkmultisig
+  File "/work/src/strakspycoin-0.80/pycoin/tx/script/check_signature.py", line 42, in <module>
+    from .microcode import VCH_TRUE, VCH_FALSE
+  File "/work/src/strakspycoin-0.80/pycoin/tx/script/microcode.py", line 539, in <module>
+    MICROCODE_LOOKUP = build_ops_lookup()
+  File "/work/src/strakspycoin-0.80/pycoin/tx/script/microcode.py", line 534, in build_ops_lookup
+    f.require_minimal = len(inspect.getargspec(f).args) > 1
+                            ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?
+======================================================================
+ERROR: pycoin.tx.pay_to (unittest.loader._FailedTest.pycoin.tx.pay_to)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pycoin.tx.pay_to
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/strakspycoin-0.80/pycoin/tx/pay_to/__init__.py", line 11, in <module>
+    from .ScriptMultisig import ScriptMultisig
+  File "/work/src/strakspycoin-0.80/pycoin/tx/pay_to/ScriptMultisig.py", line 2, in <module>
+    from ..script.check_signature import parse_signature_blob
+  File "/work/src/strakspycoin-0.80/pycoin/tx/script/check_signature.py", line 42, in <module>
+    from .microcode import VCH_TRUE, VCH_FALSE
+  File "/work/src/strakspycoin-0.80/pycoin/tx/script/microcode.py", line 539, in <module>
+    MICROCODE_LOOKUP = build_ops_lookup()
+  File "/work/src/strakspycoin-0.80/pycoin/tx/script/microcode.py", line 534, in build_ops_lookup
+    f.require_minimal = len(inspect.getargspec(f).args) > 1
+                            ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+FAILED (errors=4)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

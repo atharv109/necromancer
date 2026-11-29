@@ -1,0 +1,126 @@
+--- a/tests/test_basic.py
++++ b/tests/test_basic.py
+@@ -43,14 +43,14 @@
+         i = Int
+         res = i().build()
+         val = gutils.val(res)
+-        self.assertRegexpMatches(val, gutils.binstr(r'^(-)?\d+$'))
++        self.assertRegex(val, gutils.binstr(r'^(-)?\d+$'))
+     
+     @loop
+     def test_uint(self):
+         i = UInt
+         res = i().build()
+         val = gutils.val(res)
+-        self.assertRegexpMatches(val, gutils.binstr(r'^\d+$'))
++        self.assertRegex(val, gutils.binstr(r'^\d+$'))
+ 
+     @loop
+     def test_int_min_max(self):
+@@ -152,20 +152,20 @@
+         f = Float
+         res = f().build()
+         val = gutils.val(res)
+-        self.assertRegexpMatches(val, gutils.binstr(r'^(-)?\d+(\.\d+)?$'))
++        self.assertRegex(val, gutils.binstr(r'^(-)?\d+(\.\d+)?$'))
+     
+     @loop
+     def test_ufloat(self):
+         f = UFloat
+         res = f().build()
+         val = gutils.val(res)
+-        self.assertRegexpMatches(val, gutils.binstr(r'^\d+(\.\d+)?$'))
++        self.assertRegex(val, gutils.binstr(r'^\d+(\.\d+)?$'))
+     
+     @loop
+     def test_string_charset(self):
+         s = String(charset="abc")
+         res = s.build()
+-        self.assertRegexpMatches(res, gutils.binstr(r'^[abc]*$'))
++        self.assertRegex(res, gutils.binstr(r'^[abc]*$'))
+     
+     @loop
+     def test_string_min_max(self):
+@@ -208,13 +208,13 @@
+     def test_join_fields(self):
+         j = Join(UInt, "b", sep=",")
+         res = j.build()
+-        self.assertRegexpMatches(res, gutils.binstr(r'^\d+,b'))
++        self.assertRegex(res, gutils.binstr(r'^\d+,b'))
+ 
+     @loop
+     def test_join_fields2(self):
+         j = Join(UInt, "b", sep="X")
+         res = j.build()
+-        self.assertRegexpMatches(res, gutils.binstr(r'^\d+Xb'))
++        self.assertRegex(res, gutils.binstr(r'^\d+Xb'))
+ 
+     def test_join_max(self):
+         num_items = {}
+@@ -222,7 +222,7 @@
+             # should generate 0-9 items, not 10
+             j = Join(UInt, sep=",", max=10)
+             res = j.build()
+-            self.assertRegexpMatches(res, gutils.binstr(r'^\d+(,\d+)*'))
++            self.assertRegex(res, gutils.binstr(r'^\d+(,\d+)*'))
+             sep_count = res.count(b",")
+             num_items.setdefault(sep_count, 0)
+             num_items[sep_count] += 1
+@@ -243,28 +243,28 @@
+         data = UInt & "," & UInt
+         res = data.build()
+         val = gutils.val(res)
+-        self.assertRegexpMatches(val, gutils.binstr(r'^\d+,\d+$'))
++        self.assertRegex(val, gutils.binstr(r'^\d+,\d+$'))
+     
+     @loop
+     def test_and_explicit(self):
+         data = And(UInt, ",", UInt)
+         res = data.build()
+         val = gutils.val(res)
+-        self.assertRegexpMatches(val, gutils.binstr(r'^\d+,\d+$'))
++        self.assertRegex(val, gutils.binstr(r'^\d+,\d+$'))
+ 
+     @loop
+     def test_or_operator(self):
+         data = UInt | "hello"
+         res = data.build()
+         val = gutils.val(res)
+-        self.assertRegexpMatches(val, gutils.binstr(r'^(\d+|hello)'))
++        self.assertRegex(val, gutils.binstr(r'^(\d+|hello)'))
+ 
+     @loop
+     def test_or_explicit(self):
+         data = Or(UInt, "hello")
+         res = data.build()
+         val = gutils.val(res)
+-        self.assertRegexpMatches(val, gutils.binstr(r'^(\d+|hello)'))
++        self.assertRegex(val, gutils.binstr(r'^(\d+|hello)'))
+ 
+     def test_or_probabilities(self):
+         """Make sure that Or does its probabilities correctly
+@@ -318,21 +318,21 @@
+                 "match": lambda x: x == b"a"
+             },
+         }
+-        values = [(v["val"], v["prob"]) for k, v in counts.items()]
++        values = [(v["val"], v["prob"]) for k, v in list(counts.items())]
+         data = WeightedOr(*values)
+ 
+         for x in six.moves.range(LOOP_NUM):
+             res = data.build()
+             val = gutils.val(res)
+             matched = False
+-            for val_name, val_info in counts.items():
++            for val_name, val_info in list(counts.items()):
+                 if val_info["match"](val):
+                     val_info["count"] += 1
+                     matched = True
+             if matched is False:
+                 raise Exception("Something went wrong, could not match to a value")
+ 
+-        for val_name, val_info in counts.items():
++        for val_name, val_info in list(counts.items()):
+             percent = val_info["count"] / float(LOOP_NUM)
+             diff = abs(percent - val_info["prob"])
+             self.assertLess(diff, PERCENT_ERROR, "{}: {}/{} == {}% error, bad".format(

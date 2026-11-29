@@ -1,0 +1,60 @@
+    return resource.open('r', encoding=encoding, errors=errors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = PosixPath('/work/src/ofxstatement-fr-banquepostale-0.0.1/src/tests/resources/releve.txt')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'strict'
+newline = None
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/ofxstatement-fr-banquepostale-0.0.1/src/tests/resources/releve.txt'
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+_____________ BanquePostaleParserTest.test_split_records_truncated _____________
+self = <tests.test_banquepostale.BanquePostaleParserTest testMethod=test_split_records_truncated>
+    def test_split_records_truncated(self):
+        "Parsing of a truncated statement"
+>       self.parser.input = pkg_resources.open_text(
+            resources, "bad_releve.txt", encoding="utf-8")
+src/tests/test_banquepostale.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/importlib/resources/_functional.py:20: in open_text
+    return resource.open('r', encoding=encoding, errors=errors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = PosixPath('/work/src/ofxstatement-fr-banquepostale-0.0.1/src/tests/resources/bad_releve.txt')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'strict'
+newline = None
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/ofxstatement-fr-banquepostale-0.0.1/src/tests/resources/bad_releve.txt'
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+=============================== warnings summary ===============================
+src/tests/test_banquepostale.py::BanquePostaleParserTest::test_parse_record_achat_cb
+  /tmp/.local/lib/python3.13/site-packages/ofxstatement/plugins/fr/banquepostale.py:288: DeprecationWarning: Parsing dates involving a day of month without a year specified is ambiguious
+  and fails to parse leap day. The default behavior will change in Python 3.15
+  to either always raise an exception or to use a different default year (TBD).
+  To avoid trouble, add a specific year to the input & format.
+  See https://github.com/python/cpython/issues/70647.
+    short_date = datetime.datetime.strptime(line.date, "%d/%m")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED src/tests/test_banquepostale.py::BanquePostaleParserTest::test_split_records_ok
+FAILED src/tests/test_banquepostale.py::BanquePostaleParserTest::test_split_records_truncated
+2 failed, 23 passed, 1 warning in 0.08s
+===RUNNER===pytest
+===DONE===

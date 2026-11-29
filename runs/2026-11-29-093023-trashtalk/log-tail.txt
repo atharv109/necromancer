@@ -1,0 +1,9 @@
+............                                                             [100%]
+=============================== warnings summary ===============================
+tests/test_trash.py:140
+  /work/src/trashtalk-0.0.6.1/tests/test_trash.py:140: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if p.name is not "dir":
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 1 warning in 0.10s
+===RUNNER===pytest
+===DONE===

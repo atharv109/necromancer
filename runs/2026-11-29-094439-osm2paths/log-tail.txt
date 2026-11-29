@@ -1,0 +1,54 @@
+.....FF........F                                                         [100%]
+=================================== FAILURES ===================================
+________________ TestConvertGraphTest.test_converting_K4_graph _________________
+self = <tests.convert_graph_test.TestConvertGraphTest testMethod=test_converting_K4_graph>
+    def test_converting_K4_graph(self):
+        g = self.create_graph(number_nodes=4)
+        g.add_edge(Edge(s=0, t=1, f=True, b=True, data=self.edge_data()))
+        g.add_edge(Edge(s=1, t=2, f=True, b=True, data=self.edge_data()))
+        g.add_edge(Edge(s=2, t=3, f=True, b=True, data=self.edge_data()))
+        g.add_edge(Edge(s=3, t=0, f=True, b=True, data=self.edge_data()))
+        g.add_edge(Edge(s=1, t=3, f=True, b=True, data=self.edge_data()))
+        g.add_edge(Edge(s=0, t=2, f=True, b=True, data=self.edge_data()))
+>       nx_graph = convert_to_networkx(g)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+src/vendors/OsmToRoadGraph/tests/convert_graph_test.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+graph = <graph.graph.Graph object at 0x78203c7e3f20>
+    def convert_to_networkx(graph):
+>       import networkx as nx
+E       ModuleNotFoundError: No module named 'networkx'
+src/vendors/OsmToRoadGraph/graph/convert_graph.py:3: ModuleNotFoundError
+________________ TestConvertGraphTest.test_if_data_is_converted ________________
+self = <tests.convert_graph_test.TestConvertGraphTest testMethod=test_if_data_is_converted>
+    def test_if_data_is_converted(self):
+        g = self.create_graph(number_nodes=2)
+        edge_data = self.edge_data()
+        g.add_edge(Edge(s=0, t=1, f=True, b=True, data=edge_data))
+>       nx_graph = convert_to_networkx(g)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+src/vendors/OsmToRoadGraph/tests/convert_graph_test.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+graph = <graph.graph.Graph object at 0x78203c5c57c0>
+    def convert_to_networkx(graph):
+>       import networkx as nx
+E       ModuleNotFoundError: No module named 'networkx'
+src/vendors/OsmToRoadGraph/graph/convert_graph.py:3: ModuleNotFoundError
+_________________________ IntegrationTest.test_python __________________________
+self = <tests.integration_test.IntegrationTest testMethod=test_python>
+    def test_python(self):
+>       self._execute_program()
+src/vendors/OsmToRoadGraph/tests/integration_test.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vendors/OsmToRoadGraph/tests/integration_test.py:26: in _execute_program
+    self.assertEqual(0, returncode)
+E   AssertionError: 0 != 2
+----------------------------- Captured stderr call -----------------------------
+python3: can't open file '/work/src/osm2paths-0.0.3/run.py': [Errno 2] No such file or directory
+=========================== short test summary info ============================
+FAILED src/vendors/OsmToRoadGraph/tests/convert_graph_test.py::TestConvertGraphTest::test_converting_K4_graph
+FAILED src/vendors/OsmToRoadGraph/tests/convert_graph_test.py::TestConvertGraphTest::test_if_data_is_converted
+FAILED src/vendors/OsmToRoadGraph/tests/integration_test.py::IntegrationTest::test_python
+3 failed, 13 passed in 0.07s
+===RUNNER===pytest
+===DONE===

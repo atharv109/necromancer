@@ -1,0 +1,11 @@
+--- a/todone/commands/tests/test_setup.py
++++ b/todone/commands/tests/test_setup.py
+@@ -88,7 +88,7 @@
+     ):
+         with patch.dict(config.settings, {'database': {'name': ''}}):
+             setup_db(['init'])
+-            self.assertEquals(config.settings['database']['name'], 'test file')
++            self.assertEqual(config.settings['database']['name'], 'test file')
+             mock_save_configuration.assert_called_once_with()
+             MockDatabase.create.assert_called_once_with()
+ 

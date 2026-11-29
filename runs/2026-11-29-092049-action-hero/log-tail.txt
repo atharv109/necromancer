@@ -1,0 +1,17 @@
+..................ss......ssss.......................................... [ 19%]
+........................................................................ [ 39%]
+........................................................................ [ 59%]
+........................................................................ [ 79%]
+........................................................................ [ 98%]
+....                                                                     [100%]
+=============================== warnings summary ===============================
+tests/test_net_utils.py::TestIsURLReachable::test_on_reachable_url
+  /usr/local/lib/python3.13/unittest/case.py:707: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method run_only_when_when_internet_is_up.<locals>.run_only_when_when_internet_is_up_wrapper of <tests.test_net_utils.TestIsURLReachable testMethod=test_on_reachable_url>>)
+    return self.run(*args, **kwds)
+tests/test_net_utils.py::TestStatusCodeFromResponseToRequestURL::test_on_reachable_url
+  /usr/local/lib/python3.13/unittest/case.py:707: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method run_only_when_when_internet_is_up.<locals>.run_only_when_when_internet_is_up_wrapper of <tests.test_net_utils.TestStatusCodeFromResponseToRequestURL testMethod=test_on_reachable_url>>)
+    return self.run(*args, **kwds)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+358 passed, 6 skipped, 2 warnings in 2.54s
+===RUNNER===pytest
+===DONE===

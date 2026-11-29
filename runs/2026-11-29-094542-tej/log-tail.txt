@@ -1,0 +1,60 @@
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+__________________________ TestDestination.test_parse __________________________
+    def getuser():
+        """Get the username from the environment or password database.
+        First try various environment variables, then the password
+        database.  This works on Windows as long as USERNAME is set.
+        Any failure to find a username raises OSError.
+        .. versionchanged:: 3.13
+            Previously, various exceptions beyond just :exc:`OSError`
+            were raised.
+        """
+        for name in ('LOGNAME', 'USER', 'LNAME', 'USERNAME'):
+            user = os.environ.get(name)
+            if user:
+                return user
+        try:
+            import pwd
+>           return pwd.getpwuid(os.getuid())[0]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'getpwuid(): uid not found: 1000'
+/usr/local/lib/python3.13/getpass.py:173: KeyError
+The above exception was the direct cause of the following exception:
+self = <tests.test_parsing.TestDestination testMethod=test_parse>
+    def test_parse(self):
+        parse = tej.submission.parse_ssh_destination
+>       user = getpass.getuser()
+               ^^^^^^^^^^^^^^^^^
+tests/test_parsing.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def getuser():
+        """Get the username from the environment or password database.
+        First try various environment variables, then the password
+        database.  This works on Windows as long as USERNAME is set.
+        Any failure to find a username raises OSError.
+        .. versionchanged:: 3.13
+            Previously, various exceptions beyond just :exc:`OSError`
+            were raised.
+        """
+        for name in ('LOGNAME', 'USER', 'LNAME', 'USERNAME'):
+            user = os.environ.get(name)
+            if user:
+                return user
+        try:
+            import pwd
+            return pwd.getpwuid(os.getuid())[0]
+        except (ImportError, KeyError) as e:
+>           raise OSError('No username set in the environment') from e
+E           OSError: No username set in the environment
+/usr/local/lib/python3.13/getpass.py:175: OSError
+=============================== warnings summary ===============================
+tej/submission.py:6
+  /work/src/tej-0.6/tej/submission.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_parsing.py::TestDestination::test_parse - OSError: No usern...
+1 failed, 4 passed, 1 warning in 0.25s
+===RUNNER===pytest
+===DONE===

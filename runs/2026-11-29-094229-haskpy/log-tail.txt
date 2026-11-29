@@ -1,0 +1,60 @@
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_bind_apply - ...
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_bind_associativity
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_bind_bind - A...
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_bind_join - A...
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_functor_composition
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_functor_identity
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_functor_map
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_functor_replace
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_monad_left_identity
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_monad_map - A...
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_monad_right_identity
+FAILED haskpy/types/tests/test_identity.py::TestIdentityT::test_type - Attrib...
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_applicative_composition
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_applicative_identity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_applicative_interchange
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_applicative_map
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_apply_apply
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_apply_apply_first
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_apply_apply_second
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_apply_associative_composition
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_bind_apply
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_bind_associativity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_bind_bind
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_bind_join
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_functor_composition
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_functor_identity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_functor_map
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_functor_replace
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_monad_left_identity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_monad_map
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_monad_right_identity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_semigroup_append_and_add
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_semigroup_associativity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunction::test_type
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_applicative_composition
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_applicative_identity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_applicative_interchange
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_applicative_map
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_apply_apply
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_apply_apply_first
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_apply_apply_second
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_apply_associative_composition
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_bind_apply
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_bind_associativity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_bind_bind
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_bind_join
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_functor_composition
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_functor_identity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_functor_map
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_functor_replace
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_monad_left_identity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_monad_map
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_monad_right_identity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_monoid_identity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_semigroup_append_and_add
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_semigroup_associativity
+FAILED haskpy/types/tests/test_uncurried.py::TestUncurriedFunctionMonoid::test_type
+142 failed, 363 passed in 94.65s (0:01:34)
+===RUNNER===pytest
+===DONE===

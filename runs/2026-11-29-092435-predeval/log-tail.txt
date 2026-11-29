@@ -1,0 +1,60 @@
+self = <test_predeval.TestCategorical object at 0x7051787cc8d0>
+capsys = <_pytest.capture.CaptureFixture object at 0x70517880c140>
+    def test_checkexist(self, capsys):
+        """Assert that check_exist correct."""
+        self.con_eval.check_exist([0, 1, 2])
+        captured = capsys.readouterr()
+>       assert captured.out == "Passed exist check; observed=[0 1 2] (Expected [0, 1, 2])\n"
+E       AssertionError: assert 'Passed exist....int64(2)])\n' == 'Passed exist... [0, 1, 2])\n'
+E         
+E         Skipping 38 identical leading characters in diff, use -v to show
+E         - Expected [0, 1, 2])
+E         + Expected [np.int64(0), np.int64(1), np.int64(2)])
+tests/test_predeval.py:200: AssertionError
+_______________________ TestCategorical.test_updateexist _______________________
+self = <test_predeval.TestCategorical object at 0x705178797750>
+capsys = <_pytest.capture.CaptureFixture object at 0x70517880cb90>
+    def test_updateexist(self, capsys):
+        """Assert that update_exist correct."""
+        self.con_eval.update_exist([1, 2])
+        self.con_eval.check_exist([0, 1, 2])
+        captured = capsys.readouterr()
+>       assert captured.out == "Failed exist check; observed=[0 1 2] (Expected [1, 2])\n"
+E       AssertionError: assert 'Failed exist....int64(2)])\n' == 'Failed exist...ted [1, 2])\n'
+E         
+E         Skipping 38 identical leading characters in diff, use -v to show
+E         - Expected [1, 2])
+E         + Expected [np.int64(1), np.int64(2)])
+tests/test_predeval.py:210: AssertionError
+_______________________ TestCategorical.test_check_data ________________________
+self = <test_predeval.TestCategorical object at 0x70521fc848c0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7051787f2350>
+    def test_check_data(self, capsys):
+        """Assert that correctly using check data."""
+        seed(1234)
+        new_out = choice([0, 1, 2], size=(100,))
+        self.con_eval = CategoricalEvaluator(new_out)
+        self.con_eval.check_data(new_out)
+        captured = capsys.readouterr()
+        expect_out = ("Passed exist check; observed=[0 1 2] (Expected [0, 1, 2])\n"
+                      "Passed chi2 check; test statistic=0.0000, p=1.0000\n")
+>       assert captured.out == expect_out
+E       AssertionError: assert 'Passed exist...0, p=1.0000\n' == 'Passed exist...0, p=1.0000\n'
+E         
+E         Skipping 38 identical leading characters in diff, use -v to show
+E         - Expected [0, 1, 2])
+E         + Expected [np.int64(0), np.int64(1), np.int64(2)])
+E           Passed chi2 check; test statistic=0.0000, p=1.0000
+tests/test_predeval.py:238: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_predeval.py::TestCategorical::test_checkexist - AssertionEr...
+FAILED tests/test_predeval.py::TestCategorical::test_updateexist - AssertionE...
+FAILED tests/test_predeval.py::TestCategorical::test_check_data - AssertionEr...
+3 failed, 30 passed, 1 warning in 1.26s
+===RUNNER===pytest
+===DONE===

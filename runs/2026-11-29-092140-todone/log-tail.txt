@@ -1,0 +1,60 @@
+    from todone.tests.base import DB_Backend, FolderMock
+todone/tests/base.py:6: in <module>
+    from playhouse.test_utils import test_database
+E   ImportError: cannot import name 'test_database' from 'playhouse.test_utils' (/tmp/.local/lib/python3.13/site-packages/playhouse/test_utils.py)
+______________ ERROR collecting todone/commands/tests/test_new.py ______________
+ImportError while importing test module '/work/src/todone-0.1.1/todone/commands/tests/test_new.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+todone/commands/tests/test_new.py:10: in <module>
+    from todone.tests.base import DB_Backend, FolderMock
+todone/tests/base.py:6: in <module>
+    from playhouse.test_utils import test_database
+E   ImportError: cannot import name 'test_database' from 'playhouse.test_utils' (/tmp/.local/lib/python3.13/site-packages/playhouse/test_utils.py)
+______________ ERROR collecting todone/tests/test_application.py _______________
+ImportError while importing test module '/work/src/todone-0.1.1/todone/tests/test_application.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+todone/tests/test_application.py:6: in <module>
+    from todone.tests.base import ResetSettings
+todone/tests/base.py:6: in <module>
+    from playhouse.test_utils import test_database
+E   ImportError: cannot import name 'test_database' from 'playhouse.test_utils' (/tmp/.local/lib/python3.13/site-packages/playhouse/test_utils.py)
+_________________ ERROR collecting todone/tests/test_config.py _________________
+ImportError while importing test module '/work/src/todone-0.1.1/todone/tests/test_config.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+todone/tests/test_config.py:8: in <module>
+    from todone.tests.base import ResetSettings
+todone/tests/base.py:6: in <module>
+    from playhouse.test_utils import test_database
+E   ImportError: cannot import name 'test_database' from 'playhouse.test_utils' (/tmp/.local/lib/python3.13/site-packages/playhouse/test_utils.py)
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:291
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:291
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:291
+  /tmp/.local/lib/python3.13/site-packages/peewee.py:291: DeprecationWarning: "related_name" has been deprecated in favor of "backref" for Field objects.
+    warnings.warn(s, DeprecationWarning)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR todone/backend/tests/test_db.py
+ERROR todone/commands/tests/test_done.py
+ERROR todone/commands/tests/test_folder.py
+ERROR todone/commands/tests/test_list.py
+ERROR todone/commands/tests/test_move.py
+ERROR todone/commands/tests/test_new.py
+ERROR todone/tests/test_application.py
+ERROR todone/tests/test_config.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 8 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 warnings, 8 errors in 0.34s
+===RUNNER===pytest
+===DONE===

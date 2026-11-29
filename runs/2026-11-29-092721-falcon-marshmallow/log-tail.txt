@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_general.py ____________________
+tests/test_general.py:12: in <module>
+    import falcon_marshmallow
+falcon_marshmallow/__init__.py:8: in <module>
+    from .middleware import EmptyRequestDropper, JSONEnforcer, Marshmallow
+falcon_marshmallow/middleware.py:36: in <module>
+    MARSHMALLOW_2 = marshmallow.__version_info__ < (3,)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'marshmallow' has no attribute '__version_info__'
+__________________ ERROR collecting tests/test_integration.py __________________
+tests/test_integration.py:21: in <module>
+    from falcon_marshmallow import middleware as m
+falcon_marshmallow/__init__.py:8: in <module>
+    from .middleware import EmptyRequestDropper, JSONEnforcer, Marshmallow
+falcon_marshmallow/middleware.py:36: in <module>
+    MARSHMALLOW_2 = marshmallow.__version_info__ < (3,)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'marshmallow' has no attribute '__version_info__'
+__________________ ERROR collecting tests/test_middleware.py ___________________
+tests/test_middleware.py:27: in <module>
+    from falcon_marshmallow import middleware as mid
+falcon_marshmallow/__init__.py:8: in <module>
+    from .middleware import EmptyRequestDropper, JSONEnforcer, Marshmallow
+falcon_marshmallow/middleware.py:36: in <module>
+    MARSHMALLOW_2 = marshmallow.__version_info__ < (3,)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'marshmallow' has no attribute '__version_info__'
+=========================== short test summary info ============================
+ERROR tests/test_general.py - AttributeError: module 'marshmallow' has no att...
+ERROR tests/test_integration.py - AttributeError: module 'marshmallow' has no...
+ERROR tests/test_middleware.py - AttributeError: module 'marshmallow' has no ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.32s
+===RUNNER===pytest
+===DONE===

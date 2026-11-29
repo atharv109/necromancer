@@ -1,0 +1,28 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: mnj (unittest.loader._FailedTest.mnj)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: mnj
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/mnj-0.3.0/mnj/__init__.py", line 1, in <module>
+    from . import document, operators
+  File "/work/src/mnj-0.3.0/mnj/document/__init__.py", line 1, in <module>
+    from . import document, query, registry as registry_
+  File "/work/src/mnj-0.3.0/mnj/document/document.py", line 3, in <module>
+    from mnj.document.base import BaseDoc
+  File "/work/src/mnj-0.3.0/mnj/document/base.py", line 3, in <module>
+    import six
+ModuleNotFoundError: No module named 'six'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

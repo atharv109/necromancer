@@ -1,0 +1,60 @@
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_database.py::test_user
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_database.py::test_user returned <class 'tuple'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_database.py::test_user_trainer
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_database.py::test_user_trainer returned <class 'tuple'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_database.py::test_program
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_database.py::test_program returned <class 'tuple'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_database.py::test_user_program
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_database.py::test_user_program returned <class 'tuple'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_database.py::test_trainingsschema
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_database.py::test_trainingsschema returned <class 'tuple'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_database.py::test_exercise_description
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_database.py::test_exercise_description returned <class 'tuple'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_database.py::test_trainingsschema_exercise_description
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_database.py::test_trainingsschema_exercise_description returned <class 'tuple'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_database.py::test_trainingsschema_iteration
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_database.py::test_trainingsschema_iteration returned <class 'tuple'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_planning.py::test_single_program
+tests/test_planning.py::test_exercisedescription_program
+  /tmp/.local/lib/python3.13/site-packages/streprogen/program.py:426: UserWarning: 
+  "Bench press" grows with 8.33% each week.
+    warnings.warn(msg)
+tests/test_planning.py::test_single_program
+tests/test_planning.py::test_exercisedescription_program
+  /tmp/.local/lib/python3.13/site-packages/streprogen/program.py:426: UserWarning: 
+  "Squats" grows with 4.69% each week.
+    warnings.warn(msg)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_planning.py::test_single_program - AttributeError: 'Day' ob...
+FAILED tests/test_planning.py::test_exercisedescription_program - AttributeEr...
+2 failed, 17 passed, 27 warnings in 0.72s
+===RUNNER===pytest
+===DONE===

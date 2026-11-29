@@ -1,0 +1,60 @@
+            return 1
+        exclude = [_DISABLE_MAP[d] for d in disable if d in _DISABLE_MAP]
+        filenames = options.get('FILENAME', [])
+        results = False
+        for filename in filenames:
+>           clean_html = template_remover.clean(io.open(filename).read())
+                                                ^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: 'test/data/more_invalid.html'
+html_linter.py:1094: FileNotFoundError
+________________________ TestHTML5LinterMain.test_valid ________________________
+self = <test_html_linter.TestHTML5LinterMain testMethod=test_valid>
+    def test_valid(self):
+        files = [self.valid]
+>       output, exit_code = self.call_main(FILENAME=files)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_html_linter.py:589: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_html_linter.py:584: in call_main
+    exit_code = html_linter.main(kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+options = {'FILENAME': ['test/data/valid.html']}
+    def main(options):
+        """Entry point for the HTML5 Linter."""
+        # Wrap sys stdout for python 2, so print can understand unicode.
+        if sys.version_info[0] < 3:
+            sys.stdout = codecs.getwriter('utf-8')(sys.stdout)
+        print_filename = options.get('--printfilename')
+        disable_str = options.get('--disable') or ''
+        disable = disable_str.split(',')
+        invalid_disable = set(disable) - set(_DISABLE_MAP.keys()) - set(('',))
+        if invalid_disable:
+            sys.stderr.write(
+                'Invalid --disable arguments: %s\n\n' % ', '.join(invalid_disable))
+            sys.stderr.write(__doc__)
+            return 1
+        exclude = [_DISABLE_MAP[d] for d in disable if d in _DISABLE_MAP]
+        filenames = options.get('FILENAME', [])
+        results = False
+        for filename in filenames:
+>           clean_html = template_remover.clean(io.open(filename).read())
+                                                ^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: 'test/data/valid.html'
+html_linter.py:1094: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test_html_linter.py::TestHTML5Linter::test_char_references - Attr...
+FAILED test/test_html_linter.py::TestHTML5Linter::test_char_references_in_attributes
+FAILED test/test_html_linter.py::TestHTML5Linter::test_entity_references - At...
+FAILED test/test_html_linter.py::TestHTML5Linter::test_entity_references_in_attributes
+FAILED test/test_html_linter.py::TestHTML5Linter::test_whitespaces - Assertio...
+FAILED test/test_html_linter.py::TestHTML5LinterMain::test_invalid - FileNotF...
+FAILED test/test_html_linter.py::TestHTML5LinterMain::test_invalid_disable - ...
+FAILED test/test_html_linter.py::TestHTML5LinterMain::test_multiple - FileNot...
+FAILED test/test_html_linter.py::TestHTML5LinterMain::test_printfilename - Fi...
+FAILED test/test_html_linter.py::TestHTML5LinterMain::test_valid - FileNotFou...
+ERROR test/test_html_linter.py::TestHTML5LinterFunction::test_invalid - FileN...
+ERROR test/test_html_linter.py::TestHTML5LinterFunction::test_valid - FileNot...
+10 failed, 38 passed, 2 errors in 0.23s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        )
+tests/test_flake8_formatter_abspath.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <flake8_formatter_abspath.plugin.AbsolutePathFormatter object at 0x7cca95759400>
+options = <Values at 0x7cca95759160: {'show_source': False, 'format': 'abspath', 'output_file': None, 'tee': False}>
+    def __init__(self, options: argparse.Namespace) -> None:
+        """Initialize with the options parsed from config and cli.
+        This also calls a hook, :meth:`after_init`, so subclasses do not need
+        to call super to call this method.
+        :param options:
+            User specified configuration parsed from both configuration files
+            and the command-line interface.
+        """
+        self.options = options
+        self.filename = options.output_file
+        self.output_fd: IO[str] | None = None
+        self.newline = "\n"
+>       self.color = options.color == "always" or (
+                     ^^^^^^^^^^^^^
+            options.color == "auto"
+            and sys.stdout.isatty()
+            and _windows_color.terminal_supports_color
+        )
+E       AttributeError: 'Values' object has no attribute 'color'
+/tmp/.local/lib/python3.13/site-packages/flake8/formatting/base.py:50: AttributeError
+____________________________ test_default_formatter ____________________________
+    def test_default_formatter():
+>       formatter = default.Default(
+            options(show_source=False, format='default')
+        )
+tests/test_flake8_formatter_abspath.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <flake8.formatting.default.Default object at 0x7cca9575b230>
+options = <Values at 0x7cca957bbed0: {'show_source': False, 'format': 'default', 'output_file': None, 'tee': False}>
+    def __init__(self, options: argparse.Namespace) -> None:
+        """Initialize with the options parsed from config and cli.
+        This also calls a hook, :meth:`after_init`, so subclasses do not need
+        to call super to call this method.
+        :param options:
+            User specified configuration parsed from both configuration files
+            and the command-line interface.
+        """
+        self.options = options
+        self.filename = options.output_file
+        self.output_fd: IO[str] | None = None
+        self.newline = "\n"
+>       self.color = options.color == "always" or (
+                     ^^^^^^^^^^^^^
+            options.color == "auto"
+            and sys.stdout.isatty()
+            and _windows_color.terminal_supports_color
+        )
+E       AttributeError: 'Values' object has no attribute 'color'
+/tmp/.local/lib/python3.13/site-packages/flake8/formatting/base.py:50: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_flake8_formatter_abspath.py::test_abspath_formatter - Attri...
+FAILED tests/test_flake8_formatter_abspath.py::test_default_formatter - Attri...
+2 failed in 0.03s
+===RUNNER===pytest
+===DONE===

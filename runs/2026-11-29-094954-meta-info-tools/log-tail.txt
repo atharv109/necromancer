@@ -1,0 +1,60 @@
+meta_info_tools/__init__.py:1: in <module>
+    from .meta_info import (
+meta_info_tools/meta_info.py:466: in <module>
+    class MetaDimensionValue(MetaInfoBase):
+/tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_model_construction.py:217: in __new__
+    set_model_fields(cls, config_wrapper=config_wrapper, ns_resolver=ns_resolver, namespace_info=namespace_info)
+/tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_model_construction.py:543: in set_model_fields
+    fields, pydantic_extra_info, class_vars, private_attributes = collect_model_fields(
+/tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_fields.py:354: in collect_model_fields
+    raise PydanticUserError(
+E   pydantic.errors.PydanticUserError: Field 'meta_type' defined on a base class was overridden by a non-annotated attribute. All field definitions, including overrides, require a type annotation.
+E   
+E   For further information visit https://errors.pydantic.dev/2.14/u/model-field-overridden
+_____________ ERROR collecting meta_info_tools/test_meta_schema.py _____________
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+meta_info_tools/__init__.py:1: in <module>
+    from .meta_info import (
+meta_info_tools/meta_info.py:466: in <module>
+    class MetaDimensionValue(MetaInfoBase):
+/tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_model_construction.py:217: in __new__
+    set_model_fields(cls, config_wrapper=config_wrapper, ns_resolver=ns_resolver, namespace_info=namespace_info)
+/tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_model_construction.py:543: in set_model_fields
+    fields, pydantic_extra_info, class_vars, private_attributes = collect_model_fields(
+/tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_fields.py:354: in collect_model_fields
+    raise PydanticUserError(
+E   pydantic.errors.PydanticUserError: Field 'meta_type' defined on a base class was overridden by a non-annotated attribute. All field definitions, including overrides, require a type annotation.
+E   
+E   For further information visit https://errors.pydantic.dev/2.14/u/model-field-overridden
+=========================== short test summary info ============================
+ERROR meta_info_tools/test_meta_check.py - pydantic.errors.PydanticUserError:...
+ERROR meta_info_tools/test_meta_html.py - pydantic.errors.PydanticUserError: ...
+ERROR meta_info_tools/test_meta_info.py - pydantic.errors.PydanticUserError: ...
+ERROR meta_info_tools/test_meta_json_schema.py - pydantic.errors.PydanticUser...
+ERROR meta_info_tools/test_meta_schema.py - pydantic.errors.PydanticUserError...
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+5 errors in 0.34s
+===RUNNER===pytest
+===DONE===

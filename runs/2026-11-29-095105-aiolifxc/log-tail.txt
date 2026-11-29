@@ -1,0 +1,20 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting aiolifxc/tests/test_lifx.py _________________
+ImportError while importing test module '/work/src/aiolifxc-1.0.0/aiolifxc/tests/test_lifx.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aiolifxc/__init__.py:3: in <module>
+    from .aiolifx import Lights, Light, LifxDiscovery, LightOffline  # NOQA
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aiolifxc/aiolifx.py:25: in <module>
+    from collections import Awaitable
+E   ImportError: cannot import name 'Awaitable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR aiolifxc/tests/test_lifx.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.16s
+===RUNNER===pytest
+===DONE===

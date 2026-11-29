@@ -1,0 +1,60 @@
+        See Also
+        --------
+        :func:`growth`
+        Notes
+        ----------
+        The interval is the number of *sessions* between the 2 values
+        whose ratio is being measured, *not* the number of days (which
+        includes days on which the market is closed).
+        The percentage gain or loss is measured relative to the earlier
+        date, but the index date is the later date. The index is chose because
+        that is the date on which the value is known. The percentage measure is because
+        that is the way for calculating percent profit and loss.
+        """
+        if 'outputcol' not in kwargs:
+            kwargs['outputcol'] = 'Return'
+        result = growth(eqdata, **kwargs)
+>       result.values[:, :] -= 1.
+E       ValueError: output array is read-only
+pynance/tech/simple.py:135: ValueError
+______________________ TestCommon.test_featurize_defaults ______________________
+self = <pynance.tst.unit.test_common.TestCommon testMethod=test_featurize_defaults>
+    def test_featurize_defaults(self):
+        n_sessions = 3
+        features = pn.featurize(self.equity_data, n_sessions)
+        self.assertEqual(len(features.index), len(self.equity_data.index) - n_sessions + 1)
+>       self.assertEqual(len(features.columns), n_sessions)
+E       AssertionError: 6 != 3
+pynance/tst/unit/test_common.py:42: AssertionError
+_____________________ TestCommon.test_featurize_selection ______________________
+self = <pynance.tst.unit.test_common.TestCommon testMethod=test_featurize_selection>
+    def test_featurize_selection(self):
+        n_sessions = 4
+        features = pn.featurize(self.equity_data, n_sessions, selection='Volume')
+        self.assertEqual(len(features.index), len(self.equity_data.index) - n_sessions + 1)
+>       self.assertEqual(len(features.columns), n_sessions)
+E       AssertionError: 8 != 4
+pynance/tst/unit/test_common.py:48: AssertionError
+=========================== short test summary info ============================
+FAILED pynance/tst/integ/data/test_retrieve.py::TestRetrieve::test_pynance_data_get
+FAILED pynance/tst/integ/data/test_retrieve.py::TestRetrieve::test_pynance_data_get_with_default_end_date
+FAILED pynance/tst/unit/data/test_combine.py::TestCombine::test_labeledfeatures
+FAILED pynance/tst/unit/data/test_compare.py::TestCompare::test_compare - Typ...
+FAILED pynance/tst/unit/data/test_feat.py::TestFeat::test_add_const_df - Asse...
+FAILED pynance/tst/unit/data/test_feat.py::TestFeat::test_add_const_ndarray
+FAILED pynance/tst/unit/data/test_feat.py::TestFeat::test_fromfuncs - TypeErr...
+FAILED pynance/tst/unit/data/test_preprocess.py::TestPreprocess::test_center_partial_df
+FAILED pynance/tst/unit/data/test_preprocess.py::TestPreprocess::test_normalize_partial_df
+FAILED pynance/tst/unit/data/test_preprocess.py::TestPreprocess::test_transform_default
+FAILED pynance/tst/unit/data/test_preprocess.py::TestPreprocess::test_transform_rows_first
+FAILED pynance/tst/unit/data/test_preprocess.py::TestPreprocess::test_transform_rows_mean
+FAILED pynance/tst/unit/data/test_preprocess.py::TestPreprocess::test_transform_rows_vector
+FAILED pynance/tst/unit/learn/test_linreg.py::TestLinReg::test_beats_yule - F...
+FAILED pynance/tst/unit/learn/test_linreg.py::TestLinReg::test_run_noreg - Fi...
+FAILED pynance/tst/unit/learn/test_linreg.py::TestLinReg::test_run_reg - File...
+FAILED pynance/tst/unit/tech/test_simple.py::TestSimple::test_ret - ValueErro...
+FAILED pynance/tst/unit/test_common.py::TestCommon::test_featurize_defaults
+FAILED pynance/tst/unit/test_common.py::TestCommon::test_featurize_selection
+19 failed, 37 passed in 2.68s
+===RUNNER===pytest
+===DONE===

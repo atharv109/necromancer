@@ -1,0 +1,18 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+bio_util/bio_util.py:9
+  /work/src/bio_util-0.0.2/bio_util/bio_util.py:9: SyntaxWarning: invalid escape sequence '\.'
+    fasta_regex = re.compile('\.(fasta|fa|fna|fas|ffa|fra)$', re.IGNORECASE)
+bio_util/bio_util.py:10
+  /work/src/bio_util-0.0.2/bio_util/bio_util.py:10: SyntaxWarning: invalid escape sequence '\.'
+    genbank_regex = re.compile('\.(genbank|gbk|gb)$', re.IGNORECASE)
+bio_util/bio_util.py:11
+  /work/src/bio_util-0.0.2/bio_util/bio_util.py:11: SyntaxWarning: invalid escape sequence '\.'
+    gff_regex = re.compile('\.(gff|gff3|gff2)$', re.IGNORECASE)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 4 warnings in 0.34s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting test/test_magic.py ______________________
+ImportError while importing test module '/work/src/testmynb-0.0.1/test/test_magic.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_magic.py:1: in <module>
+    from testmynb.magic import (
+/tmp/.local/lib/python3.13/site-packages/testmynb/__init__.py:16: in <module>
+    from .handler import TestHandler
+/tmp/.local/lib/python3.13/site-packages/testmynb/handler.py:5: in <module>
+    from py._io.terminalwriter import get_terminal_width
+E   ModuleNotFoundError: No module named 'py._io'; 'py' is not a package
+=========================== short test summary info ============================
+ERROR test/test_magic.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+theano/__init__.py:83: in <module>
+    from theano import scalar, tensor
+theano/scalar/__init__.py:1: in <module>
+    from .basic import *
+theano/scalar/basic.py:22: in <module>
+    from theano import printing
+theano/printing.py:18: in <module>
+    from theano.compile import Function, SharedVariable, debugmode
+theano/compile/__init__.py:21: in <module>
+    from theano.compile.mode import (
+theano/compile/mode.py:21: in <module>
+    from theano.link.c.basic import CLinker, OpWiseCLinker
+theano/link/c/basic.py:19: in <module>
+    from theano.link.c.cmodule import (
+theano/link/c/cmodule.py:23: in <module>
+    import numpy.distutils
+E   ModuleNotFoundError: No module named 'numpy.distutils'
+____________________ ERROR collecting tests/test_updates.py ____________________
+ImportError while importing test module '/work/src/Theano-PyMC-1.1.2/tests/test_updates.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_updates.py:3: in <module>
+    import theano
+theano/__init__.py:83: in <module>
+    from theano import scalar, tensor
+theano/scalar/__init__.py:1: in <module>
+    from .basic import *
+theano/scalar/basic.py:22: in <module>
+    from theano import printing
+theano/printing.py:18: in <module>
+    from theano.compile import Function, SharedVariable, debugmode
+theano/compile/__init__.py:21: in <module>
+    from theano.compile.mode import (
+theano/compile/mode.py:21: in <module>
+    from theano.link.c.basic import CLinker, OpWiseCLinker
+theano/link/c/basic.py:19: in <module>
+    from theano.link.c.cmodule import (
+theano/link/c/cmodule.py:23: in <module>
+    import numpy.distutils
+E   ModuleNotFoundError: No module named 'numpy.distutils'
+=========================== short test summary info ============================
+ERROR tests/test_2nd_order_grads.py
+ERROR tests/test_breakpoint.py
+ERROR tests/test_config.py
+ERROR tests/test_determinism.py
+ERROR tests/test_dictionary_output.py
+ERROR tests/test_gradient.py
+ERROR tests/test_ifelse.py
+ERROR tests/test_pickle_unpickle_theano_fn.py
+ERROR tests/test_printing.py
+ERROR tests/test_record.py
+ERROR tests/test_rop.py
+ERROR tests/test_updates.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 12 errors during collection !!!!!!!!!!!!!!!!!!!
+12 errors in 2.17s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,23 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+E....
+======================================================================
+ERROR: test_export_scene (test.sfm_utils_tests.TestIO.test_export_scene)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/PySfMUtils-1.2.0/test/sfm_utils_tests.py", line 125, in test_export_scene
+    with Path(expected_dir / 'openmvg_sfm.json').open('r') as f:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/work/src/PySfMUtils-1.2.0/test/expected/openmvg_sfm.json'
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+FAILED (errors=1)
+===PTN==*test*.py
+===RUNNER===unittest
+===DONE===

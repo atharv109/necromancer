@@ -1,0 +1,23 @@
+..F.....                                                                 [100%]
+=================================== FAILURES ===================================
+_________________ TestReplaceNestedMapping.test_preserve_order _________________
+self = <silverpop.tests.test_utils.TestReplaceNestedMapping testMethod=test_preserve_order>
+    def test_preserve_order(self):
+        mapping = (("ABC", "abc"), ("DEF", "def"))
+        expected_mapping = (("ABC", "success"), ("DEF", "def"))
+        updated_mapping = replace_in_nested_mapping(mapping, {"abc": "success"})
+>       self.assertEqual(expected_mapping, updated_mapping)
+E       AssertionError: Tuples differ: (('ABC', 'success'), ('DEF', 'def')) != (('ABC', 'success'),)
+E       
+E       First tuple contains 1 additional elements.
+E       First extra element 1:
+E       ('DEF', 'def')
+E       
+E       - (('ABC', 'success'), ('DEF', 'def'))
+E       + (('ABC', 'success'),)
+silverpop/tests/test_utils.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED silverpop/tests/test_utils.py::TestReplaceNestedMapping::test_preserve_order
+1 failed, 7 passed in 0.03s
+===RUNNER===pytest
+===DONE===

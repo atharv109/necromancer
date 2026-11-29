@@ -1,0 +1,21 @@
+........................................................................ [ 81%]
+.........F......                                                         [100%]
+=================================== FAILURES ===================================
+_____________________________ TestStream.test_repr _____________________________
+self = <tests.test_stream.TestStream testMethod=test_repr>
+    def test_repr(self):
+        exec("from pina.segments.latent_segment import LatentSegment")
+        exec("from pina.segments.sensible_segment import SensibleSegment")
+        single_seg_stream = make_stream(-320, 20, 100, 5)
+>       self.assertEqual(eval(repr(single_seg_stream)), single_seg_stream)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_stream.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   NameError: name 'SensibleSegment' is not defined
+<string>:1: NameError
+=========================== short test summary info ============================
+FAILED tests/test_stream.py::TestStream::test_repr - NameError: name 'Sensibl...
+1 failed, 87 passed in 0.09s
+===RUNNER===pytest
+===DONE===

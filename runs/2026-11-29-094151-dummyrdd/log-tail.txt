@@ -1,0 +1,29 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: dummy_spark (unittest.loader._FailedTest.dummy_spark)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: dummy_spark
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/dummyrdd-0.1.2/dummy_spark/__init__.py", line 4, in <module>
+    from dummy_spark.context import SparkContext
+  File "/work/src/dummyrdd-0.1.2/dummy_spark/context.py", line 20, in <module>
+    from dummy_spark.rdd import RDD
+  File "/work/src/dummyrdd-0.1.2/dummy_spark/rdd.py", line 6, in <module>
+    from dummy_spark.resultsiterable import ResultIterable
+  File "/work/src/dummyrdd-0.1.2/dummy_spark/resultsiterable.py", line 25, in <module>
+    class ResultIterable(collections.Iterable):
+                         ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collections' has no attribute 'Iterable'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

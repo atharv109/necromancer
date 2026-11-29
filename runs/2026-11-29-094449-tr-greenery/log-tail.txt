@@ -1,0 +1,38 @@
+........................................................................ [ 57%]
+......................................................                   [100%]
+=============================== warnings summary ===============================
+greenery/lego_test.py:67
+  /work/src/tr-greenery-3.0.post2/greenery/lego_test.py:67: SyntaxWarning: invalid escape sequence '\d'
+    assert conc.parse("[]0\d").reduce() == charclass.parse("[]")
+greenery/lego_test.py:75
+  /work/src/tr-greenery-3.0.post2/greenery/lego_test.py:75: SyntaxWarning: invalid escape sequence '\d'
+    assert pattern.parse("[]0\d").reduce() == charclass.parse("[]")
+greenery/lego_test.py:499
+  /work/src/tr-greenery-3.0.post2/greenery/lego_test.py:499: SyntaxWarning: invalid escape sequence '\d'
+    assert pattern.parse("0|(0|[1-9]|a{5,7})").reduce() == pattern.parse("0|(\d|a{5,7})")
+greenery/lego_test.py:839
+greenery/lego_test.py:839
+  /work/src/tr-greenery-3.0.post2/greenery/lego_test.py:839: SyntaxWarning: invalid escape sequence '\^'
+    assert str(parse("(|(|(|(|(|(|[$%\^])[$%\^])[$%\^])[$%\^])[$%\^])[$%\^])[$%\^][$%\^]").reduce()) == "[$%\^]{2,8}"
+greenery/lego_test.py:861
+  /work/src/tr-greenery-3.0.post2/greenery/lego_test.py:861: SyntaxWarning: invalid escape sequence '\d'
+    assert str(parse("0|[1-9]|ab").reduce()) == "\d|ab"
+greenery/lego_test.py:877
+  /work/src/tr-greenery-3.0.post2/greenery/lego_test.py:877: SyntaxWarning: invalid escape sequence '\d'
+    assert str(parse("0|[1-9]|ab").reduce()) == "\d|ab"
+greenery/lego_test.py:920
+  /work/src/tr-greenery-3.0.post2/greenery/lego_test.py:920: SyntaxWarning: invalid escape sequence '\w'
+    assert parse("[\w~]*").to_fsm().accepts("a0~")
+greenery/lego_test.py:921
+  /work/src/tr-greenery-3.0.post2/greenery/lego_test.py:921: SyntaxWarning: invalid escape sequence '\d'
+    assert parse("[\da]*").to_fsm().accepts("0129a")
+greenery/lego_test.py:922
+  /work/src/tr-greenery-3.0.post2/greenery/lego_test.py:922: SyntaxWarning: invalid escape sequence '\s'
+    assert parse("[\s]+").to_fsm().accepts(" \t \t ")
+greenery/lego_test.py:1074
+  /work/src/tr-greenery-3.0.post2/greenery/lego_test.py:1074: SyntaxWarning: invalid escape sequence '\w'
+    assert str(parse("[\w:;<=>?@\\[\\\\\]\\^`]")) == "[0-z]"
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+126 passed, 11 warnings in 1.32s
+===RUNNER===pytest
+===DONE===

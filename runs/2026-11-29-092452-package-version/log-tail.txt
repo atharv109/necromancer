@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+                ^
+              File "/usr/local/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib/candidates.py", line 167, in __init__
+                self.dist = self._prepare()
+                            ~~~~~~~~~~~~~^^
+              File "/usr/local/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib/candidates.py", line 245, in _prepare
+                dist = self._prepare_distribution()
+              File "/usr/local/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib/candidates.py", line 336, in _prepare_distribution
+                return preparer.prepare_linked_requirement(self._ireq, parallel_builds=True)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              File "/usr/local/lib/python3.13/site-packages/pip/_internal/operations/prepare.py", line 664, in prepare_linked_requirement
+                return self._prepare_linked_requirement(req, parallel_builds)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+              File "/usr/local/lib/python3.13/site-packages/pip/_internal/operations/prepare.py", line 783, in _prepare_linked_requirement
+                dist = _get_prepared_distribution(
+                    req,
+                ...<4 lines>...
+                    self.allow_editables,
+                )
+              File "/usr/local/lib/python3.13/site-packages/pip/_internal/operations/prepare.py", line 81, in _get_prepared_distribution
+                with build_tracker.track(req, tracker_id):
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+              File "/usr/local/lib/python3.13/contextlib.py", line 141, in __enter__
+                return next(self.gen)
+              File "/usr/local/lib/python3.13/site-packages/pip/_internal/operations/build/build_tracker.py", line 138, in track
+                self.add(req, tracker_id)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^
+              File "/usr/local/lib/python3.13/site-packages/pip/_internal/operations/build/build_tracker.py", line 104, in add
+                raise LookupError(message)
+            LookupError: https://files.pythonhosted.org/packages/6b/8c/541badfa23561cfa285f1e145a76ce64069ee22d5cf453abb3d520d4bd01/package-version-1.0.5.tar.gz (from https://pypi.org/simple/package-version/) is already being built: package_version from https://files.pythonhosted.org/packages/6b/8c/541badfa23561cfa285f1e145a76ce64069ee22d5cf453abb3d520d4bd01/package-version-1.0.5.tar.gz
+            [end of output]
+        note: This error originates from a subprocess, and is likely not a problem with pip.
+      ERROR: Failed to build 'package_version' when installing backend dependencies for package_version
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/package-version-1.0.5' when installing backend dependencies

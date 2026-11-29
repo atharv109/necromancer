@@ -1,0 +1,60 @@
+    with runner.isolated_filesystem():
+tests/test_aina_doc.py::TestainaDoc::test_simple_execution_and_substitution
+  <string>:1: SyntaxWarning: invalid escape sequence '\w'
+tests/test_aina_doc.py::TestainaDoc::test_simple_substitution
+  /work/src/aina-0.1.3/tests/test_aina_doc.py:17: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_aina_stream.py::TestainaStream::test_begin_lines_only_executed_when_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_end_lines_only_executed_when_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_help_menu
+tests/test_aina_stream.py::TestainaStream::test_only_renders_if_all_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_only_renders_if_test_pass
+tests/test_aina_stream.py::TestainaStream::test_simple_substitution
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1371: UserWarning: The parameter -t is used more than once. Remove its duplicate as parameters should be unique.
+    parser = self.make_parser(ctx)
+tests/test_aina_stream.py::TestainaStream::test_begin_lines_only_executed_when_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_end_lines_only_executed_when_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_help_menu
+tests/test_aina_stream.py::TestainaStream::test_only_renders_if_all_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_only_renders_if_test_pass
+tests/test_aina_stream.py::TestainaStream::test_simple_substitution
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1371: UserWarning: The parameter -E is used more than once. Remove its duplicate as parameters should be unique.
+    parser = self.make_parser(ctx)
+tests/test_aina_stream.py::TestainaStream::test_begin_lines_only_executed_when_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_end_lines_only_executed_when_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_help_menu
+tests/test_aina_stream.py::TestainaStream::test_only_renders_if_all_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_only_renders_if_test_pass
+tests/test_aina_stream.py::TestainaStream::test_simple_substitution
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1364: UserWarning: The parameter -t is used more than once. Remove its duplicate as parameters should be unique.
+    self.parse_args(ctx, args)
+tests/test_aina_stream.py::TestainaStream::test_begin_lines_only_executed_when_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_end_lines_only_executed_when_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_help_menu
+tests/test_aina_stream.py::TestainaStream::test_only_renders_if_all_tests_pass
+tests/test_aina_stream.py::TestainaStream::test_only_renders_if_test_pass
+tests/test_aina_stream.py::TestainaStream::test_simple_substitution
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1364: UserWarning: The parameter -E is used more than once. Remove its duplicate as parameters should be unique.
+    self.parse_args(ctx, args)
+tests/test_aina_stream.py::TestainaStream::test_help_menu
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1164: UserWarning: The parameter -t is used more than once. Remove its duplicate as parameters should be unique.
+    pieces = self.collect_usage_pieces(ctx)
+tests/test_aina_stream.py::TestainaStream::test_help_menu
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1164: UserWarning: The parameter -E is used more than once. Remove its duplicate as parameters should be unique.
+    pieces = self.collect_usage_pieces(ctx)
+tests/test_aina_stream.py::TestainaStream::test_help_menu
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1274: UserWarning: The parameter -t is used more than once. Remove its duplicate as parameters should be unique.
+    self.format_arguments(ctx, formatter)
+tests/test_aina_stream.py::TestainaStream::test_help_menu
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1274: UserWarning: The parameter -E is used more than once. Remove its duplicate as parameters should be unique.
+    self.format_arguments(ctx, formatter)
+tests/test_aina_stream.py::TestainaStream::test_help_menu
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1275: UserWarning: The parameter -t is used more than once. Remove its duplicate as parameters should be unique.
+    self.format_options(ctx, formatter)
+tests/test_aina_stream.py::TestainaStream::test_help_menu
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1275: UserWarning: The parameter -E is used more than once. Remove its duplicate as parameters should be unique.
+    self.format_options(ctx, formatter)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 54 warnings in 0.22s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,59 @@
+......F                                                                  [100%]
+=================================== FAILURES ===================================
+_______________________________ test_help_module _______________________________
+cb = 'clilabs'
+    def help(cb=None):
+        """
+        Get help for a callable, or list callables for a module.
+        Examples:
+        # Print module docstring and list of callables:
+        clilabs help clilabs.mod
+        clilabs help mod (same as above)
+        clilabs help ~your.mod
+        # Print callable docstring
+        clilabs help clilabs.mod:func
+        clilabs help mod:func (same as above)
+        clilabs help ~external.mod:func
+        """
+        if not cb:
+            cb = 'clilabs:cli'
+        modname, funcname = clilabs.funcexpand(cb)
+        try:
+>           cb = clilabs.modfuncimp(modname, funcname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clilabs/builtins.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+modname = 'clilabs', funcname = 'main'
+    def modfuncimp(modname, funcname):
+        ret = importlib.import_module(modname)
+        for part in funcname.split('.'):
+            if isinstance(ret, dict) and part in ret:
+                ret = ret.get(part)
+            elif isinstance(ret, list) and part.isnumeric():
+                ret = ret[int(part)]
+            else:
+                ret = getattr(ret, part, None)
+            if ret is None:
+>               raise ImportError(f'{part} is None')
+E               ImportError: main is None
+clilabs/__init__.py:77: ImportError
+During handling of the above exception, another exception occurred:
+capsys = <_pytest.capture.CaptureFixture object at 0x70a589e2b390>
+    def test_help_module(capsys):
+>       clilabs.builtins.help('clilabs')
+clilabs/test_clilabs.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+clilabs/builtins.py:69: in help
+    _modhelp(modname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+modname = 'clilabs'
+    def _modhelp(modname):
+>       filename = importlib.find_loader(modname).get_filename()
+                   ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'importlib' has no attribute 'find_loader'
+clilabs/builtins.py:12: AttributeError
+=========================== short test summary info ============================
+FAILED clilabs/test_clilabs.py::test_help_module - AttributeError: module 'im...
+1 failed, 6 passed in 0.03s
+===RUNNER===pytest
+===DONE===

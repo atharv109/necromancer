@@ -1,0 +1,137 @@
+--- a/test/__init__.py
++++ b/test/__init__.py
+@@ -85,7 +85,7 @@
+         if message:
+             assert re.search(message, compat.text_type(e), re.UNICODE), \
+                             "%r !~ %s" % (message, e)
+-            print(compat.text_type(e).encode('utf-8'))
++            print((compat.text_type(e).encode('utf-8')))
+         success = True
+ 
+     # assert outside the block so it works for AssertionError too !
+--- a/test/ext/test_babelplugin.py
++++ b/test/ext/test_babelplugin.py
+@@ -83,11 +83,11 @@
+     def test_extract_utf8(self):
+         choco_tmpl = open(os.path.join(template_base, 'gettext_utf8.choco'), 'rb')
+         message = next(extract(choco_tmpl, set(['_', None]), [], {'encoding': 'utf-8'}))
+-        assert message == (1, '_', u'K\xf6ln', [])
++        assert message == (1, '_', 'K\xf6ln', [])
+ 
+     @skip()
+     def test_extract_cp1251(self):
+         choco_tmpl = open(os.path.join(template_base, 'gettext_cp1251.choco'), 'rb')
+         message = next(extract(choco_tmpl, set(['_', None]), [], {'encoding': 'cp1251'}))
+         # "test" in Rusian. File encoding is cp1251 (aka "windows-1251")
+-        assert message == (1, '_', u'\u0442\u0435\u0441\u0442', [])
++        assert message == (1, '_', '\u0442\u0435\u0441\u0442', [])
+--- a/test/ext/test_linguaplugin.py
++++ b/test/ext/test_linguaplugin.py
+@@ -49,9 +49,9 @@
+                 ('Goodbye, really!', None),
+                 ('P.S. byebye', None),
+                 ('Top', None),
+-                (u'foo', None),
++                ('foo', None),
+                 ('hoho', None),
+-                (u'bar', None),
++                ('bar', None),
+                 ('Inside a p tag', None),
+                 ('Later in a p tag', None),
+                 ('No action at a distance.', None)])
+--- a/test/test_def.py
++++ b/test/test_def.py
+@@ -443,7 +443,7 @@
+             ${enclosing()}
+ """)
+         try:
+-            print(t.render())
++            print((t.render()))
+             assert False
+         except UnboundLocalError:
+             assert True
+--- a/test/test_filters.py
++++ b/test/test_filters.py
+@@ -46,7 +46,7 @@
+         """)
+ 
+         eq_(
+-            flatten_result(t.render(bar=u"酒吧bar")),
++            flatten_result(t.render(bar="酒吧bar")),
+             "http://example.com/?bar=%E9%85%92%E5%90%A7bar&v=1"
+         )
+ 
+@@ -366,7 +366,7 @@
+ 
+ """)
+         try:
+-            print(template.render())
++            print((template.render()))
+             assert False
+         except TypeError:
+             assert True
+--- a/test/test_inheritance.py
++++ b/test/test_inheritance.py
+@@ -257,7 +257,7 @@
+             print ${x}, ${y}, ${z}
+         """)
+         try:
+-            print(collection.get_template('index').render(x=5,y=10))
++            print((collection.get_template('index').render(x=5,y=10)))
+             assert False
+         except TypeError:
+             assert True
+--- a/test/test_lexer.py
++++ b/test/test_lexer.py
+@@ -22,7 +22,7 @@
+     elif isinstance(arg, dict):
+         return dict(
+             (_as_unicode(k), _as_unicode(v))
+-            for k, v in arg.items()
++            for k, v in list(arg.items())
+         )
+     else:
+         return arg
+--- a/test/test_loop.py
++++ b/test/test_loop.py
+@@ -37,7 +37,7 @@
+         code = template.code
+         assert not re.match(r"loop = __M_loop._enter\(:", code), "No need to "\
+                 "generate a loop context if the loop variable wasn't accessed"
+-        print(template.render())
++        print((template.render()))
+ 
+     def test_loop_demo(self):
+         template = Template("""x|index|reverse_index|first|last|cycle|even|odd
+@@ -174,7 +174,7 @@
+         length = len(self.iterable)
+         expected = tuple([length-i-1 for i in range(length)])
+         actual = tuple(self.ctx.reverse_index for i in self.ctx)
+-        print(expected, actual)
++        print((expected, actual))
+         assert expected == actual, "The reverse_index is the number of "\
+                 "iterations until the end"
+ 
+--- a/test/test_lru.py
++++ b/test/test_lru.py
+@@ -86,7 +86,7 @@
+         # assert size doesn't grow unbounded, doesnt shrink well below size
+         for x in range(0,5):
+             time.sleep(1)
+-            print("size:", len(cache))
++            print(("size:", len(cache)))
+             assert len(cache) < size + size * threshold * 2
+             assert len(cache) > size - (size * .1)
+ 
+@@ -104,9 +104,9 @@
+         total_avg = average_regets_in_range(0, 2000)
+ 
+         # hotzone should be way above the others
+-        print("total fetches", total[0], "hotzone", \
++        print(("total fetches", total[0], "hotzone", \
+                                 hotzone_avg, "control", \
+-                                control_avg, "total", total_avg)
++                                control_avg, "total", total_avg))
+ 
+         assert hotzone_avg > total_avg * 5 > control_avg * 5
+ 

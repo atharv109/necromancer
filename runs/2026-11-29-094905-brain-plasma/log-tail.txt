@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_brain.py _____________________
+ImportError while importing test module '/work/src/brain-plasma-0.3.3/tests/test_brain.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_brain.py:2: in <module>
+    from pyarrow import plasma
+E   ImportError: cannot import name 'plasma' from 'pyarrow' (/tmp/.local/lib/python3.13/site-packages/pyarrow/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_brain.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.14s
+===RUNNER===pytest
+===DONE===

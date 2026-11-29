@@ -1,0 +1,60 @@
+E       First differing element 0:
+E       ''
+E       'echo'
+E       
+E       - ['']
+E       + ['echo']
+tests/test_config.py:12: AssertionError
+_________________ TestReplaceBraces.test_replace_braces_config _________________
+self = <tests.test_subst.TestReplaceBraces testMethod=test_replace_braces_config>
+    def test_replace_braces_config(self):
+        from ctox.config import read_config
+        config = read_config(TOXINIFILE)
+        env = DummyEnv(config=config)
+        s = "{[base]ment}"
+>       res = replace_braces(s, env)
+              ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_subst.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ctox/subst.py:149: in replace_braces
+    s = re.sub(r"{[^{}]*}", replace, s)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/re/__init__.py:208: in sub
+    return _compile(pattern, flags).sub(repl, string, count)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ctox/subst.py:147: in replace
+    return _replace_match(m, env)
+           ^^^^^^^^^^^^^^^^^^^^^^
+ctox/subst.py:169: in _replace_match
+    return r(s, env)
+           ^^^^^^^^^
+ctox/subst.py:193: in _replace_config
+    expanded = env.config.get(section, option)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/configparser.py:821: in get
+    d = self._unify_values(section, vars)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <configparser.ConfigParser object at 0x7929cf29ad50>, section = 'base'
+vars = None
+    def _unify_values(self, section, vars):
+        """Create a sequence of lookups with 'vars' taking priority over
+        the 'section' which takes priority over the DEFAULTSECT.
+        """
+        sectiondict = {}
+        try:
+            sectiondict = self._sections[section]
+        except KeyError:
+            if section != self.default_section:
+>               raise NoSectionError(section) from None
+E               configparser.NoSectionError: No section: 'base'
+/usr/local/lib/python3.13/configparser.py:1197: NoSectionError
+=========================== short test summary info ============================
+FAILED tests/test_config.py::TestConfig::test_get_changedir - AttributeError:...
+FAILED tests/test_config.py::TestConfig::test_get_deps - AssertionError: List...
+FAILED tests/test_config.py::TestConfig::test_get_envlist - AssertionError: L...
+FAILED tests/test_config.py::TestConfig::test_get_whitelist - AssertionError:...
+FAILED tests/test_subst.py::TestReplaceBraces::test_replace_braces_config - c...
+5 failed, 21 passed in 0.11s
+===RUNNER===pytest
+===DONE===

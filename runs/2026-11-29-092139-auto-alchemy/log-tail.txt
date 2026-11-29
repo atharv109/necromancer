@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting fire==0.4.0 (from auto-alchemy==0.1.0)
+  Downloading fire-0.4.0.tar.gz (87 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting six (from fire==0.4.0->auto-alchemy==0.1.0)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting termcolor (from fire==0.4.0->auto-alchemy==0.1.0)
+  Downloading termcolor-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting greenlet!=0.4.17 (from SQLAlchemy<2.0.0,>=1.4.26->auto-alchemy==0.1.0)
+  Downloading greenlet-3.5.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Downloading greenlet-3.5.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (623 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 623.8/623.8 kB 62.5 MB/s  0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Building wheels for collected packages: auto-alchemy, fire, SQLAlchemy
+  Building wheel for auto-alchemy (pyproject.toml): started
+  Building wheel for auto-alchemy (pyproject.toml): finished with status 'done'
+  Created wheel for auto-alchemy: filename=auto_alchemy-0.1.0-py3-none-any.whl size=5984 sha256=b751055f69f4791ab66f6297f2c9a4c3ae55e4e11e350278baa2613eb5782b34
+  Stored in directory: /tmp/pip-ephem-wheel-cache-qr_mf6ho/wheels/95/6a/0b/7804d208fef55c044de6f7d0804d6095ac0936acd8c7753f05
+  Building wheel for fire (pyproject.toml): started
+  Building wheel for fire (pyproject.toml): finished with status 'done'
+  Created wheel for fire: filename=fire-0.4.0-py2.py3-none-any.whl size=116010 sha256=8aac276a3a374a1b8ce18a31cc1db161d634f9c704195644bdc7093abca73246
+  Stored in directory: /tmp/.cache/pip/wheels/6b/26/31/f7299ac205275af72fa76e1cbfd81c3eae9280296dfc61e89e
+  Building wheel for SQLAlchemy (pyproject.toml): started
+  Building wheel for SQLAlchemy (pyproject.toml): finished with status 'done'
+  Created wheel for SQLAlchemy: filename=sqlalchemy-1.4.54-cp313-cp313-linux_x86_64.whl size=1557698 sha256=f0f1f17aa7b3d32af654f0739b58d380f7fe529e506126052a33a3ebb00c000b
+  Stored in directory: /tmp/.cache/pip/wheels/66/d4/be/4c07d30f4e85a3d3789094f906c6050425b0183674c46548d0
+Successfully built auto-alchemy fire SQLAlchemy
+Installing collected packages: termcolor, six, greenlet, SQLAlchemy, fire, auto-alchemy
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: For req: auto-alchemy==0.1.0. Invalid script entry point: <ExportEntry auto-alchemy = auto:None []> - A callable suffix is required. See https://packaging.python.org/specifications/entry-points/#use-for-scripts for more information.

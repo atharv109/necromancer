@@ -1,0 +1,28 @@
+no tests ran in 0.02s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: optcom (unittest.loader._FailedTest.optcom)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: optcom
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/optcom-0.3.6/optcom/__init__.py", line 6, in <module>
+    from optcom.components.cw import CW
+  File "/work/src/optcom-0.3.6/optcom/components/cw.py", line 24, in <module>
+    import optcom.utils.utilities as util
+  File "/work/src/optcom-0.3.6/optcom/utils/utilities.py", line 20, in <module>
+    from optcom.utils.utilities_helpers.data_helpers import *
+  File "/work/src/optcom-0.3.6/optcom/utils/utilities_helpers/data_helpers.py", line 23, in <module>
+    from scipy.misc import derivative
+ImportError: cannot import name 'derivative' from 'scipy.misc' (/tmp/.local/lib/python3.13/site-packages/scipy/misc/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

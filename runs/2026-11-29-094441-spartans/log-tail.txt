@@ -1,0 +1,26 @@
+..........                                                               [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_spartans.py::test_cor
+  /work/src/spartans-0.2.0/spartans/core.py:145: RuntimeWarning: invalid value encountered in divide
+    corr = cv / dv[:, None]
+tests/test_spartans.py::test_cor
+  /work/src/spartans-0.2.0/spartans/core.py:146: RuntimeWarning: invalid value encountered in divide
+    corr = corr / dv[None, :]
+tests/test_spartans.py::test_cor
+tests/test_spartans.py::test_cor_y
+  /tmp/.local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+    c /= stddev[:, None]
+tests/test_spartans.py::test_cor
+tests/test_spartans.py::test_cor_y
+  /tmp/.local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+    c /= stddev[None, :]
+tests/test_spartans.py::test_cor_y
+  /work/src/spartans-0.2.0/spartans/core.py:170: RuntimeWarning: invalid value encountered in divide
+    return cv / np.sqrt(xvar * yvar)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 8 warnings in 0.49s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting oaiharvest/test/test_harvest.py _______________
+ImportError while importing test module '/work/src/oaiharvest-3.0.0/oaiharvest/test/test_harvest.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+oaiharvest/__init__.py:1: in <module>
+    from pkg_resources import get_distribution, DistributionNotFound
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR oaiharvest/test/test_harvest.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.07s
+===RUNNER===pytest
+===DONE===

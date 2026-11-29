@@ -1,0 +1,60 @@
+      ),
+      (
+          'sips:localhost;transport=tcp;maddr=10.10.0.1?x=y&y=z',
+          URI.build(
+              scheme='sips', host='localhost', transport='tcp',
+              parameters={'maddr': '10.10.0.1'},
+              headers=MultiDict({'x': 'y', 'y': 'z'}),
+          ),
+      ),
+  ])
+  def test_uri(uri, expect, benchmark):
+E       fixture 'benchmark' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ursine-0.3.1/tests/test_uri.py:6
+_ ERROR at setup of test_uri[sips:localhost;transport=tcp;maddr=10.10.0.1?x=y&y=z-expect4] _
+file /work/src/ursine-0.3.1/tests/test_uri.py, line 6
+  @pytest.mark.parametrize('uri,expect', [
+      ('sip:localhost', URI.build(scheme='sip', host='localhost')),
+      (
+          'sip:localhost;transport=tcp',
+          URI.build(scheme='sip', hostport='localhost', transport='tcp'),
+      ),
+      (
+          'sips:localhost;transport=tcp',
+          URI.build(scheme='sips', host='localhost')),
+      (
+          'sips:localhost;transport=tcp;maddr=10.10.0.1',
+          URI.build(
+              scheme='sips', host='localhost', transport='tcp',
+              parameters={'maddr': '10.10.0.1'},
+          ),
+      ),
+      (
+          'sips:localhost;transport=tcp;maddr=10.10.0.1?x=y&y=z',
+          URI.build(
+              scheme='sips', host='localhost', transport='tcp',
+              parameters={'maddr': '10.10.0.1'},
+              headers=MultiDict({'x': 'y', 'y': 'z'}),
+          ),
+      ),
+  ])
+  def test_uri(uri, expect, benchmark):
+E       fixture 'benchmark' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ursine-0.3.1/tests/test_uri.py:6
+=========================== short test summary info ============================
+ERROR tests/test_header.py::test_header[sip:localhost-expect0]
+ERROR tests/test_header.py::test_header[<sip:localhost>-expect1]
+ERROR tests/test_header.py::test_header["Bob" <sip:localhost>-expect2]
+ERROR tests/test_header.py::test_header["Bob" <sip:localhost;x=y>;tag=abc-expect3]
+ERROR tests/test_uri.py::test_uri[sip:localhost-expect0]
+ERROR tests/test_uri.py::test_uri[sip:localhost;transport=tcp-expect1]
+ERROR tests/test_uri.py::test_uri[sips:localhost;transport=tcp-expect2]
+ERROR tests/test_uri.py::test_uri[sips:localhost;transport=tcp;maddr=10.10.0.1-expect3]
+ERROR tests/test_uri.py::test_uri[sips:localhost;transport=tcp;maddr=10.10.0.1?x=y&y=z-expect4]
+60 passed, 9 errors in 0.06s
+===RUNNER===pytest
+===DONE===

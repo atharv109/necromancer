@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+                               self.cplus, self.language_level, options=self)
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Compiler/Main.py", line 80, in __init__
+                from . import Builtin, CythonScope
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Compiler/CythonScope.py", line 5, in <module>
+                from .UtilityCode import CythonUtilityCode
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Compiler/UtilityCode.py", line 3, in <module>
+                from .TreeFragment import parse_from_strings, StringParseContext
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Compiler/TreeFragment.py", line 17, in <module>
+                from .Visitor import VisitorTransform
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Compiler/Visitor.py", line 17, in <module>
+                from . import ExprNodes
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Compiler/ExprNodes.py", line 4724, in <module>
+                class SliceIndexNode(ExprNode):
+                ...<486 lines>...
+                        return "<unused>"
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Compiler/ExprNodes.py", line 4921, in SliceIndexNode
+                get_slice_utility_code = TempitaUtilityCode.load(
+                    "SliceObject", "ObjectHandling.c", context={'access': 'Get'})
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Compiler/Code.py", line 404, in load
+                return cls(**kwargs)
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Compiler/Code.py", line 648, in __init__
+                proto = sub_tempita(proto, context, file, name)
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Compiler/Code.py", line 640, in sub_tempita
+                from ..Tempita import sub
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Tempita/__init__.py", line 4, in <module>
+                from ._tempita import *
+              File "/tmp/pip-install-0cm4vprg/cython_9bc403727a794157ac2e32f65fb48aee/Cython/Tempita/_tempita.py", line 36, in <module>
+                import cgi
+            ModuleNotFoundError: No module named 'cgi'
+            [end of output]
+        note: This error originates from a subprocess, and is likely not a problem with pip.
+      ERROR: Failed to build 'cython' when getting requirements to build wheel
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/cosmoplotian-0.0.1' when installing build dependencies

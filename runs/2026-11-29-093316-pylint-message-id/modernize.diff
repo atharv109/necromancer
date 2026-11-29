@@ -1,0 +1,11 @@
+--- a/tests/test_message_id.py
++++ b/tests/test_message_id.py
+@@ -14,7 +14,7 @@
+         self.linter = UnittestLinter()
+         self.linter.msgs_store = message.MessageDefinitionStore()
+         self.checker = self.CHECKER_CLASS(self.linter)  # pylint: disable=not-callable
+-        for key, value in self.CONFIG.items():
++        for key, value in list(self.CONFIG.items()):
+             setattr(self.checker.config, key, value)
+         self.checker.open()
+         # Sanity check that the mapping is empty as expected

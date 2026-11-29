@@ -1,0 +1,34 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_command_line_interface __________________________
+    def test_command_line_interface():
+        """Test the CLI."""
+        runner = CliRunner()
+        help_result = runner.invoke(cli.main, ['--help'])
+        assert help_result.exit_code == 0
+        assert re.search(r'--help\s+Show this message and exit.', help_result.output, flags=re.DOTALL) is not None
+        # Test replacing multi-char deletion and SNPs and setting sample name via command-line
+        with TemporaryDirectory(prefix='vcf_consensus_builder', dir='/tmp') as tempdir:
+            temppath = Path(tempdir)
+            full_fasta_output = temppath / OUTPUT_FASTA
+            sample_name = 'SAMPLE1'
+            result = runner.invoke(cli.main,
+                                   ['-v', VCF_DEL,
+                                    '-d', DEPTHS,
+                                    '-r', REF_FASTA,
+                                    '-o', full_fasta_output,
+                                    '--sample-name', sample_name])
+>           assert result.exit_code == 0
+E           assert 1 == 0
+E            +  where 1 = <Result AttributeError("'Seq' object has no attribute 'tomutable'")>.exit_code
+tests/test_vcf_consensus_builder.py:40: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_vcf_consensus_builder.py::test_command_line_interface - ass...
+1 failed, 1 warning in 0.62s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,10 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+lsh/tests/test_lsh.py::test_consistency[LshGaussianRandomProjection]
+lsh/tests/test_lsh.py::test_consistency[LshGaussianRandomProjection]
+  /tmp/.local/lib/python3.13/site-packages/sklearn/random_projection.py:412: DataDimensionalityWarning: The number of components is higher than the number of features: n_features < n_components (16 < 36).The dimensionality of the problem will not be reduced.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 2 warnings in 1.14s
+===RUNNER===pytest
+===DONE===

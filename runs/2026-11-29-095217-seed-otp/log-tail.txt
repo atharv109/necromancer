@@ -1,0 +1,15 @@
+.......................................................................E [ 96%]
+...                                                                      [100%]
+==================================== ERRORS ====================================
+_____________________ ERROR at setup of test_generate_key ______________________
+file /work/src/seed-otp-0.1.0/tests/test_encoding.py, line 7
+  def test_generate_key(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/seed-otp-0.1.0/tests/test_encoding.py:7
+=========================== short test summary info ============================
+ERROR tests/test_encoding.py::test_generate_key
+74 passed, 1 error in 0.11s
+===RUNNER===pytest
+===DONE===

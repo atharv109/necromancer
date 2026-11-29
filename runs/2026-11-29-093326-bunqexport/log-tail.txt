@@ -1,0 +1,60 @@
+        "description": "",
+        "id": 233385323,
+        "monetary_account_id": 1111111,
+        "request_reference_split_the_bill": [],
+        "sub_type": "PAYMENT",
+        "type": "SAVINGS",
+        "updated": "2019-12-23T17:31:34.856Z",
+        "alias.name": "Felix Mustermann",
+        "alias.type": "IBAN",
+        "alias.value": "NL94BUNQXXXXXXXXX",
+        "amount.currency": "EUR",
+        "amount.value": "-0.04",
+        "balance_after_mutation.currency": "EUR",
+        "balance_after_mutation.value": "183.00",
+        "counterparty_alias.name": "Felix Mustermann",
+        "counterparty_alias.type": "IBAN",
+        "counterparty_alias.value": "NL45BUNQZZZZZZZZZZ"
+      },
+      {
+        "allow_chat": false,
+        "attachment": [],
+        "created": "2019-12-24T07:00:46.074Z",
+        "description": "---",
+        "id": 233569632,
+        "monetary_account_id": 1111111,
+        "request_reference_split_the_bill": [],
+        "sub_type": "SCT",
+        "type": "EBA_SCT",
+        "updated": "2019-12-24T07:00:46.074Z",
+        "alias.name": "Felix Mustermann",
+        "alias.type": "IBAN",
+        "alias.value": "NL94BUNQXXXXXXXXX",
+        "amount.currency": "EUR",
+        "amount.value": "500.00",
+        "balance_after_mutation.currency": "EUR",
+        "balance_after_mutation.value": "683.00",
+        "counterparty_alias.name": "Felix Mustermann",
+        "counterparty_alias.type": "IBAN",
+        "counterparty_alias.value": "DE831111111222222222222"
+      }
+    ]"""
+                ),
+            )
+E           AssertionError: Lists differ: [{'al[66 chars]8.004', 'description': 'bunq account top up', [2400 chars]22'}] != [{'al[66 chars]8.004Z', 'description': 'bunq account top up',[2407 chars]22'}]
+E           
+E           First differing element 0:
+E           {'all[65 chars]8.004', 'description': 'bunq account top up', [521 chars]YYY'}
+E           {'all[65 chars]8.004Z', 'description': 'bunq account top up',[523 chars]YYY'}
+E           
+E           Diff is 3629 characters long. Set self.maxDiff to None to see it.
+bunqexport/tests/test_exports.py:186: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[{"allow_chat":false,"attachment":[],"created":"2019-12-23T09:56:48.004","description":"bunq account top up","id":232997638,"monetary_account_id":1111111,"request_reference_split_the_bill":[],"sub_type":"PAYMENT","type":"CHECKOUT_MERCHANT","updated":"2019-12-23T09:56:48.004","alias.name":"Felix Mustermann","alias.type":"IBAN","alias.value":"NL94BUNQXXXXXXXXX","amount.currency":"EUR","amount.value":"200.00","balance_after_mutation.currency":"EUR","balance_after_mutation.value":"200.00","counterparty_alias.name":"bunq","counterparty_alias.type":"IBAN","counterparty_alias.value":"NL61BUNQYYYYYYYYYY"},{"allow_chat":false,"attachment":[],"created":"2019-12-23T17:31:34.703","description":"Some Company\n","id":233385317,"monetary_account_id":1111111,"request_reference_split_the_bill":[],"sub_type":"PAYMENT","type":"MASTERCARD","updated":"2019-12-24T09:36:26.128","alias.name":"Felix Mustermann","alias.type":"IBAN","alias.value":"NL94BUNQXXXXXXXXX","amount.currency":"EUR","amount.value":"-16.96","balance_after_mutation.currency":"EUR","balance_after_mutation.value":"183.04","counterparty_alias.name":"Thank You","counterparty_alias.type":"IBAN","counterparty_alias.value":null},{"allow_chat":false,"attachment":[],"created":"2019-12-23T17:31:34.856","description":"","id":233385323,"monetary_account_id":1111111,"request_reference_split_the_bill":[],"sub_type":"PAYMENT","type":"SAVINGS","updated":"2019-12-23T17:31:34.856","alias.name":"Felix Mustermann","alias.type":"IBAN","alias.value":"NL94BUNQXXXXXXXXX","amount.currency":"EUR","amount.value":"-0.04","balance_after_mutation.currency":"EUR","balance_after_mutation.value":"183.00","counterparty_alias.name":"Felix Mustermann","counterparty_alias.type":"IBAN","counterparty_alias.value":"NL45BUNQZZZZZZZZZZ"},{"allow_chat":false,"attachment":[],"created":"2019-12-24T07:00:46.074","description":"---","id":233569632,"monetary_account_id":1111111,"request_reference_split_the_bill":[],"sub_type":"SCT","type":"EBA_SCT","updated":"2019-12-24T07:00:46.074","alias.name":"Felix Mustermann","alias.type":"IBAN","alias.value":"NL94BUNQXXXXXXXXX","amount.currency":"EUR","amount.value":"500.00","balance_after_mutation.currency":"EUR","balance_after_mutation.value":"683.00","counterparty_alias.name":"Felix Mustermann","counterparty_alias.type":"IBAN","counterparty_alias.value":"DE831111111222222222222"}]
+=========================== short test summary info ============================
+FAILED bunqexport/tests/test_exports.py::TestPayments::test_csv - TypeError: ...
+FAILED bunqexport/tests/test_exports.py::TestPayments::test_csv_lexware - Typ...
+FAILED bunqexport/tests/test_exports.py::TestPayments::test_json - AssertionE...
+3 failed, 2 passed in 0.70s
+===RUNNER===pytest
+===DONE===

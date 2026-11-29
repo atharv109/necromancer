@@ -1,0 +1,60 @@
+        # test different resources for one project
+        (
+            'dephell',
+            'https://raw.githubusercontent.com/dephell/dephell/master/docs/changelog.md',
+        ),
+        (
+            'https://dephell.readthedocs.io/',
+            'https://raw.githubusercontent.com/dephell/dephell/master/docs/changelog.md',
+        ),
+        (
+            'https://github.com/dephell/dephell/',
+            'https://raw.githubusercontent.com/dephell/dephell/master/docs/changelog.md',
+        ),
+        # test different projects
+        (
+            'pip',
+            'https://raw.githubusercontent.com/pypa/pip/master/NEWS.rst',
+        ),
+        (
+            'selenium',
+            'https://raw.githubusercontent.com/SeleniumHQ/selenium/master/py/CHANGES',
+        ),
+        (
+            'sqlalchemy',
+            'https://raw.githubusercontent.com/sqlalchemy/sqlalchemy/master/CHANGES',
+        ),
+        (
+            'django-hijack',
+            'https://raw.githubusercontent.com/arteria/django-hijack/master/CHANGELOG.txt',
+        ),
+        (
+            'python-memcached',
+            'https://raw.githubusercontent.com/linsomniac/python-memcached/master/ChangeLog',
+        ),
+        (
+            'Alabaster',
+            'https://raw.githubusercontent.com/bitprophet/alabaster/master/docs/changelog.rst',
+        ),
+        (
+            'websocket-client',
+            'https://raw.githubusercontent.com/websocket-client/websocket-client/master/ChangeLog',
+        ),
+        (
+            'attrs',
+            'https://raw.githubusercontent.com/python-attrs/attrs/master/CHANGELOG.rst',
+        ),
+    ])
+    def test_get_changelog_url(given: str, expected: str):
+>       assert get_changelog_url(given) == expected
+E       AssertionError: assert None == 'https://raw.githubusercontent.com/python-attrs/attrs/master/CHANGELOG.rst'
+E        +  where None = get_changelog_url('attrs')
+tests/test_finder.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_finder.py::test_get_changelog_url[pip-https://raw.githubusercontent.com/pypa/pip/master/NEWS.rst]
+FAILED tests/test_finder.py::test_get_changelog_url[sqlalchemy-https://raw.githubusercontent.com/sqlalchemy/sqlalchemy/master/CHANGES]
+FAILED tests/test_finder.py::test_get_changelog_url[Alabaster-https://raw.githubusercontent.com/bitprophet/alabaster/master/docs/changelog.rst]
+FAILED tests/test_finder.py::test_get_changelog_url[attrs-https://raw.githubusercontent.com/python-attrs/attrs/master/CHANGELOG.rst]
+4 failed, 24 passed in 27.05s
+===RUNNER===pytest
+===DONE===

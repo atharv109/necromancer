@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/models_test.py::TestModels::test_sampling
+  /usr/local/lib/python3.13/random.py:488: ComplexWarning: Casting complex values to real discards the imaginary part
+    if not _isfinite(total):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.22s
+===RUNNER===pytest
+===DONE===

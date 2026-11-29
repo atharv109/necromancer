@@ -1,0 +1,60 @@
+    from .util import six, Lexicon, helpline
+/tmp/.local/lib/python3.13/site-packages/invoke/util.py:31: in <module>
+    from lexicon import Lexicon  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'lexicon'
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_django.py:1: in <module>
+    from kotify.fabric.deploy import DjangoController
+/tmp/.local/lib/python3.13/site-packages/kotify/fabric/__init__.py:1: in <module>
+    from ._core import Collection, local, task
+/tmp/.local/lib/python3.13/site-packages/kotify/fabric/_core.py:1: in <module>
+    from fabric import task  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/fabric/__init__.py:3: in <module>
+    from .connection import Config, Connection
+/tmp/.local/lib/python3.13/site-packages/fabric/connection.py:10: in <module>
+    from decorator import decorator
+E   ModuleNotFoundError: No module named 'decorator'
+__________________ ERROR collecting tests/test_supervisor.py ___________________
+ImportError while importing test module '/work/src/kotify.fabric-0.20.0/tests/test_supervisor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tmp/.local/lib/python3.13/site-packages/invoke/util.py:24: in <module>
+    from .vendor.six.moves import reduce  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'invoke.vendor.six.moves'
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_supervisor.py:1: in <module>
+    from kotify.fabric.deploy import SupervisorController
+/tmp/.local/lib/python3.13/site-packages/kotify/fabric/__init__.py:1: in <module>
+    from ._core import Collection, local, task
+/tmp/.local/lib/python3.13/site-packages/kotify/fabric/_core.py:1: in <module>
+    from fabric import task  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/fabric/__init__.py:3: in <module>
+    from .connection import Config, Connection
+/tmp/.local/lib/python3.13/site-packages/fabric/connection.py:14: in <module>
+    from invoke import Context
+/tmp/.local/lib/python3.13/site-packages/invoke/__init__.py:2: in <module>
+    from .collection import Collection  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/invoke/collection.py:4: in <module>
+    from .util import six, Lexicon, helpline
+/tmp/.local/lib/python3.13/site-packages/invoke/util.py:31: in <module>
+    from lexicon import Lexicon  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'lexicon'
+=========================== short test summary info ============================
+ERROR tests/test_django.py
+ERROR tests/test_supervisor.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.13s
+===RUNNER===pytest
+===DONE===

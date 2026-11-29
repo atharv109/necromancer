@@ -1,0 +1,37 @@
+===INSTALLFAIL===
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+          )
+          ^
+        File "/tmp/pip-build-env-ymi8en29/overlay/lib/python3.13/site-packages/poetry/core/factory.py", line 707, in create_dependency
+          dependency = Dependency(name, constraint, groups=groups)
+        File "/tmp/pip-build-env-ymi8en29/overlay/lib/python3.13/site-packages/poetry/core/packages/dependency.py", line 70, in __init__
+          self.constraint = constraint
+          ^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-ymi8en29/overlay/lib/python3.13/site-packages/poetry/core/packages/dependency.py", line 105, in constraint
+          self._constraint = parse_constraint(constraint)
+                             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+        File "/tmp/pip-build-env-ymi8en29/overlay/lib/python3.13/site-packages/poetry/core/constraints/version/parser.py", line 39, in parse_constraint
+          return _parse_constraint(constraints=constraints)
+        File "/tmp/pip-build-env-ymi8en29/overlay/lib/python3.13/site-packages/poetry/core/constraints/version/parser.py", line 81, in _parse_constraint
+          parse_single_constraint(
+          ~~~~~~~~~~~~~~~~~~~~~~~^
+              and_constraints[0],
+              ^^^^^^^^^^^^^^^^^^^
+              is_marker_constraint=is_marker_constraint,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              pep440=pep440,
+              ^^^^^^^^^^^^^^
+          )
+          ^
+        File "/tmp/pip-build-env-ymi8en29/overlay/lib/python3.13/site-packages/poetry/core/constraints/version/parser.py", line 273, in parse_single_constraint
+          raise ParseConstraintError(f"Could not parse version constraint: {constraint}")
+      poetry.core.constraints.version.exceptions.ParseConstraintError: Could not parse version constraint: 7.0+
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+× Encountered error while generating package metadata.
+╰─> from file:///work/src/autoclick-0.8.1
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

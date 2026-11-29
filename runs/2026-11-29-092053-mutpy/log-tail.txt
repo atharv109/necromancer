@@ -1,0 +1,30 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/MutPy-0.6.1/mutpy/operators/base.py:132: SyntaxWarning: invalid escape sequence '\w'
+  pattern = re.compile(attr_like + "($|(_\w+)+$)")
+/work/src/MutPy-0.6.1/mutpy/utils.py:421: SyntaxWarning: invalid escape sequence '\s'
+  indention = re.search('(\s*).*', lines[0]).group(1)
+E
+======================================================================
+ERROR: mutpy.test_runners (unittest.loader._FailedTest.mutpy.test_runners)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: mutpy.test_runners
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/MutPy-0.6.1/mutpy/test_runners/__init__.py", line 20, in <module>
+    if pytest_installed():
+       ~~~~~~~~~~~~~~~~^^
+  File "/work/src/MutPy-0.6.1/mutpy/test_runners/__init__.py", line 6, in pytest_installed
+    pytest_loader = importlib.find_loader('pytest')
+                    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'importlib' has no attribute 'find_loader'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

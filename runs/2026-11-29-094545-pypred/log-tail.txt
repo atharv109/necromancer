@@ -1,0 +1,10 @@
+........................................................................ [ 42%]
+........................................................................ [ 85%]
+........................                                                 [100%]
+=============================== warnings summary ===============================
+tests/unit/test_ast.py::TestAST::test_compare[is]
+  <string>:1: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+168 passed, 1 warning in 0.24s
+===RUNNER===pytest
+===DONE===

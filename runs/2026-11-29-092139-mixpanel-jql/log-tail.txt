@@ -1,0 +1,60 @@
+    "join(%s, %s, %s)" % (events, people, self._validate_join_params(join_params)))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <mixpanel_jql.query.JQL object at 0x742d5885fce0>
+params = {'selectors': [{'event': 'my_event', 'selector': 'my selector'}]}
+    def _validate_join_params(self, params):
+        if not params:
+            return "{}"
+        if not isinstance(params, dict):
+            raise JQLSyntaxError("join_params must be a dict")
+        for k, v in params.items():
+            if k == 'type':
+                if v not in self.VALID_JOIN_TYPES:
+                    raise JQLSyntaxError(
+                        '"%s" is not a valid join type (valid types: %s)'
+                        % (v, ', '.join(self.VALID_JOIN_TYPES))
+                    )
+            elif k == 'selectors':
+>               if not isinstance(v, collections.Iterable):
+                                     ^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: module 'collections' has no attribute 'Iterable'
+mixpanel_jql/query.py:340: AttributeError
+_______________ TestSourceParameters.test_people_user_selectors ________________
+self = <tests.test_syntax.TestSourceParameters testMethod=test_people_user_selectors>
+    def test_people_user_selectors(self):
+        def good_params():
+            return {
+                'user_selectors': [{
+                    'selector': 'my selector',
+                }]
+            }
+        # Test valid
+>       People(good_params())
+tests/test_syntax.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mixpanel_jql/query.py:243: in __init__
+    self.src = self._validate_people_params(params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <mixpanel_jql.query.People object at 0x742d588cd950>
+params = {'user_selectors': [{'selector': 'my selector'}]}
+    def _validate_people_params(self, params):
+        if not params:
+            return "{}"
+        if not isinstance(params, dict):
+            raise JQLSyntaxError("people_params must be a dict")
+        for k, v in params.items():
+            if k != 'user_selectors':
+                raise JQLSyntaxError('"%s" is not a valid key in people_params' % k)
+>           if not isinstance(v, collections.Iterable):
+                                 ^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'collections' has no attribute 'Iterable'
+mixpanel_jql/query.py:253: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_syntax.py::TestSourceParameters::test_event_event_selectors
+FAILED tests/test_syntax.py::TestSourceParameters::test_join_selectors - Attr...
+FAILED tests/test_syntax.py::TestSourceParameters::test_people_user_selectors
+3 failed, 34 passed in 0.16s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+    from jarpc import Client
+jarpc/__init__.py:18: in <module>
+    from .client import Client
+jarpc/client.py:27: in <module>
+    from .connection import Connection
+jarpc/connection.py:24: in <module>
+    import aioredis
+/tmp/.local/lib/python3.13/site-packages/aioredis/__init__.py:1: in <module>
+    from aioredis.client import Redis, StrictRedis
+/tmp/.local/lib/python3.13/site-packages/aioredis/client.py:32: in <module>
+    from aioredis.connection import (
+/tmp/.local/lib/python3.13/site-packages/aioredis/connection.py:33: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/aioredis/exceptions.py:14: in <module>
+    class TimeoutError(asyncio.TimeoutError, builtins.TimeoutError, RedisError):
+E   TypeError: duplicate base class TimeoutError
+________________ ERROR collecting tests/unit/constants_test.py _________________
+tests/unit/constants_test.py:1: in <module>
+    from jarpc import constants
+jarpc/__init__.py:18: in <module>
+    from .client import Client
+jarpc/client.py:27: in <module>
+    from .connection import Connection
+jarpc/connection.py:24: in <module>
+    import aioredis
+/tmp/.local/lib/python3.13/site-packages/aioredis/__init__.py:1: in <module>
+    from aioredis.client import Redis, StrictRedis
+/tmp/.local/lib/python3.13/site-packages/aioredis/client.py:32: in <module>
+    from aioredis.connection import (
+/tmp/.local/lib/python3.13/site-packages/aioredis/connection.py:33: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/aioredis/exceptions.py:14: in <module>
+    class TimeoutError(asyncio.TimeoutError, builtins.TimeoutError, RedisError):
+E   TypeError: duplicate base class TimeoutError
+__________________ ERROR collecting tests/unit/enums_test.py ___________________
+tests/unit/enums_test.py:1: in <module>
+    from jarpc import StatusCode
+jarpc/__init__.py:18: in <module>
+    from .client import Client
+jarpc/client.py:27: in <module>
+    from .connection import Connection
+jarpc/connection.py:24: in <module>
+    import aioredis
+/tmp/.local/lib/python3.13/site-packages/aioredis/__init__.py:1: in <module>
+    from aioredis.client import Redis, StrictRedis
+/tmp/.local/lib/python3.13/site-packages/aioredis/client.py:32: in <module>
+    from aioredis.connection import (
+/tmp/.local/lib/python3.13/site-packages/aioredis/connection.py:33: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/aioredis/exceptions.py:14: in <module>
+    class TimeoutError(asyncio.TimeoutError, builtins.TimeoutError, RedisError):
+E   TypeError: duplicate base class TimeoutError
+=========================== short test summary info ============================
+ERROR tests/unit/client_test.py - TypeError: duplicate base class TimeoutError
+ERROR tests/unit/constants_test.py - TypeError: duplicate base class TimeoutE...
+ERROR tests/unit/enums_test.py - TypeError: duplicate base class TimeoutError
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.51s
+===RUNNER===pytest
+===DONE===

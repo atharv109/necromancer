@@ -1,0 +1,54 @@
+.....F.F......                                                           [100%]
+=================================== FAILURES ===================================
+________________________________ Test.testFile _________________________________
+self = <test_main.Test testMethod=testFile>
+    def testFile(self):
+        phraseg = Phraseg("./smailltext")
+        result = phraseg.extract()
+        print(result)
+        self.assertTrue(len(phraseg.ngrams) > 1)
+>       self.assertTrue(len(result) > 1)
+E       AssertionError: False is not true
+test/test_main.py:18: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{}
+----------------------------- Captured stderr call -----------------------------
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:00<00:00, 44620.26it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:00<00:00, 56679.78it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]
+_________________________________ Test.testIDF _________________________________
+self = <test_main.Test testMethod=testIDF>
+    def testIDF(self):
+        phraseg = Phraseg("./smailltext")
+        result = phraseg.extract()
+        print(result)
+        self.assertTrue(len(phraseg.ngrams) > 1)
+>       self.assertTrue(len(result) > 1)
+E       AssertionError: False is not true
+test/test_main.py:25: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{}
+----------------------------- Captured stderr call -----------------------------
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:00<00:00, 44620.26it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:00<00:00, 58254.22it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]
+=============================== warnings summary ===============================
+phraseg/main.py:52
+  /work/src/phraseg-1.2.7/phraseg/main.py:52: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    p = p2 / p1 if p1 is not 0 else 0
+phraseg/main.py:57
+  /work/src/phraseg-1.2.7/phraseg/main.py:57: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    p = p2 / p1 if p1 is not 0 else 0
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_main.py::Test::testFile - AssertionError: False is not true
+FAILED test/test_main.py::Test::testIDF - AssertionError: False is not true
+2 failed, 12 passed, 2 warnings in 1.23s
+===RUNNER===pytest
+===DONE===

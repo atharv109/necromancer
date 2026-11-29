@@ -1,0 +1,9 @@
+......................                                                   [100%]
+=============================== warnings summary ===============================
+base10/test/test_base.py:77
+  /work/src/base10-0.6.3/base10/test/test_base.py:77: SyntaxWarning: invalid escape sequence '\['
+    regex = '<Metric:"([^"]+)" Fields:(\[[^\]]+\]) Metadata:(\[[^\]]+\]) Values:({[^}]+})>'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 1 warning in 0.04s
+===RUNNER===pytest
+===DONE===

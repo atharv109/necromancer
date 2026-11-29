@@ -1,0 +1,50 @@
+.........F.............                                                  [100%]
+=================================== FAILURES ===================================
+__________________________ TestAgents.test_everything __________________________
+self = <test_mdp.TestAgents testMethod=test_everything>
+    def test_everything(self):
+        #
+        # This requires manual inspection
+        #
+        l.debug('--- value_iteration ----')
+        for i in range(1, 5):
+            U = value_iteration(mdp0, .01, i)
+            U = formatU(U)
+            print_gridU(U)
+            l.debug('------------')
+        # The result for this algorithm is sligthly different since the action is rewarded
+        # and not the state.
+        l.debug('--- value_iteration2 ----')
+        for i in range(1, 5):
+            U = value_iteration2(mdp0, .01, i)
+            U = formatU(U)
+            print_gridU(U)
+            l.debug('------------')
+        #
+        # Proper tests with asserts
+        #
+        # Test the first variant of the algorithm with R(s)
+        U = value_iteration(mdp, .01)
+        pi = best_policy(mdp, U)
+        U = sorted(U.items(), key=lambda x: x[0])
+>       self.assertTrue(U == [('a', 0.5093629397727583),
+                              ('b', 0.6495843908408225),
+                              ('c', 0.7953617929302039),
+                              ('d', 1.0),
+                              ('e', 0.39834389554788047),
+                              ('f', 0.48643918314388307),
+                              ('g', -1.0),
+                              ('h', 0.2960365256921101),
+                              ('i', 0.25374914831908),
+                              ('j', 0.34471132189911213),
+                              ('k', 0.12978438666780848)])
+E       AssertionError: False is not true
+test/test_mdp.py:158: AssertionError
+----------------------------- Captured stdout call -----------------------------
+INFO:test_mdp: Testing mdp...
+INFO:test_mdp: ...done with test_mdp.
+=========================== short test summary info ============================
+FAILED test/test_mdp.py::TestAgents::test_everything - AssertionError: False ...
+1 failed, 22 passed in 0.22s
+===RUNNER===pytest
+===DONE===

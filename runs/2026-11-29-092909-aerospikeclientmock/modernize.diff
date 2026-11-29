@@ -1,0 +1,136 @@
+--- a/tests/test_AerospikeClientMock.py
++++ b/tests/test_AerospikeClientMock.py
+@@ -112,29 +112,29 @@
+         asm = AerospikeClientMock()
+         key = ("a", "b", "c")
+         asm.put(key, {"a": 1})
+-        self.assertEquals((True, {'gen': 1, 'ttl': 0}), asm.exists(key))
++        self.assertEqual((True, {'gen': 1, 'ttl': 0}), asm.exists(key))
+         # test if not changing gen
+-        self.assertEquals((True, {'gen': 1, 'ttl': 0}), asm.exists(key))
++        self.assertEqual((True, {'gen': 1, 'ttl': 0}), asm.exists(key))
+ 
+     def test_not_exists(self):
+         asm = AerospikeClientMock()
+         key = ("a", "b", "c")
+-        self.assertEquals((False, None), asm.exists(key))
++        self.assertEqual((False, None), asm.exists(key))
+ 
+     def test_remove(self):
+         asm = AerospikeClientMock()
+         key = ("a", "b", "c")
+         asm.put(key, {"a": 1})
+-        self.assertEquals({('a', 'b', 'c'): {'a': 1}}, asm.dump())
++        self.assertEqual({('a', 'b', 'c'): {'a': 1}}, asm.dump())
+         asm.remove(key)
+-        self.assertEquals({}, asm.dump())
+-        self.assertEquals((False, None), asm.exists(key))
++        self.assertEqual({}, asm.dump())
++        self.assertEqual((False, None), asm.exists(key))
+ 
+     def test_remove_bin(self):
+         asm = AerospikeClientMock()
+         key = ("a", "b", "c")
+         asm.put(key, {"a": 1, "b": 1, "c": 1, "d": 1})
+-        self.assertEquals({('a', 'b', 'c'): {'a': 1, 'c': 1, 'b': 1, 'd': 1}},
++        self.assertEqual({('a', 'b', 'c'): {'a': 1, 'c': 1, 'b': 1, 'd': 1}},
+                           asm.dump())
+         self.assertEqual(
+             (
+@@ -142,12 +142,12 @@
+                 {'a': 1, 'c': 1, 'b': 1, 'd': 1}
+             ), asm.get(key))
+         asm.remove_bin(key, ["b", "d"])
+-        self.assertEquals({('a', 'b', 'c'): {'a': 1, 'c': 1}}, asm.dump())
++        self.assertEqual({('a', 'b', 'c'): {'a': 1, 'c': 1}}, asm.dump())
+         self.assertEqual(
+             (('a', 'b', 'c'), {'gen': 2, 'ttl': 0}, {'a': 1, 'c': 1}),
+             asm.get(key))
+         asm.remove_bin(key, ["c"])
+-        self.assertEquals({('a', 'b', 'c'): {'a': 1}}, asm.dump())
++        self.assertEqual({('a', 'b', 'c'): {'a': 1}}, asm.dump())
+         self.assertEqual((('a', 'b', 'c'), {'gen': 3, 'ttl': 0}, {'a': 1}),
+                          asm.get(key))
+ 
+--- a/tests/test_AerospikeClientTtlMock.py
++++ b/tests/test_AerospikeClientTtlMock.py
+@@ -126,10 +126,10 @@
+         asm = AerospikeClientMock(default_ttl=2)
+         key = ("a", "b", "c")
+         asm.put(key, {"a": 1})
+-        self.assertEquals((True, {'gen': 1, 'ttl': self.get_time(default_ttl)}),
++        self.assertEqual((True, {'gen': 1, 'ttl': self.get_time(default_ttl)}),
+                           asm.exists(key))
+         # test if not changing gen
+-        self.assertEquals((True, {'gen': 1, 'ttl': self.get_time(default_ttl)}),
++        self.assertEqual((True, {'gen': 1, 'ttl': self.get_time(default_ttl)}),
+                           asm.exists(key))
+ 
+     def test_expire_exist(self):
+@@ -137,19 +137,19 @@
+         key = ("a", "b", "c")
+         asm.put(key, {"a": 1})
+         time.sleep(2)
+-        self.assertEquals((False, None), asm.exists(key))
++        self.assertEqual((False, None), asm.exists(key))
+ 
+     def test_not_exists(self):
+         asm = AerospikeClientMock(default_ttl=2)
+         key = ("a", "b", "c")
+-        self.assertEquals((False, None), asm.exists(key))
++        self.assertEqual((False, None), asm.exists(key))
+ 
+     def test_touch(self):
+         default_ttl = 2
+         asm = AerospikeClientMock(default_ttl=2)
+         key = ("a", "b", "c")
+         asm.put(key, {"a": 1})
+-        self.assertEquals(
++        self.assertEqual(
+             (
+                 ('a', 'b', 'c'),
+                 {'gen': 1, 'ttl': self.get_time(default_ttl)},
+@@ -157,14 +157,14 @@
+             ), asm.get(key))
+         time.sleep(1)
+         asm.touch(key)
+-        self.assertEquals(
++        self.assertEqual(
+             (
+                 ('a', 'b', 'c'),
+                 {'gen': 2, 'ttl': self.get_time(default_ttl)},
+                 {'a': 1}
+             ), asm.get(key))
+         asm.touch(key, 4)
+-        self.assertEquals(
++        self.assertEqual(
+             (('a', 'b', 'c'), {'gen': 3, 'ttl': self.get_time(4)}, {'a': 1}),
+             asm.get(key))
+ 
+@@ -173,7 +173,7 @@
+         asm = AerospikeClientMock(default_ttl=2)
+         key = ("a", "b", "c")
+         asm.put(key, {"a": 1, "b": 1, "c": 1, "d": 1})
+-        self.assertEquals({('a', 'b', 'c'): {'a': 1, 'c': 1, 'b': 1, 'd': 1}},
++        self.assertEqual({('a', 'b', 'c'): {'a': 1, 'c': 1, 'b': 1, 'd': 1}},
+                           asm.dump())
+         self.assertEqual(
+             (
+@@ -182,7 +182,7 @@
+                 {'a': 1, 'c': 1, 'b': 1, 'd': 1}
+             ), asm.get(key))
+         asm.remove_bin(key, ["b", "d"], meta={"ttl": 4})
+-        self.assertEquals({('a', 'b', 'c'): {'a': 1, 'c': 1}}, asm.dump())
++        self.assertEqual({('a', 'b', 'c'): {'a': 1, 'c': 1}}, asm.dump())
+         self.assertEqual(
+             (
+                 ('a', 'b', 'c'),
+@@ -190,7 +190,7 @@
+                 {'a': 1, 'c': 1}
+             ), asm.get(key))
+         asm.remove_bin(key, ["c"])
+-        self.assertEquals({('a', 'b', 'c'): {'a': 1}}, asm.dump())
++        self.assertEqual({('a', 'b', 'c'): {'a': 1}}, asm.dump())
+         self.assertEqual(
+             (
+                 ('a', 'b', 'c'),

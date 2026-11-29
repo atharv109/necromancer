@@ -1,0 +1,13 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+........./work/src/multiprocessing-generator-0.3/multiprocessing_generator/tests.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t1 = datetime.datetime.utcnow()
+/work/src/multiprocessing-generator-0.3/multiprocessing_generator/tests.py:63: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t2 = datetime.datetime.utcnow()
+.
+----------------------------------------------------------------------
+Ran 10 tests in 9.088s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

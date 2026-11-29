@@ -1,0 +1,60 @@
+           ^^^^^^^^
+E       TypeError: DummyTests.test_parameters() missing 2 required positional arguments: 'num1' and 'num2'
+/usr/local/lib/python3.13/unittest/case.py:606: TypeError
+----------------------------- Captured stdout call -----------------------------
+Call DummyTests.setUp()
+Call DummyTests.tearDown()
+________________________ DummyTests.test_subTests (i=1) ________________________
+self = <iutest.tests.test_dummypyunits.DummyTests testMethod=test_subTests>
+    @unittest.skipUnless(
+        hasattr(unittest.TestCase, "subTest"),
+        "Current TestCase version does not support subTest",
+    )
+    def test_subTests(self):
+        for i in range(0, 6):
+            with self.subTest(i=i):
+>               self.assertEqual(i % 2, 0)
+E               AssertionError: 1 != 0
+iutest/tests/test_dummypyunits.py:60: AssertionError
+________________________ DummyTests.test_subTests (i=3) ________________________
+self = <iutest.tests.test_dummypyunits.DummyTests testMethod=test_subTests>
+    @unittest.skipUnless(
+        hasattr(unittest.TestCase, "subTest"),
+        "Current TestCase version does not support subTest",
+    )
+    def test_subTests(self):
+        for i in range(0, 6):
+            with self.subTest(i=i):
+>               self.assertEqual(i % 2, 0)
+E               AssertionError: 1 != 0
+iutest/tests/test_dummypyunits.py:60: AssertionError
+________________________ DummyTests.test_subTests (i=5) ________________________
+self = <iutest.tests.test_dummypyunits.DummyTests testMethod=test_subTests>
+    @unittest.skipUnless(
+        hasattr(unittest.TestCase, "subTest"),
+        "Current TestCase version does not support subTest",
+    )
+    def test_subTests(self):
+        for i in range(0, 6):
+            with self.subTest(i=i):
+>               self.assertEqual(i % 2, 0)
+E               AssertionError: 1 != 0
+iutest/tests/test_dummypyunits.py:60: AssertionError
+________________________ DummyTests.test_unexpectedPass ________________________
+Unexpected success
+----------------------------- Captured stdout call -----------------------------
+Call DummyTests.setUp()
+Call DummyTests.tearDown()
+----------------------------- Captured stderr call -----------------------------
+This should not pass.
+=========================== short test summary info ============================
+FAILED iutest/tests/test_dummypyunits.py::DummyTests::test_error - RuntimeErr...
+FAILED iutest/tests/test_dummypyunits.py::DummyTests::test_failed - Assertion...
+FAILED iutest/tests/test_dummypyunits.py::DummyTests::test_parameters - TypeE...
+SUBFAILED(i=1) iutest/tests/test_dummypyunits.py::DummyTests::test_subTests
+SUBFAILED(i=3) iutest/tests/test_dummypyunits.py::DummyTests::test_subTests
+SUBFAILED(i=5) iutest/tests/test_dummypyunits.py::DummyTests::test_subTests
+FAILED iutest/tests/test_dummypyunits.py::DummyTests::test_unexpectedPass - F...
+7 failed, 24 passed, 13 skipped, 1 xfailed, 3 subtests passed in 0.19s
+===RUNNER===pytest
+===DONE===

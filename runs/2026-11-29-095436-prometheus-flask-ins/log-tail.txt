@@ -1,0 +1,35 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: prometheus_flask_instrumentator (unittest.loader._FailedTest.prometheus_flask_instrumentator)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: prometheus_flask_instrumentator
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/prometheus-flask-instrumentator-4.1.1/prometheus_flask_instrumentator/__init__.py", line 1, in <module>
+    from . import instrumentation
+  File "/work/src/prometheus-flask-instrumentator-4.1.1/prometheus_flask_instrumentator/instrumentation.py", line 7, in <module>
+    from flask import Flask, request
+  File "/tmp/.local/lib/python3.13/site-packages/flask/__init__.py", line 14, in <module>
+    from jinja2 import escape
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/__init__.py", line 12, in <module>
+    from .environment import Environment
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/environment.py", line 25, in <module>
+    from .defaults import BLOCK_END_STRING
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/defaults.py", line 3, in <module>
+    from .filters import FILTERS as DEFAULT_FILTERS  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/filters.py", line 13, in <module>
+    from markupsafe import soft_unicode
+ImportError: cannot import name 'soft_unicode' from 'markupsafe' (/tmp/.local/lib/python3.13/site-packages/markupsafe/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

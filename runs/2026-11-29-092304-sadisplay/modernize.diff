@@ -1,0 +1,11 @@
+--- a/tests/issue_13.py
++++ b/tests/issue_13.py
+@@ -69,7 +69,7 @@
+     import codecs
+     import sadisplay
+ 
+-    desc = sadisplay.describe(globals().values())
++    desc = sadisplay.describe(list(globals().values()))
+ 
+     with codecs.open('/tmp/schema.plantuml', 'w', encoding='utf-8') as f:
+         f.write(sadisplay.plantuml(desc))

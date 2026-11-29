@@ -1,0 +1,25 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: pydantic_decoder (unittest.loader._FailedTest.pydantic_decoder)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pydantic_decoder
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pydantic_decoder-1.0.2/pydantic_decoder/__init__.py", line 3, in <module>
+    from .decoder import DecoderModelMetaclass, DecoderModel, encode, decode,\
+        get_model_name, get_model, register_model, remove_model
+  File "/work/src/pydantic_decoder-1.0.2/pydantic_decoder/decoder.py", line 4, in <module>
+    from pydantic.parse import load_str_bytes
+ImportError: cannot import name 'load_str_bytes' from 'pydantic.parse' (/tmp/.local/lib/python3.13/site-packages/pydantic/parse.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===
