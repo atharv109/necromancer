@@ -1,0 +1,17 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ TestEddy_bot.test_command_line_interface ___________________
+self = <tests.test_eddy_bot.TestEddy_bot testMethod=test_command_line_interface>
+    def test_command_line_interface(self):
+        """Test the CLI."""
+        runner = CliRunner()
+        result = runner.invoke(cli.cli)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_eddy_bot.py:27: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_eddy_bot.py::TestEddy_bot::test_command_line_interface - as...
+1 failed, 1 passed in 0.79s
+===RUNNER===pytest
+===DONE===

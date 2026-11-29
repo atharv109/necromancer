@@ -1,0 +1,60 @@
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['python', '/work/src/gdal_build_debug-0.1.0/tests/../gdal_build_debug/cli.py', 'config', '--without', 'pdf', '--with', 'geos']' returned non-zero exit status 1.
+/usr/local/lib/python3.13/subprocess.py:578: CalledProcessError
+During handling of the above exception, another exception occurred:
+cmd = 'config --without pdf --with geos'
+    @pytest.mark.parametrize('cmd', (
+        'config --without png',
+        'config --with png --without grib',
+        'config --without pdf --with geos'
+    ))
+    def test_config_log_check_fails_correctly(cmd):
+        try:
+            call_cli(cmd)
+            raise AssertionError('Should raise exit 1 on error')
+        except subprocess.CalledProcessError:
+            result = call_cli_unchecked(cmd)
+>           assert_failure(result.stdout.decode(), 1)
+tests/test_cli_integration.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+to_check = '', count = 1
+    def assert_failure(to_check, count=1):
+>       assert len(re.findall('×', to_check)) == count
+E       AssertionError: assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = <function findall at 0x78ea62a2e520>('×', '')
+E        +      where <function findall at 0x78ea62a2e520> = re.findall
+tests/test_cli_integration.py:43: AssertionError
+=============================== warnings summary ===============================
+tests/test_config_processing.py:43
+  /work/src/gdal_build_debug-0.1.0/tests/test_config_processing.py:43: SyntaxWarning: invalid escape sequence '\s'
+    match = re.match('abc:\s*(1)', 'abc: 1')
+gdal_build_debug/config_test_fns.py:177
+  /work/src/gdal_build_debug-0.1.0/gdal_build_debug/config_test_fns.py:177: SyntaxWarning: invalid escape sequence '\.'
+    split = re.split(':|(\.\.\.)', line)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cli_integration.py::test_init[] - subprocess.CalledProcessE...
+FAILED tests/test_cli_integration.py::test_init[--help] - subprocess.CalledPr...
+FAILED tests/test_cli_integration.py::test_init[config --help] - subprocess.C...
+FAILED tests/test_cli_integration.py::test_init[cli --help] - subprocess.Call...
+FAILED tests/test_cli_integration.py::test_config_log_check_passes_correctly[config --with png --with grib]
+FAILED tests/test_cli_integration.py::test_config_log_check_passes_correctly[config --without pdf --without geos]
+FAILED tests/test_cli_integration.py::test_config_log_check_fails_correctly[config --without png]
+FAILED tests/test_cli_integration.py::test_config_log_check_fails_correctly[config --with png --without grib]
+FAILED tests/test_cli_integration.py::test_config_log_check_fails_correctly[config --without pdf --with geos]
+9 failed, 115 passed, 2 warnings in 0.99s
+===RUNNER===pytest
+===DONE===

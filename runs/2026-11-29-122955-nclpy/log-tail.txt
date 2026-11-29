@@ -1,0 +1,39 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: nclpy (unittest.loader._FailedTest.nclpy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: nclpy
+Traceback (most recent call last):
+  File "/work/src/nclpy-0.0.11/nclpy/basemaps.py", line 91, in <module>
+    name = item["name"]
+           ~~~~^^^^^^^^
+KeyError: 'name'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/nclpy-0.0.11/nclpy/__init__.py", line 7, in <module>
+    from .nclpy import *
+  File "/work/src/nclpy-0.0.11/nclpy/nclpy.py", line 10, in <module>
+    from .basemaps import basemaps, basemap_tiles
+  File "/work/src/nclpy-0.0.11/nclpy/basemaps.py", line 99, in <module>
+    _ee_basemaps[name] = basemap_to_tiles(eval(basemap))
+                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/ipyleaflet/leaflet.py", line 105, in basemap_to_tiles
+    url = basemap.build_url(time=day, scale_factor="{r}")
+  File "/tmp/.local/lib/python3.13/site-packages/xyzservices/lib.py", line 459, in build_url
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Token is required for this provider, but not provided. You can either update TileProvider or pass respective keywords to build_url().
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

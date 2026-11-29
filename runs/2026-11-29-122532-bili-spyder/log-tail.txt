@@ -1,0 +1,24 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_spyder.py _____________________
+tests/test_spyder.py:5: in <module>
+    from src.bili_spyder import calc_sign, calc_sign_async
+src/bili_spyder/__init__.py:1: in <module>
+    from .spyder import *
+src/bili_spyder/spyder.py:178: in <module>
+    wasm = RustWasm(pathname, imports)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bili_spyder/rustwasm.py:156: in __init__
+    self.memory = exports['memory']
+                  ^^^^^^^^^^^^^^^^^
+E   TypeError: 'method' object is not subscriptable
+=============================== warnings summary ===============================
+src/bili_spyder/spyder.py:6
+  /work/src/repo/src/bili_spyder/spyder.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import resource_filename
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_spyder.py - TypeError: 'method' object is not subscriptable
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.43s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:137: SyntaxWarning: invalid escape sequence '\/'
+    "MM\/dd":"date-with-solidus",
+bigml_chronos/formats.py:145
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:145: SyntaxWarning: invalid escape sequence '\/'
+    "MM\/dd'T'H:mm:ss":"date-hour-minute-second-with-solidus",
+bigml_chronos/formats.py:155
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:155: SyntaxWarning: invalid escape sequence '\/'
+    "M\/Y h:ma":"eu-date-clock-minute-nospace",
+bigml_chronos/formats.py:164
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:164: SyntaxWarning: invalid escape sequence '\/'
+    "MM\/dd'T'HH:mm:ss.SSS":"date-hour-minute-second-ms-with-solidus",
+bigml_chronos/formats.py:173
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:173: SyntaxWarning: invalid escape sequence '\/'
+    "d\/Y h:m:s a":"us-date-clock-second",
+bigml_chronos/formats.py:175
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:175: SyntaxWarning: invalid escape sequence '\/'
+    "MM\/dd'T'H":"date-hour-with-solidus",
+bigml_chronos/formats.py:177
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:177: SyntaxWarning: invalid escape sequence '\/'
+    "d\/Y h:ma":"us-date-clock-minute-nospace",
+bigml_chronos/formats.py:178
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:178: SyntaxWarning: invalid escape sequence '\/'
+    "M\/Y h:m:sa":"eu-date-clock-second-nospace",
+bigml_chronos/formats.py:182
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:182: SyntaxWarning: invalid escape sequence '\/'
+    "M\/Y H:m":"eu-date-minute",
+bigml_chronos/formats.py:183
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:183: SyntaxWarning: invalid escape sequence '\/'
+    "MM\/dd'T'H:mm:ss.SSS":"date-hour-minute-second-fraction-with-solidus",
+bigml_chronos/formats.py:184
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:184: SyntaxWarning: invalid escape sequence '\/'
+    "M\/Y":"eu-date",
+bigml_chronos/formats.py:187
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:187: SyntaxWarning: invalid escape sequence '\/'
+    "d\/Y H:m:s.SSS":"us-date-millisecond",
+bigml_chronos/formats.py:189
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:189: SyntaxWarning: invalid escape sequence '\/'
+    "M\/Y h:m:s a":"eu-date-clock-second",
+bigml_chronos/formats.py:191
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:191: SyntaxWarning: invalid escape sequence '\/'
+    "MM\/dd'T'H:mm":"date-hour-minute-with-solidus",
+bigml_chronos/formats.py:192
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:192: SyntaxWarning: invalid escape sequence '\/'
+    "d\/Y":"us-date",
+bigml_chronos/formats.py:203
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:203: SyntaxWarning: invalid escape sequence '\/'
+    "d\/Y h:m:sa":"us-date-clock-second-nospace",
+bigml_chronos/formats.py:209
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:209: SyntaxWarning: invalid escape sequence '\/'
+    "MM\/dd'T'H:mm:ssXXX":"date-time-no-ms-with-solidus",
+bigml_chronos/formats.py:210
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/formats.py:210: SyntaxWarning: invalid escape sequence '\/'
+    "d\/Y H:m":"us-date-minute"}
+bigml_chronos/util.py:34
+  /work/src/bigml-chronos-1.0.0/bigml_chronos/util.py:34: SyntaxWarning: invalid escape sequence '\+'
+    tz = re.findall("((\+|-)[0-9]{4})", date)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 25 warnings in 0.69s
+===RUNNER===pytest
+===DONE===

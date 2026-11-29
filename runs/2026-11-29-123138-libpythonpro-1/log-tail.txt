@@ -1,0 +1,29 @@
+.........EF..                                                            [100%]
+==================================== ERRORS ====================================
+_____________________ ERROR at setup of test_buscar_avatar _____________________
+file /work/src/libpythonpro-1-0.1/libpythonpro/tests/test_spam/test_github_api.py, line 21
+  def test_buscar_avatar(avatar_url):
+file /work/src/libpythonpro-1-0.1/libpythonpro/tests/test_spam/test_github_api.py, line 8
+  @pytest.fixture
+  def avatar_url(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: avatar_url, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, conexao, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sessao, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/libpythonpro-1-0.1/libpythonpro/tests/test_spam/test_github_api.py:8
+=================================== FAILURES ===================================
+________________________ test_buscar_avatar_integracao _________________________
+    def test_buscar_avatar_integracao():
+        url = github_api.buscar_avatar('renzon')
+>       assert 'https://avatars3.githubusercontent.com/u/3457115?v=4' == url
+E       AssertionError: assert 'https://avat...u/3457115?v=4' == 'https://avat...u/3457115?v=4'
+E         
+E         - https://avatars.githubusercontent.com/u/3457115?v=4
+E         + https://avatars3.githubusercontent.com/u/3457115?v=4
+E         ?                +
+libpythonpro/tests/test_spam/test_github_api.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED libpythonpro/tests/test_spam/test_github_api.py::test_buscar_avatar_integracao
+ERROR libpythonpro/tests/test_spam/test_github_api.py::test_buscar_avatar
+1 failed, 11 passed, 1 error in 1.35s
+===RUNNER===pytest
+===DONE===

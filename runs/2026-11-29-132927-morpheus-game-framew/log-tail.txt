@@ -1,0 +1,35 @@
+F.......                                                                 [100%]
+=================================== FAILURES ===================================
+________________ GameConfigSpecs.test_must_parse_yaml_correctly ________________
+self = <tests.test_game_config.GameConfigSpecs testMethod=test_must_parse_yaml_correctly>
+    def test_must_parse_yaml_correctly(self):
+        m = mock_open()
+        with patch('builtins.open',
+                   mock_open(read_data=GameConfigSpecs._mock_config())) as m:
+>           self.assertEqual(GameConfig.instance()['player1']['hp'], 100)
+                             ^^^^^^^^^^^^^^^^^^^^^
+tests/test_game_config.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+morpheus/game_config.py:18: in instance
+    GameConfig()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <morpheus.game_config.GameConfig object at 0x74dd0dbd82f0>
+    def __init__(self):
+        if GameConfig.__instance is not None:
+            raise Exception("This class is a singleton!")
+        else:
+            with open('game_configuration.yaml', 'r') as stream:
+>               GameConfig.__instance = yaml.load(stream)['config']
+                                        ^^^^^^^^^^^^^^^^^
+E               TypeError: load() missing 1 required positional argument: 'Loader'
+morpheus/game_config.py:13: TypeError
+=============================== warnings summary ===============================
+morpheus/module_loader.py:30
+  /work/src/morpheus-game-framework-0.8.5/morpheus/module_loader.py:30: SyntaxWarning: invalid escape sequence '\.'
+    submodule_name = re.sub('\.py', '', filename)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_game_config.py::GameConfigSpecs::test_must_parse_yaml_correctly
+1 failed, 7 passed, 1 warning in 0.15s
+===RUNNER===pytest
+===DONE===

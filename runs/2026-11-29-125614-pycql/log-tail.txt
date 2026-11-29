@@ -1,0 +1,43 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: pycql.integrations.django (unittest.loader._FailedTest.pycql.integrations.django)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pycql.integrations.django
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pycql-0.0.12/pycql/integrations/django/__init__.py", line 1, in <module>
+    from .evaluate import to_filter
+  File "/work/src/pycql-0.0.12/pycql/integrations/django/evaluate.py", line 29, in <module>
+    from . import filters
+  File "/work/src/pycql-0.0.12/pycql/integrations/django/filters.py", line 38, in <module>
+    from django.db.models import Q, F, ForeignKey, Value
+ModuleNotFoundError: No module named 'django'
+======================================================================
+ERROR: pycql.integrations.sqlalchemy (unittest.loader._FailedTest.pycql.integrations.sqlalchemy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pycql.integrations.sqlalchemy
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pycql-0.0.12/pycql/integrations/sqlalchemy/__init__.py", line 1, in <module>
+    from .evaluate import to_filter
+  File "/work/src/pycql-0.0.12/pycql/integrations/sqlalchemy/evaluate.py", line 1, in <module>
+    from . import filters
+  File "/work/src/pycql-0.0.12/pycql/integrations/sqlalchemy/filters.py", line 4, in <module>
+    from sqlalchemy import and_, func, not_, or_
+ModuleNotFoundError: No module named 'sqlalchemy'
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

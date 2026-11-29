@@ -1,0 +1,25 @@
+..................................   [100%]
+=============================== warnings summary ===============================
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_with_contains
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_with_contains
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_with_contains
+  /work/src/xpath_string-0.2.4/xpath_string/two_xpath_addition.py:35: DeprecationWarning: 'count' is passed as positional argument
+    full_xpath = re.sub('CLEARED_1', '{}'.format(content), full_xpath, 1)
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_with_contains
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_with_contains
+  /work/src/xpath_string-0.2.4/xpath_string/two_xpath_addition.py:47: DeprecationWarning: 'count' is passed as positional argument
+    full_xpath = re.sub('CLEARED_2', '{}'.format(content), full_xpath, 1)
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_with_contains
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_with_contains
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_without_contains
+  /work/src/xpath_string-0.2.4/xpath_string/two_xpath_addition.py:58: DeprecationWarning: 'count' is passed as positional argument
+    split_xpath_1 = re.sub('CLEARED_1', '{}'.format(content), ';!;'.join(split_xpath_1), 1).split(
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_with_contains
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_with_contains
+tests/test_two_xpath_addition.py::TestTwoXpathAddition::test_add_two_xpath_without_contains
+  /work/src/xpath_string-0.2.4/xpath_string/two_xpath_addition.py:61: DeprecationWarning: 'count' is passed as positional argument
+    split_xpath_2 = re.sub('CLEARED_2', '{}'.format(content), ';!;'.join(split_xpath_2), 1).split(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+34 passed, 11 warnings, 36 subtests passed in 0.04s
+===RUNNER===pytest
+===DONE===

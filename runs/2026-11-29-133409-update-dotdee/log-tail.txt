@@ -1,0 +1,24 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: update_dotdee (unittest.loader._FailedTest.update_dotdee)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: update_dotdee
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/update-dotdee-6.0/update_dotdee/__init__.py", line 32, in <module>
+    from executor.contexts import LocalContext
+  File "/tmp/.local/lib/python3.13/site-packages/executor/__init__.py", line 47, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

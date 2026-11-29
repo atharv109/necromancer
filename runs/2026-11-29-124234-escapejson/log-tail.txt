@@ -1,0 +1,11 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/escapejson-1.0/escapejson/tests.py:8: SyntaxWarning: invalid escape sequence '\/'
+  good = '''{"msg": "<\/script><script>alert('Bad!')<\/script>"}'''
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

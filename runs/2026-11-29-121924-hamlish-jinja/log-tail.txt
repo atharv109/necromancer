@@ -1,0 +1,19 @@
+........................................................................ [ 62%]
+............................................                             [100%]
+=============================== warnings summary ===============================
+hamlish_jinja.py:395
+  /work/src/Hamlish-Jinja-0.3.3/hamlish_jinja.py:395: SyntaxWarning: invalid escape sequence '\w'
+    m = re.match('^(\w+)(.*)$', line[1:])
+hamlish_jinja.py:481
+  /work/src/Hamlish-Jinja-0.3.3/hamlish_jinja.py:481: SyntaxWarning: invalid escape sequence '\w'
+    m = re.match('^(\w+)(.*)$', line[1:])
+tests/test_syntax.py:83
+  /work/src/Hamlish-Jinja-0.3.3/tests/test_syntax.py:83: SyntaxWarning: invalid escape sequence '\T'
+    \\\Test
+tests/test_syntax.py:89
+  /work/src/Hamlish-Jinja-0.3.3/tests/test_syntax.py:89: SyntaxWarning: invalid escape sequence '\T'
+    \Test
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+116 passed, 4 warnings in 0.10s
+===RUNNER===pytest
+===DONE===

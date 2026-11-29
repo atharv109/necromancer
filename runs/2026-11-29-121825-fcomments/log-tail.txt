@@ -1,0 +1,17 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/fcomments-0.1.3/fcomments/__init__.py:32: SyntaxWarning: invalid escape sequence '\s'
+  %prog --start-pattern='\s+operations\s?=\s?\[' --end-pattern='\s+\]' path/to/file
+/work/src/fcomments-0.1.3/fcomments/commenter.py:66: SyntaxWarning: invalid escape sequence '\s'
+  is_comment = re.match('\s*' + self.comment_symbol, line) is not None
+/work/src/fcomments-0.1.3/tests/tests.py:120: SyntaxWarning: invalid escape sequence '\s'
+  self.cmnter.comment_file(in_pattern='\s+operations\s?=\s?\[', out_pattern='\s+\]')
+/work/src/fcomments-0.1.3/tests/tests.py:120: SyntaxWarning: invalid escape sequence '\s'
+  self.cmnter.comment_file(in_pattern='\s+operations\s?=\s?\[', out_pattern='\s+\]')
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.006s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

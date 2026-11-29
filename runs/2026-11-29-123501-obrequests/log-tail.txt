@@ -1,0 +1,39 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: OBRequests.tests (unittest.loader._FailedTest.OBRequests.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: OBRequests.tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/OBRequests-2.0.1/OBRequests/tests/__init__.py", line 1, in <module>
+    from .blocking import TestBlocking
+  File "/work/src/OBRequests-2.0.1/OBRequests/tests/blocking.py", line 1, in <module>
+    from .base import TestBase
+  File "/work/src/OBRequests-2.0.1/OBRequests/tests/base.py", line 1, in <module>
+    import asynctest
+  File "/tmp/.local/lib/python3.13/site-packages/asynctest/__init__.py", line 22, in <module>
+    from .case import *
+  File "/tmp/.local/lib/python3.13/site-packages/asynctest/case.py", line 54, in <module>
+    import asynctest.selector
+  File "/tmp/.local/lib/python3.13/site-packages/asynctest/selector.py", line 29, in <module>
+    from . import mock
+  File "/tmp/.local/lib/python3.13/site-packages/asynctest/mock.py", line 428, in <module>
+    class _AwaitEvent:
+    ...<89 lines>...
+            return self._mock.await_count != 0
+  File "/tmp/.local/lib/python3.13/site-packages/asynctest/mock.py", line 433, in _AwaitEvent
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

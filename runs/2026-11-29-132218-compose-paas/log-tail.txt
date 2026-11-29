@@ -1,0 +1,39 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________________ test_config __________________________________
+response = '/work/src/compose-paas-1.0.3/tests/data'
+    def test_config(response):
+        config_file = os.path.join(response, 'docker-compose.yml')
+        override_file = os.path.join(response, 'docker-compose.dev.yml')
+>       config = Config(config_file=config_file, platform='singularity', service_name='api', override_file=override_file)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_compose_paas.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <compose_paas.config.Config object at 0x7abd0ab941a0>
+config_file = '/work/src/compose-paas-1.0.3/tests/data/docker-compose.yml'
+service_name = 'api', platform = 'singularity'
+override_file = '/work/src/compose-paas-1.0.3/tests/data/docker-compose.dev.yml'
+force_pull = None
+    def __init__(self, config_file, service_name, platform, override_file=None, force_pull=None):
+        self._data = None
+        with open(config_file) as config:
+>           config_obj = yaml.load(config)
+                         ^^^^^^^^^^^^^^^^^
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+compose_paas/config.py:32: TypeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+compose_paas/config.py:64
+  /work/src/compose-paas-1.0.3/compose_paas/config.py:64: SyntaxWarning: invalid escape sequence '\d'
+    matches = re.search('(\d+):(\d+)/?(tcp|udp)?', port)
+compose_paas/config.py:73
+  /work/src/compose-paas-1.0.3/compose_paas/config.py:73: SyntaxWarning: invalid escape sequence '\d'
+    matches = re.search('(\d+)/?(tcp|udp)?', port)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_compose_paas.py::test_config - TypeError: load() missing 1 ...
+1 failed, 3 warnings in 0.04s
+===RUNNER===pytest
+===DONE===

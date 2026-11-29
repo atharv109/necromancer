@@ -1,0 +1,24 @@
+F.............                                                           [100%]
+=================================== FAILURES ===================================
+_______________________________ test_create_post _______________________________
+    def test_create_post():
+        query_string = """
+        mutation {
+          createPost(text: "Try this out") {
+            result {
+              __typename
+            }
+          }
+        }
+        """
+        schema = graphene.Schema(query=Query, mutation=Mutations)
+        result = schema.execute(query_string)
+>       assert not result.errors
+E       AssertionError: assert not [GraphQLError('Support for returning GraphQLObjectType from resolve_type was removed in GraphQL-core 3.2, please return type name instead.', locations=[SourceLocation(line=4, column=9)], path=['createPost', 'result'])]
+E        +  where [GraphQLError('Support for returning GraphQLObjectType from resolve_type was removed in GraphQL-core 3.2, please return type name instead.', locations=[SourceLocation(line=4, column=9)], path=['createPost', 'result'])] = ExecutionResult(data={'createPost': {'result': None}}, errors=[GraphQLError('Support for returning GraphQLObjectType f... 3.2, please return type name instead.', locations=[SourceLocation(line=4, column=9)], path=['createPost', 'result'])]).errors
+graphene/tests/issues/test_313.py:56: AssertionError
+=========================== short test summary info ============================
+FAILED graphene/tests/issues/test_313.py::test_create_post - AssertionError: ...
+1 failed, 13 passed in 0.21s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,12 @@
+............                                                             [100%]
+=============================== warnings summary ===============================
+lion/utils/general.py:4
+  /work/src/lion-sp-0.1.1/lion/utils/general.py:4: DeprecationWarning: Please import `distance_transform_edt` from the `scipy.ndimage` namespace; the `scipy.ndimage.morphology` namespace is deprecated and will be removed in SciPy 2.0.0.
+    from scipy.ndimage.morphology import distance_transform_edt
+lion/ksp.py:3
+  /work/src/lion-sp-0.1.1/lion/ksp.py:3: DeprecationWarning: Please import `distance_transform_edt` from the `scipy.ndimage` namespace; the `scipy.ndimage.morphology` namespace is deprecated and will be removed in SciPy 2.0.0.
+    from scipy.ndimage.morphology import distance_transform_edt
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 2 warnings in 10.83s
+===RUNNER===pytest
+===DONE===

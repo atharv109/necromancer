@@ -1,0 +1,19 @@
+ERROR: Unknown config option: pep8ignore
+==================================== ERRORS ====================================
+_________ ERROR collecting websauna/utils/tests/test_utils_secrets.py __________
+ImportError while importing test module '/work/src/websauna.utils-1.0a8/websauna/utils/tests/test_utils_secrets.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+websauna/utils/tests/test_utils_secrets.py:6: in <module>
+    from websauna.utils import secrets
+/tmp/.local/lib/python3.13/site-packages/websauna/utils/secrets.py:8: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR websauna/utils/tests/test_utils_secrets.py
+1 error in 0.14s
+===RUNNER===pytest
+===DONE===

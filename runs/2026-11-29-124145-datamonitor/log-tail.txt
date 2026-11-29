@@ -1,0 +1,37 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_datamonitor.py __________________
+ImportError while importing test module '/work/src/datamonitor-0.0.5.post5/tests/test_datamonitor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_datamonitor.py:10: in <module>
+    from elasticmock import elasticmock
+/tmp/.local/lib/python3.13/site-packages/elasticmock/__init__.py:5: in <module>
+    from elasticsearch.client import _normalize_hosts
+E   ImportError: cannot import name '_normalize_hosts' from 'elasticsearch.client' (/tmp/.local/lib/python3.13/site-packages/elasticsearch/client.py)
+__________________ ERROR collecting tests/test_datamonitor.py __________________
+ImportError while importing test module '/work/src/datamonitor-0.0.5.post5/tests/test_datamonitor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_datamonitor.py:10: in <module>
+    from elasticmock import elasticmock
+/tmp/.local/lib/python3.13/site-packages/elasticmock/__init__.py:5: in <module>
+    from elasticsearch.client import _normalize_hosts
+E   ImportError: cannot import name '_normalize_hosts' from 'elasticsearch.client' (/tmp/.local/lib/python3.13/site-packages/elasticsearch/client.py)
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/elasticmock/__init__.py:5
+  /tmp/.local/lib/python3.13/site-packages/elasticmock/__init__.py:5: DeprecationWarning: Importing from the 'elasticsearch.client' module is deprecated. Instead use 'elasticsearch' module for importing the client.
+    from elasticsearch.client import _normalize_hosts
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_datamonitor.py
+ERROR tests/test_datamonitor.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 2 errors in 0.20s
+===RUNNER===pytest
+===DONE===

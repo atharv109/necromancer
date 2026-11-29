@@ -1,0 +1,14 @@
+ImportError while loading conftest '/work/src/aimsprop-0.2.2/tests/conftest.py'.
+tests/conftest.py:6: in <module>
+    import aimsprop as ap
+aimsprop/__init__.py:3: in <module>
+    from . import iam, vis_aims  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aimsprop/vis_aims/__init__.py:2: in <module>
+    from .run import *  # noqa
+    ^^^^^^^^^^^^^^^^^^
+aimsprop/vis_aims/run.py:4: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

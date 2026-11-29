@@ -1,0 +1,197 @@
+--- a/tests/test_layeredconfig.py
++++ b/tests/test_layeredconfig.py
+@@ -168,11 +168,11 @@
+                          set(('arbitrary',)))
+ 
+     def test_has(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             self.assertTrue(self.simple.has(key))
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             self.assertTrue(self.simple.typed(key))
+ 
+     def test_get(self):
+@@ -253,7 +253,7 @@
+         cfg = LayeredConfig(Defaults(self.DUMP_DEFAULTS), self.complex)
+         got = LayeredConfig.dump(cfg)
+         self.maxDiff = None
+-        self.assertEquals(want, got)
++        self.assertEqual(want, got)
+ 
+ 
+     def test_dump_layered(self):
+@@ -265,7 +265,7 @@
+         cfg = LayeredConfig(Defaults(self.DUMP_DEFAULTS), self.complex, self.extra)
+         got = LayeredConfig.dump(cfg)
+         self.maxDiff = None
+-        self.assertEquals(want, got)
++        self.assertEqual(want, got)
+ 
+ 
+ 
+@@ -380,7 +380,7 @@
+         self.assertEqual(self.simple.get("lastrun"), "2014-10-15 14:32:07")
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             self.assertFalse(self.simple.typed(key))
+ 
+     def test_inifile_default_as_root(self):
+@@ -529,7 +529,7 @@
+         self.assertEqual(self.simple.get("lastrun"), "2014-10-15 14:32:07")
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             # JSON can type ints, bools and lists
+             if key in ("processes", "force", "extra"):
+                 self.assertTrue(self.simple.typed(key))
+@@ -852,7 +852,7 @@
+         self.assertEqual(want, got)
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             # PList can type ints, bools, lists and datetimes (but not dates)
+             if key in ("processes", "force", "extra", "lastrun"):
+                 self.assertTrue(self.simple.typed(key))
+@@ -963,7 +963,7 @@
+         self.assertEqual(self.simple.get("lastrun"), "2014-10-15 14:32:07")
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             # these should be typed as bool and list, respectively
+             if key in ("force", "extra"):
+                 self.assertTrue(self.simple.typed(key))
+@@ -1001,9 +1001,9 @@
+         src = Commandline(cmdline, sectionsep="_")
+         cfg = LayeredConfig(src)
+         self.assertIsInstance(cfg.dbhost, str)
+-        self.assertEquals(cfg.dbhost, 'string')
++        self.assertEqual(cfg.dbhost, 'string')
+         self.assertIsInstance(cfg.db.host, str)
+-        self.assertEquals(cfg.db.host, 'array_of_strings')
++        self.assertEqual(cfg.db.host, 'array_of_strings')
+ 
+     def test_custom_sectionsep_2(self):
+         # https://github.com/staffanm/layeredconfig/issues/13
+@@ -1011,7 +1011,7 @@
+         src = Commandline(cmdline, sectionsep=".")
+         cfg = LayeredConfig(src)
+         self.assertIsInstance(cfg.log.rotation_size, str)
+-        self.assertEquals(cfg.log.rotation_size, '100')
++        self.assertEqual(cfg.log.rotation_size, '100')
+ 
+ 
+ class TestCommandlineConfigured(TestCommandline):
+@@ -1098,7 +1098,7 @@
+         pass
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             self.assertFalse(self.simple.typed(key))
+ 
+ 
+@@ -1162,7 +1162,7 @@
+         pass
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             self.assertFalse(self.simple.typed(key))
+ 
+     def test_get(self):
+@@ -1403,7 +1403,7 @@
+         source1 = Defaults({'key': None})
+         source2 = Environment({'KEY': 3})
+         config = LayeredConfig(source1, source2)
+-        self.assertEquals(config.key, 3)
++        self.assertEqual(config.key, 3)
+ 
+ 
+ class TestTypingINIFile(TestINIFileHelper,
+@@ -1472,7 +1472,7 @@
+         cmdline = ['--home=thatdata', '--force']
+ 
+         o = Commandline(cmdline)
+-        o.subsection("mymodule").keys()
++        list(o.subsection("mymodule").keys())
+         cfg = LayeredConfig(Defaults(defaults), Commandline(cmdline),
+                             cascade=True)
+         self.assertEqual(cfg.mymodule.force, True)
+@@ -1720,7 +1720,7 @@
+         }
+ 
+         config = LayeredConfig(Defaults(defaults))
+-        self.assertEquals(defaults, LayeredConfig.dump(config))
++        self.assertEqual(defaults, LayeredConfig.dump(config))
+ 
+ 
+ if __name__ == '__main__':
+--- a/tests/test_layeredconfig_old.py
++++ b/tests/test_layeredconfig_old.py
+@@ -56,11 +56,11 @@
+                          set(('arbitrary',)))
+         
+     def test_has(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             self.assertTrue(self.simple.has(key))
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             self.assertTrue(self.simple.typed(key))
+                 
+     def test_get(self):
+@@ -238,7 +238,7 @@
+         self.assertEqual(self.simple.get("lastrun"), "2014-10-15 14:32:07")
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             self.assertFalse(self.simple.typed(key))
+ 
+     # INIFile doesn't support nested subsections
+@@ -397,7 +397,7 @@
+         self.assertEqual(self.simple.get("lastrun"), "2014-10-15 14:32:07")
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             # JSON can type ints, bools and lists
+             if key in ("processes", "force", "extra"):
+                 self.assertTrue(self.simple.typed(key))
+@@ -744,7 +744,7 @@
+         self.assertEqual(self.simple.get("lastrun"), "2014-10-15 14:32:07")
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             # these should be typed as bool and list, respectively
+             if key in ("force", "extra"):
+                 self.assertTrue(self.simple.typed(key))
+@@ -799,7 +799,7 @@
+         self.assertEqual(self.simple.get("lastrun"), "2014-10-15 14:32:07")
+ 
+     def test_typed(self):
+-        for key in self.simple.keys():
++        for key in list(self.simple.keys()):
+             self.assertFalse(self.simple.typed(key))
+ 
+     def test_environment(self):
+@@ -959,7 +959,7 @@
+         cmdline = ['--home=thatdata', '--force']
+ 
+         o = Commandline(cmdline)
+-        o.subsection("mymodule").keys()
++        list(o.subsection("mymodule").keys())
+         cfg = LayeredConfig(Defaults(defaults), Commandline(cmdline),
+                             cascade=True)
+         self.assertEqual(cfg.mymodule.force, True)

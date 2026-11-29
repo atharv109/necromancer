@@ -1,0 +1,33 @@
+===INSTALLFAIL===
+  Building wheel for hidapi (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  × Building wheel for hidapi (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [21 lines of output]
+      /tmp/pip-build-env-qafe_tur/overlay/lib/python3.13/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+      !!
+              ********************************************************************************
+              Please consider removing the following classifiers in favor of a SPDX license expression:
+              License :: OSI Approved :: BSD License
+              License :: OSI Approved :: GNU General Public License v3 (GPLv3)
+              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+              ********************************************************************************
+      !!
+        self._finalize_license_expression()
+      running bdist_wheel
+      running build
+      running build_ext
+      Compiling hid.pyx because it changed.
+      [1/1] Cythonizing hid.pyx
+      building 'hid' extension
+      error: unknown file type '.pxd' (from 'chid.pxd')
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for hidapi
+Successfully built isdttool
+Failed to build hidapi
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> hidapi

@@ -1,0 +1,15 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_lookuper.py ____________________
+Duplicate parametrization IDs detected, but strict_parametrization_ids is set.
+Test name:      tests/test_lookuper.py::test_lookup_target
+Parameters:     target, key, value, expected
+Parameter sets: ['a', None, {'a': 1}, [('a', 1)]], ['b', None, {'a': 1}, []], ['a', None, {'a': 1}, [('a', 1)]], ['b', None, {'a': 1}, []], ['*', None, {'a': 1}, [('a', 1)]], ['\\*', None, {'a': 1}, []], ['\\*', None, {'*': 1}, [('*', 1)]], ['**', 'a', {'b': 1}, [('a', {'b': 1}), ('b', 1)]], ['\\**', 'a', {'b': 1}, []], ['\\**', None, {'**': 1}, [('**', 1)]], ['*\\*', None, {'**': 1}, [('**', 1)]], ['\\*\\*', None, {'**': 1}, [('**', 1)]], [<method 'isalpha' of 'str' objects>, None, {'a': 1}, [('a', 1)]], [<method 'isdigit' of 'str' objects>, None, {'a': 1}, []], [Match(key='a', value=ANYTHING), None, {'a': 1}, [('a', 1)]], [Match(key='b', value=ANYTHING), None, {'a': 1}, []], [Match(key=ANYTHING, value=1), None, {'a': 1}, [('a', 1)]], [Match(key=ANYTHING, value=2), None, {'a': 1}, []], [re.compile('\\w'), None, {'a': 1}, [('a', 1)]], [re.compile('\\d'), None, {'a': 1}, []], [['a'], None, {'a': 1}, [('a', 1)]], [['a', 'b'], None, {'a': {'b': 1}}, [('b', 1)]], ['*', None, {'a': 1}, [('a', 1)]], ['*', None, {'a': 1, 'b': 2}, [('a', 1), ('b', 2)]], ['**', 'a', {'b': 1}, [('a', {'b': 1}), ('b', 1)]]
+IDs:            'a'-None-{'a': 1}-[('a', 1)], 'b'-None-{'a': 1}-[], 'a'-None-{'a': 1}-[('a', 1)], 'b'-None-{'a': 1}-[], '*'-None-{'a': 1}-[('a', 1)], '\\*'-None-{'a': 1}-[], '\\*'-None-{'*': 1}-[('*', 1)], '**'-'a'-{'b': 1}-[('a', {'b': 1}), ('b', 1)], '\\**'-'a'-{'b': 1}-[], '\\**'-None-{'**': 1}-[('**', 1)], '*\\*'-None-{'**': 1}-[('**', 1)], '\\*\\*'-None-{'**': 1}-[('**', 1)], <method 'isalpha' of 'str' objects>-None-{'a': 1}-[('a', 1)], <method 'isdigit' of 'str' objects>-None-{'a': 1}-[], Match(key='a', value=ANYTHING)-None-{'a': 1}-[('a', 1)], Match(key='b', value=ANYTHING)-None-{'a': 1}-[], Match(key=ANYTHING, value=1)-None-{'a': 1}-[('a', 1)], Match(key=ANYTHING, value=2)-None-{'a': 1}-[], re.compile('\\w')-None-{'a': 1}-[('a', 1)], re.compile('\\d')-None-{'a': 1}-[], ['a']-None-{'a': 1}-[('a', 1)], ['a', 'b']-None-{'a': {'b': 1}}-[('b', 1)], '*'-None-{'a': 1}-[('a', 1)], '*'-None-{'a': 1, 'b': 2}-[('a', 1), ('b', 2)], '**'-'a'-{'b': 1}-[('a', {'b': 1}), ('b', 1)]
+Duplicates:     'a'-None-{'a': 1}-[('a', 1)], 'b'-None-{'a': 1}-[], '*'-None-{'a': 1}-[('a', 1)], '**'-'a'-{'b': 1}-[('a', {'b': 1}), ('b', 1)]
+You can fix this problem using `@pytest.mark.parametrize(..., ids=...)` or `pytest.param(..., id=...)`.
+=========================== short test summary info ============================
+ERROR tests/test_lookuper.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s
+===RUNNER===pytest
+===DONE===

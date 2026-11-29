@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+Collecting PyYAML (from segmenter_model_zoo==0.1.0)
+  Downloading pyyaml-6.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting aicsimageio>3.3.0 (from segmenter_model_zoo==0.1.0)
+  Downloading aicsimageio-4.14.0-py2.py3-none-any.whl.metadata (20 kB)
+Collecting aicsmlsegment>=0.0.7 (from segmenter_model_zoo==0.1.0)
+  Downloading aicsmlsegment-0.0.7-py2.py3-none-any.whl.metadata (5.6 kB)
+Collecting scikit-image (from segmenter_model_zoo==0.1.0)
+  Downloading scikit_image-0.26.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (15 kB)
+Collecting quilt3 (from segmenter_model_zoo==0.1.0)
+  Downloading quilt3-8.1.0-py3-none-any.whl.metadata (2.1 kB)
+Collecting itk (from segmenter_model_zoo==0.1.0)
+  Downloading itk-5.4.8-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting dask>=2021.4.1 (from dask[array]>=2021.4.1->aicsimageio>3.3.0->segmenter_model_zoo==0.1.0)
+  Downloading dask-2026.11.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting fsspec<2023.9.0,>=2022.8.0 (from aicsimageio>3.3.0->segmenter_model_zoo==0.1.0)
+  Downloading fsspec-2023.6.0-py3-none-any.whl.metadata (6.7 kB)
+Collecting imagecodecs>=2020.5.30 (from aicsimageio>3.3.0->segmenter_model_zoo==0.1.0)
+  Downloading imagecodecs-2026.11.11-cp312-abi3-manylinux_2_28_x86_64.whl.metadata (31 kB)
+Collecting lxml<5,>=4.6 (from aicsimageio>3.3.0->segmenter_model_zoo==0.1.0)
+  Downloading lxml-4.9.4.tar.gz (3.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 154.5 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [3 lines of output]
+      Building lxml version 4.9.4.
+      Building without Cython.
+      Error: Please make sure the libxml2 and libxslt development packages are installed.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'lxml' when getting requirements to build wheel

@@ -1,0 +1,20 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_________________________________ test_get_ip __________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+circlecitest/tests/test_main.py:10
+  /work/src/circlecitest-0.1.0/circlecitest/tests/test_main.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED circlecitest/tests/test_main.py::test_get_ip - Failed: async def funct...
+1 failed, 1 passed, 1 warning in 0.18s
+===RUNNER===pytest
+===DONE===

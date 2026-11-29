@@ -1,0 +1,30 @@
+.........................F...                                            [100%]
+=================================== FAILURES ===================================
+________________ TestEmsLineVehicleYear.test_carrier_line_rules ________________
+self = <tests.test_line_rule.TestEmsLineVehicleYear testMethod=test_carrier_line_rules>
+    def test_carrier_line_rules(self):
+        assert valid_vehicle_criteria(
+            LineRule(
+                vehicle_year_condition="OLDER", vehicle_year_count=10
+            ), Vehicle(year=None)
+        ) is True
+        assert valid_vehicle_criteria(
+            LineRule(
+                vehicle_year_condition=None, vehicle_year_count=10
+            ), Vehicle(year=2020)
+        ) is True
+>       assert valid_vehicle_criteria(
+            LineRule(
+                vehicle_year_condition="OLDER", vehicle_year_count=5
+            ), Vehicle(year=2018)
+        ) is True
+E       AssertionError: assert False is True
+E        +  where False = valid_vehicle_criteria(<tests.test_line_rule.LineRule object at 0x7eb8cc53f950>, <tests.test_line_rule.Vehicle object at 0x7eb8cc53e150>)
+E        +    where <tests.test_line_rule.LineRule object at 0x7eb8cc53f950> = LineRule(vehicle_year_condition='OLDER', vehicle_year_count=5)
+E        +    and   <tests.test_line_rule.Vehicle object at 0x7eb8cc53e150> = Vehicle(year=2018)
+tests/test_line_rule.py:262: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_line_rule.py::TestEmsLineVehicleYear::test_carrier_line_rules
+1 failed, 28 passed in 0.11s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting docnetdb/tests/test_docnetdb.py _______________
+ImportError while importing test module '/work/src/docnetdb-0.6.1/docnetdb/tests/test_docnetdb.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+docnetdb/tests/test_docnetdb.py:3: in <module>
+    from collections import Generator
+E   ImportError: cannot import name 'Generator' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR docnetdb/tests/test_docnetdb.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.14s
+===RUNNER===pytest
+===DONE===

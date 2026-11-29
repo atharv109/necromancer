@@ -1,0 +1,29 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: leblad (unittest.loader._FailedTest.leblad)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: leblad
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/leblad-0.0.4/leblad/__init__.py", line 6, in <module>
+    from leblad.indexapi import Api
+  File "/work/src/leblad-0.0.4/leblad/indexapi.py", line 8, in <module>
+    class Api:
+    ...<182 lines>...
+            return  full_adjacent_wilaya
+  File "/work/src/leblad-0.0.4/leblad/indexapi.py", line 12, in Api
+    data = json.load(open("./data/WilayaList.json", encoding="utf-8"))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './data/WilayaList.json'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

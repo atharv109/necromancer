@@ -1,0 +1,57 @@
+.....xxx.........xxx...x............x.........xxx.xxxx.............x.... [ 42%]
+..............x.x...........xx..x........EEEE........................... [ 85%]
+.x......x.......x......x                                                 [100%]
+==================================== ERRORS ====================================
+________________________ ERROR at setup of test_connect ________________________
+    @pytest.fixture(scope='session')
+    def sqla_dialect():
+>     sqlalchemy.dialects.registry.register("pg13", "pg13.sqla", "PG13DBAPI2Dialect")
+      ^^^^^^^^^^
+E     NameError: name 'sqlalchemy' is not defined
+test_pg13/test_sqla.py:15: NameError
+_____________________ ERROR at setup of test_create_table ______________________
+    @pytest.fixture(scope='session')
+    def sqla_dialect():
+>     sqlalchemy.dialects.registry.register("pg13", "pg13.sqla", "PG13DBAPI2Dialect")
+      ^^^^^^^^^^
+E     NameError: name 'sqlalchemy' is not defined
+test_pg13/test_sqla.py:15: NameError
+________________________ ERROR at setup of test_insert _________________________
+    @pytest.fixture(scope='session')
+    def sqla_dialect():
+>     sqlalchemy.dialects.registry.register("pg13", "pg13.sqla", "PG13DBAPI2Dialect")
+      ^^^^^^^^^^
+E     NameError: name 'sqlalchemy' is not defined
+test_pg13/test_sqla.py:15: NameError
+________________________ ERROR at setup of test_select _________________________
+    @pytest.fixture(scope='session')
+    def sqla_dialect():
+>     sqlalchemy.dialects.registry.register("pg13", "pg13.sqla", "PG13DBAPI2Dialect")
+      ^^^^^^^^^^
+E     NameError: name 'sqlalchemy' is not defined
+test_pg13/test_sqla.py:15: NameError
+=============================== warnings summary ===============================
+pg13/sqparse2.py:132
+  /work/src/pg13-0.2.0/pg13/sqparse2.py:132: SyntaxWarning: invalid escape sequence '\d'
+    t_INTLIT = '\d+'
+pg13/sqparse2.py:134
+  /work/src/pg13-0.2.0/pg13/sqparse2.py:134: SyntaxWarning: invalid escape sequence '\|'
+    t_ARITH = '\|\||\/|\+'
+pg13/sqparse2.py:135
+  /work/src/pg13-0.2.0/pg13/sqparse2.py:135: SyntaxWarning: invalid escape sequence '\!'
+    t_CMP = '\!=|@>|@@|<|>'
+pg13/sqparse2.py:138
+  /work/src/pg13-0.2.0/pg13/sqparse2.py:138: SyntaxWarning: invalid escape sequence '\w'
+    '[A-Za-z]\w*|\"char\"'
+test_pg13/test_diff.py:7
+  /work/src/pg13-0.2.0/test_pg13/test_diff.py:7: SyntaxWarning: invalid escape sequence '\s'
+    match=re.compile('^[^\s]*\s*$')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test_pg13/test_sqla.py::test_connect - NameError: name 'sqlalchemy' is ...
+ERROR test_pg13/test_sqla.py::test_create_table - NameError: name 'sqlalchemy...
+ERROR test_pg13/test_sqla.py::test_insert - NameError: name 'sqlalchemy' is n...
+ERROR test_pg13/test_sqla.py::test_select - NameError: name 'sqlalchemy' is n...
+139 passed, 25 xfailed, 5 warnings, 4 errors in 0.49s
+===RUNNER===pytest
+===DONE===

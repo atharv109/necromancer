@@ -1,0 +1,12 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:377
+  /tmp/.local/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+    cpu = _conversion_method_template(device=torch.device("cpu"))
+test/test_idseqs_to_mask.py::test1
+  /work/src/torch-tweaks-0.1.2/test/test_idseqs_to_mask.py:8: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+    target = torch.sparse.FloatTensor(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 2 warnings in 1.92s
+===RUNNER===pytest
+===DONE===

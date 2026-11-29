@@ -1,0 +1,60 @@
+        response = self.client.send_batch_request(
+            batch_request=self.batch_request,
+        )
+        self.assertIsInstance(response, FacebookBatchResponse)
+>       self.assertDictContainsSubset({
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'method': 'POST',
+            'url': 'https://graph.facebook.com/v2.12/',
+            'headers': {'Content-Type': 'application/x-www-form-urlencoded'},
+            'params': {'access_token': 'fake_token'},
+            'files': [],
+            'timeout': 60,
+        }, self.client.send_kwargs)
+E       AttributeError: 'TestFacebookClient' object has no attribute 'assertDictContainsSubset'
+tests/test_facebook_client.py:133: AttributeError
+_____________________ TestFacebookClient.test_send_request _____________________
+self = <tests.test_facebook_client.TestFacebookClient testMethod=test_send_request>
+    def test_send_request(self):
+        response = self.client.send_request(self.request)
+        self.assertIsInstance(response, FacebookResponse)
+>       self.assertDictContainsSubset({
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'method': 'GET',
+            'url': 'https://graph.facebook.com/v2.12/me',
+            'headers': {'Content-Type': 'application/x-www-form-urlencoded'},
+            'params': {'access_token': 'fake_token'},
+            'files': [],
+            'timeout': 60,
+            'data': None,
+        }, self.client.send_kwargs)
+E       AttributeError: 'TestFacebookClient' object has no attribute 'assertDictContainsSubset'
+tests/test_facebook_client.py:58: AttributeError
+=============================== warnings summary ===============================
+tests/test_authentication.py::TestAccessToken::test_access_token_expires
+  /work/src/repo/tests/test_authentication.py:54: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    an_minute_before_from_now = datetime.datetime.utcnow() - datetime.timedelta(minutes=1)
+tests/test_authentication.py::TestAccessToken::test_access_token_expires
+  /work/src/repo/facebook_sdk/authentication.py:56: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return self.expires_at < datetime.datetime.utcnow()
+tests/test_authentication.py::TestAccessToken::test_long_lived_access_token
+  /work/src/repo/tests/test_authentication.py:43: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    a_week_from_now = datetime.datetime.utcnow() + datetime.timedelta(weeks=1)
+tests/test_authentication.py::TestAccessToken::test_long_lived_access_token
+tests/test_authentication.py::TestAccessToken::test_short_lived_access_token
+  /work/src/repo/facebook_sdk/authentication.py:50: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return self.expires_at > datetime.datetime.utcnow() + datetime.timedelta(hours=2)
+tests/test_authentication.py::TestAccessToken::test_short_lived_access_token
+  /work/src/repo/tests/test_authentication.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    an_hour_from_now = datetime.datetime.utcnow() + datetime.timedelta(hours=1)
+tests/test_authentication.py::OAuth2ClientTest::test_get_access_token_from_code
+tests/test_authentication.py::OAuth2ClientTest::test_get_long_lived_access_token
+  /work/src/repo/facebook_sdk/authentication.py:211: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    expires_at = datetime.datetime.utcfromtimestamp(int(data['expires']))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_facebook_client.py::TestFacebookClient::test_send_batch_request
+FAILED tests/test_facebook_client.py::TestFacebookClient::test_send_request
+2 failed, 68 passed, 8 warnings in 0.14s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,40 @@
+..FF........                                                             [100%]
+=================================== FAILURES ===================================
+_________ ItemTestCase.test_create_item_from_type_override_attributes __________
+self = <test_item.ItemTestCase testMethod=test_create_item_from_type_override_attributes>
+    def test_create_item_from_type_override_attributes(self):
+        t1 = Type('1', '2', attributes={'three': 'four', 'ten': 'eleven'})
+        i1 = t1.create_item('5', '6',  attributes={'three': 'seven', 'eight': 'nine'})
+        self.assertEqual(i1.type.id, '1')
+        self.assertEqual(i1.type.name, '2')
+        self.assertEqual(i1.type.attributes['three'], 'four')
+        self.assertEqual(i1.id, '5')
+        self.assertEqual(i1.name, '6')
+        self.assertEqual(i1.attributes['three'], 'seven')
+        self.assertEqual(i1.attributes['eight'], 'nine')
+>       self.assertEqual(i1.attributes['ten'], 'eleven')
+                         ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'ten'
+test/test_item.py:53: KeyError
+____________ ItemTestCase.test_create_item_from_type_with_children _____________
+self = <test_item.ItemTestCase testMethod=test_create_item_from_type_with_children>
+    def test_create_item_from_type_with_children(self):
+        t1 = Type('1', '2', attributes={'three': 'four', 'ten': 'eleven'})
+        i1 = t1.create_item('5', '6', {'three': 'seven', 'eight': 'nine'})
+        self.assertEqual(i1.type.id, '1')
+        self.assertEqual(i1.type.name, '2')
+        self.assertEqual(i1.type.attributes['three'], 'four')
+        self.assertEqual(i1.id, '5')
+        self.assertEqual(i1.name, '6')
+        self.assertEqual(i1.attributes['three'], 'seven')
+        self.assertEqual(i1.attributes['eight'], 'nine')
+>       self.assertEqual(i1.attributes['ten'], 'eleven')
+                         ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'ten'
+test/test_item.py:66: KeyError
+=========================== short test summary info ============================
+FAILED test/test_item.py::ItemTestCase::test_create_item_from_type_override_attributes
+FAILED test/test_item.py::ItemTestCase::test_create_item_from_type_with_children
+2 failed, 10 passed in 0.04s
+===RUNNER===pytest
+===DONE===

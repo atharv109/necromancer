@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+_________________________ ERROR collecting test_vm.py __________________________
+ImportError while importing test module '/work/src/variantmap-1.0.2/test_vm.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_vm.py:2: in <module>
+    import variantmap_app
+variantmap_app.py:21: in <module>
+    import dash_html_components as html
+E   ModuleNotFoundError: No module named 'dash_html_components'
+=========================== short test summary info ============================
+ERROR test_vm.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.64s
+===RUNNER===pytest
+===DONE===

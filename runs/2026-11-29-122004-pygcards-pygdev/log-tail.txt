@@ -1,0 +1,40 @@
+.........F.....                                                          [100%]
+=================================== FAILURES ===================================
+___________________ BasicTestSuite.test_blackjack_play_game ____________________
+self = <tests.test_basic.BasicTestSuite testMethod=test_blackjack_play_game>
+    def test_blackjack_play_game(self):
+>       self.black_jack.play_game()
+tests/test_basic.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pygcards/black_jack.py:92: in play_game
+    player_choice = input("Choose (h) hit, (s) stand, (c) see your hand, (d) see dealer's hand: ").strip()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <_pytest.capture.DontReadFromInput object at 0x7a485b85a270>, size = -1
+    def read(self, size: int = -1) -> str:
+>       raise OSError(
+            "pytest: reading from stdin while output is captured!  Consider using `-s`."
+        )
+E       OSError: pytest: reading from stdin while output is captured!  Consider using `-s`.
+/usr/local/lib/python3.13/site-packages/_pytest/capture.py:229: OSError
+----------------------------- Captured stdout call -----------------------------
+WELCOME TO PYGCARDS::BLACKJACK
+***************
+One card for you
+***************
+♦3, SCORE: 3
+***************
+One card for the dealer
+***************
+♥10, SCORE: 10
+***************
+One card for you
+***************
+♦3 ♣A, SCORE: 14
+***************
+Choose (h) hit, (s) stand, (c) see your hand, (d) see dealer's hand: 
+=========================== short test summary info ============================
+FAILED tests/test_basic.py::BasicTestSuite::test_blackjack_play_game - OSErro...
+1 failed, 14 passed in 10.12s
+===RUNNER===pytest
+===DONE===

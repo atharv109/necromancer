@@ -1,0 +1,60 @@
+ImportError while importing test module '/work/src/justobjects-0.3.0/tests/unit/test_decorators.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_decorators.py:5: in <module>
+    from justobjects import schemas, validation
+/tmp/.local/lib/python3.13/site-packages/justobjects/__init__.py:1: in <module>
+    from pkg_resources import get_distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+________________ ERROR collecting tests/unit/test_transforms.py ________________
+ImportError while importing test module '/work/src/justobjects-0.3.0/tests/unit/test_transforms.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_transforms.py:1: in <module>
+    from tests.models import Actor, Manager, Movie, Role, RoleManager
+tests/models.py:3: in <module>
+    import justobjects as jo
+/tmp/.local/lib/python3.13/site-packages/justobjects/__init__.py:1: in <module>
+    from pkg_resources import get_distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+__________________ ERROR collecting tests/unit/test_types.py ___________________
+ImportError while importing test module '/work/src/justobjects-0.3.0/tests/unit/test_types.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_types.py:5: in <module>
+    import justobjects as jo
+/tmp/.local/lib/python3.13/site-packages/justobjects/__init__.py:1: in <module>
+    from pkg_resources import get_distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+___________ ERROR collecting tests/unit/types/test_coerce_values.py ____________
+ImportError while importing test module '/work/src/justobjects-0.3.0/tests/unit/types/test_coerce_values.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/types/test_coerce_values.py:5: in <module>
+    from justobjects import types, validation
+/tmp/.local/lib/python3.13/site-packages/justobjects/__init__.py:1: in <module>
+    from pkg_resources import get_distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/integration/test_basic_usage.py
+ERROR tests/unit/test_container_types.py
+ERROR tests/unit/test_decorators.py
+ERROR tests/unit/test_transforms.py
+ERROR tests/unit/test_types.py
+ERROR tests/unit/types/test_coerce_values.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+6 errors in 0.11s
+===RUNNER===pytest
+===DONE===

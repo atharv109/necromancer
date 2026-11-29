@@ -1,0 +1,60 @@
+        if not args:
+            fd, loc = tempfile.mkstemp(dir=str(location), suffix=suffix)
+            os.close(fd)
+            args = [loc]
+        else:
+            # Attach the suffix
+            args = list(args)
+            args[-1] = str(args[-1]) + suffix
+        # Construct the Path. Prepend the /tmp location
+        real_args = [str(location)]
+        real_args.extend(args)
+>       returning = cls._from_parts(real_args)
+                    ^^^^^^^^^^^^^^^
+E       AttributeError: type object 'PosixPath' has no attribute '_from_parts'
+cachepath/__init__.py:150: AttributeError
+___________________________ test_can_change_location ___________________________
+    def test_can_change_location():
+        # Old test, now the rest of the tests depend on this to work, but can't hurt.
+        import cachepath
+        cachepath.location = './dummy'
+>       assert cachepath.CachePath('innerfile') == Path('./dummy/innerfile')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cachepath.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'pathlib._local.PosixPath'>, args = ['innerfile'], kwargs = {}
+    def __new__(cls, *args, **kwargs):
+        dir = kwargs.pop('dir', False)  # Py2 concessions :'(
+        suffix = kwargs.pop('suffix', '')
+        if cls is CachePath:  # Copy-pasted from pathlib.py
+            cls = WindowsPath if os.name == 'nt' else PosixPath
+        # CachePath() == TempPath() == Path(tempfile.mkstemp(location)[1])
+        if not args:
+            fd, loc = tempfile.mkstemp(dir=str(location), suffix=suffix)
+            os.close(fd)
+            args = [loc]
+        else:
+            # Attach the suffix
+            args = list(args)
+            args[-1] = str(args[-1]) + suffix
+        # Construct the Path. Prepend the /tmp location
+        real_args = [str(location)]
+        real_args.extend(args)
+>       returning = cls._from_parts(real_args)
+                    ^^^^^^^^^^^^^^^
+E       AttributeError: type object 'PosixPath' has no attribute '_from_parts'
+cachepath/__init__.py:150: AttributeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cachepath.py::test_works - AttributeError: type object 'Pos...
+FAILED tests/test_cachepath.py::test_rm_clear_file - AttributeError: type obj...
+FAILED tests/test_cachepath.py::test_clear_folder - AttributeError: type obje...
+FAILED tests/test_cachepath.py::test_tmp - AttributeError: type object 'Posix...
+FAILED tests/test_cachepath.py::test_can_change_location - AttributeError: ty...
+5 failed, 1 passed, 1 xfailed, 1 warning in 0.05s
+===RUNNER===pytest
+===DONE===

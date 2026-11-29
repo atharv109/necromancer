@@ -1,0 +1,60 @@
+        # TODO: use apply instead of iterrows
+        new_rts = np.zeros(df.shape[0])
+        for c, (_, row) in enumerate(df.iterrows()):
+            t = row.times_arr
+            v = row.intensities_arr
+            if np.isnan(row.rt_start) or np.isnan(row.rt_end):
+                new_rts[c] = np.nan
+                continue
+            # find max within RT bounds
+            peak_inds = (t > row.rt_start) & (t < row.rt_end)
+            if not peak_inds.any():
+                # edge case where peak boundaries do not encompass data
+                new_rts[c] = np.nan
+                continue
+            peak_height_loc = t[peak_inds][np.where(
+                v[peak_inds] == v[peak_inds].max())]
+            if peak_height_loc.size == 1:
+>               new_rts[c] = peak_height_loc
+                ^^^^^^^^^^
+E               ValueError: setting an array element with a sequence.
+madic/qc.py:262: ValueError
+=============================== warnings summary ===============================
+madic/tests/test_integration.py::TestCommandLine::test_command_line_execution
+madic/tests/test_integration.py::TestCommandLine::test_command_line_execution
+madic/tests/test_io.py::test_load_skyline_transition_report
+  /work/src/madic-0.1.0/madic/io.py:99: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    df.rename(columns={'Replicate Name': 'rep',
+madic/tests/test_io.py::test_write_out_data
+  /work/src/madic-0.1.0/madic/io.py:181: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    df.drop(['intensities_arr', 'times_arr'], axis=1, inplace=True)
+madic/tests/test_qc.py::TestSignalToNoise::test_qc_sn_missing_data
+  /work/src/madic-0.1.0/madic/tests/test_qc.py:116: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+    assert ~qc._sn_from_groupby(self.df, threshold_sn=3)
+madic/tests/test_qc.py::TestRetentionTime::test_transition_rt_if_missing_one_heavy_peptide
+  /work/src/madic-0.1.0/madic/qc.py:307: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("Cannot evaluate transition retention times for the "
+madic/tests/test_qc.py::TestRetentionTime::test_no_heavy_peptides
+  /work/src/madic-0.1.0/madic/qc.py:300: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("No heavy peptides detected, cannot evaluate transition "
+madic/tests/test_qc.py::TestSummarization::test_all_pass
+  /work/src/madic-0.1.0/madic/qc.py:442: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    ic.rename(columns={'interference': 'interference_corrected'},
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED madic/tests/test_integration.py::TestCommandLine::test_command_line_execution
+FAILED madic/tests/test_integration.py::TestCommandLine::test_console_entry_point
+FAILED madic/tests/test_interference.py::TestInterference::test_identify_interference
+FAILED madic/tests/test_qc.py::TestSignalToNoise::test_qc_sn_no_interference
+FAILED madic/tests/test_qc.py::TestSignalToNoise::test_qc_sn_one_interference
+FAILED madic/tests/test_qc.py::TestSignalToNoise::test_qc_sn_all_interference
+FAILED madic/tests/test_qc.py::TestSignalToNoise::test_qc_sn_join - Attribute...
+FAILED madic/tests/test_qc.py::TestRecomputeRT::test_recompute_correct_peak_rt
+ERROR madic/tests/test_plotting.py::TestPlots::test_plot_chromatogram - Attri...
+ERROR madic/tests/test_plotting.py::TestPlots::test_plot_panel_array - Attrib...
+8 failed, 32 passed, 8 warnings, 2 errors in 1.98s
+===RUNNER===pytest
+===DONE===

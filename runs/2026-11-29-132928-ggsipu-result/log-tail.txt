@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+          ~~~~^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File "/tmp/pip-build-env-m_toxqee/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-m_toxqee/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-m_toxqee/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-m_toxqee/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 165, in <module>
+        File "<string>", line 98, in setup_extra_options
+        File "/tmp/pip-install-t46bln7b/pyxpdf_2075b38350044770a09d6ab0e2f4c00b/setupinfo.py", line 100, in ext_modules
+          get_prebuilt_libxpdf(
+          ~~~~~~~~~~~~~~~~~~~~^
+              OPTION_DOWNLOAD_DIR, static_include_dirs, static_library_dirs
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          )
+          ^
+        File "/tmp/pip-install-t46bln7b/pyxpdf_2075b38350044770a09d6ab0e2f4c00b/get_libxpdf.py", line 91, in get_prebuilt_libxpdf
+          lib_dest_path = download_and_extract_libxpdf(download_dir)
+        File "/tmp/pip-install-t46bln7b/pyxpdf_2075b38350044770a09d6ab0e2f4c00b/get_libxpdf.py", line 60, in download_and_extract_libxpdf
+          libname = [name for name in filenames if "linux" in name and arch in name][0]
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+      IndexError: list index out of range
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'pyxpdf' when getting requirements to build wheel

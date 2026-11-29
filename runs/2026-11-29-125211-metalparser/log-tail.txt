@@ -1,0 +1,18 @@
+===INSTALLFAIL===
+Processing ./src/metalparser-0.6.9b1
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [3 lines of output]
+      /tmp/pip-build-env-v1fx3iyu/overlay/lib/python3.13/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'master_doc'
+        warnings.warn(msg)
+      error in metalparser setup command: 'python_requires' must be a string containing valid version specifiers; Invalid specifier: '>=3.4.*'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/metalparser-0.6.9b1' when getting requirements to build wheel

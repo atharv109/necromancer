@@ -1,0 +1,32 @@
+FFF...............                                                       [100%]
+=================================== FAILURES ===================================
+______________________________ TestSign.test_all _______________________________
+self = <httpsig_pure_hmac.tests.test_signature.TestSign testMethod=test_all>
+    def setUp(self):
+        self.key_path = os.path.join(os.path.dirname(__file__), 'rsa_private.pem')
+>       with open(self.key_path, 'rb') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/httpsig-pure-hmac-1.1.2/httpsig_pure_hmac/tests/rsa_private.pem'
+httpsig_pure_hmac/tests/test_signature.py:20: FileNotFoundError
+____________________________ TestSign.test_default _____________________________
+self = <httpsig_pure_hmac.tests.test_signature.TestSign testMethod=test_default>
+    def setUp(self):
+        self.key_path = os.path.join(os.path.dirname(__file__), 'rsa_private.pem')
+>       with open(self.key_path, 'rb') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/httpsig-pure-hmac-1.1.2/httpsig_pure_hmac/tests/rsa_private.pem'
+httpsig_pure_hmac/tests/test_signature.py:20: FileNotFoundError
+________________________ TestUtils.test_get_fingerprint ________________________
+self = <httpsig_pure_hmac.tests.test_utils.TestUtils testMethod=test_get_fingerprint>
+    def test_get_fingerprint(self):
+>       with open(os.path.join(os.path.dirname(__file__), 'rsa_public.pem'), 'r') as k:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/httpsig-pure-hmac-1.1.2/httpsig_pure_hmac/tests/rsa_public.pem'
+httpsig_pure_hmac/tests/test_utils.py:14: FileNotFoundError
+=========================== short test summary info ============================
+FAILED httpsig_pure_hmac/tests/test_signature.py::TestSign::test_all - FileNo...
+FAILED httpsig_pure_hmac/tests/test_signature.py::TestSign::test_default - Fi...
+FAILED httpsig_pure_hmac/tests/test_utils.py::TestUtils::test_get_fingerprint
+3 failed, 15 passed in 0.07s
+===RUNNER===pytest
+===DONE===

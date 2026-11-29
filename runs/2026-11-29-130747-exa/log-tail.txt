@@ -1,0 +1,46 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting exa/util/tests/test_isotopes.py _______________
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexes/base.py:3816: in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/index.pyx:172: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:201: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/hashtable_class_helper.pxi:7726: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+pandas/_libs/hashtable_class_helper.pxi:7734: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+E   KeyError: 'symbol'
+The above exception was the direct cause of the following exception:
+exa/util/tests/test_isotopes.py:10: in <module>
+    from exa.util import isotopes
+exa/util/isotopes.py:167: in <module>
+    _create()
+exa/util/isotopes.py:151: in _create
+    for element in iso.groupby("symbol").apply(creator):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/groupby/groupby.py:1420: in apply
+    return self._python_apply_general(f, self._obj_with_exclusions)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/groupby/groupby.py:1452: in _python_apply_general
+    values, mutated = self._grouper.apply_groupwise(f, data)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/groupby/ops.py:1207: in apply_groupwise
+    res = f(group)
+          ^^^^^^^^
+exa/util/isotopes.py:126: in creator
+    symbol = group['symbol'].values[0]
+             ^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/frame.py:4330: in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexes/base.py:3823: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 'symbol'
+=========================== short test summary info ============================
+ERROR exa/util/tests/test_isotopes.py - KeyError: 'symbol'
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.62s
+===RUNNER===pytest
+===DONE===

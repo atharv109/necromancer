@@ -1,0 +1,60 @@
+        mock_subprocess.return_value = (0, 'mock', 'mock')
+        self.m.track(file1)
+>       result, stdout, err = self.m.sync()
+                              ^^^^^^^^^^^^^
+/work/src/mizuna-0.2.4/tests/test_mizuna.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/work/src/mizuna-0.2.4/mizuna/mizuna.py:179: in sync
+    shutil.copy2(src, copy_path)
+/usr/local/lib/python3.13/shutil.py:468: in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src = 'figures/fig1.txt', dst = '.mizuna/UnitTestDir/figures/fig1.txt'
+follow_symlinks = True
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+        """
+        sys.audit("shutil.copyfile", src, dst)
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: 'figures/fig1.txt'
+/usr/local/lib/python3.13/shutil.py:260: FileNotFoundError
+----------------------------- Captured stdout call -----------------------------
+[mizuna] v0.2.4
+[mizuna] cwd: /work/src/mizuna-0.2.4/tests
+[mizuna] Sync folder .mizuna/ does not exist -- creating.
+[mizuna] Sync folder (absolute): /work/src/mizuna-0.2.4/tests/.mizuna
+[mizuna] Remote URL: https://git.overleaf.com/unittesturl
+[mizuna] Local directory: .mizuna/UnitTestDir
+[mizuna] Connecting to git...
+[mizuna] git: .mizuna/UnitTestDir -- https://git.overleaf.com/unittesturl
+[mizuna] git cwd: /work/src/mizuna-0.2.4/tests
+[mizuna] Cloning git repository...
+[mizuna] Git connection established -- directory: .mizuna/UnitTestDir
+Source: figures/fig1.txt -> Rename: figures/fig1.txt -- Remote path: .mizuna/UnitTestDir/figures/fig1.txt
+=========================== short test summary info ============================
+FAILED tests/test_mizuna.py::Syncing::test_sync - FileNotFoundError: [Errno 2...
+1 failed, 23 passed in 0.15s
+===RUNNER===pytest
+===DONE===

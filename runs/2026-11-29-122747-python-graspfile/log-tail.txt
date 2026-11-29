@@ -1,0 +1,58 @@
+..............................                                           [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:19
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:19: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tor_comment.setParseAction(comment_handler)
+../../../tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:20
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:20: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    tor_comment.setResultsName("_name")
+../../../tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:21
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:21: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    tor_comment.setResultsName("_type")
+../../../tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:29
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:29: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    tor_struct = pp.Literal("struct").setResultsName("_type") + LPAREN + pp.Dict(tor_members) + RPAREN
+../../../tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:30
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:30: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    tor_sequence = pp.Literal("sequence").setResultsName("_type") + LPAREN + pp.delimitedList(tor_value) + RPAREN
+../../../tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:30
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:30: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    tor_sequence = pp.Literal("sequence").setResultsName("_type") + LPAREN + pp.delimitedList(tor_value) + RPAREN
+../../../tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:31
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:31: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    tor_ref = pp.Literal("ref").setResultsName("_type") + LPAREN + identifier + RPAREN
+../../../tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:35
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:35: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    tor_members << pp.delimitedList(member_def)
+../../../tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:37
+../../../tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:37
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:37: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    object_def = pp.Group(identifier.setResultsName("_name") + identifier.setResultsName("_type") + pp.Dict(
+tests/test_tor_file.py::test_loading_tor_file
+tests/test_tor_file.py::test_reloading_tor_file
+tests/test_tor_file.py::test_reloading_tor_file
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torfile.py:365: PyparsingDeprecationWarning: 'parseFile' deprecated - use 'parse_file'
+    res = self._parser.parseFile(file_like)
+tests/test_tor_file.py: 12 warnings
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:14: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    mod_def = pp.Dict(pp.Group(identifier.setResultsName("_name") + identifier.setResultsName("_type") + LPAREN + pp.Group(
+tests/test_tor_file.py::test_loading_tor_file
+tests/test_tor_file.py::test_loading_tor_file
+tests/test_tor_file.py::test_reloading_tor_file
+tests/test_tor_file.py::test_reloading_tor_file
+tests/test_tor_file.py::test_reloading_tor_file
+tests/test_tor_file.py::test_reloading_tor_file
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:15: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    pp.OneOrMore(pp.dblSlashComment)).setResultsName("text") + RPAREN))
+tests/test_tor_file.py::test_loading_tor_file
+tests/test_tor_file.py::test_loading_tor_file
+tests/test_tor_file.py::test_reloading_tor_file
+tests/test_tor_file.py::test_reloading_tor_file
+tests/test_tor_file.py::test_reloading_tor_file
+tests/test_tor_file.py::test_reloading_tor_file
+  /tmp/.local/lib/python3.13/site-packages/graspfile/torparser.py:16: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return mod_def.parseString(mod_string)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 37 warnings in 0.47s
+===RUNNER===pytest
+===DONE===

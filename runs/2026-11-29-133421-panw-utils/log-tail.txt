@@ -1,0 +1,33 @@
+===INSTALLFAIL===
+Processing ./src/panw_utils-0.7.10
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting cryptography==3.1 (from panw_utils==0.7.10)
+  Downloading cryptography-3.1-cp35-abi3-manylinux2010_x86_64.whl.metadata (5.2 kB)
+Collecting netmiko==3.3.0 (from panw_utils==0.7.10)
+  Downloading netmiko-3.3.0-py2.py3-none-any.whl.metadata (8.8 kB)
+Collecting paramiko==2.7.2 (from panw_utils==0.7.10)
+  Downloading paramiko-2.7.2-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting lxml==4.5.2 (from panw_utils==0.7.10)
+  Downloading lxml-4.5.2.tar.gz (4.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 130.5 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [3 lines of output]
+      Building lxml version 4.5.2.
+      Building without Cython.
+      Error: Please make sure the libxml2 and libxslt development packages are installed.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'lxml' when getting requirements to build wheel

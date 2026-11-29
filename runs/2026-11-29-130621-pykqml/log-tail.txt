@@ -1,0 +1,18 @@
+.............................                                            [100%]
+=============================== warnings summary ===============================
+kqml/cl_json.py:75
+  /work/src/pykqml-1.3/kqml/cl_json.py:75: SyntaxWarning: invalid escape sequence '\s'
+    possible_keys = re.findall(':([^\s]+)', kqml_thing.to_string())
+kqml/cl_json.py:144
+  /work/src/pykqml-1.3/kqml/cl_json.py:144: SyntaxWarning: invalid escape sequence '\+'
+    ([re.compile('([a-z])_([a-z0-9\+*])')], '\\1--\\2'),
+kqml/cl_json.py:165
+  /work/src/pykqml-1.3/kqml/cl_json.py:165: SyntaxWarning: invalid escape sequence '\*'
+    (re.compile('\*([a-z])'), lambda m: m.group(1).upper()),
+kqml/cl_json.py:168
+  /work/src/pykqml-1.3/kqml/cl_json.py:168: SyntaxWarning: invalid escape sequence '\+'
+    (re.compile('\+([a-z0-9-]+)\+'),
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+29 passed, 4 warnings in 0.06s
+===RUNNER===pytest
+===DONE===

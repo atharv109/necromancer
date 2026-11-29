@@ -1,0 +1,21 @@
+Error while loading plugin "pytest11".
+kubetest/plugin.py:17: in <module>
+    from kubetest import errors, markers
+kubetest/markers.py:9: in <module>
+    from kubetest import manager
+kubetest/manager.py:8: in <module>
+    from kubetest import client, objects, utils
+kubetest/client.py:13: in <module>
+    from kubetest import objects, utils
+kubetest/objects/__init__.py:6: in <module>
+    from .clusterrolebinding import ClusterRoleBinding
+kubetest/objects/clusterrolebinding.py:12: in <module>
+    class ClusterRoleBinding(ApiObject):
+kubetest/objects/clusterrolebinding.py:30: in ClusterRoleBinding
+    "rbac.authorization.k8s.io/v1alpha1": client.RbacAuthorizationV1alpha1Api,
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/kubernetes/client/__init__.py:2800: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+E   AttributeError: module 'kubernetes.client' has no attribute 'RbacAuthorizationV1alpha1Api'
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,16 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+tests/test_graph.py::TestGraph::test_add_edge_wo_node
+  /work/src/greedybfs-0.1.4/greedybfs/graph.py:64: Warning: Node c does not exist, adding it to graph
+    warnings.warn("Node {} does not exist, adding it to graph".format(str(start_node)), Warning)
+tests/test_graph.py::TestGraph::test_add_edge_wo_node
+tests/test_graph.py::TestGraph::test_delete_edge
+  /work/src/greedybfs-0.1.4/greedybfs/graph.py:75: Warning: Node a does not exist, adding it to graph
+    warnings.warn("Node {} does not exist, adding it to graph".format(str(end_node)), Warning)
+tests/test_graph.py::TestGraph::test_delete_edge
+  /work/src/greedybfs-0.1.4/greedybfs/graph.py:64: Warning: Node b does not exist, adding it to graph
+    warnings.warn("Node {} does not exist, adding it to graph".format(str(start_node)), Warning)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 4 warnings in 0.02s
+===RUNNER===pytest
+===DONE===

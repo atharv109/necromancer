@@ -1,0 +1,35 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: oamap (unittest.loader._FailedTest.oamap)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: oamap
+Traceback (most recent call last):
+  File "/work/src/oamap-0.12.4/oamap/util.py", line 76, in <module>
+    from UserDict import DictMixin as MutableMapping
+ModuleNotFoundError: No module named 'UserDict'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/oamap-0.12.4/oamap/__init__.py", line 31, in <module>
+    from oamap.schema import *
+  File "/work/src/oamap-0.12.4/oamap/schema.py", line 43, in <module>
+    import oamap.generator
+  File "/work/src/oamap-0.12.4/oamap/generator.py", line 37, in <module>
+    import oamap.proxy
+  File "/work/src/oamap-0.12.4/oamap/proxy.py", line 39, in <module>
+    import oamap.util
+  File "/work/src/oamap-0.12.4/oamap/util.py", line 78, in <module>
+    from collections import MutableMapping
+ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

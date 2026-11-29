@@ -1,0 +1,9 @@
+.............                                                            [100%]
+=============================== warnings summary ===============================
+zeetoo/fixgvmol.py:68
+  /work/src/zeetoo-0.1.4/zeetoo/fixgvmol.py:68: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if path.is_file() and path.suffix is '.mol'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 0.11s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,55 @@
+==================================== ERRORS ====================================
+_________ ERROR collecting tiered_antibiotic_resistance_model/_test.py _________
+/tmp/.local/lib/python3.13/site-packages/matplotlib/style/__init__.py:130: in use
+    style = rc_params_from_file(style, use_default_template=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/matplotlib/__init__.py:971: in rc_params_from_file
+    config_from_file = _rc_params_in_file(fname, fail_on_error=fail_on_error)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/matplotlib/__init__.py:903: in _rc_params_in_file
+    with _open_file_or_url(fname) as fd:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/matplotlib/__init__.py:880: in _open_file_or_url
+    with open(fname, encoding='utf-8') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'seaborn'
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+tiered_antibiotic_resistance_model/__init__.py:4: in <module>
+    from .model import Params, Settings, Infection, Treatment, Person, Model, DataHandler, DataRenderer, decision, run, run_and_output
+tiered_antibiotic_resistance_model/model.py:11: in <module>
+    plt.style.use('seaborn')
+/tmp/.local/lib/python3.13/site-packages/matplotlib/style/__init__.py:132: in use
+    raise OSError(
+E   OSError: 'seaborn' is not a valid package style, path of style file, URL of style file, or library style name (library styles are listed in `style.available`)
+=========================== short test summary info ============================
+ERROR tiered_antibiotic_resistance_model/_test.py - OSError: 'seaborn' is not...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.99s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,9 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+test/test___init__.py: 32 warnings
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=31) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 32 warnings in 5.63s
+===RUNNER===pytest
+===DONE===

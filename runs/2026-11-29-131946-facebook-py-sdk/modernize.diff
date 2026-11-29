@@ -1,0 +1,57 @@
+--- a/tests/test_authentication.py
++++ b/tests/test_authentication.py
+@@ -114,7 +114,7 @@
+             'response_type': 'code',
+         }
+ 
+-        for k, v in params.items():
++        for k, v in list(params.items()):
+             self.assertIn('{k}={v}'.format(k=k, v=quote_plus(v)), auth_url)
+ 
+     def test_get_long_lived_access_token(self):
+--- a/tests/test_facebook_client.py
++++ b/tests/test_facebook_client.py
+@@ -45,7 +45,7 @@
+             endpoint='events',
+             method='POST',
+             params={
+-                'foo': u'ánother boRken param',
++                'foo': 'ánother boRken param',
+             },
+         )
+         request_params = self.client._prepareRequest(request=request)
+--- a/tests/test_facebook_request.py
++++ b/tests/test_facebook_request.py
+@@ -138,7 +138,7 @@
+         self.req2 = FacebookRequest(
+             endpoint='123',
+             method=METHOD_POST,
+-            params={'foo': u'bár'},
++            params={'foo': 'bár'},
+         )
+         self.req3 = FacebookRequest(
+             access_token='other_token',
+@@ -148,7 +148,7 @@
+         self.req4 = FacebookRequest(
+             endpoint='123',
+             method=METHOD_GET,
+-            params={'fields': u'name, descriptión'},
++            params={'fields': 'name, descriptión'},
+             headers={'Conent-Type': 'application/json'},
+         )
+ 
+--- a/tests/test_utils.py
++++ b/tests/test_utils.py
+@@ -9,9 +9,9 @@
+ 
+     def test_smart_text(self):
+         test_scenarios = (
+-            (u'Beyoncé'.encode('utf-8'), u'Beyoncé'),
+-            (u'Beyoncé', u'Beyoncé'),
+-            (1, u'1'),
++            ('Beyoncé'.encode('utf-8'), 'Beyoncé'),
++            ('Beyoncé', 'Beyoncé'),
++            (1, '1'),
+         )
+         for value, expected in test_scenarios:
+             self.assertEqual(smart_text(value), expected)

@@ -1,0 +1,60 @@
+DEBUG    jobcalc.param_types:param_types.py:369 converting: 50 to Percentage(s).
+DEBUG    jobcalc.param_types:param_types.py:112 args: (('standard',), <Option discount>, <click.core.Context object at 0x7ff961e80e10>)
+DEBUG    jobcalc.utils:utils.py:113 split: [['fifty', '50'], ['forty', '40']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['fifty', '50'], ['forty', '40']]
+DEBUG    jobcalc.utils:utils.py:113 split: [['standard', '5'], ['deluxe', '10'], ['premium', '15']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['standard', '5'], ['deluxe', '10'], ['premium', '15']]
+DEBUG    jobcalc.utils:utils.py:113 split: [['one', '100'], ['two', '200']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['one', '100'], ['two', '200']]
+DEBUG    jobcalc.param_types:param_types.py:130 checking config for env_name: discounts
+DEBUG    jobcalc.param_types:param_types.py:165 true_values: ('5',)
+DEBUG    jobcalc.param_types:param_types.py:369 converting: 5 to Percentage(s).
+DEBUG    jobcalc.utils:utils.py:113 split: [['fifty', '50'], ['forty', '40']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['fifty', '50'], ['forty', '40']]
+DEBUG    jobcalc.utils:utils.py:113 split: [['standard', '5'], ['deluxe', '10'], ['premium', '15']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['standard', '5'], ['deluxe', '10'], ['premium', '15']]
+DEBUG    jobcalc.utils:utils.py:113 split: [['one', '100'], ['two', '200']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['one', '100'], ['two', '200']]
+DEBUG    jobcalc.utils:utils.py:113 split: [['fifty', '50'], ['forty', '40']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['fifty', '50'], ['forty', '40']]
+DEBUG    jobcalc.utils:utils.py:113 split: [['standard', '5'], ['deluxe', '10'], ['premium', '15']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['standard', '5'], ['deluxe', '10'], ['premium', '15']]
+DEBUG    jobcalc.utils:utils.py:113 split: [['one', '100'], ['two', '200']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['one', '100'], ['two', '200']]
+DEBUG    jobcalc.cli:cli.py:77 config.formula: True
+DEBUG    jobcalc.param_types:param_types.py:112 args: (('0',), <Option deduction>, <click.core.Context object at 0x7ff961e81090>)
+DEBUG    jobcalc.utils:utils.py:113 split: [['fifty', '50'], ['forty', '40']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['fifty', '50'], ['forty', '40']]
+DEBUG    jobcalc.utils:utils.py:113 split: [['standard', '5'], ['deluxe', '10'], ['premium', '15']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['standard', '5'], ['deluxe', '10'], ['premium', '15']]
+DEBUG    jobcalc.utils:utils.py:113 split: [['one', '100'], ['two', '200']]
+DEBUG    jobcalc.utils:utils.py:122 split: [['one', '100'], ['two', '200']]
+DEBUG    jobcalc.param_types:param_types.py:130 checking config for env_name: deductions
+DEBUG    jobcalc.param_types:param_types.py:165 true_values: ('0',)
+DEBUG    jobcalc.core:core.py:443 updating key: costs, value: (Currency('123'), Currency('456'))
+DEBUG    jobcalc.core:core.py:443 updating key: deductions, value: 0
+DEBUG    jobcalc.core:core.py:443 updating key: hours, value: 0
+DEBUG    jobcalc.core:core.py:827 ctx before prompts: Context(subtotal=Currency('639'), margin=Percentage('0.5'), discount=Percentage('0.05'), deduction=Currency('0')), hours: 2, rate: 30
+--------------------------- Captured stdout teardown ---------------------------
+DEBUG - (conftest.py::_clean_up_env):msg: cleaning env
+---------------------------- Captured log teardown -----------------------------
+DEBUG    tests.conftest:conftest.py:52 cleaning env
+=============================== warnings summary ===============================
+tests/conftest.py:39
+  /work/src/jobcalc-0.1.1/tests/conftest.py:39: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture(scope='session')
+tests/conftest.py:65
+  /work/src/jobcalc-0.1.1/tests/conftest.py:65: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_total - assert SystemExit(1) is None
+FAILED tests/test_cli.py::test_table_no_prompt - assert SystemExit(1) is None
+FAILED tests/test_cli.py::test_formula_no_prompt - assert SystemExit(1) is None
+ERROR tests/test_cli.py::test_with_config_file - AttributeError: module 'coll...
+ERROR tests/test_config.py::test_from_yaml - AttributeError: module 'collecti...
+3 failed, 52 passed, 2 warnings, 2 errors in 0.28s
+===RUNNER===pytest
+===DONE===

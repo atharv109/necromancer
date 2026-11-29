@@ -1,0 +1,41 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/argopandas-0.0.5/argopandas/path.py:23: SyntaxWarning: invalid escape sequence '\.'
+  return re.compile(r'([0-9]+)_(B|S)?(R|D)?(' + types + ')(_aux)?\.nc')
+E
+======================================================================
+ERROR: argopandas (unittest.loader._FailedTest.argopandas)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: argopandas
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/argopandas-0.0.5/argopandas/__init__.py", line 62, in <module>
+    from ._interactive import default_mirror, set_default_mirror, reset, \
+    ...<2 lines>...
+        _index_all, _index_hooks
+  File "/work/src/argopandas-0.0.5/argopandas/_interactive.py", line 8, in <module>
+    from . import global_index
+  File "/work/src/argopandas-0.0.5/argopandas/global_index.py", line 15, in <module>
+    from . import index
+  File "/work/src/argopandas-0.0.5/argopandas/index.py", line 20, in <module>
+    class DataFrameIndex(pd.DataFrame):
+    ...<255 lines>...
+            raise ValueError("Index must have columns 'latitude' and 'longitude' or 'latitude+longitude_min+max'")
+  File "/work/src/argopandas-0.0.5/argopandas/index.py", line 221, in DataFrameIndex
+    def subset_rect(self, latitude_min=-np.Inf, longitude_min=-np.Inf,
+                                        ^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py", line 763, in __getattr__
+    raise AttributeError(
+    ...<3 lines>...
+    )
+AttributeError: `np.Inf` was removed in the NumPy 2.0 release. Use `np.inf` instead.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

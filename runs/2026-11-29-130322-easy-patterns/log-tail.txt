@@ -1,0 +1,60 @@
+_____________________________ test_base_state_car ______________________________
+    def test_base_state_car():
+        '''This should test that the base class is abstract and trying to instantiate it yields an error with known message.'''
+        with pytest.raises(Exception) as exc_info:
+            state = CarState()  #   This should raise an exception
+        exception_raised = exc_info.value
+        assert type(TypeError()) == type(exception_raised)
+>       assert "Can't instantiate abstract class CarState with abstract methods on_event" in str(exc_info.__dict__)
+E       assert "Can't instantiate abstract class CarState with abstract methods on_event" in '{\'_excinfo\': (<class \'TypeError\'>, TypeError("Can\'t instantiate abstract class CarState without an implementation for abstract method \'on_event\'"), <traceback object at 0x742b68654240>), \'_striptext\': None, \'_traceback\': None}'
+E        +  where '{\'_excinfo\': (<class \'TypeError\'>, TypeError("Can\'t instantiate abstract class CarState without an implementation for abstract method \'on_event\'"), <traceback object at 0x742b68654240>), \'_striptext\': None, \'_traceback\': None}' = str({'_excinfo': (<class 'TypeError'>, TypeError("Can't instantiate abstract class CarState without an implementation for ...>), '_striptext': None, '_traceback': [<TracebackEntry /work/src/easy_patterns-0.0.3/test/test_car_statemachine.py:8>]})
+E        +    where {'_excinfo': (<class 'TypeError'>, TypeError("Can't instantiate abstract class CarState without an implementation for ...>), '_striptext': None, '_traceback': [<TracebackEntry /work/src/easy_patterns-0.0.3/test/test_car_statemachine.py:8>]} = <ExceptionInfo TypeError("Can't instantiate abstract class CarState without an implementation for abstract method 'on_event'") tblen=1>.__dict__
+test/test_car_statemachine.py:11: AssertionError
+______________________ test_base_state_abstractmethod_car ______________________
+    def test_base_state_abstractmethod_car():
+        '''This should test that the instantiating a child of the base class without an abstract method fails.'''
+        with pytest.raises(Exception) as exc_info:
+            class TestState(CarState):
+                pass
+            state = TestState()  #   This should raise an exception because there is no implementation of the on_event method
+        exception_raised = exc_info.value
+        assert type(TypeError()) == type(exception_raised)
+>       assert "Can't instantiate abstract class TestState with abstract methods on_event" in str(exc_info.__dict__)
+E       assert "Can't instantiate abstract class TestState with abstract methods on_event" in '{\'_excinfo\': (<class \'TypeError\'>, TypeError("Can\'t instantiate abstract class TestState without an implementation for abstract method \'on_event\'"), <traceback object at 0x742b66d50f00>), \'_striptext\': None, \'_traceback\': None}'
+E        +  where '{\'_excinfo\': (<class \'TypeError\'>, TypeError("Can\'t instantiate abstract class TestState without an implementation for abstract method \'on_event\'"), <traceback object at 0x742b66d50f00>), \'_striptext\': None, \'_traceback\': None}' = str({'_excinfo': (<class 'TypeError'>, TypeError("Can't instantiate abstract class TestState without an implementation for...), '_striptext': None, '_traceback': [<TracebackEntry /work/src/easy_patterns-0.0.3/test/test_car_statemachine.py:18>]})
+E        +    where {'_excinfo': (<class 'TypeError'>, TypeError("Can't instantiate abstract class TestState without an implementation for...), '_striptext': None, '_traceback': [<TracebackEntry /work/src/easy_patterns-0.0.3/test/test_car_statemachine.py:18>]} = <ExceptionInfo TypeError("Can't instantiate abstract class TestState without an implementation for abstract method 'on_event'") tblen=1>.__dict__
+test/test_car_statemachine.py:21: AssertionError
+_______________________________ test_base_state ________________________________
+    def test_base_state():
+        '''This should test that the base class is abstract and trying to instantiate it yields an error with known message.'''
+        with pytest.raises(Exception) as exc_info:
+            state = State()  #   This should raise an exception
+        exception_raised = exc_info.value
+        assert type(TypeError()) == type(exception_raised)
+>       assert "Can't instantiate abstract class State with abstract methods on_event" in str(exc_info.__dict__)
+E       assert "Can't instantiate abstract class State with abstract methods on_event" in '{\'_excinfo\': (<class \'TypeError\'>, TypeError("Can\'t instantiate abstract class State without an implementation for abstract method \'on_event\'"), <traceback object at 0x742b66c45b80>), \'_striptext\': None, \'_traceback\': None}'
+E        +  where '{\'_excinfo\': (<class \'TypeError\'>, TypeError("Can\'t instantiate abstract class State without an implementation for abstract method \'on_event\'"), <traceback object at 0x742b66c45b80>), \'_striptext\': None, \'_traceback\': None}' = str({'_excinfo': (<class 'TypeError'>, TypeError("Can't instantiate abstract class State without an implementation for abs... '_striptext': None, '_traceback': [<TracebackEntry /work/src/easy_patterns-0.0.3/test/test_states_trafficlight.py:7>]})
+E        +    where {'_excinfo': (<class 'TypeError'>, TypeError("Can't instantiate abstract class State without an implementation for abs... '_striptext': None, '_traceback': [<TracebackEntry /work/src/easy_patterns-0.0.3/test/test_states_trafficlight.py:7>]} = <ExceptionInfo TypeError("Can't instantiate abstract class State without an implementation for abstract method 'on_event'") tblen=1>.__dict__
+test/test_states_trafficlight.py:10: AssertionError
+________________________ test_base_state_abstractmethod ________________________
+    def test_base_state_abstractmethod():
+        '''This should test that the base class method.'''
+        with pytest.raises(Exception) as exc_info:
+            class TestState(State):     # creating an otherwise valid state (not the abc class but a child) without on_event()
+                pass
+            state = TestState()  #   This should raise an exception
+        exception_raised = exc_info.value
+        assert type(TypeError()) == type(exception_raised)
+>       assert "Can't instantiate abstract class TestState with abstract methods on_event" in str(exc_info.__dict__)
+E       assert "Can't instantiate abstract class TestState with abstract methods on_event" in '{\'_excinfo\': (<class \'TypeError\'>, TypeError("Can\'t instantiate abstract class TestState without an implementation for abstract method \'on_event\'"), <traceback object at 0x742b66d4fa40>), \'_striptext\': None, \'_traceback\': None}'
+E        +  where '{\'_excinfo\': (<class \'TypeError\'>, TypeError("Can\'t instantiate abstract class TestState without an implementation for abstract method \'on_event\'"), <traceback object at 0x742b66d4fa40>), \'_striptext\': None, \'_traceback\': None}' = str({'_excinfo': (<class 'TypeError'>, TypeError("Can't instantiate abstract class TestState without an implementation for...'_striptext': None, '_traceback': [<TracebackEntry /work/src/easy_patterns-0.0.3/test/test_states_trafficlight.py:17>]})
+E        +    where {'_excinfo': (<class 'TypeError'>, TypeError("Can't instantiate abstract class TestState without an implementation for...'_striptext': None, '_traceback': [<TracebackEntry /work/src/easy_patterns-0.0.3/test/test_states_trafficlight.py:17>]} = <ExceptionInfo TypeError("Can't instantiate abstract class TestState without an implementation for abstract method 'on_event'") tblen=1>.__dict__
+test/test_states_trafficlight.py:20: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_car_statemachine.py::test_base_state_car - assert "Can't ins...
+FAILED test/test_car_statemachine.py::test_base_state_abstractmethod_car - as...
+FAILED test/test_states_trafficlight.py::test_base_state - assert "Can't inst...
+FAILED test/test_states_trafficlight.py::test_base_state_abstractmethod - ass...
+4 failed, 64 passed in 0.16s
+===RUNNER===pytest
+===DONE===

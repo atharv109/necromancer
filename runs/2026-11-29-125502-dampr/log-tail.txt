@@ -1,0 +1,32 @@
+.......................F.........                                        [100%]
+=================================== FAILURES ===================================
+___________________________ DamprTest.test_read_url ____________________________
+self = <tests.test_dampr.DamprTest testMethod=test_read_url>
+    def test_read_url(self):
+        """
+        Tests that we can read urls.
+        """
+        results = Dampr.read_input(UrlsInput(["http://www.example.com"])) \
+                .filter(lambda line: 'h1' in line) \
+                .map(lambda line: line.strip()) \
+                .read()
+>       self.assertEqual(results, ['<h1>Example Domain</h1>'])
+E       AssertionError: Lists differ: [] != ['<h1>Example Domain</h1>']
+E       
+E       Second list contains 1 additional elements.
+E       First extra element 0:
+E       '<h1>Example Domain</h1>'
+E       
+E       - []
+E       + ['<h1>Example Domain</h1>']
+tests/test_dampr.py:377: AssertionError
+=============================== warnings summary ===============================
+tests/test_dampr.py: 2783 warnings
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=20) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_dampr.py::DamprTest::test_read_url - AssertionError: Lists ...
+1 failed, 32 passed, 2783 warnings in 23.84s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+  File "/work/src/pyopenapi-0.0.1/pyopenapi/utils.py", line 8, in <module>
+    import distutils
+ModuleNotFoundError: No module named 'distutils'
+======================================================================
+ERROR: pyopenapi.migration.versions.v1_2.scanner (unittest.loader._FailedTest.pyopenapi.migration.versions.v1_2.scanner)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pyopenapi.migration.versions.v1_2.scanner
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pyopenapi-0.0.1/pyopenapi/migration/versions/v1_2/scanner/__init__.py", line 3, in <module>
+    from .upgrade import Upgrade
+  File "/work/src/pyopenapi-0.0.1/pyopenapi/migration/versions/v1_2/scanner/upgrade.py", line 8, in <module>
+    from .....utils import scope_compose, get_or_none
+  File "/work/src/pyopenapi-0.0.1/pyopenapi/utils.py", line 8, in <module>
+    import distutils
+ModuleNotFoundError: No module named 'distutils'
+======================================================================
+ERROR: pyopenapi.migration.versions.v2_0.scanner (unittest.loader._FailedTest.pyopenapi.migration.versions.v2_0.scanner)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pyopenapi.migration.versions.v2_0.scanner
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pyopenapi-0.0.1/pyopenapi/migration/versions/v2_0/scanner/__init__.py", line 3, in <module>
+    from .resolve import Resolve
+  File "/work/src/pyopenapi-0.0.1/pyopenapi/migration/versions/v2_0/scanner/resolve.py", line 6, in <module>
+    from .....utils import jp_compose
+  File "/work/src/pyopenapi-0.0.1/pyopenapi/utils.py", line 8, in <module>
+    import distutils
+ModuleNotFoundError: No module named 'distutils'
+======================================================================
+ERROR: pyopenapi.migration.versions.v3_0_0.scanner (unittest.loader._FailedTest.pyopenapi.migration.versions.v3_0_0.scanner)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pyopenapi.migration.versions.v3_0_0.scanner
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pyopenapi-0.0.1/pyopenapi/migration/versions/v3_0_0/scanner/__init__.py", line 3, in <module>
+    from .resolve import Resolve
+  File "/work/src/pyopenapi-0.0.1/pyopenapi/migration/versions/v3_0_0/scanner/resolve.py", line 6, in <module>
+    from .....utils import jp_compose, jr_split
+  File "/work/src/pyopenapi-0.0.1/pyopenapi/utils.py", line 8, in <module>
+    import distutils
+ModuleNotFoundError: No module named 'distutils'
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+FAILED (errors=4)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

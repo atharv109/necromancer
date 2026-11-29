@@ -1,0 +1,36 @@
+..F..................                                                    [100%]
+=================================== FAILURES ===================================
+__________________________ test_constructor_non_exist __________________________
+    def test_constructor_non_exist():
+        with pytest.raises(FileNotFoundError):
+>           SassMiddleware("/notadir", "/doesnot/matter")
+tests/test_.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <growler_sass.middleware.SassMiddleware object at 0x753f65c1fc50>
+source = '/notadir', dest = '/doesnot/matter', kwargs = {}
+    def __init__(self, source, dest, **kwargs):
+        """
+        Construct SASS middleware object, given a source directory and
+        the destination URL path on which to host.
+        As an example, if the middleware was created with the line:
+        `SassMiddleware("/style_sources", '/css')`, and the file '/css/foo.css'
+        is detected, the middleware will look for a file '/style_sources'
+        Parameters:
+            source (str): Name of the directory containing the source
+                files. This is resolved by pathlib, so the directory
+                must exist and be a directory.
+            dest (str): Name of URL prefix which is checked against
+                the request path.
+            **kwargs: Options which will be forwarded to the sass.compile
+                function. Refer to libsass documentation for details.
+        """
+        self.source_dir = Path(str(source)).resolve()
+        if not self.source_dir.is_dir():
+>           raise NotADirectoryError(source)
+E           NotADirectoryError: /notadir
+growler_sass/middleware.py:46: NotADirectoryError
+=========================== short test summary info ============================
+FAILED tests/test_.py::test_constructor_non_exist - NotADirectoryError: /notadir
+1 failed, 20 passed in 0.15s
+===RUNNER===pytest
+===DONE===

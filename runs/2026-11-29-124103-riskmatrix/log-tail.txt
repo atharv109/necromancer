@@ -1,0 +1,37 @@
+.........F................                                               [100%]
+=================================== FAILURES ===================================
+_______________ TestAxis.test_add_axis_requires_named_arguments ________________
+self = <tests.test_riskmatrix.TestAxis object at 0x77d4f7369f30>
+rm = RiskMatrix(Risk Matrix name) 
+rm_points = (Point(code='A', name='Unlikely', description=''), Point(code='B', name='Likely', description=''), Point(code='C', nam...Impact', description=''), Point(code=2, name='Cheap', description=''), Point(code=3, name='Expensive', description=''))
+    def test_add_axis_requires_named_arguments(self, rm, rm_points):
+        a, b, c, *_ = rm_points
+        try:
+>           rm.add_axis("x", [a, b, c])
+E           TypeError: RiskMatrix.add_axis() takes 2 positional arguments but 3 were given
+tests/test_riskmatrix.py:202: TypeError
+During handling of the above exception, another exception occurred:
+self = <tests.test_riskmatrix.TestAxis object at 0x77d4f7369f30>
+rm = RiskMatrix(Risk Matrix name) 
+rm_points = (Point(code='A', name='Unlikely', description=''), Point(code='B', name='Likely', description=''), Point(code='C', nam...Impact', description=''), Point(code=2, name='Cheap', description=''), Point(code=3, name='Expensive', description=''))
+    def test_add_axis_requires_named_arguments(self, rm, rm_points):
+        a, b, c, *_ = rm_points
+        try:
+            rm.add_axis("x", [a, b, c])
+        except TypeError as e:
+>           assert str(e).startswith("add_axis() takes 2 positional arguments")
+E           AssertionError: assert False
+E            +  where False = <built-in method startswith of str object at 0x77d4f712cea0>('add_axis() takes 2 positional arguments')
+E            +    where <built-in method startswith of str object at 0x77d4f712cea0> = 'RiskMatrix.add_axis() takes 2 positional arguments but 3 were given'.startswith
+E            +      where 'RiskMatrix.add_axis() takes 2 positional arguments but 3 were given' = str(TypeError('RiskMatrix.add_axis() takes 2 positional arguments but 3 were given'))
+tests/test_riskmatrix.py:204: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_riskmatrix.py::TestAxis::test_add_axis_requires_named_arguments
+1 failed, 25 passed, 1 warning in 0.12s
+===RUNNER===pytest
+===DONE===

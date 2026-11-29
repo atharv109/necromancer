@@ -1,0 +1,76 @@
+--- a/pyle_test.py
++++ b/pyle_test.py
+@@ -42,7 +42,7 @@
+     def test_first_five_lines(self):
+         output = self.std_run('line[:5]', test_input_a)
+ 
+-        self.assertEquals(output, """A few
++        self.assertEqual(output, """A few
+ dance
+ short""")
+ 
+@@ -55,7 +55,7 @@
+             p = Popen([sys.executable, 'pyle.py', '-e', 'line[:5]', tmp_file.name], stdout=PIPE, stdin=PIPE, stderr=STDOUT)
+             output = p.communicate()[0].decode('utf-8')
+ 
+-            self.assertEquals(output, """A few
++            self.assertEqual(output, """A few
+ dance
+ short""")
+         finally:
+@@ -72,7 +72,7 @@
+             output = p.communicate()[0].decode('utf-8')
+ 
+             self.maxDiff = 10000
+-            self.assertEquals(output, '')
++            self.assertEqual(output, '')
+ 
+             with open(tmp_file.name, 'rb') as tmp_file_2:
+                 output = tmp_file_2.read().decode('utf-8')
+@@ -83,13 +83,13 @@
+ 
+     def test_first_five_in_place(self):
+         output = self.in_place_run('line[:5]', test_input_a)
+-        self.assertEquals(output, """A few
++        self.assertEqual(output, """A few
+ dance
+ short""")
+ 
+     def test_aliens_substitution(self):
+         output = self.in_place_run(r"re.sub(r'alien(s|)?', r'angel\1', line)", test_input_b)
+-        self.assertEquals(output, """
++        self.assertEqual(output, """
+ This line protected by cowboys.
+ An angel? This box is FILLED with angels!"
+ """)
+@@ -97,20 +97,20 @@
+     def test_unicode_input(self):
+         test_str = 'Segla f\xf6rutan vind\n'
+         output = self.std_run('line', test_str)
+-        self.assertEquals(output, test_str)
++        self.assertEqual(output, test_str)
+ 
+     def test_unicode_output(self):
+         output = self.std_run('u"test"', "\n")
+-        self.assertEquals(output, "test\n")
++        self.assertEqual(output, "test\n")
+ 
+     def test_binary_input(self):
+         test_str = '\x00\x01\x02'
+         output = self.std_run('line', test_str)
+-        self.assertEquals(output, test_str)
++        self.assertEqual(output, test_str)
+ 
+     def test_error_message(self):
+         output = self.std_run('int(line)', "1\nPylo\n3\n")
+-        self.assertEquals(output, "1\nAt <stdin>:1 ('Pylo'): `int(line)`: invalid literal for int() with base 10: 'Pylo'\n3\n")
++        self.assertEqual(output, "1\nAt <stdin>:1 ('Pylo'): `int(line)`: invalid literal for int() with base 10: 'Pylo'\n3\n")
+ 
+     def test_traceback(self):
+         output = self.std_run('int(line)', "1\nPylo\n3\n", print_traceback=True)
+@@ -120,4 +120,4 @@
+     def test_multiple_expressions(self):
+         output = self.std_run('re.sub("a", "B", line)', 'aaa',
+                               more_code=['re.sub("B", "c", line)', 'line[:2]'])
+-        self.assertEquals(output, 'cc')
++        self.assertEqual(output, 'cc')

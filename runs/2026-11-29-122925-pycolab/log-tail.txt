@@ -1,0 +1,60 @@
+              used for each game. A None value in this structure indicates that
+              the corresponding game should not be cropped.
+            Note that unlike the human_ui, it's not possible to specify more than
+            one cropper per entry in `chapters`.
+      Raises:
+        ValueError: Arguments to the constructor are malformed, or the games
+            supplied to the constructor are incompatible in some way.
+      """
+      # If chapters is a list/tuple, the user will expect the game to progress
+      # through the games automatically. The user will also expect the game to
+      # start on the first list element by default.
+>     self._auto_advance = not isinstance(chapters, collections.Mapping)
+                                                    ^^^^^^^^^^^^^^^^^^^
+E     AttributeError: module 'collections' has no attribute 'Mapping'
+pycolab/storytelling.py:133: AttributeError
+=============================== warnings summary ===============================
+pycolab/tests/test_things.py:153
+  /work/src/pycolab-1.2/pycolab/tests/test_things.py:153: PytestCollectionWarning: cannot collect test class 'TestSprite' because it has a __init__ constructor (from: pycolab/tests/test_things.py)
+    class TestSprite(plab_things.Sprite):
+pycolab/tests/test_things.py:178
+  /work/src/pycolab-1.2/pycolab/tests/test_things.py:178: PytestCollectionWarning: cannot collect test class 'TestDrape' because it has a __init__ constructor (from: pycolab/tests/test_things.py)
+    class TestDrape(plab_things.Drape):
+pycolab/tests/test_things.py:203
+  /work/src/pycolab-1.2/pycolab/tests/test_things.py:203: PytestCollectionWarning: cannot collect test class 'TestMazeWalker' because it has a __init__ constructor (from: pycolab/tests/test_things.py)
+    class TestMazeWalker(sprites.MazeWalker, TestSprite):
+pycolab/tests/test_things.py:253
+  /work/src/pycolab-1.2/pycolab/tests/test_things.py:253: PytestCollectionWarning: cannot collect test class 'TestScrolly' because it has a __init__ constructor (from: pycolab/tests/test_things.py)
+    class TestScrolly(drapes.Scrolly, TestDrape):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED pycolab/tests/ascii_art_test.py::AsciiArtTest::testRaiseErrors - TypeE...
+FAILED pycolab/tests/cropping_test.py::CroppingTest::testDefaultCropper - Typ...
+FAILED pycolab/tests/cropping_test.py::CroppingTest::testEgocentricScrolling
+FAILED pycolab/tests/cropping_test.py::CroppingTest::testFixedCropper - TypeE...
+FAILED pycolab/tests/cropping_test.py::CroppingTest::testScrollingInitialOffset
+FAILED pycolab/tests/cropping_test.py::CroppingTest::testScrollingMargins - T...
+FAILED pycolab/tests/cropping_test.py::CroppingTest::testScrollingSaccade - T...
+FAILED pycolab/tests/cropping_test.py::CroppingTest::testWeirdFixedCrops - Ty...
+FAILED pycolab/tests/engine_test.py::EngineTest::testChangingZOrdering - Type...
+FAILED pycolab/tests/engine_test.py::EngineTest::testOcclusionInLayers - Type...
+FAILED pycolab/tests/engine_test.py::EngineTest::testPlotStateVariables - Typ...
+FAILED pycolab/tests/engine_test.py::EngineTest::testRenderingWithOcclusion
+FAILED pycolab/tests/engine_test.py::EngineTest::testRenderingWithoutOcclusion
+FAILED pycolab/tests/engine_test.py::EngineTest::testRewardAndEpisodeEndWithCustomDiscount
+FAILED pycolab/tests/engine_test.py::EngineTest::testRewardAndEpisodeEndWithDefaultDiscount
+FAILED pycolab/tests/engine_test.py::EngineTest::testUpdateScheduleAndZOrder
+FAILED pycolab/tests/maze_walker_test.py::MazeWalkerTest::testBasicWalking - ...
+FAILED pycolab/tests/maze_walker_test.py::MazeWalkerTest::testConfinedToBoard
+FAILED pycolab/tests/maze_walker_test.py::MazeWalkerTest::testNotConfinedToBoard
+FAILED pycolab/tests/scrolling_test.py::ScrollingTest::testProtocol - Attribu...
+FAILED pycolab/tests/scrolling_test.py::ScrollingTest::testScrolly - TypeErro...
+FAILED pycolab/tests/story_test.py::StoryTest::testCompatibilityChecking - At...
+FAILED pycolab/tests/story_test.py::StoryTest::testCropping - AttributeError:...
+FAILED pycolab/tests/story_test.py::StoryTest::testDictOfGames - AttributeErr...
+FAILED pycolab/tests/story_test.py::StoryTest::testInterGameRewardAccumulation
+FAILED pycolab/tests/story_test.py::StoryTest::testSequenceOfGames - Attribut...
+FAILED pycolab/tests/story_test.py::StoryTest::testStandIns - AttributeError:...
+27 failed, 4 warnings in 0.61s
+===RUNNER===pytest
+===DONE===

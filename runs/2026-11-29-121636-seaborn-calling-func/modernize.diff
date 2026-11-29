@@ -1,0 +1,41 @@
+--- a/test/test_calling_function.py
++++ b/test/test_calling_function.py
+@@ -9,17 +9,17 @@
+         answer = function_defaults(function_doc)
+         for i in [1,None]:
+             ssrt = ssrt and i in answer
+-        self.assertEquals((ssrt and len(answer) == 2),True)
++        self.assertEqual((ssrt and len(answer) == 2),True)
+ 
+     def test_function_doc(self):
+         """
+         tests function_doc()
+         :return:
+         """
+-        self.assertEquals(function_doc(), '\n        tests function_doc()\n        :return:\n        ')
++        self.assertEqual(function_doc(), '\n        tests function_doc()\n        :return:\n        ')
+ 
+     def test_function_path(self):
+-        self.assertRegexpMatches (function_path(function_doc),r'(.+/)+calling_function.py')
++        self.assertRegex (function_path(function_doc),r'(.+/)+calling_function.py')
+ 
+     def test_file_code(self):
+         self.assertIn('from seaborn.calling_function import *\nfrom collections import OrderedDict\n', file_code())
+@@ -28,7 +28,7 @@
+         self.assertTupleEqual(('function_index', 'function_name', 'frm', 'func'),function_args(function_doc))
+ 
+     def test_function_info(self):
+-        self.assertListEqual(function_info().keys(),
++        self.assertListEqual(list(function_info().keys()),
+                              ['line_number', 'class_name', 'basename', 'globals', 'file',
+                               'path', 'locals', 'arguments', 'kwargs', 'frame', 'function_name'])
+ 
+@@ -45,7 +45,7 @@
+         self.assertEqual(path(),'test_calling_function__test_cf__test_path')
+ 
+     def test_current_folder(self):
+-        self.assertRegexpMatches(current_folder(),r'(.+/)+test$')
++        self.assertRegex(current_folder(),r'(.+/)+test$')
+ 
+     def test_trace_error(self):
+         error = trace_error()

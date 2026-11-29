@@ -1,0 +1,32 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_________________________ test_command_line_interface __________________________
+    def test_command_line_interface():
+        """Test the CLI."""
+        # check that test input files exist
+        assert input_ref_genbank.exists()
+        assert input_newick.exists()
+        assert expected_table.exists()
+        # CLI tests start here
+        result = runner.invoke(app)
+        assert result.exit_code != 0
+>       assert 'Error: Missing option' in result.output
+E       assert 'Error: Missing option' in "Usage: main [OPTIONS]\nTry 'main --help' for help.\n╭─ Error ────────────────────────────────────────────────────────...                                 │\n╰──────────────────────────────────────────────────────────────────────────────╯\n"
+E        +  where "Usage: main [OPTIONS]\nTry 'main --help' for help.\n╭─ Error ────────────────────────────────────────────────────────...                                 │\n╰──────────────────────────────────────────────────────────────────────────────╯\n" = <Result SystemExit(2)>.output
+tests/test_shiptv.py:35: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+shiptv/shiptv.py:15
+  /work/src/shiptv-0.4.1/shiptv/shiptv.py:15: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import resource_filename
+tests/test_shiptv.py::test_fix_collection_date
+  /work/src/shiptv-0.4.1/shiptv/shiptv.py:84: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+    dates = pd.to_datetime(df_metadata.collection_date, errors='coerce')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_shiptv.py::test_command_line_interface - assert 'Error: Mis...
+1 failed, 2 passed, 3 warnings in 0.88s
+===RUNNER===pytest
+===DONE===

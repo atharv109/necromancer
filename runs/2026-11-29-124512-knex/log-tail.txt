@@ -1,0 +1,34 @@
+===INSTALLFAIL===
+  │ exit code: 1
+  ╰─> [25 lines of output]
+      /tmp/pip-build-env-d68qw5ph/overlay/lib/python3.13/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+      !!
+              ********************************************************************************
+              Please consider removing the following classifiers in favor of a SPDX license expression:
+              License :: OSI Approved :: Apache Software License
+              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+              ********************************************************************************
+      !!
+        self._finalize_license_expression()
+      running bdist_wheel
+      running build
+      running build_py
+      creating build/lib.linux-x86_64-cpython-313/regex
+      copying regex_3/__init__.py -> build/lib.linux-x86_64-cpython-313/regex
+      copying regex_3/regex.py -> build/lib.linux-x86_64-cpython-313/regex
+      copying regex_3/_regex_core.py -> build/lib.linux-x86_64-cpython-313/regex
+      copying regex_3/test_regex.py -> build/lib.linux-x86_64-cpython-313/regex
+      running build_ext
+      building 'regex._regex' extension
+      gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -I/usr/local/include/python3.13 -c regex_3/_regex.c -o build/temp.linux-x86_64-cpython-313/regex_3/_regex.o
+      error: [Errno 2] No such file or directory: 'gcc'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for regex
+Successfully built knex
+Failed to build regex
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> regex

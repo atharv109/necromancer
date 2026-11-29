@@ -1,0 +1,34 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+____________________________ test_exact_without_env ____________________________
+    def test_exact_without_env():
+>       version = ScmVersion(tag_version='1.2.3', distance=None)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ScmVersion.__init__() got an unexpected keyword argument 'tag_version'
+test/test_setuptools_scm_azure_pipelines.py:9: TypeError
+___________________________ test_inexact_without_env ___________________________
+    def test_inexact_without_env():
+>       version = ScmVersion(tag_version='1.2.3', distance='abcdef')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ScmVersion.__init__() got an unexpected keyword argument 'tag_version'
+test/test_setuptools_scm_azure_pipelines.py:14: TypeError
+_____________________________ test_exact_with_env ______________________________
+    def test_exact_with_env():
+>       version = ScmVersion(tag_version='1.2.3', distance=None)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ScmVersion.__init__() got an unexpected keyword argument 'tag_version'
+test/test_setuptools_scm_azure_pipelines.py:19: TypeError
+____________________________ test_inexact_with_env _____________________________
+    def test_inexact_with_env():
+>       version = ScmVersion(tag_version='1.2.3', distance='abcdef')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ScmVersion.__init__() got an unexpected keyword argument 'tag_version'
+test/test_setuptools_scm_azure_pipelines.py:25: TypeError
+=========================== short test summary info ============================
+FAILED test/test_setuptools_scm_azure_pipelines.py::test_exact_without_env - ...
+FAILED test/test_setuptools_scm_azure_pipelines.py::test_inexact_without_env
+FAILED test/test_setuptools_scm_azure_pipelines.py::test_exact_with_env - Typ...
+FAILED test/test_setuptools_scm_azure_pipelines.py::test_inexact_with_env - T...
+4 failed in 0.13s
+===RUNNER===pytest
+===DONE===

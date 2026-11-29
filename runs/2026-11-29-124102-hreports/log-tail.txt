@@ -1,0 +1,45 @@
+......F.F......                                                          [100%]
+=================================== FAILURES ===================================
+________________________ TestHreports.test_save_report _________________________
+self = <tests.test_hreports.TestHreports testMethod=test_save_report>
+    def test_save_report(self):
+        args = ['--verbose', 'create', 'test3', '-q "bal"']
+        result = self.runner.invoke(cli.main, self.cfg_arg + args)
+        assert not result.exception
+        self.assertEqual(result.exit_code, 0)
+        self.assertIn('test3', result.output)
+        ledger = tempfile.NamedTemporaryFile(mode='w', delete=False)
+        ledger.write('2010/1/12 *\n    income  2\n    asset  \n')
+        args = ['--verbose', 'show', 'test3', '-l', ledger.name]
+        result = self.runner.invoke(cli.main, self.cfg_arg + args)
+>       self.assertEqual(result.exit_code, 0)
+E       AssertionError: 2 != 0
+tests/test_hreports.py:142: AssertionError
+________________________ TestHreports.test_show_report _________________________
+self = <tests.test_hreports.TestHreports testMethod=test_show_report>
+    def test_show_report(self):
+        args = ['--verbose', 'create', 'test3', '-q "bal"']
+        result = self.runner.invoke(cli.main, self.cfg_arg + args)
+        assert not result.exception
+        self.assertEqual(result.exit_code, 0)
+        self.assertIn('test3', result.output)
+        ledger = tempfile.NamedTemporaryFile(mode='w')
+        ledger.write('2010/1/12 *\n    income  243\n    asset   \n')
+        ledger.flush()
+        args = ['--verbose', 'show', 'test3', '-l', ledger.name]
+        result = self.runner.invoke(cli.main, self.cfg_arg + args)
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+tests/test_hreports.py:126: AssertionError
+=============================== warnings summary ===============================
+hreports/hreports.py:21
+  /work/src/hreports-0.2.1/hreports/hreports.py:21: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+    from click.parser import split_arg_string
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_hreports.py::TestHreports::test_save_report - AssertionErro...
+FAILED tests/test_hreports.py::TestHreports::test_show_report - assert not Sy...
+2 failed, 13 passed, 1 warning in 0.12s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,12 @@
+.............................                                            [100%]
+=============================== warnings summary ===============================
+incenp/bio/seq/usa.py:51
+  /work/src/incenp.bioutils-0.2.0/incenp/bio/seq/usa.py:51: SyntaxWarning: invalid escape sequence '\['
+    _range_spec = re.compile('^([^]]+)\[(-?\d+)?:(-?\d+)?(:r)?\]$')
+incenp/bio/seq/usa.py:187
+  /work/src/incenp.bioutils-0.2.0/incenp/bio/seq/usa.py:187: SyntaxWarning: invalid escape sequence '\W'
+    for word in re.split('\W', record.description):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+29 passed, 2 warnings in 0.37s
+===RUNNER===pytest
+===DONE===

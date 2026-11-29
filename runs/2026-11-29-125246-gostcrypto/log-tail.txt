@@ -1,0 +1,56 @@
+........................................................................ [ 54%]
+............................................................             [100%]
+=============================== warnings summary ===============================
+tests/test_gostcipher.py:7
+  /work/src/gostcrypto-1.2.5/tests/test_gostcipher.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.cipher - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.cipher
+tests/test_gostcipher.py:196
+  /work/src/gostcrypto-1.2.5/tests/test_gostcipher.py:196: PytestUnknownMarkWarning: Unknown pytest.mark.cipher - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.cipher
+tests/test_gostcipher.py:247
+  /work/src/gostcrypto-1.2.5/tests/test_gostcipher.py:247: PytestUnknownMarkWarning: Unknown pytest.mark.cipher - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.cipher
+tests/test_gostcipher.py:748
+  /work/src/gostcrypto-1.2.5/tests/test_gostcipher.py:748: PytestUnknownMarkWarning: Unknown pytest.mark.cipher - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.cipher
+tests/test_gosthash.py:9
+  /work/src/gostcrypto-1.2.5/tests/test_gosthash.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.hasher - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.hasher
+tests/test_gosthmac.py:13
+  /work/src/gostcrypto-1.2.5/tests/test_gosthmac.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.hmac - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.hmac
+tests/test_gostpbkdf.py:18
+  /work/src/gostcrypto-1.2.5/tests/test_gostpbkdf.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.pbkdf - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.pbkdf
+tests/test_gostsignature.py:208
+  /work/src/gostcrypto-1.2.5/tests/test_gostsignature.py:208: PytestUnknownMarkWarning: Unknown pytest.mark.signature - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.signature
+tests/test_oid.py:9
+  /work/src/gostcrypto-1.2.5/tests/test_oid.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.oid - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.oid
+tests/test_gostpbkdf.py::TestPBKDF::test_pbcdf_raises
+  /usr/local/lib/python3.13/site-packages/_pytest/unraisableexception.py:63: PytestUnraisableExceptionWarning: Exception ignored in: <function R5011112016.__del__ at 0x7cbbef288ea0>
+  Traceback (most recent call last):
+    File "/work/src/gostcrypto-1.2.5/tests/test_gostpbkdf.py", line 51, in test_pbcdf_raises
+      test_pbkdf = gostcrypto.gostpbkdf.new('test_password', salt=TEST_SALT, counter=1)
+    File "/work/src/gostcrypto-1.2.5/gostcrypto/gostpbkdf/r_50_1_111_2016.py", line 49, in new
+      return R5011112016(password, salt, counter)
+    File "/work/src/gostcrypto-1.2.5/gostcrypto/gostpbkdf/r_50_1_111_2016.py", line 76, in __init__
+      raise GOSTPBKDFError('GOSTPBKDFError: invalid password value')
+  gostcrypto.gostpbkdf.r_50_1_111_2016.GOSTPBKDFError: GOSTPBKDFError: invalid password value
+  During handling of the above exception, another exception occurred:
+  Traceback (most recent call last):
+    File "/work/src/gostcrypto-1.2.5/gostcrypto/gostpbkdf/r_50_1_111_2016.py", line 100, in __del__
+      self.clear()
+      ~~~~~~~~~~^^
+    File "/work/src/gostcrypto-1.2.5/gostcrypto/gostpbkdf/r_50_1_111_2016.py", line 168, in clear
+      self._password = zero_fill(self._password)
+                                 ^^^^^^^^^^^^^^
+  AttributeError: 'R5011112016' object has no attribute '_password'
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+132 passed, 10 warnings in 1.61s
+===RUNNER===pytest
+===DONE===

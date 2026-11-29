@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+____________ ERROR collecting libtaxii/test/argument_parser_test.py ____________
+ImportError while importing test module '/work/src/libtaxii-1.1.119/libtaxii/test/argument_parser_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+libtaxii/test/argument_parser_test.py:4: in <module>
+    import libtaxii.scripts.poll_client as pc11
+libtaxii/scripts/__init__.py:12: in <module>
+    from six.moves.configparser import SafeConfigParser
+E   ImportError: cannot import name 'SafeConfigParser' from 'configparser' (/usr/local/lib/python3.13/configparser.py). Did you mean: 'RawConfigParser'?
+=========================== short test summary info ============================
+ERROR libtaxii/test/argument_parser_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.15s
+===RUNNER===pytest
+===DONE===

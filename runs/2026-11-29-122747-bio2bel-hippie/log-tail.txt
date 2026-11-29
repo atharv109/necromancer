@@ -1,0 +1,26 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_populate.py ____________________
+ImportError while importing test module '/work/src/bio2bel_hippie-0.0.1/tests/test_populate.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_populate.py:5: in <module>
+    from tests.cases import TemporaryCacheClassMixin
+tests/cases.py:17: in <module>
+    from bio2bel.testing import AbstractTemporaryCacheClassMixin
+/tmp/.local/lib/python3.13/site-packages/bio2bel/__init__.py:45: in <module>
+    from .manager import AbstractManager, get_bio2bel_manager_classes  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/bio2bel/manager/__init__.py:5: in <module>
+    from .abstract_manager import AbstractManager, get_bio2bel_manager_classes
+/tmp/.local/lib/python3.13/site-packages/bio2bel/manager/abstract_manager.py:13: in <module>
+    from pyobo.cli_utils import verbose_option
+E   ModuleNotFoundError: No module named 'pyobo.cli_utils'
+=========================== short test summary info ============================
+ERROR tests/test_populate.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.87s
+===RUNNER===pytest
+===DONE===

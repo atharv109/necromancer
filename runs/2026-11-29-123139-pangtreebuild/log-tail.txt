@@ -1,0 +1,60 @@
+                                        ^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py", line 760, in __getattr__
+    raise AttributeError(__former_attrs__[attr], name=None)
+AttributeError: module 'numpy' has no attribute 'int'.
+`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+The aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:
+    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+======================================================================
+ERROR: test_2_consensuses_and_empty_sequences (pangtreebuild.tests.tests_serialization.tests_poagraph_to_po.PoagraphToPOTests.test_2_consensuses_and_empty_sequences)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/pangtreebuild-1.0.3/pangtreebuild/tests/tests_serialization/tests_poagraph_to_po.py", line 115, in test_2_consensuses_and_empty_sequences
+    actual_po_content = po.poagraph_to_PangenomePO(poagraph)
+  File "/work/src/pangtreebuild-1.0.3/pangtreebuild/serialization/po.py", line 39, in poagraph_to_PangenomePO
+    po_nodes, po_sequences = _convert_to_po_input_data(poagraph)
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/work/src/pangtreebuild-1.0.3/pangtreebuild/serialization/po.py", line 61, in _convert_to_po_input_data
+    sequences_weights = p.get_sequences_weights(p.get_sequences_ids())
+  File "/work/src/pangtreebuild-1.0.3/pangtreebuild/pangenome/graph.py", line 281, in get_sequences_weights
+    a = np.zeros(len(self.nodes), dtype=np.int)
+                                        ^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py", line 760, in __getattr__
+    raise AttributeError(__former_attrs__[attr], name=None)
+AttributeError: module 'numpy' has no attribute 'int'.
+`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+The aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:
+    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+======================================================================
+FAIL: test_3_empty_sequence_name (pangtreebuild.tests.tests_pangenome.fasta_providers.tests_FromFile_fasta.FromFileFastaProviderFastaTests.test_3_empty_sequence_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/pangtreebuild-1.0.3/pangtreebuild/tests/tests_pangenome/fasta_providers/tests_FromFile_fasta.py", line 66, in test_3_empty_sequence_name
+    self.assertEqual(expected_message, actual_message)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'No sequences in zipped fastas or incorrect zipped files.' != 'This FASTA file contains comments at the [812 chars]s.\n'
+Diff is 916 characters long. Set self.maxDiff to None to see it.
+======================================================================
+FAIL: test_3_empty_sequence_name (pangtreebuild.tests.tests_pangenome.fasta_providers.tests_FromFile_zip.FromFileFastaProviderFastaTests.test_3_empty_sequence_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/pangtreebuild-1.0.3/pangtreebuild/tests/tests_pangenome/fasta_providers/tests_FromFile_zip.py", line 60, in test_3_empty_sequence_name
+    self.assertEqual(expected_message, actual_message)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'No sequences in zipped fastas or incorrect zipped files.' != 'This FASTA file contains comments at the [812 chars]s.\n'
+Diff is 916 characters long. Set self.maxDiff to None to see it.
+======================================================================
+FAIL: test_7_no_fasta_in_zip (pangtreebuild.tests.tests_pangenome.fasta_providers.tests_FromFile_zip.FromFileFastaProviderFastaTests.test_7_no_fasta_in_zip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/pangtreebuild-1.0.3/pangtreebuild/tests/tests_pangenome/fasta_providers/tests_FromFile_zip.py", line 100, in test_7_no_fasta_in_zip
+    self.assertEqual(expected_message, actual_message)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'No sequences in zipped fastas or incorrect zipped files.' != 'This FASTA file contains comments at the [812 chars]s.\n'
+Diff is 916 characters long. Set self.maxDiff to None to see it.
+----------------------------------------------------------------------
+Ran 114 tests in 1.016s
+FAILED (failures=3, errors=10)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,60 @@
+        spec_property_naming = kwargs.get('_spec_property_naming', False)
+        if spec_property_naming:
+            kwargs = change_keys_js_to_python(kwargs, self.__class__)
+>       return fn(self, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ApiClient.__init__() missing 1 required positional argument: 'is_admin'
+delphix/api/gateway/model_utils.py:1567: TypeError
+____________________ TestApiClientsApi.test_get_api_clients ____________________
+self = <test_api_clients_api.TestApiClientsApi testMethod=test_get_api_clients>
+    def setUp(self):
+>       self.api = ApiClientsApi()  # noqa: E501
+                   ^^^^^^^^^^^^^^^
+test/test_api_clients_api.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+delphix/api/gateway/api/api_clients_api.py:39: in __init__
+    api_client = ApiClient()
+                 ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[KeyError('_data_store') raised in repr()] ApiClient object at 0x7f11c6c93ce0>
+args = (), kwargs = {}
+    @wraps(fn)
+    def wrapped_init(self, *args, **kwargs):
+        spec_property_naming = kwargs.get('_spec_property_naming', False)
+        if spec_property_naming:
+            kwargs = change_keys_js_to_python(kwargs, self.__class__)
+>       return fn(self, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ApiClient.__init__() missing 1 required positional argument: 'is_admin'
+delphix/api/gateway/model_utils.py:1567: TypeError
+___________________ TestApiClientsApi.test_update_api_client ___________________
+self = <test_api_clients_api.TestApiClientsApi testMethod=test_update_api_client>
+    def setUp(self):
+>       self.api = ApiClientsApi()  # noqa: E501
+                   ^^^^^^^^^^^^^^^
+test/test_api_clients_api.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+delphix/api/gateway/api/api_clients_api.py:39: in __init__
+    api_client = ApiClient()
+                 ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[KeyError('_data_store') raised in repr()] ApiClient object at 0x7f11c6c0c640>
+args = (), kwargs = {}
+    @wraps(fn)
+    def wrapped_init(self, *args, **kwargs):
+        spec_property_naming = kwargs.get('_spec_property_naming', False)
+        if spec_property_naming:
+            kwargs = change_keys_js_to_python(kwargs, self.__class__)
+>       return fn(self, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ApiClient.__init__() missing 1 required positional argument: 'is_admin'
+delphix/api/gateway/model_utils.py:1567: TypeError
+=========================== short test summary info ============================
+FAILED test/test_api_clients_api.py::TestApiClientsApi::test_create_api_client
+FAILED test/test_api_clients_api.py::TestApiClientsApi::test_delete_api_client
+FAILED test/test_api_clients_api.py::TestApiClientsApi::test_get_api_client
+FAILED test/test_api_clients_api.py::TestApiClientsApi::test_get_api_clients
+FAILED test/test_api_clients_api.py::TestApiClientsApi::test_update_api_client
+5 failed, 95 passed in 0.40s
+===RUNNER===pytest
+===DONE===

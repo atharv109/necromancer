@@ -1,0 +1,17 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__________________ TestSemvercli.test_command_line_interface ___________________
+self = <tests.test_semvercli.TestSemvercli testMethod=test_command_line_interface>
+    def test_command_line_interface(self):
+        """Test the CLI."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_semvercli.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_semvercli.py::TestSemvercli::test_command_line_interface - ...
+1 failed, 1 passed in 0.04s
+===RUNNER===pytest
+===DONE===

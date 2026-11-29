@@ -1,0 +1,45 @@
+......................................                                   [100%]
+=============================== warnings summary ===============================
+xjpath/xjpath.py:33
+  /work/src/xjpath-0.2.0/xjpath/xjpath.py:33: SyntaxWarning: invalid escape sequence '\@'
+    '2.\@2' - will lookup key 2 and then key '@2'.
+xjpath/test_xjpath.py:83
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:83: SyntaxWarning: invalid escape sequence '\.'
+    value, exists = xjpath.path_lookup({'v.v': {'t': 31}}, 'v\.v.t')
+xjpath/test_xjpath.py:88
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:88: SyntaxWarning: invalid escape sequence '\.'
+    value, exists = xjpath.path_lookup({'v.v': {'t.t': 31}}, 'v\.v.t\.t')
+xjpath/test_xjpath.py:93
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:93: SyntaxWarning: invalid escape sequence '\.'
+    value, exists = xjpath.path_lookup({'v': {'t.t': 31}}, 'v.t\.t')
+xjpath/test_xjpath.py:99
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:99: SyntaxWarning: invalid escape sequence '\@'
+    value, exists = xjpath.path_lookup({'v': {'@id': 31}}, 'v.\@id')
+xjpath/test_xjpath.py:105
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:105: SyntaxWarning: invalid escape sequence '\@'
+    value, exists = xjpath.path_lookup({'v': {'\@id': 31}}, 'v.\\\\@id')
+xjpath/test_xjpath.py:117
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:117: SyntaxWarning: invalid escape sequence '\*'
+    value, exists = xjpath.path_lookup({'v': {'*id': 31}}, 'v.\*id')
+xjpath/test_xjpath.py:130
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:130: SyntaxWarning: invalid escape sequence '\*'
+    xjpath.validate_path('x.@first.\*.@last')
+xjpath/test_xjpath.py:181
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:181: SyntaxWarning: invalid escape sequence '\$'
+    xjpath.path_lookup({'a$': 'v'}, 'a\$', True))
+xjpath/test_xjpath.py:187
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:187: SyntaxWarning: invalid escape sequence '\#'
+    xjpath.path_lookup({'a#': 123}, 'a\#', True))
+xjpath/test_xjpath.py:193
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:193: SyntaxWarning: invalid escape sequence '\%'
+    xjpath.path_lookup({'a%': .1}, 'a\%', True))
+xjpath/test_xjpath.py:199
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:199: SyntaxWarning: invalid escape sequence '\{'
+    xjpath.path_lookup({'a{}': {"1": 1}}, 'a\{}', True))
+xjpath/test_xjpath.py:205
+  /work/src/xjpath-0.2.0/xjpath/test_xjpath.py:205: SyntaxWarning: invalid escape sequence '\['
+    xjpath.path_lookup({'a[]': [1]}, 'a\[]', True))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+38 passed, 13 warnings in 0.03s
+===RUNNER===pytest
+===DONE===

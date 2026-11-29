@@ -1,0 +1,57 @@
+...........EEE....E....                                                  [100%]
+==================================== ERRORS ====================================
+___________________ ERROR at setup of test_convert_type_enum ___________________
+file /work/src/graphene_objecttype_from_sqlalchemy_table-0.1.2/tests/unit/test_convert.py, line 35
+  def test_convert_type_enum(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/graphene_objecttype_from_sqlalchemy_table-0.1.2/tests/unit/test_convert.py:35
+___________ ERROR at setup of test_get_custom_resolver[String-None] ____________
+file /work/src/graphene_objecttype_from_sqlalchemy_table-0.1.2/tests/unit/test_convert.py, line 47
+  @pytest.mark.parametrize(
+      'field_type, result',
+      [
+          (String, None),
+          (Enum("test", [("one", 1), ("two", 2)]), mock_function),
+      ]
+  )
+  def test_get_custom_resolver(mocker, field_type, result):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/graphene_objecttype_from_sqlalchemy_table-0.1.2/tests/unit/test_convert.py:47
+__________ ERROR at setup of test_get_custom_resolver[test-<lambda>] ___________
+file /work/src/graphene_objecttype_from_sqlalchemy_table-0.1.2/tests/unit/test_convert.py, line 47
+  @pytest.mark.parametrize(
+      'field_type, result',
+      [
+          (String, None),
+          (Enum("test", [("one", 1), ("two", 2)]), mock_function),
+      ]
+  )
+  def test_get_custom_resolver(mocker, field_type, result):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/graphene_objecttype_from_sqlalchemy_table-0.1.2/tests/unit/test_convert.py:47
+____________________ ERROR at setup of test_generate_fields ____________________
+file /work/src/graphene_objecttype_from_sqlalchemy_table-0.1.2/tests/unit/test_type.py, line 9
+  def test_generate_fields(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/graphene_objecttype_from_sqlalchemy_table-0.1.2/tests/unit/test_type.py:9
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/unit/test_convert.py::test_convert_type_enum
+ERROR tests/unit/test_convert.py::test_get_custom_resolver[String-None]
+ERROR tests/unit/test_convert.py::test_get_custom_resolver[test-<lambda>]
+ERROR tests/unit/test_type.py::test_generate_fields
+19 passed, 1 warning, 4 errors in 0.26s
+===RUNNER===pytest
+===DONE===

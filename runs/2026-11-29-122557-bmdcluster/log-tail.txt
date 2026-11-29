@@ -1,0 +1,15 @@
+.....................                   [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_blockdiagonalBMD.py: 6 warnings
+tests/test_bmdcluster.py: 6 warnings
+tests/test_bootstrapInitializer.py: 3 warnings
+  /work/src/bmdcluster-0.3.1/bmdcluster/optimizers/blockdiagonalBMD.py:160: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    r.shape = (A.shape[1],1)              # Reshape for broadcasting.
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+21 passed, 16 warnings, 33 subtests passed in 0.32s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                raise TypeError("the 'package' argument is required to perform a "
+                                f"relative import for {name!r}")
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ModuleNotFoundError: No module named 'extra_type_package'
+/usr/local/lib/python3.13/importlib/__init__.py:88: ModuleNotFoundError
+During handling of the above exception, another exception occurred:
+clean_typesystem = None
+    def test_lazy_type_loading(clean_typesystem):
+        """Make sure type information is loaded lazily."""
+        @param("param1", "new_type")
+        def inner_function(param1):  # pylint: disable=C0111
+            assert isinstance(param1, int)
+        with pytest.raises(ArgumentError):
+            inner_function('1')
+        path = os.path.join(os.path.dirname(__file__), 'extra_type_package')
+>       typeinfo.type_system.load_external_types(path)
+test/test_injection.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <typedargs.typeinfo.TypeSystem object at 0x7436e0738270>
+path = '/work/src/typedargs-1.1.3/test/extra_type_package'
+    def load_external_types(self, path):
+        """
+        Given a path to a python package or module, load that module, search for all defined variables
+        inside of it that do not start with _ or __ and inject them into the type system.  If any of the
+        types cannot be injected, silently ignore them unless verbose is True.  If path points to a module
+        it should not contain the trailing .py since this is added automatically by the python import system
+        """
+        folder, filename = os.path.split(path)
+        try:
+            mod = importlib.import_module(filename, folder)
+        except ImportError as exc:
+>           raise ArgumentError("could not import module in order to load external types", module_path=path, parent_directory=folder, module_name=filename, error=str(exc))
+E           typedargs.exceptions.ArgumentError: ArgumentError: could not import module in order to load external types
+E           Additional Information:
+E           module_path: /work/src/typedargs-1.1.3/test/extra_type_package
+E           parent_directory: /work/src/typedargs-1.1.3/test
+E           module_name: extra_type_package
+E           error: No module named 'extra_type_package'
+typedargs/typeinfo.py:491: ArgumentError
+=========================== short test summary info ============================
+FAILED test/test_external_sources.py::test_external_callable - typedargs.exce...
+FAILED test/test_injection.py::test_type_injection - ModuleNotFoundError: No ...
+FAILED test/test_injection.py::test_external_module_injection - typedargs.exc...
+FAILED test/test_injection.py::test_external_package_injection - typedargs.ex...
+FAILED test/test_injection.py::test_lazy_type_loading - typedargs.exceptions....
+5 failed, 51 passed in 0.16s
+===RUNNER===pytest
+===DONE===

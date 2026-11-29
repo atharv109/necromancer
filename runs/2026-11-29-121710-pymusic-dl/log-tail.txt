@@ -1,0 +1,60 @@
+            )
+        except (ProtocolError, OSError) as err:
+            raise ConnectionError(err, request=request)
+        except MaxRetryError as e:
+            if isinstance(e.reason, ConnectTimeoutError):
+                # TODO: Remove this in 3.0.0: see #2811
+                if not isinstance(e.reason, NewConnectionError):
+                    raise ConnectTimeout(e, request=request)
+            if isinstance(e.reason, ResponseError):
+                raise RetryError(e, request=request)
+            if isinstance(e.reason, _ProxyError):
+                raise ProxyError(e, request=request)
+            if isinstance(e.reason, _SSLError):
+                # This branch is for urllib3 v1.22 and later.
+                raise SSLError(e, request=request)
+>           raise ConnectionError(e, request=request)
+E           requests.exceptions.ConnectionError: HTTPConnectionPool(host='musicapi.qianqian.com', port=80): Max retries exceeded with url: /v1/restserver/ting?query=%E8%AE%B8%E5%B7%8D&method=baidu.ting.search.common&format=json&page_no=1&page_size=5 (Caused by NameResolutionError("HTTPConnection(host='musicapi.qianqian.com', port=80): Failed to resolve 'musicapi.qianqian.com' ([Errno -2] Name or service not known)"))
+/tmp/.local/lib/python3.13/site-packages/requests/adapters.py:729: ConnectionError
+_________________________________ test_netease _________________________________
+    def test_netease():
+>       songs_list = netease.search("谢春花")
+                     ^^^^^^^^^^^^^^^^^^^^^
+tests/test_addon_netease.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+music_dl/addons/netease.py:124: in netease_search
+    NeteaseApi.request(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'music_dl.addons.netease.NeteaseApi'>
+url = 'http://music.163.com/api/linux/forward', method = 'POST'
+data = {'eparams': '17A079AEEC65C2F0ED808E0127508379724A9B3B2DF476B7659C2A01B91D28A94ACA2781E12D493F813B3A51892C6AE15DCB64389...FC77CBBF948E59DED05F6559C9666EFD78F694D4E0066B887F3EADB44A4B66DCAD7868142F73BB1C4D9E08B2FCA4FCAA747DDCBDE3679BA04DD66'}
+    @classmethod
+    def request(cls, url, method="POST", data=None):
+        if method == "GET":
+            resp = cls.session.get(url, params=data, timeout=7)
+        else:
+            resp = cls.session.post(url, data=data, timeout=7)
+        if resp.status_code != requests.codes.ok:
+>           raise RequestError(resp.text)
+E           music_dl.exceptions.RequestError: <html>
+E           <head><title>502 Bad Gateway</title></head>
+E           <body>
+E           <center><h1>502 Bad Gateway</h1></center>
+E           <hr><center>nginx</center>
+E           </body>
+E           </html>
+music_dl/api.py:30: RequestError
+=============================== warnings summary ===============================
+music_dl/song.py:148
+  /work/src/pymusic-dl-3.0.1/music_dl/song.py:148: SyntaxWarning: invalid escape sequence '\s'
+    keywords = re.split(";|,|\s|\*", config.get("keyword"))
+music_dl/addons/xiami.py:77
+  /work/src/pymusic-dl-3.0.1/music_dl/addons/xiami.py:77: SyntaxWarning: invalid escape sequence '\d'
+    song.rate = re.findall("https?://s(\d+)", song.song_url)[0]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_addon_baidu.py::test_baidu - requests.exceptions.Connection...
+FAILED tests/test_addon_netease.py::test_netease - music_dl.exceptions.RequestError: <html>
+2 failed, 10 passed, 2 warnings in 5.22s
+===RUNNER===pytest
+===DONE===

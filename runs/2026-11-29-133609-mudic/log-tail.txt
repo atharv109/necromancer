@@ -1,0 +1,48 @@
+F..............................                                          [100%]
+=================================== FAILURES ===================================
+____________________ TestExampleCases.test_run_quick_start _____________________
+self = <Examples.test_check_examples.TestExampleCases testMethod=test_run_quick_start>
+    def test_run_quick_start(self):
+        try:
+>           from . import quick_start
+Examples/test_check_examples.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Examples/quick_start.py:17: in <module>
+    images = dic.IO.image_stack_from_folder(path, file_type='.tif')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+muDIC/IO/image_stack.py:221: in image_stack_from_folder
+    file_names_all = find_file_names(path_to_folder, file_type)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+path = './example_data/', type = '.tif'
+    def find_file_names(path, type=".png"):
+        """
+        Finds all files with the given extension in the folder path.
+         Parameters
+         ----------
+         path : str
+             The path to the folder containing the files of interest
+         type : str
+             The file postfix such as ".png", ".bmp" etc.
+         Returns
+         -------
+        List of filenames
+         """
+>       return natsorted([os.path.join(path, file) for file in os.listdir(path) if file.endswith(type)])
+                                                               ^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: './example_data/'
+muDIC/IO/image_stack.py:185: FileNotFoundError
+During handling of the above exception, another exception occurred:
+self = <Examples.test_check_examples.TestExampleCases testMethod=test_run_quick_start>
+    def test_run_quick_start(self):
+        try:
+            from . import quick_start
+        except Exception as e:
+>           self.fail(e)
+E           AssertionError: [Errno 2] No such file or directory: './example_data/'
+Examples/test_check_examples.py:12: AssertionError
+=========================== short test summary info ============================
+FAILED Examples/test_check_examples.py::TestExampleCases::test_run_quick_start
+1 failed, 30 passed in 83.61s (0:01:23)
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,21 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/regexy-0.17/tests/tests.py:82: SyntaxWarning: invalid escape sequence '\w'
+  match('(\w+)', '123abc123').groups(), ('123abc123',))
+/work/src/regexy-0.17/tests/tests.py:109: SyntaxWarning: invalid escape sequence '\d'
+  search('(\d*)', '123abc456').groups(), ('123',))
+/work/src/regexy-0.17/tests/tests.py:111: SyntaxWarning: invalid escape sequence '\d'
+  search('(\d*)$', '123abc456').groups(), ('456',))
+/work/src/regexy-0.17/tests/tests.py:113: SyntaxWarning: invalid escape sequence '\d'
+  search('(\d+)', 'abc123def').groups(), ('123',))
+/work/src/regexy-0.17/tests/tests.py:163: SyntaxWarning: invalid escape sequence '\w'
+  self.assertEqual(to_atoms(r'\w'), '\w')
+/work/src/regexy-0.17/tests/tests.py:164: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(to_atoms(r'\d'), '\d')
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 0.023s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

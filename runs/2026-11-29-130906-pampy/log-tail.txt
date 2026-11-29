@@ -1,0 +1,60 @@
+            if is_newtype(value):
+                real_value = value
+                value = get_real_type(value)
+            if not inspect.isclass(value):
+                return False, []
+            type_ = pattern.__args__[0]
+            if type_ == Any:
+                return True, [real_value or value]
+            if is_newtype(type_):   # NewType case
+                type_ = get_real_type(type_)
+>           if issubclass(value, type_):
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: issubclass() arg 2 must be a class, a tuple of classes, or a union
+pampy/pampy.py:207: TypeError
+_______________________ PampyTypingTests.test_match_type _______________________
+self = <tests.test_typing.PampyTypingTests testMethod=test_match_type>
+    def test_match_type(self):
+        self.assertEqual(match_value(Type[int], int), (True, [int]))
+        self.assertEqual(match_value(Type[int], 1), (False, []))
+        self.assertEqual(match_value(Type[E], "cat"), (False, []))
+        self.assertEqual(match_value(Type[A], "cat"), (False, []))
+>       self.assertEqual(match_value(Type[lol], int), (True, [int]))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_typing.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pampy/pampy.py:63: in match_value
+    return match_typing_stuff(pattern, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pampy/pampy.py:187: in match_typing_stuff
+    return match_generic(pattern, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pattern = typing.Type[tests.test_typing.lol], value = <class 'int'>
+    def match_generic(pattern: Generic[T], value) -> Tuple[bool, List]:
+        if get_extra(pattern) == type:       # Type[int] for example
+            real_value = None
+            if is_newtype(value):
+                real_value = value
+                value = get_real_type(value)
+            if not inspect.isclass(value):
+                return False, []
+            type_ = pattern.__args__[0]
+            if type_ == Any:
+                return True, [real_value or value]
+            if is_newtype(type_):   # NewType case
+                type_ = get_real_type(type_)
+>           if issubclass(value, type_):
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: issubclass() arg 2 must be a class, a tuple of classes, or a union
+pampy/pampy.py:207: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_elaborate.py::PampyElaborateTests::test_typing_example - pa...
+FAILED tests/test_typing.py::PampyTypingTests::test_match_iterable - pampy.pa...
+FAILED tests/test_typing.py::PampyTypingTests::test_match_mapping - pampy.pam...
+FAILED tests/test_typing.py::PampyTypingTests::test_match_newtype - pampy.pam...
+FAILED tests/test_typing.py::PampyTypingTests::test_match_tuple - TypeError: ...
+FAILED tests/test_typing.py::PampyTypingTests::test_match_type - TypeError: i...
+6 failed, 53 passed in 0.11s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,15 @@
+...........................................                              [100%]
+=============================== warnings summary ===============================
+pelican_micropub/notedown.py:4
+  /work/src/pelican-micropub-0.1.0/pelican_micropub/notedown.py:4: SyntaxWarning: invalid escape sequence '\s'
+    mention_re = re.compile("(^|\s)([＠@]{1}([^\s#<>[\]|{}]+))", re.UNICODE)
+pelican_micropub/notedown.py:8
+  /work/src/pelican-micropub-0.1.0/pelican_micropub/notedown.py:8: SyntaxWarning: invalid escape sequence '\s'
+    hashtag_re = re.compile("(^|\s)([＃#]{1}(\w+))", re.UNICODE)
+pelican_micropub/notedown.py:12
+  /work/src/pelican-micropub-0.1.0/pelican_micropub/notedown.py:12: SyntaxWarning: invalid escape sequence '\('
+    link_re = re.compile("(http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+)", re.UNICODE)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+43 passed, 3 warnings in 0.18s
+===RUNNER===pytest
+===DONE===

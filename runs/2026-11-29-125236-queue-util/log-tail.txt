@@ -1,0 +1,48 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/unit/test_consumer.py _________________
+ImportError while importing test module '/work/src/queue_util-3.2.2/tests/unit/test_consumer.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tmp/.local/lib/python3.13/site-packages/vine/five.py:361: in <module>
+    from inspect import formatargspec, getfullargspec
+E   ImportError: cannot import name 'formatargspec' from 'inspect' (/usr/local/lib/python3.13/inspect.py). Did you mean: 'formatargvalues'?
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_consumer.py:7: in <module>
+    from queue_util.consumer import Consumer
+queue_util/__init__.py:3: in <module>
+    from . import serializers  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+queue_util/serializers.py:10: in <module>
+    from kombu.serialization import register
+/tmp/.local/lib/python3.13/site-packages/kombu/serialization.py:18: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/kombu/exceptions.py:6: in <module>
+    from amqp import ChannelError, ConnectionError, ResourceError
+/tmp/.local/lib/python3.13/site-packages/amqp/__init__.py:31: in <module>
+    from .basic_message import Message  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/amqp/basic_message.py:5: in <module>
+    from .serialization import GenericContent
+/tmp/.local/lib/python3.13/site-packages/amqp/serialization.py:15: in <module>
+    from .exceptions import FrameSyntaxError
+/tmp/.local/lib/python3.13/site-packages/amqp/exceptions.py:5: in <module>
+    from .five import python_2_unicode_compatible
+/tmp/.local/lib/python3.13/site-packages/amqp/five.py:7: in <module>
+    import vine.five
+/tmp/.local/lib/python3.13/site-packages/vine/__init__.py:8: in <module>
+    from .abstract import Thenable
+/tmp/.local/lib/python3.13/site-packages/vine/abstract.py:6: in <module>
+    from .five import with_metaclass, Callable
+/tmp/.local/lib/python3.13/site-packages/vine/five.py:364: in <module>
+    from inspect import formatargspec, getargspec as _getargspec  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ImportError: cannot import name 'formatargspec' from 'inspect' (/usr/local/lib/python3.13/inspect.py). Did you mean: 'formatargvalues'?
+=========================== short test summary info ============================
+ERROR tests/unit/test_consumer.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.21s
+===RUNNER===pytest
+===DONE===

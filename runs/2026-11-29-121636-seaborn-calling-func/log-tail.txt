@@ -1,0 +1,60 @@
+                             ['function_history', 'test_function_history', 'run', '__call__', '_wrapped_run',
+                              '_wrapped_run', '_wrapped_run', 'run', '__call__', 'run', 'run', 'runTests',
+                              '__init__', '<module>', 'run', '<module>'])
+E       AssertionError: Lists differ: ['fun[37 chars]y', '_callTestMethod', 'run', '__call__', 'run[414 chars]ain'] != ['fun[37 chars]y', 'run', '__call__', '_wrapped_run', '_wrapp[107 chars]le>']
+E       
+E       First differing element 2:
+E       '_callTestMethod'
+E       'run'
+E       
+E       First list contains 17 additional elements.
+E       First extra element 16:
+E       '_hookexec'
+E       
+E       Diff is 761 characters long. Set self.maxDiff to None to see it.
+test/test_calling_function.py:36: AssertionError
+__________________________ test_cf.test_function_info __________________________
+self = <test_calling_function.test_cf testMethod=test_function_info>
+    def test_function_info(self):
+>       self.assertListEqual(list(function_info().keys()),
+                             ['line_number', 'class_name', 'basename', 'globals', 'file',
+                              'path', 'locals', 'arguments', 'kwargs', 'frame', 'function_name'])
+E       AssertionError: Lists differ: ['class_name', 'function_name', 'file', 'pa[79 chars]ame'] != ['line_number', 'class_name', 'basename', '[79 chars]ame']
+E       
+E       First differing element 0:
+E       'class_name'
+E       'line_number'
+E       
+E       + ['line_number',
+E       - ['class_name',
+E       ? ^
+E       
+E       +  'class_name',
+E       ? ^
+E       
+E       -  'function_name',
+E       +  'basename',
+E       +  'globals',
+E          'file',
+E          'path',
+E       -  'basename',
+E       -  'line_number',
+E       -  'globals',
+E          'locals',
+E          'arguments',
+E          'kwargs',
+E       -  'frame']
+E       ?         ^
+E       
+E       +  'frame',
+E       ?         ^
+E       
+E       +  'function_name']
+test/test_calling_function.py:31: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_calling_function.py::test_cf::test_function_doc - AssertionE...
+FAILED test/test_calling_function.py::test_cf::test_function_history - Assert...
+FAILED test/test_calling_function.py::test_cf::test_function_info - Assertion...
+3 failed, 8 passed in 0.03s
+===RUNNER===pytest
+===DONE===

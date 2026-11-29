@@ -1,0 +1,9 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+pyshellrunner/__init__.py:52
+  /work/src/pyshellrunner-sorinaso-0.6.0/pyshellrunner/__init__.py:52: SyntaxWarning: invalid escape sequence '\_'
+    print('\__ \033[92m' + cmd + '\033[0m' + f" (cwd: {params['cwd']})\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 1 warning in 1.09s
+===RUNNER===pytest
+===DONE===

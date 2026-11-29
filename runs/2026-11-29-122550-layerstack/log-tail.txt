@@ -1,0 +1,9 @@
+...............                                                          [100%]
+=============================== warnings summary ===============================
+layerstack/tests/test_layer.py::test_model_dependent_args_kwargs
+  /work/src/layerstack-0.4.0/layerstack/tests/layer_library/test_model_dependent_args_kwargs/layer.py:89: SyntaxWarning: invalid escape sequence '\*'
+    LayerBase), \*args and \*\*kwargs should be replaced by the actual
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 1 warning in 0.59s
+===RUNNER===pytest
+===DONE===

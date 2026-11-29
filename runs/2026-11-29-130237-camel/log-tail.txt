@@ -1,0 +1,60 @@
+_________ test_python_roundtrip[(5+12j)-!!python/complex 5+12j\n...\n] _________
+value = (5+12j), expected_serialization = '!!python/complex 5+12j\n...\n'
+    @pytest.mark.parametrize(('value', 'expected_serialization'), [
+        ((4, 3, 2), "!!python/tuple\n- 4\n- 3\n- 2\n"),
+        (5 + 12j, "!!python/complex 5+12j\n...\n"),
+        (2j, "!!python/complex 2j\n...\n"),
+        (frozenset((4, 3, 2)), "!!python/frozenset\n- 2\n- 3\n- 4\n"),
+    ])
+    def test_python_roundtrip(value, expected_serialization):
+        camel = Camel([PYTHON_TYPES])
+        dumped = camel.dump(value)
+>       assert dumped == expected_serialization
+E       AssertionError: assert '!!python/complex 5+12j\n' == '!!python/com... 5+12j\n...\n'
+E         
+E           !!python/complex 5+12j
+E         - ...
+camel/tests/test_general.py:71: AssertionError
+_____________ test_python_roundtrip[2j-!!python/complex 2j\n...\n] _____________
+value = 2j, expected_serialization = '!!python/complex 2j\n...\n'
+    @pytest.mark.parametrize(('value', 'expected_serialization'), [
+        ((4, 3, 2), "!!python/tuple\n- 4\n- 3\n- 2\n"),
+        (5 + 12j, "!!python/complex 5+12j\n...\n"),
+        (2j, "!!python/complex 2j\n...\n"),
+        (frozenset((4, 3, 2)), "!!python/frozenset\n- 2\n- 3\n- 4\n"),
+    ])
+    def test_python_roundtrip(value, expected_serialization):
+        camel = Camel([PYTHON_TYPES])
+        dumped = camel.dump(value)
+>       assert dumped == expected_serialization
+E       AssertionError: assert '!!python/complex 2j\n' == '!!python/complex 2j\n...\n'
+E         
+E           !!python/complex 2j
+E         - ...
+camel/tests/test_general.py:71: AssertionError
+_________________________________ test_dieroll _________________________________
+    def test_dieroll():
+        value = DieRoll(3, 6)
+        camel = Camel([reg])
+        dumped = camel.dump(value)
+>       assert dumped == '!roll 3d6\n...\n'
+E       AssertionError: assert '!roll 3d6\n' == '!roll 3d6\n...\n'
+E         
+E           !roll 3d6
+E         - ...
+camel/tests/test_general.py:108: AssertionError
+=========================== short test summary info ============================
+FAILED camel/tests/test_general.py::test_basic_roundtrip[None-null\n...\n] - ...
+FAILED camel/tests/test_general.py::test_basic_roundtrip[\u24e4\u24dd\u24d8\u24d2\u24de\u24d3\u24d4-\u24e4\u24dd\u24d8\u24d2\u24de\u24d3\u24d4\n...\n]
+FAILED camel/tests/test_general.py::test_basic_roundtrip[True-true\n...\n] - ...
+FAILED camel/tests/test_general.py::test_basic_roundtrip[133-133\n...\n] - As...
+FAILED camel/tests/test_general.py::test_basic_roundtrip[10889035741470030830827987437816582766592-10889035741470030830827987437816582766592\n...\n]
+FAILED camel/tests/test_general.py::test_basic_roundtrip[3.52-3.52\n...\n] - ...
+FAILED camel/tests/test_general.py::test_basic_roundtrip[value10-2015-10-21\n...\n]
+FAILED camel/tests/test_general.py::test_basic_roundtrip[value11-2015-10-21 04:29:00\n...\n]
+FAILED camel/tests/test_general.py::test_python_roundtrip[(5+12j)-!!python/complex 5+12j\n...\n]
+FAILED camel/tests/test_general.py::test_python_roundtrip[2j-!!python/complex 2j\n...\n]
+FAILED camel/tests/test_general.py::test_dieroll - AssertionError: assert '!r...
+11 failed, 13 passed in 0.09s
+===RUNNER===pytest
+===DONE===

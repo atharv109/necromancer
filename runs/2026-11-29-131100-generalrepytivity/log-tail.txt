@@ -1,0 +1,60 @@
+............F.....F....                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_index_contraction1 ____________________________
+    def test_index_contraction1():
+        _type = (2, 2)
+        indices = gr.get_all_multiindices(2, 4)
+        dict_of_values = {(a, b): sum(a)/(sum(b) + 1) for a in indices for b in indices}
+        basis = [t, x, y, z]
+        tensor = gr.Tensor(basis, _type, dict_of_values)
+        new_tensor = gr.contract_indices(tensor, 1, 0)
+        other_indices = gr.get_all_multiindices(1, 4)
+        other_dict_of_values = {(a, b): sum([(sum(a) + r)/(sum(b) + r + 1) for r in range(4)]) for a in other_indices for b in other_indices}
+        other_tensor = gr.Tensor(basis, (1,1), other_dict_of_values)
+>       assert other_tensor == new_tensor
+E       assert (1.9166666666...5)z \otimes z* == (1.9166666666...9)z \otimes z*
+E         
+E         Use -v to get more diff
+tests/test_generalrepytivity.py:162: AssertionError
+_______________________ test_christoffel_symbols1_godel ________________________
+    def test_christoffel_symbols1_godel():
+        x0, x1, x2, x3 = sympy.symbols('x_0 x_1 x_2 x_3')
+        basis = [x0, x1, x2, x3]
+        e = sympy.exp(1)
+        matrix = sympy.Matrix([[1, 0, e ** x1, 0],
+                               [0, -1, 0, 0],
+                               [e ** x1, 0, (e**(2*x1)) / 2, 0],
+                               [0, 0, 0, -1]])
+        metric = gr.get_tensor_from_matrix(matrix, basis)
+        christoffel_symbols_1 = gr.get_chrisoffel_symbols_from_metric(metric)
+        christoffel_symbols_2 = {
+            ((0, ), (0, 1)): 1,
+            ((0, ), (1, 2)): (e ** x1) / 2,
+            ((1, ), (0, 2)): (e ** x1) / 2,
+            ((1, ), (2, 2)): (e ** (2*x1))/2,
+            ((2, ), (0, 1)): -e ** (-x1),
+        }
+        christoffel_symbols_2 = gr._dict_completer(christoffel_symbols_2, 1, 2, 4)
+>       assert christoffel_symbols_1.get_all_values() == christoffel_symbols_2
+E       AssertionError: assert {((0,), (0, 0..., 3)): 0, ...} == {((0,), (0, 1...2*x_1)/2, ...}
+E         
+E         Omitting 55 identical items, use -vv to show
+E         Differing items:
+E         {((1,), (2, 0)): 0.5*exp(x_1)} != {((1,), (2, 0)): exp(x_1)/2}
+E         {((1,), (2, 2)): 0.5*exp(2*x_1)} != {((1,), (2, 2)): exp(2*x_1)/2}
+E         {((0,), (0, 1)): 1.00000000000000} != {((0,), (0, 1)): 1}
+E         {((0,), (1, 2)): 0.5*exp(x_1)} != {((0,), (1, 2)): exp(x_1)/2}...
+E         
+E         ...Full output truncated, use '-vv' to show
+tests/test_generalrepytivity.py:263: AssertionError
+=============================== warnings summary ===============================
+generalrepytivity/__init__.py:1042
+  /work/src/generalrepytivity-0.1.0/generalrepytivity/__init__.py:1042: SyntaxWarning: invalid escape sequence '\G'
+    complete_list_of_lines += _get_list_of_lines(self.christoffel_symbols, '\Gamma')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_generalrepytivity.py::test_index_contraction1 - assert (1.9...
+FAILED tests/test_generalrepytivity.py::test_christoffel_symbols1_godel - Ass...
+2 failed, 21 passed, 1 warning in 8.71s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,6 @@
+Error while loading plugin "pytest11".
+/tmp/.local/lib/python3.13/site-packages/pytest_flake8dir/__init__.py:8: in <module>
+    from _pytest.tmpdir import TempdirFactory
+E   ImportError: cannot import name 'TempdirFactory' from '_pytest.tmpdir' (/usr/local/lib/python3.13/site-packages/_pytest/tmpdir.py)
+===RUNNER===pytest
+===DONE===

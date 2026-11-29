@@ -1,0 +1,18 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+boundio/sockets/process.py:3
+  /work/src/boundio-0.0.2/boundio/sockets/process.py:3: DeprecationWarning: websockets.client.connect is deprecated
+    from websockets.client import connect
+../../../tmp/.local/lib/python3.13/site-packages/websockets/legacy/__init__.py:6
+  /tmp/.local/lib/python3.13/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+boundio/sockets/tasks.py:8
+  /work/src/boundio-0.0.2/boundio/sockets/tasks.py:8: DeprecationWarning: websockets.client.connect is deprecated
+    from websockets.client import connect, WebSocketClientProtocol
+boundio/sockets/tasks.py:8
+  /work/src/boundio-0.0.2/boundio/sockets/tasks.py:8: DeprecationWarning: websockets.client.WebSocketClientProtocol is deprecated
+    from websockets.client import connect, WebSocketClientProtocol
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 4 warnings in 0.10s
+===RUNNER===pytest
+===DONE===

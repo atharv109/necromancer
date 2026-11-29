@@ -1,0 +1,24 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_linearization.py _________________
+ImportError while importing test module '/work/src/modypy-3.0.0/tests/test_linearization.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_linearization.py:9: in <module>
+    from modypy.linearization import (
+modypy/linearization.py:7: in <module>
+    from scipy.misc import central_diff_weights
+E   ImportError: cannot import name 'central_diff_weights' from 'scipy.misc' (/tmp/.local/lib/python3.13/site-packages/scipy/misc/__init__.py)
+=============================== warnings summary ===============================
+modypy/linearization.py:7
+  /work/src/modypy-3.0.0/modypy/linearization.py:7: DeprecationWarning: scipy.misc is deprecated and will be removed in 2.0.0
+    from scipy.misc import central_diff_weights
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_linearization.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 1.40s
+===RUNNER===pytest
+===DONE===

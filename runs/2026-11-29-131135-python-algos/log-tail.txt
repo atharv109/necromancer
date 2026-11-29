@@ -1,0 +1,9 @@
+.........................                                                [100%]
+=============================== warnings summary ===============================
+tests/graph/test_directed_graph_trail.py:34
+  /work/src/python-algos-0.16/tests/graph/test_directed_graph_trail.py:34: PytestCollectionWarning: cannot collect test class 'TestAdvisor' because it has a __init__ constructor (from: tests/graph/test_directed_graph_trail.py)
+    class TestAdvisor(Advisor):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 1 warning in 0.04s
+===RUNNER===pytest
+===DONE===

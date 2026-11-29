@@ -1,0 +1,175 @@
+--- a/test/simple_test.py
++++ b/test/simple_test.py
+@@ -2,7 +2,7 @@
+ from __future__ import absolute_import, division, print_function, \
+     unicode_literals
+ 
+-from collections import Sequence
++from collections.abc import Sequence
+ from datetime import date, datetime
+ from typing import Sized
+ 
+@@ -167,7 +167,7 @@
+         sometimes it's unavoidable.
+         """
+         self.assertFilterPasses(
+-            u'\xccK\xdf\xb1\x8bM\xc7\x01\xf0B\xac":\xeb>\x85',
++            '\xccK\xdf\xb1\x8bM\xc7\x01\xf0B\xac":\xeb>\x85',
+ 
+             bytearray([
+                 195, 140, 75, 195, 159, 194, 177, 194, 139, 77, 195, 135,
+@@ -182,7 +182,7 @@
+         """
+         self.assertFilterPasses(
+             self._filter(
+-                u'\xccK\xdf\xb1\x8bM\xc7\x01\xf0B\xac":\xeb>\x85',
++                '\xccK\xdf\xb1\x8bM\xc7\x01\xf0B\xac":\xeb>\x85',
+                 encoding='latin-1',
+             ),
+ 
+@@ -282,7 +282,7 @@
+         The incoming value is a unicode that cannot be encoded using
+         the specified encoding.
+         """
+-        value = '\u043b\u0435\u0431\u044b\u0440'
++        value = '\\u043b\\u0435\\u0431\\u044b\\u0440'
+ 
+         # The default encoding (utf-8) can handle this just fine.
+         self.assertFilterPasses(
+@@ -749,7 +749,7 @@
+         whether you pass in a unicode or a byte string.
+         """
+         # "Hello world" in Chinese:
+-        decoded_value   = '\u4f60\u597d\u4e16\u754c'
++        decoded_value   = '\\u4f60\\u597d\\u4e16\\u754c'
+         encoded_value   = decoded_value.encode('utf-8')
+ 
+ 
+@@ -850,7 +850,7 @@
+         whether you pass in a unicode or a byte string.
+         """
+         # "Hello world" in Chinese:
+-        decoded_value   = '\u4f60\u597d\u4e16\u754c'
++        decoded_value   = '\\u4f60\\u597d\\u4e16\\u754c'
+         encoded_value   = decoded_value.encode('utf-8')
+ 
+         # The string version of the string contains 4 code points.
+--- a/test/string_test.py
++++ b/test/string_test.py
+@@ -260,7 +260,7 @@
+             #   U+0065 LATIN SMALL LETTER E
+             # + U+0301 COMBINING ACUTE ACCENT
+             # (2 code points)
+-            'Ame\u0301lie',
++            'Ame\\u0301lie',
+ 
+             # Result is the same string, encoded using UTF-8.
+             b'Ame\xcc\x81lie',
+@@ -277,7 +277,7 @@
+         self.assertFilterPasses(
+             self._filter(
+                 # Same decomposed sequence from previous test...
+-                'Ame\u0301lie',
++                'Ame\\u0301lie',
+ 
+                 # ... but this time we tell the Filter to normalize the
+                 # value before encoding it.
+@@ -297,7 +297,7 @@
+         self.assertFilterPasses(
+             # \u0000-\u001f are ASCII control characters.
+             # \uffff is a Unicode control character.
+-            '\u0010Hell\u0000o,\u001f wor\uffffld!',
++            '\\u0010Hell\\u0000o,\\u001f wor\\uffffld!',
+ 
+             b'\x10Hell\x00o,\x1f wor\xef\xbf\xbfld!',
+         )
+@@ -309,7 +309,7 @@
+         """
+         self.assertFilterPasses(
+             self._filter(
+-                '\u0010Hell\u0000o,\u001f wor\uffffld!',
++                '\\u0010Hell\\u0000o,\\u001f wor\\uffffld!',
+                 normalize = True,
+             ),
+             b'Hello, world!',
+@@ -362,7 +362,7 @@
+         # Note that case-folded does not necessarily mean ASCII-
+         # compatible!
+         # noinspection SpellCheckingInspection
+-        self.assertFilterPasses('İstanbul', 'i\u0307stanbul')
++        self.assertFilterPasses('İstanbul', 'i\\u0307stanbul')
+ 
+     def test_pass_unfoldable(self):
+         """
+@@ -374,7 +374,7 @@
+         References:
+           - https://labs.spotify.com/2013/06/18/creative-usernames/
+         """
+-        self.assertFilterPasses(u'\u1d2e\u1d35\u1d33\u1d2e\u1d35\u1d3f\u1d30')
++        self.assertFilterPasses('\u1d2e\u1d35\u1d33\u1d2e\u1d35\u1d3f\u1d30')
+ 
+     def test_fail_bytes(self):
+         """
+@@ -895,7 +895,7 @@
+         account.
+         """
+         # Roughly, "Hi there!" in Japanese.
+-        word = '\u304a\u306f\u3088\u3046'
++        word = '\\u304a\\u306f\\u3088\\u3046'
+ 
+         self.assertFilterPasses(
+             self._filter(word, pattern=r'\w+'),
+@@ -925,7 +925,7 @@
+         ``regex`` library.
+         """
+         # Roughly, "Hi there!" in Burmese.
+-        word = '\u101f\u102d\u102f\u1004\u103a\u1038'
++        word = '\\u101f\\u102d\\u102f\\u1004\\u103a\\u1038'
+ 
+         # Note that :py:func:`regex.compile` automatically adds the
+         # ``UNICODE`` flag for you when the pattern is a unicode.
+@@ -1066,7 +1066,7 @@
+         ``regex`` library.
+         """
+         # Roughly, "Hi there!" in Burmese.
+-        word = '\u101f\u102d\u102f\u1004\u103a\u1038!'
++        word = '\\u101f\\u102d\\u102f\\u1004\\u103a\\u1038!'
+ 
+         # Note that :py:func:`regex.compile` automatically adds the
+         # ``UNICODE`` flag for you when the pattern is a unicode.
+@@ -1185,7 +1185,7 @@
+         """
+         # U+2003 is an em space.
+         self.assertFilterPasses(
+-            '\u2003Hello, world!\u2003',
++            '\\u2003Hello, world!\\u2003',
+             'Hello, world!',
+         )
+ 
+@@ -1482,7 +1482,7 @@
+         #   U+0065 LATIN SMALL LETTER E
+         # + U+0301 COMBINING ACUTE ACCENT
+         # (2 code points)
+-        decomposed  = 'Ame\u0301lie'
++        decomposed  = 'Ame\\u0301lie'
+ 
+         # U+00E9 LATIN SMALL LETTER E WITH ACUTE
+         # (1 code point)
+@@ -1494,7 +1494,7 @@
+         """
+         You can force the Filter not to perform normalization.
+         """
+-        decomposed  = 'Ame\u0301lie'
++        decomposed  = 'Ame\\u0301lie'
+ 
+         self.assertFilterPasses(
+             self._filter(decomposed, normalize=False),
+@@ -1525,7 +1525,7 @@
+                 normalize = False,
+             ),
+ 
+-            '\u0010Hell\u0000o,\u001f wor\uffffld!',
++            '\\u0010Hell\\u0000o,\\u001f wor\\uffffld!',
+         )
+ 
+     def test_newline_normalization(self):

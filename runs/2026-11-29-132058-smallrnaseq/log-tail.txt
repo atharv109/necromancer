@@ -1,0 +1,60 @@
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/tests.py", line 30, in test_collapse_reads
+    base.collapse_reads(f)
+    ~~~~~~~~~~~~~~~~~~~^^^
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/base.py", line 514, in collapse_reads
+    df = df.drop(['name'], 1)
+TypeError: DataFrame.drop() takes from 1 to 2 positional arguments but 3 were given
+======================================================================
+ERROR: test_count_aligned (smallrnaseq.tests.BasicTests.test_count_aligned)
+count aligned test
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/tests.py", line 75, in test_count_aligned
+    counts = base.count_aligned(samfile, cfile)
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/base.py", line 171, in count_aligned
+    readcounts = utils.read_collapsed_file(collapsed)
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/utils.py", line 552, in read_collapsed_file
+    df2 = df.name.str.split('_', 1, expand=True)
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/strings/accessor.py", line 142, in wrapper
+    return func(self, *args, **kwargs)
+TypeError: StringMethods.split() takes from 1 to 2 positional arguments but 3 positional arguments (and 1 keyword-only argument) were given
+======================================================================
+ERROR: test_map_rnas (smallrnaseq.tests.BasicTests.test_map_rnas)
+mapping to libraries
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/tests.py", line 95, in test_map_rnas
+    res = base.map_rnas([f], ['bosTau8-tRNAs'], path, overwrite=True, aligner='bowtie')
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/base.py", line 323, in map_rnas
+    cfiles = collapse_files(files, outpath)
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/base.py", line 534, in collapse_files
+    res = collapse_reads(f, outfile=collapsedfile, **kwargs)
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/base.py", line 514, in collapse_reads
+    df = df.drop(['name'], 1)
+TypeError: DataFrame.drop() takes from 1 to 2 positional arguments but 3 were given
+======================================================================
+ERROR: test_mirdeep (smallrnaseq.tests.BasicTests.test_mirdeep)
+mirdeep2 script test
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/tests.py", line 121, in test_mirdeep
+    cp = config.parse_config(conffile)
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/config.py", line 88, in parse_config
+    f = open(conffile,'r')
+FileNotFoundError: [Errno 2] No such file or directory: 'testing/test_mdp.conf'
+======================================================================
+ERROR: test_read_aligned (smallrnaseq.tests.BasicTests.test_read_aligned)
+read in alignment/counts test
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/tests.py", line 67, in test_read_aligned
+    reads = utils.get_aligned_reads(samfile, cfile)
+  File "/work/src/smallrnaseq-0.6.0/smallrnaseq/utils.py", line 575, in get_aligned_reads
+    counts = counts.drop(['read'],1)
+TypeError: DataFrame.drop() takes from 1 to 2 positional arguments but 3 were given
+----------------------------------------------------------------------
+Ran 11 tests in 0.254s
+FAILED (errors=5)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

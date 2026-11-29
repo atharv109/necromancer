@@ -1,0 +1,20 @@
+--- a/tests/test_zip_folder.py
++++ b/tests/test_zip_folder.py
+@@ -29,7 +29,7 @@
+ def _check_exit_code(run_res):
+     if run_res.exit_code != 0:
+         print("STDOUT:")
+-        print(run_res.stdout)
++        print((run_res.stdout))
+         print("(END OF STDOUT)")
+     assert run_res.exit_code == 0
+ 
+@@ -199,7 +199,7 @@
+             Path('lzma.zip'),
+         ]
+         for file in outfiles:
+-            print("size(%s) = %s" % (file.resolve(), file.stat().st_size))
++            print(("size(%s) = %s" % (file.resolve(), file.stat().st_size)))
+         s_uncompressed = Path('uncompressed.zip').stat().st_size
+         s_deflated = Path('deflated.zip').stat().st_size
+         s_bzip2 = Path('bzip2.zip').stat().st_size

@@ -1,0 +1,60 @@
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/modem.py:734: SyntaxWarning: invalid escape sequence '\+'
+    self.CMGR_SM_REPORT_REGEXT_TEXT = re.compile('^\+CMGR: ([^,]*),\d+,(\d+),"{0,1}([^"]*)"{0,1},\d*,"([^"]+)","([^"]+)",(\d+)$')
+gsmmodem/modem.py:736
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/modem.py:736: SyntaxWarning: invalid escape sequence '\+'
+    self.CMGR_REGEX_PDU = re.compile('^\+CMGR:\s*(\d*),\s*"{0,1}([^"]*)"{0,1},\s*(\d+)$')
+gsmmodem/modem.py:766
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/modem.py:766: SyntaxWarning: invalid escape sequence '\+'
+    cscaMatch = lineMatching('\+CSCA:\s*"([^,]+)",(\d+)$', readSmsc)
+gsmmodem/modem.py:857
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/modem.py:857: SyntaxWarning: invalid escape sequence '\+'
+    cregResult = lineMatching('^\+CREG:\s*(\d),(\d)(,[^,]*,[^,]*)?$', self.write('AT+CREG?', parseError=False)) # example result: +CREG: 0,1
+gsmmodem/modem.py:1106
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/modem.py:1106: SyntaxWarning: invalid escape sequence '\+'
+    cmglRegex= re.compile('^\+CMGL: (\d+),"([^"]+)","([^"]+)",[^,]*,"([^"]+)"$')
+gsmmodem/modem.py:1136
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/modem.py:1136: SyntaxWarning: invalid escape sequence '\+'
+    cmglRegex = re.compile('^\+CMGL:\s*(\d+),\s*(\d+),.*$')
+gsmmodem/modem.py:1640
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/modem.py:1640: SyntaxWarning: invalid escape sequence '\*'
+    :param digits: A str containining one or more DTMF tones to play, e.g. "3" or "\*123#"
+gsmmodem/modem.py:800
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/modem.py:800: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if selected_phonebook is not "ON":
+gsmmodem/modem.py:806
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/modem.py:806: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if response is "OK": # command is supported, but no number is set
+gsmmodem/modem.py:826
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/modem.py:826: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if actual_phonebook is not "ON":
+gsmmodem/serial_comms.py:21
+  /work/src/python-gsmmodem-new-0.13.0/gsmmodem/serial_comms.py:21: SyntaxWarning: invalid escape sequence '\+'
+    RESPONSE_TERM = re.compile('^OK|ERROR|(\+CM[ES] ERROR: \d+)|(COMMAND NOT SUPPORT)$')
+test/fakemodems.py:237
+  /work/src/python-gsmmodem-new-0.13.0/test/fakemodems.py:237: SyntaxWarning: invalid escape sequence '\S'
+    'AT+CLAC\r': ['+CLAC:&C,&D,&E,&F,&S,&V,&W,E,I,L,M,Q,V,X,Z,T,P,\S,\V,\
+test/test_util.py:32
+  /work/src/python-gsmmodem-new-0.13.0/test/test_util.py:32: SyntaxWarning: invalid escape sequence '\d'
+    result = lineMatching('^\d+$', lines)
+test/test_util.py:34
+  /work/src/python-gsmmodem-new-0.13.0/test/test_util.py:34: SyntaxWarning: invalid escape sequence '\d'
+    result = lineMatching('^ZZZ\d+$', lines)
+test/test_util.py:42
+  /work/src/python-gsmmodem-new-0.13.0/test/test_util.py:42: SyntaxWarning: invalid escape sequence '\d'
+    result = lineMatchingPattern(re.compile('^\d+$'), lines)
+test/test_util.py:44
+  /work/src/python-gsmmodem-new-0.13.0/test/test_util.py:44: SyntaxWarning: invalid escape sequence '\d'
+    result = lineMatchingPattern(re.compile('^ZZZ\d+$'), lines)
+test/test_util.py:59
+  /work/src/python-gsmmodem-new-0.13.0/test/test_util.py:59: SyntaxWarning: invalid escape sequence '\d'
+    result = allLinesMatchingPattern(re.compile('^\d+$'), lines)
+test/test_util.py:63
+  /work/src/python-gsmmodem-new-0.13.0/test/test_util.py:63: SyntaxWarning: invalid escape sequence '\d'
+    result = allLinesMatchingPattern(re.compile('^ZZZ\d+$'), lines)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_gsmterm.py::TestTrie::test_iter - RuntimeError: generator ra...
+FAILED test/test_modem.py::TestCall::testDtmf - AssertionError: '^DTMF={cid},...
+2 failed, 131 passed, 37 warnings in 241.23s (0:04:01)
+===RUNNER===pytest
+===DONE===

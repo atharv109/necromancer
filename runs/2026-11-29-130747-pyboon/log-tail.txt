@@ -1,0 +1,60 @@
+            poolclass = pop_kwarg("poolclass", None)
+            if poolclass is None:
+                poolclass = dialect.get_dialect_pool_class(u)
+            pool_args = {"dialect": dialect}
+            # consume pool arguments from kwargs, translating a few of
+            # the arguments
+            for k in util.get_cls_kwargs(poolclass):
+                tk = _pool_translate_kwargs.get(k, k)
+                if tk in kwargs:
+                    pool_args[k] = pop_kwarg(tk)
+            for plugin in plugins:
+                plugin.handle_pool_kwargs(poolclass, pool_args)
+            pool = poolclass(creator, **pool_args)
+        else:
+            pool._dialect = dialect
+        if (
+            hasattr(pool, "_is_asyncio")
+            and pool._is_asyncio is not dialect.is_async
+        ):
+            raise exc.ArgumentError(
+                f"Pool class {pool.__class__.__name__} cannot be "
+                f"used with {'non-' if not dialect.is_async else ''}"
+                "asyncio engine",
+                code="pcls",
+            )
+        # create engine.
+        if not pop_kwarg("future", True):
+            raise exc.ArgumentError(
+                "The 'future' parameter passed to "
+                "create_engine() may only be set to True."
+            )
+        engineclass = base.Engine
+        engine_args = {}
+        for k in util.get_cls_kwargs(engineclass):
+            if k in kwargs:
+                engine_args[k] = pop_kwarg(k)
+        # internal flags used by the test suite for instrumenting / proxying
+        # engines with mocks etc.
+        _initialize = kwargs.pop("_initialize", True)
+        # all kwargs should be consumed
+        if kwargs:
+>           raise TypeError(
+                "Invalid argument(s) %s sent to create_engine(), "
+                "using configuration %s/%s/%s.  Please check that the "
+                "keyword arguments are appropriate for this combination "
+                "of components."
+                % (
+                    ",".join("'%s'" % k for k in kwargs),
+                    dialect.__class__.__name__,
+                    pool.__class__.__name__,
+                    engineclass.__name__,
+                )
+            )
+E           TypeError: Invalid argument(s) 'encoding' sent to create_engine(), using configuration MySQLDialect_mysqldb/QueuePool/Engine.  Please check that the keyword arguments are appropriate for this combination of components.
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/engine/create.py:699: TypeError
+=========================== short test summary info ============================
+FAILED test/test_sql.py::test_sql - TypeError: Invalid argument(s) 'encoding'...
+1 failed, 9 passed in 0.77s
+===RUNNER===pytest
+===DONE===

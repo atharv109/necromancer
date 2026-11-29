@@ -1,0 +1,60 @@
+    ^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/voluptuous/schema_builder.py:1145: in __init__
+    super(Required, self).__init__(schema, msg=msg,
+/tmp/.local/lib/python3.13/site-packages/voluptuous/schema_builder.py:978: in __init__
+    self._schema = Schema(schema_)
+                   ^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/voluptuous/schema_builder.py:202: in __init__
+    self._compiled = self._compile(schema)
+                     ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/voluptuous/schema_builder.py:283: in _compile
+    if isinstance(schema, collections.Mapping):
+                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'collections' has no attribute 'Mapping'
+____________________ ERROR collecting tests/test_parser.py _____________________
+tests/test_parser.py:15: in <module>
+    from krolib.parser import (
+krolib/parser.py:28: in <module>
+    from .structs import (
+krolib/structs.py:150: in <module>
+    v.Required('getter'): object,
+    ^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/voluptuous/schema_builder.py:1145: in __init__
+    super(Required, self).__init__(schema, msg=msg,
+/tmp/.local/lib/python3.13/site-packages/voluptuous/schema_builder.py:978: in __init__
+    self._schema = Schema(schema_)
+                   ^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/voluptuous/schema_builder.py:202: in __init__
+    self._compiled = self._compile(schema)
+                     ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/voluptuous/schema_builder.py:283: in _compile
+    if isinstance(schema, collections.Mapping):
+                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'collections' has no attribute 'Mapping'
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: codestyle_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: codestyle_max_line_length
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: flakes-ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+../../../tmp/.local/lib/python3.13/site-packages/dateutil/tz/tz.py:37
+  /tmp/.local/lib/python3.13/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+../../../tmp/.local/lib/python3.13/site-packages/pytz/tzinfo.py:27
+  /tmp/.local/lib/python3.13/site-packages/pytz/tzinfo.py:27: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    _epoch = datetime.utcfromtimestamp(0)
+krolib/utils.py:10
+  /work/src/krolib-1.2.1/krolib/utils.py:10: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    epoch = datetime.datetime.utcfromtimestamp(0)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_async.py - AttributeError: module 'collections' has no attri...
+ERROR tests/test_parser.py - AttributeError: module 'collections' has no attr...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+======================== 6 warnings, 2 errors in 0.24s =========================
+===RUNNER===pytest
+===DONE===

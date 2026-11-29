@@ -1,0 +1,26 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: binalyzer_cli (unittest.loader._FailedTest.binalyzer_cli)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: binalyzer_cli
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/binalyzer_cli-1.0.0/binalyzer_cli/__init__.py", line 19, in <module>
+    from .cli import (
+    ...<3 lines>...
+    )
+  File "/work/src/binalyzer_cli-1.0.0/binalyzer_cli/cli.py", line 15, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

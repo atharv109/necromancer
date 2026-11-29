@@ -1,0 +1,8 @@
+--- a/dev/test_uinc_3d.py
++++ b/dev/test_uinc_3d.py
+@@ -38,4 +38,4 @@
+ R, Θ, Φ = np.meshgrid(r, θ, φ)
+ Z = R * np.cos(Φ)
+ 
+-print(np.amax(np.abs(incident_field(k, Z) - calc_inc_field(k, R, Θ, Φ, L))))
++print((np.amax(np.abs(incident_field(k, Z) - calc_inc_field(k, R, Θ, Φ, L)))))

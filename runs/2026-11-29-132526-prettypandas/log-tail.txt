@@ -1,0 +1,20 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting test/test_pretty_pandas.py __________________
+test/test_pretty_pandas.py:7: in <module>
+    from prettypandas import PrettyPandas
+prettypandas/__init__.py:1: in <module>
+    from .summarizer import PrettyPandas
+prettypandas/summarizer.py:5: in <module>
+    from .formatters import as_percent, as_currency, as_unit, LOCALE_OBJ
+prettypandas/formatters.py:9: in <module>
+    LOCALE_OBJ = Locale(LOCALE or "en_US")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/babel/core.py:229: in __init__
+    raise UnknownLocaleError(identifier)
+E   babel.core.UnknownLocaleError: unknown locale 'C'
+=========================== short test summary info ============================
+ERROR test/test_pretty_pandas.py - babel.core.UnknownLocaleError: unknown loc...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.57s
+===RUNNER===pytest
+===DONE===

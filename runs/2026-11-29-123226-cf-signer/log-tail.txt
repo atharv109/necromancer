@@ -1,0 +1,60 @@
+>       assert verify_result is True
+E       assert False is True
+tests/test_cf_signer.py:17: AssertionError
+__________________________ test_create_signature_cli ___________________________
+    def test_create_signature_cli():
+        """Test the signing action."""
+        runner = CliRunner()
+        sign_result = runner.invoke(cli.main, ['--sign', '--template', 'tests/cf.template', '--key', 'tests/key.pem'])
+>       assert sign_result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+tests/test_cf_signer_cli.py:13: AssertionError
+------------------------------ Captured log call -------------------------------
+DEBUG    cf_signer.utils:cf_signer.py:30 Evaluate key and target file...
+DEBUG    cf_signer.utils:cf_signer.py:42 Validating private key format...
+DEBUG    cf_signer.utils:cf_signer.py:55 Creating base64 signature...
+DEBUG    cf_signer.utils:cf_signer.py:65 Error creating base64 signature: module 'OpenSSL.crypto' has no attribute 'sign'
+__________________________ test_verify_signature_cli ___________________________
+    def test_verify_signature_cli():
+        """Test the verify action."""
+        runner = CliRunner()
+        verify_result = runner.invoke(cli.main,
+                                      ['--verify', '--template', 'tests/cf-signed.template', '--key', 'tests/pubkey.pem'])
+>       assert verify_result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+tests/test_cf_signer_cli.py:22: AssertionError
+------------------------------ Captured log call -------------------------------
+DEBUG    cf_signer.utils:cf_signer.py:106 Detaching signature...
+DEBUG    cf_signer.utils:cf_signer.py:121 Error detaching signature: [Errno 2] No such file or directory: 'tests/cf-signed.template'
+_______________________ test_verify_wrong_signature_cli ________________________
+    def test_verify_wrong_signature_cli():
+        """Test the verify action with an invalid public key."""
+        runner = CliRunner()
+        verify_result = runner.invoke(cli.main,
+                                      ['--verify', '--template', 'tests/cf-signed.template', '--key',
+                                       'tests/wrongpubkey.pem'])
+        assert verify_result.exit_code == 1
+>       assert 'Error validating template integrity' in verify_result.output
+E       AssertionError: assert 'Error validating template integrity' in 'Error detaching signature\n'
+E        +  where 'Error detaching signature\n' = <Result SystemExit(1)>.output
+tests/test_cf_signer_cli.py:33: AssertionError
+------------------------------ Captured log call -------------------------------
+DEBUG    cf_signer.utils:cf_signer.py:106 Detaching signature...
+DEBUG    cf_signer.utils:cf_signer.py:121 Error detaching signature: [Errno 2] No such file or directory: 'tests/cf-signed.template'
+=============================== warnings summary ===============================
+tests/test_cf_signer.py::test_verify_wrong_template
+tests/test_cf_signer_cli.py::test_verify_wrong_template_cli
+  /work/src/cf_signer-0.0.3/cf_signer/cf_signer.py:134: DeprecationWarning: X509.set_pubkey is deprecated. You should use cryptography's CertificateBuilder instead.
+    x509.set_pubkey(pkey)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cf_signer.py::test_create_signature - assert False is True
+FAILED tests/test_cf_signer.py::test_verify_signature - assert False is True
+FAILED tests/test_cf_signer_cli.py::test_create_signature_cli - assert 1 == 0
+FAILED tests/test_cf_signer_cli.py::test_verify_signature_cli - assert 1 == 0
+FAILED tests/test_cf_signer_cli.py::test_verify_wrong_signature_cli - Asserti...
+5 failed, 5 passed, 2 warnings in 0.09s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        for JSON floats (e.g. decimal.Decimal).
+        ``parse_int``, if specified, will be called with the string
+        of every JSON int to be decoded. By default this is equivalent to
+        int(num_str). This can be used to use another datatype or parser
+        for JSON integers (e.g. float).
+        ``parse_constant``, if specified, will be called with one of the
+        following strings: -Infinity, Infinity, NaN.
+        This can be used to raise an exception if invalid JSON numbers
+        are encountered.
+        To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
+        kwarg; otherwise ``JSONDecoder`` is used.
+        """
+        if isinstance(s, str):
+            if s.startswith('\ufeff'):
+                raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                                      s, 0)
+        else:
+            if not isinstance(s, (bytes, bytearray)):
+                raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+                                f'not {s.__class__.__name__}')
+            s = s.decode(detect_encoding(s), 'surrogatepass')
+        if (cls is None and object_hook is None and
+                parse_int is None and parse_float is None and
+                parse_constant is None and object_pairs_hook is None and not kw):
+            return _default_decoder.decode(s)
+        if cls is None:
+            cls = JSONDecoder
+        if object_hook is not None:
+            kw['object_hook'] = object_hook
+        if object_pairs_hook is not None:
+            kw['object_pairs_hook'] = object_pairs_hook
+        if parse_float is not None:
+            kw['parse_float'] = parse_float
+        if parse_int is not None:
+            kw['parse_int'] = parse_int
+        if parse_constant is not None:
+            kw['parse_constant'] = parse_constant
+>       return cls(**kw).decode(s)
+               ^^^^^^^^^
+E       TypeError: JSONDecoder.__init__() got an unexpected keyword argument 'encoding'
+/usr/local/lib/python3.13/json/__init__.py:365: TypeError
+=========================== short test summary info ============================
+FAILED test_jsonte.py::TestJsonte::test_binary - TypeError: JSONDecoder.__ini...
+FAILED test_jsonte.py::TestJsonte::test_date - TypeError: JSONDecoder.__init_...
+FAILED test_jsonte.py::TestJsonte::test_decimal - TypeError: JSONDecoder.__in...
+FAILED test_jsonte.py::TestJsonte::test_dump_and_load - TypeError: JSONDecode...
+FAILED test_jsonte.py::TestJsonte::test_escape_tilde - TypeError: JSONDecoder...
+FAILED test_jsonte.py::TestJsonte::test_hash_escape - TypeError: JSONDecoder....
+FAILED test_jsonte.py::TestJsonte::test_time - TypeError: JSONDecoder.__init_...
+FAILED test_jsonte.py::TestJsonte::test_timestamp - TypeError: JSONDecoder.__...
+FAILED test_jsonte.py::TestJsonte::test_timestamp_with_timezone - TypeError: ...
+FAILED test_jsonte.py::TestCustomEscape::test_custom_escape - TypeError: JSON...
+FAILED test_jsonte.py::TestNoEscape::test_no_escape_complex - TypeError: JSON...
+FAILED test_jsonte.py::TestNoEscape::test_no_escape_simple - TypeError: JSOND...
+FAILED test_jsonte.py::TestNoEscape::test_round_trip_fail - TypeError: JSONDe...
+FAILED test_jsonte.py::TestCustomObjectHook::test_complex_custom_objecthook
+FAILED test_jsonte.py::TestCustomObjectHook::test_custom_objecthook - TypeErr...
+15 failed, 4 passed in 0.17s
+===RUNNER===pytest
+===DONE===

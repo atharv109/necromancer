@@ -1,0 +1,13 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_pytokenbucket.py::test_get_tokens
+tests/test_pytokenbucket.py::test_many_threads_handle_them
+  /work/src/pytokenbucket-0.1.1/pytokenbucket/tokenbucket.py:41: DeprecationWarning: setDaemon() is deprecated, set the daemon attribute instead
+    self.token_thread.setDaemon(True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 3 warnings in 4.55s
+===RUNNER===pytest
+===DONE===

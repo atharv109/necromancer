@@ -1,0 +1,60 @@
+    def __getattr__(name):
+        if name == 'IsolatedAsyncioTestCase':
+            global IsolatedAsyncioTestCase
+            from .async_case import IsolatedAsyncioTestCase
+            return IsolatedAsyncioTestCase
+>       raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+E       AttributeError: module 'unittest' has no attribute 'makeSuite'
+/usr/local/lib/python3.13/unittest/__init__.py:80: AttributeError
+=============================== warnings summary ===============================
+test/test_inspect2.py::TestClassesAndFunctions::test_argspec_api_ignores_wrapped
+test/test_inspect2.py::TestClassesAndFunctions::test_getargspec
+test/test_inspect2.py::TestClassesAndFunctions::test_getargspec
+test/test_inspect2.py::TestClassesAndFunctions::test_getargspec
+test/test_inspect2.py::TestClassesAndFunctions::test_getargspec
+test/test_inspect2.py::TestClassesAndFunctions::test_getargspec
+test/test_inspect2.py::TestClassesAndFunctions::test_getargspec_method
+  /work/src/inspect2-0.1.2/test/test_inspect2.py:741: DeprecationWarning: inspect.getargspec() is deprecated, use inspect.signature() or inspect.getfullargspec()
+    args, varargs, varkw, defaults = inspect.getargspec(routine)
+test/test_inspect2.py: 10 warnings
+  /work/src/inspect2-0.1.2/inspect2.py:2098: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    return ast.Num(value)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_inspect2.py::TestClassesAndFunctions::test_argspec_api_ignores_wrapped
+FAILED test/test_inspect2.py::TestGetcallargsFunctions::test_errors - Attribu...
+FAILED test/test_inspect2.py::TestGetcallargsMethods::test_errors - Attribute...
+FAILED test/test_inspect2.py::TestGetcallargsUnboundMethods::test_errors - At...
+FAILED test/test_inspect2.py::TestGetGeneratorState::test_created - Assertion...
+FAILED test/test_inspect2.py::TestGetCoroutineState::test_created - Assertion...
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_hashable - ...
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_object - At...
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_object_pickle
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_object_py3
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_on_builtins
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_on_builtins_no_signature
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_on_callable_objects
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_on_class_without_init
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_on_method
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_on_non_function
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_on_partial
+FAILED test/test_inspect2.py::TestSignatureObject::test_signature_on_partialmethod
+FAILED test/test_inspect2.py::TestParameterObject::test_signature_parameter_implicit
+FAILED test/test_inspect2.py::TestParameterObject::test_signature_parameter_object
+FAILED test/test_inspect2.py::TestParameterObject::test_signature_parameter_positional_only
+FAILED test/test_inspect2.py::TestParameterObject::test_signature_parameter_replace
+FAILED test/test_inspect2.py::TestSignatureBind::test_signature_bind_args_and_varargs
+FAILED test/test_inspect2.py::TestSignatureBind::test_signature_bind_empty - ...
+FAILED test/test_inspect2.py::TestSignatureBind::test_signature_bind_implicit_arg
+FAILED test/test_inspect2.py::TestSignatureBind::test_signature_bind_just_args
+FAILED test/test_inspect2.py::TestSignatureBind::test_signature_bind_kwonly
+FAILED test/test_inspect2.py::TestSignatureBind::test_signature_bind_positional_only
+FAILED test/test_inspect2.py::TestSignatureBind::test_signature_bind_vararg_name
+FAILED test/test_inspect2.py::TestBoundArguments::test_signature_bound_arguments_repr
+FAILED test/test_inspect2.py::TestBoundArguments::test_signature_bound_arguments_unhashable
+FAILED test/test_inspect2.py::TestSignaturePrivateHelpers::test_signature_strip_non_python_syntax
+FAILED test/test_inspect2.py::TestUnwrap::test_cycle - AttributeError: 'TestU...
+FAILED test/test_inspect2.py::test_main - AttributeError: module 'unittest' h...
+34 failed, 186 passed, 1 skipped, 17 warnings, 6 subtests passed in 2.45s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,26 @@
+===INSTALLFAIL===
+Processing ./src/python-sap-2.0.0
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting Click<8,>=7.0 (from python-sap==2.0.0)
+  Downloading click-7.1.2-py2.py3-none-any.whl.metadata (2.9 kB)
+Collecting python-igraph<1,>=0.8.0 (from python-sap==2.0.0)
+  Downloading python_igraph-0.11.9-py3-none-any.whl.metadata (3.1 kB)
+Collecting wostools<4,>=3.0.2 (from python-sap==2.0.0)
+  Downloading wostools-3.0.2-py2.py3-none-any.whl.metadata (4.3 kB)
+WARNING: Ignoring version 3.0.2 of wostools since it has invalid metadata:
+Requested wostools<4,>=3.0.2 from https://files.pythonhosted.org/packages/1f/82/29de09907f90c0e9edd8529bec70adaf9222fb662a540d09a4e5e0f416b6/wostools-3.0.2-py2.py3-none-any.whl (from python-sap==2.0.0) has invalid metadata: Expected matching RIGHT_PARENTHESIS for LEFT_PARENTHESIS, after version specifier
+    Click (>=7.0<8)
+          ~~~~~~^
+Please use pip<24.1 if you need to use this version.
+INFO: pip is looking at multiple versions of python-sap to determine which version is compatible with other requirements. This could take a while.
+ERROR: Could not find a version that satisfies the requirement wostools<4,>=3.0.2 (from python-sap) (from versions: 0.1.0, 0.1.1, 0.2.1, 0.2.2, 0.2.3, 1.0.0, 1.0.1, 1.1.0, 2.0.0, 2.0.1, 2.0.2, 2.0.3, 2.0.4, 2.0.5, 2.0.6, 2.0.7, 3.0.0, 3.0.1, 3.0.2)
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: No matching distribution found for wostools<4,>=3.0.2

@@ -1,0 +1,9 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+fim/fim.py:42
+  /work/src/find-improved-1.0/fim/fim.py:42: SyntaxWarning: invalid escape sequence '\d'
+    $ fim *.txt -e 'cp {} {s:number_(\d).txt:number_\1by\1.txt:}'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 5.13s
+===RUNNER===pytest
+===DONE===

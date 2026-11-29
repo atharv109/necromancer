@@ -1,0 +1,16 @@
+===INSTALLFAIL===
+Processing ./src/se_best_practices_ml_perspective-0.1.1
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytorch-lightning<0.10.0,>=0.9.0 (from se_best_practices_ml_perspective==0.1.1)
+  Downloading pytorch_lightning-0.9.0-py3-none-any.whl.metadata (27 kB)
+INFO: pip is looking at multiple versions of se-best-practices-ml-perspective to determine which version is compatible with other requirements. This could take a while.
+ERROR: Ignored the following yanked versions: 0.1.6, 0.1.7, 0.1.8, 0.1.9, 0.2.0, 0.2.1, 0.2.2, 0.2.2.post2, 0.2.2.post3
+ERROR: Could not find a version that satisfies the requirement torchvision<0.8.0,>=0.7.0 (from se-best-practices-ml-perspective) (from versions: 0.21.0, 0.22.0, 0.22.1, 0.23.0, 0.24.0, 0.24.1, 0.25.0, 0.26.0, 0.27.0, 0.27.1, 0.28.0, 0.29.0, 0.29.1, 0.29.2)
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: No matching distribution found for torchvision<0.8.0,>=0.7.0

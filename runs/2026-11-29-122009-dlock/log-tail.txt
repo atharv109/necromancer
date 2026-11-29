@@ -1,0 +1,26 @@
+....F................................................................... [ 61%]
+.............................................                            [100%]
+=================================== FAILURES ===================================
+__________________________ TestRun.test_upgrade_true ___________________________
+self = <test_cli.TestRun object at 0x7a672ca2a330>
+prepare_dockerfile = <function prepare_dockerfile_fixture.<locals>.prepare_dockerfile at 0x7a672c90eac0>
+resolver = <conftest.FakeResolver object at 0x7a672ca675c0>
+    def test_upgrade_true(self, prepare_dockerfile, resolver):
+        path = prepare_dockerfile("FROM debian@sha256:xxx\n")
+        mtime = path.stat().st_mtime_ns
+        run(["--upgrade"], resolver=resolver)
+        assert path.read_text() == "FROM debian@sha256:81d9\n"
+>       assert path.stat().st_mtime_ns > mtime
+E       AssertionError: assert 1795954813421258465 > 1795954813421258465
+E        +  where 1795954813421258465 = os.stat_result(st_mode=33188, st_ino=25593817, st_dev=63, st_nlink=1, st_uid=1000, st_gid=0, st_size=24, st_atime=1795954813, st_mtime=1795954813, st_ctime=1795954813).st_mtime_ns
+E        +    where os.stat_result(st_mode=33188, st_ino=25593817, st_dev=63, st_nlink=1, st_uid=1000, st_gid=0, st_size=24, st_atime=1795954813, st_mtime=1795954813, st_ctime=1795954813) = stat()
+E        +      where stat = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_upgrade_true0/Dockerfile').stat
+/work/src/dlock-0.2/tests/test_cli.py:73: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Dockerfile: one base image upgraded
+Dockerfile: changes saved
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::TestRun::test_upgrade_true - AssertionError: assert...
+1 failed, 116 passed in 0.15s
+===RUNNER===pytest
+===DONE===

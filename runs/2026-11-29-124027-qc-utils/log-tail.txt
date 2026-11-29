@@ -1,0 +1,60 @@
+  def test_QCMetricRecord_save(mocker, qc_record, obj_a1):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, obj_a1, obj_a2, obj_b, obj_c, obj_d, ordered, pytestconfig, qc_record, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/qc_utils-20.9.1/qc_utils/test/test_qcmetric.py:189
+=================================== FAILURES ===================================
+______________________________ test_QCMetric_repr ______________________________
+    def test_QCMetric_repr():
+        obj = QCMetric("a", {1: "x"})
+>       assert obj.__repr__() == "QCMetric('a', OrderedDict([(1, 'x')]))"
+E       assert "QCMetric('a'...ct({1: 'x'}))" == "QCMetric('a'...([(1, 'x')]))"
+E         
+E         - QCMetric('a', OrderedDict([(1, 'x')]))
+E         ?                           ^^ ^    ^^
+E         + QCMetric('a', OrderedDict({1: 'x'}))
+E         ?                           ^ ^    ^
+qc_utils/test/test_qcmetric.py:96: AssertionError
+___________________________ test_QCMetricRecord_repr ___________________________
+obj_a1 = QCMetric('a', OrderedDict({1: 2}))
+obj_b = QCMetric('b', OrderedDict({3: 4}))
+    def test_QCMetricRecord_repr(obj_a1, obj_b):
+        metrics = [obj_a1, obj_b]
+        record = QCMetricRecord(metrics)
+>       assert (
+            record.__repr__()
+            == "QCMetricRecord([QCMetric('a', OrderedDict([(1, 2)])), QCMetric('b', OrderedDict([(3, 4)]))])"
+        )
+E       AssertionError: assert 'QCMetricReco...ct({3: 4}))])' == 'QCMetricReco...([(3, 4)]))])'
+E         
+E         - QCMetricRecord([QCMetric('a', OrderedDict([(1, 2)])), QCMetric('b', OrderedDict([(3, 4)]))])
+E         ?                                           ^^ ^  ^^                              ^^ ^  ^^
+E         + QCMetricRecord([QCMetric('a', OrderedDict({1: 2})), QCMetric('b', OrderedDict({3: 4}))])
+E         ?                                           ^ ^  ^                              ^ ^  ^
+qc_utils/test/test_qcmetric.py:163: AssertionError
+________________________ test_named_QCMetricRecord_repr ________________________
+obj_a1 = QCMetric('a', OrderedDict({1: 2}))
+obj_b = QCMetric('b', OrderedDict({3: 4}))
+    def test_named_QCMetricRecord_repr(obj_a1, obj_b):
+        metrics = [obj_a1, obj_b]
+        record = QCMetricRecord(metrics, name="dis_my_name")
+>       assert (
+            record.__repr__()
+            == "QCMetricRecord([QCMetric('a', OrderedDict([(1, 2)])), QCMetric('b', OrderedDict([(3, 4)]))], name='dis_my_name')"
+        )
+E       assert "QCMetricReco...dis_my_name')" == "QCMetricReco...dis_my_name')"
+E         
+E         - QCMetricRecord([QCMetric('a', OrderedDict([(1, 2)])), QCMetric('b', OrderedDict([(3, 4)]))], name='dis_my_name')
+E         ?                                           ^^ ^  ^^                              ^^ ^  ^^
+E         + QCMetricRecord([QCMetric('a', OrderedDict({1: 2})), QCMetric('b', OrderedDict({3: 4}))], name='dis_my_name')
+E         ?                                           ^ ^  ^                              ^ ^  ^
+qc_utils/test/test_qcmetric.py:172: AssertionError
+=========================== short test summary info ============================
+FAILED qc_utils/test/test_qcmetric.py::test_QCMetric_repr - assert "QCMetric(...
+FAILED qc_utils/test/test_qcmetric.py::test_QCMetricRecord_repr - AssertionEr...
+FAILED qc_utils/test/test_qcmetric.py::test_named_QCMetricRecord_repr - asser...
+ERROR qc_utils/test/test_qcmetric.py::test_QCMetric_save
+ERROR qc_utils/test/test_qcmetric.py::test_QCMetricRecord_save
+3 failed, 38 passed, 2 errors in 0.16s
+===RUNNER===pytest
+===DONE===

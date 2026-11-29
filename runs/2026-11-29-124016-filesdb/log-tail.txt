@@ -1,0 +1,9 @@
+.........................................s..                             [100%]
+=============================== warnings summary ===============================
+test_filesdb.py: 83 warnings
+  /work/src/filesdb-2.2.2/filesdb/_filesdb.py:156: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    conn.execute('insert into filelist (filename, time, envhash, ' + ', '.join(_quote(keys)) + ') values (' + ', '.join(['?'] * (len(vals) + 3)) + ')', [filename, currtime, hash_] + vals)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+43 passed, 1 skipped, 83 warnings in 2.92s
+===RUNNER===pytest
+===DONE===

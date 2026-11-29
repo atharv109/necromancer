@@ -1,0 +1,60 @@
+    def test_to_distro(expr, ref):
+        distro = expr.to_distro("dummy")
+>       check_distribution(expr.rvs, distro.cdf)
+rvmath/testsuite/test_to_distro.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rvmath/testsuite/test_to_distro.py:10: in check_distribution
+    st, pval = stats.kstest(rvs, cdf, N=1_000)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/scipy/stats/_axis_nan_policy.py:512: in axis_nan_policy_wrapper
+    samples = xp_promote(*samples, xp=xp)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/scipy/_lib/_array_api.py:575: in xp_promote
+    dtype = xp_result_type(*args, force_floating=force_floating, xp=xp)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+force_floating = False
+xp = <module 'scipy._external.array_api_compat.numpy' from '/tmp/.local/lib/python3.13/site-packages/scipy/_external/array_api_compat/numpy/__init__.py'>
+args = [<bound method RVMixin.rvs of UnaryOp(op=<built-in function neg>, value=RandomVariable(distro=<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x72670eb80130>, size=None, rvid='581762f1d861df0fdb3dfca328706ab7'))>]
+    def xp_result_type(*args, force_floating=False, xp):
+        """
+        Returns the dtype that results from applying type promotion rules
+        (see Array API Standard Type Promotion Rules) to the arguments. Augments
+        standard `result_type` in a few ways:
+        - There is a `force_floating` argument that ensures that the result type
+          is floating point, even when all args are integer.
+        - When a TypeError is raised (e.g. due to an unsupported promotion)
+          and `force_floating=True`, we define a custom rule: use the result type
+          of the default float and any other floats passed. See
+          https://github.com/scipy/scipy/pull/22695/files#r1997905891
+          for rationale.
+        - This function accepts array-like iterables, which are immediately converted
+          to the namespace's arrays before result type calculation. Consequently, the
+          result dtype may be different when an argument is `1.` vs `[1.]`.
+        Typically, this function will be called shortly after `array_namespace`
+        on a subset of the arguments passed to `array_namespace`.
+        """
+        # prevent double conversion of iterable to array
+        # avoid `np.iterable` for torch arrays due to pytorch/pytorch#143334
+        # don't use `array_api_compat.is_array_api_obj` as it returns True for NumPy scalars
+        args = [(_asarray(arg, subok=True, xp=xp) if is_torch_array(arg) or np.iterable(arg)
+                else arg) for arg in args]
+        args_not_none = [arg for arg in args if arg is not None]
+        if force_floating:
+            args_not_none.append(1.0)
+        try:  # follow library's preferred promotion rules
+>           return xp.result_type(*args_not_none)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: Cannot interpret '<bound method RVMixin.rvs of UnaryOp(op=<built-in function neg>, value=RandomVariable(distro=<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x72670eb80130>, size=None, rvid='581762f1d861df0fdb3dfca328706ab7'))>' as a data type
+/tmp/.local/lib/python3.13/site-packages/scipy/_lib/_array_api.py:527: TypeError
+=========================== short test summary info ============================
+FAILED rvmath/testsuite/test_to_distro.py::test_to_distro[expr0-ref0] - TypeE...
+FAILED rvmath/testsuite/test_to_distro.py::test_to_distro[expr1-ref1] - TypeE...
+FAILED rvmath/testsuite/test_to_distro.py::test_to_distro[expr2-ref2] - TypeE...
+FAILED rvmath/testsuite/test_to_distro.py::test_to_distro[expr3-ref3] - TypeE...
+FAILED rvmath/testsuite/test_to_distro.py::test_to_distro[expr4-ref4] - TypeE...
+FAILED rvmath/testsuite/test_to_distro.py::test_to_distro[expr5-ref5] - TypeE...
+FAILED rvmath/testsuite/test_to_distro.py::test_to_distro[expr6-ref6] - TypeE...
+7 failed, 27 passed in 1.34s
+===RUNNER===pytest
+===DONE===

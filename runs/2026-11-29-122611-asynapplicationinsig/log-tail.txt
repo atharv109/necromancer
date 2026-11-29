@@ -1,0 +1,60 @@
+            for _ in range(10):
+                await asyncio.sleep(0.005)
+                await client.track_metric('Something',
+                                          randint(0, 200))
+            await client.track_request(str(uuid.uuid4()),
+                                       'Example',
+                                       'http://localhost:44666/like/123456',
+                                       True,
+                                       datetime.utcnow() + timedelta(seconds=-10),
+                                       duration=125,
+                                       response_code=200,
+                                       http_method='GET'
+                                       )
+            try:
+                x = 100 / 0
+            except:
+                await client.track_exception()
+            await client.flush()
+            await client.dispose()
+>       loop.run_until_complete(go())
+asynapplicationinsights/tests/test_ai.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+asynapplicationinsights/tests/test_ai.py:47: in go
+    await client.flush()
+asynapplicationinsights/telemetry.py:78: in flush
+    await self._channel.flush()
+asynapplicationinsights/channel/abstractions.py:37: in flush
+    await self.send(data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <asynapplicationinsights.channel.aiohttpchannel.AiohttpTelemetryChannel object at 0x732b95faf770>
+data = [<Envelope EventData>, <Envelope MessageData>, <Envelope MetricData>, <Envelope MetricData>, <Envelope MetricData>, <Envelope MetricData>, ...]
+    async def send(self, data: List):
+        body = friendly_dumps(data)
+        response = await self._http_client.post(self._endpoint,
+                                                data=body.encode('utf8'),
+                                                headers=self._headers)
+        if response.status != 200:
+            text = await response.text()
+>           raise OperationFailed(f'Response status does not indicate success: {response.status}; response body: {text}')
+E           asynapplicationinsights.exceptions.OperationFailed: Response status does not indicate success: 400; response body: {"itemsReceived":14,"itemsAccepted":0,"appId":null,"errors":[{"index":0,"statusCode":400,"message":"Invalid instrumentation key"},{"index":1,"statusCode":400,"message":"Invalid instrumentation key"},{"index":2,"statusCode":400,"message":"Invalid instrumentation key"},{"index":3,"statusCode":400,"message":"Invalid instrumentation key"},{"index":4,"statusCode":400,"message":"Invalid instrumentation key"},{"index":5,"statusCode":400,"message":"Invalid instrumentation key"},{"index":6,"statusCode":400,"message":"Invalid instrumentation key"},{"index":7,"statusCode":400,"message":"Invalid instrumentation key"},{"index":8,"statusCode":400,"message":"Invalid instrumentation key"},{"index":9,"statusCode":400,"message":"Invalid instrumentation key"},{"index":10,"statusCode":400,"message":"Invalid instrumentation key"},{"index":11,"statusCode":400,"message":"Invalid instrumentation key"},{"index":12,"statusCode":400,"message":"Invalid instrumentation key"},{"index":13,"statusCode":400,"message":"Invalid instrumentation key"}]}
+asynapplicationinsights/channel/aiohttpchannel.py:41: OperationFailed
+=============================== warnings summary ===============================
+asynapplicationinsights/tests/test_ai.py::TestAi::test_write_event
+  /work/src/asynapplicationinsights-0.0.4/asynapplicationinsights/tests/test_ai.py:14: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+asynapplicationinsights/tests/test_ai.py: 14 warnings
+  /work/src/asynapplicationinsights-0.0.4/asynapplicationinsights/entities.py:484: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.time = datetime.utcnow()
+asynapplicationinsights/tests/test_ai.py::TestAi::test_write_event
+  /work/src/asynapplicationinsights-0.0.4/asynapplicationinsights/tests/test_ai.py:36: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    datetime.utcnow() + timedelta(seconds=-10),
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED asynapplicationinsights/tests/test_ai.py::TestAi::test_write_event - a...
+1 failed, 6 passed, 16 warnings in 0.39s
+===RUNNER===pytest
+===DONE===

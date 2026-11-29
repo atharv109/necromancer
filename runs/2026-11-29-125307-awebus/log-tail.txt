@@ -1,0 +1,54 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting test/test_class_handlers.py _________________
+test/test_class_handlers.py:6: in <module>
+    from awebus import EventMixin
+awebus/__init__.py:3: in <module>
+    from ._event_mixin import EventMixin
+awebus/_event_mixin.py:39: in <module>
+    class EventMixin( object ):
+awebus/_event_mixin.py:211: in EventMixin
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+_____________________ ERROR collecting test/test_invoke.py _____________________
+test/test_invoke.py:7: in <module>
+    from awebus import EventMixin
+awebus/__init__.py:3: in <module>
+    from ._event_mixin import EventMixin
+awebus/_event_mixin.py:39: in <module>
+    class EventMixin( object ):
+awebus/_event_mixin.py:211: in EventMixin
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+__________________ ERROR collecting test/test_no_weakrefs.py ___________________
+test/test_no_weakrefs.py:7: in <module>
+    from awebus import EventMixin
+awebus/__init__.py:3: in <module>
+    from ._event_mixin import EventMixin
+awebus/_event_mixin.py:39: in <module>
+    class EventMixin( object ):
+awebus/_event_mixin.py:211: in EventMixin
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+__________________ ERROR collecting test/test_registration.py __________________
+test/test_registration.py:6: in <module>
+    from awebus import EventMixin
+awebus/__init__.py:3: in <module>
+    from ._event_mixin import EventMixin
+awebus/_event_mixin.py:39: in <module>
+    class EventMixin( object ):
+awebus/_event_mixin.py:211: in EventMixin
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+=========================== short test summary info ============================
+ERROR test/test_class_handlers.py - AttributeError: module 'asyncio' has no a...
+ERROR test/test_invoke.py - AttributeError: module 'asyncio' has no attribute...
+ERROR test/test_no_weakrefs.py - AttributeError: module 'asyncio' has no attr...
+ERROR test/test_registration.py - AttributeError: module 'asyncio' has no att...
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.18s
+===RUNNER===pytest
+===DONE===

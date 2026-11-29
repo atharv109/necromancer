@@ -1,0 +1,10 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+pyrallel/tests/test_map_reduce.py: 1 warning
+pyrallel/tests/test_parallel_processor.py: 48 warnings
+  /tmp/.local/lib/python3.13/site-packages/multiprocess/popen_fork.py:67: DeprecationWarning: This process (pid=28) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 49 warnings in 54.94s
+===RUNNER===pytest
+===DONE===

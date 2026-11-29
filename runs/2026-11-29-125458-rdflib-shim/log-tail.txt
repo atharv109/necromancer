@@ -1,0 +1,18 @@
+.F..                                                                     [100%]
+=================================== FAILURES ===================================
+________________________ SerializeTestCase.test_as_str _________________________
+self = <tests.test_serialize.SerializeTestCase testMethod=test_as_str>
+    def test_as_str(self):
+        """ Make sure decode works either way """
+        g = Graph()
+        g.add( (RDFS.Resource, RDF.type, RDFS.Resource))
+        self.assertEqual(expected, g.serialize(format="n3").strip())
+>       self.assertEqual(expected, g.serialize(format="n3").decode().strip())
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+tests/test_serialize.py:22: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_serialize.py::SerializeTestCase::test_as_str - AttributeErr...
+1 failed, 3 passed in 0.09s
+===RUNNER===pytest
+===DONE===

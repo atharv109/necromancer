@@ -1,0 +1,24 @@
+..................................................F..............        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_date_format _______________________________
+    def test_date_format():
+>       assert evaluate('date_format("%Y-%m-%d")|first', data=['15th August 2016']) == '2016-08-15'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_functions.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+shublang/shublang.py:349: in evaluate
+    data = eval(f'data|{expression}')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   NameError: name 'first' is not defined
+<string>:1: NameError
+=============================== warnings summary ===============================
+tests/test_functions.py::test_sub[test_input2-expected2]
+  <string>:1: SyntaxWarning: invalid escape sequence '\s'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_functions.py::test_date_format - NameError: name 'first' is...
+1 failed, 64 passed, 1 warning in 0.18s
+===RUNNER===pytest
+===DONE===

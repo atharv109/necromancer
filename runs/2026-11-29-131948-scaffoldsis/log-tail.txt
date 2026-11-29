@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+scaffoldsis/sis.py:40
+  /work/src/scaffoldsis-0.1.2/scaffoldsis/sis.py:40: SyntaxWarning: invalid escape sequence '\s'
+    match =  re.match("\s+(\S+)\s+(\S+)\s+\|\s+(\S+)\s+(\S+)\s+\|(.*)\s(\S+)", line)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.01s
+===RUNNER===pytest
+===DONE===

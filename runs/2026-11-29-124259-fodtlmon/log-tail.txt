@@ -1,0 +1,41 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/FodtlMon-1.1/fodtlmon/ltl/ltl.py:414: SyntaxWarning: invalid escape sequence '\/'
+  ltlfo = "\/"
+/work/src/FodtlMon-1.1/fodtlmon/ltl/ltl.py:546: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if len(prs) == 1 and prs[0] is "":
+E
+======================================================================
+ERROR: fodtlmon.parser.tests (unittest.loader._FailedTest.fodtlmon.parser.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: fodtlmon.parser.tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/FodtlMon-1.1/fodtlmon/parser/tests.py", line 21, in <module>
+    from fodtlmon.parser.Parser import *
+  File "/work/src/FodtlMon-1.1/fodtlmon/parser/Parser.py", line 21, in <module>
+    from fodtlmon.parser.FODTLListener import *
+  File "/work/src/FodtlMon-1.1/fodtlmon/parser/FODTLListener.py", line 4, in <module>
+    from .FODTLParser import FODTLParser
+  File "/work/src/FodtlMon-1.1/fodtlmon/parser/FODTLParser.py", line 87, in <module>
+    class FODTLParser ( Parser ):
+    ...<1249 lines>...
+                    return self.precpred(self._ctx, 4)
+  File "/work/src/FodtlMon-1.1/fodtlmon/parser/FODTLParser.py", line 91, in FODTLParser
+    atn = ATNDeserializer().deserialize(serializedATN())
+  File "/tmp/.local/lib/python3.13/site-packages/antlr4/atn/ATNDeserializer.py", line 28, in deserialize
+    self.checkVersion()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/tmp/.local/lib/python3.13/site-packages/antlr4/atn/ATNDeserializer.py", line 50, in checkVersion
+    raise Exception("Could not deserialize ATN with version {} (expected {}).".format(ord(version), SERIALIZED_VERSION))
+Exception: Could not deserialize ATN with version 3 (expected 4).
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

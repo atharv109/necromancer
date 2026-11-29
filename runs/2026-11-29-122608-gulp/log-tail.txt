@@ -1,0 +1,48 @@
+......FFF.                                                               [100%]
+=================================== FAILURES ===================================
+______________________ TestGulp.test_class_debug_level_0 _______________________
+self = <tests.test_gulp.TestGulp object at 0x72af9579b390>
+    def test_class_debug_level_0(self):
+        time.sleep(0.1)
+>       self.log.debug('debug')
+        ^^^^^^^^
+E       AttributeError: 'TestGulp' object has no attribute 'log'
+tests/test_gulp.py:77: AttributeError
+______________________ TestGulp.test_class_debug_level_1 _______________________
+self = <tests.test_gulp.TestGulp object at 0x72af957582b0>
+    @gulp.debug_log(10, logger_name='log_name')
+    def test_class_debug_level_1(self):
+        time.sleep(0.1)
+>       self.log.debug('y')
+        ^^^^^^^^
+E       AttributeError: 'TestGulp' object has no attribute 'log'
+tests/test_gulp.py:87: AttributeError
+----------------------------- Captured stdout call -----------------------------
+# function: test_class_debug_level_1
+______________________ TestGulp.test_class_debug_level_2 _______________________
+self = <tests.test_gulp.TestGulp object at 0x72af95758640>
+    def test_class_debug_level_2(self):
+        time.sleep(0.1)
+>       self.log.debug('debug')
+        ^^^^^^^^
+E       AttributeError: 'TestGulp' object has no attribute 'log'
+tests/test_gulp.py:96: AttributeError
+=============================== warnings summary ===============================
+tests/test_gulp.py::test_vars
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_gulp.py::test_vars returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_gulp.py::TestGulp::test_class_vars
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_gulp.py::TestGulp::test_class_vars returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_gulp.py::TestGulp::test_class_debug_level_0 - AttributeErro...
+FAILED tests/test_gulp.py::TestGulp::test_class_debug_level_1 - AttributeErro...
+FAILED tests/test_gulp.py::TestGulp::test_class_debug_level_2 - AttributeErro...
+3 failed, 7 passed, 2 warnings in 0.94s
+===RUNNER===pytest
+===DONE===

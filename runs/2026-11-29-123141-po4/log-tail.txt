@@ -1,0 +1,35 @@
+===INSTALLFAIL===
+Processing ./src/po4-0.2.0
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [20 lines of output]
+      /tmp/pip-build-env-ysq7_ku7/overlay/lib/python3.13/site-packages/flit/buildapi.py:2: UserWarning: A package has specified `build-backend = "flit.buildapi"` and is being built with Flit >= 3.10. This is likely to break in a future version. Please change the backend to flit_core.buildapi, and/or specify a maximum version of Flit.
+        warn('A package has specified `build-backend = "flit.buildapi"` and is being '
+      Traceback (most recent call last):
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+          ~~~~^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File "/tmp/pip-build-env-ysq7_ku7/overlay/lib/python3.13/site-packages/flit_core/buildapi.py", line 22, in get_requires_for_build_wheel
+          info = read_flit_config(pyproj_toml)
+        File "/tmp/pip-build-env-ysq7_ku7/overlay/lib/python3.13/site-packages/flit_core/config.py", line 75, in read_flit_config
+          return prep_toml_config(d, path)
+        File "/tmp/pip-build-env-ysq7_ku7/overlay/lib/python3.13/site-packages/flit_core/config.py", line 91, in prep_toml_config
+          raise ConfigError(
+          ...<3 lines>...
+          )
+      flit_core.config.ConfigError: The [tool.flit.metadata] table is no longer supported. Switch to the standard [project] table or require flit_core<4 to build this package.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/po4-0.2.0' when getting requirements to build wheel

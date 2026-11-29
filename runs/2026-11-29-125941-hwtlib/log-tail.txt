@@ -1,0 +1,60 @@
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_fifoWriterDisable
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_multiple - Valu...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_nop - ValueErro...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_normalOp - Valu...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_passdata - Valu...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_randomizedAll
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_randomizedIn - ...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_randomizedOut
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_stuckedData - V...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_tryMore - Value...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_tryMore2 - Valu...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_withPause - Val...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoTC::test_withPause2 - Va...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_doloop
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_fifoSingleWord
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_fifoWriterDisable
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_multiple
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_nop - Va...
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_normalOp
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_passdata
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_randomizedAll
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_randomizedIn
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_randomizedOut
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_stuckedData
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_tryMore
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_tryMore2
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_withPause
+ERROR hwtLib/tests/simulator/json_log_test.py::HsFifoJsonLogTC::test_withPause2
+ERROR hwtLib/tests/simulator/utils_test.py::SimulatorUtilsTC::test_pprintAgents
+ERROR hwtLib/tests/simulator/utils_test.py::SimulatorUtilsTC::test_pprintInterface
+ERROR hwtLib/xilinx/locallink/axis_conv_test.py::AxiS_localLinkConvTC::test_nop
+ERROR hwtLib/xilinx/locallink/axis_conv_test.py::AxiS_localLinkConvTC::test_simple
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_48b_noRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_48b_noRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_48b_inRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_48b_inRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_48b_outRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_48b_outRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_48b_inOutRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_48b_inOutRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_96b_noRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_96b_noRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_96b_inRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_96b_inRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_96b_outRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_96b_outRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_96b_inOutRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_96b_inOutRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_256b_noRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_256b_noRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_256b_inRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_256b_inRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_256b_outRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_256b_outRegsTC::test_40x_random
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_256b_inOutRegsTC::test_3x_exact
+ERROR hwtLib/xilinx/primitive/examples/dsp48e1Add_test.py::Dsp48e1Add_256b_inOutRegsTC::test_40x_random
+ERROR hwtLib/xilinx/slr_crossing_test.py::HsSlrCrossingTC::test_pass_data - V...
+394 failed, 165 passed, 11 warnings, 946 errors in 52.05s
+===RUNNER===pytest
+===DONE===

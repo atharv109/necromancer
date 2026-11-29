@@ -1,0 +1,60 @@
+tests/context.py:6: in <module>
+    import claudius
+claudius/__init__.py:18: in <module>
+    from .calc_field import sc_field, tt_field
+claudius/calc_field.py:7: in <module>
+    from claudius.Helmholtz_3d import sc_field as scf_H3d
+claudius/Helmholtz_3d/__init__.py:4: in <module>
+    from .calc_field import sc_field, tt_field
+claudius/Helmholtz_3d/calc_field.py:2: in <module>
+    from scipy.special import sph_harm
+E   ImportError: cannot import name 'sph_harm' from 'scipy.special' (/tmp/.local/lib/python3.13/site-packages/scipy/special/__init__.py)
+______________________ ERROR collecting tests/test_H3.py _______________________
+ImportError while importing test module '/work/src/claudius-1.1.1/tests/test_H3.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_H3.py:1: in <module>
+    from context import claudius
+tests/context.py:6: in <module>
+    import claudius
+claudius/__init__.py:18: in <module>
+    from .calc_field import sc_field, tt_field
+claudius/calc_field.py:7: in <module>
+    from claudius.Helmholtz_3d import sc_field as scf_H3d
+claudius/Helmholtz_3d/__init__.py:4: in <module>
+    from .calc_field import sc_field, tt_field
+claudius/Helmholtz_3d/calc_field.py:2: in <module>
+    from scipy.special import sph_harm
+E   ImportError: cannot import name 'sph_harm' from 'scipy.special' (/tmp/.local/lib/python3.13/site-packages/scipy/special/__init__.py)
+_____________________ ERROR collecting tests/test_core.py ______________________
+ImportError while importing test module '/work/src/claudius-1.1.1/tests/test_core.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_core.py:1: in <module>
+    from context import claudius as acs
+tests/context.py:6: in <module>
+    import claudius
+claudius/__init__.py:18: in <module>
+    from .calc_field import sc_field, tt_field
+claudius/calc_field.py:7: in <module>
+    from claudius.Helmholtz_3d import sc_field as scf_H3d
+claudius/Helmholtz_3d/__init__.py:4: in <module>
+    from .calc_field import sc_field, tt_field
+claudius/Helmholtz_3d/calc_field.py:2: in <module>
+    from scipy.special import sph_harm
+E   ImportError: cannot import name 'sph_harm' from 'scipy.special' (/tmp/.local/lib/python3.13/site-packages/scipy/special/__init__.py)
+=========================== short test summary info ============================
+ERROR dev/test_uinc_3d.py
+ERROR tests/test_H2.py
+ERROR tests/test_H3.py
+ERROR tests/test_core.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 1.21s
+===RUNNER===pytest
+===DONE===

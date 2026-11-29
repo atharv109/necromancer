@@ -1,0 +1,9 @@
+..........                                                               [100%]
+=============================== warnings summary ===============================
+toolkit/tests/test_observer.py:20
+  /work/src/design_pattern_toolkit-1.0a2/toolkit/tests/test_observer.py:20: PytestCollectionWarning: cannot collect test class 'TestEvent' because it has a __init__ constructor (from: toolkit/tests/test_observer.py)
+    class TestEvent(BaseEvent):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 1 warning in 0.05s
+===RUNNER===pytest
+===DONE===

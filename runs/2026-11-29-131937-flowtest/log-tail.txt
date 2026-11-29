@@ -1,0 +1,60 @@
+self = <flowtest.test_flowtest.TestScheduling testMethod=test_generate_flows_04>
+    def test_generate_flows_04(self):
+        graph = nx.DiGraph()
+        nx.add_path(graph, [1, 2, 3, 4])
+        graph.add_node('a', simple=True)
+        graph.add_edge(1, 'a')
+        graph.add_edge(2, 'a')
+        graph.add_edge(3, 'a')
+        graph.add_edge(4, 'a')
+>       flows = list(generate_flows(graph))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flowtest/test_flowtest.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+flowtest/__init__.py:27: in generate_flows
+    graph = _process_simple_nodes(graph)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+graph = <networkx.classes.digraph.DiGraph object at 0x7c008dd3da70>
+    def _process_simple_nodes(graph: nx.DiGraph) -> nx.DiGraph:
+        normal_nodes = [n for n, data in graph.nodes(data=True) if not data.get('simple', False)]
+        simple_nodes = [n for n, data in graph.nodes(data=True) if data.get('simple', False)]
+        result: nx.DiGraph = graph.subgraph(normal_nodes).copy(as_view=False)
+        for node in normal_nodes:
+>           result.node[node]['simple_nodes'] = set()
+            ^^^^^^^^^^^
+E           AttributeError: 'DiGraph' object has no attribute 'node'. Did you mean: 'nodes'?
+flowtest/__init__.py:16: AttributeError
+____________________ TestScheduling.test_generate_flows_05 _____________________
+self = <flowtest.test_flowtest.TestScheduling testMethod=test_generate_flows_05>
+    def test_generate_flows_05(self):
+        graph = nx.DiGraph()
+        nx.add_path(graph, [1, 2, 4])
+        nx.add_path(graph, [1, 3, 4])
+>       flows = list(generate_flows(graph))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flowtest/test_flowtest.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+flowtest/__init__.py:27: in generate_flows
+    graph = _process_simple_nodes(graph)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+graph = <networkx.classes.digraph.DiGraph object at 0x7c008dd3e060>
+    def _process_simple_nodes(graph: nx.DiGraph) -> nx.DiGraph:
+        normal_nodes = [n for n, data in graph.nodes(data=True) if not data.get('simple', False)]
+        simple_nodes = [n for n, data in graph.nodes(data=True) if data.get('simple', False)]
+        result: nx.DiGraph = graph.subgraph(normal_nodes).copy(as_view=False)
+        for node in normal_nodes:
+>           result.node[node]['simple_nodes'] = set()
+            ^^^^^^^^^^^
+E           AttributeError: 'DiGraph' object has no attribute 'node'. Did you mean: 'nodes'?
+flowtest/__init__.py:16: AttributeError
+=========================== short test summary info ============================
+FAILED flowtest/test_flowtest.py::TestScheduling::test_generate_flows_01 - At...
+FAILED flowtest/test_flowtest.py::TestScheduling::test_generate_flows_02 - At...
+FAILED flowtest/test_flowtest.py::TestScheduling::test_generate_flows_03 - At...
+FAILED flowtest/test_flowtest.py::TestScheduling::test_generate_flows_04 - At...
+FAILED flowtest/test_flowtest.py::TestScheduling::test_generate_flows_05 - At...
+5 failed in 0.14s
+===RUNNER===pytest
+===DONE===
