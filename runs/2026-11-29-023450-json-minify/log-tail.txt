@@ -1,0 +1,9 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+json_minify/__init__.py:20
+  /work/src/JSON_minify-0.3.0/json_minify/__init__.py:20: SyntaxWarning: invalid escape sequence '\*'
+    tokenizer = re.compile('"|(/\*)|(\*/)|(//)|\n|\r')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 0.28s
+===RUNNER===pytest
+===DONE===

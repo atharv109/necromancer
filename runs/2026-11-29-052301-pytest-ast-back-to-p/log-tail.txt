@@ -1,0 +1,60 @@
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+/usr/local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:176: in exec_module
+    source_hash, co = _rewrite_test(fn, self.config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:340: in _rewrite_test
+    rewrite_asserts(tree, source, strfn, config)
+/work/src/pytest-ast-back-to-python-1.2.1/pytest_ast_back_to_python.py:30: in replacement_rewrite_asserts
+    store.append(codegen.to_source(mod))
+                 ^^^^^^^^^^^^^^^^^^^^^^
+/work/src/pytest-ast-back-to-python-1.2.1/codegen.py:80: in to_source
+    return SourceGenerator(indent_with, add_line_information).process(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/work/src/pytest-ast-back-to-python-1.2.1/codegen.py:169: in process
+    self.visit(node)
+/usr/local/lib/python3.13/ast.py:422: in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+/work/src/pytest-ast-back-to-python-1.2.1/codegen.py:338: in visit_Module
+    self.generic_visit(node)
+/usr/local/lib/python3.13/ast.py:430: in generic_visit
+    self.visit(item)
+/usr/local/lib/python3.13/ast.py:422: in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+/work/src/pytest-ast-back-to-python-1.2.1/codegen.py:424: in visit_FunctionDef
+    self.body(node.body)
+/work/src/pytest-ast-back-to-python-1.2.1/codegen.py:299: in body
+    self.visit(stmt)
+/usr/local/lib/python3.13/ast.py:422: in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+/work/src/pytest-ast-back-to-python-1.2.1/codegen.py:357: in visit_Assign
+    self.visit_bareyield(node.value)
+/work/src/pytest-ast-back-to-python-1.2.1/codegen.py:324: in visit_bareyield
+    self.visit_bare(node)
+/work/src/pytest-ast-back-to-python-1.2.1/codegen.py:316: in visit_bare
+    self.visit(node)
+/usr/local/lib/python3.13/ast.py:422: in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+/work/src/pytest-ast-back-to-python-1.2.1/codegen.py:736: in visit_Attribute
+    if isinstance(node.value, Num):
+                              ^^^
+E   NameError: name 'Num' is not defined
+=========================== short test summary info ============================
+ERROR test_ast_as_python_off.py - NameError: name 'Num' is not defined
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.46s ===============================
+=========================== short test summary info ============================
+FAILED tests/test_ast_back_to_python.py::test_ast_as_python_on - Failed: rema...
+FAILED tests/test_ast_back_to_python.py::test_ast_as_python_off - Failed: nom...
+2 failed, 1 passed in 1.34s
+===RUNNER===pytest
+===DONE===

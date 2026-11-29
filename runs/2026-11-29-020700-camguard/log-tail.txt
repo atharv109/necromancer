@@ -1,0 +1,39 @@
+...................F....................................... [ 77%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ MailClientTest.test_should_send_mail _____________________
+self = <tests.test_bridge_api.MailClientTest testMethod=test_should_send_mail>
+    def setUp(self) -> None:
+        # MailClientSettings
+        self._mail_settings_mock = create_autospec(spec=MailClientSettings, spec_set=True)
+        type(self._mail_settings_mock).impl_type = PropertyMock(return_value=ImplementationType.DUMMY)
+        # settings should return MailClientSettings mock on load_settings
+        self._mail_settings_mock.load_settings = MagicMock(return_value=self._mail_settings_mock)
+        # DummyGDriveStorageSettings
+        self._dummy_mail_settings_mock = create_autospec(spec=DummyMailClientSettings, spec_set=True)
+        self._dummy_mail_settings_mock.load_settings = MagicMock(return_value=self._dummy_mail_settings_mock)
+        self._patcher = patch.multiple("camguard.bridge_api",
+                                       MailClientSettings=self._mail_settings_mock,
+                                       DummyMailClientSettings=self._dummy_mail_settings_mock)
+        self._patcher.start()
+        self._config_path = "."
+>       self.sut = MailClient(self._config_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_bridge_api.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/camguard/bridge_api.py:255: in __init__
+    self._get_impl()  # create impl objects
+    ^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/camguard/bridge_api.py:277: in _get_impl
+    from .dummy_mail_client import DummyMailClient
+/tmp/.local/lib/python3.13/site-packages/camguard/dummy_mail_client.py:8: in <module>
+    from camguard.certs import MAIL_CERT
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   from pkg_resources import resource_filename
+E   ModuleNotFoundError: No module named 'pkg_resources'
+/tmp/.local/lib/python3.13/site-packages/camguard/certs/__init__.py:2: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_bridge_api.py::MailClientTest::test_should_send_mail - Modu...
+1 failed, 75 passed, 13 subtests passed in 16.84s
+===RUNNER===pytest
+===DONE===

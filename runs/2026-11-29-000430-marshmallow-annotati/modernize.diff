@@ -1,0 +1,22 @@
+--- a/test/ext/test_attrs.py
++++ b/test/ext/test_attrs.py
+@@ -121,7 +121,7 @@
+             target = SomeClass
+ 
+     s = SomeClassSchema()
+-    assert s.fields["e"].metadata.keys() == {"hi"}
++    assert list(s.fields["e"].metadata.keys()) == {"hi"}
+     assert s.fields["e"].metadata["hi"] == "world"
+ 
+ 
+--- a/test/test_converter.py
++++ b/test/test_converter.py
+@@ -52,7 +52,7 @@
+     converter = BaseConverter(registry=registry_)
+     generated_fields = converter.convert_all(SomeType, ignore={"id", "name"})
+ 
+-    assert (generated_fields.keys() & {"id", "name"}) == set()
++    assert (list(generated_fields.keys()) & {"id", "name"}) == set()
+     assert set(generated_fields.keys()) == {"points"}
+ 
+ 

@@ -1,0 +1,12 @@
+ImportError while loading conftest '/work/src/tuneconfig-0.14.1/tests/conftest.py'.
+tests/conftest.py:11: in <module>
+    from tuneconfig import *
+tuneconfig/__init__.py:4: in <module>
+    from tuneconfig.plotter import ExperimentPlotter
+tuneconfig/plotter.py:10: in <module>
+    plt.style.use("seaborn-darkgrid")
+/tmp/.local/lib/python3.13/site-packages/matplotlib/style/__init__.py:132: in use
+    raise OSError(
+E   OSError: 'seaborn-darkgrid' is not a valid package style, path of style file, URL of style file, or library style name (library styles are listed in `style.available`)
+===RUNNER===pytest
+===DONE===

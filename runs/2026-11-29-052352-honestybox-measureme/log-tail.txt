@@ -1,0 +1,60 @@
+..........................................F.................             [100%]
+=================================== FAILURES ===================================
+__________________ ErrorsTestCase.test_netflix_api_parse_err ___________________
+self = <measurement.plugins.netflix_fast.tests.test_measurements.ErrorsTestCase testMethod=test_netflix_api_parse_err>
+mock_get_session = <MagicMock name='Session' id='123612870503328'>
+    @mock.patch("requests.Session")
+    def test_netflix_api_parse_err(self, mock_get_session):
+        mock_error_result = NetflixFastMeasurementResult(
+            id=("1"),
+            download_rate=None,
+            download_rate_unit=None,
+            download_size=None,
+            download_size_unit=None,
+            asn=None,
+            ip=None,
+            isp=None,
+            city=None,
+            country=None,
+            urlcount=self.nft.urlcount,
+            reason_terminated=None,
+            errors=[
+                Error(
+                    key="netflix-api-parse",
+                    description=NETFLIX_ERRORS.get("netflix-api-parse", ""),
+                    traceback="string indices must be integers",
+                )
+            ],
+        )
+        mock_session = mock.MagicMock()
+        mock_resp = mock.MagicMock()
+        mock_resp.text = '<script src="(This is the script)">'
+        mock_script_resp = mock.MagicMock()
+        mock_script_resp.text = (
+            'This is the script response, containing token:"This is the token"'
+        )
+        mock_api_resp = mock.MagicMock()
+        mock_api_resp.json.side_effect = {"correct_values": "are not in here >:)"}
+        mock_session.get.side_effect = [mock_resp, mock_script_resp, mock_api_resp]
+        mock_get_session.return_value = mock_session
+>       assert self.nft._get_fast_result() == mock_error_result
+E       assert NetflixFastMe...rminated=None) == NetflixFastMe...rminated=None)
+E         
+E         Omitting 12 identical items, use -vv to show
+E         Differing attributes:
+E         ['errors']
+E         
+E         Drill down into differing attribute errors:
+E           errors: [Error(key='netflix-api-parse', description='Netflix test failed interpret elements of the decoded JSON', traceback="string indices must be integers, not 'str'")] != [Error(key='netflix-api-parse', description='Netflix test failed interpret elements of the decoded JSON', traceback='string indices must be integers')]...
+E         
+E         ...Full output truncated, use '-vv' to show
+measurement/plugins/netflix_fast/tests/test_measurements.py:555: AssertionError
+=========================== short test summary info ============================
+FAILED measurement/plugins/netflix_fast/tests/test_measurements.py::ErrorsTestCase::test_netflix_api_parse_err
+1 failed, 59 passed in 7.57s
+Exception ignored in: <_Py3Utf8Output name=6 encoding='utf8'>
+OSError: [Errno 9] Bad file descriptor
+Exception ignored in: <_Py3Utf8Output name=8 encoding='utf8'>
+OSError: [Errno 9] Bad file descriptor
+===RUNNER===pytest
+===DONE===

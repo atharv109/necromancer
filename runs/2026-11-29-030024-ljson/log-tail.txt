@@ -1,0 +1,56 @@
+............EEEE.................                                        [100%]
+==================================== ERRORS ====================================
+____________________ ERROR at setup of test_speedup_delete _____________________
+file /work/src/ljson-0.5.4/test/test_ljson_disk.py, line 294
+  @pytest.mark.slow
+  def test_speedup_delete(tmpdir, benchmark):
+E       fixture 'benchmark' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ljson-0.5.4/test/test_ljson_disk.py:294
+_____________________ ERROR at setup of test_speedup_edit ______________________
+file /work/src/ljson-0.5.4/test/test_ljson_disk.py, line 297
+  @pytest.mark.slow
+  def test_speedup_edit(tmpdir, benchmark):
+E       fixture 'benchmark' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ljson-0.5.4/test/test_ljson_disk.py:297
+___________________ ERROR at setup of test_speedup_contains ____________________
+file /work/src/ljson-0.5.4/test/test_ljson_disk.py, line 301
+  @pytest.mark.slow
+  def test_speedup_contains(tmpdir, benchmark):
+E       fixture 'benchmark' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ljson-0.5.4/test/test_ljson_disk.py:301
+________________ ERROR at setup of test_speedup_selection_iter _________________
+file /work/src/ljson-0.5.4/test/test_ljson_disk.py, line 304
+  @pytest.mark.slow
+  def test_speedup_selection_iter(tmpdir, benchmark):
+E       fixture 'benchmark' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ljson-0.5.4/test/test_ljson_disk.py:304
+=============================== warnings summary ===============================
+test/test_ljson_disk.py:294
+  /work/src/ljson-0.5.4/test/test_ljson_disk.py:294: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+test/test_ljson_disk.py:297
+  /work/src/ljson-0.5.4/test/test_ljson_disk.py:297: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+test/test_ljson_disk.py:301
+  /work/src/ljson-0.5.4/test/test_ljson_disk.py:301: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+test/test_ljson_disk.py:304
+  /work/src/ljson-0.5.4/test/test_ljson_disk.py:304: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_ljson_disk.py::test_speedup_delete
+ERROR test/test_ljson_disk.py::test_speedup_edit
+ERROR test/test_ljson_disk.py::test_speedup_contains
+ERROR test/test_ljson_disk.py::test_speedup_selection_iter
+29 passed, 4 warnings, 4 errors in 1.45s
+===RUNNER===pytest
+===DONE===

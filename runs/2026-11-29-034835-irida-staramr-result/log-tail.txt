@@ -1,0 +1,9 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+irida_staramr_results/test_unit/test_downloader.py::TestDownloader::test_get_output_file
+  /work/src/irida-staramr-results-0.3.1/irida_staramr_results/downloader.py:87: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    date = datetime.utcfromtimestamp(timestamp/1000)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning in 2.39s
+===RUNNER===pytest
+===DONE===

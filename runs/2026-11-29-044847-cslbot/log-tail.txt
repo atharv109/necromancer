@@ -1,0 +1,14 @@
+=============================== warnings summary ===============================
+cslbot/helpers/config.py:24
+  /work/src/CslBot-0.21/cslbot/helpers/config.py:24: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import Requirement, resource_string
+cslbot/helpers/orm.py:28
+  /work/src/CslBot-0.21/cslbot/helpers/orm.py:28: MovedIn20Warning: The ``as_declarative()`` function is now available as sqlalchemy.orm.as_declarative() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    @as_declarative()
+cslbot/helpers/arguments.py:87
+  /work/src/CslBot-0.21/cslbot/helpers/arguments.py:87: SyntaxWarning: invalid escape sequence '\d'
+    zipcode = re.search('\d{5}', value)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 warnings in 9.79s
+===RUNNER===pytest
+===TIMEOUT===

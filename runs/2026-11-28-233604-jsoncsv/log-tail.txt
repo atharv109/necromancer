@@ -1,0 +1,42 @@
+...FFF...............                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ Testjsoncsv.test_jsoncsv_expand ________________________
+self = <tests.test_jsoncsv.Testjsoncsv testMethod=test_jsoncsv_expand>
+    def test_jsoncsv_expand(self):
+        runner = CliRunner()
+        args = ['-e', 'fixture/files/raw.0.json',
+                'fixture/files/tmp.expand.0.json']
+        result = runner.invoke(jsoncsv, args=args)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_jsoncsv.py:18: AssertionError
+___________________ Testjsoncsv.test_jsoncsv_expand_restore ____________________
+self = <tests.test_jsoncsv.Testjsoncsv testMethod=test_jsoncsv_expand_restore>
+    def test_jsoncsv_expand_restore(self):
+        runner = CliRunner(echo_stdin=True)
+        result = runner.invoke(jsoncsv,
+                               args=['-e', 'fixture/files/raw.2.json',
+                                     'fixture/files/tmp.expand.2.json'])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_jsoncsv.py:32: AssertionError
+_______________ Testjsoncsv.test_jsoncsv_expand_with_json_array ________________
+self = <tests.test_jsoncsv.Testjsoncsv testMethod=test_jsoncsv_expand_with_json_array>
+    def test_jsoncsv_expand_with_json_array(self):
+        runner = CliRunner()
+        args = ['-e', 'fixture/files/raw.1.json',
+                'fixture/files/tmp.expand.1.json', '-A']
+        result = runner.invoke(jsoncsv, args=args)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_jsoncsv.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_jsoncsv.py::Testjsoncsv::test_jsoncsv_expand - assert 2 == 0
+FAILED tests/test_jsoncsv.py::Testjsoncsv::test_jsoncsv_expand_restore - asse...
+FAILED tests/test_jsoncsv.py::Testjsoncsv::test_jsoncsv_expand_with_json_array
+3 failed, 18 passed in 0.67s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        """
+        if not 1 >= prob > 0:
+            raise ValueError("The value of `prob` must be in the (0, 1] interval.")
+        ary, axes = process_ary_axes(ary, axis)
+        is_discrete = np.issubdtype(ary.dtype, np.integer) or np.issubdtype(ary.dtype, np.bool_)
+        is_multimodal = method.startswith("multimodal")
+        if is_multimodal and circular and is_discrete:
+            raise ValueError("Multimodal hdi not supported for discrete circular data.")
+        if is_discrete and method == "multimodal_sample":
+            raise ValueError("Method multimodal_sample not supported for discrete data.")
+        hdi_func = {
+            "nearest": self._hdi_nearest,
+            "multimodal": (
+                self._hdi_multimodal_discrete if is_discrete else self._hdi_multimodal_continuous
+            ),
+            "multimodal_sample": self._hdi_multimodal_continuous,
+        }[method]
+        hdi_array = make_ufunc(
+            hdi_func,
+            n_output=1,
+            n_input=1,
+            n_dims=len(axes),
+        )
+        func_kwargs = {
+            "prob": prob,
+            "skipna": skipna,
+            "out_shape": (max_modes, 2) if is_multimodal else (2,),
+            "circular": circular,
+        }
+        if is_multimodal:
+            func_kwargs["max_modes"] = max_modes
+            if is_discrete:
+                func_kwargs.pop("circular")
+                func_kwargs.pop("skipna")
+            else:
+                func_kwargs["bw"] = "isj" if not circular else "taylor"
+            func_kwargs.update(kwargs)
+        else:
+            extra_kwargs = list(kwargs.keys())
+            if "hdi_prob" in kwargs:
+>               raise TypeError(
+                    "hdi got an unexpected keyword argument: 'hdi_prob'. "
+                    "The 'hdi_prob' argument was renamed to 'prob' in arviz-stats 1.0. "
+                    "Use 'prob' instead (e.g. prob=0.95). "
+                    "See the HDI Function Changes section in the migration guide: "
+                    "https://python.arviz.org/en/stable/user_guide/migration_guide.html#hdi-function-changes"
+                )
+E               TypeError: hdi got an unexpected keyword argument: 'hdi_prob'. The 'hdi_prob' argument was renamed to 'prob' in arviz-stats 1.0. Use 'prob' instead (e.g. prob=0.95). See the HDI Function Changes section in the migration guide: https://python.arviz.org/en/stable/user_guide/migration_guide.html#hdi-function-changes
+/tmp/.local/lib/python3.13/site-packages/arviz_stats/base/array.py:188: TypeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_bayespropestimation.py::test_BayesProportionsEstimation_quantile_summary_returns_correct_results
+FAILED tests/test_bayespropestimation.py::test_BayesProportionsEstimation_hdi_summary_returns_correct_results
+2 failed, 24 passed, 1 warning in 9.58s
+===RUNNER===pytest
+===DONE===

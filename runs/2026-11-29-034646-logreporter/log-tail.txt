@@ -1,0 +1,60 @@
+    logger.warn("testing" * 30)
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_morethanonce
+  /work/src/repo/tests/test_reporter_log_handler.py:92: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("test message")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_morethanonce
+  /work/src/repo/tests/test_reporter_log_handler.py:96: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("test message")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_report_cancelled
+  /work/src/repo/tests/test_reporter_log_handler.py:217: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("testing")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_report_commited
+  /work/src/repo/tests/test_reporter_log_handler.py:199: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("testing")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_report_max_length_2line
+  /work/src/repo/tests/test_reporter_log_handler.py:274: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("testing")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_report_max_length_2line
+  /work/src/repo/tests/test_reporter_log_handler.py:275: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("message")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_report_max_length_2line
+  /work/src/repo/tests/test_reporter_log_handler.py:276: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("abcdefg")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_report_max_length_cancelled
+  /work/src/repo/tests/test_reporter_log_handler.py:254: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("testing")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_report_max_length_cancelled
+  /work/src/repo/tests/test_reporter_log_handler.py:255: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("message")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_report_max_length_commited
+  /work/src/repo/tests/test_reporter_log_handler.py:235: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("testing")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_report_max_length_commited
+  /work/src/repo/tests/test_reporter_log_handler.py:236: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("message")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_twice
+  /work/src/repo/tests/test_reporter_log_handler.py:78: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("test message")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_twice
+  /work/src/repo/tests/test_reporter_log_handler.py:79: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("test message")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_get_text_warning
+  /work/src/repo/tests/test_reporter_log_handler.py:53: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("test message")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_handler_multiple_registration
+  /work/src/repo/tests/test_reporter_log_handler.py:434: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("test message")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_hastext_there_text
+  /work/src/repo/tests/test_reporter_log_handler.py:382: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("test message")
+tests/test_reporter_log_handler.py::TestReporterLogHandler::test_original_path
+  /work/src/repo/tests/test_reporter_log_handler.py:36: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn("test message")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_discordwhreporter.py::TestDiscordWHReporter::test_sendtext
+FAILED tests/test_discordwhreporter.py::TestDiscordWHReporter::test_sendtext_2record
+FAILED tests/test_discordwhreporter.py::TestDiscordWHReporter::test_sendtext_hasmessage
+3 failed, 43 passed, 49 warnings in 3.23s
+===RUNNER===pytest
+===DONE===

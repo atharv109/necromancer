@@ -1,0 +1,60 @@
+      ],
+      "Storage Service events": [
+        {
+          "count": 1,
+          "event_name": "Package information viewed",
+          "users": [
+            "test2"
+          ]
+        }
+      ]
+    }"""
+        runner = CliRunner()
+        with runner.isolated_filesystem():
+            result = runner.invoke(click_main_fn, ["overview", ACCESS_LOG])
+>           assert result.exit_code == 0
+E           assert 2 == 0
+E            +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_cli.py:113: AssertionError
+_____________________ test_cef_integration_overview_errors _____________________
+    def test_cef_integration_overview_errors():
+        """Test integration writing JSON output with errors."""
+        runner = CliRunner()
+        with runner.isolated_filesystem():
+            result = runner.invoke(click_main_fn, ["overview", BROKEN_ACCESS_LOG])
+>           assert result.exit_code == 0
+E           assert 2 == 0
+E            +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_cli.py:122: AssertionError
+=============================== warnings summary ===============================
+tests/test_cli.py::test_cef_integration_write_cef_to_file
+  /work/src/auditmatica-0.1.0/tests/test_cli.py:43: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_cli.py::test_cef_integration_write_cef_to_syslog
+  /work/src/auditmatica-0.1.0/tests/test_cli.py:59: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_cli.py::test_cef_integration_overview
+  /work/src/auditmatica-0.1.0/tests/test_cli.py:111: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_cli.py::test_cef_integration_overview_errors
+  /work/src/auditmatica-0.1.0/tests/test_cli.py:120: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_access_log_parser.py::test_parse_log_line[/work/src/auditmatica-0.1.0/tests/fixtures/one_line_access_log_with_user.log-expected_return_value0]
+FAILED tests/test_access_log_parser.py::test_parse_log_line[/work/src/auditmatica-0.1.0/tests/fixtures/one_line_access_log_with_user_diacritics.log-expected_return_value1]
+FAILED tests/test_access_log_parser.py::test_parse_log_line[/work/src/auditmatica-0.1.0/tests/fixtures/one_line_access_log_no_user.log-expected_return_value2]
+FAILED tests/test_access_log_parser.py::test_parse_log_line[/work/src/auditmatica-0.1.0/tests/fixtures/access_log_with_urls_to_filter.log-expected_return_value3]
+FAILED tests/test_access_log_parser.py::test_parse_log_line[/work/src/auditmatica-0.1.0/tests/fixtures/one_line_access_log_am_login.log-expected_return_value4]
+FAILED tests/test_access_log_parser.py::test_parse_log_line[/work/src/auditmatica-0.1.0/tests/fixtures/one_line_access_log_ss_login.log-expected_return_value5]
+FAILED tests/test_access_log_parser.py::test_parse_log_line[/work/src/auditmatica-0.1.0/tests/fixtures/one_line_access_log_default_log_format.log-expected_return_value6]
+FAILED tests/test_access_log_parser.py::test_parse_log_line[/work/src/auditmatica-0.1.0/tests/fixtures/one_line_api_call_curl.log-expected_return_value7]
+FAILED tests/test_cli.py::test_cef_integration_write_cef_to_stdout - TypeErro...
+FAILED tests/test_cli.py::test_cef_integration_write_cef_to_file - assert 2 == 0
+FAILED tests/test_cli.py::test_cef_integration_write_cef_to_syslog - assert 2...
+FAILED tests/test_cli.py::test_cef_integration_write_cef_errors - TypeError: ...
+FAILED tests/test_cli.py::test_cef_integration_overview - assert 2 == 0
+FAILED tests/test_cli.py::test_cef_integration_overview_errors - assert 2 == 0
+14 failed, 104 passed, 4 warnings in 1.56s
+===RUNNER===pytest
+===DONE===

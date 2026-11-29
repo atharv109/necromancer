@@ -1,0 +1,38 @@
+..s..s.........sFF.....s.....                                            [100%]
+=================================== FAILURES ===================================
+________________ TestTransformer.test_optimizer_pf6_100_before _________________
+self = <test_transformer.TestTransformer testMethod=test_optimizer_pf6_100_before>
+    def test_optimizer_pf6_100_before(self):
+        """Try to parse pf6_100 in the optimizer resource folder."""
+        pf6_100_before = Path(__file__).parents[
+                             1] / "resources" / "optimizer" / "PF" / "pf6_100_before"
+        parser = self.parser()
+>       with open(str(pf6_100_before), 'r') as quipper_file:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/quippy-0.3.3/resources/optimizer/PF/pf6_100_before'
+test/test_transformer.py:249: FileNotFoundError
+_________________ TestTransformer.test_optimizer_pf6_30_before _________________
+self = <test_transformer.TestTransformer testMethod=test_optimizer_pf6_30_before>
+    def test_optimizer_pf6_30_before(self):
+        """Try to parse all files in the optimizer resource folder."""
+        pf6_30_before = Path(__file__).parents[
+                            1] / "resources" / "optimizer" / "PF" / "pf6_30_before"
+        parser = self.parser()
+>       with open(str(pf6_30_before)) as quipper_file:
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/quippy-0.3.3/resources/optimizer/PF/pf6_30_before'
+test/test_transformer.py:237: FileNotFoundError
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/lark/utils.py:121
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:121: DeprecationWarning: module 'sre_parse' is deprecated
+    import sre_parse
+../../../tmp/.local/lib/python3.13/site-packages/lark/utils.py:122
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:122: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_transformer.py::TestTransformer::test_optimizer_pf6_100_before
+FAILED test/test_transformer.py::TestTransformer::test_optimizer_pf6_30_before
+2 failed, 23 passed, 4 skipped, 2 warnings in 1.00s
+===RUNNER===pytest
+===DONE===

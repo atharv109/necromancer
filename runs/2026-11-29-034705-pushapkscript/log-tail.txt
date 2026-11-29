@@ -1,0 +1,44 @@
+==================================== ERRORS ====================================
+_____________ ERROR collecting pushapkscript/test/test_publish.py ______________
+ImportError while importing test module '/work/src/pushapkscript-5.0.0/pushapkscript/test/test_publish.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pushapkscript/test/test_publish.py:5: in <module>
+    from pushapkscript.publish import publish
+pushapkscript/publish.py:3: in <module>
+    from mozapkpublisher.push_apk import push_apk
+/tmp/.local/lib/python3.13/site-packages/mozapkpublisher/push_apk.py:7: in <module>
+    from mozapkpublisher.common.apk import add_apk_checks_arguments, extract_and_check_apks_metadata
+/tmp/.local/lib/python3.13/site-packages/mozapkpublisher/common/apk/__init__.py:6: in <module>
+    from mozapkpublisher.common.apk.extractor import extract_metadata
+/tmp/.local/lib/python3.13/site-packages/mozapkpublisher/common/apk/extractor.py:7: in <module>
+    from androguard.core.bytecodes import apk as androguard
+E   ModuleNotFoundError: No module named 'androguard.core.bytecodes'
+______________ ERROR collecting pushapkscript/test/test_script.py ______________
+ImportError while importing test module '/work/src/pushapkscript-5.0.0/pushapkscript/test/test_script.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pushapkscript/test/test_script.py:11: in <module>
+    from pushapkscript import publish, jarsigner, task, manifest
+pushapkscript/publish.py:3: in <module>
+    from mozapkpublisher.push_apk import push_apk
+/tmp/.local/lib/python3.13/site-packages/mozapkpublisher/push_apk.py:7: in <module>
+    from mozapkpublisher.common.apk import add_apk_checks_arguments, extract_and_check_apks_metadata
+/tmp/.local/lib/python3.13/site-packages/mozapkpublisher/common/apk/__init__.py:6: in <module>
+    from mozapkpublisher.common.apk.extractor import extract_metadata
+/tmp/.local/lib/python3.13/site-packages/mozapkpublisher/common/apk/extractor.py:7: in <module>
+    from androguard.core.bytecodes import apk as androguard
+E   ModuleNotFoundError: No module named 'androguard.core.bytecodes'
+=========================== short test summary info ============================
+ERROR pushapkscript/test/test_publish.py
+ERROR pushapkscript/test/test_script.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 3.41s
+===RUNNER===pytest
+===DONE===

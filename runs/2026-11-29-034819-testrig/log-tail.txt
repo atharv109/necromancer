@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+testrig/parser.py:137
+  /work/src/testrig-0.2/testrig/parser.py:137: SyntaxWarning: invalid escape sequence '\s'
+    m = re.search('^([^\t ]+::test_[^\t ]+)\s+', line)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.74s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,32 @@
+no tests ran in 0.24s
+===RUNNER===pytest
+..........................F...................................................................................................
+======================================================================
+FAIL: test_setup_version (intelhex.test.TestInSubprocess.test_setup_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/intelhex-2.3.0/intelhex/test.py", line 1696, in test_setup_version
+    self.versionChecker('%s setup.py --version')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/intelhex-2.3.0/intelhex/test.py", line 1692, in versionChecker
+    self.assertEqual(version_str, output.rstrip())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2.3.0' != 'Traceback (most recent call last):\n  Fil[407 chars]ls\''
+- 2.3.0
++ Traceback (most recent call last):
++   File "/work/src/intelhex-2.3.0/setup.py", line 40, in <module>
++     from setuptools import setup
++ ModuleNotFoundError: No module named 'setuptools'
++ 
++ During handling of the above exception, another exception occurred:
++ 
++ Traceback (most recent call last):
++   File "/work/src/intelhex-2.3.0/setup.py", line 42, in <module>
++     from distutils.core import setup
++ ModuleNotFoundError: No module named 'distutils'
+----------------------------------------------------------------------
+Ran 126 tests in 0.427s
+FAILED (failures=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

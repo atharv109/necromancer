@@ -1,0 +1,60 @@
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.13/urllib/request.py", line 489, in open
+      response = self._open(req, data)
+    File "/usr/local/lib/python3.13/urllib/request.py", line 506, in _open
+      result = self._call_chain(self.handle_open, protocol, protocol +
+                                '_open', req)
+    File "/usr/local/lib/python3.13/urllib/request.py", line 466, in _call_chain
+      result = func(*args)
+    File "/usr/local/lib/python3.13/urllib/request.py", line 1360, in http_open
+      return self.do_open(http.client.HTTPConnection, req)
+             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.13/urllib/request.py", line 1334, in do_open
+      raise URLError(err)
+  urllib.error.URLError: <urlopen error timed out>
+  During handling of the above exception, another exception occurred:
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/pySmartDL-1.3.4/pySmartDL/pySmartDL.py", line 675, in post_threadpool_actions
+      SmartDLObj.try_next_mirror(HashFailedException(os.path.basename(dest_path), hash, SmartDLObj.hash_code))
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/pySmartDL-1.3.4/pySmartDL/pySmartDL.py", line 358, in try_next_mirror
+      self.start()
+      ~~~~~~~~~~^^
+    File "/work/src/pySmartDL-1.3.4/pySmartDL/pySmartDL.py", line 274, in start
+      self.start(blocking)
+      ~~~~~~~~~~^^^^^^^^^^
+    File "/work/src/pySmartDL-1.3.4/pySmartDL/pySmartDL.py", line 267, in start
+      urlObj = urllib.request.urlopen(req, timeout=self.timeout, context=self.context)
+    File "/usr/local/lib/python3.13/urllib/request.py", line 189, in urlopen
+      return opener.open(url, data, timeout)
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.13/urllib/request.py", line 495, in open
+      response = meth(req, response)
+    File "/usr/local/lib/python3.13/urllib/request.py", line 604, in http_response
+      response = self.parent.error(
+          'http', request, response, code, msg, hdrs)
+    File "/usr/local/lib/python3.13/urllib/request.py", line 533, in error
+      return self._call_chain(*args)
+             ~~~~~~~~~~~~~~~~^^^^^^^
+    File "/usr/local/lib/python3.13/urllib/request.py", line 466, in _call_chain
+      result = func(*args)
+    File "/usr/local/lib/python3.13/urllib/request.py", line 613, in http_error_default
+      raise HTTPError(req.full_url, code, msg, hdrs, fp)
+  urllib.error.HTTPError: HTTP Error 404: Not Found
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_pySmartDL.py::TestSmartDL::test_speed_limiting - AssertionEr...
+FAILED test/test_pySmartDL.py::TestSmartDL::test_unicode - urllib.error.HTTPE...
+FAILED test/test_pySmartDL.py::test_suite - AttributeError: module 'unittest'...
+3 failed, 10 passed, 1 warning in 91.23s (0:01:31)
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,24 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_________________________ test_command_line_interface __________________________
+    def test_command_line_interface():
+        """Test the CLI."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_lz_validation.py:34: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+lz_validation/cli.py:12
+  /work/src/lz_validation-0.0.4/lz_validation/cli.py:12: DeprecationWarning: 'MultiCommand' is deprecated and will be removed in Click 9.0. Use 'Group' instead.
+    class LzCLI(click.MultiCommand):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_lz_validation.py::test_command_line_interface - assert 2 == 0
+1 failed, 1 passed, 2 warnings in 2.69s
+===RUNNER===pytest
+===DONE===

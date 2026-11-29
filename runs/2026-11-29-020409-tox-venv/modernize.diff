@@ -1,0 +1,11 @@
+--- a/tests/test_z_cmdline.py
++++ b/tests/test_z_cmdline.py
+@@ -484,7 +484,7 @@
+     assert data["reportversion"] == "1"
+     assert data["toxversion"] == tox.__version__
+ 
+-    for env_data in data["testenvs"].values():
++    for env_data in list(data["testenvs"].values()):
+         for command_type in ("setup", "test"):
+             if command_type not in env_data:
+                 assert False, "missing {}".format(command_type)

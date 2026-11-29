@@ -1,0 +1,24 @@
+no tests ran in 0.40s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: abl.vpath.base (unittest.loader._FailedTest.abl.vpath.base)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: abl.vpath.base
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/abl.vpath-0.10/abl/vpath/base/__init__.py", line 22, in <module>
+    from .fs import URI, FileSystem, BaseUri, RevisionedFileSystem, RevisionedUri
+  File "/work/src/abl.vpath-0.10/abl/vpath/base/fs.py", line 14, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

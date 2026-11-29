@@ -1,0 +1,60 @@
+E           StopIteration
+/usr/local/lib/python3.13/importlib/metadata/__init__.py:262: StopIteration
+During handling of the above exception, another exception occurred:
+self = <configerus.test.test_4_validate.JsonSchemaValidate testMethod=test_validate_jsonschema_load_valid>
+    def test_validate_jsonschema_load_valid(self):
+        """just do a minimal jsonschema validation"""
+>       config = self._simple_validate_config()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+configerus/test/test_4_validate.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+configerus/test/test_4_validate.py:42: in _simple_validate_config
+    config = configerus.new_config()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+configerus/__init__.py:41: in new_config
+    config.bootstrap(bootstrap_entrypoint_id)
+configerus/config.py:110: in bootstrap
+    entry_points = metadata.entry_points()[CONFIGERUS_BOOTSTRAP_ENTRYPOINT]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = EntryPoints((EntryPoint(name='dict', value='configerus.contrib.dict:configerus_bootstrap', group='configerus.bootstrap...', group='console_scripts'), EntryPoint(name='pytest', value='_pytest.config:_console_main', group='console_scripts')))
+name = 'configerus.bootstrap'
+    def __getitem__(self, name: str) -> EntryPoint:  # type: ignore[override]
+        """
+        Get the EntryPoint in self matching name.
+        """
+        try:
+            return next(iter(self.select(name=name)))
+        except StopIteration:
+>           raise KeyError(name)
+E           KeyError: 'configerus.bootstrap'
+/usr/local/lib/python3.13/importlib/metadata/__init__.py:264: KeyError
+=========================== short test summary info ============================
+FAILED configerus/test/test_1_load.py::BasicConstruct::test_construct_2_single_bootstrap
+FAILED configerus/test/test_1_load.py::BasicConstruct::test_construct_3_default_bootsraps
+FAILED configerus/test/test_3_config_copy.py::ConfigBehaviour::test_copy_safety
+FAILED configerus/test/test_4_validate.py::JsonSchemaValidate::test_validate_jsonschema_get
+FAILED configerus/test/test_4_validate.py::JsonSchemaValidate::test_validate_jsonschema_load_invalid
+FAILED configerus/test/test_4_validate.py::JsonSchemaValidate::test_validate_jsonschema_load_valid
+ERROR configerus/test/test_2_config_get_behaviour.py::test_config_cleanup
+ERROR configerus/test/test_2_config_get_behaviour.py::ConfigBehaviour::test_basic_combined
+ERROR configerus/test/test_2_config_get_behaviour.py::ConfigBehaviour::test_dot_notation
+ERROR configerus/test/test_2_config_get_behaviour.py::ConfigBehaviour::test_get_multiple_keys
+ERROR configerus/test/test_2_config_get_behaviour.py::ConfigBehaviour::test_overrides
+ERROR configerus/test/test_2_config_get_behaviour.py::ConfigBehaviour::test_source_env_basic
+ERROR configerus/test/test_5_templating.py::test_config_cleanup
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_crazy_stuff
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_deep_formatting
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_file_templating
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_format_dot_notation
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_format_embedding_and_casting
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_format_passthrough
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_format_sane
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_format_with_defaults
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_format_with_sources
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_get_formatted
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_missing_raises_exceptions
+ERROR configerus/test/test_5_templating.py::ConfigTemplating::test_special_formats
+6 failed, 13 passed, 19 errors in 9.48s
+===RUNNER===pytest
+===DONE===

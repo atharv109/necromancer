@@ -1,0 +1,46 @@
+.....................F.FFFF................................              [100%]
+=================================== FAILURES ===================================
+___________________________ TestUnit.test_attributes ___________________________
+self = <biobuilder.tests.test_unit.TestUnit object at 0x71eac954efd0>
+    def test_attributes(self):
+>       assert self.unit.unit_name == 'm'
+               ^^^^^^^^^
+E       AttributeError: 'TestUnit' object has no attribute 'unit'
+biobuilder/tests/test_unit.py:26: AttributeError
+________________________ TestUnit.test_isDimensionLess _________________________
+self = <biobuilder.tests.test_unit.TestUnit object at 0x71ea97b2df30>
+    def test_isDimensionLess(self):
+>       assert not self.unit.isDimensionLess()
+                   ^^^^^^^^^
+E       AttributeError: 'TestUnit' object has no attribute 'unit'
+biobuilder/tests/test_unit.py:41: AttributeError
+_____________________ TestUnit.test_setRelativeValueToOne ______________________
+self = <biobuilder.tests.test_unit.TestUnit object at 0x71ea97b2de00>
+    def test_setRelativeValueToOne(self):
+>       self.unit.setRelativeValueToOne()
+        ^^^^^^^^^
+E       AttributeError: 'TestUnit' object has no attribute 'unit'
+biobuilder/tests/test_unit.py:45: AttributeError
+_______________________________ TestUnit.test_eq _______________________________
+self = <biobuilder.tests.test_unit.TestUnit object at 0x71ea97bb4710>
+    def test_eq(self):
+>       assert self.unit == Unit(BaseDimension(length_dimension=1), 1e-10)
+               ^^^^^^^^^
+E       AttributeError: 'TestUnit' object has no attribute 'unit'
+biobuilder/tests/test_unit.py:49: AttributeError
+_______________________________ TestUnit.test_ne _______________________________
+self = <biobuilder.tests.test_unit.TestUnit object at 0x71ea97b0b790>
+    def test_ne(self):
+>       assert self.unit != Unit(BaseDimension(length_dimension=2), 1e-10)
+               ^^^^^^^^^
+E       AttributeError: 'TestUnit' object has no attribute 'unit'
+biobuilder/tests/test_unit.py:53: AttributeError
+=========================== short test summary info ============================
+FAILED biobuilder/tests/test_unit.py::TestUnit::test_attributes - AttributeEr...
+FAILED biobuilder/tests/test_unit.py::TestUnit::test_isDimensionLess - Attrib...
+FAILED biobuilder/tests/test_unit.py::TestUnit::test_setRelativeValueToOne - ...
+FAILED biobuilder/tests/test_unit.py::TestUnit::test_eq - AttributeError: 'Te...
+FAILED biobuilder/tests/test_unit.py::TestUnit::test_ne - AttributeError: 'Te...
+5 failed, 54 passed in 4.41s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+tests/test_fair_distributor.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <vania.fair_distributor.FairDistributor object at 0x7d14fe342c10>
+fairness = True, output = '/work/src/vania-0.2.0/tests/tmp/model.lp'
+    def distribute(self, fairness=True, output=None):
+        """
+        This method is responsible for actually solving the linear programming problem.
+        It uses the data in the instance variables.
+        The optional parameter **fairness** indicates if the solution should minimize individual effort. By default the solution will enforce this condition.
+        An error will be raised in case the data has inconsistencies.
+        """
+        # Validate the problem variables
+        self._validate()
+        # State problem
+>       problem = pulp.LpProblem("Fair Distribution Problem", pulp.LpMinimize)
+                                                              ^^^^^^^^^^^^^^^
+E       AttributeError: module 'pulp.pulp' has no attribute 'LpMinimize'
+vania/fair_distributor.py:70: AttributeError
+___________________ TestFairDistributor.test_validate_output ___________________
+self = <tests.test_fair_distributor.TestFairDistributor testMethod=test_validate_output>
+    def test_validate_output(self):
+        targets = ['Team A', 'Team B', 'Team C']
+        objects = ['Task 1', 'Task 2', 'Task 3', 'Task 4']
+        weights = [
+            [1, 2, 3, 2],
+            [3, 1, 4, 2],
+            [3, 4, 1, 1]
+        ]
+        self.distributor._objects = objects
+        self.distributor._targets = targets
+        self.distributor._weights = weights
+        expected_output = {'Team A': ['Task 1'], 'Team C': ['Task 3', 'Task 4'], 'Team B': ['Task 2']}
+        for key in expected_output:
+            expected_output[key].sort()
+>       obtained_output = self.distributor.distribute()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_fair_distributor.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <vania.fair_distributor.FairDistributor object at 0x7d14fd75ad50>
+fairness = True, output = None
+    def distribute(self, fairness=True, output=None):
+        """
+        This method is responsible for actually solving the linear programming problem.
+        It uses the data in the instance variables.
+        The optional parameter **fairness** indicates if the solution should minimize individual effort. By default the solution will enforce this condition.
+        An error will be raised in case the data has inconsistencies.
+        """
+        # Validate the problem variables
+        self._validate()
+        # State problem
+>       problem = pulp.LpProblem("Fair Distribution Problem", pulp.LpMinimize)
+                                                              ^^^^^^^^^^^^^^^
+E       AttributeError: module 'pulp.pulp' has no attribute 'LpMinimize'
+vania/fair_distributor.py:70: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_fair_distributor.py::TestFairDistributor::test_model_output
+FAILED tests/test_fair_distributor.py::TestFairDistributor::test_validate_output
+2 failed, 7 passed in 1.12s
+===RUNNER===pytest
+===DONE===

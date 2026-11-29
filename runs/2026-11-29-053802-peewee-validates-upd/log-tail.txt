@@ -1,0 +1,16 @@
+.....................................................................    [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:281
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:281
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:281
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:281
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:281
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:281
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:281
+../../../tmp/.local/lib/python3.13/site-packages/peewee.py:281
+  /tmp/.local/lib/python3.13/site-packages/peewee.py:281: DeprecationWarning: "fail_silently" has been deprecated in favor of "safe" for the create_table() method.
+    warnings.warn(s, DeprecationWarning)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+69 passed, 8 warnings in 1.94s
+===RUNNER===pytest
+===DONE===

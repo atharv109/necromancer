@@ -1,0 +1,60 @@
+F..F                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________________ test_create __________________________________
+temp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_create0')
+    def test_create(temp_path):
+        venv = VEnv(path=temp_path)
+        assert venv.exists() is False
+        assert venv.lib_path is None
+        assert venv.bin_path is None
+        assert venv.python_path is None
+>       venv.create()
+tests/test_venv.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+dephell_venvs/_venv.py:130: in create
+    builder.create(str(self.path))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = VEnvBuilder(system_site_packages=False, clear=False, symlinks=False, upgrade=False, with_pip=True, upgrade_deps=False, prompt='test_create0', python='/usr/local/bin/python')
+env_dir = '/tmp/pytest-of-unknown/pytest-0/test_create0'
+    def create(self, env_dir):
+        """
+        Create a virtual environment in a directory.
+        :param env_dir: The target directory to create an environment in.
+        """
+        env_dir = os.path.abspath(env_dir)
+        context = self.ensure_directories(env_dir)
+>       for scm in self.scm_ignore_files:
+                   ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'VEnvBuilder' object has no attribute 'scm_ignore_files'
+/usr/local/lib/python3.13/venv/__init__.py:73: AttributeError
+__________________________________ test_iter ___________________________________
+temp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_iter0')
+    def test_iter(temp_path):
+        venvs = VEnvs(path=temp_path / 'venvs' / '{project}')
+        (temp_path / 'papa').mkdir()
+        venv1 = venvs.get(project_path=temp_path / 'papa', env='emeritus')
+>       venv1.create()
+tests/test_venvs.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+dephell_venvs/_venv.py:130: in create
+    builder.create(str(self.path))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = VEnvBuilder(system_site_packages=False, clear=False, symlinks=False, upgrade=False, with_pip=True, upgrade_deps=False, prompt='papa/emeritus', python='/usr/local/bin/python')
+env_dir = '/tmp/pytest-of-unknown/pytest-0/test_iter0/venvs/papa'
+    def create(self, env_dir):
+        """
+        Create a virtual environment in a directory.
+        :param env_dir: The target directory to create an environment in.
+        """
+        env_dir = os.path.abspath(env_dir)
+        context = self.ensure_directories(env_dir)
+>       for scm in self.scm_ignore_files:
+                   ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'VEnvBuilder' object has no attribute 'scm_ignore_files'
+/usr/local/lib/python3.13/venv/__init__.py:73: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_venv.py::test_create - AttributeError: 'VEnvBuilder' object...
+FAILED tests/test_venvs.py::test_iter - AttributeError: 'VEnvBuilder' object ...
+2 failed, 2 passed in 1.09s
+===RUNNER===pytest
+===DONE===

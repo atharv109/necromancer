@@ -1,0 +1,51 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_data_model.py ___________________
+ImportError while importing test module '/work/src/diffr-1.1/test/test_data_model.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_data_model.py:4: in <module>
+    from diffr.data_model import (
+diffr/__init__.py:1: in <module>
+    from diffr.diff import diff
+diffr/diff.py:1: in <module>
+    from collections import Sequence, Mapping, Set, deque, OrderedDict
+E   ImportError: cannot import name 'Sequence' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+______________________ ERROR collecting test/test_diff.py ______________________
+ImportError while importing test module '/work/src/diffr-1.1/test/test_diff.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_diff.py:3: in <module>
+    from diffr.data_model import Diff, DiffItem, MappingDiffItem
+diffr/__init__.py:1: in <module>
+    from diffr.diff import diff
+diffr/diff.py:1: in <module>
+    from collections import Sequence, Mapping, Set, deque, OrderedDict
+E   ImportError: cannot import name 'Sequence' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+_____________________ ERROR collecting test/test_patch.py ______________________
+ImportError while importing test module '/work/src/diffr-1.1/test/test_patch.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_patch.py:11: in <module>
+    from diffr import diff, patch
+diffr/__init__.py:1: in <module>
+    from diffr.diff import diff
+diffr/diff.py:1: in <module>
+    from collections import Sequence, Mapping, Set, deque, OrderedDict
+E   ImportError: cannot import name 'Sequence' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR test/test_data_model.py
+ERROR test/test_diff.py
+ERROR test/test_patch.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 1.01s
+===RUNNER===pytest
+===DONE===

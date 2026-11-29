@@ -1,0 +1,60 @@
+metricx/grid.py:59: in _bokeh_overview
+    fig = figure(
+/tmp/.local/lib/python3.13/site-packages/bokeh/plotting/_figure.py:226: in __init__
+    self._raise_attribute_error_with_matches(name, set(names) | set(opts.properties()))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = figure(id='p1006', ...), name = 'plot_width'
+properties = {'above', 'active_drag', 'active_inspect', 'active_multi', 'active_scroll', 'active_tap', ...}
+    def _raise_attribute_error_with_matches(self, name: str, properties: Iterable[str]) -> NoReturn:
+        if not settings.perform_error_diagnostics():
+            raise AttributeError(f"unexpected attribute {name!r} to {self.__class__.__name__}")
+        matches, text = difflib.get_close_matches(name.lower(), properties), "similar"
+        if not matches:
+            matches, text = sorted(properties), "possible"
+        from ..util.strings import nice_join
+>       raise AttributeError(f"unexpected attribute {name!r} to {self.__class__.__name__}, {text} attributes are {nice_join(matches)}")
+E       AttributeError: unexpected attribute 'plot_width' to figure, similar attributes are outer_width, width or min_width
+/tmp/.local/lib/python3.13/site-packages/bokeh/core/has_props.py:438: AttributeError
+_____________________________ TestTask.test_export _____________________________
+self = <tests.test_task.TestTask testMethod=test_export>
+    def test_export(self):
+        task = Task(
+            name="hello-world",
+            metrics=[
+                Metric(name="score", is_higher_better=True),
+                Metric(name="fit-time", is_higher_better=False),
+            ],
+        )
+        assert len(task.to_df()) == 0
+        task.report("model-1", {"score": 1.0, "fit-time": 1.0})
+        task.report("model-2", {"score": 0.0, "fit-time": 0.0})
+        task.report("model-2", {"score": 0.0, "fit-time": 0.1})
+        assert len(task.to_df()) == 3
+        assert task.to_figure()
+>       assert task.to_bokeh()
+               ^^^^^^^^^^^^^^^
+tests/test_task.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+metricx/task.py:219: in to_bokeh
+    fig = figure(
+/tmp/.local/lib/python3.13/site-packages/bokeh/plotting/_figure.py:226: in __init__
+    self._raise_attribute_error_with_matches(name, set(names) | set(opts.properties()))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = figure(id='p1009', ...), name = 'plot_width'
+properties = {'above', 'active_drag', 'active_inspect', 'active_multi', 'active_scroll', 'active_tap', ...}
+    def _raise_attribute_error_with_matches(self, name: str, properties: Iterable[str]) -> NoReturn:
+        if not settings.perform_error_diagnostics():
+            raise AttributeError(f"unexpected attribute {name!r} to {self.__class__.__name__}")
+        matches, text = difflib.get_close_matches(name.lower(), properties), "similar"
+        if not matches:
+            matches, text = sorted(properties), "possible"
+        from ..util.strings import nice_join
+>       raise AttributeError(f"unexpected attribute {name!r} to {self.__class__.__name__}, {text} attributes are {nice_join(matches)}")
+E       AttributeError: unexpected attribute 'plot_width' to figure, similar attributes are outer_width, width or min_width
+/tmp/.local/lib/python3.13/site-packages/bokeh/core/has_props.py:438: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_grid.py::TestTaskGrid::test_grid - AttributeError: unexpect...
+FAILED tests/test_task.py::TestTask::test_export - AttributeError: unexpected...
+2 failed, 4 passed in 3.12s
+===RUNNER===pytest
+===DONE===

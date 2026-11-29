@@ -1,0 +1,13 @@
+........................................................................ [ 66%]
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/lark/utils.py:111
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:111: DeprecationWarning: module 'sre_parse' is deprecated
+    import sre_parse
+../../../tmp/.local/lib/python3.13/site-packages/lark/utils.py:112
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:112: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+109 passed, 2 warnings in 1.31s
+===RUNNER===pytest
+===DONE===

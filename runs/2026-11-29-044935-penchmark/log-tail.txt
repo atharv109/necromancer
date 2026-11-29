@@ -1,0 +1,18 @@
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+_____________________________ test_name_generator ______________________________
+    def test_name_generator():
+        name_generator = NameGenerator()
+        partial_fn = functools.partial(max, 1)
+>       assert name_generator(partial_fn) == 'functools.partial'
+E       AssertionError: assert 'functools.functools.partial' == 'functools.partial'
+E         
+E         - functools.partial
+E         + functools.functools.partial
+E         ? ++++++++++
+penchmark/tests/test_name_generator.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED penchmark/tests/test_name_generator.py::test_name_generator - Assertio...
+1 failed, 3 passed in 1.94s
+===RUNNER===pytest
+===DONE===

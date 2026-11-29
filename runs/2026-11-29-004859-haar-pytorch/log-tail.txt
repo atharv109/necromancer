@@ -1,0 +1,14 @@
+no tests ran in 0.06s
+===RUNNER===pytest
+/tmp/.local/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+/tmp/.local/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

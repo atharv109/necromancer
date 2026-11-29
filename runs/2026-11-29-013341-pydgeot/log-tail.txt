@@ -1,0 +1,9 @@
+.........................................                                [100%]
+=============================== warnings summary ===============================
+tests/conftest.py:58
+  /work/src/pydgeot-1.0b2/tests/conftest.py:58: SyntaxWarning: invalid escape sequence '\W'
+    name = re.sub('[\W]', '_', request.node.name)[:30]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 1 warning in 6.67s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        parsed_url = urlparse(request.path_url)
+        method_name = parsed_url.path.replace(
+            '/', '_').replace('.', '_').replace('-', '_')
+        if hasattr(self.cls, method_name):
+            match = getattr(self.cls, method_name)
+>           spec = inspect.getargspec(match)
+                   ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?
+requests_staticmock/adapter.py:151: AttributeError
+______________________ test_class_context_manager_hyphens ______________________
+    def test_class_context_manager_hyphens():
+        """
+        Check that hyphens are correctly mapped
+        """
+        class_session = Session()
+        class TestMockClass(BaseMockClass):
+            def _test_test_json(self, request):
+                return 'always'
+        with mock_session_with_class(class_session, TestMockClass, 'http://test.com'):
+>           response1 = class_session.get('http://test.com/test-test.json',
+                                          params={'test': 'param'})
+tests/test_requests_staticmock.py:274: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/requests/sessions.py:671: in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/requests/sessions.py:651: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/requests/sessions.py:784: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <requests_staticmock.adapter.ClassAdapter object at 0x75a99412b110>
+request = <PreparedRequest [GET]>
+kwargs = {'timeout': None, 'proxies': OrderedDict(), 'stream': False, 'verify': True, ...}
+    def send(self, request, **kwargs):
+        parsed_url = urlparse(request.path_url)
+        method_name = parsed_url.path.replace(
+            '/', '_').replace('.', '_').replace('-', '_')
+        if hasattr(self.cls, method_name):
+            match = getattr(self.cls, method_name)
+>           spec = inspect.getargspec(match)
+                   ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?
+requests_staticmock/adapter.py:151: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_requests_staticmock.py::test_class_adapter - AttributeError...
+FAILED tests/test_requests_staticmock.py::test_class_context_manager - Attrib...
+FAILED tests/test_requests_staticmock.py::test_class_context_manager_multiple_urls
+FAILED tests/test_requests_staticmock.py::test_class_context_manager_with_params
+FAILED tests/test_requests_staticmock.py::test_class_context_manager_query - ...
+FAILED tests/test_requests_staticmock.py::test_class_context_manager_good_factory
+FAILED tests/test_requests_staticmock.py::test_class_context_manager_bad_factory
+FAILED tests/test_requests_staticmock.py::test_class_context_manager_unpacked
+FAILED tests/test_requests_staticmock.py::test_class_context_manager_fixture_map
+FAILED tests/test_requests_staticmock.py::test_class_context_manager_hyphens
+10 failed, 9 passed in 1.57s
+===RUNNER===pytest
+===DONE===

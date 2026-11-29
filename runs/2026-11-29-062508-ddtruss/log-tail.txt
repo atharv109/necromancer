@@ -1,0 +1,60 @@
+________________________ test_data_driven_solver[5000] _________________________
+n_data = 5000
+    @pytest.mark.parametrize(
+        "n_data", [5000, 10000]
+    )
+    def test_data_driven_solver(n_data):
+        ddsolver = DataDrivenSolver(truss)
+        eps_max = 1.1e-3
+        eps = np.linspace(-eps_max, eps_max, n_data)
+        sig = E * eps
+        material_data = np.hstack([eps.reshape((-1, 1)), sig.reshape((-1, 1))])
+        ddsolver.load_material_data(material_data)
+>       u, *_ = ddsolver.solve(A=A, U_dict=U_dict, F_dict=F_dict)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_truss.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ddtruss/solver.py:116: in solve
+    eps_sig_idx, eps_sig_, f_obj = self._nearest_material_points(
+ddtruss/solver.py:163: in _nearest_material_points
+    dist, idx = self.data_tree.query(eps_sig_rescaled, k=n_neighbors, n_jobs=-1)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scipy/spatial/_ckdtree.pyx:818: in scipy.spatial._ckdtree.cKDTree.query
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   TypeError: Unexpected keyword argument {'n_jobs': -1}
+scipy/spatial/_ckdtree.pyx:394: TypeError
+________________________ test_data_driven_solver[10000] ________________________
+n_data = 10000
+    @pytest.mark.parametrize(
+        "n_data", [5000, 10000]
+    )
+    def test_data_driven_solver(n_data):
+        ddsolver = DataDrivenSolver(truss)
+        eps_max = 1.1e-3
+        eps = np.linspace(-eps_max, eps_max, n_data)
+        sig = E * eps
+        material_data = np.hstack([eps.reshape((-1, 1)), sig.reshape((-1, 1))])
+        ddsolver.load_material_data(material_data)
+>       u, *_ = ddsolver.solve(A=A, U_dict=U_dict, F_dict=F_dict)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_truss.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ddtruss/solver.py:116: in solve
+    eps_sig_idx, eps_sig_, f_obj = self._nearest_material_points(
+ddtruss/solver.py:163: in _nearest_material_points
+    dist, idx = self.data_tree.query(eps_sig_rescaled, k=n_neighbors, n_jobs=-1)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scipy/spatial/_ckdtree.pyx:818: in scipy.spatial._ckdtree.cKDTree.query
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   TypeError: Unexpected keyword argument {'n_jobs': -1}
+scipy/spatial/_ckdtree.pyx:394: TypeError
+=========================== short test summary info ============================
+FAILED test/test_truss.py::test_data_driven_solver[5000] - TypeError: Unexpec...
+FAILED test/test_truss.py::test_data_driven_solver[10000] - TypeError: Unexpe...
+2 failed, 1 passed in 1.81s
+===RUNNER===pytest
+===DONE===

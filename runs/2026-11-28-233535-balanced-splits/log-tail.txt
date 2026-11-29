@@ -1,0 +1,60 @@
+           def your_function(x, y):
+               xp = array_api_compat.array_namespace(x, y)
+               # Now use xp as the array library namespace
+               return xp.mean(x, axis=0) + 2*xp.std(y, axis=0)
+        Wrapped array namespaces can also be imported directly. For example,
+        `array_namespace(np.array(...))` will return `array_api_compat.numpy`.
+        This function will also work for any array library not wrapped by
+        array-api-compat if it explicitly defines `__array_namespace__
+        <https://data-apis.org/array-api/latest/API_specification/generated/array_api.array.__array_namespace__.html>`__
+        (the wrapped namespace is always preferred if it exists).
+        See Also
+        --------
+        is_array_api_obj
+        is_numpy_array
+        is_cupy_array
+        is_torch_array
+        is_dask_array
+        is_jax_array
+        is_pydata_sparse_array
+        """
+        namespaces: set[Namespace] = set()
+        for x in xs:
+            xp, info = _cls_to_namespace(cast(Hashable, type(x)), api_version, use_compat)
+            if info is _ClsToXPInfo.SCALAR:
+                continue
+            if (
+                info is _ClsToXPInfo.MAYBE_JAX_ZERO_GRADIENT
+                and _is_jax_zero_gradient_array(x)
+            ):
+                xp = _jax_namespace(api_version, use_compat)
+            if xp is None:
+                get_ns = getattr(x, "__array_namespace__", None)
+                if get_ns is None:
+                    raise TypeError(f"{type(x).__name__} is not a supported array type")
+                if use_compat:
+                    raise ValueError(
+                        "The given array does not have an array-api-compat wrapper"
+                    )
+                xp = get_ns(api_version=api_version)
+            namespaces.add(xp)
+        try:
+            (xp,) = namespaces
+            return xp
+        except ValueError:
+            if not namespaces:
+>               raise TypeError(
+                    "array_namespace requires at least one non-scalar array input"
+                )
+E               TypeError: array_namespace requires at least one non-scalar array input
+/tmp/.local/lib/python3.13/site-packages/scipy/_external/array_api_compat/common/_helpers.py:673: TypeError
+=========================== short test summary info ============================
+FAILED balanced_splits/tests/test_split.py::test_score_bad - TypeError: array...
+FAILED balanced_splits/tests/test_split.py::test_score_good - TypeError: arra...
+FAILED balanced_splits/tests/test_split.py::test_optimized_split_basic - Type...
+FAILED balanced_splits/tests/test_split.py::test_optimized_split_df - TypeErr...
+FAILED balanced_splits/tests/test_split.py::test_optimized_split_multiple - T...
+FAILED balanced_splits/tests/test_split.py::test_optimized_split_callback - T...
+6 failed, 7 passed in 4.44s
+===RUNNER===pytest
+===DONE===

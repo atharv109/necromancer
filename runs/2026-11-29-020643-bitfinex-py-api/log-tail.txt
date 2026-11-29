@@ -1,0 +1,60 @@
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_orders.py:94: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_orders.py:114
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_orders.py:114: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_orders.py:131
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_orders.py:131: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_orders.py:147
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_orders.py:147: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_orders.py:163
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_orders.py:163: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_orders.py:179
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_orders.py:179: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_orders.py:195
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_orders.py:195: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_subscriptions.py:6
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_subscriptions.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_subscriptions.py:40
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_subscriptions.py:40: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_subscriptions.py:58
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_subscriptions.py:58: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_subscriptions.py:79
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_subscriptions.py:79: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+bfxapi/tests/test_ws_subscriptions.py:106
+  /work/src/bitfinex-py-api-1.0.0/bfxapi/tests/test_ws_subscriptions.py:106: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED bfxapi/tests/test_ws_capacity.py::test_ws_creates_new_socket - Failed:...
+FAILED bfxapi/tests/test_ws_capacity.py::test_ws_uses_authenticated_socket - ...
+FAILED bfxapi/tests/test_ws_orderbook.py::test_checksum_generation - Failed: ...
+FAILED bfxapi/tests/test_ws_orderbook.py::test_checksum_really_samll_numbers_generation
+FAILED bfxapi/tests/test_ws_orders.py::test_submit_order - Failed: async def ...
+FAILED bfxapi/tests/test_ws_orders.py::test_submit_update_order - Failed: asy...
+FAILED bfxapi/tests/test_ws_orders.py::test_submit_cancel_order - Failed: asy...
+FAILED bfxapi/tests/test_ws_orders.py::test_events_on_new_order - Failed: asy...
+FAILED bfxapi/tests/test_ws_orders.py::test_events_on_cancel_order - Failed: ...
+FAILED bfxapi/tests/test_ws_orders.py::test_closed_callback_on_submit_order_closed
+FAILED bfxapi/tests/test_ws_orders.py::test_confirmed_callback_on_submit_order_closed
+FAILED bfxapi/tests/test_ws_orders.py::test_confirmed_callback_on_submit_new_order
+FAILED bfxapi/tests/test_ws_orders.py::test_confirmed_callback_on_submit_order_update
+FAILED bfxapi/tests/test_ws_orders.py::test_confirmed_callback_on_submit_cancel_order
+FAILED bfxapi/tests/test_ws_orders.py::test_confirmed_callback_on_submit_cancel_group_order
+FAILED bfxapi/tests/test_ws_subscriptions.py::test_submit_subscribe - Failed:...
+FAILED bfxapi/tests/test_ws_subscriptions.py::test_event_subscribe - Failed: ...
+FAILED bfxapi/tests/test_ws_subscriptions.py::test_submit_unsubscribe - Faile...
+FAILED bfxapi/tests/test_ws_subscriptions.py::test_event_unsubscribe - Failed...
+FAILED bfxapi/tests/test_ws_subscriptions.py::test_submit_resubscribe - Faile...
+20 failed, 2 passed, 20 warnings in 2.65s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,20 @@
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -81,7 +81,7 @@
+     }
+     get_responses = {
+         '200': {
+-            'description': u'successful \xb5-\xf8per\xe4tio\xf1',
++            'description': 'successful \xb5-\xf8per\xe4tio\xf1',
+             'schema': {
+                 '$ref': '#/definitions/Pet',
+                 'x-scope': ['']
+@@ -100,7 +100,7 @@
+ @pytest.fixture
+ def post_put_path_data():
+     pet_post = {
+-        'description': u'Pet object that needs to be added to the store (it may be a \xb5Pig or a Sm\xf8rebr\xf6d)',
++        'description': 'Pet object that needs to be added to the store (it may be a \xb5Pig or a Sm\xf8rebr\xf6d)',
+         'in': 'body',
+         'name': 'body',
+         'required': False,

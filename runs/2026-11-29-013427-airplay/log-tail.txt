@@ -1,0 +1,19 @@
+no tests ran in 0.19s
+===RUNNER===pytest
+/work/src/airplay-0.0.5/airplay/vendor/httpheader.py:350: SyntaxWarning: invalid escape sequence '\-'
+  have been removed and all \-escapes will have been replaced with
+/work/src/airplay-0.0.5/airplay/vendor/httpheader.py:362: SyntaxWarning: invalid escape sequence '\-'
+  (token, chars_consumed), with all \-escapes and quotation already
+/work/src/airplay-0.0.5/airplay/vendor/httpheader.py:501: SyntaxWarning: invalid escape sequence '\-'
+  All \-escaped quoted pairs will have been replaced with the actual
+................................../usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=27) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+..../usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=27) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+...........
+----------------------------------------------------------------------
+Ran 49 tests in 5.140s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

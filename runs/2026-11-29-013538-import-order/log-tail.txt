@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 194, in _run_module_as_main
+  File "<frozen runpy>", line 151, in _get_module_details
+  File "<frozen runpy>", line 114, in _get_module_details
+  File "/usr/local/lib/python3.13/site-packages/pytest/__init__.py", line 8, in <module>
+    from _pytest._code import ExceptionInfo
+  File "/usr/local/lib/python3.13/site-packages/_pytest/_code/__init__.py", line 5, in <module>
+    from .code import Code
+  File "/usr/local/lib/python3.13/site-packages/_pytest/_code/code.py", line 43, in <module>
+    from _pytest._io import TerminalWriter
+  File "/usr/local/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 3, in <module>
+    from .terminalwriter import get_terminal_width
+  File "/usr/local/lib/python3.13/site-packages/_pytest/_io/terminalwriter.py", line 13, in <module>
+    import pygments
+  File "/tmp/.local/lib/python3.13/site-packages/pygments/__init__.py", line 37, in <module>
+    from pygments.util import StringIO, BytesIO
+  File "/tmp/.local/lib/python3.13/site-packages/pygments/util.py", line 27, in <module>
+    tag_re = re.compile(r'<(.+?)(\s.*?)?>.*?</.+?>(?uism)')
+  File "/usr/local/lib/python3.13/re/__init__.py", line 289, in compile
+    return _compile(pattern, flags)
+  File "/usr/local/lib/python3.13/re/__init__.py", line 350, in _compile
+    p = _compiler.compile(pattern, flags)
+  File "/usr/local/lib/python3.13/re/_compiler.py", line 748, in compile
+    p = _parser.parse(p, flags)
+  File "/usr/local/lib/python3.13/re/_parser.py", line 980, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+  File "/usr/local/lib/python3.13/re/_parser.py", line 459, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       not nested and not items))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/re/_parser.py", line 841, in _parse
+    raise source.error('global flags not at the start '
+                       'of the expression',
+                       source.tell() - start)
+re.PatternError: global flags not at the start of the expression at position 24
+===RUNNER===pytest
+===DONE===

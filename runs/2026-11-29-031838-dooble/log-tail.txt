@@ -1,0 +1,9 @@
+..........                                                               [100%]
+=============================== warnings summary ===============================
+dooble/idl.py:35
+  /work/src/dooble-1.0.0/dooble/idl.py:35: SyntaxWarning: invalid escape sequence '\/'
+    description = /[a-zA-Z0-9,:+*() <>_{}=$\/-]+/ ;
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 1 warning in 1.14s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,33 @@
+........F......                                                          [100%]
+=================================== FAILURES ===================================
+___________________________ TestParser.test_git_init ___________________________
+self = <alacrity.tests.test_lib.TestParser testMethod=test_git_init>
+    def test_git_init(self):
+        self.path = join(os.path.dirname(__file__), "testpath")
+        lib.remove_package(self.path)
+        os.mkdir(self.path)
+        status = lib.git_init(self.path, self.status, silent=True)
+        # Check if the repository was created successfully
+>       self.assertTrue(status)
+E       AssertionError: False is not true
+alacrity/tests/test_lib.py:208: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    root:lib.py:92 The path /work/src/alacrity-1.4.1/alacrity/tests/testpath could not be removed
+Traceback (most recent call last):
+  File "/work/src/alacrity-1.4.1/alacrity/lib.py", line 90, in remove_package
+    shutil.rmtree(path)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/shutil.py", line 770, in rmtree
+    _rmtree_safe_fd(stack, onexc)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/shutil.py", line 705, in _rmtree_safe_fd
+    onexc(func, path, err, direntry=orig_entry, dir_fd=parent_fd)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/shutil.py", line 666, in _rmtree_safe_fd
+    orig_st = os.lstat(name, dir_fd=dirfd)
+FileNotFoundError: [Errno 2] No such file or directory: '/work/src/alacrity-1.4.1/alacrity/tests/testpath'
+=========================== short test summary info ============================
+FAILED alacrity/tests/test_lib.py::TestParser::test_git_init - AssertionError...
+1 failed, 14 passed in 48.05s
+===RUNNER===pytest
+===DONE===

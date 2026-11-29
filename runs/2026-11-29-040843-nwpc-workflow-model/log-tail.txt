@@ -1,0 +1,60 @@
+self = <sms.test_sms_node.TestSmsNode object at 0x7cbe6f656780>
+    def test_show_normal_family_cdp_output(self):
+>       with open(os.path.dirname(__file__) + "/data/cdp/show/normal_family_cdp.txt") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nwpc-workflow-model-0.3.0/tests/sms/data/cdp/show/normal_family_cdp.txt'
+tests/sms/test_sms_node.py:80: FileNotFoundError
+____________________ TestSmsNode.test_show_error_login_cdp _____________________
+self = <sms.test_sms_node.TestSmsNode object at 0x7cbe6f62d0f0>
+    def test_show_error_login_cdp(self):
+>       with open(os.path.dirname(__file__) + "/data/cdp/show/error_login_cdp.txt") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nwpc-workflow-model-0.3.0/tests/sms/data/cdp/show/error_login_cdp.txt'
+tests/sms/test_sms_node.py:90: FileNotFoundError
+__________________ TestSmsNode.test_show_error_node_path_cdp ___________________
+self = <sms.test_sms_node.TestSmsNode object at 0x7cbe6f449eb0>
+    def test_show_error_node_path_cdp(self):
+>       with open(os.path.dirname(__file__) + "/data/cdp/show/error_node_path_cdp.txt") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nwpc-workflow-model-0.3.0/tests/sms/data/cdp/show/error_node_path_cdp.txt'
+tests/sms/test_sms_node.py:96: FileNotFoundError
+__________________ TestSmsNode.test_show_error_sms_server_cdp __________________
+self = <sms.test_sms_node.TestSmsNode object at 0x7cbe6f5bf680>
+    def test_show_error_sms_server_cdp(self):
+>       with open(os.path.dirname(__file__) + "/data/cdp/show/error_sms_server_cdp.txt") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nwpc-workflow-model-0.3.0/tests/sms/data/cdp/show/error_sms_server_cdp.txt'
+tests/sms/test_sms_node.py:102: FileNotFoundError
+________________ TestSmsNode.test_info_normal_suite_cdp_output _________________
+self = <sms.test_sms_node.TestSmsNode object at 0x7cbe6f45f650>
+    def test_info_normal_suite_cdp_output(self):
+>       with open(os.path.dirname(__file__) + "/data/cdp/info/info_normal_suite.txt") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nwpc-workflow-model-0.3.0/tests/sms/data/cdp/info/info_normal_suite.txt'
+tests/sms/test_sms_node.py:182: FileNotFoundError
+________________ TestSmsNode.test_info_normal_family_cdp_output ________________
+self = <sms.test_sms_node.TestSmsNode object at 0x7cbe6f5fd5e0>
+    def test_info_normal_family_cdp_output(self):
+>       with open(os.path.dirname(__file__) + "/data/cdp/info/info_normal_family.txt") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nwpc-workflow-model-0.3.0/tests/sms/data/cdp/info/info_normal_family.txt'
+tests/sms/test_sms_node.py:203: FileNotFoundError
+___________________ TestSmsStatusAnalyzer.test_normal_suite ____________________
+self = <sms.test_sms_status_analyzer.TestSmsStatusAnalyzer object at 0x7cbe6f4465d0>
+    def test_normal_suite(self):
+>       with open(os.path.dirname(__file__) + "/data/cdp/status/normal_status.txt") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nwpc-workflow-model-0.3.0/tests/sms/data/cdp/status/normal_status.txt'
+tests/sms/test_sms_status_analyzer.py:13: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/sms/test_sms_node.py::TestSmsNode::test_show_normal_suite_cdp_output
+FAILED tests/sms/test_sms_node.py::TestSmsNode::test_show_normal_family_cdp_output
+FAILED tests/sms/test_sms_node.py::TestSmsNode::test_show_error_login_cdp - F...
+FAILED tests/sms/test_sms_node.py::TestSmsNode::test_show_error_node_path_cdp
+FAILED tests/sms/test_sms_node.py::TestSmsNode::test_show_error_sms_server_cdp
+FAILED tests/sms/test_sms_node.py::TestSmsNode::test_info_normal_suite_cdp_output
+FAILED tests/sms/test_sms_node.py::TestSmsNode::test_info_normal_family_cdp_output
+FAILED tests/sms/test_sms_status_analyzer.py::TestSmsStatusAnalyzer::test_normal_suite
+8 failed, 41 passed in 2.73s
+===RUNNER===pytest
+===DONE===

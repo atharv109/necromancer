@@ -1,0 +1,14 @@
+no tests ran in 0.09s
+===RUNNER===pytest
+/work/src/doc2pdf-0.2.0/doc2pdf/__init__.py:44: SyntaxWarning: invalid escape sequence '\P'
+  if not os.path.exists('C:\Program Files\LibreOffice\program\soffice.exe'):
+/work/src/doc2pdf-0.2.0/doc2pdf/__init__.py:46: SyntaxWarning: invalid escape sequence '\P'
+  return 'C:\Program Files\LibreOffice\program\soffice'
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

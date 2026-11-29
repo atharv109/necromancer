@@ -1,0 +1,22 @@
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+_______________________ test_get_zarr_labels_successful ________________________
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_get_zarr_labels_successfu0')
+    def test_get_zarr_labels_successful(tmp_path):
+        out_pth = os.path.join(tmp_path, 'out_labels.zarr')
+        data = np.random.randint(4, size=(3, 100, 100))
+        meta = {
+            'name': 'test_labels'
+        }
+        labels_to_zarr(out_pth, data, meta)
+        reader = get_zarr_labels(out_pth)
+>       assert callable(reader), "Get reader does not return reader given valid path"
+E       AssertionError: Get reader does not return reader given valid path
+E       assert False
+E        +  where False = callable(None)
+napari_compressed_labels_io/_tests/test_reader.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED napari_compressed_labels_io/_tests/test_reader.py::test_get_zarr_labels_successful
+1 failed, 3 passed in 1.20s
+===RUNNER===pytest
+===DONE===

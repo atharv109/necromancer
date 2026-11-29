@@ -1,0 +1,15 @@
+..........................................                               [100%]
+=============================== warnings summary ===============================
+tests/test_injectors/test_inject_decorated_method.py::test_return_injector_correctly_injects_decorated_method_all_returns
+  /tmp/.local/lib/python3.13/site-packages/astunparse/unparser.py:711: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    if isinstance(t.value, getattr(ast, 'Constant', getattr(ast, 'Num', None))) and isinstance(t.value.n, int):
+tests/test_injectors/test_inject_decorated_method.py: 3 warnings
+tests/test_injectors/test_inject_function.py: 3 warnings
+tests/test_injectors/test_inject_method.py: 3 warnings
+tests/test_injectors/test_inject_static_method.py: 3 warnings
+  /tmp/.local/lib/python3.13/site-packages/astunparse/unparser.py:711: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead
+    if isinstance(t.value, getattr(ast, 'Constant', getattr(ast, 'Num', None))) and isinstance(t.value.n, int):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+42 passed, 13 warnings in 3.51s
+===RUNNER===pytest
+===DONE===

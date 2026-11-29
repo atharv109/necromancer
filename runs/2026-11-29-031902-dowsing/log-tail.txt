@@ -1,0 +1,37 @@
+no tests ran in 0.31s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: dowsing.setuptools (unittest.loader._FailedTest.dowsing.setuptools)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: dowsing.setuptools
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/dowsing-0.8.0/dowsing/setuptools/__init__.py", line 5, in <module>
+    from setuptools import find_packages
+ModuleNotFoundError: No module named 'setuptools'
+======================================================================
+ERROR: dowsing.tests (unittest.loader._FailedTest.dowsing.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: dowsing.tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/dowsing-0.8.0/dowsing/tests/__init__.py", line 1, in <module>
+    from .api import ApiTest
+  File "/work/src/dowsing-0.8.0/dowsing/tests/api.py", line 4, in <module>
+    import volatile
+ModuleNotFoundError: No module named 'volatile'
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

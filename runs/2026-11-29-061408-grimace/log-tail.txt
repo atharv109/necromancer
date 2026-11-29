@@ -1,0 +1,43 @@
+no tests ran in 0.30s
+===RUNNER===pytest
+/work/src/grimace-0.1.2/grimace/elements.py:423: SyntaxWarning: invalid escape sequence '\d'
+  Adds a digit '\d' specifier to the regexp, but invert to '\D' if
+/work/src/grimace-0.1.2/grimace/elements.py:431: SyntaxWarning: invalid escape sequence '\s'
+  Adds a whitespace '\s' specifier to the regexp, but invert to
+/work/src/grimace-0.1.2/grimace/elements.py:439: SyntaxWarning: invalid escape sequence '\w'
+  Adds an alphanumeric '\w' specifier to the regexp - this matches
+/work/src/grimace-0.1.2/grimace/elements.py:551: SyntaxWarning: invalid escape sequence '\.'
+  Add a literal '\.'
+/work/src/grimace-0.1.2/grimace/tests.py:78: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().zero_or_once().digit().as_string(), "\d?")
+/work/src/grimace-0.1.2/grimace/tests.py:79: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().non_greedy.zero_or_one.digit.as_string(), "\d??")
+/work/src/grimace-0.1.2/grimace/tests.py:80: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().zero_or_one.digit.as_string(), "\d?")
+/work/src/grimace-0.1.2/grimace/tests.py:81: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().zero_or_more().digits().as_string(), "\d*")
+/work/src/grimace-0.1.2/grimace/tests.py:82: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().non_greedy.zero_or_more.digits.as_string(), "\d*?")
+/work/src/grimace-0.1.2/grimace/tests.py:83: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().any_number_of.digits.as_string(), "\d*")
+/work/src/grimace-0.1.2/grimace/tests.py:84: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().one.digit.as_string(), "\d{1,1}")
+/work/src/grimace-0.1.2/grimace/tests.py:87: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().non_greedy.one.digit.as_string(), "\d{1,1}")  # not affected by greediness
+/work/src/grimace-0.1.2/grimace/tests.py:88: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().at_least_one().digit().as_string(), "\d+")
+/work/src/grimace-0.1.2/grimace/tests.py:89: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().non_greedy.at_least_one.digit.as_string(), "\d+?")
+/work/src/grimace-0.1.2/grimace/tests.py:90: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().between(2, 5).digit().as_string(), "\d{2,5}")
+/work/src/grimace-0.1.2/grimace/tests.py:91: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().non_greedy.between(25, 20).digit().as_string(), "\d{20,25}")
+/work/src/grimace-0.1.2/grimace/tests.py:92: SyntaxWarning: invalid escape sequence '\d'
+  self.assertEqual(RE().between(5, 2).digit().as_string(), "\d{2,5}")
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

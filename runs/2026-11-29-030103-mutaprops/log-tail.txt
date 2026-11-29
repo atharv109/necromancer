@@ -1,0 +1,18 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_mutaprops.py ___________________
+tests/test_mutaprops.py:15: in <module>
+    from mutaprops import mutaprops
+mutaprops/__init__.py:11: in <module>
+    from .managers import HttpMutaManager
+mutaprops/managers.py:22: in <module>
+    class HttpMutaManager(object):
+mutaprops/managers.py:110: in HttpMutaManager
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+=========================== short test summary info ============================
+ERROR tests/test_mutaprops.py - AttributeError: module 'asyncio' has no attri...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.28s
+===RUNNER===pytest
+===DONE===

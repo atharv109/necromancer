@@ -1,0 +1,32 @@
+--- a/tests/test_main.py
++++ b/tests/test_main.py
+@@ -34,9 +34,9 @@
+ 
+     _STRING_TYPES = (basestring,)
+     _String = str
+-    _Unicode = unicode
++    _Unicode = str
+     _BuiltinString = str
+-    _BuiltinUnicode = unicode
++    _BuiltinUnicode = str
+     _BUILTIN_MODULE = '__builtin__'
+ else:
+     import pickle
+@@ -259,7 +259,7 @@
+ 
+     def test_unicode_valid_attributes(self):
+         if _PY2:
+-            data_type = nani.Unicode(length=8, default=u'abc')
++            data_type = nani.Unicode(length=8, default='abc')
+             self.assertTrue(nani.validate(data_type))
+             self.assertIsNotNone(nani.resolve(data_type))
+         else:
+@@ -267,7 +267,7 @@
+             self.assertTrue(nani.validate(data_type))
+             self.assertIsNotNone(nani.resolve(data_type))
+ 
+-            data_type = nani.Unicode(length=8, default=u'abc')
++            data_type = nani.Unicode(length=8, default='abc')
+             self.assertTrue(nani.validate(data_type))
+             self.assertIsNotNone(nani.resolve(data_type))
+ 

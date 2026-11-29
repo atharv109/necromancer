@@ -1,0 +1,22 @@
+........................................................................ [ 69%]
+.......F........................                                         [100%]
+=================================== FAILURES ===================================
+____________________________ test_timestamp_to_str _____________________________
+timestamp = 1576052808.2121792
+    def test_timestamp_to_str(timestamp):
+        """
+        Преобразовать timestamp в текстовую форму.
+        """
+>       assert timestamp_to_text(timestamp) == '2019-12-11 11:26:48'
+E       AssertionError: assert '2019-12-11 08:26:48' == '2019-12-11 11:26:48'
+E         
+E         - 2019-12-11 11:26:48
+E         ?            ^^
+E         + 2019-12-11 08:26:48
+E         ?            ^^
+trivial_tools/tests/datetime_tools/test_text.py:134: AssertionError
+=========================== short test summary info ============================
+FAILED trivial_tools/tests/datetime_tools/test_text.py::test_timestamp_to_str
+1 failed, 103 passed in 7.51s
+===RUNNER===pytest
+===DONE===

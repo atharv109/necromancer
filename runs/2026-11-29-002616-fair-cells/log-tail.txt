@@ -1,0 +1,60 @@
+            resolved_timeout = timeout
+        else:
+            resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)
+        try:
+            resp = conn.urlopen(
+                method=request.method,
+                url=url,
+                body=request.body,  # type: ignore[arg-type]  # urllib3 stubs don't accept Iterable[bytes | str]
+                headers=request.headers,  # type: ignore[arg-type]  # urllib3#3072
+                redirect=False,
+                assert_same_host=False,
+                preload_content=False,
+                decode_content=False,
+                retries=self.max_retries,
+                timeout=resolved_timeout,
+                chunked=chunked,
+            )
+        except (ProtocolError, OSError) as err:
+>           raise ConnectionError(err, request=request)
+E           requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+/tmp/.local/lib/python3.13/site-packages/requests/adapters.py:711: ConnectionError
+The above exception was the direct cause of the following exception:
+self = <test.test_docker_service.TestDockerService testMethod=test_push>
+    def test_push(self):
+>       cc = DockerService()
+             ^^^^^^^^^^^^^^^
+fair-cells/test/test_docker_service.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fair-cells/backend/container/docker_service.py:32: in __init__
+    self.client = docker.from_env()
+                  ^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/docker/client.py:110: in from_env
+    return cls(
+/tmp/.local/lib/python3.13/site-packages/docker/client.py:48: in __init__
+    self.api = APIClient(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/docker/api/client.py:207: in __init__
+    self._version = self._retrieve_server_version()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <docker.api.client.APIClient object at 0x7fd2ed57d550>
+    def _retrieve_server_version(self):
+        try:
+            return self.version(api_version=False)["ApiVersion"]
+        except KeyError as ke:
+            raise DockerException(
+                'Invalid response from docker daemon: key "ApiVersion"'
+                ' is missing.'
+            ) from ke
+        except Exception as e:
+>           raise DockerException(
+                f'Error while fetching server API version: {e}'
+            ) from e
+E           docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+/tmp/.local/lib/python3.13/site-packages/docker/api/client.py:230: DockerException
+=========================== short test summary info ============================
+FAILED fair-cells/test/test_docker_service.py::TestDockerService::test_push
+1 failed, 8 passed in 1.61s
+===RUNNER===pytest
+===DONE===

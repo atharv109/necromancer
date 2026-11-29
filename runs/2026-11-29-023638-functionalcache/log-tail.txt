@@ -1,0 +1,9 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+functional_cache/__init__.py:8
+  /work/src/FunctionalCache-0.1/functional_cache/__init__.py:8: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if database_file is "":
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 0.41s
+===RUNNER===pytest
+===DONE===

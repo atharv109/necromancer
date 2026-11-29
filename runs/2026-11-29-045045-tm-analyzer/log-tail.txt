@@ -1,0 +1,14 @@
+....F..                                                                  [100%]
+=================================== FAILURES ===================================
+__________________________ Test.test_convertClassDesc __________________________
+self = <utils.JVMUtils_test.Test testMethod=test_convertClassDesc>
+    def test_convertClassDesc(self):
+>       self.assertEqual(convertClassDesc("[[[I"), "int[][][]")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: convertClassDesc() missing 1 required positional argument: 'isFromAtrace'
+utils/JVMUtils_test.py:28: TypeError
+=========================== short test summary info ============================
+FAILED utils/JVMUtils_test.py::Test::test_convertClassDesc - TypeError: conve...
+1 failed, 6 passed in 1.65s
+===RUNNER===pytest
+===DONE===

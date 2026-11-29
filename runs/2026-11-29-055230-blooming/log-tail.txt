@@ -1,0 +1,18 @@
+no tests ran in 0.37s
+===RUNNER===pytest
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+/work/src/blooming-1.0.8/blooming/commands_jnpr.py:78: SyntaxWarning: invalid escape sequence '\|'
+  host_port + ' \| display json'
+/work/src/blooming-1.0.8/blooming/commands_jnpr.py:99: SyntaxWarning: invalid escape sequence '\|'
+  ae_intf + ' detail \| display json'
+/work/src/blooming-1.0.8/blooming/commands_jnpr.py:118: SyntaxWarning: invalid escape sequence '\|'
+  port + ' \| display json'
+/work/src/blooming-1.0.8/blooming/commands_jnpr.py:140: SyntaxWarning: invalid escape sequence '\|'
+  vlan_id + ' \| display json'
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

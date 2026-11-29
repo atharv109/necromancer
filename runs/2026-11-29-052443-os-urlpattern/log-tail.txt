@@ -1,0 +1,12 @@
+.............................                                            [100%]
+=============================== warnings summary ===============================
+tests/test_parsed_piece_view.py:15
+  /work/src/os-urlpattern-0.1.11/tests/test_parsed_piece_view.py:15: SyntaxWarning: invalid escape sequence '\.'
+    ('id[_][0-9A-Za-z]+[\.][a-z]+', MixedView, True),
+tests/test_pattern.py:19
+  /work/src/os-urlpattern-0.1.11/tests/test_pattern.py:19: SyntaxWarning: invalid escape sequence '\-'
+    ('a1[\\-]b2[\\-]c3[_]D4', '0-9A-Z\-_a-z'),
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+29 passed, 2 warnings in 5.14s
+===RUNNER===pytest
+===DONE===

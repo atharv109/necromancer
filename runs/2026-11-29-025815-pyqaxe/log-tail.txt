@@ -1,0 +1,50 @@
+........sssssssss....                                                    [100%]
+=============================== warnings summary ===============================
+pyqaxe/mines/directory.py:36
+  /work/src/pyqaxe-0.1.2/pyqaxe/mines/directory.py:36: SyntaxWarning: invalid escape sequence '\.'
+    cache.index(Directory(exclude_regexes=[r'/\..*']))
+pyqaxe/mines/tarfile.py:44
+  /work/src/pyqaxe-0.1.2/pyqaxe/mines/tarfile.py:44: SyntaxWarning: invalid escape sequence '\.'
+    cache.index(TarFile(exclude_regexes=[r'/\..*']))
+test/test_glotzformats.py:74
+  /work/src/pyqaxe-0.1.2/test/test_glotzformats.py:74: SyntaxWarning: invalid escape sequence '\.'
+    cache.index(GlotzFormats(exclude_regexes=['.*\.tar']))
+test/test_cache.py: 4 warnings
+test/test_directory.py: 5 warnings
+test/test_tarfile.py: 5 warnings
+  /work/src/pyqaxe-0.1.2/pyqaxe/cache.py:150: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    conn.execute('UPDATE mines SET update_time = ? WHERE rowid = ?',
+test/test_cache.py: 17 warnings
+test/test_directory.py: 32 warnings
+test/test_tarfile.py: 18 warnings
+  /work/src/pyqaxe-0.1.2/pyqaxe/cache.py:185: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    return conn.execute(
+test/test_cache.py: 4 warnings
+test/test_directory.py: 5 warnings
+test/test_tarfile.py: 5 warnings
+  /work/src/pyqaxe-0.1.2/pyqaxe/cache.py:160: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    conn.execute('UPDATE mines SET update_time = ? WHERE rowid = ?',
+test/test_cache.py::CacheTests::test_context
+test/test_directory.py::DirectoryTests::test_relative
+test/test_directory.py::DirectoryTests::test_relocate
+test/test_tarfile.py::TarFileTests::test_basic_indexing
+test/test_tarfile.py::TarFileTests::test_basic_indexing
+test/test_tarfile.py::TarFileTests::test_read
+test/test_tarfile.py::TarFileTests::test_read
+test/test_tarfile.py::TarFileTests::test_read
+test/test_tarfile.py::TarFileTests::test_read
+  /work/src/pyqaxe-0.1.2/pyqaxe/cache.py:172: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    for row in conn.execute(*args, **kwargs):
+test/test_tarfile.py::TarFileTests::test_basic_indexing
+test/test_tarfile.py::TarFileTests::test_read
+test/test_tarfile.py::TarFileTests::test_restore
+  /work/src/pyqaxe-0.1.2/pyqaxe/mines/tarfile.py:85: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    for row in conn.execute('SELECT rowid, path, * from files WHERE rowid = ?', (rowid,)):
+test/test_tarfile.py::TarFileTests::test_with_directory
+test/test_tarfile.py::TarFileTests::test_with_directory
+  /work/src/pyqaxe-0.1.2/pyqaxe/mines/tarfile.py:88: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    for row in conn.execute('SELECT rowid, path, * from files WHERE path LIKE "%.tar"'):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 9 skipped, 112 warnings in 6.02s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+            verify=verify,
+            cert=cert,
+            proxies=proxies,
+        )
+        chunked = not (request.body is None or "Content-Length" in request.headers)
+        if isinstance(timeout, tuple):
+            try:
+                connect, read = timeout
+                resolved_timeout = TimeoutSauce(connect=connect, read=read)
+            except ValueError:
+                raise ValueError(
+                    f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
+                    f"or a single float to set both timeouts to the same value."
+                )
+        elif isinstance(timeout, TimeoutSauce):
+            resolved_timeout = timeout
+        else:
+            resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)
+        try:
+            resp = conn.urlopen(
+                method=request.method,
+                url=url,
+                body=request.body,  # type: ignore[arg-type]  # urllib3 stubs don't accept Iterable[bytes | str]
+                headers=request.headers,  # type: ignore[arg-type]  # urllib3#3072
+                redirect=False,
+                assert_same_host=False,
+                preload_content=False,
+                decode_content=False,
+                retries=self.max_retries,
+                timeout=resolved_timeout,
+                chunked=chunked,
+            )
+        except (ProtocolError, OSError) as err:
+            raise ConnectionError(err, request=request)
+        except MaxRetryError as e:
+            if isinstance(e.reason, ConnectTimeoutError):
+                # TODO: Remove this in 3.0.0: see #2811
+                if not isinstance(e.reason, NewConnectionError):
+                    raise ConnectTimeout(e, request=request)
+            if isinstance(e.reason, ResponseError):
+                raise RetryError(e, request=request)
+            if isinstance(e.reason, _ProxyError):
+                raise ProxyError(e, request=request)
+            if isinstance(e.reason, _SSLError):
+                # This branch is for urllib3 v1.22 and later.
+                raise SSLError(e, request=request)
+>           raise ConnectionError(e, request=request)
+E           requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.testpago.euskadi.eus', port=443): Max retries exceeded with url: /p12gWar/p12gRPCDispatcherServlet (Caused by NameResolutionError("HTTPSConnection(host='www.testpago.euskadi.eus', port=443): Failed to resolve 'www.testpago.euskadi.eus' ([Errno -2] Name or service not known)"))
+/tmp/.local/lib/python3.13/site-packages/requests/adapters.py:729: ConnectionError
+=============================== warnings summary ===============================
+tests/test_utils.py::TestUtils::test_parse_initialization_response_when_payment_validation_fails
+  /work/src/pymipago-1.0/pymipago/utils.py:87: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if petition.find('.//validacion'):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_pymipago.py::TestPymipago::test_correct_payment_request_with_full_options
+FAILED tests/test_pymipago.py::TestPymipago::test_correct_payment_request_with_minimal_options
+2 failed, 12 passed, 1 warning in 2.19s
+===RUNNER===pytest
+===DONE===

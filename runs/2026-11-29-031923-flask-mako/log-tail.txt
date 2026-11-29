@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_mako.py ______________________
+ImportError while importing test module '/work/src/repo/tests/test_mako.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/__init__.py:1: in <module>
+    from tests import test_mako
+tests/test_mako.py:13: in <module>
+    from flask_mako import (MakoTemplates, TemplateError, render_template,
+flask_mako.py:14: in <module>
+    from flask.helpers import locked_cached_property
+E   ImportError: cannot import name 'locked_cached_property' from 'flask.helpers' (/tmp/.local/lib/python3.13/site-packages/flask/helpers.py)
+=========================== short test summary info ============================
+ERROR tests/test_mako.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.21s
+===RUNNER===pytest
+===DONE===

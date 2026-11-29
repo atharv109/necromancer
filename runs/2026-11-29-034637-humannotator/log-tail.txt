@@ -1,0 +1,60 @@
+        if key == "hash_pandas_object":
+            from pandas.core.util.hashing import hash_pandas_object
+            return hash_pandas_object
+        if key == "Appender":
+            from pandas.util._decorators import Appender
+            return Appender
+        if key == "Substitution":
+            from pandas.util._decorators import Substitution
+            return Substitution
+        if key == "cache_readonly":
+            from pandas.util._decorators import cache_readonly
+            return cache_readonly
+>       raise AttributeError(f"module 'pandas.util' has no attribute '{key}'")
+E       AttributeError: module 'pandas.util' has no attribute 'testing'
+/tmp/.local/lib/python3.13/site-packages/pandas/util/__init__.py:25: AttributeError
+____________________ AnnotationTasksTestcase.test_add_task _____________________
+self = <tests.core.test_annotations.AnnotationTasksTestcase testMethod=test_add_task>
+    def setUp(self):
+>       self.df = pd.util.testing.makeMixedDataFrame()
+                  ^^^^^^^^^^^^^^^
+tests/core/test_annotations.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+key = 'testing'
+    def __getattr__(key: str) -> object:
+        # These imports need to be lazy to avoid circular import errors
+        if key == "hash_array":
+            from pandas.core.util.hashing import hash_array
+            return hash_array
+        if key == "hash_pandas_object":
+            from pandas.core.util.hashing import hash_pandas_object
+            return hash_pandas_object
+        if key == "Appender":
+            from pandas.util._decorators import Appender
+            return Appender
+        if key == "Substitution":
+            from pandas.util._decorators import Substitution
+            return Substitution
+        if key == "cache_readonly":
+            from pandas.util._decorators import cache_readonly
+            return cache_readonly
+>       raise AttributeError(f"module 'pandas.util' has no attribute '{key}'")
+E       AttributeError: module 'pandas.util' has no attribute 'testing'
+/tmp/.local/lib/python3.13/site-packages/pandas/util/__init__.py:25: AttributeError
+=============================== warnings summary ===============================
+humannotator/display/components.py:169
+  /work/src/humannotator-0.0.3/humannotator/display/components.py:169: SyntaxWarning: invalid escape sequence '\$'
+    value = value.replace('$', '\$')
+tests/core/test_annotations.py::AnnotationsTestCase::test_from_df_constructor
+  /work/src/humannotator-0.0.3/humannotator/core/annotations.py:107: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+  See https://pandas.pydata.org/docs/dev/user_guide/migration.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+    df = convert_dtypes(df).select_dtypes(include=supported_dtypes)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/core/test_annotations.py::AnnotationsTestCase::test_annotations_data
+FAILED tests/core/test_annotations.py::AnnotationsTestCase::test_from_df_constructor
+FAILED tests/core/test_annotations.py::AnnotationsConstructorTestCase::test_from_mixed_df_constructor
+FAILED tests/core/test_annotations.py::AnnotationTasksTestcase::test_add_task
+4 failed, 41 passed, 2 warnings, 25 subtests passed in 4.92s
+===RUNNER===pytest
+===DONE===

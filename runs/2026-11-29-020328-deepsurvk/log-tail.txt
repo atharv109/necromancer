@@ -1,0 +1,37 @@
+===INSTALLFAIL===
+      <string>:425: UserWarning: Unrecognized setuptools command, proceeding with generating Cython sources and expanding templates
+      Traceback (most recent call last):
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+          ~~~~^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 175, in prepare_metadata_for_build_wheel
+          return hook(metadata_directory, config_settings)
+        File "/tmp/pip-build-env-w_6s7hmd/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 380, in prepare_metadata_for_build_wheel
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-w_6s7hmd/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-w_6s7hmd/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 450, in <module>
+        File "<string>", line 429, in setup_package
+        File "/tmp/pip-install-ovf4u63p/numpy_7d7fbfd85a9f4a3d8d552239091adfcc/numpy/distutils/__init__.py", line 26, in <module>
+          from . import ccompiler
+        File "/tmp/pip-install-ovf4u63p/numpy_7d7fbfd85a9f4a3d8d552239091adfcc/numpy/distutils/ccompiler.py", line 111, in <module>
+          replace_method(CCompiler, 'find_executables', CCompiler_find_executables)
+                         ^^^^^^^^^
+      NameError: name 'CCompiler' is not defined. Did you mean: 'ccompiler'?
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+× Encountered error while generating package metadata.
+╰─> numpy
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

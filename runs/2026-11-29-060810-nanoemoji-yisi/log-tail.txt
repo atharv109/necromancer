@@ -1,0 +1,60 @@
+E               e000 => ValueError: Unrecognized field Color for <class 'fontTools.ttLib.tables.otTables.Paint'>; expected one of ['Alpha', 'PaletteIndex']
+/tmp/.local/lib/python3.13/site-packages/fontTools/colorLib/builder.py:709: ColorLibError
+=============================== warnings summary ===============================
+tests/config_test.py::test_data_dir
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/config_test.py::test_data_dir returned <class 'pathlib._local.PosixPath'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+tests/test_helper.py::test_data_dir
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_helper.py::test_data_dir returned <class 'pathlib._local.PosixPath'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/nanoemoji_test.py::test_build_static_font_default_config_cli_svg_list
+FAILED tests/nanoemoji_test.py::test_build_static_font_clipped - FileNotFound...
+FAILED tests/nanoemoji_test.py::test_build_static_font_unclipped - FileNotFou...
+FAILED tests/nanoemoji_test.py::test_build_variable_font - FileNotFoundError:...
+FAILED tests/nanoemoji_test.py::test_build_picosvg_font - FileNotFoundError: ...
+FAILED tests/nanoemoji_test.py::test_build_untouchedsvg_font - FileNotFoundEr...
+FAILED tests/svg_colr_svg_test.py::test_svg_to_colr_to_svg[rect.svg-rect_from_colr_1.svg-config_overrides1]
+FAILED tests/svg_colr_svg_test.py::test_svg_to_colr_to_svg[linear_gradient_rect.svg-linear_gradient_rect_from_colr_1.svg-config_overrides2]
+FAILED tests/svg_colr_svg_test.py::test_svg_to_colr_to_svg[radial_gradient_rect.svg-radial_gradient_rect_from_colr_1.svg-config_overrides3]
+FAILED tests/write_font_test.py::test_keep_glyph_names[True-glyf_colr_1-svgs0]
+FAILED tests/write_font_test.py::test_keep_glyph_names[True-glyf_colr_1-svgs1]
+FAILED tests/write_font_test.py::test_keep_glyph_names[False-glyf_colr_1-svgs0]
+FAILED tests/write_font_test.py::test_keep_glyph_names[False-glyf_colr_1-svgs1]
+FAILED tests/write_font_test.py::test_keep_glyph_names[False-picosvg-svgs0]
+FAILED tests/write_font_test.py::test_keep_glyph_names[False-picosvg-svgs1]
+FAILED tests/write_font_test.py::test_version[None-None-1.000-glyf_colr_1] - ...
+FAILED tests/write_font_test.py::test_version[1-2-1.002-glyf_colr_1] - fontTo...
+FAILED tests/write_font_test.py::test_version[None-1-1.001-glyf_colr_1] - fon...
+FAILED tests/write_font_test.py::test_version[2-None-2.000-glyf_colr_1] - fon...
+FAILED tests/write_font_test.py::test_version[16-28-16.028-glyf_colr_1] - fon...
+FAILED tests/write_font_test.py::test_version[16-280-16.280-glyf_colr_1] - fo...
+FAILED tests/write_font_test.py::test_vertical_metrics[950--250-0] - fontTool...
+FAILED tests/write_font_test.py::test_vertical_metrics[1024-0-0] - fontTools....
+FAILED tests/write_font_test.py::test_vertical_metrics[820--204-200] - fontTo...
+FAILED tests/write_font_test.py::test_write_font_binary[svgs2-rect_colr_1.ttx-config_overrides2]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs3-rect_picosvg.ttx-config_overrides3]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs4-rect_untouchedsvg.ttx-config_overrides4]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs5-linear_gradient_rect_colr_1.ttx-config_overrides5]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs6-radial_gradient_rect_colr_1.ttx-config_overrides6]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs7-rects_colr_1.ttx-config_overrides7]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs8-clocks_colr_1.ttx-config_overrides8]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs10-clocks_picosvg.ttx-config_overrides10]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs11-clocks_colr_1_noreuse.ttx-config_overrides11]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs12-clocks_rects_picosvg.ttx-config_overrides12]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs13-clocks_rects_untouchedsvg.ttx-config_overrides13]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs16-one_rect_transformed.ttx-config_overrides16]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs17-reused_shape_2_picosvg.ttx-config_overrides17]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs18-involutory_matrix_picosvg.ttx-config_overrides18]
+FAILED tests/write_font_test.py::test_write_font_binary[svgs19-transformed_components_overlap.ttx-config_overrides19]
+FAILED tests/write_font_test.py::test_ufo_color_base_glyph_bounds[svgs0-config_overrides0-expected0]
+FAILED tests/write_font_test.py::test_ufo_color_base_glyph_bounds[svgs1-config_overrides1-expected1]
+FAILED tests/write_font_test.py::test_ufo_color_base_glyph_bounds[svgs2-config_overrides2-None]
+42 failed, 100 passed, 2 warnings in 12.62s
+===RUNNER===pytest
+===DONE===

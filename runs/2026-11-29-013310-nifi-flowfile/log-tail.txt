@@ -1,0 +1,23 @@
+ERROR: Unknown config option: collect_ignore
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/unit/test_flowfile.py _________________
+ImportError while importing test module '/work/src/nifi.flowfile-0.0.2/tests/unit/test_flowfile.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_flowfile.py:8: in <module>
+    from nifi import flowfile
+/tmp/.local/lib/python3.13/site-packages/nifi/flowfile/__init__.py:3: in <module>
+    from .stream import open
+/tmp/.local/lib/python3.13/site-packages/nifi/flowfile/stream.py:5: in <module>
+    from .flowfile import FlowFile
+/tmp/.local/lib/python3.13/site-packages/nifi/flowfile/flowfile.py:1: in <module>
+    import attr
+E   ModuleNotFoundError: No module named 'attr'
+=========================== short test summary info ============================
+ERROR tests/unit/test_flowfile.py
+1 error in 1.01s
+===RUNNER===pytest
+===DONE===

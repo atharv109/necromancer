@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /work/src/typet-0.4.0
+configfile: setup.cfg
+collecting ... collected 0 items / 2 errors
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/py36/test_typed_objects.py _______________
+ImportError while importing test module '/work/src/typet-0.4.0/tests/py36/test_typed_objects.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/py36/test_typed_objects.py:9: in <module>
+    import typet
+typet/__init__.py:8: in <module>
+    from .objects import *  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^
+typet/objects.py:35: in <module>
+    from .typing import (
+typet/typing.py:17: in <module>
+    from typing import (
+E   ImportError: cannot import name '_get_defaults' from 'typing' (/usr/local/lib/python3.13/typing.py)
+_____________________ ERROR collecting tests/test_types.py _____________________
+ImportError while importing test module '/work/src/typet-0.4.0/tests/test_types.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_types.py:14: in <module>
+    from typet.typing import is_instance
+typet/__init__.py:8: in <module>
+    from .objects import *  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^
+typet/objects.py:35: in <module>
+    from .typing import (
+typet/typing.py:17: in <module>
+    from typing import (
+E   ImportError: cannot import name '_get_defaults' from 'typing' (/usr/local/lib/python3.13/typing.py)
+=========================== short test summary info ============================
+ERROR tests/py36/test_typed_objects.py
+ERROR tests/test_types.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 2 errors in 1.30s ===============================
+===RUNNER===pytest
+===DONE===

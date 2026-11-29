@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_sqlsoup.py ____________________
+ImportError while importing test module '/work/src/sqlsoup-0.9.1/tests/test_sqlsoup.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_sqlsoup.py:1: in <module>
+    import sqlsoup
+sqlsoup.py:11: in <module>
+    from sqlalchemy.orm.interfaces import MapperExtension, EXT_CONTINUE
+E   ImportError: cannot import name 'MapperExtension' from 'sqlalchemy.orm.interfaces' (/tmp/.local/lib/python3.13/site-packages/sqlalchemy/orm/interfaces.py)
+=========================== short test summary info ============================
+ERROR tests/test_sqlsoup.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.71s
+===RUNNER===pytest
+===DONE===

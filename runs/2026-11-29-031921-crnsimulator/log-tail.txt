@@ -1,0 +1,44 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+tests/test_crn_parser.py: 23 warnings
+tests/test_solver.py: 2 warnings
+  /work/src/crnsimulator-0.9/crnsimulator/crn_parser.py:56: PyparsingDeprecationWarning: 'setDefaultWhitespaceChars' deprecated - use 'set_default_whitespace_chars'
+    ParseElementEnhance.setDefaultWhitespaceChars(crn_DWC)
+tests/test_crn_parser.py: 69 warnings
+tests/test_solver.py: 6 warnings
+  /work/src/crnsimulator-0.9/crnsimulator/crn_parser.py:52: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    return x.setParseAction(TPA(tag))
+tests/test_crn_parser.py: 23 warnings
+tests/test_solver.py: 2 warnings
+  /work/src/crnsimulator-0.9/crnsimulator/crn_parser.py:77: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    reaction = T(G(O(delimitedList(species, "+"))) +
+tests/test_crn_parser.py: 23 warnings
+tests/test_solver.py: 2 warnings
+  /work/src/crnsimulator-0.9/crnsimulator/crn_parser.py:79: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    G(O(delimitedList(species, "+"))) + O(k), 'irreversible')
+tests/test_crn_parser.py: 23 warnings
+tests/test_solver.py: 2 warnings
+  /work/src/crnsimulator-0.9/crnsimulator/crn_parser.py:81: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    rev_reaction = T(G(O(delimitedList(species, "+"))) +
+tests/test_crn_parser.py: 23 warnings
+tests/test_solver.py: 2 warnings
+  /work/src/crnsimulator-0.9/crnsimulator/crn_parser.py:83: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    G(O(delimitedList(species, "+"))) + O(rev_k), 'reversible')
+tests/test_crn_parser.py::TestCRNparser::test_concentration_specs
+tests/test_crn_parser.py::TestCRNparser::test_concentration_specs
+tests/test_crn_parser.py::TestCRNparser::test_duplicate_input
+tests/test_crn_parser.py::TestCRNparser::test_duplicate_input
+tests/test_crn_parser.py::TestCRNparser::test_duplicate_input
+tests/test_crn_parser.py::TestCRNparser::test_parse_examples
+tests/test_crn_parser.py::TestCRNparser::test_parse_examples
+tests/test_crn_parser.py::TestCRNparser::test_parse_examples
+  /work/src/crnsimulator-0.9/crnsimulator/crn_parser.py:202: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return crn_document.parseString(data).asList()
+tests/test_crn_parser.py: 15 warnings
+tests/test_solver.py: 2 warnings
+  /work/src/crnsimulator-0.9/crnsimulator/crn_parser.py:200: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return post_process(crn_document.parseString(data).asList(), **kwargs)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 225 warnings in 1.87s
+===RUNNER===pytest
+===DONE===

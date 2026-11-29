@@ -1,0 +1,26 @@
+no tests ran in 0.22s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: pymotyc (unittest.loader._FailedTest.pymotyc)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pymotyc
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pymotyc-0.9.0/pymotyc/__init__.py", line 2, in <module>
+    from .collection import Collection
+  File "/work/src/pymotyc-0.9.0/pymotyc/collection.py", line 14, in <module>
+    from pymotyc.query import MotycQuery, MotycField
+  File "/work/src/pymotyc-0.9.0/pymotyc/query.py", line 6, in <module>
+    from pydantic.fields import ModelField
+ImportError: cannot import name 'ModelField' from 'pydantic.fields' (/tmp/.local/lib/python3.13/site-packages/pydantic/fields.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

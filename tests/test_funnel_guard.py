@@ -27,7 +27,7 @@ def test_infra_failures_step_down_8_4_2_1_then_stop(tmp_path, monkeypatch):
 
 
 def test_low_host_memory_drops_8_to_4_and_is_saved(tmp_path, monkeypatch):
-    monkeypatch.setattr(guard, "host_free_bytes", lambda: 1024 ** 3)
+    monkeypatch.setattr(guard, "host_free_bytes", lambda: 512 * 1024 ** 2)
     g = gate(tmp_path)
     assert g.acquire() == 4
     assert (tmp_path / "level.txt").read_text() == "4"

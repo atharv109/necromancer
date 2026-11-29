@@ -1,0 +1,9 @@
+..............s...........................                               [100%]
+=============================== warnings summary ===============================
+test/test_fluent.py:97
+  /work/src/mockextras-1.0.2/test/test_fluent.py:97: PytestCollectionWarning: cannot collect test class 'TestException' because it has a __init__ constructor (from: test/test_fluent.py)
+    class TestException(Exception):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 1 skipped, 1 warning in 0.73s
+===RUNNER===pytest
+===DONE===

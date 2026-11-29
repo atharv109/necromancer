@@ -1,0 +1,51 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_call.py ______________________
+ImportError while importing test module '/work/src/furnish-0.2.1/tests/test_call.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_call.py:4: in <module>
+    from furnish import (
+furnish/__init__.py:8: in <module>
+    from .types import Path, Query, Body, Json, File, Header, Response
+furnish/types.py:4: in <module>
+    from typing.io import IO
+E   ModuleNotFoundError: No module named 'typing.io'; 'typing' is not a package
+_____________________ ERROR collecting tests/test_class.py _____________________
+ImportError while importing test module '/work/src/furnish-0.2.1/tests/test_class.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_class.py:2: in <module>
+    from furnish import create
+furnish/__init__.py:8: in <module>
+    from .types import Path, Query, Body, Json, File, Header, Response
+furnish/types.py:4: in <module>
+    from typing.io import IO
+E   ModuleNotFoundError: No module named 'typing.io'; 'typing' is not a package
+__________________ ERROR collecting tests/test_decorators.py ___________________
+ImportError while importing test module '/work/src/furnish-0.2.1/tests/test_decorators.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_decorators.py:2: in <module>
+    import furnish
+furnish/__init__.py:8: in <module>
+    from .types import Path, Query, Body, Json, File, Header, Response
+furnish/types.py:4: in <module>
+    from typing.io import IO
+E   ModuleNotFoundError: No module named 'typing.io'; 'typing' is not a package
+=========================== short test summary info ============================
+ERROR tests/test_call.py
+ERROR tests/test_class.py
+ERROR tests/test_decorators.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 1.20s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,18 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+zotutil/zot.py:32
+  /work/src/zotutil-0.1.1/zotutil/zot.py:32: SyntaxWarning: invalid escape sequence '\<'
+    Mac: /Users/\<username\>/Library/Application Support/Zotero
+zotutil/zot.py:175
+  /work/src/zotutil-0.1.1/zotutil/zot.py:175: SyntaxWarning: invalid escape sequence '\('
+    re_pattern = '(?<=pref\("' + preference_key + '", ").*(?="\);)'
+zotutil/zot.py:175
+  /work/src/zotutil-0.1.1/zotutil/zot.py:175: SyntaxWarning: invalid escape sequence '\)'
+    re_pattern = '(?<=pref\("' + preference_key + '", ").*(?="\);)'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 4 warnings in 1.48s
+===RUNNER===pytest
+===DONE===

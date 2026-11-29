@@ -1,0 +1,167 @@
+--- a/cybox/test/__init__.py
++++ b/cybox/test/__init__.py
+@@ -42,7 +42,7 @@
+     """Assert all of the TypedFields in two Entities are equal."""
+     # Shorten the lines.
+     is_entity      = lambda x: isinstance(x, Entity)
+-    is_mutableseq  = lambda x: isinstance(x, collections.MutableSequence)
++    is_mutableseq  = lambda x: isinstance(x, collections.abc.MutableSequence)
+ 
+     if stack is None:
+         stack = []
+--- a/cybox/test/common/properties_test.py
++++ b/cybox/test/common/properties_test.py
+@@ -21,7 +21,7 @@
+ class TestBaseProperty(unittest.TestCase):
+ 
+     def test_create_all(self):
+-        for PropertyClass in BINDING_CLASS_MAPPING.values():
++        for PropertyClass in list(BINDING_CLASS_MAPPING.values()):
+             prop = PropertyClass()
+ 
+     def test_plain(self):
+@@ -55,7 +55,7 @@
+         self.assertEqual(i.value, 42)
+ 
+     def test_unicode_string(self):
+-        s = u("A Unicode \ufffd string")
++        s = u("A Unicode \\ufffd string")
+         string = String(s)
+ 
+         unicode_string = six.text_type(string)
+--- a/cybox/test/common/structured_text_test.py
++++ b/cybox/test/common/structured_text_test.py
+@@ -12,7 +12,7 @@
+ class TestStructuredText(cybox.test.EntityTestCase, unittest.TestCase):
+     klass = StructuredText
+     _full_dict = {
+-        'value': u("<html><p>WARNING \u26A0: Here is some structured text."),
++        'value': u("<html><p>WARNING \\u26A0: Here is some structured text."),
+         'structuring_format': "HTML",
+     }
+ 
+--- a/cybox/test/common/vocab_test.py
++++ b/cybox/test/common/vocab_test.py
+@@ -90,7 +90,7 @@
+ 
+     # https://github.com/CybOXProject/python-cybox/issues/158
+     def test_xsi_type_unicode(self):
+-        string = u("test\u2010value")
++        string = u("test\\u2010value")
+         vocab_dict = {
+                         'value': string,
+                         'condition': u("Equals"),
+--- a/cybox/test/dev.py
++++ b/cybox/test/dev.py
+@@ -26,7 +26,7 @@
+     no_namespace = [x for x in subs if not filter_has_namespace(x)]
+     for x in no_namespace:
+         print(x)
+-    print(len(no_namespace))
++    print((len(no_namespace)))
+ 
+ 
+ def filter_has_namespace(cls):
+--- a/cybox/test/encoding_test.py
++++ b/cybox/test/encoding_test.py
+@@ -20,8 +20,8 @@
+     UNICODE_STR = u(r'\u2764 \u264e \u2600 \u2605 \u2602 \u265e \u262f \
+         \u262d \u2622 \u20ac\u260e\u2691 \u2744\u266b\u2702')
+ else:
+-    UNICODE_STR = '\u2764 \u264e \u2600 \u2605 \u2602 \u265e \u262f \
+-        \u262d \u2622 \u20ac\u260e\u2691 \u2744\u266b\u2702'
++    UNICODE_STR = '\\u2764 \\u264e \\u2600 \\u2605 \\u2602 \\u265e \\u262f \
++        \\u262d \\u2622 \\u20ac\\u260e\\u2691 \\u2744\\u266b\\u2702'
+ 
+ class EncodingTests(unittest.TestCase):
+ 
+--- a/cybox/test/objects/address_test.py
++++ b/cybox/test/objects/address_test.py
+@@ -44,7 +44,7 @@
+         self.assertEqual(email, str(addr2))
+ 
+     def test_unicode(self):
+-        a = u("\u00fc\u00f1\u00ed\u00e7ode@example.com")
++        a = u("\\u00fc\\u00f1\\u00ed\\u00e7ode@example.com")
+         addr = Address(a, Address.CAT_EMAIL)
+         addr2 = cybox.test.round_trip(addr)
+         self.assertEqual(addr.to_dict(), addr2.to_dict())
+--- a/cybox/test/objects/disk_partition_test.py
++++ b/cybox/test/objects/disk_partition_test.py
+@@ -13,8 +13,8 @@
+ 
+     _full_dict = {
+         'created': "2007-10-05T07:14:21+00:00",
+-        'device_name': u"C partition",
+-        'mount_point': u"C:",
++        'device_name': "C partition",
++        'mount_point': "C:",
+         'partition_id': 8,
+         'partition_length': 5000000,
+         'partition_offset': 1000000,
+--- a/cybox/test/objects/email_message_test.py
++++ b/cybox/test/objects/email_message_test.py
+@@ -258,7 +258,7 @@
+ 
+     _full_dict = {
+         #TODO: populate
+-        'raw_body': u("This has some unicode \ufffd characters"),
++        'raw_body': u("This has some unicode \\ufffd characters"),
+         'xsi:type': object_type,
+     }
+ 
+--- a/cybox/test/objects/uri_test.py
++++ b/cybox/test/objects/uri_test.py
+@@ -34,7 +34,7 @@
+         self.assertEqual(t, uri2.type_)
+ 
+     def test_unicode(self):
+-        unicode_uri = u("www.\u0395\u03a7\u0391\u039c\u03a1LE.com")
++        unicode_uri = u("www.\\u0395\\u03a7\\u0391\\u039c\\u03a1LE.com")
+         uri = URI(unicode_uri, URI.TYPE_DOMAIN)
+         uri2 = cybox.test.round_trip(uri)
+         self.assertEqual(uri.to_dict(), uri2.to_dict())
+--- a/cybox/test/objects/win_event_log_test.py
++++ b/cybox/test/objects/win_event_log_test.py
+@@ -13,26 +13,26 @@
+ 
+     _full_dict = {
+         'eid': 4000000,
+-        'type': u"warning",
+-        'log': u"Bad things that happened",
+-        'message': u"Something bad happened",
++        'type': "warning",
++        'log': "Bad things that happened",
++        'message': "Something bad happened",
+         'category_num': 43,
+-        'category': u"Things that go bump in the night",
++        'category': "Things that go bump in the night",
+         'generation_time': "2014-10-05T07:14:21+00:00",
+-        'source': u"Under the bed",
+-        'machine': u"apple",
+-        'user': u"Timmy",
+-        'blob': u"d234b6LKJSBLKB2453452",
+-        'correlation_activity_id': u"abc123",
+-        'correlation_related_activity_id': u"def456",
+-        'execution_process_id': u"ghi789",
+-        'execution_thread_id': u"jkl0ab",
++        'source': "Under the bed",
++        'machine': "apple",
++        'user': "Timmy",
++        'blob': "d234b6LKJSBLKB2453452",
++        'correlation_activity_id': "abc123",
++        'correlation_related_activity_id': "def456",
++        'execution_process_id': "ghi789",
++        'execution_thread_id': "jkl0ab",
+         'index': 123456789,
+         'reserved': 0x654c664c,
+         'unformatted_message_list': [
+-            u"I looked under the bed",
+-            u"and saw",
+-            u"a monster",
++            "I looked under the bed",
++            "and saw",
++            "a monster",
+          ],
+         'write_time': "2014-10-05T08:14:21+00:00",
+         'xsi:type': "WindowsEventLogObjectType",

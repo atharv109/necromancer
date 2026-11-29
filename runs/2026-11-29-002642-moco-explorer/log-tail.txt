@@ -1,0 +1,28 @@
+..F....................                                                  [100%]
+=================================== FAILURES ===================================
+____________________________ TestCliConfig.test_get ____________________________
+self = <tests.commands.test_config.TestCliConfig object at 0x792983eb76f0>
+config_path = '/tmp/.moco-explorer'
+    def test_get(self, config_path):
+        api_key = "test config get api key"
+        domain = "test config get domain"
+        c = Configuration(config_path)
+        c.create(api_key, domain)
+        obj = {
+            "config": c,
+            "format": RawFormatter()
+        }
+>       result = self.runner.invoke(config.get, obj=obj)
+                 ^^^^^^^^^^^
+E       AttributeError: 'TestCliConfig' object has no attribute 'runner'
+tests/commands/test_config.py:32: AttributeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/commands/test_config.py::TestCliConfig::test_get - AttributeErro...
+1 failed, 22 passed, 1 warning in 7.70s
+===RUNNER===pytest
+===DONE===

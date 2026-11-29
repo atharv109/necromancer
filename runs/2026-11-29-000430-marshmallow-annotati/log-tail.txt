@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/repo/test/conftest.py'.
+test/conftest.py:1: in <module>
+    from marshmallow import Schema, fields
+/tmp/.local/lib/python3.13/site-packages/marshmallow/__init__.py:16: in <module>
+    from distutils.version import LooseVersion
+E   ModuleNotFoundError: No module named 'distutils'
+===RUNNER===pytest
+===DONE===

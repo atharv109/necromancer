@@ -1,0 +1,60 @@
+hg_delivery/tests/test_macro.py::TestMacro::test_delete_unknown_macro
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:915: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    macro = request.dbsession.query(Macro).get(macro_id)
+hg_delivery/tests/test_macro.py::TestMacro::test_run_a_macro_no_authorization
+hg_delivery/tests/test_macro.py::TestMacro::test_run_a_macro_not_authorized
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:1083: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    project = request.dbsession.query(Project).get(id_project)
+hg_delivery/tests/test_macro.py::TestMacro::test_run_a_macro_no_authorization
+hg_delivery/tests/test_macro.py::TestMacro::test_run_a_macro_not_authorized
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:1087: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    joinedload(Macro.relations)).get(macro_id)
+hg_delivery/tests/test_macro.py::TestMacro::test_update_a_macro
+hg_delivery/tests/test_macro.py::TestMacro::test_update_a_macro
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:944: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    joinedload(Macro.relations)).get(macro_id)
+hg_delivery/tests/test_project.py::TestProject::test_delete_project
+hg_delivery/tests/test_project.py::TestProject::test_delete_project
+hg_delivery/tests/test_project.py::TestProject::test_delete_project
+hg_delivery/tests/test_project.py::TestProject::test_delete_project_missing_db
+hg_delivery/tests/test_project.py::TestProject::test_delete_unknown_project
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:1541: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    project = request.dbsession.query(Project).get(id_project)
+hg_delivery/tests/test_project.py::TestNode::test_node_description
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:453: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    project = request.dbsession.query(Project).get(id_project)
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_direct_pull
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:1284: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    project = request.dbsession.query(Project).get(id_project)
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_direct_pull
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:1285: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    source_project = request.dbsession.query(Project).get(id_source)
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_pull
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_pull
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_pull_unknown_project
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:669: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    project = request.dbsession.query(Project).get(id_project)
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_pull
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_pull
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_pull_unknown_project
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:670: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    source_project = request.dbsession.query(Project).get(id_target)
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_push
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_push
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_push_unkown_project
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:635: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    project = request.dbsession.query(Project).get(id_project)
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_push
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_push
+hg_delivery/tests/test_pushpull.py::TestPushPull::test_shall_we_push_unkown_project
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:636: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    target_project = request.dbsession.query(Project).get(id_target)
+hg_delivery/tests/test_tasks.py::TestViewtasks::test_view_all_tasks_parameters
+  /work/src/hg_delivery-1.1.7/hg_delivery/views.py:1948: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    task = request.dbsession.query(Task).get(id_task)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED hg_delivery/tests/test_project.py::TestProject::test_add_project - Ass...
+1 failed, 34 passed, 41 warnings in 11.28s
+===RUNNER===pytest
+===DONE===

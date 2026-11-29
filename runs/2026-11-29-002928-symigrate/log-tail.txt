@@ -1,0 +1,60 @@
+        out_stream_string = out_stream.getvalue()
+        expected_help_output = dedent_and_remove_first_empty_line(
+            """
+            positional arguments:
+              {info,migrate,diff}
+                info                Show migration info
+                migrate             Execute migration
+                diff                Show difference of a modified migration script
+            optional arguments:
+              -h, --help            show this help message and exit
+              --version             Print the version information to stdout
+              --migration-path MIGRATION_PATH
+                                    Migration directory path (default: /path). Environment
+                                    variable: SYMIGRATE_MIGRATION_PATH
+              --db-file-path DB_FILE_PATH
+                                    The path to the migration database file (default: /db-
+                                    path). Environment variable: SYMIGRATE_DB_FILE_PATH
+              --scope SCOPE         The migration scope (default: DEFAULT). Environment
+                                    variable: SYMIGRATE_SCOPE
+              --migration-prefix MIGRATION_PREFIX
+                                    The migration file name prefix (default: V).
+                                    Environment variable: SYMIGRATE_MIGRATION_PREFIX
+              --migration-separator MIGRATION_SEPARATOR
+                                    The migration file name separator (default: __).
+                                    Environment variable: SYMIGRATE_MIGRATION_SEPARATOR
+              --migration-suffix MIGRATION_SUFFIX
+                                    The migration file name suffix (default: None).
+                                    Environment variable: SYMIGRATE_MIGRATION_SUFFIX
+              --encoding ENCODING   The encoding used to read migration files (default:
+                                    utf-8). Environment variable: SYMIGRATE_ENCODING
+              --logging-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}
+                                    Logging level (default: INFO). Environment variable:
+                                    SYMIGRATE_LOGGING_LEVEL
+              --logging-format LOGGING_FORMAT
+                                    Change the logging format (default: %(levelname)s:
+                                    %(message)s). Environment variable:
+                                    SYMIGRATE_LOGGING_FORMAT
+            """
+        )
+>       self.assertIn(expected_help_output, out_stream_string)
+E       AssertionError: 'positional arguments:\n  {info,migrate,diff}\n    info                Show migration info\n    migrate             Execute migration\n    diff                Show difference of a modified migration script\n\noptional arguments:\n  -h, --help            show this help message and exit\n  --version             Print the version information to stdout\n  --migration-path MIGRATION_PATH\n                        Migration directory path (default: /path). Environment\n                        variable: SYMIGRATE_MIGRATION_PATH\n  --db-file-path DB_FILE_PATH\n                        The path to the migration database file (default: /db-\n                        path). Environment variable: SYMIGRATE_DB_FILE_PATH\n  --scope SCOPE         The migration scope (default: DEFAULT). Environment\n                        variable: SYMIGRATE_SCOPE\n  --migration-prefix MIGRATION_PREFIX\n                        The migration file name prefix (default: V).\n                        Environment variable: SYMIGRATE_MIGRATION_PREFIX\n  --migration-separator MIGRATION_SEPARATOR\n                        The migration file name separator (default: __).\n                        Environment variable: SYMIGRATE_MIGRATION_SEPARATOR\n  --migration-suffix MIGRATION_SUFFIX\n                        The migration file name suffix (default: None).\n                        Environment variable: SYMIGRATE_MIGRATION_SUFFIX\n  --encoding ENCODING   The encoding used to read migration files (default:\n                        utf-8). Environment variable: SYMIGRATE_ENCODING\n  --logging-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}\n                        Logging level (default: INFO). Environment variable:\n                        SYMIGRATE_LOGGING_LEVEL\n  --logging-format LOGGING_FORMAT\n                        Change the logging format (default: %(levelname)s:\n                        %(message)s). Environment variable:\n                        SYMIGRATE_LOGGING_FORMAT\n' not found in 'usage: __main__.py [-h] [--version] [--migration-path MIGRATION_PATH]\n                   [--db-file-path DB_FILE_PATH] [--scope SCOPE]\n                   [--migration-prefix MIGRATION_PREFIX]\n                   [--migration-separator MIGRATION_SEPARATOR]\n                   [--migration-suffix MIGRATION_SUFFIX] [--encoding ENCODING]\n                   [--logging-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}]\n                   [--logging-format LOGGING_FORMAT]\n                   {info,migrate,diff} ...\n\nA flyway-like tool that allows migration of scripts to a system.\n\npositional arguments:\n  {info,migrate,diff}\n    info                Show migration info\n    migrate             Execute migration\n    diff                Show difference of a modified migration script\n\noptions:\n  -h, --help            show this help message and exit\n  --version             Print the version information to stdout\n  --migration-path MIGRATION_PATH\n                        Migration directory path (default: /path). Environment\n                        variable: SYMIGRATE_MIGRATION_PATH\n  --db-file-path DB_FILE_PATH\n                        The path to the migration database file (default: /db-\n                        path). Environment variable: SYMIGRATE_DB_FILE_PATH\n  --scope SCOPE         The migration scope (default: DEFAULT). Environment\n                        variable: SYMIGRATE_SCOPE\n  --migration-prefix MIGRATION_PREFIX\n                        The migration file name prefix (default: V).\n                        Environment variable: SYMIGRATE_MIGRATION_PREFIX\n  --migration-separator MIGRATION_SEPARATOR\n                        The migration file name separator (default: __).\n                        Environment variable: SYMIGRATE_MIGRATION_SEPARATOR\n  --migration-suffix MIGRATION_SUFFIX\n                        The migration file name suffix (default: None).\n                        Environment variable: SYMIGRATE_MIGRATION_SUFFIX\n  --encoding ENCODING   The encoding used to read migration files (default:\n                        utf-8). Environment variable: SYMIGRATE_ENCODING\n  --logging-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}\n                        Logging level (default: INFO). Environment variable:\n                        SYMIGRATE_LOGGING_LEVEL\n  --logging-format LOGGING_FORMAT\n                        Change the logging format (default: %(levelname)s:\n                        %(message)s). Environment variable:\n                        SYMIGRATE_LOGGING_FORMAT\n'
+test/symigrate/commandline_parser_creator_test.py:61: AssertionError
+_____________ MigrationRepositoryIntegrationTestCase.test_find_all _____________
+self = <test.symigrate.migration_script_repository_integration_test.MigrationRepositoryIntegrationTestCase testMethod=test_find_all>
+    def setUp(self):
+        test_data_directory_path = os.path.join(os.path.dirname(__file__), "data", "migrations")
+>       self.assertTrue(os.path.isdir(test_data_directory_path))
+E       AssertionError: False is not true
+test/symigrate/migration_script_repository_integration_test.py:12: AssertionError
+=============================== warnings summary ===============================
+symigrate/migration_file_matcher.py:12
+  /work/src/symigrate-0.1.1/symigrate/migration_file_matcher.py:12: SyntaxWarning: invalid escape sequence '\.'
+    self.suffix = ".*" if suffix is None else suffix.replace(".", "\.")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/symigrate/commandline_parser_creator_test.py::CommandlineParserCreatorTestCase::test_help_output
+FAILED test/symigrate/migration_script_repository_integration_test.py::MigrationRepositoryIntegrationTestCase::test_find_all
+2 failed, 23 passed, 1 warning in 2.89s
+===RUNNER===pytest
+===DONE===

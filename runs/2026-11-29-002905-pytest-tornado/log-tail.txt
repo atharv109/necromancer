@@ -1,0 +1,6 @@
+Error while loading plugin "pytest11".
+pytest_tornado/plugin.py:6: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        result = output.getvalue()
+        expected = '[field_consistency]  - No clear casing convention.'
+>       assert expected in result
+E       AssertionError: assert '[field_consistency]  - No clear casing convention.' in ''
+tests/test_cmdline.py:75: AssertionError
+----------------------------- Captured stderr call -----------------------------
+ERROR: /work/src/horkos-0.2.7/tests/resources does not exist.
+________________ test_critique_cmdline_schema_in_catalog_files _________________
+    def test_critique_cmdline_schema_in_catalog_files():
+        """Critique cmdline should give a sys exit if schema file is in catalog."""
+        schema_file = os.path.join(RESOURCE_PATH, 'alternative.yaml')
+        output = io.StringIO()
+        with pytest.raises(SystemExit):
+            with mock.patch('sys.stderr', new=output):
+                cmdline.main([
+                    'critique', '--schema', schema_file, '--catalog', schema_file
+                ])
+        result = output.getvalue()
+        expected = 'is given for both --schema and --catalog'
+>       assert expected in result
+E       AssertionError: assert 'is given for both --schema and --catalog' in 'ERROR: /work/src/horkos-0.2.7/tests/resources/alternative.yaml does not exist.\n'
+tests/test_cmdline.py:104: AssertionError
+_______________________________ test_load_schema _______________________________
+    def test_load_schema():
+        """Should be able to create a schema from a yaml file without error."""
+        yaml_path = os.path.join(RESOURCE_PATH, 'sample.yaml')
+>       _yaml_parser.load_schema(yaml_path)
+tests/test_yaml_parser.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+horkos/_yaml_parser.py:254: in load_schema
+    working = _load_yaml(working)
+              ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+filepath_or_handle = '/work/src/horkos-0.2.7/tests/resources/sample.yaml'
+    def _load_yaml(
+            filepath_or_handle: typing.Union[str, typing.TextIO]
+    ) -> dict:
+        """
+        Read the given yaml file.
+        :param filepath_or_handle:
+            The path to the yaml file to convert into a schema.
+        :return:
+            The resulting schema.
+        """
+        if not isinstance(filepath_or_handle, str):
+            return yaml.safe_load(filepath_or_handle)
+>       with open(filepath_or_handle) as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/horkos-0.2.7/tests/resources/sample.yaml'
+horkos/_yaml_parser.py:85: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_cmdline.py::test_check_cmdline - SystemExit: 2
+FAILED tests/test_cmdline.py::test_critique_cmdline_relative - AssertionError...
+FAILED tests/test_cmdline.py::test_critique_cmdline_schema - AssertionError: ...
+FAILED tests/test_cmdline.py::test_critique_cmdline_catalog - AssertionError:...
+FAILED tests/test_cmdline.py::test_critique_cmdline_schema_in_catalog_files
+FAILED tests/test_yaml_parser.py::test_load_schema - FileNotFoundError: [Errn...
+6 failed, 91 passed in 3.15s
+===RUNNER===pytest
+===DONE===

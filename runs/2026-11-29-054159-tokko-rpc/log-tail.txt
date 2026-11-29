@@ -1,0 +1,32 @@
+no tests ran in 0.38s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: tokko_rpc.tests (unittest.loader._FailedTest.tokko_rpc.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tokko_rpc.tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/tokko_rpc-0.0.2/tokko_rpc/tests.py", line 6, in <module>
+    from requests.exceptions import HTTPError
+  File "/tmp/.local/lib/python3.13/site-packages/requests/__init__.py", line 43, in <module>
+    import urllib3
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py", line 7, in <module>
+    from .connectionpool import HTTPConnectionPool, HTTPSConnectionPool, connection_from_url
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py", line 11, in <module>
+    from .exceptions import (
+    ...<13 lines>...
+    )
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py", line 2, in <module>
+    from .packages.six.moves.http_client import IncompleteRead as httplib_IncompleteRead
+ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

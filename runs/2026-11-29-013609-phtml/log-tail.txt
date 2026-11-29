@@ -1,0 +1,18 @@
+................F                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_jinja __________________________________
+    def test_jinja():
+>       assert Div(['{{ a }}']).jinja(a=1) == '<div>1</div>'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+phtml/module_test.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <phtml.Div object at 0x720fe67ec730>, context = {'a': 1}
+    def jinja(self, **context):
+>       from jinja2 import Template
+E       ModuleNotFoundError: No module named 'jinja2'
+phtml/__init__.py:65: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED phtml/module_test.py::test_jinja - ModuleNotFoundError: No module name...
+1 failed, 16 passed in 0.47s
+===RUNNER===pytest
+===DONE===

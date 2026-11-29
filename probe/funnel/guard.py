@@ -2,7 +2,7 @@
 
 Up to 8 containers. Each exit 137 / OOM kill / Docker daemon error drops one
 rung (8 -> 4 -> 2 -> 1) and the run continues; the same on a run that started
-at 1 stops it. Low free host memory (< 2 GB) drops 8 to 4 before the next
+at 1 stops it. Low free host memory (< 1 GB) drops 8 to 4 before the next
 container starts. The level is saved, so a restart does not go back up, and the
 lead is told of every change. Infra errors are never package results.
 """
@@ -19,7 +19,7 @@ LEVELS = (8, 4, 2, 1)
 START = LEVELS[0]
 FLOOR = LEVELS[-1]
 TIGHT_LEVEL = 4
-MIN_HOST_FREE = 2 * 1024 ** 3
+MIN_HOST_FREE = 1 * 1024 ** 3  # lead 2026-11-28 23:31: "lower to 1gb and do 8" (was 2 GB)
 LEAD = "t41"
 STATE = CACHE / "concurrency.txt"
 LOG = CACHE / "infra-events.log"

@@ -1,0 +1,20 @@
+--- a/tests/test_mobile_model.py
++++ b/tests/test_mobile_model.py
+@@ -24,7 +24,7 @@
+             setup_capacity_lookup, setup_clutter_lookup,
+             setup_simulation_parameters)
+ 
+-        for pcd_sector in Manager.postcode_sectors.values():
++        for pcd_sector in list(Manager.postcode_sectors.values()):
+             if pcd_sector.id == 'CB11':
+                 assert pcd_sector._calculate_site_density_macrocells() == 0.5
+             if pcd_sector.id == 'CB12':
+@@ -38,7 +38,7 @@
+             setup_capacity_lookup, setup_clutter_lookup,
+             setup_simulation_parameters)
+ 
+-        for pcd_sector in Manager.postcode_sectors.values():
++        for pcd_sector in list(Manager.postcode_sectors.values()):
+             if pcd_sector.id == 'CB11':
+                 assert pcd_sector._calculate_site_density_macrocells() == 0.5
+                 assert pcd_sector._calculate_site_density_small_cells() == 1

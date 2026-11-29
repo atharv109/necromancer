@@ -1,0 +1,17 @@
+no tests ran in 0.27s
+===RUNNER===pytest
+.....E..........
+======================================================================
+ERROR: test_involved_with_default (konf.testing.tests.KonfigTestCase.test_involved_with_default)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/konf-1.3/konf/testing/tests.py", line 126, in test_involved_with_default
+    self.assertEquals([left_foot, right_foot, tail], [0, 1, 9])
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'KonfigTestCase' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+----------------------------------------------------------------------
+Ran 16 tests in 0.122s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

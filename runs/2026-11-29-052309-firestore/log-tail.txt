@@ -1,0 +1,60 @@
+                    # get a local copy of the field instance
+                    f = _schema.get(k)
+                    v = value.get(k)
+>                   f.validate(v)
+                    ^^^^^^^^^^
+E                   AttributeError: 'int' object has no attribute 'validate'
+firestore/datatypes/map.py:67: AttributeError
+_________________ MapTest.test_mapschema_assignment_validation _________________
+self = <tests.datatypes.map_test.MapTest testMethod=test_mapschema_assignment_validation>
+    def test_mapschema_assignment_validation(self):
+        """
+        Test that validations in mapschema are invoked if
+        a MapSchema object is used for assignment as opposed
+        to a dict loaded into a mapschema
+        """
+        mapping = AltMapping()
+        with self.assertRaises(ValidationError):
+>           self.mdm.map = mapping
+            ^^^^^^^^^^^^
+tests/datatypes/map_test.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+firestore/datatypes/map.py:34: in __set__
+    self.validate(value)
+firestore/datatypes/map.py:70: in validate
+    value._presave()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def _presave(self):
+        """
+        Validates inputs and ensures all required fields and other
+        constraints are present before the save operation is called
+        """
+        for k in self.fields_cache:
+            # get a local copy of the field instance
+            f = self.fields_cache.get(k)
+            # get the value saved in the local data cache
+            v = self._data.get(k)
+            if not v:
+>               if f.default:
+                   ^^^^^^^^^
+E               AttributeError: 'int' object has no attribute 'default'
+firestore/containers/collection.py:295: AttributeError
+=============================== warnings summary ===============================
+firestore/datatypes/number.py:44
+  /work/src/firestore-0.0.8/firestore/datatypes/number.py:44: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if self.__class__.__name__ is "Integer":
+firestore/datatypes/number.py:54
+  /work/src/firestore-0.0.8/firestore/datatypes/number.py:54: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if self.__class__.__name__ is "Float" and isinstance(value, int):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/containers/collection_test.py::DocumentTest::test_document_save
+FAILED tests/datatypes/collection_test.py::CollectionTest::test_collection_instantiation
+FAILED tests/datatypes/map_test.py::MapTest::test_document_presave_with_map
+FAILED tests/datatypes/map_test.py::MapTest::test_map_schema_assignment - Att...
+FAILED tests/datatypes/map_test.py::MapTest::test_map_schema_validation - Att...
+FAILED tests/datatypes/map_test.py::MapTest::test_map_schema_value_error - At...
+FAILED tests/datatypes/map_test.py::MapTest::test_mapschema_assignment_validation
+7 failed, 42 passed, 28 skipped, 2 warnings in 5.63s
+===RUNNER===pytest
+===DONE===

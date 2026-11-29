@@ -1,0 +1,29 @@
+--- a/tests/test_reporter_log_handler.py
++++ b/tests/test_reporter_log_handler.py
+@@ -306,7 +306,7 @@
+     logger = logging.getLogger("testlogger")
+     logger.addHandler(rlh)
+     rlh.append_log("test")
+-    self.assertEquals(rlh.get_text(), "test\n")
++    self.assertEqual(rlh.get_text(), "test\n")
+ 
+   def test_append_log_has_text(self):
+     """
+@@ -318,7 +318,7 @@
+     logger.addHandler(rlh)
+     logger.warn("test message")
+     rlh.append_log("test")
+-    self.assertEquals(rlh.get_text(), "test message\ntest\n")
++    self.assertEqual(rlh.get_text(), "test message\ntest\n")
+ 
+   def test_append_log_append_text(self):
+     """
+@@ -330,7 +330,7 @@
+     logger.addHandler(rlh)
+     rlh.append_log("test")
+     logger.warn("test message")
+-    self.assertEquals(rlh.get_text(), "test\ntest message\n")
++    self.assertEqual(rlh.get_text(), "test\ntest message\n")
+ 
+   def test_append_log_no_format(self):
+     """

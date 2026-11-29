@@ -7,6 +7,13 @@
     "latest_run_id": "2026-11-28-121443-a-python-package"
   },
   {
+    "name": "aapt2",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032021-aapt2"
+  },
+  {
     "name": "aarc-g002-entitlement",
     "version": "0.3.2",
     "category": "env",
@@ -21,11 +28,53 @@
     "latest_run_id": "2026-11-28-050935-ab-decrypt"
   },
   {
+    "name": "abl.vpath",
+    "version": "0.10",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052448-abl-vpath"
+  },
+  {
+    "name": "ABN",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045027-abn"
+  },
+  {
+    "name": "acdh-uri-norm-rules",
+    "version": "2.0.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-040910-acdh-uri-norm-rules"
+  },
+  {
     "name": "ace",
     "version": "0.4.2",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-26-173320-ace"
+  },
+  {
+    "name": "acf",
+    "version": "0.2.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-031815-acf"
+  },
+  {
+    "name": "actseg",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004918-actseg"
+  },
+  {
+    "name": "adlib27",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020528-adlib27"
   },
   {
     "name": "adnotatio-server",
@@ -42,6 +91,13 @@
     "latest_run_id": "2026-11-28-060037-afu"
   },
   {
+    "name": "ai-katie",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004945-ai-katie"
+  },
+  {
     "name": "aiobservable",
     "version": "0.2.2",
     "category": "env",
@@ -54,6 +110,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-121722-aiocoingecko"
+  },
+  {
+    "name": "aiohttp-limit",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044819-aiohttp-limit"
   },
   {
     "name": "aiohttp-oauthlib",
@@ -70,11 +133,25 @@
     "latest_run_id": "2026-11-28-212526-aiohttp-cas"
   },
   {
+    "name": "aiopipe",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052313-aiopipe"
+  },
+  {
     "name": "aiosocks",
     "version": "0.2.6",
     "category": "env",
     "status": "blocked",
     "latest_run_id": "2026-11-26-193909-aiosocks"
+  },
+  {
+    "name": "airplay",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013427-airplay"
   },
   {
     "name": "airwaveapiclient",
@@ -84,6 +161,13 @@
     "latest_run_id": "2026-11-26-193909-airwaveapiclient"
   },
   {
+    "name": "ak-postmonkey",
+    "version": "1.0b1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025915-ak-postmonkey"
+  },
+  {
     "name": "akamai-edgeauth",
     "version": "0.3.2",
     "category": "env",
@@ -91,11 +175,25 @@
     "latest_run_id": "2026-11-27-055035-akamai-edgeauth"
   },
   {
+    "name": "alacrity",
+    "version": "1.4.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013158-alacrity"
+  },
+  {
     "name": "alarmer",
     "version": "0.1.4",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-004141-alarmer"
+  },
+  {
+    "name": "alembic-autogen-check",
+    "version": "1.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013256-alembic-autogen-chec"
   },
   {
     "name": "alibabacloud-devops-rdc20200303-py2",
@@ -119,11 +217,25 @@
     "latest_run_id": "2026-11-28-060845-alibaidhani"
   },
   {
+    "name": "allinux",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023435-allinux"
+  },
+  {
     "name": "alloy-ml",
     "version": "0.2.0.dev1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-071856-alloy-ml"
+  },
+  {
+    "name": "alog",
+    "version": "1.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041122-alog"
   },
   {
     "name": "alogging",
@@ -138,6 +250,20 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-212610-alpha-shifter-cypher"
+  },
+  {
+    "name": "alphabet-detector",
+    "version": "0.0.7",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002728-alphabet-detector"
+  },
+  {
+    "name": "am4894dev2",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054732-am4894dev2"
   },
   {
     "name": "amtool",
@@ -182,11 +308,25 @@
     "latest_run_id": "2026-11-28-114719-animal-avatar"
   },
   {
+    "name": "anonymizeip",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002935-anonymizeip"
+  },
+  {
     "name": "ansinv",
     "version": "4.0.0",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-114609-ansinv"
+  },
+  {
+    "name": "anticipate",
+    "version": "0.9.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040925-anticipate"
   },
   {
     "name": "antodo",
@@ -210,6 +350,20 @@
     "latest_run_id": "2026-11-28-131145-aomie"
   },
   {
+    "name": "apache-replay",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034616-apache-replay"
+  },
+  {
+    "name": "apeiron",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013535-apeiron"
+  },
+  {
     "name": "apiclient",
     "version": "1.0.4",
     "category": "env",
@@ -229,6 +383,41 @@
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-065231-apparatus"
+  },
+  {
+    "name": "appdirs",
+    "version": "1.4.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041034-appdirs"
+  },
+  {
+    "name": "arandomness",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040842-arandomness"
+  },
+  {
+    "name": "arborq",
+    "version": "0.9.7",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-041019-arborq"
+  },
+  {
+    "name": "archivo",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-053700-archivo"
+  },
+  {
+    "name": "archivotron",
+    "version": "0.0.0rc0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034816-archivotron"
   },
   {
     "name": "area-attention",
@@ -252,11 +441,39 @@
     "latest_run_id": "2026-11-28-062319-ariadna"
   },
   {
+    "name": "articleinfo",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-031815-articleinfo"
+  },
+  {
+    "name": "asbool",
+    "version": "0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004745-asbool"
+  },
+  {
+    "name": "aspen",
+    "version": "1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054730-aspen"
+  },
+  {
     "name": "astmonkey",
     "version": "0.3.6",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204810-astmonkey"
+  },
+  {
+    "name": "astor",
+    "version": "0.8.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054945-astor"
   },
   {
     "name": "astromath",
@@ -266,11 +483,25 @@
     "latest_run_id": "2026-11-28-004256-astromath"
   },
   {
+    "name": "astvalidate",
+    "version": "2021.12.31",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-053944-astvalidate"
+  },
+  {
     "name": "async-fetcher",
     "version": "0.3.6",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-150117-async-fetcher"
+  },
+  {
+    "name": "async-rpc",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-063221-async-rpc"
   },
   {
     "name": "asynccli",
@@ -285,6 +516,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204226-asynchronize"
+  },
+  {
+    "name": "asyncio-fast-portscanner",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-025859-asyncio-fast-portsca"
   },
   {
     "name": "asyncio-workshop",
@@ -308,6 +546,13 @@
     "latest_run_id": "2026-11-28-204933-asynciomeasures"
   },
   {
+    "name": "asyncode",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004901-asyncode"
+  },
+  {
     "name": "AsyncScheduler",
     "version": "0.2.0",
     "category": "env",
@@ -322,11 +567,25 @@
     "latest_run_id": "2026-11-28-005215-asynker"
   },
   {
+    "name": "atoot",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-005139-atoot"
+  },
+  {
     "name": "attrdict",
     "version": "2.0.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173325-attrdict"
+  },
+  {
+    "name": "auditmatica",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-032058-auditmatica"
   },
   {
     "name": "autmux",
@@ -357,11 +616,39 @@
     "latest_run_id": "2026-11-28-131359-autodirs"
   },
   {
+    "name": "AutoDotEnv",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052507-autodotenv"
+  },
+  {
     "name": "automate-sonos-plugin",
     "version": "0.9.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-205315-automate-sonos-plugi"
+  },
+  {
+    "name": "automount-log-collator",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032140-automount-log-collat"
+  },
+  {
+    "name": "autotweet",
+    "version": "0.5.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020626-autotweet"
+  },
+  {
+    "name": "avatars",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013332-avatars"
   },
   {
     "name": "avocadopy",
@@ -383,6 +670,13 @@
     "category": "env",
     "status": "blocked",
     "latest_run_id": "2026-11-28-210454-awkupy"
+  },
+  {
+    "name": "aws-ip-ranges",
+    "version": "1.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055405-aws-ip-ranges"
   },
   {
     "name": "aws-xray-lambda-segment-shim",
@@ -434,11 +728,53 @@
     "latest_run_id": "2026-11-28-005028-bad-otzyvy-net"
   },
   {
+    "name": "balanced-splits",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-233535-balanced-splits"
+  },
+  {
+    "name": "ballparker",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020513-ballparker"
+  },
+  {
+    "name": "bankroll-broker-vanguard",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020340-bankroll-broker-vang"
+  },
+  {
     "name": "bash",
     "version": "0.6",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124453-bash"
+  },
+  {
+    "name": "basket-case",
+    "version": "0.1.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032137-basket-case"
+  },
+  {
+    "name": "bayespropestimation",
+    "version": "0.9.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040938-bayespropestimation"
+  },
+  {
+    "name": "bbd",
+    "version": "0.0.6",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002811-bbd"
   },
   {
     "name": "bbprc",
@@ -497,6 +833,13 @@
     "latest_run_id": "2026-11-28-114831-benfords-law-utils"
   },
   {
+    "name": "bert-build",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-062554-bert-build"
+  },
+  {
     "name": "bhagavad-gita-api",
     "version": "2.0.2",
     "category": "env",
@@ -525,11 +868,39 @@
     "latest_run_id": "2026-11-28-210915-biensoxe"
   },
   {
+    "name": "bigarray",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020557-bigarray"
+  },
+  {
+    "name": "bin-tree",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034804-bin-tree"
+  },
+  {
+    "name": "bin2fasta",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052347-bin2fasta"
+  },
+  {
     "name": "binalyzer-data-provider",
     "version": "1.0.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204207-binalyzer-data-provi"
+  },
+  {
+    "name": "binalyzer-rest",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054516-binalyzer-rest"
   },
   {
     "name": "binary-repr",
@@ -546,6 +917,20 @@
     "latest_run_id": "2026-11-28-204414-bio2bel-drugbank"
   },
   {
+    "name": "bio_utils",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-062816-bio-utils"
+  },
+  {
+    "name": "biobuilder",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-030027-biobuilder"
+  },
+  {
     "name": "bioplottemplates",
     "version": "0.1.1",
     "category": "env",
@@ -553,11 +938,39 @@
     "latest_run_id": "2026-11-28-150124-bioplottemplates"
   },
   {
+    "name": "bitfinex-py-api",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020643-bitfinex-py-api"
+  },
+  {
+    "name": "bitsio",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013159-bitsio"
+  },
+  {
     "name": "bitsv-data",
     "version": "0.1.1",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-102316-bitsv-data"
+  },
+  {
+    "name": "bizdatim",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034835-bizdatim"
+  },
+  {
+    "name": "black-macchiato",
+    "version": "1.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013426-black-macchiato"
   },
   {
     "name": "blast2xl",
@@ -574,6 +987,13 @@
     "latest_run_id": "2026-11-28-050632-blip-report-requisit"
   },
   {
+    "name": "blooming",
+    "version": "1.0.8",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055230-blooming"
+  },
+  {
     "name": "BlueJayson",
     "version": "0.1.0.dev1",
     "category": "env",
@@ -581,11 +1001,25 @@
     "latest_run_id": "2026-11-28-121619-bluejayson"
   },
   {
+    "name": "bmx",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044841-bmx"
+  },
+  {
     "name": "bnemo",
     "version": "1.0.1",
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-061525-bnemo"
+  },
+  {
+    "name": "Boiler-Plate",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-000412-boiler-plate"
   },
   {
     "name": "boostsrl",
@@ -602,6 +1036,13 @@
     "latest_run_id": "2026-11-26-123352-bootstrapped"
   },
   {
+    "name": "bospell",
+    "version": "0.0.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045047-bospell"
+  },
+  {
     "name": "botocore-refreshable-credentials",
     "version": "1.0.0",
     "category": "env",
@@ -609,11 +1050,32 @@
     "latest_run_id": "2026-11-28-211815-botocore-refreshable"
   },
   {
+    "name": "bots-ediint",
+    "version": "3.3.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-041039-bots-ediint"
+  },
+  {
+    "name": "bowler",
+    "version": "0.9.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-030006-bowler"
+  },
+  {
     "name": "boydem",
     "version": "0.0.0",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-084105-boydem"
+  },
+  {
+    "name": "bplustree",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-062556-bplustree"
   },
   {
     "name": "bq-genomics-tools",
@@ -658,11 +1120,25 @@
     "latest_run_id": "2026-11-28-090611-browserupmitmproxycl"
   },
   {
+    "name": "bscearth.utils3",
+    "version": "2.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045122-bscearth-utils3"
+  },
+  {
     "name": "bttt99",
     "version": "0.2.1",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-124349-bttt99"
+  },
+  {
+    "name": "buffered-smtp-handler",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000419-buffered-smtp-handle"
   },
   {
     "name": "buildout-component",
@@ -700,6 +1176,13 @@
     "latest_run_id": "2026-11-28-150855-cached-property-bel"
   },
   {
+    "name": "cachel",
+    "version": "0.9.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002626-cachel"
+  },
+  {
     "name": "caching-py35",
     "version": "caching-py35-0.1.dev8.linux-x86_64",
     "category": "env",
@@ -735,6 +1218,27 @@
     "latest_run_id": "2026-11-28-064449-calcifer-pde"
   },
   {
+    "name": "calculation-cells",
+    "version": "0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023338-calculation-cells"
+  },
+  {
+    "name": "calculator-tc2",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044819-calculator-tc2"
+  },
+  {
+    "name": "callbaker",
+    "version": "1.4.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000322-callbaker"
+  },
+  {
     "name": "callee",
     "version": "0.3.1",
     "category": "env",
@@ -742,11 +1246,32 @@
     "latest_run_id": "2026-11-26-122823-callee"
   },
   {
+    "name": "camguard",
+    "version": "1.1.0b0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020700-camguard"
+  },
+  {
     "name": "CanD",
     "version": "0.0.2",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-211934-cand"
+  },
+  {
+    "name": "candig-common",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002916-candig-common"
+  },
+  {
+    "name": "canfork",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023420-canfork"
   },
   {
     "name": "captcha-solver",
@@ -763,11 +1288,25 @@
     "latest_run_id": "2026-11-28-073120-capybara-forms"
   },
   {
+    "name": "casbin-peewee-adapter",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023508-casbin-peewee-adapte"
+  },
+  {
     "name": "cashaddress",
     "version": "1.0.6",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-26-125101-cashaddress"
+  },
+  {
+    "name": "cassowary",
+    "version": "0.5.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034717-cassowary"
   },
   {
     "name": "cathartidae",
@@ -777,11 +1316,25 @@
     "latest_run_id": "2026-11-28-205652-cathartidae"
   },
   {
+    "name": "cbr-analysis",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023459-cbr-analysis"
+  },
+  {
     "name": "ccautils",
     "version": "0.4.2",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-084029-ccautils"
+  },
+  {
+    "name": "cdcam",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-020546-cdcam"
   },
   {
     "name": "cdir",
@@ -803,6 +1356,13 @@
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-055953-celery-task-tigger"
+  },
+  {
+    "name": "cenotes-lib",
+    "version": "0.2.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054945-cenotes-lib"
   },
   {
     "name": "certbot-dns-bitblaze",
@@ -847,6 +1407,27 @@
     "latest_run_id": "2026-11-28-205801-cfmacro"
   },
   {
+    "name": "cfssl-cli",
+    "version": "1.4.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052323-cfssl-cli"
+  },
+  {
+    "name": "cgc",
+    "version": "1.5.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040927-cgc"
+  },
+  {
+    "name": "cgm-3d-cnn",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013158-cgm-3d-cnn"
+  },
+  {
     "name": "chandl",
     "version": "0.3.0",
     "category": "env",
@@ -875,6 +1456,13 @@
     "latest_run_id": "2026-11-28-121711-checkrunner"
   },
   {
+    "name": "Chertoganov",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023537-chertoganov"
+  },
+  {
     "name": "chevrons-re",
     "version": "0.0.1",
     "category": "env",
@@ -896,6 +1484,13 @@
     "latest_run_id": "2026-11-28-205801-chmutil"
   },
   {
+    "name": "choose-next",
+    "version": "3.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044919-choose-next"
+  },
+  {
     "name": "chop3",
     "version": "0.1.0",
     "category": "env",
@@ -908,6 +1503,13 @@
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-072738-chrombigram"
+  },
+  {
+    "name": "ci-release-publisher",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-060646-ci-release-publisher"
   },
   {
     "name": "cipheydists",
@@ -936,6 +1538,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173344-clanvas"
+  },
+  {
+    "name": "classification-confidence-intervals",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002838-classification-confi"
   },
   {
     "name": "classproperties",
@@ -994,6 +1603,13 @@
     "latest_run_id": "2026-11-28-212541-clor"
   },
   {
+    "name": "CloudHummingbird",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-032057-cloudhummingbird"
+  },
+  {
     "name": "cloudml-hypertune",
     "version": "0.1.0.dev6",
     "category": "env",
@@ -1015,11 +1631,25 @@
     "latest_run_id": "2026-11-26-123218-cloudshell-core"
   },
   {
+    "name": "cluster",
+    "version": "cluster-1.4.1.post3.linux-x86_64",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002822-cluster"
+  },
+  {
     "name": "cmake-checker",
     "version": "0.1.3",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204901-cmake-checker"
+  },
+  {
+    "name": "cmdbus",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034745-cmdbus"
   },
   {
     "name": "cmdlet",
@@ -1036,6 +1666,13 @@
     "latest_run_id": "2026-11-28-205019-cmfsapy"
   },
   {
+    "name": "cocoscore",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-052318-cocoscore"
+  },
+  {
     "name": "code-opener-cli",
     "version": "1.0.1",
     "category": "env",
@@ -1050,6 +1687,13 @@
     "latest_run_id": "2026-11-28-210207-codebuilder"
   },
   {
+    "name": "codeforces-api",
+    "version": "0.3.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002530-codeforces-api"
+  },
+  {
     "name": "codemagic",
     "version": "1.1.4",
     "category": "env",
@@ -1057,11 +1701,25 @@
     "latest_run_id": "2026-11-28-070611-codemagic"
   },
   {
+    "name": "coerce",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062412-coerce"
+  },
+  {
     "name": "coffee-mqtt",
     "version": "1.0.2",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-084005-coffee-mqtt"
+  },
+  {
+    "name": "colormath",
+    "version": "3.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052211-colormath"
   },
   {
     "name": "colourettu",
@@ -1085,11 +1743,25 @@
     "latest_run_id": "2026-11-28-093123-combus"
   },
   {
+    "name": "comod",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052446-comod"
+  },
+  {
     "name": "compatibleversion",
     "version": "0.2.17",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204840-compatibleversion"
+  },
+  {
+    "name": "compimg",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002858-compimg"
   },
   {
     "name": "composex",
@@ -1099,11 +1771,32 @@
     "latest_run_id": "2026-11-28-004943-composex"
   },
   {
+    "name": "conference-scheduler-cli",
+    "version": "0.10.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040951-conference-scheduler"
+  },
+  {
+    "name": "configerus",
+    "version": "3.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-053659-configerus"
+  },
+  {
     "name": "configparser2",
     "version": "4.0.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124930-configparser2"
+  },
+  {
+    "name": "configus",
+    "version": "0.1.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052248-configus"
   },
   {
     "name": "configutil",
@@ -1120,6 +1813,13 @@
     "latest_run_id": "2026-11-28-211202-confiture"
   },
   {
+    "name": "confugue",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025938-confugue"
+  },
+  {
     "name": "connexion-plus",
     "version": "0.49",
     "category": "env",
@@ -1132,6 +1832,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-114600-conreality"
+  },
+  {
+    "name": "consecution",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034823-consecution"
   },
   {
     "name": "constload",
@@ -1155,6 +1862,13 @@
     "latest_run_id": "2026-11-28-063837-containerutils"
   },
   {
+    "name": "contentmatcher",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052254-contentmatcher"
+  },
+  {
     "name": "contexttimer",
     "version": "0.3.3",
     "category": "env",
@@ -1162,11 +1876,32 @@
     "latest_run_id": "2026-11-26-124715-contexttimer"
   },
   {
+    "name": "continuum-mechanics",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002740-continuum-mechanics"
+  },
+  {
     "name": "contract-decorator",
     "version": "2020.10.27",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-084202-contract-decorator"
+  },
+  {
+    "name": "convert-lqm-to-json",
+    "version": "0.1.15",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052419-convert-lqm-to-json"
+  },
+  {
+    "name": "coodict",
+    "version": "0.0.6",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013449-coodict"
   },
   {
     "name": "cool-ssg-lmpham1",
@@ -1181,6 +1916,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-210103-coreapi"
+  },
+  {
+    "name": "coreapidocs",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044952-coreapidocs"
   },
   {
     "name": "cornutils",
@@ -1204,11 +1946,25 @@
     "latest_run_id": "2026-11-28-204950-correios-python-sdk"
   },
   {
+    "name": "cosmospy",
+    "version": "6.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-000432-cosmospy"
+  },
+  {
     "name": "cov-core",
     "version": "1.15.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124412-cov-core"
+  },
+  {
+    "name": "cpc.units",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025958-cpc-units"
   },
   {
     "name": "cppclean",
@@ -1239,11 +1995,25 @@
     "latest_run_id": "2026-11-28-211551-cricket"
   },
   {
+    "name": "crnsimulator",
+    "version": "0.9",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-031921-crnsimulator"
+  },
+  {
     "name": "cronex",
     "version": "0.1.3.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123506-cronex"
+  },
+  {
+    "name": "cryptbase",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052213-cryptbase"
   },
   {
     "name": "crypto-cookie",
@@ -1253,11 +2023,39 @@
     "latest_run_id": "2026-11-28-205736-crypto-cookie"
   },
   {
+    "name": "crypto-fernet",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044947-crypto-fernet"
+  },
+  {
+    "name": "cryptolens",
+    "version": "0.1.12",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044915-cryptolens"
+  },
+  {
     "name": "cs200",
     "version": "2.4.5",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-070944-cs200"
+  },
+  {
+    "name": "CslBot",
+    "version": "0.21",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044847-cslbot"
+  },
+  {
+    "name": "csvkitcat",
+    "version": "1.6.1a0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023531-csvkitcat"
   },
   {
     "name": "ctmc2",
@@ -1281,6 +2079,27 @@
     "latest_run_id": "2026-11-26-173358-cumulocitypython"
   },
   {
+    "name": "cwe",
+    "version": "1.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045143-cwe"
+  },
+  {
+    "name": "cx16-conv",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-055610-cx16-conv"
+  },
+  {
+    "name": "cybox",
+    "version": "2.1.0.21",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-013341-cybox"
+  },
+  {
     "name": "d3m-dataset-manager",
     "version": "0.1.0",
     "category": "env",
@@ -1295,6 +2114,20 @@
     "latest_run_id": "2026-11-28-210659-daemoniker"
   },
   {
+    "name": "danpy",
+    "version": "1.5.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-000320-danpy"
+  },
+  {
+    "name": "dart-version-manager",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034550-dart-version-manager"
+  },
+  {
     "name": "dasher",
     "version": "0.3.1",
     "category": "env",
@@ -1302,11 +2135,25 @@
     "latest_run_id": "2026-11-28-112548-dasher"
   },
   {
+    "name": "dashjson",
+    "version": "0.1.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000450-dashjson"
+  },
+  {
     "name": "data-engineering-extract-metadata",
     "version": "2.0.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-212157-data-engineering-ext"
+  },
+  {
+    "name": "data-steps",
+    "version": "0.3.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002518-data-steps"
   },
   {
     "name": "data2tree",
@@ -1330,6 +2177,41 @@
     "latest_run_id": "2026-11-28-121721-databrewer"
   },
   {
+    "name": "dataclass-type-validator",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-032122-dataclass-type-valid"
+  },
+  {
+    "name": "dataclass_structor",
+    "version": "0.0.6",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013246-dataclass-structor"
+  },
+  {
+    "name": "datalore",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-041151-datalore"
+  },
+  {
+    "name": "datameta-client-lib",
+    "version": "1.4.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002839-datameta-client-lib"
+  },
+  {
+    "name": "dataq-instruments",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-034730-dataq-instruments"
+  },
+  {
     "name": "datareduction-stao",
     "version": "0.0.1",
     "category": "env",
@@ -1344,11 +2226,25 @@
     "latest_run_id": "2026-11-26-123056-dateformat"
   },
   {
+    "name": "datetime-diff",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054730-datetime-diff"
+  },
+  {
     "name": "db-ops",
     "version": "0.1.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-211331-db-ops"
+  },
+  {
+    "name": "ddbcereal",
+    "version": "2.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044950-ddbcereal"
   },
   {
     "name": "dddpy",
@@ -1358,11 +2254,32 @@
     "latest_run_id": "2026-11-28-211002-dddpy"
   },
   {
+    "name": "ddtruss",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-062508-ddtruss"
+  },
+  {
+    "name": "debugtools",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052417-debugtools"
+  },
+  {
     "name": "deck-of-cards",
     "version": "0.0.10",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-135325-deck-of-cards"
+  },
+  {
+    "name": "deepsurvk",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020328-deepsurvk"
   },
   {
     "name": "deetly",
@@ -1386,11 +2303,46 @@
     "latest_run_id": "2026-11-28-205823-demandimport"
   },
   {
+    "name": "demoji-noprint",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-062434-demoji-noprint"
+  },
+  {
     "name": "dephell-markers",
     "version": "1.0.3",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-211602-dephell-markers"
+  },
+  {
+    "name": "dephell-venvs",
+    "version": "0.1.18",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013410-dephell-venvs"
+  },
+  {
+    "name": "dephell-versioning",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-28-233545-dephell-versioning"
+  },
+  {
+    "name": "deprecate",
+    "version": "1.0.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-061430-deprecate"
+  },
+  {
+    "name": "describe-json",
+    "version": "0.1.7",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013419-describe-json"
   },
   {
     "name": "detect-mask",
@@ -1428,6 +2380,41 @@
     "latest_run_id": "2026-11-28-210918-dfbgn"
   },
   {
+    "name": "dffml-feature-auth",
+    "version": "0.1.0.post0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002711-dffml-feature-auth"
+  },
+  {
+    "name": "dffr",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040838-dffr"
+  },
+  {
+    "name": "DFOGN",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013452-dfogn"
+  },
+  {
+    "name": "dhivehi-nlp",
+    "version": "1.0.13",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-054515-dhivehi-nlp"
+  },
+  {
+    "name": "dhm-module-base",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-025927-dhm-module-base"
+  },
+  {
     "name": "diay",
     "version": "0.1.3",
     "category": "env",
@@ -1449,11 +2436,32 @@
     "latest_run_id": "2026-11-28-051409-dictbelt"
   },
   {
+    "name": "dictbook",
+    "version": "1.0.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025832-dictbook"
+  },
+  {
+    "name": "dictdaora",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-045144-dictdaora"
+  },
+  {
     "name": "dictobj",
     "version": "0.4",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124804-dictobj"
+  },
+  {
+    "name": "didwegivecredit",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013606-didwegivecredit"
   },
   {
     "name": "diff-highlight-tokens",
@@ -1470,11 +2478,32 @@
     "latest_run_id": "2026-11-28-090321-diffhtml"
   },
   {
+    "name": "diffr",
+    "version": "1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-063224-diffr"
+  },
+  {
+    "name": "difile",
+    "version": "0.3.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-053802-difile"
+  },
+  {
     "name": "digitmap",
     "version": "1.0.0",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-090313-digitmap"
+  },
+  {
+    "name": "Dijkstar",
+    "version": "2.6.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-060808-dijkstar"
   },
   {
     "name": "discordhelp",
@@ -1554,6 +2583,13 @@
     "latest_run_id": "2026-11-28-135254-django-email-utils"
   },
   {
+    "name": "django-fflag",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044945-django-fflag"
+  },
+  {
     "name": "django-file-upload-to",
     "version": "2.0.0",
     "category": "env",
@@ -1582,11 +2618,25 @@
     "latest_run_id": "2026-11-26-193952-django-rest-auth"
   },
   {
+    "name": "django-rest-enumfield",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052406-django-rest-enumfiel"
+  },
+  {
     "name": "django-rest-framework-expandable",
     "version": "0.5.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204431-django-rest-framewor"
+  },
+  {
+    "name": "django-rest-framework-helpers",
+    "version": "8.5.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020554-django-rest-framewor"
   },
   {
     "name": "django-sage-streaming",
@@ -1610,6 +2660,13 @@
     "latest_run_id": "2026-11-26-123259-django-slowtests"
   },
   {
+    "name": "django-t10e",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023559-django-t10e"
+  },
+  {
     "name": "django2-babel",
     "version": "0.6.3",
     "category": "env",
@@ -1624,11 +2681,32 @@
     "latest_run_id": "2026-11-26-194010-djangorestframework-"
   },
   {
+    "name": "dloud-ads",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062452-dloud-ads"
+  },
+  {
+    "name": "dnspythonchia",
+    "version": "2.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-045027-dnspythonchia"
+  },
+  {
     "name": "doc-cov",
     "version": "0.4.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-211907-doc-cov"
+  },
+  {
+    "name": "doc2pdf",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-28-233547-doc2pdf"
   },
   {
     "name": "doceasy",
@@ -1680,6 +2758,27 @@
     "latest_run_id": "2026-11-28-124504-doitlater"
   },
   {
+    "name": "domaingistry",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023635-domaingistry"
+  },
+  {
+    "name": "dooble",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-031838-dooble"
+  },
+  {
+    "name": "doozerify",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025834-doozerify"
+  },
+  {
     "name": "dophon-logger",
     "version": "0.1.2.post7",
     "category": "env",
@@ -1701,6 +2800,34 @@
     "latest_run_id": "2026-11-28-090516-downscale"
   },
   {
+    "name": "dowsing",
+    "version": "0.8.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-031902-dowsing"
+  },
+  {
+    "name": "dr-dump",
+    "version": "1.1.5",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-023446-dr-dump"
+  },
+  {
+    "name": "DRecPy",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023422-drecpy"
+  },
+  {
+    "name": "drf-typescript-generator",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-060810-drf-typescript-gener"
+  },
+  {
     "name": "dspack",
     "version": "0.0.2",
     "category": "env",
@@ -1708,11 +2835,32 @@
     "latest_run_id": "2026-11-28-061517-dspack"
   },
   {
+    "name": "dstf",
+    "version": "0.0.12",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034612-dstf"
+  },
+  {
+    "name": "dstl",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052223-dstl"
+  },
+  {
     "name": "dumbyaml",
     "version": "0.9.3",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124646-dumbyaml"
+  },
+  {
+    "name": "dummypackage-dummyname",
+    "version": "1.5.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045008-dummypackage-dummyna"
   },
   {
     "name": "durations",
@@ -1727,6 +2875,20 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-105352-dxfwrite"
+  },
+  {
+    "name": "dxql",
+    "version": "0.0.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-053425-dxql"
+  },
+  {
+    "name": "eac-logchecker",
+    "version": "0.8.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002555-eac-logchecker"
   },
   {
     "name": "earendil",
@@ -1750,11 +2912,39 @@
     "latest_run_id": "2026-11-28-051943-easycolors"
   },
   {
+    "name": "easypredict",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-060645-easypredict"
+  },
+  {
+    "name": "easyquery",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020416-easyquery"
+  },
+  {
     "name": "easysnmp",
     "version": "0.2.6",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173431-easysnmp"
+  },
+  {
+    "name": "eazyserver",
+    "version": "0.2.7",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034803-eazyserver"
+  },
+  {
+    "name": "edaac",
+    "version": "0.0.21",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040924-edaac"
   },
   {
     "name": "eichhoernchen",
@@ -1764,11 +2954,25 @@
     "latest_run_id": "2026-11-28-210757-eichhoernchen"
   },
   {
+    "name": "elasticbatch",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-002542-elasticbatch"
+  },
+  {
     "name": "ele",
     "version": "0.2.0",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-112448-ele"
+  },
+  {
+    "name": "elemental-core",
+    "version": "0.2.1.dev0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034759-elemental-core"
   },
   {
     "name": "ELSPy",
@@ -1792,6 +2996,20 @@
     "latest_run_id": "2026-11-28-205339-enmerkar"
   },
   {
+    "name": "envcat",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-053424-envcat"
+  },
+  {
+    "name": "envcheckr",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-28-233533-envcheckr"
+  },
+  {
     "name": "envi",
     "version": "0.2.2",
     "category": "env",
@@ -1813,6 +3031,41 @@
     "latest_run_id": "2026-11-28-051003-epdnorway"
   },
   {
+    "name": "eprocess",
+    "version": "1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-005029-eprocess"
+  },
+  {
+    "name": "erebusfall",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-060535-erebusfall"
+  },
+  {
+    "name": "etlutils",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055714-etlutils"
+  },
+  {
+    "name": "etreetools",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-28-233523-etreetools"
+  },
+  {
+    "name": "etronome",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052244-etronome"
+  },
+  {
     "name": "EvOAutoML",
     "version": "0.0.14",
     "category": "env",
@@ -1820,11 +3073,25 @@
     "latest_run_id": "2026-11-26-173250-evoautoml"
   },
   {
+    "name": "evonik-dummy",
+    "version": "0.0.13",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025942-evonik-dummy"
+  },
+  {
     "name": "example-pkg-skme902",
     "version": "0.0.1",
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-073846-example-pkg-skme902"
+  },
+  {
+    "name": "EXCELerator",
+    "version": "0.8",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013409-excelerator"
   },
   {
     "name": "exceliser",
@@ -1869,6 +3136,27 @@
     "latest_run_id": "2026-11-26-122748-f5-icontrol-rest"
   },
   {
+    "name": "factors",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-032102-factors"
+  },
+  {
+    "name": "FAIR-Cells",
+    "version": "1.0.20",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002616-fair-cells"
+  },
+  {
+    "name": "fake-module",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004840-fake-module"
+  },
+  {
     "name": "faker-e164",
     "version": "0.1.0",
     "category": "env",
@@ -1890,11 +3178,25 @@
     "latest_run_id": "2026-11-28-135503-farepa"
   },
   {
+    "name": "faros",
+    "version": "0.2.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-053427-faros"
+  },
+  {
     "name": "fastkml-klinden",
     "version": "0.11",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204500-fastkml-klinden"
+  },
+  {
+    "name": "fastq-statistic",
+    "version": "0.1.7",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-041033-fastq-statistic"
   },
   {
     "name": "fbs-tutorial-shim",
@@ -1918,6 +3220,13 @@
     "latest_run_id": "2026-11-26-015954-fernet"
   },
   {
+    "name": "fetchai-ledger-api",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-000502-fetchai-ledger-api"
+  },
+  {
     "name": "ffmpeg",
     "version": "1.4",
     "category": "env",
@@ -1939,11 +3248,25 @@
     "latest_run_id": "2026-11-28-131158-filcutils"
   },
   {
+    "name": "filechex",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034555-filechex"
+  },
+  {
     "name": "filehandlers",
     "version": "3.1.0",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-004704-filehandlers"
+  },
+  {
+    "name": "filetools",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052336-filetools"
   },
   {
     "name": "Filezen",
@@ -1960,11 +3283,53 @@
     "latest_run_id": "2026-11-28-064941-filterframework-to-n"
   },
   {
+    "name": "finite-state-machine",
+    "version": "0.5.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002634-finite-state-machine"
+  },
+  {
+    "name": "finkl",
+    "version": "0.0.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-060645-finkl"
+  },
+  {
+    "name": "firestore",
+    "version": "0.0.8",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052309-firestore"
+  },
+  {
+    "name": "fitrate",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002735-fitrate"
+  },
+  {
+    "name": "fix",
+    "version": "1.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025954-fix"
+  },
+  {
     "name": "fix-smartquotes",
     "version": "0.2.0",
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-070418-fix-smartquotes"
+  },
+  {
+    "name": "fixturebuilder_py",
+    "version": "1.2.9",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052517-fixturebuilder-py"
   },
   {
     "name": "flake8-cognitive-complexity",
@@ -1979,6 +3344,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124520-flake8-junit-report"
+  },
+  {
+    "name": "flake8-meiqia",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052228-flake8-meiqia"
   },
   {
     "name": "flake8parser",
@@ -2044,11 +3416,32 @@
     "latest_run_id": "2026-11-28-211234-flask-expects-json"
   },
   {
+    "name": "flask-ipban",
+    "version": "1.1.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000404-flask-ipban"
+  },
+  {
+    "name": "Flask-JinjaHelpers",
+    "version": "0.3.8",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-031958-flask-jinjahelpers"
+  },
+  {
     "name": "Flask-Log-Request-ID",
     "version": "0.10.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204904-flask-log-request-id"
+  },
+  {
+    "name": "Flask-Mako",
+    "version": "0.4",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-031923-flask-mako"
   },
   {
     "name": "Flask-Materialize",
@@ -2070,6 +3463,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-105154-flask-request-id-mid"
+  },
+  {
+    "name": "Flask-ResponseBuilder",
+    "version": "2.0.16",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020340-flask-responsebuilde"
   },
   {
     "name": "Flask-Seeder",
@@ -2100,6 +3500,13 @@
     "latest_run_id": "2026-11-28-211443-flask-siilo"
   },
   {
+    "name": "flattree",
+    "version": "2.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041023-flattree"
+  },
+  {
     "name": "fldi",
     "version": "0.1.1",
     "category": "env",
@@ -2119,6 +3526,20 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-145940-flexceptions"
+  },
+  {
+    "name": "flow-torch",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052226-flow-torch"
+  },
+  {
+    "name": "fluidspaces",
+    "version": "0.3.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004905-fluidspaces"
   },
   {
     "name": "fmap",
@@ -2156,6 +3577,20 @@
     "latest_run_id": "2026-11-28-114811-forwardref-inspect"
   },
   {
+    "name": "fptokens",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-031849-fptokens"
+  },
+  {
+    "name": "frappuccino",
+    "version": "0.0.8",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-030120-frappuccino"
+  },
+  {
     "name": "free-kassa-py",
     "version": "1.0.2",
     "category": "env",
@@ -2168,6 +3603,20 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-102333-fuck-spoiler"
+  },
+  {
+    "name": "FunctionalCache",
+    "version": "0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023638-functionalcache"
+  },
+  {
+    "name": "furnish",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052337-furnish"
   },
   {
     "name": "fusepy",
@@ -2184,6 +3633,13 @@
     "latest_run_id": "2026-11-28-131257-future-annotations"
   },
   {
+    "name": "fuzzix",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-053428-fuzzix"
+  },
+  {
     "name": "fuzzy",
     "version": "1.2.2",
     "category": "env",
@@ -2191,11 +3647,60 @@
     "latest_run_id": "2026-11-26-124538-fuzzy"
   },
   {
+    "name": "fuzzysorteddict",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-28-233559-fuzzysorteddict"
+  },
+  {
+    "name": "gab",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025915-gab"
+  },
+  {
+    "name": "gab-tidy-data",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034805-gab-tidy-data"
+  },
+  {
+    "name": "GaloisField",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040859-galoisfield"
+  },
+  {
+    "name": "game-starter",
+    "version": "2.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000335-game-starter"
+  },
+  {
     "name": "GC-Flask-FileUpload",
     "version": "0.5.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-211022-gc-flask-fileupload"
+  },
+  {
+    "name": "gecrooks-python-template",
+    "version": "1.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002813-gecrooks-python-temp"
+  },
+  {
+    "name": "geminitools",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045056-geminitools"
   },
   {
     "name": "gencoder",
@@ -2212,11 +3717,39 @@
     "latest_run_id": "2026-11-28-205608-genetic-algorithms"
   },
   {
+    "name": "genome-reader",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045156-genome-reader"
+  },
+  {
     "name": "GeoFire-Python",
     "version": "0.3",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173250-geofire-python"
+  },
+  {
+    "name": "geographica-longitude",
+    "version": "0.10.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-060659-geographica-longitud"
+  },
+  {
+    "name": "geolang",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044819-geolang"
+  },
+  {
+    "name": "geomapfm",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-28-233522-geomapfm"
   },
   {
     "name": "geomapzw",
@@ -2233,6 +3766,13 @@
     "latest_run_id": "2026-11-28-211336-geoprobe"
   },
   {
+    "name": "geospots",
+    "version": "0.1.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034810-geospots"
+  },
+  {
     "name": "geostatsmodels",
     "version": "0.3.3",
     "category": "env",
@@ -2247,6 +3787,20 @@
     "latest_run_id": "2026-11-28-124549-geosys"
   },
   {
+    "name": "geotechnicalprofile",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020358-geotechnicalprofile"
+  },
+  {
+    "name": "gep-python-coding-challenge",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032019-gep-python-coding-ch"
+  },
+  {
     "name": "get-nested-value-by-path",
     "version": "0.1.1",
     "category": "env",
@@ -2259,6 +3813,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-205457-get-user-headers"
+  },
+  {
+    "name": "get-wayback-machine",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-061422-get-wayback-machine"
   },
   {
     "name": "getuipy",
@@ -2289,11 +3850,53 @@
     "latest_run_id": "2026-11-28-045925-gingerfy"
   },
   {
+    "name": "giovanni",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013551-giovanni"
+  },
+  {
+    "name": "gisrep",
+    "version": "0.2.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045019-gisrep"
+  },
+  {
+    "name": "GitDatabase",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020400-gitdatabase"
+  },
+  {
+    "name": "github-actions-cicd-example",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041058-github-actions-cicd-"
+  },
+  {
+    "name": "github-maintainer",
+    "version": "0.1.8",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055715-github-maintainer"
+  },
+  {
     "name": "github-status-checker",
     "version": "1.0.2",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-121452-github-status-checke"
+  },
+  {
+    "name": "gitlab-versioned-pages",
+    "version": "0.1.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025950-gitlab-versioned-pag"
   },
   {
     "name": "gitlabirced",
@@ -2303,11 +3906,46 @@
     "latest_run_id": "2026-11-28-210811-gitlabirced"
   },
   {
+    "name": "gjtk",
+    "version": "3.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025916-gjtk"
+  },
+  {
     "name": "GLMFPackage",
     "version": "0.0.7",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-145918-glmfpackage"
+  },
+  {
+    "name": "goli",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-030109-goli"
+  },
+  {
+    "name": "goodtypes",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054516-goodtypes"
+  },
+  {
+    "name": "gopipexample",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004848-gopipexample"
+  },
+  {
+    "name": "gql-alchemy",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023515-gql-alchemy"
   },
   {
     "name": "gr-colorlog",
@@ -2322,6 +3960,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-205433-grades-report"
+  },
+  {
+    "name": "grainy",
+    "version": "1.8.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041048-grainy"
   },
   {
     "name": "graphlib",
@@ -2364,6 +4009,27 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-105422-grbl-link"
+  },
+  {
+    "name": "greek-stemmer",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020348-greek-stemmer"
+  },
+  {
+    "name": "greetcute",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-063401-greetcute"
+  },
+  {
+    "name": "grimace",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-061408-grimace"
   },
   {
     "name": "grimoire",
@@ -2422,11 +4088,39 @@
     "latest_run_id": "2026-11-28-135308-gura"
   },
   {
+    "name": "gw2apy",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002944-gw2apy"
+  },
+  {
     "name": "gym-yahtzee",
     "version": "1.0.2",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-131046-gym-yahtzee"
+  },
+  {
+    "name": "haar-pytorch",
+    "version": "2021.11.16.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004859-haar-pytorch"
+  },
+  {
+    "name": "haikunator",
+    "version": "2.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-005205-haikunator"
+  },
+  {
+    "name": "hallu",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020722-hallu"
   },
   {
     "name": "halp-mosure",
@@ -2464,6 +4158,27 @@
     "latest_run_id": "2026-11-28-045527-harikaharika"
   },
   {
+    "name": "hasami",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020357-hasami"
+  },
+  {
+    "name": "hash-things",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-041113-hash-things"
+  },
+  {
+    "name": "hashdial",
+    "version": "1.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020529-hashdial"
+  },
+  {
     "name": "hashedindex",
     "version": "0.10.0",
     "category": "env",
@@ -2476,6 +4191,41 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-084006-hashfunction"
+  },
+  {
+    "name": "hdrpy",
+    "version": "0.3.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052248-hdrpy"
+  },
+  {
+    "name": "hedgehog-pyvisa-sim",
+    "version": "0.5",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004649-hedgehog-pyvisa-sim"
+  },
+  {
+    "name": "helloworld-dwitch",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032116-helloworld-dwitch"
+  },
+  {
+    "name": "helloworld-mja-202106",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041014-helloworld-mja-20210"
+  },
+  {
+    "name": "hg-delivery",
+    "version": "1.1.7",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052523-hg-delivery"
   },
   {
     "name": "hhpp",
@@ -2506,11 +4256,67 @@
     "latest_run_id": "2026-11-28-084058-hl"
   },
   {
+    "name": "homebrew-npm-noob",
+    "version": "0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045012-homebrew-npm-noob"
+  },
+  {
+    "name": "honesty",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040819-honesty"
+  },
+  {
+    "name": "honestybox-measurement",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052352-honestybox-measureme"
+  },
+  {
     "name": "honganh-tets",
     "version": "0.0.1",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-114850-honganh-tets"
+  },
+  {
+    "name": "hop-plugin-snews",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044830-hop-plugin-snews"
+  },
+  {
+    "name": "horetu",
+    "version": "0.4.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054041-horetu"
+  },
+  {
+    "name": "horkos",
+    "version": "0.2.7",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052357-horkos"
+  },
+  {
+    "name": "how-about-no",
+    "version": "0.1.0b2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020327-how-about-no"
+  },
+  {
+    "name": "hpc-scheduler",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032049-hpc-scheduler"
   },
   {
     "name": "HTBClient",
@@ -2520,11 +4326,25 @@
     "latest_run_id": "2026-11-28-073734-htbclient"
   },
   {
+    "name": "html-testRunner",
+    "version": "1.2.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044819-html-testrunner"
+  },
+  {
     "name": "html2ans",
     "version": "3.0.6",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204247-html2ans"
+  },
+  {
+    "name": "htmlcomparator",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-025816-htmlcomparator"
   },
   {
     "name": "htmlmin",
@@ -2546,6 +4366,20 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204526-httpreverse"
+  },
+  {
+    "name": "humannotator",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034637-humannotator"
+  },
+  {
+    "name": "hwfact",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002851-hwfact"
   },
   {
     "name": "hyper2web",
@@ -2583,6 +4417,13 @@
     "latest_run_id": "2026-11-28-102302-iam-sudo"
   },
   {
+    "name": "iceberg-est",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023543-iceberg-est"
+  },
+  {
     "name": "idlewild",
     "version": "0.4.0",
     "category": "env",
@@ -2618,11 +4459,53 @@
     "latest_run_id": "2026-11-28-004351-ijkl"
   },
   {
+    "name": "image-builder-library",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034607-image-builder-librar"
+  },
+  {
+    "name": "imgsimilarity",
+    "version": "1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023629-imgsimilarity"
+  },
+  {
+    "name": "imparaai-checkers",
+    "version": "1.4.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020714-imparaai-checkers"
+  },
+  {
+    "name": "import-order",
+    "version": "0.0.11",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013538-import-order"
+  },
+  {
     "name": "importlib",
     "version": "1.0.4",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-020017-importlib"
+  },
+  {
+    "name": "inclusive",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023520-inclusive"
+  },
+  {
+    "name": "inference-logic",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023430-inference-logic"
   },
   {
     "name": "infertrade",
@@ -2646,11 +4529,25 @@
     "latest_run_id": "2026-11-28-114601-influxpy"
   },
   {
+    "name": "infracheck",
+    "version": "2.1.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013514-infracheck"
+  },
+  {
     "name": "inicheck",
     "version": "0.9.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204833-inicheck"
+  },
+  {
+    "name": "injectify",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-053859-injectify"
   },
   {
     "name": "instabot",
@@ -2660,11 +4557,25 @@
     "latest_run_id": "2026-11-28-211120-instabot"
   },
   {
+    "name": "instachatbot",
+    "version": "0.4",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013201-instachatbot"
+  },
+  {
     "name": "insteonplm",
     "version": "0.16.8",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-205004-insteonplm"
+  },
+  {
+    "name": "intelhex",
+    "version": "2.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002518-intelhex"
   },
   {
     "name": "inteliquent",
@@ -2688,6 +4599,27 @@
     "latest_run_id": "2026-11-28-004530-intervalpy"
   },
   {
+    "name": "interviewing",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-28-233522-interviewing"
+  },
+  {
+    "name": "inxs",
+    "version": "0.2b1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-025903-inxs"
+  },
+  {
+    "name": "iploka-python",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044841-iploka-python"
+  },
+  {
     "name": "iportal",
     "version": "0.1.0",
     "category": "env",
@@ -2700,6 +4632,27 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-131221-ippy"
+  },
+  {
+    "name": "iptools",
+    "version": "0.7.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-060155-iptools"
+  },
+  {
+    "name": "ipy-pdcache",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002531-ipy-pdcache"
+  },
+  {
+    "name": "ipyrmd",
+    "version": "0.4.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-000323-ipyrmd"
   },
   {
     "name": "ipython-IDV",
@@ -2716,6 +4669,13 @@
     "latest_run_id": "2026-11-28-105317-iregex"
   },
   {
+    "name": "irida-staramr-results",
+    "version": "0.3.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034835-irida-staramr-result"
+  },
+  {
     "name": "islam",
     "version": "2.2.0",
     "category": "env",
@@ -2728,6 +4688,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-125256-iso-639"
+  },
+  {
+    "name": "isort-black-compat",
+    "version": "4.3.211",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044835-isort-black-compat"
   },
   {
     "name": "iterable_orm",
@@ -2884,11 +4851,53 @@
     "latest_run_id": "2026-11-28-121606-jque"
   },
   {
+    "name": "json-flat",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044905-json-flat"
+  },
+  {
+    "name": "json-schema-reducer",
+    "version": "0.1.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002910-json-schema-reducer"
+  },
+  {
     "name": "json2xls",
     "version": "1.0.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173526-json2xls"
+  },
+  {
+    "name": "JSON_minify",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023450-json-minify"
+  },
+  {
+    "name": "jsonchecker",
+    "version": "0.8.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-005231-jsonchecker"
+  },
+  {
+    "name": "jsoncsv",
+    "version": "2.2.5",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-233604-jsoncsv"
+  },
+  {
+    "name": "jsondt",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-030052-jsondt"
   },
   {
     "name": "jsonpath-kv",
@@ -2924,6 +4933,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-205740-jsontyping"
+  },
+  {
+    "name": "jsonut",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-000511-jsonut"
   },
   {
     "name": "jsun",
@@ -2982,6 +4998,13 @@
     "latest_run_id": "2026-11-26-020033-jws"
   },
   {
+    "name": "jxmlease",
+    "version": "1.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004827-jxmlease"
+  },
+  {
     "name": "kcluster",
     "version": "0.0.2",
     "category": "env",
@@ -2989,11 +5012,32 @@
     "latest_run_id": "2026-11-28-114737-kcluster"
   },
   {
+    "name": "keras-crf",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013455-keras-crf"
+  },
+  {
+    "name": "kernelfusion",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004651-kernelfusion"
+  },
+  {
     "name": "keyedlist",
     "version": "0.1",
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-211426-keyedlist"
+  },
+  {
+    "name": "keygen-yocto",
+    "version": "2.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020442-keygen-yocto"
   },
   {
     "name": "kinesis-logs-reader",
@@ -3015,6 +5059,34 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204641-knotr"
+  },
+  {
+    "name": "konf",
+    "version": "1.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-041043-konf"
+  },
+  {
+    "name": "konfik",
+    "version": "2.0.5",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-062839-konfik"
+  },
+  {
+    "name": "konverter",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023548-konverter"
+  },
+  {
+    "name": "kore-plugins-env",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002616-kore-plugins-env"
   },
   {
     "name": "kort",
@@ -3143,6 +5215,20 @@
     "latest_run_id": "2026-11-28-082533-lb-utils"
   },
   {
+    "name": "lc-py",
+    "version": "2.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052211-lc-py"
+  },
+  {
+    "name": "lc4",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052402-lc4"
+  },
+  {
     "name": "le-pycaption",
     "version": "2.2.0a1",
     "category": "env",
@@ -3157,6 +5243,13 @@
     "latest_run_id": "2026-11-28-212532-learning-curves"
   },
   {
+    "name": "leeeeon4-test-package",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025927-leeeeon4-test-packag"
+  },
+  {
     "name": "lef",
     "version": "0.1.6",
     "category": "env",
@@ -3164,11 +5257,32 @@
     "latest_run_id": "2026-11-28-084223-lef"
   },
   {
+    "name": "lemaster",
+    "version": "0.1.5",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034623-lemaster"
+  },
+  {
+    "name": "lemiknow",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000524-lemiknow"
+  },
+  {
     "name": "lemmy",
     "version": "2.1.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-210633-lemmy"
+  },
+  {
+    "name": "leopy-stat",
+    "version": "0.9.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004936-leopy-stat"
   },
   {
     "name": "libkeepass",
@@ -3185,11 +5299,39 @@
     "latest_run_id": "2026-11-28-004239-libpythonpro-lu"
   },
   {
+    "name": "librestapi",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034705-librestapi"
+  },
+  {
+    "name": "license-sh",
+    "version": "1.0.25",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002649-license-sh"
+  },
+  {
+    "name": "lightfm-dataset-helper",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040823-lightfm-dataset-help"
+  },
+  {
     "name": "lime",
     "version": "0.2.0.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-003530-lime"
+  },
+  {
+    "name": "listcrunch",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054943-listcrunch"
   },
   {
     "name": "litvarpy",
@@ -3199,11 +5341,32 @@
     "latest_run_id": "2026-11-28-205047-litvarpy"
   },
   {
+    "name": "ljson",
+    "version": "0.5.4",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-030024-ljson"
+  },
+  {
+    "name": "lobar",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040856-lobar"
+  },
+  {
     "name": "location-guessing-game-telegram-bot",
     "version": "0.1.1",
     "category": "env",
     "status": "blocked",
     "latest_run_id": "2026-11-28-211048-location-guessing-ga"
+  },
+  {
+    "name": "logbind",
+    "version": "2017.11.7",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052503-logbind"
   },
   {
     "name": "logic",
@@ -3220,11 +5383,32 @@
     "latest_run_id": "2026-11-28-004507-logjson"
   },
   {
+    "name": "LogReporter",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-034646-logreporter"
+  },
+  {
+    "name": "logs-analyzer",
+    "version": "0.5.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-28-233544-logs-analyzer"
+  },
+  {
     "name": "logstash-formatter",
     "version": "0.5.17",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123607-logstash-formatter"
+  },
+  {
+    "name": "lrrr",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040848-lrrr"
   },
   {
     "name": "lsankidb",
@@ -3241,11 +5425,32 @@
     "latest_run_id": "2026-11-28-062956-ltransf"
   },
   {
+    "name": "lumberjax",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013413-lumberjax"
+  },
+  {
     "name": "lwe-mapper",
     "version": "1.2.5",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-090332-lwe-mapper"
+  },
+  {
+    "name": "lwMCMC",
+    "version": "1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054945-lwmcmc"
+  },
+  {
+    "name": "lz-validation",
+    "version": "0.0.4",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-062551-lz-validation"
   },
   {
     "name": "lzstring",
@@ -3255,11 +5460,25 @@
     "latest_run_id": "2026-11-26-014542-lzstring"
   },
   {
+    "name": "m2m-token",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052332-m2m-token"
+  },
+  {
     "name": "mac.py",
     "version": "1.0.3",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-112344-mac-py"
+  },
+  {
+    "name": "mae",
+    "version": "1.0.11",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045023-mae"
   },
   {
     "name": "magic-dot",
@@ -3276,11 +5495,32 @@
     "latest_run_id": "2026-11-28-114708-mahdiyeh-mbca"
   },
   {
+    "name": "makepw",
+    "version": "2.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-032125-makepw"
+  },
+  {
     "name": "malanka",
     "version": "0.1.1",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-093055-malanka"
+  },
+  {
+    "name": "mangaki-zero",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023557-mangaki-zero"
+  },
+  {
+    "name": "mantichora",
+    "version": "0.12.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-060809-mantichora"
   },
   {
     "name": "map-as-object",
@@ -3304,6 +5544,13 @@
     "latest_run_id": "2026-11-28-210007-marianoleonardo-dojo"
   },
   {
+    "name": "markdown-external-link-finder",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-025908-markdown-external-li"
+  },
+  {
     "name": "markdown-figure-caption",
     "version": "0.0.1",
     "category": "env",
@@ -3323,6 +5570,13 @@
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-062631-markovy"
+  },
+  {
+    "name": "marshmallow-annotations",
+    "version": "2.4.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-000430-marshmallow-annotati"
   },
   {
     "name": "marshmallow-jsonapi",
@@ -3367,6 +5621,13 @@
     "latest_run_id": "2026-11-28-211508-masstable"
   },
   {
+    "name": "mat-server",
+    "version": "0.1.0a8",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-031827-mat-server"
+  },
+  {
     "name": "materialize-threats",
     "version": "1.0.5",
     "category": "env",
@@ -3395,6 +5656,13 @@
     "latest_run_id": "2026-11-28-204752-mcqa-utils"
   },
   {
+    "name": "mdpproblog",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-060647-mdpproblog"
+  },
+  {
     "name": "mdul",
     "version": "0.0.2",
     "category": "env",
@@ -3407,6 +5675,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204633-mdx-embedly"
+  },
+  {
+    "name": "mediator",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044823-mediator"
   },
   {
     "name": "medmij-oauth",
@@ -3430,11 +5705,25 @@
     "latest_run_id": "2026-11-28-205918-meracan-s3netcdf"
   },
   {
+    "name": "mergedeep",
+    "version": "1.3.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002812-mergedeep"
+  },
+  {
     "name": "mergedict",
     "version": "1.0.0",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-112543-mergedict"
+  },
+  {
+    "name": "metanetx-assets",
+    "version": "4.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052430-metanetx-assets"
   },
   {
     "name": "metaphone",
@@ -3458,6 +5747,20 @@
     "latest_run_id": "2026-11-28-064756-method-defaults"
   },
   {
+    "name": "metricx",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020556-metricx"
+  },
+  {
+    "name": "microdot-asyncio",
+    "version": "0.5.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004815-microdot-asyncio"
+  },
+  {
     "name": "MIDIUtil",
     "version": "1.2.1",
     "category": "env",
@@ -3465,11 +5768,25 @@
     "latest_run_id": "2026-11-28-114921-midiutil"
   },
   {
+    "name": "mihkelBayesian",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044821-mihkelbayesian"
+  },
+  {
     "name": "millify",
     "version": "0.1.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124732-millify"
+  },
+  {
+    "name": "MimV6",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023420-mimv6"
   },
   {
     "name": "minette",
@@ -3493,6 +5810,13 @@
     "latest_run_id": "2026-11-28-205506-minipam"
   },
   {
+    "name": "minotorr",
+    "version": "0.7.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034811-minotorr"
+  },
+  {
     "name": "minpiler",
     "version": "0.3.2",
     "category": "env",
@@ -3507,6 +5831,20 @@
     "latest_run_id": "2026-11-28-121437-mir-acle"
   },
   {
+    "name": "misbehave",
+    "version": "0.1.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034823-misbehave"
+  },
+  {
+    "name": "mixemup",
+    "version": "2.1.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-062413-mixemup"
+  },
+  {
     "name": "mkdocs-exclude",
     "version": "1.0.2",
     "category": "env",
@@ -3514,11 +5852,25 @@
     "latest_run_id": "2026-11-26-020101-mkdocs-exclude"
   },
   {
+    "name": "mkdocs-pom-parser-plugin",
+    "version": "1.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-031823-mkdocs-pom-parser-pl"
+  },
+  {
     "name": "ml-framework",
     "version": "0.0.22",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-084144-ml-framework"
+  },
+  {
+    "name": "mlalchemy",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032053-mlalchemy"
   },
   {
     "name": "mlcrate",
@@ -3535,6 +5887,13 @@
     "latest_run_id": "2026-11-28-061652-mlkatas"
   },
   {
+    "name": "mlmt",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-055507-mlmt"
+  },
+  {
     "name": "mlnx-switchdev-mode",
     "version": "0.1.2",
     "category": "env",
@@ -3542,11 +5901,25 @@
     "latest_run_id": "2026-11-28-112320-mlnx-switchdev-mode"
   },
   {
+    "name": "mnlp",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-005033-mnlp"
+  },
+  {
     "name": "mock-open",
     "version": "1.4.0",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-26-071049-mock-open"
+  },
+  {
+    "name": "mockextras",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020602-mockextras"
   },
   {
     "name": "mockredispy",
@@ -3563,6 +5936,13 @@
     "latest_run_id": "2026-11-28-210131-mockupdb"
   },
   {
+    "name": "moco-explorer",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-002642-moco-explorer"
+  },
+  {
     "name": "modapsclient",
     "version": "0.1.1",
     "category": "env",
@@ -3570,11 +5950,39 @@
     "latest_run_id": "2026-11-28-211825-modapsclient"
   },
   {
+    "name": "model-reduction",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-28-233534-model-reduction"
+  },
+  {
+    "name": "modulereport",
+    "version": "0.3.9",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-062517-modulereport"
+  },
+  {
+    "name": "moira-client",
+    "version": "2.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052317-moira-client"
+  },
+  {
     "name": "molten",
     "version": "1.0.2",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-212644-molten"
+  },
+  {
+    "name": "moncashify",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034739-moncashify"
   },
   {
     "name": "money",
@@ -3591,6 +5999,34 @@
     "latest_run_id": "2026-11-28-211107-mongoodm"
   },
   {
+    "name": "monomorphic",
+    "version": "0.1.9",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-005018-monomorphic"
+  },
+  {
+    "name": "montague-nlu",
+    "version": "0.1.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002602-montague-nlu"
+  },
+  {
+    "name": "months",
+    "version": "2.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002843-months"
+  },
+  {
+    "name": "MooseGesture",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020640-moosegesture"
+  },
+  {
     "name": "motion-pipeline",
     "version": "0.1.0",
     "category": "env",
@@ -3603,6 +6039,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-095302-mp-socket-logging"
+  },
+  {
+    "name": "mpfs2",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-060535-mpfs2"
   },
   {
     "name": "mpyq",
@@ -3661,6 +6104,20 @@
     "latest_run_id": "2026-11-28-205004-mundi"
   },
   {
+    "name": "mutaprops",
+    "version": "0.7.4",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-030103-mutaprops"
+  },
+  {
+    "name": "mwtextextractor",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-030129-mwtextextractor"
+  },
+  {
     "name": "mygene",
     "version": "3.2.2",
     "category": "env",
@@ -3682,6 +6139,13 @@
     "latest_run_id": "2026-11-28-093033-mystic-matchmaking"
   },
   {
+    "name": "naive-stopwords",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032045-naive-stopwords"
+  },
+  {
     "name": "namestand",
     "version": "0.1.1",
     "category": "env",
@@ -3689,11 +6153,25 @@
     "latest_run_id": "2026-11-28-095243-namestand"
   },
   {
+    "name": "nani",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-002745-nani"
+  },
+  {
     "name": "NanoASGI",
     "version": "0.0.5",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-084205-nanoasgi"
+  },
+  {
+    "name": "nanoemoji-yisi",
+    "version": "0.9.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-060810-nanoemoji-yisi"
   },
   {
     "name": "nanonispy",
@@ -3710,11 +6188,39 @@
     "latest_run_id": "2026-11-26-123146-nanotime"
   },
   {
+    "name": "napari-compressed-labels-io",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004701-napari-compressed-la"
+  },
+  {
+    "name": "napari-tracks-reader",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020726-napari-tracks-reader"
+  },
+  {
     "name": "naughty",
     "version": "0.0.2",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-135552-naughty"
+  },
+  {
+    "name": "navmenu",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025847-navmenu"
+  },
+  {
+    "name": "ndjsonTosvg",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-023439-ndjsontosvg"
   },
   {
     "name": "ndk",
@@ -3731,6 +6237,13 @@
     "latest_run_id": "2026-11-28-204509-neo4j-graphql-py"
   },
   {
+    "name": "neolo",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054253-neolo"
+  },
+  {
     "name": "neovim",
     "version": "0.3.1",
     "category": "env",
@@ -3743,6 +6256,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-093448-nesovetyu-com"
+  },
+  {
+    "name": "nestview",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054041-nestview"
   },
   {
     "name": "netdispatch",
@@ -3780,11 +6300,46 @@
     "latest_run_id": "2026-11-28-135709-nevermined-metadata-"
   },
   {
+    "name": "newtonprop",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-040834-newtonprop"
+  },
+  {
+    "name": "nexradutils",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-045159-nexradutils"
+  },
+  {
+    "name": "nextbike-api",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002518-nextbike-api"
+  },
+  {
+    "name": "nf1",
+    "version": "0.0.4",
+    "category": "env",
+    "status": "reviving",
+    "latest_run_id": "2026-11-29-045202-nf1"
+  },
+  {
     "name": "nickw-flask-utils",
     "version": "1.2.4",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204823-nickw-flask-utils"
+  },
+  {
+    "name": "nifi.flowfile",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013310-nifi-flowfile"
   },
   {
     "name": "nifty-nesting",
@@ -3808,6 +6363,13 @@
     "latest_run_id": "2026-11-28-114657-nimrod"
   },
   {
+    "name": "nistbeacon",
+    "version": "0.9.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054731-nistbeacon"
+  },
+  {
     "name": "nixodmlconverter",
     "version": "0.0.7",
     "category": "env",
@@ -3829,11 +6391,39 @@
     "latest_run_id": "2026-11-28-204836-nodev-specs"
   },
   {
+    "name": "nomad-cbec-id-cli",
+    "version": "1.5.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034552-nomad-cbec-id-cli"
+  },
+  {
+    "name": "noolite-mqtt",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044854-noolite-mqtt"
+  },
+  {
+    "name": "norma43parser",
+    "version": "1.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-061410-norma43parser"
+  },
+  {
     "name": "nose-parameterized",
     "version": "0.6.0",
     "category": "fixable",
     "status": "failed",
     "latest_run_id": "2026-11-26-194151-nose-parameterized"
+  },
+  {
+    "name": "notions",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002729-notions"
   },
   {
     "name": "nppc",
@@ -3864,6 +6454,13 @@
     "latest_run_id": "2026-11-26-173553-nussl"
   },
   {
+    "name": "nwpc-workflow-model",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040843-nwpc-workflow-model"
+  },
+  {
     "name": "nxfvars",
     "version": "0.2",
     "category": "env",
@@ -3878,6 +6475,13 @@
     "latest_run_id": "2026-11-28-095536-objective-regex"
   },
   {
+    "name": "ObservableList",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023628-observablelist"
+  },
+  {
     "name": "observing-strategy",
     "version": "0.0.1",
     "category": "env",
@@ -3890,6 +6494,27 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-173558-odin-ai"
+  },
+  {
+    "name": "ohneio",
+    "version": "0.8.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023348-ohneio"
+  },
+  {
+    "name": "oktadboto",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032043-oktadboto"
+  },
+  {
+    "name": "olinkform",
+    "version": "0.5.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-000452-olinkform"
   },
   {
     "name": "omanyd",
@@ -3927,6 +6552,13 @@
     "latest_run_id": "2026-11-26-124340-onetimepass"
   },
   {
+    "name": "onlinecourses-ooo",
+    "version": "0.1.0b2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034620-onlinecourses-ooo"
+  },
+  {
     "name": "onvif-zeep",
     "version": "0.2.12",
     "category": "env",
@@ -3939,6 +6571,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-020110-openapi-codec"
+  },
+  {
+    "name": "openbadges-bakery",
+    "version": "2.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023530-openbadges-bakery"
   },
   {
     "name": "openbases",
@@ -3962,11 +6601,39 @@
     "latest_run_id": "2026-11-26-123512-openlocationcode"
   },
   {
+    "name": "openlr",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034643-openlr"
+  },
+  {
     "name": "openstf-dbc",
     "version": "2.2.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-210246-openstf-dbc"
+  },
+  {
+    "name": "opentargets-urlzsource",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055133-opentargets-urlzsour"
+  },
+  {
+    "name": "opentelemetry-tools-google-cloud",
+    "version": "0.18b1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002607-opentelemetry-tools-"
+  },
+  {
+    "name": "opium",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-063222-opium"
   },
   {
     "name": "optim",
@@ -3983,6 +6650,20 @@
     "latest_run_id": "2026-11-26-020114-opuslib"
   },
   {
+    "name": "opyrators",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-005043-opyrators"
+  },
+  {
+    "name": "opyv",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002831-opyv"
+  },
+  {
     "name": "ortografix",
     "version": "0.7.0",
     "category": "env",
@@ -3997,11 +6678,25 @@
     "latest_run_id": "2026-11-28-211708-os-spage"
   },
   {
+    "name": "os-urlpattern",
+    "version": "0.1.11",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052443-os-urlpattern"
+  },
+  {
     "name": "os2mo-http-trigger-protocol",
     "version": "0.0.4",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-062326-os2mo-http-trigger-p"
+  },
+  {
+    "name": "osc-gen",
+    "version": "1.3.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054041-osc-gen"
   },
   {
     "name": "oscpy",
@@ -4023,6 +6718,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-062226-otek"
+  },
+  {
+    "name": "outproc",
+    "version": "0.20",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013318-outproc"
   },
   {
     "name": "OutputLilyPond",
@@ -4053,6 +6755,13 @@
     "latest_run_id": "2026-11-26-124603-packbits"
   },
   {
+    "name": "packerlicious",
+    "version": "1.5.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004847-packerlicious"
+  },
+  {
     "name": "pairing-functions",
     "version": "0.2.1",
     "category": "env",
@@ -4060,11 +6769,25 @@
     "latest_run_id": "2026-11-28-112237-pairing-functions"
   },
   {
+    "name": "pandas-compat",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-055507-pandas-compat"
+  },
+  {
     "name": "pandas-lookup",
     "version": "0.1.4",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-210213-pandas-lookup"
+  },
+  {
+    "name": "pandas-validation",
+    "version": "0.5.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-052421-pandas-validation"
   },
   {
     "name": "pandas-visual-analysis",
@@ -4095,11 +6818,39 @@
     "latest_run_id": "2026-11-26-173602-pantalaimon"
   },
   {
+    "name": "paralelocs-qlikapi",
+    "version": "0.2.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034630-paralelocs-qlikapi"
+  },
+  {
     "name": "parapply",
     "version": "0.0.2",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-150102-parapply"
+  },
+  {
+    "name": "parent-aware",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-031814-parent-aware"
+  },
+  {
+    "name": "parole",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054515-parole"
+  },
+  {
+    "name": "partsfinder",
+    "version": "0.0.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004811-partsfinder"
   },
   {
     "name": "passit",
@@ -4114,6 +6865,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-210745-passwd"
+  },
+  {
+    "name": "pastel",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020604-pastel"
   },
   {
     "name": "pattern-recognition-cli",
@@ -4156,6 +6914,34 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-105125-peel"
+  },
+  {
+    "name": "peewee-validates-updated",
+    "version": "1.0.8",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-053802-peewee-validates-upd"
+  },
+  {
+    "name": "penchmark",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044935-penchmark"
+  },
+  {
+    "name": "pep440-version-compare-cli",
+    "version": "1.0.10",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-055508-pep440-version-compa"
+  },
+  {
+    "name": "perceiver-model",
+    "version": "0.7.6",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-041152-perceiver-model"
   },
   {
     "name": "perkeepy",
@@ -4207,6 +6993,13 @@
     "latest_run_id": "2026-11-26-014607-phpserialize"
   },
   {
+    "name": "phtml",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013609-phtml"
+  },
+  {
     "name": "pic2sketch",
     "version": "0.1.0",
     "category": "env",
@@ -4249,11 +7042,32 @@
     "latest_run_id": "2026-11-28-060226-pifetcher"
   },
   {
+    "name": "piflib",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034712-piflib"
+  },
+  {
+    "name": "piglr",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055609-piglr"
+  },
+  {
     "name": "piickle",
     "version": "1.1.1",
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-051037-piickle"
+  },
+  {
+    "name": "pipeline-composer",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041138-pipeline-composer"
   },
   {
     "name": "pipfile",
@@ -4268,6 +7082,20 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-212011-pipmap"
+  },
+  {
+    "name": "pipreqs-spenly",
+    "version": "0.4.10",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002932-pipreqs-spenly"
+  },
+  {
+    "name": "piquipe",
+    "version": "0.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020612-piquipe"
   },
   {
     "name": "piripherals",
@@ -4298,6 +7126,13 @@
     "latest_run_id": "2026-11-28-050032-pksubmarine"
   },
   {
+    "name": "plably",
+    "version": "0.1.8",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-061408-plably"
+  },
+  {
     "name": "plainbox",
     "version": "0.38.0",
     "category": "env",
@@ -4305,11 +7140,32 @@
     "latest_run_id": "2026-11-28-210022-plainbox"
   },
   {
+    "name": "planter",
+    "version": "0.2.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002854-planter"
+  },
+  {
+    "name": "plasticity",
+    "version": "0.0.15",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013535-plasticity"
+  },
+  {
     "name": "playmafia",
     "version": "0.0.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-210801-playmafia"
+  },
+  {
+    "name": "plofeld",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045153-plofeld"
   },
   {
     "name": "pneumatic",
@@ -4340,6 +7196,13 @@
     "latest_run_id": "2026-11-28-121708-poetry-merge-lock"
   },
   {
+    "name": "poli-enum",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055133-poli-enum"
+  },
+  {
     "name": "polyglot",
     "version": "16.7.4",
     "category": "env",
@@ -4359,6 +7222,20 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-150329-power-daps-meta-mode"
+  },
+  {
+    "name": "powerpy",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055714-powerpy"
+  },
+  {
+    "name": "powersddp",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052234-powersddp"
   },
   {
     "name": "ppu",
@@ -4410,6 +7287,20 @@
     "latest_run_id": "2026-11-28-004616-procin"
   },
   {
+    "name": "profig",
+    "version": "0.5.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-005246-profig"
+  },
+  {
+    "name": "promised",
+    "version": "1.2.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032022-promised"
+  },
+  {
     "name": "prompt-for-password",
     "version": "1.0.4",
     "category": "env",
@@ -4429,6 +7320,27 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204943-prybar"
+  },
+  {
+    "name": "pssst",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000427-pssst"
+  },
+  {
+    "name": "ptwit",
+    "version": "0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002609-ptwit"
+  },
+  {
+    "name": "pubchem-api",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-061409-pubchem-api"
   },
   {
     "name": "PUBGpy",
@@ -4473,11 +7385,32 @@
     "latest_run_id": "2026-11-28-210013-purevpn-event-bus"
   },
   {
+    "name": "purl",
+    "version": "1.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004756-purl"
+  },
+  {
+    "name": "pushapkscript",
+    "version": "5.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034705-pushapkscript"
+  },
+  {
     "name": "pviewer",
     "version": "1.0",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-095444-pviewer"
+  },
+  {
+    "name": "py-bus",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-053427-py-bus"
   },
   {
     "name": "py-conway",
@@ -4492,6 +7425,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-150022-py-geohex3"
+  },
+  {
+    "name": "py-json-serialize",
+    "version": "0.10.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023415-py-json-serialize"
   },
   {
     "name": "py-kor",
@@ -4515,6 +7455,13 @@
     "latest_run_id": "2026-11-28-072014-py-msci-esg"
   },
   {
+    "name": "py-multiaddr",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040828-py-multiaddr"
+  },
+  {
     "name": "py-opensecrets",
     "version": "0.3.1",
     "category": "env",
@@ -4529,11 +7476,39 @@
     "latest_run_id": "2026-11-28-131208-py-paginator"
   },
   {
+    "name": "py-pdlrens2code",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023616-py-pdlrens2code"
+  },
+  {
     "name": "py-serializer",
     "version": "0.9.6",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-112551-py-serializer"
+  },
+  {
+    "name": "py-utility",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044820-py-utility"
+  },
+  {
+    "name": "py-vkontakte",
+    "version": "5.76.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-031903-py-vkontakte"
+  },
+  {
+    "name": "py2k",
+    "version": "1.9.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-000338-py2k"
   },
   {
     "name": "py_summer",
@@ -4543,11 +7518,25 @@
     "latest_run_id": "2026-11-28-112519-py-summer"
   },
   {
+    "name": "pybaby",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041058-pybaby"
+  },
+  {
     "name": "pybars3",
     "version": "0.9.7",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-26-122558-pybars3"
+  },
+  {
+    "name": "pybitrot",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054943-pybitrot"
   },
   {
     "name": "pybo",
@@ -4564,6 +7553,20 @@
     "latest_run_id": "2026-11-26-125227-pycampbellcr1000"
   },
   {
+    "name": "pycayennelpp",
+    "version": "2.4.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034730-pycayennelpp"
+  },
+  {
+    "name": "pycef",
+    "version": "1.11",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020508-pycef"
+  },
+  {
     "name": "pychapter",
     "version": "1.0.3",
     "category": "env",
@@ -4578,6 +7581,13 @@
     "latest_run_id": "2026-11-26-173250-pychef"
   },
   {
+    "name": "pyckaxe",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052232-pyckaxe"
+  },
+  {
     "name": "pyclimacell",
     "version": "0.18.2",
     "category": "env",
@@ -4585,11 +7595,32 @@
     "latest_run_id": "2026-11-28-112351-pyclimacell"
   },
   {
+    "name": "pycoinmon",
+    "version": "0.4.8",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041112-pycoinmon"
+  },
+  {
     "name": "pycomb",
     "version": "0.1.18",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-105302-pycomb"
+  },
+  {
+    "name": "pycut",
+    "version": "0.9.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034652-pycut"
+  },
+  {
+    "name": "pydash-arnu515",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062448-pydash-arnu515"
   },
   {
     "name": "pydata-factory",
@@ -4613,11 +7644,39 @@
     "latest_run_id": "2026-11-28-210940-pydetector"
   },
   {
+    "name": "pydgeot",
+    "version": "1.0b2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013341-pydgeot"
+  },
+  {
     "name": "pydgutils",
     "version": "0.0.16",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-084113-pydgutils"
+  },
+  {
+    "name": "pydig",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002652-pydig"
+  },
+  {
+    "name": "pydxl",
+    "version": "2019.3.19",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023629-pydxl"
+  },
+  {
+    "name": "pyems",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034836-pyems"
   },
   {
     "name": "pyevents21",
@@ -4634,11 +7693,32 @@
     "latest_run_id": "2026-11-26-122718-pyexecjs"
   },
   {
+    "name": "pyextension",
+    "version": "1.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023356-pyextension"
+  },
+  {
     "name": "pyffx",
     "version": "0.3.0",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-26-123633-pyffx"
+  },
+  {
+    "name": "pyflutter",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000511-pyflutter"
+  },
+  {
+    "name": "PyForecastTools",
+    "version": "1.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004649-pyforecasttools"
   },
   {
     "name": "pygeotile",
@@ -4683,6 +7763,13 @@
     "latest_run_id": "2026-11-26-123140-pyhs2"
   },
   {
+    "name": "pyinsights",
+    "version": "0.4.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034551-pyinsights"
+  },
+  {
     "name": "pyinterconvert",
     "version": "0.1.5",
     "category": "env",
@@ -4709,6 +7796,13 @@
     "category": "env",
     "status": "blocked",
     "latest_run_id": "2026-11-28-211649-pyjaya"
+  },
+  {
+    "name": "pyJsonAssert",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013349-pyjsonassert"
   },
   {
     "name": "pylandsat",
@@ -4753,6 +7847,13 @@
     "latest_run_id": "2026-11-28-210846-pylint-strict-inform"
   },
   {
+    "name": "pyliturgical",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062942-pyliturgical"
+  },
+  {
     "name": "pylorentz",
     "version": "0.3.3",
     "category": "env",
@@ -4767,6 +7868,20 @@
     "latest_run_id": "2026-11-28-150226-pylotiger"
   },
   {
+    "name": "pyls-spyder",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000347-pyls-spyder"
+  },
+  {
+    "name": "pymalleablec2",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004705-pymalleablec2"
+  },
+  {
     "name": "pymarket",
     "version": "0.7.6",
     "category": "env",
@@ -4774,11 +7889,25 @@
     "latest_run_id": "2026-11-28-204314-pymarket"
   },
   {
+    "name": "pymipago",
+    "version": "1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044840-pymipago"
+  },
+  {
     "name": "PyMoments",
     "version": "1.0.1",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-112356-pymoments"
+  },
+  {
+    "name": "pymotyc",
+    "version": "0.9.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052345-pymotyc"
   },
   {
     "name": "PyMQL5",
@@ -4795,6 +7924,13 @@
     "latest_run_id": "2026-11-28-095340-pymsl"
   },
   {
+    "name": "pymugi",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002915-pymugi"
+  },
+  {
     "name": "pymulproc",
     "version": "0.1.2",
     "category": "env",
@@ -4807,6 +7943,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204901-pymysensorsrma"
+  },
+  {
+    "name": "pymzid",
+    "version": "0.3.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052441-pymzid"
   },
   {
     "name": "pynamics365",
@@ -4823,6 +7966,13 @@
     "latest_run_id": "2026-11-28-004420-pyncaids"
   },
   {
+    "name": "pyndows",
+    "version": "4.2.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-030041-pyndows"
+  },
+  {
     "name": "pynodered",
     "version": "0.2.0",
     "category": "env",
@@ -4835,6 +7985,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-004037-pyobservable"
+  },
+  {
+    "name": "pyopenssl-psk",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054732-pyopenssl-psk"
   },
   {
     "name": "pypdf4",
@@ -4851,6 +8008,13 @@
     "latest_run_id": "2026-11-28-211252-pyplus"
   },
   {
+    "name": "pypopulation",
+    "version": "2020.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002549-pypopulation"
+  },
+  {
     "name": "pypremiumsim",
     "version": "0.0.2",
     "category": "env",
@@ -4863,6 +8027,27 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-004816-pyprimer"
+  },
+  {
+    "name": "pypthon",
+    "version": "0.3.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-28-233524-pypthon"
+  },
+  {
+    "name": "pyqaxe",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025815-pyqaxe"
+  },
+  {
+    "name": "PyQL",
+    "version": "3.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-000439-pyql"
   },
   {
     "name": "pyqt-distutils",
@@ -4886,6 +8071,13 @@
     "latest_run_id": "2026-11-28-004207-pyramid-ldap3"
   },
   {
+    "name": "pyransac",
+    "version": "1.1.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013433-pyransac"
+  },
+  {
     "name": "pyrializer",
     "version": "0.2.0",
     "category": "env",
@@ -4905,6 +8097,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-084149-pyrpm-02strich"
+  },
+  {
+    "name": "pySankey2",
+    "version": "2.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044925-pysankey2"
   },
   {
     "name": "pysass",
@@ -4928,6 +8127,13 @@
     "latest_run_id": "2026-11-26-124340-pyscrypt"
   },
   {
+    "name": "pysen-ls",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002516-pysen-ls"
+  },
+  {
     "name": "pysentiment2",
     "version": "0.1.1",
     "category": "env",
@@ -4935,11 +8141,46 @@
     "latest_run_id": "2026-11-28-135434-pysentiment2"
   },
   {
+    "name": "pyserial",
+    "version": "3.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062515-pyserial"
+  },
+  {
+    "name": "pysia",
+    "version": "0.1.122.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044854-pysia"
+  },
+  {
+    "name": "pysigep",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034831-pysigep"
+  },
+  {
     "name": "pysingleton",
     "version": "0.2.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123817-pysingleton"
+  },
+  {
+    "name": "pysloth",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052430-pysloth"
+  },
+  {
+    "name": "pySmartDL",
+    "version": "1.3.4",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054515-pysmartdl"
   },
   {
     "name": "pysmb-util",
@@ -5019,11 +8260,25 @@
     "latest_run_id": "2026-11-28-073005-pystl"
   },
   {
+    "name": "pystrainer",
+    "version": "1.3.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032118-pystrainer"
+  },
+  {
     "name": "pystringmatcher",
     "version": "0.0.9",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-004845-pystringmatcher"
+  },
+  {
+    "name": "pytcolor",
+    "version": "1.0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062440-pytcolor"
   },
   {
     "name": "pytdx",
@@ -5040,11 +8295,39 @@
     "latest_run_id": "2026-11-26-124951-pytelegraf"
   },
   {
+    "name": "pytest-ast-back-to-python",
+    "version": "1.2.1",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-052301-pytest-ast-back-to-p"
+  },
+  {
     "name": "pytest-browserstack-local",
     "version": "0.5.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-211729-pytest-browserstack-"
+  },
+  {
+    "name": "pytest-change-report",
+    "version": "1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032001-pytest-change-report"
+  },
+  {
+    "name": "pytest-doctest-import",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-041126-pytest-doctest-impor"
+  },
+  {
+    "name": "pytest-extra-durations",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023512-pytest-extra-duratio"
   },
   {
     "name": "pytest-json",
@@ -5075,6 +8358,13 @@
     "latest_run_id": "2026-11-28-112554-pytest-power"
   },
   {
+    "name": "pytest-random-num",
+    "version": "1.0.13",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-052257-pytest-random-num"
+  },
+  {
     "name": "pytest-rng",
     "version": "1.0.0",
     "category": "env",
@@ -5087,6 +8377,20 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-095423-pytest-testconfig"
+  },
+  {
+    "name": "pytest-tornado",
+    "version": "0.8.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002905-pytest-tornado"
+  },
+  {
+    "name": "pytest_browserstack",
+    "version": "0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020531-pytest-browserstack"
   },
   {
     "name": "python-amazon-mws",
@@ -5117,11 +8421,25 @@
     "latest_run_id": "2026-11-26-123627-python-bitcoinrpc"
   },
   {
+    "name": "python-by-contract-corpus",
+    "version": "2021.7.10rc1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020608-python-by-contract-c"
+  },
+  {
     "name": "python-contracts",
     "version": "0.1.4",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-210637-python-contracts"
+  },
+  {
+    "name": "python-dependency-injection",
+    "version": "0.8",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041024-python-dependency-in"
   },
   {
     "name": "python-dynamodb-lock",
@@ -5152,6 +8470,13 @@
     "latest_run_id": "2026-11-28-204312-python-gh-template"
   },
   {
+    "name": "python-jsend-response",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034752-python-jsend-respons"
+  },
+  {
     "name": "python-kitsune",
     "version": "0.1.4",
     "category": "env",
@@ -5180,6 +8505,13 @@
     "latest_run_id": "2026-11-26-125321-python-librsync"
   },
   {
+    "name": "python-ls",
+    "version": "0.1.5",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-052212-python-ls"
+  },
+  {
     "name": "python-metrc",
     "version": "0.1.4",
     "category": "env",
@@ -5192,6 +8524,20 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-122857-python-openid"
+  },
+  {
+    "name": "python-otrs",
+    "version": "0.4.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040952-python-otrs"
+  },
+  {
+    "name": "python-package-cookiecutter-template",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062415-python-package-cooki"
   },
   {
     "name": "python-seabird",
@@ -5229,11 +8575,32 @@
     "latest_run_id": "2026-11-26-125224-python-vxi11"
   },
   {
+    "name": "python-xml-hl7",
+    "version": "1.3.0",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-054200-python-xml-hl7"
+  },
+  {
     "name": "python3-xlib",
     "version": "0.15",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-020125-python3-xlib"
+  },
+  {
+    "name": "pythonguts",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020328-pythonguts"
+  },
+  {
+    "name": "pytools-args",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-005057-pytools-args"
   },
   {
     "name": "pytorchtools",
@@ -5257,11 +8624,25 @@
     "latest_run_id": "2026-11-26-020132-pyu2f"
   },
   {
+    "name": "pyuca",
+    "version": "1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062432-pyuca"
+  },
+  {
     "name": "pyVali",
     "version": "0.1.1",
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-064243-pyvali"
+  },
+  {
+    "name": "pyvesync-v2",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040802-pyvesync-v2"
   },
   {
     "name": "pywildcard",
@@ -5355,11 +8736,46 @@
     "latest_run_id": "2026-11-26-173313-quamash"
   },
   {
+    "name": "que-py",
+    "version": "1.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-000419-que-py"
+  },
+  {
+    "name": "quippy",
+    "version": "0.3.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-005216-quippy"
+  },
+  {
+    "name": "qurcol",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020517-qurcol"
+  },
+  {
+    "name": "r-logger",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052454-r-logger"
+  },
+  {
     "name": "r2c-py-ast",
     "version": "0.1.0b1",
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-061113-r2c-py-ast"
+  },
+  {
+    "name": "rabird.core",
+    "version": "0.4.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-055404-rabird-core"
   },
   {
     "name": "rabird.html",
@@ -5383,11 +8799,25 @@
     "latest_run_id": "2026-11-28-004904-rainbow4th"
   },
   {
+    "name": "ramu",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020328-ramu"
+  },
+  {
     "name": "randomcsv",
     "version": "0.1.3",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204154-randomcsv"
+  },
+  {
+    "name": "randomness",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025941-randomness"
   },
   {
     "name": "randpy",
@@ -5418,6 +8848,20 @@
     "latest_run_id": "2026-11-28-105305-raritygems"
   },
   {
+    "name": "razemax",
+    "version": "0.0.8",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-031853-razemax"
+  },
+  {
+    "name": "rcsh",
+    "version": "0.2.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052257-rcsh"
+  },
+  {
     "name": "rd-client",
     "version": "0.1.5",
     "category": "env",
@@ -5430,6 +8874,27 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123546-rdp"
+  },
+  {
+    "name": "read_toml",
+    "version": "0.0.0a0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020505-read-toml"
+  },
+  {
+    "name": "realpython-reader-tsctest",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023338-realpython-reader-ts"
+  },
+  {
+    "name": "realpython-reader-Wilbury-01",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052212-realpython-reader-wi"
   },
   {
     "name": "receipt-parser-core",
@@ -5451,6 +8916,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-051050-redforester"
+  },
+  {
+    "name": "reflectivipy",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054402-reflectivipy"
   },
   {
     "name": "regex-build",
@@ -5502,6 +8974,20 @@
     "latest_run_id": "2026-11-28-102442-requests-mauth"
   },
   {
+    "name": "requests-staticmock",
+    "version": "1.4.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-041018-requests-staticmock"
+  },
+  {
+    "name": "resseg",
+    "version": "0.3.7",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-061444-resseg"
+  },
+  {
     "name": "rest-condition",
     "version": "1.0.3",
     "category": "env",
@@ -5535,6 +9021,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-114831-rgmining-common"
+  },
+  {
+    "name": "rhf",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020446-rhf"
   },
   {
     "name": "riemann-tx",
@@ -5572,6 +9065,13 @@
     "latest_run_id": "2026-11-28-204434-roam"
   },
   {
+    "name": "rockstar-py",
+    "version": "2.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062414-rockstar-py"
+  },
+  {
     "name": "roommates",
     "version": "0.1.0",
     "category": "env",
@@ -5584,6 +9084,20 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-102332-ropes"
+  },
+  {
+    "name": "rotational-update",
+    "version": "0.0.18",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000516-rotational-update"
+  },
+  {
+    "name": "routeros-telegraf-exporter",
+    "version": "0.1.13",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032029-routeros-telegraf-ex"
   },
   {
     "name": "rpc4django",
@@ -5614,6 +9128,13 @@
     "latest_run_id": "2026-11-28-105129-rstcloth2"
   },
   {
+    "name": "rstwatch",
+    "version": "1.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-041151-rstwatch"
+  },
+  {
     "name": "rtl",
     "version": "0.4.3",
     "category": "env",
@@ -5621,11 +9142,39 @@
     "latest_run_id": "2026-11-28-205851-rtl"
   },
   {
+    "name": "rtrace",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004735-rtrace"
+  },
+  {
     "name": "runeberg",
     "version": "0.0.2",
     "category": "env",
     "status": "blocked",
     "latest_run_id": "2026-11-28-211342-runeberg"
+  },
+  {
+    "name": "rutermextract",
+    "version": "0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-060536-rutermextract"
+  },
+  {
+    "name": "rvg",
+    "version": "0.1.11",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-000402-rvg"
+  },
+  {
+    "name": "rxray",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-031839-rxray"
   },
   {
     "name": "s3-path-wrangler",
@@ -5642,11 +9191,39 @@
     "latest_run_id": "2026-11-28-204646-s3scanner"
   },
   {
+    "name": "s3tail",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023405-s3tail"
+  },
+  {
+    "name": "s3vaultlib",
+    "version": "4.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020651-s3vaultlib"
+  },
+  {
     "name": "s7",
     "version": "0.1.0",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-150457-s7"
+  },
+  {
+    "name": "sabr",
+    "version": "2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-030016-sabr"
+  },
+  {
+    "name": "sachima",
+    "version": "2020.8.30.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054944-sachima"
   },
   {
     "name": "sandeepbasiccalculator",
@@ -5661,6 +9238,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204235-sanic-httpauth"
+  },
+  {
+    "name": "sawatabi",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004900-sawatabi"
   },
   {
     "name": "sc2common",
@@ -5698,6 +9282,27 @@
     "latest_run_id": "2026-11-28-210339-scibeam"
   },
   {
+    "name": "scieloscopus",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013503-scieloscopus"
+  },
+  {
+    "name": "scipy-tweaks",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025815-scipy-tweaks"
+  },
+  {
+    "name": "scm-source",
+    "version": "1.0.11",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020613-scm-source"
+  },
+  {
     "name": "scopes-py",
     "version": "0.1.1",
     "category": "env",
@@ -5726,11 +9331,25 @@
     "latest_run_id": "2026-11-28-150623-scraper-helper"
   },
   {
+    "name": "sdag2",
+    "version": "1.0.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000527-sdag2"
+  },
+  {
     "name": "sdnotify",
     "version": "0.3.2",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-020154-sdnotify"
+  },
+  {
+    "name": "sds",
+    "version": "2.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052211-sds"
   },
   {
     "name": "seaborn-meta",
@@ -5759,6 +9378,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-095331-selenium-webdriver-e"
+  },
+  {
+    "name": "semvergen",
+    "version": "0.1.8",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-013231-semvergen"
   },
   {
     "name": "sender",
@@ -5803,6 +9429,13 @@
     "latest_run_id": "2026-11-28-212539-serial"
   },
   {
+    "name": "serialization",
+    "version": "1.2.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052521-serialization"
+  },
+  {
     "name": "sfsidb",
     "version": "0.1.9",
     "category": "env",
@@ -5845,6 +9478,13 @@
     "latest_run_id": "2026-11-28-062454-shreejt-validator"
   },
   {
+    "name": "shttpd",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045122-shttpd"
+  },
+  {
     "name": "siglab",
     "version": "0.0.7",
     "category": "env",
@@ -5857,6 +9497,13 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-004608-signit"
+  },
+  {
+    "name": "silos",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045134-silos"
   },
   {
     "name": "SimConf",
@@ -5887,6 +9534,13 @@
     "latest_run_id": "2026-11-28-131216-simula-tools-meetup-"
   },
   {
+    "name": "simulatesv",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025842-simulatesv"
+  },
+  {
     "name": "single-variable-expression-parser-ALIEZZAT",
     "version": "0.0.2",
     "category": "env",
@@ -5894,11 +9548,32 @@
     "latest_run_id": "2026-11-28-135730-single-variable-expr"
   },
   {
+    "name": "singlepy",
+    "version": "1.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020705-singlepy"
+  },
+  {
+    "name": "sinterp",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034727-sinterp"
+  },
+  {
     "name": "siphash",
     "version": "0.0.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-124433-siphash"
+  },
+  {
+    "name": "sitesize",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044819-sitesize"
   },
   {
     "name": "sivtools",
@@ -5950,6 +9625,20 @@
     "latest_run_id": "2026-11-26-123106-slackweb"
   },
   {
+    "name": "slidoc",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055610-slidoc"
+  },
+  {
+    "name": "slmethod",
+    "version": "0.2.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020411-slmethod"
+  },
+  {
     "name": "sls-detector",
     "version": "1.0.1",
     "category": "env",
@@ -5971,6 +9660,20 @@
     "latest_run_id": "2026-11-28-210253-smalldict"
   },
   {
+    "name": "smart-hass",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034630-smart-hass"
+  },
+  {
+    "name": "smatch",
+    "version": "1.0.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004837-smatch"
+  },
+  {
     "name": "smaxpy",
     "version": "0.1.0",
     "category": "env",
@@ -5983,6 +9686,13 @@
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-060025-smtplibaio"
+  },
+  {
+    "name": "snakejazz",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013302-snakejazz"
   },
   {
     "name": "snips-nlu-metrics",
@@ -6004,6 +9714,20 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-125346-snownlp"
+  },
+  {
+    "name": "socialname",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-063400-socialname"
+  },
+  {
+    "name": "soothingsounds",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032023-soothingsounds"
   },
   {
     "name": "sopaipillas",
@@ -6034,6 +9758,13 @@
     "latest_run_id": "2026-11-28-211011-sourpuss"
   },
   {
+    "name": "sparsedlist",
+    "version": "0.4",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-013323-sparsedlist"
+  },
+  {
     "name": "spdy-py",
     "version": "0.2.0",
     "category": "env",
@@ -6048,6 +9779,27 @@
     "latest_run_id": "2026-11-26-123240-speaklater"
   },
   {
+    "name": "specc",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054731-specc"
+  },
+  {
+    "name": "sphinx-litprog",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023348-sphinx-litprog"
+  },
+  {
+    "name": "sphinxcontrib-restbuilder",
+    "version": "0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-030039-sphinxcontrib-restbu"
+  },
+  {
     "name": "spiral-matrix",
     "version": "0.1.4",
     "category": "env",
@@ -6055,11 +9807,32 @@
     "latest_run_id": "2026-11-28-210307-spiral-matrix"
   },
   {
+    "name": "splinterpy",
+    "version": "4.0.4",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040909-splinterpy"
+  },
+  {
     "name": "sportspy",
     "version": "0.0.4",
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-063907-sportspy"
+  },
+  {
+    "name": "spotifier",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045111-spotifier"
+  },
+  {
+    "name": "spotify-playlist-additions",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-063237-spotify-playlist-add"
   },
   {
     "name": "spotinst-sdk-beta",
@@ -6083,11 +9856,32 @@
     "latest_run_id": "2026-11-28-212628-sprite-hoai-thu"
   },
   {
+    "name": "sputr",
+    "version": "1.1.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-030013-sputr"
+  },
+  {
+    "name": "sqlalchemy-multidb",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-034752-sqlalchemy-multidb"
+  },
+  {
     "name": "sqlcon",
     "version": "0.1.5",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-105458-sqlcon"
+  },
+  {
+    "name": "sqlsoup",
+    "version": "0.9.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004757-sqlsoup"
   },
   {
     "name": "sqltap",
@@ -6111,11 +9905,25 @@
     "latest_run_id": "2026-11-28-003948-sre-tools"
   },
   {
+    "name": "sscopes",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062500-sscopes"
+  },
+  {
     "name": "sseclient",
     "version": "0.0.27",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-003625-sseclient"
+  },
+  {
+    "name": "ssnmf",
+    "version": "1.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-000321-ssnmf"
   },
   {
     "name": "stac_vrt",
@@ -6125,11 +9933,32 @@
     "latest_run_id": "2026-11-28-210616-stac-vrt"
   },
   {
+    "name": "starboost",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-062943-starboost"
+  },
+  {
+    "name": "stat-arb-tools",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013453-stat-arb-tools"
+  },
+  {
     "name": "static3",
     "version": "0.7.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123516-static3"
+  },
+  {
+    "name": "Statisk",
+    "version": "1.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032012-statisk"
   },
   {
     "name": "steamspypi",
@@ -6146,11 +9975,32 @@
     "latest_run_id": "2026-11-28-121624-stellar-occultations"
   },
   {
+    "name": "stempl",
+    "version": "1.0.7",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002700-stempl"
+  },
+  {
+    "name": "step-hen",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013550-step-hen"
+  },
+  {
     "name": "stilus",
     "version": "0.9.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-210738-stilus"
+  },
+  {
+    "name": "stime",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-041142-stime"
   },
   {
     "name": "stompest",
@@ -6181,6 +10031,13 @@
     "latest_run_id": "2026-11-28-093051-strblackout"
   },
   {
+    "name": "streamtologger",
+    "version": "2017.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002831-streamtologger"
+  },
+  {
     "name": "street-address",
     "version": "0.4.0",
     "category": "env",
@@ -6188,11 +10045,25 @@
     "latest_run_id": "2026-11-27-063156-street-address"
   },
   {
+    "name": "string-scanner",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002921-string-scanner"
+  },
+  {
     "name": "stringhelpers",
     "version": "2.1",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-102422-stringhelpers"
+  },
+  {
+    "name": "stringtodict",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023339-stringtodict"
   },
   {
     "name": "structured-data",
@@ -6209,11 +10080,39 @@
     "latest_run_id": "2026-11-28-150017-study-state-machine"
   },
   {
+    "name": "subbreaker",
+    "version": "1.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-045218-subbreaker"
+  },
+  {
+    "name": "submanager",
+    "version": "0.6.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004918-submanager"
+  },
+  {
+    "name": "subpaths",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034607-subpaths"
+  },
+  {
     "name": "subprocess-run",
     "version": "0.0.8",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123149-subprocess-run"
+  },
+  {
+    "name": "subwinder",
+    "version": "1.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062814-subwinder"
   },
   {
     "name": "summarize-requirements",
@@ -6251,11 +10150,46 @@
     "latest_run_id": "2026-11-28-210901-svim"
   },
   {
+    "name": "swagger-parser",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-004817-swagger-parser"
+  },
+  {
     "name": "swap-inserter-talenttech-oss",
     "version": "0.0.4",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-004519-swap-inserter-talent"
+  },
+  {
+    "name": "switch-case",
+    "version": "1.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023404-switch-case"
+  },
+  {
+    "name": "sxl",
+    "version": "0.0.1a10",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020339-sxl"
+  },
+  {
+    "name": "sym-awslambda",
+    "version": "1.0.4",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040811-sym-awslambda"
+  },
+  {
+    "name": "symigrate",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002928-symigrate"
   },
   {
     "name": "syslog2irc",
@@ -6272,6 +10206,13 @@
     "latest_run_id": "2026-11-28-051547-sysmonmq"
   },
   {
+    "name": "tablepyxl",
+    "version": "0.6.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040909-tablepyxl"
+  },
+  {
     "name": "tabula",
     "version": "1.0.5",
     "category": "env",
@@ -6284,6 +10225,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-122729-tailer"
+  },
+  {
+    "name": "tailon",
+    "version": "1.4.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-025817-tailon"
   },
   {
     "name": "talon",
@@ -6300,11 +10248,39 @@
     "latest_run_id": "2026-11-28-210123-tangled"
   },
   {
+    "name": "tapioca-twitter",
+    "version": "0.8.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-025825-tapioca-twitter"
+  },
+  {
+    "name": "tartan",
+    "version": "0.1.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054041-tartan"
+  },
+  {
     "name": "tartiflette-starlette",
     "version": "0.6.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-210329-tartiflette-starlett"
+  },
+  {
+    "name": "tc2-hw",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045059-tc2-hw"
+  },
+  {
+    "name": "tcpping2",
+    "version": "0.1.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-025846-tcpping2"
   },
   {
     "name": "tdcsm",
@@ -6321,11 +10297,53 @@
     "latest_run_id": "2026-11-28-205542-tdx2csv"
   },
   {
+    "name": "techbox",
+    "version": "0.0.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054733-techbox"
+  },
+  {
+    "name": "tekmoney",
+    "version": "1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004850-tekmoney"
+  },
+  {
+    "name": "TeleDoge",
+    "version": "1.24.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023432-teledoge"
+  },
+  {
     "name": "telegram-envelope",
     "version": "0.1.3",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-121700-telegram-envelope"
+  },
+  {
+    "name": "telegrambotapiwrapper",
+    "version": "0.5.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-023338-telegrambotapiwrappe"
+  },
+  {
+    "name": "template-nest",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052355-template-nest"
+  },
+  {
+    "name": "template-python-package",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044934-template-python-pack"
   },
   {
     "name": "tensorflow-modules",
@@ -6363,6 +10381,13 @@
     "latest_run_id": "2026-11-28-004550-test-reader-alexisdo"
   },
   {
+    "name": "testrig",
+    "version": "0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034819-testrig"
+  },
+  {
     "name": "texla",
     "version": "0.1.2",
     "category": "env",
@@ -6384,6 +10409,34 @@
     "latest_run_id": "2026-11-28-095208-text-rank"
   },
   {
+    "name": "text2math",
+    "version": "0.0.8.dev1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-044922-text2math"
+  },
+  {
+    "name": "text_processing",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034619-text-processing"
+  },
+  {
+    "name": "textgraph",
+    "version": "2.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004910-textgraph"
+  },
+  {
+    "name": "textmetric",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-052213-textmetric"
+  },
+  {
     "name": "tgedr-pipeline-sink",
     "version": "0.0.2",
     "category": "env",
@@ -6396,6 +10449,13 @@
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-065448-tgproject"
+  },
+  {
+    "name": "thenewboston",
+    "version": "0.2.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-063221-thenewboston"
   },
   {
     "name": "thermopy",
@@ -6447,6 +10507,13 @@
     "latest_run_id": "2026-11-28-145917-timethese"
   },
   {
+    "name": "timetools",
+    "version": "0.6.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004716-timetools"
+  },
+  {
     "name": "timeutils",
     "version": "0.3.2",
     "category": "env",
@@ -6454,11 +10521,46 @@
     "latest_run_id": "2026-11-28-004309-timeutils"
   },
   {
+    "name": "timone",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040801-timone"
+  },
+  {
     "name": "tiny-api",
     "version": "0.1.1",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204222-tiny-api"
+  },
+  {
+    "name": "tinyCrawl",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-031928-tinycrawl"
+  },
+  {
+    "name": "tm-analyzer",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-045045-tm-analyzer"
+  },
+  {
+    "name": "tmplr",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040830-tmplr"
+  },
+  {
+    "name": "tokko-rpc",
+    "version": "0.0.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054159-tokko-rpc"
   },
   {
     "name": "tomacco",
@@ -6496,11 +10598,25 @@
     "latest_run_id": "2026-11-28-095458-tox-bindep"
   },
   {
+    "name": "tox-interpreters",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040935-tox-interpreters"
+  },
+  {
     "name": "tox-report",
     "version": "0.1.0",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-204236-tox-report"
+  },
+  {
+    "name": "tox-venv",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-020409-tox-venv"
   },
   {
     "name": "tplconfig",
@@ -6531,6 +10647,13 @@
     "latest_run_id": "2026-11-28-205711-tracardi-regex-valid"
   },
   {
+    "name": "trackingprotection-tools",
+    "version": "0.6.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-004747-trackingprotection-t"
+  },
+  {
     "name": "transcriptb2b",
     "version": "1.0.2",
     "category": "env",
@@ -6543,6 +10666,13 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-212553-transquest"
+  },
+  {
+    "name": "trazer",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040938-trazer"
   },
   {
     "name": "trecs",
@@ -6559,11 +10689,39 @@
     "latest_run_id": "2026-11-26-125316-tree"
   },
   {
+    "name": "treeprinter-le99",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-005302-treeprinter-le99"
+  },
+  {
+    "name": "tri.declarative",
+    "version": "5.7.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-030026-tri-declarative"
+  },
+  {
     "name": "trigonometry",
     "version": "1.0",
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-051213-trigonometry"
+  },
+  {
+    "name": "trivial-tools",
+    "version": "8.25",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052215-trivial-tools"
+  },
+  {
+    "name": "tsclust",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062533-tsclust"
   },
   {
     "name": "tsnmf",
@@ -6573,6 +10731,13 @@
     "latest_run_id": "2026-11-28-212645-tsnmf"
   },
   {
+    "name": "tuneconfig",
+    "version": "0.14.1",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-004650-tuneconfig"
+  },
+  {
     "name": "turoboro",
     "version": "0.0.4",
     "category": "env",
@@ -6580,11 +10745,32 @@
     "latest_run_id": "2026-11-28-121406-turoboro"
   },
   {
+    "name": "tweet-model-serpucga",
+    "version": "0.7.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002828-tweet-model-serpucga"
+  },
+  {
     "name": "typedparse",
     "version": "0.3",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-28-211418-typedparse"
+  },
+  {
+    "name": "typefactory",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054731-typefactory"
+  },
+  {
+    "name": "typet",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-052509-typet"
   },
   {
     "name": "tzwhere",
@@ -6608,6 +10794,13 @@
     "latest_run_id": "2026-11-28-093133-ubuntu-iso-download"
   },
   {
+    "name": "ucwa",
+    "version": "0.3.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004933-ucwa"
+  },
+  {
     "name": "ukpcode",
     "version": "0.0.1a2",
     "category": "env",
@@ -6627,6 +10820,20 @@
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123227-ulid"
+  },
+  {
+    "name": "umwelt",
+    "version": "2019.8.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-005123-umwelt"
+  },
+  {
+    "name": "unasync-cli",
+    "version": "0.0.9",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002903-unasync-cli"
   },
   {
     "name": "UncertainPythonSDP",
@@ -6650,6 +10857,20 @@
     "latest_run_id": "2026-11-26-194109-unittest2"
   },
   {
+    "name": "universal-tsdb",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032010-universal-tsdb"
+  },
+  {
+    "name": "unused-vue-components",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-005216-unused-vue-component"
+  },
+  {
     "name": "uptime",
     "version": "3.0.1",
     "category": "env",
@@ -6664,11 +10885,25 @@
     "latest_run_id": "2026-11-26-020241-urlcanon"
   },
   {
+    "name": "use-breadcrumbs",
+    "version": "0.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-034852-use-breadcrumbs"
+  },
+  {
     "name": "userpass",
     "version": "0.1.1",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-093121-userpass"
+  },
+  {
+    "name": "ustubby",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040949-ustubby"
   },
   {
     "name": "uterm",
@@ -6683,6 +10918,20 @@
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-124347-uwsgi-sloth"
+  },
+  {
+    "name": "validjson",
+    "version": "3.12.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-030002-validjson"
+  },
+  {
+    "name": "vania",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040959-vania"
   },
   {
     "name": "varint",
@@ -6706,6 +10955,27 @@
     "latest_run_id": "2026-11-28-212502-vctube"
   },
   {
+    "name": "vector-demo",
+    "version": "0.3.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032032-vector-demo"
+  },
+  {
+    "name": "vector-shortcuts",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-031815-vector-shortcuts"
+  },
+  {
+    "name": "verbcl-elastic",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055404-verbcl-elastic"
+  },
+  {
     "name": "verminator",
     "version": "1.4.0",
     "category": "env",
@@ -6727,11 +10997,32 @@
     "latest_run_id": "2026-11-28-051627-vexmessage"
   },
   {
+    "name": "viaenv",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "revived",
+    "latest_run_id": "2026-11-29-034604-viaenv"
+  },
+  {
+    "name": "visio2img",
+    "version": "1.3.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-040803-visio2img"
+  },
+  {
     "name": "visual-genome",
     "version": "1.1.1",
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-050257-visual-genome"
+  },
+  {
+    "name": "viterbi-trellis",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062544-viterbi-trellis"
   },
   {
     "name": "vittles",
@@ -6746,6 +11037,13 @@
     "category": "env",
     "status": "revived",
     "latest_run_id": "2026-11-28-050354-vmail-manager"
+  },
+  {
+    "name": "vocab",
+    "version": "0.0.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062539-vocab"
   },
   {
     "name": "Vocabulary",
@@ -6769,6 +11067,20 @@
     "latest_run_id": "2026-11-28-005010-volatile"
   },
   {
+    "name": "vox-kafka",
+    "version": "0.2.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-000354-vox-kafka"
+  },
+  {
+    "name": "voxplex",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055610-voxplex"
+  },
+  {
     "name": "vpm",
     "version": "0.0.2",
     "category": "env",
@@ -6783,11 +11095,25 @@
     "latest_run_id": "2026-11-28-112236-vrealpython-reader"
   },
   {
+    "name": "vro-package-diff",
+    "version": "2.2.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-054943-vro-package-diff"
+  },
+  {
     "name": "vscode-ssh-extension-alias",
     "version": "0.1.2",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-112542-vscode-ssh-extension"
+  },
+  {
+    "name": "vulcan-athena",
+    "version": "0.2.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-004749-vulcan-athena"
   },
   {
     "name": "wallpaper",
@@ -6811,11 +11137,32 @@
     "latest_run_id": "2026-11-28-093109-wasteland-sort"
   },
   {
+    "name": "watermill",
+    "version": "3.6.7",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013552-watermill"
+  },
+  {
+    "name": "wcm",
+    "version": "0.1.2",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002740-wcm"
+  },
+  {
     "name": "webui",
     "version": "0.1.7",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123355-webui"
+  },
+  {
+    "name": "wedge",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020434-wedge"
   },
   {
     "name": "weibo-preprocess-toolkit",
@@ -6874,11 +11221,60 @@
     "latest_run_id": "2026-11-28-095301-with-venv"
   },
   {
+    "name": "wordmaze",
+    "version": "0.3.6",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-062816-wordmaze"
+  },
+  {
+    "name": "words-count",
+    "version": "1.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-013321-words-count"
+  },
+  {
     "name": "workdays",
     "version": "1.4",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-123214-workdays"
+  },
+  {
+    "name": "wpc",
+    "version": "0.2.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-045156-wpc"
+  },
+  {
+    "name": "wsgi_listener",
+    "version": "0.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-030006-wsgi-listener"
+  },
+  {
+    "name": "wsgi_wovn",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-032131-wsgi-wovn"
+  },
+  {
+    "name": "xapiparser",
+    "version": "0.0.15",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-020540-xapiparser"
+  },
+  {
+    "name": "xarc",
+    "version": "0.0.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-030038-xarc"
   },
   {
     "name": "XBee",
@@ -6902,11 +11298,39 @@
     "latest_run_id": "2026-11-28-205124-xcmd"
   },
   {
+    "name": "XenoMapper",
+    "version": "1.0.2",
+    "category": "env",
+    "status": "blocked",
+    "latest_run_id": "2026-11-29-062815-xenomapper"
+  },
+  {
+    "name": "xidpy",
+    "version": "1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-055045-xidpy"
+  },
+  {
+    "name": "xrdtools",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-020458-xrdtools"
+  },
+  {
     "name": "xtalpi",
     "version": "0.0.1",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-124615-xtalpi"
+  },
+  {
+    "name": "yact",
+    "version": "0.5.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-005102-yact"
   },
   {
     "name": "yapam",
@@ -6916,11 +11340,74 @@
     "latest_run_id": "2026-11-28-114645-yapam"
   },
   {
+    "name": "yapq",
+    "version": "0.4.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-060434-yapq"
+  },
+  {
+    "name": "yaxit",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-023530-yaxit"
+  },
+  {
+    "name": "ymlconf",
+    "version": "2.0.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-002725-ymlconf"
+  },
+  {
+    "name": "yoconfigurator",
+    "version": "0.5.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-054944-yoconfigurator"
+  },
+  {
     "name": "yolk3k",
     "version": "0.9",
     "category": "env",
     "status": "failed",
     "latest_run_id": "2026-11-26-125144-yolk3k"
+  },
+  {
+    "name": "zenfilter",
+    "version": "0.6.5",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044901-zenfilter"
+  },
+  {
+    "name": "zentinel",
+    "version": "0.0.3",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013444-zentinel"
+  },
+  {
+    "name": "zepusu",
+    "version": "0.2.0",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-040759-zepusu"
+  },
+  {
+    "name": "zeusai-py",
+    "version": "0.0.1.1",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-002935-zeusai-py"
+  },
+  {
+    "name": "zhimabot",
+    "version": "0.1.0",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044837-zhimabot"
   },
   {
     "name": "zipencrypt",
@@ -6937,11 +11424,25 @@
     "latest_run_id": "2026-11-28-095150-ziphyr"
   },
   {
+    "name": "zlibtui",
+    "version": "1.1.2",
+    "category": "env",
+    "status": "failed",
+    "latest_run_id": "2026-11-29-013216-zlibtui"
+  },
+  {
     "name": "zLOG",
     "version": "3.1",
     "category": "env",
     "status": "already_works",
     "latest_run_id": "2026-11-28-112432-zlog"
+  },
+  {
+    "name": "zotutil",
+    "version": "0.1.1",
+    "category": "env",
+    "status": "already_works",
+    "latest_run_id": "2026-11-29-044956-zotutil"
   },
   {
     "name": "zuora-aqua-client-cli",

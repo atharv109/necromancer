@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "/tmp/.local/lib/python3.13/site-packages/py/_vendored_packages/apipkg/__init__.py", line 145, in __makeattr
+    modpath, attrname = self.__map__[name]
+                        ~~~~~~~~~~~~^^^^^^
+KeyError: '__spec__'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "<frozen runpy>", line 194, in _run_module_as_main
+  File "<frozen runpy>", line 151, in _get_module_details
+  File "<frozen runpy>", line 114, in _get_module_details
+  File "/tmp/.local/lib/python3.13/site-packages/pytest/__init__.py", line 5, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 34, in <module>
+    from _pytest.assertion import util
+  File "/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/util.py", line 13, in <module>
+    import _pytest._code
+  File "/tmp/.local/lib/python3.13/site-packages/_pytest/_code/__init__.py", line 2, in <module>
+    from .code import Code
+  File "/tmp/.local/lib/python3.13/site-packages/_pytest/_code/code.py", line 54, in <module>
+    class Code:
+    ...<65 lines>...
+            return raw.co_varnames[:argcount]
+  File "/tmp/.local/lib/python3.13/site-packages/_pytest/_code/code.py", line 81, in Code
+    def path(self) -> Union[py.path.local, str]:
+                            ^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/py/_vendored_packages/apipkg/__init__.py", line 152, in __makeattr
+    result = importobj(modpath, attrname)
+  File "/tmp/.local/lib/python3.13/site-packages/py/_vendored_packages/apipkg/__init__.py", line 72, in importobj
+    module = __import__(modpath, None, None, ['__doc__'])
+  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1323, in _find_and_load_unlocked
+  File "/tmp/.local/lib/python3.13/site-packages/py/_vendored_packages/apipkg/__init__.py", line 150, in __makeattr
+    raise AttributeError(name)
+AttributeError: __spec__
+===RUNNER===pytest
+===DONE===

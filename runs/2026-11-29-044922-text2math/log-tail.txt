@@ -1,0 +1,14 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_raw2text.py ____________________
+tests/test_raw2text.py::test__clean_unicode: in "parametrize" expected a sequence of values, for a single value use a one-element tuple like ('value',), got MarkDecorator:
+  MarkDecorator(mark=Mark(name='xfail', args=(False, ('30 𝗄𝗆/𝗁', '30 km/h')), kwargs={'reason': "Doesn't work on OSX."}))
+__________________ ERROR collecting tests/test_text2tokens.py __________________
+tests/test_text2tokens.py::test__not_stopword: in "parametrize" expected a sequence of values, for a single value use a one-element tuple like ('value',), got MarkDecorator:
+  MarkDecorator(mark=Mark(name='xfail', args=(True, (b'all', False)), kwargs={'reason': "Doesn't work in python 3+."}))
+=========================== short test summary info ============================
+ERROR tests/test_raw2text.py - Failed: tests/test_raw2text.py::test__clean_un...
+ERROR tests/test_text2tokens.py - Failed: tests/test_text2tokens.py::test__no...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 1.22s
+===RUNNER===pytest
+===DONE===

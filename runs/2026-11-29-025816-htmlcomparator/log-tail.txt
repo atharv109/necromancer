@@ -1,0 +1,14 @@
+....F...................                                                 [100%]
+=================================== FAILURES ===================================
+__________________________ TestBasic.test_file_input ___________________________
+self = <tests.test_parse.TestBasic testMethod=test_file_input>
+    def test_file_input(self):
+>       with open("tests/test1.html") as f1:
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tests/test1.html'
+tests/test_parse.py:38: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_parse.py::TestBasic::test_file_input - FileNotFoundError: [...
+1 failed, 23 passed in 0.36s
+===RUNNER===pytest
+===DONE===

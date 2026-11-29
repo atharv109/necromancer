@@ -1,0 +1,60 @@
+                                  senha=HOMOG_SENHA,
+                                  usuario=HOMOG_USUARIO)
+>       self.cliente.ambiente = PRODUCAO
+        ^^^^^^^^^^^^^^^^^^^^^
+tests/test_client.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pysigep/client.py:43: in ambiente
+    self.cliente = zeep.Client(self.url)
+                   ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/zeep/client.py:76: in __init__
+    self.wsdl = Document(wsdl, self.transport, settings=self.settings)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/zeep/wsdl/wsdl.py:84: in __init__
+    self.load(location)
+/tmp/.local/lib/python3.13/site-packages/zeep/wsdl/wsdl.py:87: in load
+    document = self._get_xml_document(location, _initial=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/zeep/wsdl/wsdl.py:152: in _get_xml_document
+    return load_external(
+/tmp/.local/lib/python3.13/site-packages/zeep/loader.py:108: in load_external
+    content = transport.load(url)
+              ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/zeep/transports.py:132: in load
+    content = self._load_remote_data(url)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/zeep/transports.py:146: in _load_remote_data
+    response.raise_for_status()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <Response [403]>
+    def raise_for_status(self) -> None:
+        """Raises :class:`HTTPError`, if one occurred."""
+        http_error_msg = ""
+        if isinstance(self.reason, bytes):
+            # We attempt to decode utf-8 first because some servers
+            # choose to localize their reason strings. If the string
+            # isn't utf-8, we fall back to iso-8859-1 for all other
+            # encodings. (See PR #3538)
+            try:
+                reason = self.reason.decode("utf-8")
+            except UnicodeDecodeError:
+                reason = self.reason.decode("iso-8859-1")
+        else:
+            reason = self.reason
+        if 400 <= self.status_code < 500:
+            http_error_msg = (
+                f"{self.status_code} Client Error: {reason} for url: {self.url}"
+            )
+        elif 500 <= self.status_code < 600:
+            http_error_msg = (
+                f"{self.status_code} Server Error: {reason} for url: {self.url}"
+            )
+        if http_error_msg:
+>           raise HTTPError(http_error_msg, response=self)
+E           requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://apps.correios.com.br/SigepMasterJPA/AtendeClienteService/AtendeCliente?wsdl
+/tmp/.local/lib/python3.13/site-packages/requests/models.py:1167: HTTPError
+=========================== short test summary info ============================
+FAILED tests/test_client.py::TestSOAPClient::test_set_ambiente - requests.exc...
+1 failed, 10 passed in 7.56s
+===RUNNER===pytest
+===DONE===

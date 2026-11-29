@@ -1,0 +1,60 @@
+    def _check_convertion(self, table, converter, capabilities=None):
+        # If int and long types are considered equals
+        generic_int = (capabilities is not None
+                       and Capabilities.int_values in capabilities
+                       and Capabilities.long_values in capabilities)
+>       for record in table:
+                      ^^^^^
+E       RuntimeError: generator raised StopIteration
+tests/utils.py:238: RuntimeError
+__________________ TestPyTreeConverters.test_unserialization ___________________
+gen = <generator object TestPyTreeConverters.convertion_table.<locals>.convertion_table at 0x78b6d70d1e40>
+    def inverter(gen):
+        while True:
+>           record = next(gen)
+                     ^^^^^^^^^
+E           StopIteration
+tests/utils.py:195: StopIteration
+The above exception was the direct cause of the following exception:
+self = <tests.test_pytree.TestPyTreeConverters object at 0x78b6d70a9e50>
+helper = <tests.utils.ConverterTestHelper object at 0x78b6d70d7350>
+serializer = <serialization.pytree.Serializer object at 0x78b6d70e9850>
+unserializer = <serialization.pytree.Unserializer object at 0x78b6d6fec7e0>
+convertion_table = <function TestPyTreeConverters.convertion_table.<locals>.convertion_table at 0x78b6d6f819e0>
+    def test_unserialization(
+            self, helper, serializer, unserializer, convertion_table):
+>       helper.check_unserialization(
+            serializer, unserializer, convertion_table)
+tests/test_pytree.py:517: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/utils.py:209: in check_unserialization
+    self._check_convertion(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <tests.utils.ConverterTestHelper object at 0x78b6d70d7350>
+table = <generator object ConverterTestHelper.check_unserialization.<locals>.inverter at 0x78b6d703a7a0>
+converter = <bound method Unserializer.convert of <serialization.pytree.Unserializer object at 0x78b6d6fec7e0>>
+capabilities = {<Capabilities.tuple_values: 8>, <Capabilities.float_keys: 21>, <Capabilities.new_style_types: 29>, <Capabilities.int_values: 0>, <Capabilities.enum_keys: 19>, <Capabilities.bool_keys: 24>, ...}
+    def _check_convertion(self, table, converter, capabilities=None):
+        # If int and long types are considered equals
+        generic_int = (capabilities is not None
+                       and Capabilities.int_values in capabilities
+                       and Capabilities.long_values in capabilities)
+>       for record in table:
+                      ^^^^^
+E       RuntimeError: generator raised StopIteration
+tests/utils.py:238: RuntimeError
+=============================== warnings summary ===============================
+tests/test_reflect.py::TestIntrospection::test_class
+  /usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'builtin_module' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_json.py::TestJSONConverters::test_unserialization - Runtime...
+FAILED tests/test_pytree.py::TestPyTreeConverters::test_unserialization - Run...
+2 failed, 43 passed, 11 skipped, 1 warning in 3.37s
+===RUNNER===pytest
+===DONE===

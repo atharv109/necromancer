@@ -1,0 +1,11 @@
+no tests ran in 0.16s
+===RUNNER===pytest
+/work/src/m2m-token-0.0.2/m2m_token/token.py:26: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  current_time = datetime.utcnow()
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 1.008s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,60 @@
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'csvsed'
+/usr/local/lib/python3.13/subprocess.py:1992: FileNotFoundError
+=============================== warnings summary ===============================
+tests/moreutils_tests/test_csvxplit.py::TestCSVXplit::test_regex_pipes
+tests/moreutils_tests/test_csvxplit.py::TestCSVXplit::test_regex_pipes
+tests/moreutils_tests/test_csvxplit.py::TestCSVXplit::test_regex_pipes
+  /work/src/csvkitcat-1.6.1a0/csvkitcat/moreutils/csvxplit.py:96: DeprecationWarning: 'maxsplit' is passed as positional argument
+    newvals = re.split(pattern, xval, n_split_count) if self.args.regex_match else xval.split(pattern, n_split_count)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/moreutils_tests/test_csvflatten.py::TestCSVFlatten::test_chopped_hamlet_w_csvlook
+FAILED tests/moreutils_tests/test_csvflatten.py::TestCSVFlatten::test_regular_hamlet_w_csvlook
+FAILED tests/moreutils_tests/test_csvflatten.py::TestCSVFlatten::test_version
+FAILED tests/moreutils_tests/test_csvpivot.py::TestCSVPivot::test_error_when_aggregating_non_numer_column
+FAILED tests/moreutils_tests/test_csvpivot.py::TestCSVPivot::test_error_when_aggregating_on_null_column
+FAILED tests/moreutils_tests/test_csvrgrep.py::TestCSVRgrep::test_invalid_options
+FAILED tests/moreutils_tests/test_csvrgrep.py::TestCSVRgrep::test_names - io....
+FAILED tests/moreutils_tests/test_csvrgrep.py::TestCSVRgrep::test_no_error_when_expression_has_1_args_and_piped_input
+FAILED tests/moreutils_tests/test_csvrgrep.py::TestCSVRgrep::test_when_last_expr_has_just_one_arg_and_no_input_file
+FAILED tests/moreutils_tests/test_csvrgrep.py::TestCSVRgrep::test_when_single_pattern_and_no_input_file
+FAILED tests/moreutils_tests/test_csvsed.py::TestCSVSed::test_no_error_when_expression_has_2_args_and_piped_input
+11 failed, 195 passed, 4 skipped, 3 warnings in 4.99s
+===RUNNER===pytest
+===DONE===

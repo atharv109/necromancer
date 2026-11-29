@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/cdcam-1.0.1/tests/conftest.py'.
+tests/conftest.py:4: in <module>
+    from cdcam.model import NetworkManager
+/tmp/.local/lib/python3.13/site-packages/cdcam/__init__.py:4: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

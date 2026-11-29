@@ -1,0 +1,39 @@
+.................                                                        [100%]
+=============================== warnings summary ===============================
+test/test_strscn.py:48
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:48: SyntaxWarning: invalid escape sequence '\w'
+    scanner.match('\w+')
+test/test_strscn.py:62
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:62: SyntaxWarning: invalid escape sequence '\w'
+    scanner.scan('\w+')
+test/test_strscn.py:63
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:63: SyntaxWarning: invalid escape sequence '\s'
+    scanner.scan('\s+')
+test/test_strscn.py:68
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:68: SyntaxWarning: invalid escape sequence '\w'
+    scanner.scan('\w+')
+test/test_strscn.py:69
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:69: SyntaxWarning: invalid escape sequence '\s'
+    scanner.scan('\s+')
+test/test_strscn.py:74
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:74: SyntaxWarning: invalid escape sequence '\w'
+    scanner.scan('\w+')
+test/test_strscn.py:85
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:85: SyntaxWarning: invalid escape sequence '\w'
+    scanner.scan('\w+')
+test/test_strscn.py:90
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:90: SyntaxWarning: invalid escape sequence '\w'
+    assert scanner.scan('\w+') == "bar"
+test/test_strscn.py:104
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:104: SyntaxWarning: invalid escape sequence '\s'
+    scanner.search('\s+')
+test/test_strscn.py:111
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:111: SyntaxWarning: invalid escape sequence '\w'
+    assert scanner.skip('\w+') == 3
+test/test_strscn.py:125
+  /work/src/string-scanner-0.0.1/test/test_strscn.py:125: SyntaxWarning: invalid escape sequence '\w'
+    scanner.scan('\w+')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+17 passed, 11 warnings in 0.35s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+               ^^^^^^^^^^^^^^^^
+tests/test_fptokens.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[AttributeError("'Path' object has no attribute 'abspath'") raised in repr()] Filename object at 0x7d841dae0510>
+    @property
+    def abspath(self):
+        """
+        Return the filename's full absolute path.
+        :return: Absolute path
+        :rtype: :class:`~path.Path`
+        """
+>       return (self.dirname / self.basename).abspath()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Path' object has no attribute 'abspath'
+fptokens/__init__.py:193: AttributeError
+______________________________ test_permutations _______________________________
+tmpdir = local('/tmp/pytest-of-unknown/pytest-0/test_permutations0')
+data = {'sizes': ['1200px', '2500px', '4096px'], 'colors': ['black', 'white', 'silver']}
+results = ['assets/1200px/black/untitled_1200px_black.jpg', 'assets/2500px/black/untitled_2500px_black.jpg', 'assets/4096px/blac...00px_white.jpg', 'assets/2500px/white/untitled_2500px_white.jpg', 'assets/4096px/white/untitled_4096px_white.jpg', ...]
+    def test_permutations(tmpdir, data, results):
+        fp = fpt.Filename(root=tmpdir,
+                          folders=['assets', '$sizes$', '$colors$'],
+                          base=['untitled', '$sizes$', '$colors$'])
+        fp.parse()
+>       permutations = list(fp.resolve(**data))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_fptokens.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[AttributeError("'Path' object has no attribute 'abspath'") raised in repr()] Filename object at 0x7d841dbe5480>
+kwargs = {'sizes': ['1200px', '2500px', '4096px'], 'colors': ['black', 'white', 'silver']}
+    def resolve(self, **kwargs):
+        """
+        Given a set of \**kwargs, yield all possible permutations for the data
+        set provided. Raise :class:`~TokenError` if :class:`~fptokens.Filename`
+        does not haven tokens or the data provided does not match the tokens.
+        :params \**kwargs: Permutation data
+        """
+        if not self.tokens:
+            raise TokenError('Tokens required for resolve()')
+        tokens = self.tokens[:]
+        while tokens:
+            token = tokens.pop()
+            if token.name not in kwargs:
+                raise TokenError('Data missing for token {0}'.format(token))
+        perm_data = []
+>       for token_name, token_data in kwargs.iteritems():
+                                      ^^^^^^^^^^^^^^^^
+E       AttributeError: 'dict' object has no attribute 'iteritems'
+fptokens/__init__.py:258: AttributeError
+=============================== warnings summary ===============================
+fptokens/__init__.py:244
+  /work/src/fptokens-0.1.1/fptokens/__init__.py:244: SyntaxWarning: invalid escape sequence '\*'
+    Given a set of \**kwargs, yield all possible permutations for the data
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_fptokens.py::test_abspath - AttributeError: 'Path' object h...
+FAILED tests/test_fptokens.py::test_permutations - AttributeError: 'dict' obj...
+2 failed, 14 passed, 1 warning in 0.50s
+===RUNNER===pytest
+===DONE===

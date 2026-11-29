@@ -1,0 +1,52 @@
+..............................                                           [100%]
+=============================== warnings summary ===============================
+tests/test_request.py::TestRequest::test_json_payload
+tests/test_response.py::TestToApiTypeFunction::test_to_callback_query
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_message
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+  /work/src/telegrambotapiwrapper-0.5.0/telegrambotapiwrapper/request.py:45: DeprecationWarning: keys will default to True in jsonpickle 5.0.0
+    jstr = jsonpickle.encode(args, unpicklable=False)
+tests/test_request.py::TestRequest::test_json_payload
+tests/test_response.py::TestToApiTypeFunction::test_to_callback_query
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_message
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+  /work/src/telegrambotapiwrapper-0.5.0/telegrambotapiwrapper/request.py:46: DeprecationWarning: keys will default to True in jsonpickle 5.0.0
+    py_obj = jsonpickle.decode(jstr)
+tests/test_request.py::TestRequest::test_json_payload
+tests/test_response.py::TestToApiTypeFunction::test_to_callback_query
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_message
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+  /work/src/telegrambotapiwrapper-0.5.0/telegrambotapiwrapper/request.py:49: DeprecationWarning: keys will default to True in jsonpickle 5.0.0
+    jstr = jsonpickle.dumps(py_obj)
+tests/test_request.py::TestRequest::test_json_payload
+  /work/src/telegrambotapiwrapper-0.5.0/tests/test_request.py:35: DeprecationWarning: keys will default to True in jsonpickle 5.0.0
+    self.assertEqual(jsonpickle.loads(payload), res)
+tests/test_response.py::TestToApiTypeFunction::test_to_callback_query
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_chat
+tests/test_response.py::TestToApiTypeFunction::test_to_message
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+tests/test_response.py::TestToApiTypeFunction::test_to_user
+  /work/src/telegrambotapiwrapper-0.5.0/telegrambotapiwrapper/response.py:22: DeprecationWarning: keys will default to True in jsonpickle 5.0.0
+    res = jsonpickle.decode(jstr)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 36 warnings in 1.46s
+===RUNNER===pytest
+===DONE===

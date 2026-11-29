@@ -1,0 +1,11 @@
+no tests ran in 0.23s
+===RUNNER===pytest
+/work/src/haikunator-2.1.0/haikunator/tests.py:51: SyntaxWarning: invalid escape sequence '\d'
+  self.assertRegexp(haikunator.haikunate(), 'adjective-noun-\d{4}$')
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

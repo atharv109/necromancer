@@ -1,0 +1,60 @@
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1432, in patched
+    return func(*newargs, **newkeywargs)
+  File "/work/src/honesty-0.2.1/honesty/tests/cache.py", line 105, in test_cache_env_vars
+    with Cache() as cache:
+         ~~~~~^^
+  File "/work/src/honesty-0.2.1/honesty/cache.py", line 65, in __init__
+    self.session = aiohttp.ClientSession(**cskwargs)
+                   ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/aiohttp/client.py", line 374, in __init__
+    loop = loop or asyncio.get_running_loop()
+                   ~~~~~~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: no running event loop
+======================================================================
+ERROR: test_cache_invalid (honesty.tests.cache.CacheTest.test_cache_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/honesty-0.2.1/honesty/tests/cache.py", line 110, in test_cache_invalid
+    with Cache() as cache:
+         ~~~~~^^
+  File "/work/src/honesty-0.2.1/honesty/cache.py", line 65, in __init__
+    self.session = aiohttp.ClientSession(**cskwargs)
+                   ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/aiohttp/client.py", line 374, in __init__
+    loop = loop or asyncio.get_running_loop()
+                   ~~~~~~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: no running event loop
+======================================================================
+ERROR: test_fetch_caches (honesty.tests.cache.CacheTest.test_fetch_caches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/honesty-0.2.1/honesty/tests/cache.py", line 66, in test_fetch_caches
+    with Cache(index_url="https://pypi.org/simple/", cache_dir=d) as cache:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/honesty-0.2.1/honesty/cache.py", line 65, in __init__
+    self.session = aiohttp.ClientSession(**cskwargs)
+                   ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/aiohttp/client.py", line 374, in __init__
+    loop = loop or asyncio.get_running_loop()
+                   ~~~~~~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: no running event loop
+======================================================================
+ERROR: test_is_index (honesty.tests.cache.CacheTest.test_is_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/honesty-0.2.1/honesty/tests/cache.py", line 125, in test_is_index
+    with Cache() as cache:
+         ~~~~~^^
+  File "/work/src/honesty-0.2.1/honesty/cache.py", line 65, in __init__
+    self.session = aiohttp.ClientSession(**cskwargs)
+                   ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/aiohttp/client.py", line 374, in __init__
+    loop = loop or asyncio.get_running_loop()
+                   ~~~~~~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: no running event loop
+----------------------------------------------------------------------
+Ran 16 tests in 0.062s
+FAILED (errors=5)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

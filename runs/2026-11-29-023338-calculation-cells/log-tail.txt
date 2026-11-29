@@ -1,0 +1,12 @@
+.................                                                        [100%]
+=============================== warnings summary ===============================
+cell/calculation_cell.py:12
+  /work/src/calculation_cells-0.1/cell/calculation_cell.py:12: SyntaxWarning: invalid escape sequence '\s'
+    REGEX_VARIABLE_NAME = "{\s?\w+\s?}"  # NOQA
+cell/test_calculation_cell.py: 12 warnings
+  /work/src/calculation_cells-0.1/cell/calculation_cell.py:176: DeprecationWarning: 'count' is passed as positional argument
+    insecure_chars = re.sub(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+17 passed, 13 warnings in 0.34s
+===RUNNER===pytest
+===DONE===

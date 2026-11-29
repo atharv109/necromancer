@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_command_line_interface __________________________
+    def test_command_line_interface():
+        """Test the CLI."""
+        runner = CliRunner()
+        """ Test for RANGE + additional port"""
+        result = runner.invoke(cli.scan, ["192.168.0-2.0-255", "22", "-r", "RANGE", "-t", "2", "-a"])
+        assert result.exit_code == 0
+        unJsoned = json.loads(result.output)
+>       assert len(unJsoned) == 256 * 3
+E       assert 0 == (256 * 3)
+E        +  where 0 = len({})
+tests/test_asyncio_fast_portscanner.py:22: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+asyncio_fast_portscanner/asyncio_fast_portscanner.py:83
+  /work/src/asyncio_fast_portscanner-0.0.2/asyncio_fast_portscanner/asyncio_fast_portscanner.py:83: SyntaxWarning: invalid escape sequence '\.'
+    ipRegex = re.compile("^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$")
+tests/test_asyncio_fast_portscanner.py::test_command_line_interface
+  /work/src/asyncio_fast_portscanner-0.0.2/asyncio_fast_portscanner/cli.py:47: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_asyncio_fast_portscanner.py::test_command_line_interface - ...
+1 failed, 3 warnings in 2.86s
+===RUNNER===pytest
+===DONE===

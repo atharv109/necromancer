@@ -1,0 +1,42 @@
+..................F.F                                                    [100%]
+=================================== FAILURES ===================================
+__________________________________ test_help ___________________________________
+capsys = <_pytest.capture.CaptureFixture object at 0x7871155f5160>
+    def test_help(capsys):
+        with pytest.raises(SystemExit) as exc_info:
+            makepw.main(['--help'])
+        assert exc_info.value.code == 0
+        savedoutput = capsys.readouterr()
+        assert savedoutput.err == ""
+        try:
+            output_type = (unicode, str)
+        except NameError:
+            output_type = str
+        assert isinstance(savedoutput.out, output_type)
+>       assert help_help_re.search(savedoutput.out)
+E       assert None
+E        +  where None = <built-in method search of re.Pattern object at 0x787115461a60>('usage: __main__.py [-h] [--iterations ITERS] [--site SITE] [--extra] [--old]\n                   [--format FORMAT] [-...ut hash for check_site site. This hash\n                        can help you tell if you entered the wrong password.\n')
+E        +    where <built-in method search of re.Pattern object at 0x787115461a60> = re.compile('\\boptional\\b.*(\\s|,)--help\\b', re.MULTILINE|re.DOTALL).search
+E        +    and   'usage: __main__.py [-h] [--iterations ITERS] [--site SITE] [--extra] [--old]\n                   [--format FORMAT] [-...ut hash for check_site site. This hash\n                        can help you tell if you entered the wrong password.\n' = CaptureResult(out="usage: __main__.py [-h] [--iterations ITERS] [--site SITE] [--extra] [--old]\n                   [-...or check_site site. This hash\n                        can help you tell if you entered the wrong password.\n", err='').out
+makepw_test.py:121: AssertionError
+_________________________________ test_xkcd_pw _________________________________
+    def test_xkcd_pw():
+        result = makepw.gen_xkcd_pw(4, b'\0'*32)
+        assert result == 'TheTheTheThe'
+        result = makepw.gen_xkcd_pw(5, b'\0'*32)
+        assert result == 'TheTheTheTheThe'
+        result = makepw.gen_xkcd_pw(6, b'\0'*32)
+        assert result == 'TheTheTheTheTheThe'
+        result = makepw.gen_xkcd_pw(4, b'\ff'*32)
+>       assert result == 'StickersCopOutdoorRapids'
+E       AssertionError: assert 'DianaPorcelainIslandsDuo' == 'StickersCopOutdoorRapids'
+E         
+E         - StickersCopOutdoorRapids
+E         + DianaPorcelainIslandsDuo
+makepw_test.py:166: AssertionError
+=========================== short test summary info ============================
+FAILED makepw_test.py::test_help - assert None
+FAILED makepw_test.py::test_xkcd_pw - AssertionError: assert 'DianaPorcelainI...
+2 failed, 19 passed in 1.95s
+===RUNNER===pytest
+===DONE===

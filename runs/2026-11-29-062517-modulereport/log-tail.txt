@@ -1,0 +1,21 @@
+..F..                                                                    [100%]
+=================================== FAILURES ===================================
+_______________ TestModulesImported.test_module_pathname_missing _______________
+self = <modulereport.test.test_modulesimported.TestModulesImported testMethod=test_module_pathname_missing>
+    def test_module_pathname_missing(self):
+        with self.assertRaises(AttributeError):
+>           show_import_report()
+modulereport/test/test_modulesimported.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+modulereport/modulesimported.py:31: in show_import_report
+    filename = basename(pathname)
+               ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   TypeError: expected str, bytes or os.PathLike object, not NoneType
+<frozen posixpath>:168: TypeError
+=========================== short test summary info ============================
+FAILED modulereport/test/test_modulesimported.py::TestModulesImported::test_module_pathname_missing
+1 failed, 4 passed in 2.29s
+===RUNNER===pytest
+===DONE===

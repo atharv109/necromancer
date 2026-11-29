@@ -1,0 +1,12 @@
+ImportError while loading conftest '/work/src/pep440-version-compare-cli-1.0.10/tests/conftest.py'.
+tests/conftest.py:31: in <module>
+    import pep440cmp
+pep440cmp/__init__.py:29: in <module>
+    from . import commands
+pep440cmp/commands/__init__.py:42: in <module>
+    from . import is_prerelease, pep440cmp
+pep440cmp/commands/is_prerelease.py:30: in <module>
+    from pkg_resources import parse_version
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

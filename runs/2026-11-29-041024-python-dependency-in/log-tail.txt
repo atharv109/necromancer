@@ -1,0 +1,36 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+dependency_injection/test_dependency_injection/test_abstract_class.py:5
+  /work/src/python-dependency-injection-0.8/dependency_injection/test_dependency_injection/test_abstract_class.py:5: PytestCollectionWarning: cannot collect test class 'TestAbstractClass' because it has a __init__ constructor (from: dependency_injection/test_dependency_injection/test_abstract_class.py)
+    class TestAbstractClass:
+dependency_injection/test_dependency_injection/test_abstract_class_multi.py:8
+  /work/src/python-dependency-injection-0.8/dependency_injection/test_dependency_injection/test_abstract_class_multi.py:8: PytestCollectionWarning: cannot collect test class 'TestAbstractClassMultiInherit' because it has a __init__ constructor (from: dependency_injection/test_dependency_injection/test_abstract_class_multi.py)
+    class TestAbstractClassMultiInherit:
+dependency_injection/test_dependency_injection/test_class_no_type_hint.py:5
+  /work/src/python-dependency-injection-0.8/dependency_injection/test_dependency_injection/test_class_no_type_hint.py:5: PytestCollectionWarning: cannot collect test class 'TestClassNoTypeHint' because it has a __init__ constructor (from: dependency_injection/test_dependency_injection/test_class_no_type_hint.py)
+    class TestClassNoTypeHint:
+dependency_injection/test_dependency_injection/test_class_singlecall.py:7
+  /work/src/python-dependency-injection-0.8/dependency_injection/test_dependency_injection/test_class_singlecall.py:7: PytestCollectionWarning: cannot collect test class 'TestClassSinglecall' because it has a __init__ constructor (from: dependency_injection/test_dependency_injection/test_class_singlecall.py)
+    class TestClassSinglecall:
+dependency_injection/test_dependency_injection/test_class_singleton.py:6
+  /work/src/python-dependency-injection-0.8/dependency_injection/test_dependency_injection/test_class_singleton.py:6: PytestCollectionWarning: cannot collect test class 'TestSingletonInjection' because it has a __init__ constructor (from: dependency_injection/test_dependency_injection/test_class_singleton.py)
+    class TestSingletonInjection:
+dependency_injection/test_dependency_injection/test_abstract_class.py:5
+  /work/src/python-dependency-injection-0.8/dependency_injection/test_dependency_injection/test_abstract_class.py:5: PytestCollectionWarning: cannot collect test class 'TestAbstractClass' because it has a __init__ constructor (from: dependency_injection/test_dependency_injection/test_injection.py)
+    class TestAbstractClass:
+dependency_injection/test_dependency_injection/test_abstract_class_multi.py:8
+  /work/src/python-dependency-injection-0.8/dependency_injection/test_dependency_injection/test_abstract_class_multi.py:8: PytestCollectionWarning: cannot collect test class 'TestAbstractClassMultiInherit' because it has a __init__ constructor (from: dependency_injection/test_dependency_injection/test_injection.py)
+    class TestAbstractClassMultiInherit:
+dependency_injection/test_dependency_injection/test_class_no_type_hint.py:5
+  /work/src/python-dependency-injection-0.8/dependency_injection/test_dependency_injection/test_class_no_type_hint.py:5: PytestCollectionWarning: cannot collect test class 'TestClassNoTypeHint' because it has a __init__ constructor (from: dependency_injection/test_dependency_injection/test_injection.py)
+    class TestClassNoTypeHint:
+dependency_injection/test_dependency_injection/test_class_singlecall.py:7
+  /work/src/python-dependency-injection-0.8/dependency_injection/test_dependency_injection/test_class_singlecall.py:7: PytestCollectionWarning: cannot collect test class 'TestClassSinglecall' because it has a __init__ constructor (from: dependency_injection/test_dependency_injection/test_injection.py)
+    class TestClassSinglecall:
+dependency_injection/test_dependency_injection/test_class_singleton.py:6
+  /work/src/python-dependency-injection-0.8/dependency_injection/test_dependency_injection/test_class_singleton.py:6: PytestCollectionWarning: cannot collect test class 'TestSingletonInjection' because it has a __init__ constructor (from: dependency_injection/test_dependency_injection/test_injection.py)
+    class TestSingletonInjection:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 10 warnings in 1.54s
+===RUNNER===pytest
+===DONE===

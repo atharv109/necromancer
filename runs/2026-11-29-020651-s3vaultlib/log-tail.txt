@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/pytest/test_s3fs.py __________________
+ImportError while importing test module '/work/src/s3vaultlib-4.0.2/tests/pytest/test_s3fs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/pytest/test_s3fs.py:6: in <module>
+    from s3vaultlib.s3.s3fs import S3Fs
+s3vaultlib/s3/s3fs.py:10: in <module>
+    from ..connection.connectionmanager import ConnectionManager
+s3vaultlib/connection/connectionmanager.py:5: in <module>
+    import boto3
+/tmp/.local/lib/python3.13/site-packages/boto3/__init__.py:16: in <module>
+    from boto3.session import Session
+/tmp/.local/lib/python3.13/site-packages/boto3/session.py:17: in <module>
+    import botocore.session
+/tmp/.local/lib/python3.13/site-packages/botocore/session.py:28: in <module>
+    import botocore.configloader
+/tmp/.local/lib/python3.13/site-packages/botocore/configloader.py:19: in <module>
+    from botocore.compat import six
+/tmp/.local/lib/python3.13/site-packages/botocore/compat.py:34: in <module>
+    from botocore.vendored.six.moves import http_client
+E   ModuleNotFoundError: No module named 'botocore.vendored.six.moves'
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/dateutil/tz/tz.py:37
+  /tmp/.local/lib/python3.13/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/pytest/test_s3fs.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 2.80s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,52 @@
+...F....................                                                 [100%]
+=================================== FAILURES ===================================
+___________________________ UtilsTest.test_deep_diff ___________________________
+self = <tests.test_utils.UtilsTest testMethod=test_deep_diff>
+    def test_deep_diff(self):
+        obj1 = utils.DiffObj("", "", [
+            {"key": 1, "a": [1, 2]},
+            {"key": 3, "a": 1, "b": 2},
+            {"key": 4},
+            {"key": 5, "a": {"data": [{"key": 1}, {"key": 2}]}},
+            {
+                "key": 6,
+                "groups": {"data": [{"name": "group1", "a": "a"}]},
+                "mfa": {"data": [{"serial": "abc"}]}
+            }])
+        obj2 = utils.DiffObj("", "", [
+            {"key": 1, "a": [2, 3], "b": {"key": 1}},
+            {"key": 3, "a": 2},
+            {"key": 2},
+            {"key": 5, "a": {"data": [{"key": 3}, {"key": 2}]}},
+            {
+                "key": 6,
+                "groups": {"data": [{"name": "group1", "a": "b"}]},
+                "mfa": {"data": []}
+            }])
+        diff = utils.diff_lists(obj1, obj2, {"": "key", ".b": "key",
+                                             ".a.data": "key",
+                                             ".groups.data": "name",
+                                             ".mfa.data": "serial"})
+        self.assertEqual(1, len(diff.added_items()))
+        self.assertEqual(1, len(diff.removed_items()))
+        self.assertEqual(4, len(diff.modified_items()))
+>       self.assertEqual(diff.pretty_string(),
+                         '[\n\t{\n\t\t\"key\": 1,\n\t\t\"a\": [\n\u001b[31m\t\t\t1\u001b[0m,\n\u001b[32m\t\t\t3\u001b[0m\n\t\t],\n\u001b[32m\t\t\"b\": {\n\t\t\t\"key\": 1\n\t\t}\u001b[0m\n\t},\n\u001b[32m\t{\n\t\t\"key\": 2\n\t}\u001b[0m,\n\t{\n\t\t\"key\": 3,\n\u001b[31m\t\t\"a\": 1\u001b[0m,\n\u001b[32m\t\t\"a\": 2\u001b[0m,\n\u001b[31m\t\t\"b\": 2\u001b[0m\n\t},\n\u001b[31m\t{\n\t\t\"key\": 4\n\t}\u001b[0m,\n\t{\n\t\t\"key\": 5,\n\t\t\"a\": {\n\t\t\t\"data\": [\n\u001b[31m\t\t\t\t{\n\t\t\t\t\t\"key\": 1\n\t\t\t\t}\u001b[0m,\n\u001b[32m\t\t\t\t{\n\t\t\t\t\t\"key\": 3\n\t\t\t\t}\u001b[0m\n\t\t\t]\n\t\t}\n\t},\n\t{\n\t\t\"key\": 6,\n\t\t\"groups\": {\n\t\t\t\"data\": [\n\t\t\t\t{\n\t\t\t\t\t\"name\": \"group1\",\n\u001b[31m\t\t\t\t\t\"a\": \"a\"\u001b[0m,\n\u001b[32m\t\t\t\t\t\"a\": \"b\"\u001b[0m\n\t\t\t\t}\n\t\t\t]\n\t\t},\n\t\t\"mfa\": {\n\t\t\t\"data\": [\n\u001b[31m\t\t\t\t{\n\t\t\t\t\t\"serial\": \"abc\"\n\t\t\t\t}\u001b[0m\n\t\t\t]\n\t\t}\n\t}\n]')  # noqa: E501
+E       AssertionError: '[\n\[27 chars] [\n\t\t\t1,\n\t\t\t3\n\t\t],\n\t\t"b": {\n\t\[557 chars]}\n]' != '[\n\[27 chars] [\n\x1b[31m\t\t\t1\x1b[0m,\n\x1b[32m\t\t\t3\x[752 chars]}\n]'
+E       Diff is 940 characters long. Set self.maxDiff to None to see it.
+tests/test_utils.py:145: AssertionError
+=============================== warnings summary ===============================
+tests/test_utils.py::UtilsTest::test_days_elapsed
+  /work/src/faros-0.2.3/tests/test_utils.py:149: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+tests/test_utils.py::UtilsTest::test_days_elapsed
+tests/test_utils.py::UtilsTest::test_days_elapsed
+tests/test_utils.py::UtilsTest::test_days_elapsed
+  /work/src/faros-0.2.3/faros/utils.py:334: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    date_diff = datetime.utcnow() - date
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_utils.py::UtilsTest::test_deep_diff - AssertionError: '[\n\...
+1 failed, 23 passed, 4 warnings in 1.89s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,24 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+napari_tracks_reader/_tests/test_reader.py::test_reader_trackmate
+napari_tracks_reader/_tests/test_reader.py::test_reader_trackmate
+napari_tracks_reader/_tests/test_reader.py::test_reader_icy
+napari_tracks_reader/_tests/test_reader.py::test_reader_icy
+napari_tracks_reader/_tests/test_reader.py::test_reader_isbi
+napari_tracks_reader/_tests/test_reader.py::test_reader_isbi
+  /work/src/napari-tracks-reader-0.1.3/napari_tracks_reader/_trackmate_io.py:90: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if self._root and self._root.tag == 'TrackMate':
+napari_tracks_reader/_tests/test_reader.py::test_reader_icy
+napari_tracks_reader/_tests/test_reader.py::test_reader_icy
+napari_tracks_reader/_tests/test_reader.py::test_reader_isbi
+napari_tracks_reader/_tests/test_reader.py::test_reader_isbi
+  /work/src/napari-tracks-reader-0.1.3/napari_tracks_reader/_icy_io.py:27: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if self._root and self._root.tag == 'root':
+napari_tracks_reader/_tests/test_reader.py::test_reader_isbi
+napari_tracks_reader/_tests/test_reader.py::test_reader_isbi
+  /work/src/napari-tracks-reader-0.1.3/napari_tracks_reader/_isbi_io.py:27: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if self._root and self._root.tag == 'root':
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 12 warnings in 1.50s
+===RUNNER===pytest
+===DONE===

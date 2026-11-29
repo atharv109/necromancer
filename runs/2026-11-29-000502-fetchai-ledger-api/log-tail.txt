@@ -1,0 +1,60 @@
+tests/test_contract.py:5: in <module>
+    from fetchai.ledger.api import LedgerApi, ContractsApi
+fetchai/ledger/api/__init__.py:28: in <module>
+    from fetchai.ledger.api import bootstrap
+fetchai/ledger/api/bootstrap.py:19: in <module>
+    import requests
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:43: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:7: in <module>
+    from .connectionpool import HTTPConnectionPool, HTTPSConnectionPool, connection_from_url
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import IncompleteRead as httplib_IncompleteRead
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+__________________ ERROR collecting tests/test_transaction.py __________________
+ImportError while importing test module '/work/src/fetchai-ledger-api-1.1.0/tests/test_transaction.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_transaction.py:3: in <module>
+    from fetchai.ledger.api.token import TokenTxFactory
+fetchai/ledger/api/__init__.py:28: in <module>
+    from fetchai.ledger.api import bootstrap
+fetchai/ledger/api/bootstrap.py:19: in <module>
+    import requests
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:43: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:7: in <module>
+    from .connectionpool import HTTPConnectionPool, HTTPSConnectionPool, connection_from_url
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import IncompleteRead as httplib_IncompleteRead
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/lark/utils.py:172
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:172: DeprecationWarning: module 'sre_parse' is deprecated
+    import sre_parse
+../../../tmp/.local/lib/python3.13/site-packages/lark/utils.py:173
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:173: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/api/test_bootstrap.py
+ERROR tests/api/test_server.py
+ERROR tests/api/test_token.py
+ERROR tests/api/test_tx_contents.py
+ERROR tests/api/test_tx_status.py
+ERROR tests/api/test_version_compatibility.py
+ERROR tests/parser/test_parser.py
+ERROR tests/parser/test_shard_mask_parsing.py
+ERROR tests/test_contract.py
+ERROR tests/test_transaction.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 10 errors during collection !!!!!!!!!!!!!!!!!!!
+2 warnings, 10 errors in 5.44s
+===RUNNER===pytest
+===DONE===

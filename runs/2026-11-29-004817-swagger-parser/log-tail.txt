@@ -1,0 +1,11 @@
+ImportError while loading conftest '/work/src/swagger_parser-1.0.2/tests/conftest.py'.
+tests/conftest.py:6: in <module>
+    from swagger_parser import SwaggerParser
+swagger_parser/__init__.py:3: in <module>
+    from .swagger_parser import SwaggerParser  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+swagger_parser/swagger_parser.py:10: in <module>
+    import six
+E   ModuleNotFoundError: No module named 'six'
+===RUNNER===pytest
+===DONE===

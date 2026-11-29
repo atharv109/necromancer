@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+          ~~~~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-lr4coxkv/overlay/lib/python3.13/site-packages/setuptools/_distutils/dist.py", line 1028, in run_commands
+          self.run_command(cmd)
+          ~~~~~~~~~~~~~~~~^^^^^
+        File "/tmp/pip-build-env-lr4coxkv/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 1106, in run_command
+          super().run_command(command)
+          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/tmp/pip-build-env-lr4coxkv/overlay/lib/python3.13/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+          cmd_obj.run()
+          ~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-lr4coxkv/overlay/lib/python3.13/site-packages/setuptools/command/egg_info.py", line 342, in run
+          self.find_sources()
+          ~~~~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-lr4coxkv/overlay/lib/python3.13/site-packages/setuptools/command/egg_info.py", line 350, in find_sources
+          mm.run()
+          ~~~~~~^^
+        File "/tmp/pip-build-env-lr4coxkv/overlay/lib/python3.13/site-packages/setuptools/command/egg_info.py", line 572, in run
+          self.add_defaults()
+          ~~~~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-lr4coxkv/overlay/lib/python3.13/site-packages/setuptools/command/egg_info.py", line 610, in add_defaults
+          sdist.add_defaults(self)
+          ~~~~~~~~~~~~~~~~~~^^^^^^
+        File "/tmp/pip-build-env-lr4coxkv/overlay/lib/python3.13/site-packages/setuptools/command/sdist.py", line 113, in add_defaults
+          super().add_defaults()
+          ~~~~~~~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-lr4coxkv/overlay/lib/python3.13/site-packages/setuptools/_distutils/command/sdist.py", line 256, in add_defaults
+          self._add_defaults_ext()
+          ~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-lr4coxkv/overlay/lib/python3.13/site-packages/setuptools/_distutils/command/sdist.py", line 341, in _add_defaults_ext
+          self.filelist.extend(build_ext.get_source_files())
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "<string>", line 201, in get_source_files
+      AttributeError: 'build_ext' object has no attribute 'cython_sources'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'PyYAML' when getting requirements to build wheel

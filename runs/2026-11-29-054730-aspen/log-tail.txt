@@ -1,0 +1,32 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_renderers.py ___________________
+ImportError while importing test module '/work/src/aspen-1.1/tests/test_renderers.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_renderers.py:11: in <module>
+    from aspen.simplates.renderers import Factory, Renderer
+aspen/simplates/renderers/__init__.py:7: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+___________________ ERROR collecting tests/test_simplates.py ___________________
+ImportError while importing test module '/work/src/aspen-1.1/tests/test_simplates.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_simplates.py:15: in <module>
+    from aspen.simplates.renderers.stdlib_template import Factory as TemplateFactory
+aspen/simplates/renderers/__init__.py:7: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/test_renderers.py
+ERROR tests/test_simplates.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 4.46s
+===RUNNER===pytest
+===DONE===

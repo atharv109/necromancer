@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/bots-ediint-3.3.1
+configfile: setup.cfg
+collected 0 items / 2 errors
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/uniterrorcharsets.py __________________
+ImportError while importing test module '/work/src/bots-ediint-3.3.1/tests/uniterrorcharsets.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/__init__.py:3: in <module>
+    from bots import botsinit, botsglobal
+bots/botsinit.py:15: in <module>
+    from . import botslib
+bots/botslib.py:20: in <module>
+    from django.utils.translation import ugettext as _
+E   ImportError: cannot import name 'ugettext' from 'django.utils.translation' (/tmp/.local/lib/python3.13/site-packages/django/utils/translation/__init__.py)
+______________________ ERROR collecting tests/uniturl.py _______________________
+ImportError while importing test module '/work/src/bots-ediint-3.3.1/tests/uniturl.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/__init__.py:3: in <module>
+    from bots import botsinit, botsglobal
+bots/botsinit.py:15: in <module>
+    from . import botslib
+bots/botslib.py:20: in <module>
+    from django.utils.translation import ugettext as _
+E   ImportError: cannot import name 'ugettext' from 'django.utils.translation' (/tmp/.local/lib/python3.13/site-packages/django/utils/translation/__init__.py)
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: django_settings_module
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/uniterrorcharsets.py
+ERROR tests/uniturl.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+========================= 1 warning, 2 errors in 5.44s =========================
+===RUNNER===pytest
+===DONE===

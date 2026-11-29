@@ -1,0 +1,34 @@
+........................................................................ [ 96%]
+...                                                                      [100%]
+=============================== warnings summary ===============================
+outproc/config.py:35
+  /work/src/outproc-0.20/outproc/config.py:35: SyntaxWarning: invalid escape sequence '\s'
+    _RGB_COLOR_SPEC_RE = re.compile('rgb\s*\(\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*\)')
+outproc/config.py:36
+  /work/src/outproc-0.20/outproc/config.py:36: SyntaxWarning: invalid escape sequence '\s'
+    _RGB_HEX_COLOR_SPEC_RE = re.compile('rgb\s*\(\s*([0-9]{6})\s*\)')
+outproc/config.py:37
+  /work/src/outproc-0.20/outproc/config.py:37: SyntaxWarning: invalid escape sequence '\s'
+    _GRAYSCALE_SPEC_RE = re.compile('gray\s*\(\s*([0-9]+)\s*\)')
+outproc/cpp_helpers.py:33
+  /work/src/outproc-0.20/outproc/cpp_helpers.py:33: SyntaxWarning: invalid escape sequence '\d'
+    _NUMBER_RE = re.compile('^(\d+(\.\d*)?(f|[uU]?[lL]{0,2})?)$')
+outproc/cpp_helpers.py:204
+  /work/src/outproc-0.20/outproc/cpp_helpers.py:204: SyntaxWarning: invalid escape sequence '\W'
+    for tok in re.split('(\W+)', snippet):              # Split the whole snippet by elementary tokens
+outproc/cpp_helpers.py:335
+  /work/src/outproc-0.20/outproc/cpp_helpers.py:335: SyntaxWarning: invalid escape sequence '\s'
+    _STD_DEFAULT_ALLOCATORS_SNTZ_RE = re.compile('std::(deque|(forward_)?list|vector)<(.*), std::allocator<\\3>\s*>')
+outproc/pp/gcc.py:38
+  /work/src/outproc-0.20/outproc/pp/gcc.py:38: SyntaxWarning: invalid escape sequence '\['
+    _SKIPPING_WARN = re.compile('\[ skipping [0-9]+ instantiation contexts[^\]]+\]')
+outproc/pp/gcc.py:40
+  /work/src/outproc-0.20/outproc/pp/gcc.py:40: SyntaxWarning: invalid escape sequence '\S'
+    _HELP_LINE = re.compile('^  (?P<option>-\S*)(?:\s+(?P<text>.*)|$)?')
+outproc/term.py:28
+  /work/src/outproc-0.20/outproc/term.py:28: SyntaxWarning: invalid escape sequence '\d'
+    _FG_COLOR_IN_ESC_SEQ_RE = re.compile('([^\d])3(\d)')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+75 passed, 9 warnings in 2.01s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+      ^
+    File "/work/src/pytest-random-num-1.0.13/tests/test_plugin_failure.py", line 12, in critically_failing_shuffle_items
+      raise ValueError('shuffling failed')
+    warnings.warn(pytest.PytestWarning(failure))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 2 passed, 1 warning in 0.04s =========================
+__________ test_seemingly_ok_shuffle_that_loses_items_fails_test_run ___________
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fcec631a350>
+simple_testdir = <Testdir local('/tmp/pytest-of-unknown/pytest-0/test_seemingly_ok_shuffle_that_loses_items_fails_test_run0')>
+    def test_seemingly_ok_shuffle_that_loses_items_fails_test_run(monkeypatch, simple_testdir):
+        monkeypatch.setattr('random_order.plugin._shuffle_items', critically_not_failing_shuffle_items)
+        result = simple_testdir.runpytest('--random-order')
+>       result.assert_outcomes(passed=0, failed=0, skipped=0)
+E       AssertionError: assert {'passed': 2,...rors': 0, ...} == {'passed': 0,...rors': 0, ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'passed': 2} != {'passed': 0}
+E         Use -v to get more diff
+/work/src/pytest-random-num-1.0.13/tests/test_plugin_failure.py:54: AssertionError
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+Using --random-order-bucket=module
+Using --random-order-seed=891600
+Using --random-order-num=-1
+rootdir: /tmp/pytest-of-unknown/pytest-0/test_seemingly_ok_shuffle_that_loses_items_fails_test_run0
+plugins: random-num-1.0.13
+plugin len(items): -------------
+2
+collected 2 items
+test_seemingly_ok_shuffle_that_loses_items_fails_test_run.py ..          [ 50%]
+============================== 2 passed in 0.04s ===============================
+=========================== short test summary info ============================
+FAILED tests/test_plugin_failure.py::test_faulty_shuffle_that_loses_items_fails_test_run
+FAILED tests/test_plugin_failure.py::test_seemingly_ok_shuffle_that_loses_items_fails_test_run
+ERROR tests/test_actual_test_runs.py::test_it_works_with_actual_tests[class-2-5]
+ERROR tests/test_actual_test_runs.py::test_it_works_with_actual_tests[module-2-5]
+ERROR tests/test_actual_test_runs.py::test_it_works_with_actual_tests[package-2-5]
+ERROR tests/test_actual_test_runs.py::test_it_works_with_actual_tests[global-2-5]
+ERROR tests/test_actual_test_runs.py::test_it_works_with_actual_tests[none-1-1]
+ERROR tests/test_actual_test_runs.py::test_it_works_with_actual_tests[parent-1-5]
+ERROR tests/test_actual_test_runs.py::test_it_works_with_actual_tests[grandparent-1-5]
+ERROR tests/test_actual_test_runs.py::test_failed_first[global] - AttributeEr...
+ERROR tests/test_actual_test_runs.py::test_failed_first[package] - AttributeE...
+ERROR tests/test_actual_test_runs.py::test_failed_first[module] - AttributeEr...
+ERROR tests/test_actual_test_runs.py::test_failed_first[class] - AttributeErr...
+ERROR tests/test_actual_test_runs.py::test_failed_first[parent] - AttributeEr...
+ERROR tests/test_actual_test_runs.py::test_failed_first[grandparent] - Attrib...
+ERROR tests/test_actual_test_runs.py::test_failed_first[none] - AttributeErro...
+ERROR tests/test_doctests.py::test_doctests[global] - AttributeError: module ...
+ERROR tests/test_doctests.py::test_doctests[package] - AttributeError: module...
+ERROR tests/test_doctests.py::test_doctests[module] - AttributeError: module ...
+ERROR tests/test_doctests.py::test_doctests[class] - AttributeError: module '...
+ERROR tests/test_doctests.py::test_doctests[parent] - AttributeError: module ...
+ERROR tests/test_doctests.py::test_doctests[grandparent] - AttributeError: mo...
+ERROR tests/test_doctests.py::test_doctests[none] - AttributeError: module 'p...
+2 failed, 23 passed, 21 errors in 4.08s
+===RUNNER===pytest
+===DONE===

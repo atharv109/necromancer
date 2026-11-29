@@ -1,0 +1,33 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+tests/test_overall.py::test_cli[samples_to_use0]
+tests/test_overall.py::test_cli[samples_to_use1]
+tests/test_overall.py::test_cli[samples_to_use2]
+  /work/src/gab_tidy_data-0.1.0/tests/test_overall.py:24: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(temp_dir=tmp_path):
+tests/test_overall.py::test_cli[samples_to_use0]
+tests/test_overall.py::test_cli[samples_to_use1]
+tests/test_overall.py::test_cli[samples_to_use2]
+  /work/src/gab_tidy_data-0.1.0/gab_tidy_data/__main__.py:54: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    time_started = dt.datetime.utcnow()
+tests/test_overall.py::test_cli[samples_to_use0]
+tests/test_overall.py::test_cli[samples_to_use1]
+tests/test_overall.py::test_cli[samples_to_use2]
+  /work/src/gab_tidy_data-0.1.0/gab_tidy_data/gab_to_sqlite.py:129: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    db.execute(
+tests/test_overall.py::test_cli[samples_to_use1]
+tests/test_overall.py::test_cli[samples_to_use2]
+tests/test_overall.py::test_cli[samples_to_use2]
+tests/test_overall.py::test_cli[samples_to_use2]
+  /work/src/gab_tidy_data-0.1.0/gab_tidy_data/gab_to_sqlite.py:94: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "now": dt.datetime.utcnow(),
+tests/test_overall.py::test_cli[samples_to_use1]
+tests/test_overall.py::test_cli[samples_to_use2]
+tests/test_overall.py::test_cli[samples_to_use2]
+tests/test_overall.py::test_cli[samples_to_use2]
+  /work/src/gab_tidy_data-0.1.0/gab_tidy_data/gab_to_sqlite.py:82: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    db.execute(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 17 warnings in 0.99s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,42 @@
+==================================== ERRORS ====================================
+____________ ERROR collecting sym/awslambda/tests/dispatch_test.py _____________
+sym/awslambda/tests/dispatch_test.py:3: in <module>
+    from sym.awslambda import dispatch
+sym/awslambda/dispatch.py:6: in <module>
+    from sym.enums.service_pb2 import Service
+/tmp/.local/lib/python3.13/site-packages/sym/enums/service_pb2.py:33: in <module>
+    _descriptor.EnumValueDescriptor(
+/tmp/.local/lib/python3.13/site-packages/google/protobuf/descriptor.py:1031: in __new__
+    _message.Message._CheckCalledFromGeneratedFile()
+E   TypeError: Descriptors cannot be created directly.
+E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
+E   If you cannot immediately regenerate your protos, some other possible workarounds are:
+E    1. Downgrade the protobuf package to 3.20.x or lower.
+E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+E   
+E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+___________ ERROR collecting sym/awslambda/tests/sym_action_test.py ____________
+sym/awslambda/tests/sym_action_test.py:3: in <module>
+    from sym.awslambda.decorators import sym_action
+sym/awslambda/decorators.py:3: in <module>
+    from sym.awslambda.dispatch import register
+sym/awslambda/dispatch.py:6: in <module>
+    from sym.enums.service_pb2 import Service
+/tmp/.local/lib/python3.13/site-packages/sym/enums/service_pb2.py:33: in <module>
+    _descriptor.EnumValueDescriptor(
+/tmp/.local/lib/python3.13/site-packages/google/protobuf/descriptor.py:1031: in __new__
+    _message.Message._CheckCalledFromGeneratedFile()
+E   TypeError: Descriptors cannot be created directly.
+E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
+E   If you cannot immediately regenerate your protos, some other possible workarounds are:
+E    1. Downgrade the protobuf package to 3.20.x or lower.
+E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+E   
+E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+=========================== short test summary info ============================
+ERROR sym/awslambda/tests/dispatch_test.py - TypeError: Descriptors cannot be...
+ERROR sym/awslambda/tests/sym_action_test.py - TypeError: Descriptors cannot ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 1.34s
+===RUNNER===pytest
+===DONE===

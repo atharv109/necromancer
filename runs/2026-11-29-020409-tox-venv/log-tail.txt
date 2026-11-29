@@ -1,0 +1,7 @@
+ImportError while loading conftest '/work/src/tox-venv-0.4.0/tests/conftest.py'.
+tests/conftest.py:1: in <module>
+    from tox._pytestplugin import *  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'tox._pytestplugin'
+===RUNNER===pytest
+===DONE===

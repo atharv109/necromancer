@@ -1,0 +1,60 @@
+        testdir.makeconftest(PATCHED_WEB_DRIVER)
+        testdir.makepyfile('''
+        def test_platforms_mark(web_driver):
+            pass
+        ''')
+        result = testdir.runpytest('--collect-only', '--local', '--browser', 'ie', '--browser', 'firefox', '-s')
+        output = ''.join(result.stdout.lines)
+>       assert output.count("<Function 'test_platforms_mark") == 2
+E       assert 0 == 2
+E        +  where 0 = <built-in method count of str object at 0x5e1f18828b50>("<Function 'test_platforms_mark")
+E        +    where <built-in method count of str object at 0x5e1f18828b50> = '============================= test session starts ==============================platform linux -- Python 3.13.18, pyt...WSL2 via Firefox Unknown (1920x1080)]>========================== 2 tests collected in 0.02s =========================='.count
+/work/src/pytest_browserstack-0.1/tests/web_driver/test_web_driver.py:171: AssertionError
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/pytest-of-unknown/pytest-0/test_local_option0
+plugins: pytest_browserstack-0.1
+collected 2 items
+<Dir test_local_option0>
+  <Module test_local_option.py>
+    <Function test_platforms_mark[Linux 6.18.58.1-microsoft-standard-WSL2 via Internet Explorer Unknown (1920x1080)]>
+    <Function test_platforms_mark[Linux 6.18.58.1-microsoft-standard-WSL2 via Firefox Unknown (1920x1080)]>
+========================== 2 tests collected in 0.02s ==========================
+=============================== warnings summary ===============================
+pytest_browserstack/driver.py:15
+  /work/src/pytest_browserstack-0.1/pytest_browserstack/driver.py:15: SyntaxWarning: invalid escape sequence '\w'
+    '(?P<class_name>[\w]*?)[:\(\)]*?'
+pytest_browserstack/driver.py:16
+  /work/src/pytest_browserstack-0.1/pytest_browserstack/driver.py:16: SyntaxWarning: invalid escape sequence '\w'
+    '(?P<func_name>[\w]*?)\['
+pytest_browserstack/driver.py:17
+  /work/src/pytest_browserstack-0.1/pytest_browserstack/driver.py:17: SyntaxWarning: invalid escape sequence '\]'
+    '(?P<browser_info>.*?)\]'
+pytest_browserstack/driver.py:58
+  /work/src/pytest_browserstack-0.1/pytest_browserstack/driver.py:58: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture()
+pytest_browserstack/screenshots.py:8
+  /work/src/pytest_browserstack-0.1/pytest_browserstack/screenshots.py:8: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_fixtures.py::test_make_fixtures - AssertionError: assert 't...
+FAILED tests/test_fixtures.py::test_fixture_scope - AssertionError: assert 't...
+FAILED tests/test_fixtures.py::test_make_fixtures_via_conftest - AssertionErr...
+FAILED tests/test_fixtures.py::test_methods_are_called - AssertionError: asse...
+FAILED tests/web_driver/test_screenshots.py::test_screenshot_save - Assertion...
+FAILED tests/web_driver/test_screenshots.py::test_class_based_test - Assertio...
+FAILED tests/web_driver/test_screenshots.py::test_manual_screenshotdir_path
+FAILED tests/web_driver/test_web_driver.py::test_web_driver_instance - Assert...
+FAILED tests/web_driver/test_web_driver.py::test_custom_capabilities[run_args0-kwargs0]
+FAILED tests/web_driver/test_web_driver.py::test_custom_capabilities[run_args1-kwargs1]
+FAILED tests/web_driver/test_web_driver.py::test_platforms_mark - assert "  <...
+FAILED tests/web_driver/test_web_driver.py::test_register_platforms - assert ...
+FAILED tests/web_driver/test_web_driver.py::test_mixed_platforms - assert "  ...
+FAILED tests/web_driver/test_web_driver.py::test_local_option - assert 0 == 2
+14 failed, 2 passed, 5 warnings in 3.82s
+===RUNNER===pytest
+===DONE===

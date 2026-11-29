@@ -1,0 +1,20 @@
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_all.py ______________________
+tests/test_all.py:9: in <module>
+    from flask_response_builder.dictutils import rename_keys
+flask_response_builder/__init__.py:1: in <module>
+    from .builders import encoders
+flask_response_builder/builders/__init__.py:4: in <module>
+    from .json import JsonBuilder
+flask_response_builder/builders/json.py:4: in <module>
+    from .encoders import JsonEncoder
+flask_response_builder/builders/encoders.py:19: in <module>
+    class SetsEncoderMixin(json.JSONEncoder):
+                           ^^^^^^^^^^^^^^^^
+E   AttributeError: module 'flask.json' has no attribute 'JSONEncoder'
+=========================== short test summary info ============================
+ERROR tests/test_all.py - AttributeError: module 'flask.json' has no attribut...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.11s
+===RUNNER===pytest
+===DONE===

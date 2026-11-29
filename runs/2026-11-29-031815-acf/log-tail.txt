@@ -1,0 +1,60 @@
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:760: in __getattr__
+    raise AttributeError(__former_attrs__[attr], name=None)
+E   AttributeError: module 'numpy' has no attribute 'float'.
+E   `np.float` was a deprecated alias for the builtin `float`. To avoid this error in existing code, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+E   The aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:
+E       https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+___________________ ERROR collecting acf/tests/test_utils.py ___________________
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+acf/__init__.py:5: in <module>
+    from .core.computation import Engine
+acf/core/computation.py:34: in <module>
+    class Engine:
+acf/core/computation.py:240: in Engine
+    def _get_loss(self, X: np.array, Y: np.array, R: np.array) -> np.float:
+                                                                  ^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:760: in __getattr__
+    raise AttributeError(__former_attrs__[attr], name=None)
+E   AttributeError: module 'numpy' has no attribute 'float'.
+E   `np.float` was a deprecated alias for the builtin `float`. To avoid this error in existing code, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+E   The aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:
+E       https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+=========================== short test summary info ============================
+ERROR acf/tests/test_computation.py - AttributeError: module 'numpy' has no a...
+ERROR acf/tests/test_metrics.py - AttributeError: module 'numpy' has no attri...
+ERROR acf/tests/test_preprocessing.py - AttributeError: module 'numpy' has no...
+ERROR acf/tests/test_utils.py - AttributeError: module 'numpy' has no attribu...
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 1.63s
+===RUNNER===pytest
+===DONE===

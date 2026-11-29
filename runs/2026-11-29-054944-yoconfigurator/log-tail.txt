@@ -1,0 +1,60 @@
+        tests_dir = os.path.dirname(__file__)
+        bin_dir = script_path = os.path.join(tests_dir, '..', '..', 'bin')
+        script_path = os.path.join(bin_dir, 'configurator.py')
+        self.app_dir = os.path.join(tests_dir, 'samples', 'public-config')
+        self.pub_conf = os.path.join(self.app_dir, 'configuration_public.json')
+        self.conf = os.path.join(self.app_dir, 'configuration.json')
+        env = {
+            'PATH': os.environ['PATH'],
+            'PYTHONPATH': ':'.join(sys.path),
+        }
+        p = subprocess.Popen(
+            (script_path, '--app-dir', self.app_dir, '--configs-dir', '.',
+             'myapp', 'myenv'),
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, env=env)
+        out, err = p.communicate()
+>       self.assertEqual(p.wait(), 0)
+E       AssertionError: 1 != 0
+yoconfigurator/tests/test_configurator.py:30: AssertionError
+_____ TestConfigurator.test_creates_a_public_config_that_looks_as_expected _____
+self = <yoconfigurator.tests.test_configurator.TestConfigurator testMethod=test_creates_a_public_config_that_looks_as_expected>
+    def setUp(self):
+        """Calls configurator in the sample app."""
+        tests_dir = os.path.dirname(__file__)
+        bin_dir = script_path = os.path.join(tests_dir, '..', '..', 'bin')
+        script_path = os.path.join(bin_dir, 'configurator.py')
+        self.app_dir = os.path.join(tests_dir, 'samples', 'public-config')
+        self.pub_conf = os.path.join(self.app_dir, 'configuration_public.json')
+        self.conf = os.path.join(self.app_dir, 'configuration.json')
+        env = {
+            'PATH': os.environ['PATH'],
+            'PYTHONPATH': ':'.join(sys.path),
+        }
+        p = subprocess.Popen(
+            (script_path, '--app-dir', self.app_dir, '--configs-dir', '.',
+             'myapp', 'myenv'),
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, env=env)
+        out, err = p.communicate()
+>       self.assertEqual(p.wait(), 0)
+E       AssertionError: 1 != 0
+yoconfigurator/tests/test_configurator.py:30: AssertionError
+=============================== warnings summary ===============================
+yoconfigurator/tests/test_smush.py::TestSmush::test_initial
+yoconfigurator/tests/test_smush.py::TestSmush::test_missing_value
+yoconfigurator/tests/test_smush.py::TestSmush::test_missing_value
+yoconfigurator/tests/test_smush.py::TestSmush::test_multiple
+yoconfigurator/tests/test_smush.py::TestSmush::test_multiple
+yoconfigurator/tests/test_smush.py::TestSmush::test_single
+  <frozen importlib._bootstrap>:530: DeprecationWarning: the load_module() method is deprecated and slated for removal in Python 3.15; use exec_module() instead
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED yoconfigurator/tests/test_configurator.py::TestConfigurator::test_creates_a_config_json
+FAILED yoconfigurator/tests/test_configurator.py::TestConfigurator::test_creates_a_config_that_looks_as_expected
+FAILED yoconfigurator/tests/test_configurator.py::TestConfigurator::test_creates_a_public_config
+FAILED yoconfigurator/tests/test_configurator.py::TestConfigurator::test_creates_a_public_config_that_does_not_contain_a_secret
+FAILED yoconfigurator/tests/test_configurator.py::TestConfigurator::test_creates_a_public_config_that_looks_as_expected
+5 failed, 47 passed, 6 warnings in 7.89s
+===RUNNER===pytest
+===DONE===

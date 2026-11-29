@@ -1,0 +1,60 @@
+    def test_get_fact(self):
+        engine = self.engines['sysadmin']
+>       instructions = engine.get_instructions_table()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_engine.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <mdpproblog.engine.Engine object at 0x763c0934abd0>
+    def get_instructions_table(self):
+        """
+        Return the table of instructions separated by instruction type
+        as described in problog.engine.ClauseDB.
+        :rtype: dict of (str, list of (node,namedtuple))
+        """
+        instructions = {}
+        for node, instruction in enumerate(self._db._ClauseDB__nodes):
+            instruction_type = str(instruction)
+            instruction_type = instruction_type[:instruction_type.find('(')]
+            if instruction_type not in instructions:
+                instructions[instruction_type] = []
+>           assert(self._db.get_node(node) == instruction)  # sanity check
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+mdpproblog/engine.py:69: AssertionError
+___________________________ TestEngine.test_get_rule ___________________________
+self = <tests.test_engine.TestEngine testMethod=test_get_rule>
+    def test_get_rule(self):
+        engine = self.engines['sysadmin']
+>       instructions = engine.get_instructions_table()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_engine.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <mdpproblog.engine.Engine object at 0x763c0940d440>
+    def get_instructions_table(self):
+        """
+        Return the table of instructions separated by instruction type
+        as described in problog.engine.ClauseDB.
+        :rtype: dict of (str, list of (node,namedtuple))
+        """
+        instructions = {}
+        for node, instruction in enumerate(self._db._ClauseDB__nodes):
+            instruction_type = str(instruction)
+            instruction_type = instruction_type[:instruction_type.find('(')]
+            if instruction_type not in instructions:
+                instructions[instruction_type] = []
+>           assert(self._db.get_node(node) == instruction)  # sanity check
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+mdpproblog/engine.py:69: AssertionError
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/problog/lib/pyparsing.py:70
+  /tmp/.local/lib/python3.13/site-packages/problog/lib/pyparsing.py:70: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_engine.py::TestEngine::test_get_assignment - AssertionError
+FAILED tests/test_engine.py::TestEngine::test_get_fact - AssertionError
+FAILED tests/test_engine.py::TestEngine::test_get_rule - AssertionError
+3 failed, 19 passed, 1 warning in 2.81s
+===RUNNER===pytest
+===DONE===

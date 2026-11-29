@@ -1,0 +1,24 @@
+no tests ran in 0.13s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: stat_arb_tools (unittest.loader._FailedTest.stat_arb_tools)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: stat_arb_tools
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/stat_arb_tools-0.0.5/stat_arb_tools/__init__.py", line 1, in <module>
+    from .adf import adf, isStationary, AutoLag, Regression
+  File "/work/src/stat_arb_tools-0.0.5/stat_arb_tools/adf.py", line 4, in <module>
+    from statsmodels.tsa.stattools import adfuller, ResultsStore
+ImportError: cannot import name 'ResultsStore' from 'statsmodels.tsa.stattools' (/tmp/.local/lib/python3.13/site-packages/statsmodels/tsa/stattools/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,31 @@
+......F...............                                                   [100%]
+=================================== FAILURES ===================================
+________________________ TestUtils.testGetYamlDocument _________________________
+self = <test_utils.TestUtils testMethod=testGetYamlDocument>
+        def testGetYamlDocument(self):
+            yamlText = """
+    provider:
+            key: aKey
+            """
+            handle, path = tempfile.mkstemp()
+            with open(path, 'w') as yamlFile:
+                yamlFile.write(yamlText)
+>           doc = utils.getYamlDocument(path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_utils.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+filePath = '/tmp/tmpj8hfz0al'
+    def getYamlDocument(filePath):
+        """
+        Return a yaml file's contents as a dictionary
+        """
+        with open(filePath) as stream:
+>           doc = yaml.load(stream)
+                  ^^^^^^^^^^^^^^^^^
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+/tmp/.local/lib/python3.13/site-packages/candig/common/utils.py:109: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_utils.py::TestUtils::testGetYamlDocument - TypeError: load(...
+1 failed, 21 passed in 1.89s
+===RUNNER===pytest
+===DONE===

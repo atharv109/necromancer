@@ -1,0 +1,29 @@
+no tests ran in 0.12s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: umwelt (unittest.loader._FailedTest.umwelt)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: umwelt
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/umwelt-2019.8.2/umwelt/__init__.py", line 2, in <module>
+    from .interface import new, subconfig  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/umwelt-2019.8.2/umwelt/interface.py", line 8, in <module>
+    import pydantic.dataclasses
+  File "/tmp/.local/lib/python3.13/site-packages/pydantic/__init__.py", line 12, in <module>
+    from .version import VERSION
+  File "/tmp/.local/lib/python3.13/site-packages/pydantic/version.py", line 1, in <module>
+    from distutils.version import StrictVersion
+ModuleNotFoundError: No module named 'distutils'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

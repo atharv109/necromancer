@@ -1,0 +1,60 @@
+/tmp/.local/lib/python3.13/site-packages/icontract/_checkers.py:834: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/icontract_hypothesis/__init__.py:1047: in _rewrite_condition_as_filter_on_kwargs
+    name = lambda_code.co_names[oparg]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   IndexError: tuple index out of range
+____ ERROR collecting tests/ethz_eprog_2019/exercise_12/test_problem_01.py _____
+tests/ethz_eprog_2019/exercise_12/test_problem_01.py:7: in <module>
+    from python_by_contract_corpus.ethz_eprog_2019.exercise_12 import problem_01
+python_by_contract_corpus/ethz_eprog_2019/exercise_12/problem_01.py:88: in <module>
+    class Token(DBC):
+/tmp/.local/lib/python3.13/site-packages/icontract/_metaclass.py:435: in __new__
+    _register_for_hypothesis(cls)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/icontract_hypothesis/__init__.py:1491: in _register_with_hypothesis
+    strategy = infer_strategy(init, localns={cls.__name__: cls})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/icontract_hypothesis/__init__.py:1392: in infer_strategy
+    _infer_strategy_from_conjunction(
+/tmp/.local/lib/python3.13/site-packages/icontract_hypothesis/__init__.py:1197: in _infer_strategy_from_conjunction
+    _rewrite_condition_as_filter_on_kwargs(contract=contract)
+/tmp/.local/lib/python3.13/site-packages/icontract/_checkers.py:834: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/icontract_hypothesis/__init__.py:1047: in _rewrite_condition_as_filter_on_kwargs
+    name = lambda_code.co_names[oparg]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   IndexError: tuple index out of range
+____ ERROR collecting tests/ethz_eprog_2019/exercise_12/test_problem_03.py _____
+tests/ethz_eprog_2019/exercise_12/test_problem_03.py:9: in <module>
+    from python_by_contract_corpus.ethz_eprog_2019.exercise_12 import problem_01, problem_03
+python_by_contract_corpus/ethz_eprog_2019/exercise_12/problem_01.py:88: in <module>
+    class Token(DBC):
+/tmp/.local/lib/python3.13/site-packages/icontract/_metaclass.py:435: in __new__
+    _register_for_hypothesis(cls)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/icontract_hypothesis/__init__.py:1491: in _register_with_hypothesis
+    strategy = infer_strategy(init, localns={cls.__name__: cls})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/icontract_hypothesis/__init__.py:1392: in infer_strategy
+    _infer_strategy_from_conjunction(
+/tmp/.local/lib/python3.13/site-packages/icontract_hypothesis/__init__.py:1197: in _infer_strategy_from_conjunction
+    _rewrite_condition_as_filter_on_kwargs(contract=contract)
+/tmp/.local/lib/python3.13/site-packages/icontract/_checkers.py:834: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/icontract_hypothesis/__init__.py:1047: in _rewrite_condition_as_filter_on_kwargs
+    name = lambda_code.co_names[oparg]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   IndexError: tuple index out of range
+=========================== short test summary info ============================
+ERROR python_by_contract_corpus/ethz_eprog_2019/exercise_08/test_problem_01.py
+ERROR tests/aoc2020/test_day_20_jurassic_jigsaw.py - IndexError: tuple index ...
+ERROR tests/ethz_eprog_2019/exercise_12/test_problem_01.py - IndexError: tupl...
+ERROR tests/ethz_eprog_2019/exercise_12/test_problem_03.py - IndexError: tupl...
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 16.76s
+===RUNNER===pytest
+===DONE===

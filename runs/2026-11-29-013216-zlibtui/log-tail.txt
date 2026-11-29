@@ -1,0 +1,15 @@
+......F......                                                            [100%]
+=================================== FAILURES ===================================
+_______________________________ test_getResults ________________________________
+    def test_getResults():
+        testSearch.input = "Camus"
+        books = testSearch.getResults()
+>       assert len(books) == 50
+E       assert 0 == 50
+E        +  where 0 = len([])
+tests/test_search.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_search.py::test_getResults - assert 0 == 50
+1 failed, 12 passed in 1.23s
+===RUNNER===pytest
+===DONE===

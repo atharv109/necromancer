@@ -1,0 +1,60 @@
+        # returns an (answer: Answer, end_loop: bool) tuple.
+        #
+        if ex:
+            # Exception during I/O or from_wire()
+            assert response is None
+            self.errors.append((self.nameserver, self.tcp_attempt, self.port,
+                                ex, response))
+            if isinstance(ex, dns.exception.FormError) or \
+               isinstance(ex, EOFError) or \
+               isinstance(ex, OSError) or \
+               isinstance(ex, NotImplementedError):
+                # This nameserver is no good, take it out of the mix.
+                self.nameservers.remove(self.nameserver)
+            elif isinstance(ex, dns.message.Truncated):
+                if self.tcp_attempt:
+                    # Truncation with TCP is no good!
+                    self.nameservers.remove(self.nameserver)
+                else:
+                    self.retry_with_tcp = True
+            return (None, False)
+        # We got an answer!
+        assert response is not None
+        rcode = response.rcode()
+        if rcode == dns.rcode.NOERROR:
+            try:
+                answer = Answer(self.qname, self.rdtype, self.rdclass, response,
+                                self.nameserver, self.port)
+            except Exception as e:
+                self.errors.append((self.nameserver, self.tcp_attempt,
+                                   self.port, e, response))
+                # The nameserver is no good, take it out of the mix.
+                self.nameservers.remove(self.nameserver)
+                return (None, False)
+            if self.resolver.cache:
+                self.resolver.cache.put((self.qname, self.rdtype,
+                                         self.rdclass), answer)
+            if answer.rrset is None and self.raise_on_no_answer:
+>               raise NoAnswer(response=answer.response)
+E               dns.resolver.NoAnswer: The DNS response does not contain an answer to the question: 8.8.8.8.in-addr.arpa. IN PTR
+dns/resolver.py:697: NoAnswer
+______________ OverrideSystemResolverTestCase.test_gethostbyaddr _______________
+self = <tests.test_resolver_override.OverrideSystemResolverTestCase testMethod=test_gethostbyaddr>
+    def test_gethostbyaddr(self):
+>       a = dns.resolver._original_gethostbyaddr('8.8.8.8')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       socket.herror: [Errno 4] No address associated with name
+tests/test_resolver_override.py:164: herror
+=========================== short test summary info ============================
+FAILED tests/test_async.py::AsyncTests::testCanonicalNameDangling - Assertion...
+FAILED tests/test_async.py::AsyncTests::testResolveAddress - dns.resolver.NoA...
+FAILED tests/test_resolver.py::LiveResolverTests::testCanonicalNameDangling
+FAILED tests/test_resolver.py::LiveResolverTests::testResolveAddress - dns.re...
+FAILED tests/test_resolver.py::SelectResolverTestCase::testCanonicalNameDangling
+FAILED tests/test_resolver.py::SelectResolverTestCase::testResolveAddress - d...
+FAILED tests/test_resolver.py::PollResolverTestCase::testCanonicalNameDangling
+FAILED tests/test_resolver.py::PollResolverTestCase::testResolveAddress - dns...
+FAILED tests/test_resolver_override.py::OverrideSystemResolverTestCase::test_gethostbyaddr
+9 failed, 1087 passed, 68 skipped in 39.81s
+===RUNNER===pytest
+===DONE===

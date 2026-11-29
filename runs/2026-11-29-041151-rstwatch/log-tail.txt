@@ -1,0 +1,51 @@
+.........F                                                               [100%]
+=================================== FAILURES ===================================
+_________________________ TestUtil.test_broken_include _________________________
+self = <test_util.TestUtil testMethod=test_broken_include>
+    def test_broken_include(self):
+        """
+        Make sure we don't crash when encountering broken include link
+        """
+        # Construct the SourceDirectory object
+        api_obj = RSTWatch([self.directory])
+        dir_obj = SourceDirectory(api_obj, api_obj.directories[0])
+        # Create source file with broken include link
+        src_filename = os.path.join(self.directory, 'page1.rst')
+        inc_filename = os.path.join(self.directory, 'included-file.txt')
+        dst_filename = os.path.join(self.directory, 'page1.html')
+        with open(src_filename, 'w') as f:
+            f.write("Page 1 - with include directive\n")
+            f.write("-------------------------------\n")
+            f.write("\n")
+            f.write(".. include:: included-file.txt\n")
+        # Monkey-patch the log.exception() method to capture error message.
+        log_trace = []
+        def _log(msg, *args, **kwargs):
+            log_trace.append((msg, args, kwargs))
+        _saved_exception = rstwatch.util.log.exception
+        rstwatch.util.log.exception = _log
+        try:
+            # Scan directory and attempt to generate html file.
+            num_changes = dir_obj.scan()
+            self.assertEqual(1, num_changes)
+        finally:
+            # Revert monkey-patch
+            rstwatch.util.log.exception = _saved_exception
+        # Check exception message
+>       self.assertEqual(1, len(log_trace))
+E       AssertionError: 1 != 0
+tests/test_util.py:194: AssertionError
+----------------------------- Captured stderr call -----------------------------
+/tmp/test-rstwatch-50_wup_2/page1.rst:4: (ERROR/3) Problems with "include" directive path:
+InputError: [Errno 2] No such file or directory: '/tmp/test-rstwatch-50_wup_2/included-file.txt'.
+=============================== warnings summary ===============================
+tests/test_api.py: 3 warnings
+tests/test_util.py: 10 warnings
+  /work/src/rstwatch-1.0.3/rstwatch/util.py:92: PendingDeprecationWarning: Argument "writer_name" will be removed in Docutils 2.0.  Specify writer name in the "writer" argument.
+    publish_file(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_util.py::TestUtil::test_broken_include - AssertionError: 1 ...
+1 failed, 9 passed, 13 warnings in 9.69s
+===RUNNER===pytest
+===DONE===

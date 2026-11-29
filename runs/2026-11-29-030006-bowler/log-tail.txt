@@ -1,0 +1,36 @@
+no tests ran in 0.44s
+===RUNNER===pytest
+.....Can't parse /tmp/tmpkhm7q8pm.py: ParseError: bad input: type=5, value='    ', context=('', (1, 0))
+................................................................./work/src/bowler-0.9.0/bowler/tests/type_inference.py:156: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  real_result = eval(snippet, {}, {})
+.../work/src/bowler-0.9.0/bowler/tests/type_inference.py:131: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  real_result = eval(snippet, {}, {})
+..............BowlerException: Only the last fixer/callback may return a different node.  See https://pybowler.io/docs/api-modifiers
+.Can't parse /tmp/tmpfhp2qw89.py: ParseError: bad input: type=22, value='=', context=('', (1, 33))
+.Can't parse /tmp/tmpfkoo4p_u.py: ParseError: bad input: type=3, value='"hello world"', context=(' ', (2, 15))
+.Can't parse /tmp/tmp6shh2_fn.py: ParseError: bad input: type=3, value='"hello world"', context=(' ', (1, 15))
+..............F....
+======================================================================
+FAIL: test_process_hunks_invalid_hunks (bowler.tests.tool.ToolTest.test_process_hunks_invalid_hunks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1432, in patched
+    return func(*newargs, **newkeywargs)
+  File "/work/src/bowler-0.9.0/bowler/tests/tool.py", line 80, in test_process_hunks_invalid_hunks
+    mock_log.assert_called_with(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        f"failed to apply patch hunk: context error 4: start before range_start"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 979, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: exception('failed to apply patch hunk: context error 4: start before range_start')
+  Actual: exception('failed to apply patch hunk: Hunk header declares 11 old lines but body has 8')
+----------------------------------------------------------------------
+Ran 109 tests in 2.433s
+FAILED (failures=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===
