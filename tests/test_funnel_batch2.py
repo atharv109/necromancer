@@ -30,17 +30,21 @@ def test_strike_counting_quarantines_second_without_guard_drop(tmp_path, monkeyp
     assert "heavy" in (tmp_path / "quarantine.md").read_text(encoding="utf-8")
 
 
-def test_batch_mark_offsets_and_refuses_overwrite(tmp_path):
+def test_batch_mark_offsets_and_reuses_latest_on_resume(tmp_path):
     for name, count in zip(batch.FILES, (3, 2, 1, 4)):
         (tmp_path / name).write_text("{}\n" * count, encoding="utf-8")
     marked = batch.mark(2, tmp_path)
     assert marked["offsets"] == dict(zip(batch.FILES, (3, 2, 1, 4)))
+    assert batch.mark(2, tmp_path) == marked
+    assert json.loads((tmp_path / "batches.json").read_text())["2"] == marked
+
+    batch.mark(3, tmp_path)
     try:
         batch.mark(2, tmp_path)
     except SystemExit as exc:
-        assert "refusing to overwrite" in str(exc)
+        assert "already complete" in str(exc)
     else:
-        raise AssertionError("existing batch mark was overwritten")
+        raise AssertionError("a completed batch mark was reused")
 
 
 def test_batch_offsets_split_and_combined_prefers_rerun(tmp_path):

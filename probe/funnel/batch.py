@@ -21,7 +21,9 @@ def mark(number, here=HERE):
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     key = str(number)
     if key in data:
-        raise SystemExit("batch %s is already marked; refusing to overwrite" % number)
+        if number == max(map(int, data)):
+            return data[key]  # the newest batch may be resuming after a crash
+        raise SystemExit("batch %s is already complete; refusing to overwrite" % number)
     data[key] = {
         "start": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "offsets": {name: line_count(here / name) for name in FILES},

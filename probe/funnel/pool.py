@@ -4,7 +4,7 @@ Source: https://sql-clickhouse.clickhouse.com (user=demo), table pypi.projects
 (one row per release file). Used instead of the sethmlarson/pypi-data dump,
 which unpacks to >=4.4 GB and did not fit on this disk.
 
-Resumable: each hash bucket is cached under C:/necro-cache/pool-raw/.
+Resumable: each hash bucket is cached under common.CACHE / "pool-raw".
 Usage: uv run python probe/funnel/pool.py
 """
 import glob
@@ -20,10 +20,11 @@ from packaging.specifiers import InvalidSpecifier, SpecifierSet
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
+from common import CACHE  # noqa: E402
 from engine.source import github_repo_urls  # noqa: E402
 
 OUT = REPO / "probe" / "funnel" / "pool.jsonl"
-RAW = Path("C:/necro-cache/pool-raw")
+RAW = CACHE / "pool-raw"
 CH = "https://sql-clickhouse.clickhouse.com/?user=demo"
 UA = "necro-funnel"
 BUCKETS = 64

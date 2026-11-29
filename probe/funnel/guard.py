@@ -8,18 +8,23 @@ lead is told of every change. Infra errors are never package results.
 """
 import ctypes
 import datetime
+import os
 import re
+import shutil
 import subprocess
 import threading
 import time
 
 from common import CACHE, HERE, Transient, append_jsonl, read_jsonl
 
-LEVELS = (8, 4, 2, 1)
+LEVELS = tuple(int(value.strip()) for value in os.environ.get(
+    "NECRO_LEVELS", "8,4,2,1").split(",") if value.strip())
+if not LEVELS:
+    raise ValueError("NECRO_LEVELS must contain at least one integer")
 START = LEVELS[0]
 FLOOR = LEVELS[-1]
-TIGHT_LEVEL = 4
-MIN_HOST_FREE = 1 * 1024 ** 3  # lead 2026-11-28 23:31: "lower to 1gb and do 8" (was 2 GB)
+TIGHT_LEVEL = int(os.environ.get("NECRO_TIGHT_LEVEL", "4"))
+MIN_HOST_FREE = float(os.environ.get("NECRO_MIN_HOST_FREE_GB", "1")) * 1024 ** 3
 LEAD = "t41"
 STATE = CACHE / "concurrency.txt"
 LOG = CACHE / "infra-events.log"
@@ -36,6 +41,9 @@ DOCKER_RE = re.compile(
 
 
 def tell_lead(message):
+    if shutil.which("hc") is None:
+        print("INFRA hc unavailable; lead notification logged only: " + message, flush=True)
+        return
     try:
         subprocess.run(["hc", "send", LEAD, message], capture_output=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired):
@@ -54,8 +62,20 @@ class _MemoryStatus(ctypes.Structure):
             "ullTotalVirtual", "ullAvailVirtual", "ullAvailExtendedVirtual")]
 
 
+def _linux_mem_available(path="/proc/meminfo"):
+    try:
+        for line in open(path, encoding="ascii"):
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) * 1024
+    except (OSError, ValueError, IndexError):
+        pass
+    return None
+
+
 def host_free_bytes():
-    """Available physical memory on this Windows host, or None if unknown."""
+    """Available physical memory on this host, or None if unknown."""
+    if os.name != "nt":
+        return _linux_mem_available()
     try:
         status = _MemoryStatus(dwLength=ctypes.sizeof(_MemoryStatus))
         if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):

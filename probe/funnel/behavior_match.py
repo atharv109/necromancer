@@ -5,7 +5,7 @@
   uv run --no-sync python probe/funnel/behavior_match.py run [N]      # necro revive --calls (3.8 record, 3.13 replay)
 
 Candidates come from behavior.jsonl (era.py behavior). `prep` extracts each
-candidate's sdist inside a container into C:/necro-cache/behavior-src/<slug>/src
+candidate's sdist inside a container into common.CACHE / behavior-src/<slug>/src
 so herdr workers can READ it; workers never run package code. A worker writes
 calls/<name>.py; `check` validates it without executing anything (c001
 validate_supplied plus: the root is one of the package's public modules).

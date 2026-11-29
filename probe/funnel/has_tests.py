@@ -6,6 +6,7 @@ has-tests-transient.jsonl (network failures; retried on the next start).
 Usage: uv run python probe/funnel/has_tests.py [target]
 """
 import io
+import os
 import sys
 import tarfile
 import zipfile
@@ -19,6 +20,15 @@ TRANSIENT = HERE / "has-tests-transient.jsonl"
 MAX_SDIST = 25 * 1024 ** 2
 MAX_REPO_STREAM = 80 * 1024 ** 2
 WORKERS = 6
+POOL_OFFSET = int(os.environ.get("NECRO_POOL_OFFSET", "0"))
+
+
+def eligible_rows(pool, done, transient, offset=POOL_OFFSET):
+    """Unfinished partition rows plus pre-partition rows explicitly being retried."""
+    seen = {r["name"] for r in done}
+    retry = {r["name"] for r in transient}
+    return (row for index, row in enumerate(pool)
+            if row["name"] not in seen and (index >= offset or row["name"] in retry))
 
 
 def test_member(path):
@@ -102,9 +112,8 @@ def check(row):
 def main(target=600):
     pool = read_jsonl(HERE / "pool.jsonl")
     done = read_jsonl(OUT)
-    seen = {r["name"] for r in done}
     passed = sum(r["has_tests"] in ("sdist", "repo") for r in done)
-    todo = iter(r for r in pool if r["name"] not in seen)
+    todo = eligible_rows(pool, done, read_jsonl(TRANSIENT))
     running, checked, transient = {}, len(done), 0
     with ThreadPoolExecutor(WORKERS) as ex:
         while True:

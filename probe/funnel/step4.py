@@ -3,7 +3,7 @@
   uv run --no-sync python probe/funnel/step4.py
 
 State: revive.jsonl (final results, skipped on restart), revive-transient.jsonl.
-Work dirs live under C:/necro-cache/revive/ and are deleted once a row is
+Work dirs live under common.CACHE / "revive" and are deleted once a row is
 written; runs/<id>/ keeps events.jsonl, modernize.diff and log-tail.txt.
 An infra or network failure discards the whole run: it is not a package result.
 """

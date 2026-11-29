@@ -13,7 +13,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 HERE = REPO / "probe" / "funnel"
-CACHE = Path("C:/necro-cache")
+CACHE = Path(os.environ.get(
+    "NECRO_CACHE", "C:/necro-cache" if os.name == "nt" else "~/necro-cache"
+)).expanduser()
 UA = "necro-funnel"
 MIN_FREE = int(1.5 * 1024 ** 3)  # lead's disk floor
 
@@ -45,7 +47,8 @@ def append_jsonl(path, row):
 
 
 def disk_low():
-    return shutil.disk_usage("C:/").free < MIN_FREE
+    CACHE.mkdir(parents=True, exist_ok=True)
+    return shutil.disk_usage(CACHE).free < MIN_FREE
 
 
 def open_url(url, attempts=4):

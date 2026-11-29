@@ -10,7 +10,8 @@
 set -u
 cd "$(dirname "$0")/../.."
 F=probe/funnel
-S=C:/necro-cache/step2/probe/funnel
+CACHE=${NECRO_CACHE:-C:/necro-cache}
+S=$CACHE/step2/probe/funnel
 TARGET=${1:-3000}
 LOG=$F/overnight.log
 say() { echo "$(date '+%F %T') $*" | tee -a "$LOG"; }
@@ -38,7 +39,7 @@ step2_loop() {
 }
 
 rm -f $F/.step2-finished
-say "overnight start, target $TARGET step-2 passes, guard level $(cat C:/necro-cache/concurrency.txt 2>/dev/null)"
+say "overnight start, target $TARGET step-2 passes, guard level $(cat "$CACHE/concurrency.txt" 2>/dev/null)"
 step2_loop &
 
 while true; do
@@ -49,7 +50,7 @@ while true; do
   # package deleted from PyPI) is retried every pass but never recorded
   e=$(uv run --no-sync python $F/era.py era 200 2>&1 | tee -a $F/era.log | sed -n 's/^DONE era recorded=\([0-9]*\).*/\1/p')
   r=$(uv run --no-sync python $F/step4.py 2>&1 | tee -a $F/step4.log | sed -n 's/^DONE revive recorded=\([0-9]*\).*/\1/p')
-  say "pass: step-2 passes $(passes $F/has-tests.jsonl), era recorded ${e:-?}, revive recorded ${r:-?}, guard level $(cat C:/necro-cache/concurrency.txt 2>/dev/null)"
+  say "pass: step-2 passes $(passes $F/has-tests.jsonl), era recorded ${e:-?}, revive recorded ${r:-?}, guard level $(cat "$CACHE/concurrency.txt" 2>/dev/null)"
   if [ "${e:-0}" = 0 ] && [ "${r:-0}" = 0 ]; then
     [ "$finished" = 1 ] && [ "${prev_finished:-0}" = 1 ] && break  # a full pass after step 2 ended
     sleep 120

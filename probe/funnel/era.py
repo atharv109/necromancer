@@ -12,7 +12,7 @@ earlier pytest releases predate Python 3.8.
 
 Resumable: finished rows are skipped; network/docker failures go to
 *-transient.jsonl and are retried on the next start. Each work dir under
-C:/necro-cache is deleted once its row is written.
+common.CACHE is deleted once its row is written.
 """
 import hashlib
 import json
