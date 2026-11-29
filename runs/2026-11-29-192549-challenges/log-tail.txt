@@ -1,0 +1,21 @@
+no tests ran in 0.04s
+===RUNNER===pytest
+/work/src/challenges-1.4.0/challenges/challenge.py:85: SyntaxWarning: invalid escape sequence '\s'
+  split_pattern = '\s+|\s?,\s?'
+/work/src/challenges-1.4.0/challenges/challenge.py:93: SyntaxWarning: invalid escape sequence '\d'
+  edge_pattern = '^(\d+)->(\d+)(:(\d+))?$'
+/work/src/challenges-1.4.0/challenges/challenge.py:105: SyntaxWarning: invalid escape sequence '\d'
+  multi_edge_pattern = '^(\d+)->(\d+(,?\s*\d+)*)$'
+/work/src/challenges-1.4.0/challenges/challenge.py:116: SyntaxWarning: invalid escape sequence '\-'
+  fasta_pattern = '^[\-\*A-Z]+$'
+/work/src/challenges-1.4.0/challenges/challenge.py:391: SyntaxWarning: invalid escape sequence '\('
+  match = re.compile('^\((.*)\)$').match(line)
+/work/src/challenges-1.4.0/challenges/challenge.py:412: SyntaxWarning: invalid escape sequence '\('
+  matches = re.findall('\(([^)]*)\)', self.line(nr))
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

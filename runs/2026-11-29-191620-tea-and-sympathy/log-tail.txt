@@ -1,0 +1,23 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tas/test/test_sympathy.py __________________
+ImportError while importing test module '/work/src/tea_and_sympathy-0.17.0/tas/test/test_sympathy.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tas/test/test_sympathy.py:22: in <module>
+    from balladeer import Name
+/tmp/.local/lib/python3.13/site-packages/balladeer/__init__.py:16: in <module>
+    from balladeer.lite.app import Session
+/tmp/.local/lib/python3.13/site-packages/balladeer/lite/app.py:48: in <module>
+    from balladeer.lite.loader import Loader
+/tmp/.local/lib/python3.13/site-packages/balladeer/lite/loader.py:30: in <module>
+    from busker.stager import Stager
+E   ModuleNotFoundError: No module named 'busker.stager'
+=========================== short test summary info ============================
+ERROR tas/test/test_sympathy.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.19s
+===RUNNER===pytest
+===DONE===

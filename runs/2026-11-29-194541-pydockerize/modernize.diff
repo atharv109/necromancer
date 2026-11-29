@@ -1,0 +1,8 @@
+--- a/pydockerize/tests/tests.py
++++ b/pydockerize/tests/tests.py
+@@ -3,4 +3,4 @@
+ 
+ class SampleTest(TestCase):
+     def test_1_equals_1(self):
+-        self.assertEquals(1, 1)
++        self.assertEqual(1, 1)

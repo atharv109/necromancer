@@ -1,0 +1,31 @@
+--- a/tests/test_binding_spec.py
++++ b/tests/test_binding_spec.py
+@@ -48,5 +48,5 @@
+ 
+     def test_callable_binding_spec(self):
+         bspec = InstanceBindingSpec(TEST_CALLABLE)
+-        print(bspec.get_instance())
++        print((bspec.get_instance()))
+         assert bspec.get_instance()(500) == 1000
+--- a/tests/test_class_binding_spec.py
++++ b/tests/test_class_binding_spec.py
+@@ -57,7 +57,7 @@
+ 
+     def test_get_argument_specs_int_annotation(self):
+         class_binding_spec = ClassBindingSpec(DummyClassIntAnnotation)
+-        self.assertEquals(class_binding_spec.get_argument_specs(), [
++        self.assertEqual(class_binding_spec.get_argument_specs(), [
+             ArgumentSpec(None, "value")])
+ 
+     def test_get_argument_specs_type(self):
+--- a/tests/test_singleton_class_binding_spec.py
++++ b/tests/test_singleton_class_binding_spec.py
+@@ -66,7 +66,7 @@
+ 
+     def test_get_argument_specs_int_annotation(self):
+         class_binding_spec = SingletonClassBindingSpec(DummyClassIntAnnotation)
+-        self.assertEquals(class_binding_spec.get_argument_specs(), [
++        self.assertEqual(class_binding_spec.get_argument_specs(), [
+             ArgumentSpec(None, "value")])
+ 
+     def test_get_argument_specs_type(self):

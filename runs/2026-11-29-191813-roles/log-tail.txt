@@ -1,0 +1,60 @@
+063 ...     def am(self): print(self.name, 'is')
+064 >>> class Biker(metaclass=RoleType):
+065 ...     def bike(self): print(self.name, 'bikes')
+066 ...
+067 >>> person = Person('Joe')
+068 >>> biker = Biker(person, method=clone)
+UNEXPECTED EXCEPTION: TypeError('Can not apply role when overriding methods: __static_attributes__, __firstlineno__')
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/doctest.py", line 1399, in __run
+    exec(compile(example.source, filename, "single",
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 compileflags, True), test.globs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<doctest roles.role.clone[3]>", line 1, in <module>
+  File "/work/src/roles-1.0.0/roles/role.py", line 319, in assign
+    raise TypeError(
+        "Can not apply role when overriding methods: %s" % ", ".join(o)
+    )
+TypeError: Can not apply role when overriding methods: __static_attributes__, __firstlineno__
+/work/src/roles-1.0.0/roles/role.py:68: UnexpectedException
+________________________ [doctest] roles.role.instance _________________________
+034 method.
+035 
+036 >>> class Person:
+037 ...     def __init__(self, name): self.name = name
+038 ...     def am(self): print(self.name, 'is')
+039 >>> class Biker(metaclass=RoleType):
+040 ...     def bike(self): print(self.name, 'bikes')
+041 ...
+042 >>> person = Person('Joe')
+043 >>> biker = Biker(person, method=instance)
+UNEXPECTED EXCEPTION: TypeError('Can not apply role when overriding methods: __static_attributes__, __firstlineno__')
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/doctest.py", line 1399, in __run
+    exec(compile(example.source, filename, "single",
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 compileflags, True), test.globs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<doctest roles.role.instance[3]>", line 1, in <module>
+  File "/work/src/roles-1.0.0/roles/role.py", line 319, in assign
+    raise TypeError(
+        "Can not apply role when overriding methods: %s" % ", ".join(o)
+    )
+TypeError: Can not apply role when overriding methods: __static_attributes__, __firstlineno__
+/work/src/roles-1.0.0/roles/role.py:43: UnexpectedException
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1810
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1810: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.
+    self.args, self.args_source = self._decide_args(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED README.md::README.md
+FAILED roles/role.py::roles.role.RoleType
+FAILED roles/role.py::roles.role.RoleType.played_by
+FAILED roles/role.py::roles.role.adapter
+FAILED roles/role.py::roles.role.clone
+FAILED roles/role.py::roles.role.instance
+6 failed, 1 passed, 1 warning in 0.05s
+===RUNNER===pytest
+===DONE===

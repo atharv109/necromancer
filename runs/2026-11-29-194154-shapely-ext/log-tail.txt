@@ -1,0 +1,60 @@
+shapely_ext/interpolate.py:47: TypeError
+____________________________ UtilTest.test_flatten _____________________________
+self = <test.test_util.UtilTest testMethod=test_flatten>
+    def test_flatten(self):
+        polygon = box(0, 0, 1, 1)
+        result1 = flatten(polygon)
+        self.assertTrue(isinstance(result1, list))
+        self.assertEqual(1, len(result1))
+        geoms = GeometryCollection([MultiPolygon([box(0, 0, 1, 1)]), box(0, 0, 1, 1)])
+>       result2 = flatten(geoms)
+                  ^^^^^^^^^^^^^^
+test/test_util.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+geom = <GEOMETRYCOLLECTION (MULTIPOLYGON (((1 0, 1 1, 0 1, 0 0, 1 0))), POLYGON ((1...>
+    def flatten(geom: BaseGeometry) -> List[BaseGeometry]:
+        if isinstance(geom, (Polygon, LineString, LinearRing, Point)):
+            return [geom]
+        elif isinstance(geom, (MultiPolygon, MultiLineString, MultiPoint, GeometryCollection)):
+            flattened: List[BaseGeometry] = []
+>           for sub_geom in list(geom):
+                            ^^^^^^^^^^
+E           TypeError: 'GeometryCollection' object is not iterable
+shapely_ext/util.py:39: TypeError
+___________________________ UtilTest.test_is_similar ___________________________
+self = <test.test_util.UtilTest testMethod=test_is_similar>
+    def test_is_similar(self):
+        geom1 = box(0, 0, 1, 1)
+        geom2 = Polygon([(1, 1), (1, 0), (0, 0), (0, 1)])
+        self.assertTrue(is_similar(geom1, geom2))
+        self.assertTrue(is_similar(geom2, geom1))
+        multi_geom2 = MultiPolygon([geom2])
+        self.assertFalse(is_similar(geom1, multi_geom2))
+        self.assertFalse(is_similar(multi_geom2, geom1))
+        geom_col1 = GeometryCollection([geom1, geom2, Point(0, 1)])
+        geom_col2 = GeometryCollection([geom1, geom2])
+>       self.assertFalse(is_similar(geom_col1, geom_col2))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_util.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+shapely_ext/util.py:23: in is_similar
+    polygons1, non_polygons1 = separate(geom1, lambda geom: isinstance(geom, Polygon))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+items = <GEOMETRYCOLLECTION (POLYGON ((1 0, 1 1, 0 1, 0 0, 1 0)), POLYGON ((1 1, 1 0...>
+func = <function is_similar.<locals>.<lambda> at 0x72d4e5387560>
+    def separate(items: List[Any], func: Callable[[Any], bool]) -> Tuple[list, list]:
+        positives, negatives = [], []
+>       for item in items:
+                    ^^^^^
+E       TypeError: 'GeometryCollection' object is not iterable
+shapely_ext/func.py:44: TypeError
+=========================== short test summary info ============================
+FAILED test/test_func.py::TestGroup::test_classify - TypeError: 'GeometryColl...
+FAILED test/test_func.py::TestGroup::test_separate - TypeError: 'GeometryColl...
+FAILED test/test_interpolate.py::TestInterpolate::test_interpolate - TypeErro...
+FAILED test/test_util.py::UtilTest::test_flatten - TypeError: 'GeometryCollec...
+FAILED test/test_util.py::UtilTest::test_is_similar - TypeError: 'GeometryCol...
+5 failed, 14 passed in 0.74s
+===RUNNER===pytest
+===DONE===

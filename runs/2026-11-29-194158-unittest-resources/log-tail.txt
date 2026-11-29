@@ -1,0 +1,60 @@
+            'complex_module/__init__.py': '''
+                def my_fnc(*values):
+                    pairs = [
+                        (i, j)
+                        for i in values
+                        for j in values[::-1]
+                        ]
+                    for i, (a, b) in enumerate(pairs):
+                        if i % 2:
+                            pairs[i] = b, a
+                        if i % 3:
+                            pairs[i] = a, b, a
+                        if i % 4:
+                            pairs[i] = a, b, a, b
+                    for pair in pairs:
+                        yield pair
+                ''',
+            'complex_module/other_resource.txt': '''
+                No test should be generated because of this resource.
+                ''',
+            'complex_module/submodule/__init__.py': '''
+                class Something(object):
+                    pass
+                ''',
+            }
+        with self.create_module(data):
+            class MyCodeComplexityTestCase(self.module.CodeComplexityTestCase):
+                meta_module = 'complex_module'
+                max_complexity = 3
+            tests = [
+                name
+                for name in dir(MyCodeComplexityTestCase)
+                if name.startswith('test_')
+                ]
+            self.assertEqual(tests, [
+                'test_complexity_init_py',
+                'test_complexity_submodule_init_py',
+                ])
+            test = MyCodeComplexityTestCase
+            suite = unittest.TestLoader().loadTestsFromTestCase(test)
+            stream_class = io.BytesIO if six.PY2 else io.StringIO
+            with stream_class() as f:
+                runner = unittest.TextTestRunner(stream=f, verbosity=2)
+                results = runner.run(suite)
+            self.assertEqual(results.testsRun, 2)
+            self.assertEqual(len(results.errors), 0)
+>           self.assertEqual(len(results.failures), 1)
+E           AssertionError: 0 != 1
+unittest_resources/tests/test_classes.py:171: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/importlib/resources/_functional.py:54: 20 warnings
+unittest_resources/tests/test_classes.py: 10 warnings
+  /usr/local/lib/python3.13/importlib/resources/_functional.py:54: DeprecationWarning: importlib.resources.contents is deprecated. Use files(anchor).iterdir() instead.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED unittest_resources/tests/test_classes.py::TestBaseClass::test_complexity_index
+1 failed, 4 passed, 20 skipped, 30 warnings in 0.06s
+===RUNNER===pytest
+===DONE===

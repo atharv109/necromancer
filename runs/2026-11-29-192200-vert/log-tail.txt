@@ -1,0 +1,60 @@
+test_vert/test_stores/_base.py:45: AttributeError
+----------------------------- Captured stdout call -----------------------------
+Setting up testVertexCreationAndDeletion (test_vert.test_stores.test_memory.TestMemoryGraphStore.testVertexCreationAndDeletion)
+Tearing down testVertexCreationAndDeletion (test_vert.test_stores.test_memory.TestMemoryGraphStore.testVertexCreationAndDeletion)
+_____________________ TestMemoryGraphStore.testVertexData ______________________
+self = <test_vert.test_stores.test_memory.TestMemoryGraphStore testMethod=testVertexData>
+    def testVertexData(self):
+        vertex_name = 'v3'
+        key1 = 'k1'
+        key2 = 'k2'
+        value1 = 'val1'
+        value2 = 2
+        value3 = {value1: value2}
+        vertex = self.graph.vertices[vertex_name].add()
+        self.assertIsInstance(vertex, Vertex)
+>       self.assert_(not vertex.data)
+        ^^^^^^^^^^^^
+E       AttributeError: 'TestMemoryGraphStore' object has no attribute 'assert_'. Did you mean: 'assertIn'?
+test_vert/test_stores/_base.py:120: AttributeError
+----------------------------- Captured stdout call -----------------------------
+Setting up testVertexData (test_vert.test_stores.test_memory.TestMemoryGraphStore.testVertexData)
+Tearing down testVertexData (test_vert.test_stores.test_memory.TestMemoryGraphStore.testVertexData)
+____________________ TestMemoryGraphStore.testVertexLabels _____________________
+self = <test_vert.test_stores.test_memory.TestMemoryGraphStore testMethod=testVertexLabels>
+    def testVertexLabels(self):
+        vertex_name = 'v2'
+        label1_name = 'l1'
+        label2_name = 'l2'
+        vertex = self.graph.vertices[vertex_name]
+        self.assertIsInstance(vertex, Vertex)
+>       self.assert_(not vertex.exists)
+        ^^^^^^^^^^^^
+E       AttributeError: 'TestMemoryGraphStore' object has no attribute 'assert_'. Did you mean: 'assertIn'?
+test_vert/test_stores/_base.py:68: AttributeError
+----------------------------- Captured stdout call -----------------------------
+Setting up testVertexLabels (test_vert.test_stores.test_memory.TestMemoryGraphStore.testVertexLabels)
+Tearing down testVertexLabels (test_vert.test_stores.test_memory.TestMemoryGraphStore.testVertexLabels)
+=========================== short test summary info ============================
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStore::testEdgeCreationAndDeletion
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStore::testEdgeData - A...
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStore::testEdgeLabels
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStore::testVertexCreationAndDeletion
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStore::testVertexData
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStore::testVertexLabels
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStoreNoCache::testEdgeCreationAndDeletion
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStoreNoCache::testEdgeData
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStoreNoCache::testEdgeLabels
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStoreNoCache::testVertexCreationAndDeletion
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStoreNoCache::testVertexData
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStoreNoCache::testVertexLabels
+FAILED test_vert/test_stores/test_dbm.py::TestDBMGraphStorePersistence::testPersistence
+FAILED test_vert/test_stores/test_memory.py::TestMemoryGraphStore::testEdgeCreationAndDeletion
+FAILED test_vert/test_stores/test_memory.py::TestMemoryGraphStore::testEdgeData
+FAILED test_vert/test_stores/test_memory.py::TestMemoryGraphStore::testEdgeLabels
+FAILED test_vert/test_stores/test_memory.py::TestMemoryGraphStore::testVertexCreationAndDeletion
+FAILED test_vert/test_stores/test_memory.py::TestMemoryGraphStore::testVertexData
+FAILED test_vert/test_stores/test_memory.py::TestMemoryGraphStore::testVertexLabels
+19 failed, 3 passed in 1.21s
+===RUNNER===pytest
+===DONE===

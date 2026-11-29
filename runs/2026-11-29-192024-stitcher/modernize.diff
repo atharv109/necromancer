@@ -1,0 +1,11 @@
+--- a/stitcher/tests/test_util.py
++++ b/stitcher/tests/test_util.py
+@@ -16,7 +16,7 @@
+         try:
+             sys.stderr = six.StringIO()
+             util.print_error(self._MESSAGE)
+-            self.assertEquals(sys.stderr.getvalue(), self._MESSAGE + '\n')
++            self.assertEqual(sys.stderr.getvalue(), self._MESSAGE + '\n')
+         finally:
+             sys.stderr = sys.__stderr__
+ 

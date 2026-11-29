@@ -1,0 +1,11 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+test/test_quit_from_reaching_position.py::test_mission
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but test/test_quit_from_reaching_position.py::test_mission returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.38s
+===RUNNER===pytest
+===DONE===

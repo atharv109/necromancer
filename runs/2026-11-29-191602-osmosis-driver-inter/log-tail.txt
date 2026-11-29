@@ -1,0 +1,56 @@
+...F....F                                                                [100%]
+=================================== FAILURES ===================================
+____________________________ test_osmosis_instances ____________________________
+    def test_osmosis_instances():
+>       osm = Osmosis('http://www.example.com')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_osmosis_driver.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+osmosis_driver_interface/osmosis.py:30: in __init__
+    self.computing_plugin = start_plugin(COMPUTING, self.parse_url(url), config_file_path)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+osmosis_driver_interface/utils.py:71: in start_plugin
+    plugin_instance = load_plugin(_type, module)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+osmosis_driver_interface/utils.py:86: in load_plugin
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:1023: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1160: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7bf024249a90>
+path = '/usr/local/lib/python3.13/site-packages/osmosis_on_premise_driver/computing_plugin.py'
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/usr/local/lib/python3.13/site-packages/osmosis_on_premise_driver/computing_plugin.py'
+<frozen importlib._bootstrap_external>:1218: FileNotFoundError
+----------------------------- Captured stderr call -----------------------------
+2026-11-29 19:16:09 a02430dcde93 Osmosis[25] INFO Loading `on_premise` driver, url=http://www.example.com.
+------------------------------ Captured log call -------------------------------
+INFO     Osmosis:osmosis.py:52 Loading `on_premise` driver, url=http://www.example.com.
+__________________________ test_retrieve_module_path ___________________________
+    def test_retrieve_module_path():
+        _type = 'data'
+        module = 'azure'
+        config = './tests/osmosis.ini'
+>       assert retrieve_module_path(_type=_type, module=module,
+                                    config=config) == f'{os.getenv("VIRTUAL_ENV")}/lib/python3.{sys.version_info[1]}' \
+                                                      f'/site-packages/osmosis_{module}_driver/{_type}_plugin.py'
+E       AssertionError: assert '/usr/local/l...ata_plugin.py' == 'None/lib/pyt...ata_plugin.py'
+E         
+E         - None/lib/python3.13/site-packages/osmosis_azure_driver/data_plugin.py
+E         ? ^ ^^
+E         + /usr/local/lib/python3.13/site-packages/osmosis_azure_driver/data_plugin.py
+E         ? ^^^^^^ ^^^
+tests/test_utils.py:14: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_osmosis_driver.py::test_osmosis_instances - FileNotFoundErr...
+FAILED tests/test_utils.py::test_retrieve_module_path - AssertionError: asser...
+2 failed, 7 passed, 1 warning in 0.08s
+===RUNNER===pytest
+===DONE===

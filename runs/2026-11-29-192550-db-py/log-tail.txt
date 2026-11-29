@@ -1,0 +1,60 @@
+Refreshing schema. Please wait...done!
+.
+======================================================================
+ERROR: test_add_profile (db.tests.tests.PandaSQLTest.test_add_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/db.py-0.5.3/db/utils.py", line 23, in dump_to_json
+    f.write(base64.encodestring(json_data))
+            ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'base64' has no attribute 'encodestring'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/work/src/db.py-0.5.3/db/tests/tests.py", line 28, in test_add_profile
+    self.db.save_credentials(profile="test_profile")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/db.py-0.5.3/db/db.py", line 329, in save_credentials
+    dump_to_json(f, self.credentials)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/db.py-0.5.3/db/utils.py", line 25, in dump_to_json
+    f.write(base64.encodestring(bytes(json_data, 'utf-8')))
+            ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'base64' has no attribute 'encodestring'
+======================================================================
+ERROR: test_list_profiles (db.tests.tests.PandaSQLTest.test_list_profiles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/db.py-0.5.3/db/utils.py", line 23, in dump_to_json
+    f.write(base64.encodestring(json_data))
+            ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'base64' has no attribute 'encodestring'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/work/src/db.py-0.5.3/db/tests/tests.py", line 39, in test_list_profiles
+    self.db.save_credentials(profile="test_profile")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/db.py-0.5.3/db/db.py", line 329, in save_credentials
+    dump_to_json(f, self.credentials)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/db.py-0.5.3/db/utils.py", line 25, in dump_to_json
+    f.write(base64.encodestring(bytes(json_data, 'utf-8')))
+            ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'base64' has no attribute 'encodestring'
+======================================================================
+ERROR: test_remove_profile (db.tests.tests.PandaSQLTest.test_remove_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/db.py-0.5.3/db/tests/tests.py", line 33, in test_remove_profile
+    profiles = list_profiles()
+  File "/work/src/db.py-0.5.3/db/db.py", line 1087, in list_profiles
+    profile = load_from_json(os.path.join(user, f))
+  File "/work/src/db.py-0.5.3/db/utils.py", line 17, in load_from_json
+    return json.loads(base64.decodestring(raw_data).decode('utf-8'))
+                      ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'base64' has no attribute 'decodestring'
+----------------------------------------------------------------------
+Ran 17 tests in 0.057s
+FAILED (errors=3)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

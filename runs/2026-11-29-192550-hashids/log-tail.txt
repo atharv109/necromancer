@@ -1,0 +1,12 @@
+............................................................             [100%]
+=============================== warnings summary ===============================
+test/test_legacy.py: 38 warnings
+  /work/src/hashids-1.3.1/hashids.py:156: DeprecationWarning: The encrypt method is deprecated and will be removed in v2.*.*
+    warnings.warn(
+test/test_legacy.py: 39 warnings
+  /work/src/hashids-1.3.1/hashids.py:156: DeprecationWarning: The decrypt method is deprecated and will be removed in v2.*.*
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+60 passed, 77 warnings in 0.22s
+===RUNNER===pytest
+===DONE===

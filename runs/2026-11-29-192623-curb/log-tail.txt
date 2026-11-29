@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+      copying psutil/_psbsd.py -> build/lib.linux-x86_64-cpython-313/psutil
+      copying psutil/_psposix.py -> build/lib.linux-x86_64-cpython-313/psutil
+      creating build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_system.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_sunos.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_unicode.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_misc.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_linux.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/__init__.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_bsd.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_windows.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_osx.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_aix.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_process.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_testutils.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/runner.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/__main__.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_posix.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_contracts.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_connections.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      copying psutil/tests/test_memleaks.py -> build/lib.linux-x86_64-cpython-313/psutil/tests
+      running build_ext
+      building 'psutil._psutil_linux' extension
+      gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -DPSUTIL_POSIX=1 -DPSUTIL_SIZEOF_PID_T=4 -DPSUTIL_VERSION=580 -DPSUTIL_LINUX=1 -DPSUTIL_ETHTOOL_MISSING_TYPES=1 -I/usr/local/include/python3.13 -c psutil/_psutil_common.c -o build/temp.linux-x86_64-cpython-313/psutil/_psutil_common.o
+      C compiler or Python headers are not installed on this system. Try to run:
+      sudo apt-get install gcc python3-dev
+      error: [Errno 2] No such file or directory: 'gcc'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for psutil
+Successfully built curb
+Failed to build psutil
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> psutil

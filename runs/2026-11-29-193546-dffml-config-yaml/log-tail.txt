@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_config.py _____________________
+ImportError while importing test module '/work/src/dffml-config-yaml-0.1.0.post0/tests/test_config.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_config.py:1: in <module>
+    from dffml.util.asynctestcase import AsyncTestCase
+/tmp/.local/lib/python3.13/site-packages/dffml/__init__.py:69: in <module>
+    for import_name, module in modules(root, package_name, skip=skip):
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/dffml/__init__.py:30: in modules
+    yield import_name, importlib.import_module(import_name)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/dffml/high_level.py:11: in <module>
+    from .model.model import Model
+/tmp/.local/lib/python3.13/site-packages/dffml/model/__init__.py:18: in <module>
+    from .model import Model, ModelContext, SimpleModel, ModelNotTrained
+/tmp/.local/lib/python3.13/site-packages/dffml/model/model.py:14: in <module>
+    from ..base import (
+/tmp/.local/lib/python3.13/site-packages/dffml/base.py:28: in <module>
+    from .util.entrypoint import Entrypoint
+/tmp/.local/lib/python3.13/site-packages/dffml/util/entrypoint.py:12: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/test_config.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.20s
+===RUNNER===pytest
+===DONE===

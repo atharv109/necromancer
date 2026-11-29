@@ -1,0 +1,9 @@
+ssssssssssssssssssssssssssss...                                          [100%]
+=============================== warnings summary ===============================
+migratron/command/base.py:64
+  /work/src/migratron-2.2.0/migratron/command/base.py:64: SyntaxWarning: invalid escape sequence '\d'
+    FILENAME_VALIDATION_REGEX = re.compile("\d{8}_\d+_(pre|post)_.+")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 28 skipped, 1 warning in 0.35s
+===RUNNER===pytest
+===DONE===

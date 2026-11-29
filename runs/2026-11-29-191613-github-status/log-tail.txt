@@ -1,0 +1,15 @@
+.....F...                                                                [100%]
+=================================== FAILURES ===================================
+____________________ TestBuildIsTriggered.test_is_triggered ____________________
+self = <github_status.tests.test_util.TestBuildIsTriggered object at 0x78d1077bce10>
+p_env = <function p_env.<locals>.patch at 0x78d1074cb420>
+    def test_is_triggered(self, p_env):
+>       p_env(dict((k, '1') for k in self.ghprb_env_vars))
+                                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'TestBuildIsTriggered' object has no attribute 'ghprb_env_vars'
+github_status/tests/test_util.py:13: AttributeError
+=========================== short test summary info ============================
+FAILED github_status/tests/test_util.py::TestBuildIsTriggered::test_is_triggered
+1 failed, 8 passed in 0.05s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+  File "/usr/local/lib/python3.13/argparse.py", line 2579, in _get_value
+    result = type_func(arg_string)
+ValueError: could not convert string to float: '.'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/argparse.py", line 1965, in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/argparse.py", line 2216, in _parse_known_args
+    start_index = consume_optional(start_index)
+  File "/usr/local/lib/python3.13/argparse.py", line 2140, in consume_optional
+    take_action(action, args, option_string)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/argparse.py", line 2026, in take_action
+    argument_values = self._get_values(action, argument_strings)
+  File "/usr/local/lib/python3.13/argparse.py", line 2546, in _get_values
+    value = self._get_value(action, arg_string)
+  File "/usr/local/lib/python3.13/argparse.py", line 2591, in _get_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument -s/--speed: invalid float value: '.'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/karel_robot-1.1.0/karel_robot/run/__init__.py", line 23, in <module>
+    from .main import *
+  File "/work/src/karel_robot-1.1.0/karel_robot/run/main.py", line 131, in <module>
+    from .interactive import *
+  File "/work/src/karel_robot-1.1.0/karel_robot/run/interactive.py", line 4, in <module>
+    from .functions import *
+  File "/work/src/karel_robot-1.1.0/karel_robot/run/functions.py", line 6, in <module>
+    argv = get_cli_arguments()
+  File "/work/src/karel_robot-1.1.0/karel_robot/run/startup.py", line 42, in get_cli_arguments
+    return parser.parse_args()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/argparse.py", line 1926, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/argparse.py", line 1936, in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/argparse.py", line 1967, in _parse_known_args2
+    self.error(str(err))
+    ~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/argparse.py", line 2686, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/argparse.py", line 2673, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,34 @@
+===INSTALLFAIL===
+Processing ./src/parsechain-0.0.3
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting funcy<2.0,>=1.10.2 (from parsechain==0.0.3)
+  Downloading funcy-1.18-py2.py3-none-any.whl.metadata (6.0 kB)
+Collecting multidict (from parsechain==0.0.3)
+  Downloading multidict-7.2.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting lxml (from parsechain==0.0.3)
+  Downloading lxml-6.2.1-cp313-cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting cssselect (from parsechain==0.0.3)
+  Downloading cssselect-1.6.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting dateparser (from parsechain==0.0.3)
+  Downloading dateparser-1.5.1-py3-none-any.whl.metadata (58 kB)
+Collecting demjson (from parsechain==0.0.3)
+  Downloading demjson-2.2.4.tar.gz (131 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [1 lines of output]
+      error in demjson setup command: use_2to3 is invalid.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'demjson' when getting requirements to build wheel

@@ -1,0 +1,50 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ TestFinder.test_score _____________________________
+self = <rtchange.tests.test_finder.TestFinder object at 0x7a43e2b874d0>
+finder = <rtchange.finder.Finder object at 0x7a4434875160>
+    def test_score(self, finder):
+        # After long 1, suddenly input 2.
+        # So, the change score of the last 1 must be lower than
+        # the score of the last 2.
+        ones_length = 1000
+        ones = [1 for _ in range(ones_length)]
+>       ones_last_score = list(finder.score(ones))[-1]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+rtchange/tests/test_finder.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rtchange/finder.py:59: in score
+    yield self.score_one(x)
+          ^^^^^^^^^^^^^^^^^
+rtchange/finder.py:37: in score_one
+    self._first_score_queue.append(self.first_code_length.length(x))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <rtchange.coding.SDNML object at 0x7a43e2ab02f0>, x = 1
+    def length(self, x):
+        """Calculate SDNML code-length.
+        Parameters
+        ----------
+        x : float
+            Sample.
+        Returns
+        -------
+        code_length : float
+            Code length of the sample.
+        """
+        self._xs.pop(0)
+        self._xs.append(x)
+        xs = np.atleast_2d(self._xs).T
+        self._update_stats(xs)
+        code_length = 0
+        if self._time > 1:
+            code_length = (math.log(math.pi)/2) \
+>                         - math.log(zero2small(1-self._stats['d']))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: only 0-dimensional arrays can be converted to Python scalars
+rtchange/coding.py:73: TypeError
+=========================== short test summary info ============================
+FAILED rtchange/tests/test_finder.py::TestFinder::test_score - TypeError: onl...
+1 failed in 0.33s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting r2c/lib/schemas/test_logic.py ________________
+ImportError while importing test module '/work/src/r2c-lib-0.0.18/r2c/lib/schemas/test_logic.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+r2c/__init__.py:1: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR r2c/lib/schemas/test_logic.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.07s
+===RUNNER===pytest
+===DONE===

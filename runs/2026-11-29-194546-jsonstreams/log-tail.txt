@@ -1,0 +1,10 @@
+........................................................................ [ 54%]
+...........................................................              [100%]
+=============================== warnings summary ===============================
+tests/test_stream.py::TestStream::test_fd_default_close
+  /work/src/jsonstreams-0.6.0/jsonstreams/__init__.py:588: DeprecationWarning: The current default behavior is True, but in jsonstreams 1.0 the default behavior of close_fd will change to False
+    warnings.warn("The current default behavior is True, but in "
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+131 passed, 1 warning in 0.92s
+===RUNNER===pytest
+===DONE===

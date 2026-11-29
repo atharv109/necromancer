@@ -1,0 +1,34 @@
+==================================== ERRORS ====================================
+__________ ERROR collecting tests/unit/test_github_status_posting.py ___________
+tests/unit/test_github_status_posting.py:18: in <module>
+    from tests.data_factory import (
+tests/data_factory.py:9: in <module>
+    APP_CONFIG = load_config_file(os.path.join(TEST_RESOURCES_DIR, 'app_config_test.yml'))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+py_dev_hammer/utils/general.py:25: in load_config_file
+    config = yaml.load(config_str)
+             ^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: load() missing 1 required positional argument: 'Loader'
+------------------------------- Captured stderr --------------------------------
+Loading config file.
+Failed to open config file: None/app_config.yml
+Loading config file.
+Failed to open config file: None/user_config.yml
+Loading config file.
+=============================== warnings summary ===============================
+py_dev_hammer/github_status_posting.py:188
+  /work/src/pydevhammer-0.1.1/py_dev_hammer/github_status_posting.py:188: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    'failure' if results.get('errors') is not 0 or
+py_dev_hammer/github_status_posting.py:189
+  /work/src/pydevhammer-0.1.1/py_dev_hammer/github_status_posting.py:189: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    results.get('failures') is not 0 else 'success'
+py_dev_hammer/github_status_posting.py:195
+  /work/src/pydevhammer-0.1.1/py_dev_hammer/github_status_posting.py:195: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if total_problems is not 0:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/unit/test_github_status_posting.py - TypeError: load() missing 1 ...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+3 warnings, 1 error in 0.40s
+===RUNNER===pytest
+===DONE===

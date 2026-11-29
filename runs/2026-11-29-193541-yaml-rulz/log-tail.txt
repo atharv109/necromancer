@@ -1,0 +1,60 @@
+yaml_rulz/yaml_handler.py:13: in __init__
+    parsed_yml = self._import_yml(yml_content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <yaml_rulz.yaml_handler.SchemaHandler object at 0x720077337610>
+yml_content = '\n---\nroot:\n  key_a: "~ exactly this"\n  key_b: "@ num | > 15"\n  key_c: "> root:key_b"\n'
+    def _import_yml(self, yml_content):
+        try:
+>           return yaml.load(yml_content)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+yaml_rulz/yaml_handler.py:40: TypeError
+_________________ TestYAMLHandler.test_handler_with_valid_yaml _________________
+self = <test_yaml_handler.TestYAMLHandler testMethod=test_handler_with_valid_yaml>
+list_handler_mock = <MagicMock name='ListHandler' id='125346329445776'>
+    @patch("yaml_rulz.yaml_handler.ListHandler")
+    def test_handler_with_valid_yaml(self, list_handler_mock):
+        list_handler_mock.return_value.list_types = VALID_YAML_LIST_TYPES
+        all_data = VALID_YAML_SCALARS.copy()
+        all_data.update(VALID_YAML_LIST_TYPES)
+>       handler = YAMLHandlerBase(VALID_YAML)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_yaml_handler.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+yaml_rulz/yaml_handler.py:13: in __init__
+    parsed_yml = self._import_yml(yml_content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <yaml_rulz.yaml_handler.YAMLHandlerBase object at 0x7200770b56a0>
+yml_content = '\n---\nroot:\n  scalars:\n    key_a: value_a\n    key_b: value_b\n  list:\n    - item1\n    - item2\n  nested_list:\n...2\n      inner_list:\n        - key3: value3\n          key4: value4\n        - key3: value3\n          key4: value4\n'
+    def _import_yml(self, yml_content):
+        try:
+>           return yaml.load(yml_content)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+yaml_rulz/yaml_handler.py:40: TypeError
+__________ TestYAMLHandler.test_syntax_error_in_yaml_throws_exception __________
+self = <test_yaml_handler.TestYAMLHandler testMethod=test_syntax_error_in_yaml_throws_exception>
+    def test_syntax_error_in_yaml_throws_exception(self):
+>       self.assertRaises(YAMLHandlerError, YAMLHandlerBase, INVALID_YAML)
+test/test_yaml_handler.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+yaml_rulz/yaml_handler.py:13: in __init__
+    parsed_yml = self._import_yml(yml_content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def _import_yml(self, yml_content):
+        try:
+>           return yaml.load(yml_content)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+yaml_rulz/yaml_handler.py:40: TypeError
+=========================== short test summary info ============================
+FAILED test/test_validator.py::TestValidator::test_validator_with_issues - Ty...
+FAILED test/test_validator.py::TestValidator::test_validator_without_issues
+FAILED test/test_yaml_handler.py::TestYAMLHandler::test_handler_with_valid_yaml
+FAILED test/test_yaml_handler.py::TestYAMLHandler::test_syntax_error_in_yaml_throws_exception
+4 failed, 22 passed in 0.20s
+===RUNNER===pytest
+===DONE===

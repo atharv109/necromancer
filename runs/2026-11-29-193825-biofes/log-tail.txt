@@ -1,0 +1,60 @@
+        k : int, optional
+            Diagonal above which to zero elements.  `k = 0` (the default) is the
+            main diagonal, `k < 0` is below it and `k > 0` is above.
+        Returns
+        -------
+        tril : ndarray, shape (..., M, N)
+            Lower triangle of `m`, of same shape and data-type as `m`.
+        See Also
+        --------
+        triu : same thing, only for the upper triangle
+        Examples
+        --------
+        >>> import numpy as np
+        >>> np.tril([[1,2,3],[4,5,6],[7,8,9],[10,11,12]], -1)
+        array([[ 0,  0,  0],
+               [ 4,  0,  0],
+               [ 7,  8,  0],
+               [10, 11, 12]])
+        >>> np.tril(np.arange(3*4*5).reshape(3, 4, 5))
+        array([[[ 0,  0,  0,  0,  0],
+                [ 5,  6,  0,  0,  0],
+                [10, 11, 12,  0,  0],
+                [15, 16, 17, 18,  0]],
+               [[20,  0,  0,  0,  0],
+                [25, 26,  0,  0,  0],
+                [30, 31, 32,  0,  0],
+                [35, 36, 37, 38,  0]],
+               [[40,  0,  0,  0,  0],
+                [45, 46,  0,  0,  0],
+                [50, 51, 52,  0,  0],
+                [55, 56, 57, 58,  0]]])
+        """
+        m = asanyarray(m)
+>       mask = tri(*m.shape[-2:], k=k, dtype=bool)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: tri() missing 1 required positional argument: 'N'
+/tmp/.local/lib/python3.13/site-packages/numpy/lib/_twodim_base_impl.py:532: TypeError
+=============================== warnings summary ===============================
+test/test_biplot.py::test_functions::test_Factor2Binary
+test/test_biplot.py::test_biplot::test_Canonical
+  /work/src/biofes-1.0.1/biofes/biplot.py:58: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment.
+  Such chained assignment never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+  Try using '.loc[row_indexer, col_indexer] = value' instead, to perform the assignment in a single step.
+  See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#chained-assignment
+    Z[col].iloc[i] = 1
+test/test_biplot.py::test_biplot::test_CA
+  /work/src/biofes-1.0.1/biofes/biplot.py:325: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    dr = numpy.matrix(data.sum(axis=1))
+test/test_biplot.py::test_biplot::test_CA
+  /work/src/biofes-1.0.1/biofes/biplot.py:326: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    dc = numpy.matrix(data.sum(axis=0))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_biplot.py::test_functions::test_Factor2Binary - AssertionErr...
+FAILED test/test_biplot.py::test_biplot::test_CA - TypeError: np.matrix is no...
+FAILED test/test_biplot.py::test_biplot::test_Canonical - numpy.linalg.LinAlg...
+FAILED test/test_feature.py::test_feature::test_selection - TypeError: tri() ...
+4 failed, 3 passed, 4 warnings in 3.05s
+===RUNNER===pytest
+===DONE===

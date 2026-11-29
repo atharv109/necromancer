@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/UFL-2017.1.0/test/conftest.py'.
+test/conftest.py:5: in <module>
+    import ufl
+ufl/__init__.py:245: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

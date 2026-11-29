@@ -1,0 +1,21 @@
+............................F......                                      [100%]
+=================================== FAILURES ===================================
+_____________________ test_01_iptables_converter_option_h ______________________
+capsys = <_pytest.capture.CaptureFixture object at 0x735df01ead50>
+    def test_01_iptables_converter_option_h(capsys):
+        """ check ip6tablesmy_options returns help text
+        """
+        sys.argv = ['ip6tables-converter', '-h', ]
+        with pytest.raises(SystemExit) as execinfo:
+            options = my_options()
+            print((':' + str(options) + ':'))
+        out, err = capsys.readouterr()
+>       assert ': SystemExit' in str(execinfo)
+E       AssertionError: assert ': SystemExit' in '<ExceptionInfo SystemExit(0) tblen=8>'
+E        +  where '<ExceptionInfo SystemExit(0) tblen=8>' = str(<ExceptionInfo SystemExit(0) tblen=8>)
+tests/test_iptables_options.py:16: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_iptables_options.py::test_01_iptables_converter_option_h - ...
+1 failed, 34 passed in 0.12s
+===RUNNER===pytest
+===DONE===

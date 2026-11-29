@@ -1,0 +1,9 @@
+..s....                                                                  [100%]
+=============================== warnings summary ===============================
+stitcher/__init__.py:3
+  /work/src/stitcher-1.0.0/stitcher/__init__.py:3: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import get_distribution, DistributionNotFound
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 1 skipped, 1 warning in 0.08s
+===RUNNER===pytest
+===DONE===

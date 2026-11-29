@@ -1,0 +1,60 @@
+pinq/queryable.py:12: in <module>
+    from .compat import *
+pinq/compat.py:6: in <module>
+    from collections import defaultdict, Iterable
+E   ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_api.py
+ERROR tests/test_ordered_queryable_then_by.py
+ERROR tests/test_ordered_queryable_then_by_descending.py
+ERROR tests/test_predicate_true.py
+ERROR tests/test_queryable_aggregate.py
+ERROR tests/test_queryable_all.py
+ERROR tests/test_queryable_any.py
+ERROR tests/test_queryable_average.py
+ERROR tests/test_queryable_cast.py
+ERROR tests/test_queryable_concat.py
+ERROR tests/test_queryable_contains.py
+ERROR tests/test_queryable_count.py
+ERROR tests/test_queryable_default_if_empty.py
+ERROR tests/test_queryable_difference.py
+ERROR tests/test_queryable_distinct.py
+ERROR tests/test_queryable_element_at.py
+ERROR tests/test_queryable_element_at_or_default.py
+ERROR tests/test_queryable_except_values.py
+ERROR tests/test_queryable_first.py
+ERROR tests/test_queryable_first_or_default.py
+ERROR tests/test_queryable_group_by.py
+ERROR tests/test_queryable_group_join.py
+ERROR tests/test_queryable_intersect.py
+ERROR tests/test_queryable_join.py
+ERROR tests/test_queryable_last.py
+ERROR tests/test_queryable_last_or_default.py
+ERROR tests/test_queryable_long_count.py
+ERROR tests/test_queryable_max.py
+ERROR tests/test_queryable_min.py
+ERROR tests/test_queryable_of_type.py
+ERROR tests/test_queryable_order_by.py
+ERROR tests/test_queryable_order_by_descending.py
+ERROR tests/test_queryable_reverse.py
+ERROR tests/test_queryable_select.py
+ERROR tests/test_queryable_select_many.py
+ERROR tests/test_queryable_sequence_equal.py
+ERROR tests/test_queryable_single.py
+ERROR tests/test_queryable_single_or_default.py
+ERROR tests/test_queryable_skip.py
+ERROR tests/test_queryable_skip_while.py
+ERROR tests/test_queryable_sum.py
+ERROR tests/test_queryable_take.py
+ERROR tests/test_queryable_take_while.py
+ERROR tests/test_queryable_to_dict.py
+ERROR tests/test_queryable_to_dictionary.py
+ERROR tests/test_queryable_to_list.py
+ERROR tests/test_queryable_union.py
+ERROR tests/test_queryable_where.py
+ERROR tests/test_queryable_zip.py
+ERROR tests/test_transform_identity.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 50 errors during collection !!!!!!!!!!!!!!!!!!!
+50 errors in 0.66s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,29 @@
+==================================== ERRORS ====================================
+___________ ERROR collecting tests/test_sqlalchemy_csv_normalise.py ____________
+tests/test_sqlalchemy_csv_normalise.py:22: in <module>
+    Base = declarative_base(engine)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+<sqlalchemy generated warned() wrapper for sqlalchemy.ext.declarative.declarative_base>:2: in declarative_base
+    return target(fn, *arg, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:386: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/ext/declarative/__init__.py:27: in declarative_base
+    return _declarative_base(*arg, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: declarative_base() takes 0 positional arguments but 1 was given
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_sqlalchemy_csv_normalise.py:22
+  /work/src/sqlalchemy-csv-normalise-0.1.2/tests/test_sqlalchemy_csv_normalise.py:22: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base(engine)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_sqlalchemy_csv_normalise.py - TypeError: declarative_base() ...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 1 error in 0.37s
+===RUNNER===pytest
+===DONE===

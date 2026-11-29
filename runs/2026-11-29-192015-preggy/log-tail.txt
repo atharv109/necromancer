@@ -1,0 +1,39 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_comparison.py ___________________
+'yield' keyword is allowed in fixtures, but not in tests (test_greater_than)
+___________________ ERROR collecting tests/test_emptiness.py ___________________
+'yield' keyword is allowed in fixtures, but not in tests (test_emptiness_assertion_works)
+___________________ ERROR collecting tests/test_equality.py ____________________
+'yield' keyword is allowed in fixtures, but not in tests (test_equal)
+___________________ ERROR collecting tests/test_inclusion.py ___________________
+'yield' keyword is allowed in fixtures, but not in tests (test_includes)
+____________________ ERROR collecting tests/test_length.py _____________________
+'yield' keyword is allowed in fixtures, but not in tests (test_length)
+_____________________ ERROR collecting tests/test_like.py ______________________
+'yield' keyword is allowed in fixtures, but not in tests (test_likeness)
+_________________ ERROR collecting tests/types/test_boolean.py _________________
+'yield' keyword is allowed in fixtures, but not in tests (test_to_be_true)
+_________________ ERROR collecting tests/types/test_classes.py _________________
+'yield' keyword is allowed in fixtures, but not in tests (test_to_be_instance_of)
+__________________ ERROR collecting tests/types/test_file.py ___________________
+'yield' keyword is allowed in fixtures, but not in tests (test_to_be_a_file)
+________________ ERROR collecting tests/types/test_function.py _________________
+'yield' keyword is allowed in fixtures, but not in tests (test_to_be_a_function)
+_________________ ERROR collecting tests/types/test_numeric.py _________________
+'yield' keyword is allowed in fixtures, but not in tests (test_to_be_numeric)
+=========================== short test summary info ============================
+ERROR tests/test_comparison.py - Failed: 'yield' keyword is allowed in fixtur...
+ERROR tests/test_emptiness.py - Failed: 'yield' keyword is allowed in fixture...
+ERROR tests/test_equality.py - Failed: 'yield' keyword is allowed in fixtures...
+ERROR tests/test_inclusion.py - Failed: 'yield' keyword is allowed in fixture...
+ERROR tests/test_length.py - Failed: 'yield' keyword is allowed in fixtures, ...
+ERROR tests/test_like.py - Failed: 'yield' keyword is allowed in fixtures, bu...
+ERROR tests/types/test_boolean.py - Failed: 'yield' keyword is allowed in fix...
+ERROR tests/types/test_classes.py - Failed: 'yield' keyword is allowed in fix...
+ERROR tests/types/test_file.py - Failed: 'yield' keyword is allowed in fixtur...
+ERROR tests/types/test_function.py - Failed: 'yield' keyword is allowed in fi...
+ERROR tests/types/test_numeric.py - Failed: 'yield' keyword is allowed in fix...
+!!!!!!!!!!!!!!!!!!! Interrupted: 11 errors during collection !!!!!!!!!!!!!!!!!!!
+11 errors in 0.12s
+===RUNNER===pytest
+===DONE===

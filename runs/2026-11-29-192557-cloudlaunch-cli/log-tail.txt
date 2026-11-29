@@ -1,0 +1,60 @@
+    from coreapi.codecs.download import DownloadCodec
+/tmp/.local/lib/python3.13/site-packages/coreapi/codecs/download.py:4: in <module>
+    from coreapi.utils import DownloadedFile, guess_extension
+/tmp/.local/lib/python3.13/site-packages/coreapi/utils.py:5: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_________________ ERROR collecting tests/api/test_resources.py _________________
+ImportError while importing test module '/work/src/cloudlaunch_cli-0.2.1/tests/api/test_resources.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/api/test_resources.py:7: in <module>
+    from cloudlaunch_cli.api import client, endpoints, resources
+cloudlaunch_cli/api/client.py:6: in <module>
+    from . import endpoints
+cloudlaunch_cli/api/endpoints.py:8: in <module>
+    import coreapi
+/tmp/.local/lib/python3.13/site-packages/coreapi/__init__.py:2: in <module>
+    from coreapi import codecs, exceptions, transports, utils
+/tmp/.local/lib/python3.13/site-packages/coreapi/codecs/__init__.py:5: in <module>
+    from coreapi.codecs.download import DownloadCodec
+/tmp/.local/lib/python3.13/site-packages/coreapi/codecs/download.py:4: in <module>
+    from coreapi.utils import DownloadedFile, guess_extension
+/tmp/.local/lib/python3.13/site-packages/coreapi/utils.py:5: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+________________ ERROR collecting tests/test_cloudlaunch_cli.py ________________
+ImportError while importing test module '/work/src/cloudlaunch_cli-0.2.1/tests/test_cloudlaunch_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cloudlaunch_cli.py:10: in <module>
+    import cloudlaunch_cli.main
+cloudlaunch_cli/main.py:6: in <module>
+    from .api.client import APIClient
+cloudlaunch_cli/api/client.py:6: in <module>
+    from . import endpoints
+cloudlaunch_cli/api/endpoints.py:8: in <module>
+    import coreapi
+/tmp/.local/lib/python3.13/site-packages/coreapi/__init__.py:2: in <module>
+    from coreapi import codecs, exceptions, transports, utils
+/tmp/.local/lib/python3.13/site-packages/coreapi/codecs/__init__.py:5: in <module>
+    from coreapi.codecs.download import DownloadCodec
+/tmp/.local/lib/python3.13/site-packages/coreapi/codecs/download.py:4: in <module>
+    from coreapi.utils import DownloadedFile, guess_extension
+/tmp/.local/lib/python3.13/site-packages/coreapi/utils.py:5: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/api/test_endpoints.py
+ERROR tests/api/test_resources.py
+ERROR tests/test_cloudlaunch_cli.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.45s
+===RUNNER===pytest
+===DONE===

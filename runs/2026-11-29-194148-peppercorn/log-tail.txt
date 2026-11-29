@@ -1,0 +1,18 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+...E.....
+======================================================================
+ERROR: test_fieldstorage (peppercorn.tests.TestParse.test_fieldstorage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/peppercorn-0.6/peppercorn/tests.py", line 78, in test_fieldstorage
+    fs = self._makeMultipartFieldStorage(self._getFields())
+  File "/work/src/peppercorn-0.6/peppercorn/tests.py", line 24, in _makeMultipartFieldStorage
+    from cgi import FieldStorage
+ModuleNotFoundError: No module named 'cgi'
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

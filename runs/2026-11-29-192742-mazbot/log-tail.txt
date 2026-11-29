@@ -1,0 +1,60 @@
+  File "/work/src/mazbot-0.1.7/mazbot/runner.py", line 34, in run
+    command_lines = file_reader.get_all_command_lines()
+  File "/work/src/mazbot-0.1.7/mazbot/utils/file_reader.py", line 26, in get_all_command_lines
+    with open(self._file_path) as f:
+         ~~~~^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'input_files/input_file_2.txt'
+_______________________________ test_with_file_3 _______________________________
+runner_object = <mazbot.runner.Runner object at 0x735098455d30>
+    def test_with_file_3(runner_object):
+        file_path = 'input_files/input_file_3.txt'
+        returned = runner_object.run(file_path)
+        expected = {"position": (3, 3), "facing": Facing.NORTH}
+>       assert returned == expected
+E       AssertionError: assert None == {'position': (3, 3), 'facing': <Facing.NORTH: 1>}
+tests/test_runner_integration.py:65: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[Errno 2] No such file or directory: 'input_files/input_file_3.txt'
+------------------------------ Captured log call -------------------------------
+ERROR    root:runner.py:41 
+Traceback (most recent call last):
+  File "/work/src/mazbot-0.1.7/mazbot/runner.py", line 34, in run
+    command_lines = file_reader.get_all_command_lines()
+  File "/work/src/mazbot-0.1.7/mazbot/utils/file_reader.py", line 26, in get_all_command_lines
+    with open(self._file_path) as f:
+         ~~~~^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'input_files/input_file_3.txt'
+_______________________________ test_with_file_4 _______________________________
+runner_object = <mazbot.runner.Runner object at 0x735098455fd0>
+    def test_with_file_4(runner_object):
+        file_path = 'input_files/input_file_4.txt'
+        returned = runner_object.run(file_path)
+        expected = {"position": (2, 3), "facing": Facing.WEST}
+>       assert returned == expected
+E       AssertionError: assert None == {'position': (2, 3), 'facing': <Facing.WEST: 4>}
+tests/test_runner_integration.py:73: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[Errno 2] No such file or directory: 'input_files/input_file_4.txt'
+------------------------------ Captured log call -------------------------------
+ERROR    root:runner.py:41 
+Traceback (most recent call last):
+  File "/work/src/mazbot-0.1.7/mazbot/runner.py", line 34, in run
+    command_lines = file_reader.get_all_command_lines()
+  File "/work/src/mazbot-0.1.7/mazbot/utils/file_reader.py", line 26, in get_all_command_lines
+    with open(self._file_path) as f:
+         ~~~~^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'input_files/input_file_4.txt'
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_file_reader.py::test_read_input_file_1 - FileNotFoundError:...
+FAILED tests/test_runner_integration.py::test_with_file_1 - AssertionError: a...
+FAILED tests/test_runner_integration.py::test_with_file_2 - AssertionError: a...
+FAILED tests/test_runner_integration.py::test_with_file_3 - AssertionError: a...
+FAILED tests/test_runner_integration.py::test_with_file_4 - AssertionError: a...
+5 failed, 25 passed, 1 warning in 0.24s
+===RUNNER===pytest
+===DONE===

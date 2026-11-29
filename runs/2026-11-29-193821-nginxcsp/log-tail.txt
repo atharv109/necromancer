@@ -1,0 +1,56 @@
+FF...............................                                        [100%]
+=================================== FAILURES ===================================
+_______________ TestGenerator.test_generate_headers_multi_files ________________
+self = <nginxcsp.app.test_generator.TestGenerator object at 0x7615a6acf110>
+    def test_generate_headers_multi_files(self):
+        dirpath = os.getcwd()
+        path = os.path.join(dirpath, "test_files")
+        header_generator = HeaderGenerator()
+>       headers = header_generator.generate_headers(path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nginxcsp/app/test_generator.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nginxcsp/app/generator.py:8: in generate_headers
+    content = self.generate_header_content(path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <nginxcsp.app.generator.HeaderGenerator object at 0x7615a6a5d160>
+path = '/work/src/nginxcsp-0.1.0/test_files'
+    def generate_header_content(self, path):
+        files = self.__get_files_from_path(path)
+        ref_parser = RefParser()
+        for file in files:
+>           data = open(file).read()
+                   ^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nginxcsp-0.1.0/test_files'
+nginxcsp/app/generator.py:32: FileNotFoundError
+_________________ TestGenerator.test_generate_headers_one_file _________________
+self = <nginxcsp.app.test_generator.TestGenerator object at 0x7615a6aa9e50>
+    def test_generate_headers_one_file(self):
+        dirpath = os.getcwd()
+        path = os.path.join(dirpath, "test_files/index.html")
+        header_generator = HeaderGenerator()
+>       headers = header_generator.generate_headers(path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nginxcsp/app/test_generator.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nginxcsp/app/generator.py:8: in generate_headers
+    content = self.generate_header_content(path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <nginxcsp.app.generator.HeaderGenerator object at 0x7615a6aa9a90>
+path = '/work/src/nginxcsp-0.1.0/test_files/index.html'
+    def generate_header_content(self, path):
+        files = self.__get_files_from_path(path)
+        ref_parser = RefParser()
+        for file in files:
+>           data = open(file).read()
+                   ^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nginxcsp-0.1.0/test_files/index.html'
+nginxcsp/app/generator.py:32: FileNotFoundError
+=========================== short test summary info ============================
+FAILED nginxcsp/app/test_generator.py::TestGenerator::test_generate_headers_multi_files
+FAILED nginxcsp/app/test_generator.py::TestGenerator::test_generate_headers_one_file
+2 failed, 31 passed in 0.08s
+===RUNNER===pytest
+===DONE===

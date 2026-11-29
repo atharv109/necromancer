@@ -1,0 +1,60 @@
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_abbrev.py:48: in init_app
+    app = AbbrevApp()
+          ^^^^^^^^^^^
+tests/test_abbrev.py:12: in __init__
+    super().__init__(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <tests.test_abbrev.AbbrevApp object at 0x7ed048492990>, args = ()
+kwargs = {}
+    def __init__(self, *args, **kwargs):
+        "Initialize this plugin."
+        # code placed here runs before cmd2 initializes
+        super().__init__(*args, **kwargs)
+        # code placed here runs after cmd2 initializes
+        # this is where you register any hook functions
+        self.abbrev = False
+>       self.add_settable(cmd2.Settable('abbrev', bool, 'Accept command abbreviations'))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Settable.__init__() missing 1 required positional argument: 'settable_object'
+cmd2_abbrev/abbrev.py:17: TypeError
+____________________________ test_not_unique_abbrev ____________________________
+capsys = <_pytest.capture.CaptureFixture object at 0x7ed0488e4d60>
+    def test_not_unique_abbrev(capsys):
+>       app = init_app()
+              ^^^^^^^^^^
+tests/test_abbrev.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_abbrev.py:48: in init_app
+    app = AbbrevApp()
+          ^^^^^^^^^^^
+tests/test_abbrev.py:12: in __init__
+    super().__init__(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <tests.test_abbrev.AbbrevApp object at 0x7ed048f97110>, args = ()
+kwargs = {}
+    def __init__(self, *args, **kwargs):
+        "Initialize this plugin."
+        # code placed here runs before cmd2 initializes
+        super().__init__(*args, **kwargs)
+        # code placed here runs after cmd2 initializes
+        # this is where you register any hook functions
+        self.abbrev = False
+>       self.add_settable(cmd2.Settable('abbrev', bool, 'Accept command abbreviations'))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Settable.__init__() missing 1 required positional argument: 'settable_object'
+cmd2_abbrev/abbrev.py:17: TypeError
+=============================== warnings summary ===============================
+cmd2_abbrev/__init__.py:12
+  /work/src/cmd2-abbrev-1.1.0/cmd2_abbrev/__init__.py:12: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import get_distribution, DistributionNotFound
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_abbrev.py::test_normal_command_abbrev_true - TypeError: Set...
+FAILED tests/test_abbrev.py::test_normal_command_abbrev_false - TypeError: Se...
+FAILED tests/test_abbrev.py::test_short_command_abbrev_true - TypeError: Sett...
+FAILED tests/test_abbrev.py::test_short_command_abbrev_false - TypeError: Set...
+FAILED tests/test_abbrev.py::test_not_unique_abbrev - TypeError: Settable.__i...
+5 failed, 1 warning in 0.16s
+===RUNNER===pytest
+===DONE===

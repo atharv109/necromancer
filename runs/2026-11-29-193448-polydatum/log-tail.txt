@@ -1,0 +1,12 @@
+..................                                                       [100%]
+=============================== warnings summary ===============================
+src/tests/test_middleware.py::test_middleware_that_does_not_yield
+src/tests/test_middleware.py::test_middleware_that_has_setup_error
+src/tests/test_resources.py::test_resource_that_does_not_yield
+src/tests/test_resources.py::test_resource_that_has_setup_error
+  /tmp/.local/lib/python3.13/site-packages/polydatum/context.py:257: DeprecationWarning: the (type, exc, tb) signature of throw() is deprecated, use the single-arg signature instead.
+    obj.throw(type, value, traceback)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 4 warnings in 0.08s
+===RUNNER===pytest
+===DONE===

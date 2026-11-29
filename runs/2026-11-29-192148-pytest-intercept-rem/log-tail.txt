@@ -1,0 +1,60 @@
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 195, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 167, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>     ~~~~~~~~~~~~~~^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/cacheprovider.py", line 455, in pytest_collection_modifyitems
+INTERNALERROR>     res = yield
+INTERNALERROR>           ^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 167, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>     ~~~~~~~~~~~~~~^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/cacheprovider.py", line 382, in pytest_collection_modifyitems
+INTERNALERROR>     res = yield
+INTERNALERROR>           ^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 147, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>   File "/work/src/pytest-intercept-remote-1.25/pytest_intercept_remote/plugin.py", line 65, in pytest_collection_modifyitems
+INTERNALERROR>     report_module = config.hook.pytest_pycollect_makemodule(
+INTERNALERROR>         path=py.path.local(remote_status.__file__),
+INTERNALERROR>         parent=session)
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_caller.py", line 197, in __call__
+INTERNALERROR>     return self._hookexec(
+INTERNALERROR>            ~~~~~~~~~~~~~~^
+INTERNALERROR>         self.name, self._hookimpls.copy(), call_kwargs, firstresult
+INTERNALERROR>         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>     )
+INTERNALERROR>     ^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 183, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 598, in traced_hookexec
+INTERNALERROR>     return outcome.get_result()
+INTERNALERROR>            ~~~~~~~~~~~~~~~~~~^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_result.py", line 103, in get_result
+INTERNALERROR>     raise exc.with_traceback(tb)
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_result.py", line 62, in from_call
+INTERNALERROR>     result = func()
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 595, in <lambda>
+INTERNALERROR>     lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+INTERNALERROR>             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 195, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 117, in _multicall
+INTERNALERROR>     raise HookCallError(
+INTERNALERROR>         f"hook call must provide argument {e.args[0]!r}"
+INTERNALERROR>     ) from e
+INTERNALERROR> pluggy._result.HookCallError: hook call must provide argument 'module_path'
+no tests ran in 0.00s
+=============================== warnings summary ===============================
+tests/test_plugin_intercept_remote.py::test_remote_status
+tests/test_plugin_intercept_remote.py::test_fixtures
+  /work/src/pytest-intercept-remote-1.25/pytest_intercept_remote/plugin.py:65: UserWarning: Argument(s) 'module_path' which are declared in the hookspec cannot be found in this hook call
+    report_module = config.hook.pytest_pycollect_makemodule(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_plugin_intercept_remote.py::test_remote_status - AssertionE...
+FAILED tests/test_plugin_intercept_remote.py::test_fixtures - AssertionError:...
+2 failed, 5 passed, 2 warnings in 0.44s
+===RUNNER===pytest
+===DONE===

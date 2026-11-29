@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/entry_points_test.py __________________
+ImportError while importing test module '/work/src/klass-registry-2.2.2/test/entry_points_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/entry_points_test.py:9: in <module>
+    from pkg_resources import iter_entry_points, working_set
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR test/entry_points_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s
+===RUNNER===pytest
+===DONE===

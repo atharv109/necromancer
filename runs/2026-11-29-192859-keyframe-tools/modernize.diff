@@ -1,0 +1,11 @@
+--- a/tests/test_follower.py
++++ b/tests/test_follower.py
+@@ -36,7 +36,7 @@
+             is_remove_unchanging_keyframe_indicies=True,
+         )
+         for i in range(_repetitions * len(_positions)):
+-            self.assertEquals(
++            self.assertEqual(
+                 i,
+                 num_calls
+             )

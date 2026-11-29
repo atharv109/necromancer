@@ -1,0 +1,52 @@
+==================================== ERRORS ====================================
+____________ ERROR collecting climate/lib/tests/test_converters.py _____________
+ImportError while importing test module '/work/src/py-CliMate-0.1.1/climate/lib/tests/test_converters.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+climate/__init__.py:1: in <module>
+    from climate.lib.inquirers import prompt
+climate/lib/inquirers.py:6: in <module>
+    import PyInquirer
+/tmp/.local/lib/python3.13/site-packages/PyInquirer/__init__.py:6: in <module>
+    from prompt_toolkit.token import Token
+/tmp/.local/lib/python3.13/site-packages/prompt_toolkit/__init__.py:16: in <module>
+    from .interface import CommandLineInterface
+/tmp/.local/lib/python3.13/site-packages/prompt_toolkit/interface.py:19: in <module>
+    from .application import Application, AbortAction
+/tmp/.local/lib/python3.13/site-packages/prompt_toolkit/application.py:8: in <module>
+    from .key_binding.bindings.basic import load_basic_bindings
+/tmp/.local/lib/python3.13/site-packages/prompt_toolkit/key_binding/bindings/basic.py:9: in <module>
+    from prompt_toolkit.renderer import HeightIsUnknownError
+/tmp/.local/lib/python3.13/site-packages/prompt_toolkit/renderer.py:11: in <module>
+    from prompt_toolkit.styles import Style
+/tmp/.local/lib/python3.13/site-packages/prompt_toolkit/styles/__init__.py:8: in <module>
+    from .from_dict import *
+/tmp/.local/lib/python3.13/site-packages/prompt_toolkit/styles/from_dict.py:9: in <module>
+    from collections import Mapping
+E   ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=============================== warnings summary ===============================
+climate/lib/utilities.py:166
+  /work/src/py-CliMate-0.1.1/climate/lib/utilities.py:166: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if cli_dir is not "":
+climate/lib/mapper.py:164
+  /work/src/py-CliMate-0.1.1/climate/lib/mapper.py:164: SyntaxWarning: invalid escape sequence '\{'
+    pulled_commands = [x for x in re.findall('\{.*?\}', mapping_string)]
+climate/lib/inquirers.py:10
+  /work/src/py-CliMate-0.1.1/climate/lib/inquirers.py:10: SyntaxWarning: invalid escape sequence '\d'
+    ok = regex.match("^\d+$", document.text)
+climate/lib/inquirers.py:338
+  /work/src/py-CliMate-0.1.1/climate/lib/inquirers.py:338: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    "lambda_filter": lambda x: True if x is "True" else False
+climate/lib/inquirers.py:345
+  /work/src/py-CliMate-0.1.1/climate/lib/inquirers.py:345: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    INQUIRER_TABLE[key]["name"] for key in INQUIRER_TABLE if key is not "choices"]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR climate/lib/tests/test_converters.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+5 warnings, 1 error in 0.24s
+===RUNNER===pytest
+===DONE===

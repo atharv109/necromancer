@@ -1,0 +1,21 @@
+.........................................                                [100%]
+=============================== warnings summary ===============================
+test/test_func_cricri.py:121
+  /work/src/cricri_twidi_fork-1.3.post1/test/test_func_cricri.py:121: DeprecationWarning: @previous decorator should take one or more arguments instead of list. Please use @previous('B1') instead of @previous(['B1'])
+    @previous(['B1'])
+test/test_func_cricri.py:125
+  /work/src/cricri_twidi_fork-1.3.post1/test/test_func_cricri.py:125: DeprecationWarning: @previous decorator should take one or more arguments instead of list. Please use @previous('B2') instead of @previous(['B2'])
+    @previous(['B2'])
+test/test_func_cricri.py:169
+  /work/src/cricri_twidi_fork-1.3.post1/test/test_func_cricri.py:169: DeprecationWarning: @previous decorator should take one or more arguments instead of list. Please use @previous('A') instead of @previous(['A'])
+    @previous(['A'])
+test/test_func_cricri.py:173
+  /work/src/cricri_twidi_fork-1.3.post1/test/test_func_cricri.py:173: DeprecationWarning: @previous decorator should take one or more arguments instead of list. Please use @previous('B') instead of @previous(['B'])
+    @previous(['B'])
+test/test_func_cricri.py:406
+  /work/src/cricri_twidi_fork-1.3.post1/test/test_func_cricri.py:406: DeprecationWarning: @previous decorator should take one or more arguments instead of list. Please use @previous('A') instead of @previous(['A'])
+    @previous(['A'])
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 5 warnings in 0.22s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,18 @@
+F.......................                                                 [100%]
+=================================== FAILURES ===================================
+________________________________ test_make_text ________________________________
+    def test_make_text():
+        license = licenses.get_by_id('MIT')
+        assert 'Copyright (c) <year> <copyright holders>' in license.make_text()
+        assert 'beginOptional' not in license.make_text()
+        assert license.make_text().strip().startswith('MIT License')
+>       assert 'MIT License 2018 Gram' in license.make_text(copyright='2018 Gram')
+E       AssertionError: assert 'MIT License 2018 Gram' in 'MIT License\n\n 2018 Gram\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this soft...R OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE .\n'
+E        +  where 'MIT License\n\n 2018 Gram\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this soft...R OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE .\n' = make_text(copyright='2018 Gram')
+E        +    where make_text = License(id='MIT', classifier='License :: OSI Approved :: MIT License', name='MIT License', approved=True, deprecated=False, links=['https://opensource.org/licenses/MIT'], url='http://spdx.org/licenses/MIT.json').make_text
+tests/test_license.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_license.py::test_make_text - AssertionError: assert 'MIT Li...
+1 failed, 23 passed in 0.23s
+===RUNNER===pytest
+===DONE===

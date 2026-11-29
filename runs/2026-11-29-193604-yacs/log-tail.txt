@@ -1,0 +1,45 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+..Deprecated config key (ignoring): MODEL.DILATION
+.Deprecated config key (ignoring): FINAL_MSG
+Deprecated config key (ignoring): MODEL.DILATION
+....E...EE.......
+======================================================================
+ERROR: test_load_from_python_file (yacs.tests.TestCfg.test_load_from_python_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/yacs-0.1.8/yacs/tests.py", line 259, in test_load_from_python_file
+    cfg.merge_from_file("example/config_override.py")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/yacs-0.1.8/yacs/config.py", line 211, in merge_from_file
+    with open(cfg_filename, "r") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'example/config_override.py'
+======================================================================
+ERROR: test_new_allowed (yacs.tests.TestCfg.test_new_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/yacs-0.1.8/yacs/tests.py", line 298, in test_new_allowed
+    cfg.merge_from_file("example/config_new_allowed.yaml")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/yacs-0.1.8/yacs/config.py", line 211, in merge_from_file
+    with open(cfg_filename, "r") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'example/config_new_allowed.yaml'
+======================================================================
+ERROR: test_new_allowed_bad (yacs.tests.TestCfg.test_new_allowed_bad)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/yacs-0.1.8/yacs/tests.py", line 306, in test_new_allowed_bad
+    cfg.merge_from_file("example/config_new_allowed_bad.yaml")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/yacs-0.1.8/yacs/config.py", line 211, in merge_from_file
+    with open(cfg_filename, "r") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'example/config_new_allowed_bad.yaml'
+----------------------------------------------------------------------
+Ran 20 tests in 0.028s
+FAILED (errors=3)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

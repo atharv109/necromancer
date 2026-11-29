@@ -1,0 +1,60 @@
+                                    for e in expected])
+                raise AssertionError(
+                    f'{problem}\n'
+                    f'Expected: {_CallList(calls)}\n'
+                    f'  Actual: {safe_repr(self.mock_calls)}'
+                ) from cause
+            return
+        all_calls = list(all_calls)
+        not_found = []
+        for kall in expected:
+            try:
+                all_calls.remove(kall)
+            except ValueError:
+                not_found.append(kall)
+        if not_found:
+>           raise AssertionError(
+                '%r does not contain all of %r in its call list, '
+                'found %r instead' % (self._mock_name or 'mock',
+                                      tuple(not_found), all_calls)
+            ) from cause
+E           AssertionError: 'valueChanged' does not contain all of (call(<NetworkTable path=/test3/>, 'suba', <NetworkTable path=/test3/suba/>, True), call(<NetworkTable path=/test3/suba/>, 'subb', <NetworkTable path=/test3/suba/subb/>, True), call(<NetworkTable path=/test3/suba/subb/>, 'MyKey1', False, True)) in its call list, found [] instead
+/usr/local/lib/python3.13/unittest/mock.py:1032: AssertionError
+----------------------------- Captured stderr call -----------------------------
+19:39:05:165 DEBUG   : nt      : entry-notifier thread no longer active
+19:39:05:165 DEBUG   : nt.th   : Started thread entry-notifier-123
+19:39:05:166 DEBUG   : nt.th   : Thread entry-notifier-122 exited
+------------------------------ Captured log call -------------------------------
+DEBUG    nt:callback_manager.py:102 entry-notifier thread no longer active
+DEBUG    nt.th:safe_thread.py:46 Started thread entry-notifier-123
+DEBUG    nt.th:safe_thread.py:52 Thread entry-notifier-122 exited
+--------------------------- Captured stderr teardown ---------------------------
+19:39:05:202 DEBUG   : nt      : entry-notifier thread no longer active
+19:39:05:202 DEBUG   : nt.th   : Thread entry-notifier-123 exited
+---------------------------- Captured log teardown -----------------------------
+DEBUG    nt:callback_manager.py:102 entry-notifier thread no longer active
+DEBUG    nt.th:safe_thread.py:52 Thread entry-notifier-123 exited
+=============================== warnings summary ===============================
+tests/test_api.py::test_reconnect[768-False-512]
+tests/test_synchronization.py::test_sync_srestart_client_writes[512-True-768]
+tests/test_synchronization.py::test_sync_srestart_server_writes[512-True-768]
+  /usr/local/lib/python3.13/site-packages/_pytest/unraisableexception.py:63: PytestUnraisableExceptionWarning: Exception ignored in: <_io.BufferedWriter name=-1>
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/socket.py", line 741, in write
+      return self._sock.send(b)
+             ~~~~~~~~~~~~~~~^^^
+  BrokenPipeError: [Errno 32] Broken pipe
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_network_table_listener.py::test_key_listener_immediate_notify[True]
+FAILED tests/test_network_table_listener.py::test_key_listener_immediate_notify[False]
+FAILED tests/test_network_table_listener.py::test_key_listener_not_immediate_notify[True]
+FAILED tests/test_network_table_listener.py::test_key_listener_not_immediate_notify[False]
+FAILED tests/test_network_table_listener.py::test_subsubtable_listener[True]
+FAILED tests/test_network_table_listener.py::test_subsubtable_listener[False]
+6 failed, 496 passed, 3 warnings in 161.25s (0:02:41)
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,46 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+____________ TestLambdaALBRouter.test_valid_post_request_with_data _____________
+self = <test_router.TestLambdaALBRouter testMethod=test_valid_post_request_with_data>
+    def test_valid_post_request_with_data(self):
+        event = {
+            "requestContext": {
+                "elb": {
+                    "targetGroupArn": "arn:"
+                }
+            },
+            "httpMethod": "POST",
+            "path": "/update/user",
+            "queryStringParameters": {},
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, deflate",
+                "accept-language": "en-us",
+                "connection": "keep-alive",
+                "content-length": "226",
+                "content-type": "application/json",
+                "host": "dummyhost.dummy.com",
+                "user-agent": "Rested/2009 CFNetwork/902.1 Darwin/17.7.0 (x86_64)",
+                "x-amzn-trace-id": "Root=1-xxxxx-xxxxxxxxxxxxxx",
+                "x-forwarded-for": "1.1.1.1",
+                "x-forwarded-port": "443",
+                "x-forwarded-proto": "https"
+            },
+            "body": "{\n  \"first_name\": \"Bob\",\n  \"last_name\": \"Smith\"\n}",
+            "isBase64Encoded": False
+        }
+        result = lambda_handler(event)
+        self.assertEqual(200, result['statusCode'])
+>       self.assertEqual("Updated user!", result['body']['message'])
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: string indices must be integers, not 'str'
+test/test_router.py:134: TypeError
+------------------------------ Captured log call -------------------------------
+INFO     root:router.py:114 Processing event: {'requestContext': {'elb': {'targetGroupArn': 'arn:'}}, 'httpMethod': 'POST', 'path': '/update/user', 'queryStringParameters': {}, 'headers': {'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'accept-language': 'en-us', 'connection': 'keep-alive', 'content-length': '226', 'content-type': 'application/json', 'host': 'dummyhost.dummy.com', 'user-agent': 'Rested/2009 CFNetwork/902.1 Darwin/17.7.0 (x86_64)', 'x-amzn-trace-id': 'Root=1-xxxxx-xxxxxxxxxxxxxx', 'x-forwarded-for': '1.1.1.1', 'x-forwarded-port': '443', 'x-forwarded-proto': 'https'}, 'body': '{\n  "first_name": "Bob",\n  "last_name": "Smith"\n}', 'isBase64Encoded': False}
+INFO     root:router.py:82 Looking for route matching call: /update/user(POST)
+INFO     root:utils.py:33 Generating a standard ALB response with body: {'message': 'Updated user!', 'context': {'method': 'POST', 'path': '/update/user', 'query_string': {}, 'headers': {'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'accept-language': 'en-us', 'connection': 'keep-alive', 'content-length': '226', 'content-type': 'application/json', 'host': 'dummyhost.dummy.com', 'user-agent': 'Rested/2009 CFNetwork/902.1 Darwin/17.7.0 (x86_64)', 'x-amzn-trace-id': 'Root=1-xxxxx-xxxxxxxxxxxxxx', 'x-forwarded-for': '1.1.1.1', 'x-forwarded-port': '443', 'x-forwarded-proto': 'https'}, 'data': {'first_name': 'Bob', 'last_name': 'Smith'}}} and code: 200
+=========================== short test summary info ============================
+FAILED test/test_router.py::TestLambdaALBRouter::test_valid_post_request_with_data
+1 failed, 4 passed in 0.05s
+===RUNNER===pytest
+===DONE===

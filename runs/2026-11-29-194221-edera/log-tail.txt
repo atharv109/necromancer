@@ -1,0 +1,45 @@
+no tests ran in 0.02s
+===RUNNER===pytest
+/work/src/edera-0.12.1/edera/monitoring/ui.py:93: SyntaxWarning: invalid escape sequence '\g'
+  link = "<a href='\g<0>'>\g<0></a>"
+EE
+======================================================================
+ERROR: edera.daemon (unittest.loader._FailedTest.edera.daemon)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: edera.daemon
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/edera-0.12.1/edera/daemon/__init__.py", line 6, in <module>
+    from .daemon import Daemon
+  File "/work/src/edera-0.12.1/edera/daemon/daemon.py", line 22, in <module>
+    from edera.monitoring import MonitoringAgent
+  File "/work/src/edera-0.12.1/edera/monitoring/__init__.py", line 7, in <module>
+    from .ui import MonitoringUI
+  File "/work/src/edera-0.12.1/edera/monitoring/ui.py", line 3, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+======================================================================
+ERROR: edera.monitoring (unittest.loader._FailedTest.edera.monitoring)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: edera.monitoring
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/edera-0.12.1/edera/monitoring/__init__.py", line 7, in <module>
+    from .ui import MonitoringUI
+  File "/work/src/edera-0.12.1/edera/monitoring/ui.py", line 3, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

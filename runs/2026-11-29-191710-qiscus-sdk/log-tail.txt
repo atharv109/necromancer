@@ -1,0 +1,27 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_qiscus_sdk.py ___________________
+ImportError while importing test module '/work/src/qiscus_sdk-0.1.1/tests/test_qiscus_sdk.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_qiscus_sdk.py:17: in <module>
+    from qiscus_sdk import qiscus_sdk
+qiscus_sdk/qiscus_sdk.py:4: in <module>
+    from requests import post
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:48: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:8: in <module>
+    from .connectionpool import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import (
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+=========================== short test summary info ============================
+ERROR tests/test_qiscus_sdk.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,11 @@
+........................................................................ [ 42%]
+........................................................................ [ 85%]
+........................                                                 [100%]
+=============================== warnings summary ===============================
+werkzeug_rfc7xx/__init__.py:122
+  /work/src/werkzeug-rfc7xx-1.1.0/werkzeug_rfc7xx/__init__.py:122: SyntaxWarning: invalid escape sequence '\('
+    RE_SKIP_CHARS = re.compile("[/!?,:,;#\(\)_-]")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+168 passed, 1 warning in 0.16s
+===RUNNER===pytest
+===DONE===

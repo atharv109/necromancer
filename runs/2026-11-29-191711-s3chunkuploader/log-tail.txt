@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_prefixed_keys.py _________________
+ImportError while importing test module '/work/src/s3chunkuploader-0.15/tests/test_prefixed_keys.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_prefixed_keys.py:5: in <module>
+    from django.test import override_settings
+/tmp/.local/lib/python3.13/site-packages/django/__init__.py:1: in <module>
+    from django.utils.version import get_version
+/tmp/.local/lib/python3.13/site-packages/django/utils/version.py:6: in <module>
+    from distutils.version import LooseVersion
+E   ModuleNotFoundError: No module named 'distutils'
+=========================== short test summary info ============================
+ERROR tests/test_prefixed_keys.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,24 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: tf_fourier_features (unittest.loader._FailedTest.tf_fourier_features)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tf_fourier_features
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/tf_fourier_features-0.0.2.1/tf_fourier_features/__init__.py", line 1, in <module>
+    from tf_fourier_features.fourier_features import FourierFeatureProjection
+  File "/work/src/tf_fourier_features-0.0.2.1/tf_fourier_features/fourier_features.py", line 1, in <module>
+    import tensorflow as tf
+ModuleNotFoundError: No module named 'tensorflow'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

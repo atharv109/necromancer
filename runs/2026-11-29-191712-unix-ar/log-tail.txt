@@ -1,0 +1,24 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/unix_ar-0.2.1/tests.py:130: ResourceWarning: unclosed file <_io.BufferedWriter name=b'w.txt'>
+  archive.extract(info)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/unix_ar-0.2.1/tests.py:136: ResourceWarning: unclosed file <_io.BufferedWriter name=b'sub/h.txt'>
+  archive.extract('h.txt', b'sub')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/unix_ar-0.2.1/tests.py:142: ResourceWarning: unclosed file <_io.BufferedWriter name=b'sub/other.txt'>
+  archive.extract(info)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/unix_ar-0.2.1/unix_ar.py:335: ResourceWarning: unclosed file <_io.BufferedWriter name=b'all/h.txt'>
+  self._extract(member, os.path.join(utf8(path), member.name))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/unix_ar-0.2.1/unix_ar.py:335: ResourceWarning: unclosed file <_io.BufferedWriter name=b'all/w.txt'>
+  self._extract(member, os.path.join(utf8(path), member.name))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.011s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

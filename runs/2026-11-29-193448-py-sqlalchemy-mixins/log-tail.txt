@@ -1,0 +1,43 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_crud.py ______________________
+ImportError while importing test module '/work/src/py-sqlalchemy-mixins-0.0.1/tests/test_crud.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_crud.py:7: in <module>
+    from mixins.crud import CRUDMixin
+mixins/crud.py:1: in <module>
+    from sqlalchemy.ext.declarative.api import declarative_base
+E   ModuleNotFoundError: No module named 'sqlalchemy.ext.declarative.api'
+___________________ ERROR collecting tests/test_oderable.py ____________________
+ImportError while importing test module '/work/src/py-sqlalchemy-mixins-0.0.1/tests/test_oderable.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_oderable.py:3: in <module>
+    from sqlalchemy.ext.declarative.api import declarative_base
+E   ModuleNotFoundError: No module named 'sqlalchemy.ext.declarative.api'
+____________________ ERROR collecting tests/test_real_db.py ____________________
+ImportError while importing test module '/work/src/py-sqlalchemy-mixins-0.0.1/tests/test_real_db.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_real_db.py:1: in <module>
+    from mixins.crud import CRUDMixin
+mixins/crud.py:1: in <module>
+    from sqlalchemy.ext.declarative.api import declarative_base
+E   ModuleNotFoundError: No module named 'sqlalchemy.ext.declarative.api'
+=========================== short test summary info ============================
+ERROR tests/test_crud.py
+ERROR tests/test_oderable.py
+ERROR tests/test_real_db.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.36s
+===RUNNER===pytest
+===DONE===

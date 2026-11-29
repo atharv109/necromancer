@@ -1,0 +1,60 @@
+ImportError while importing test module '/work/src/certbot-zerossl-1.7.0.dev0/tests/storage_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/storage_test.py:14: in <module>
+    import six
+E   ModuleNotFoundError: No module named 'six'
+_____________________ ERROR collecting tests/util_test.py ______________________
+ImportError while importing test module '/work/src/certbot-zerossl-1.7.0.dev0/tests/util_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/util_test.py:11: in <module>
+    import six
+E   ModuleNotFoundError: No module named 'six'
+=========================== short test summary info ============================
+ERROR tests/account_test.py
+ERROR tests/auth_handler_test.py
+ERROR tests/cert_manager_test.py
+ERROR tests/cli_test.py
+ERROR tests/client_test.py
+ERROR tests/compat/filesystem_test.py
+ERROR tests/configuration_test.py
+ERROR tests/crypto_util_test.py
+ERROR tests/display/completer_test.py
+ERROR tests/display/ops_test.py
+ERROR tests/display/util_test.py
+ERROR tests/eff_test.py
+ERROR tests/errors_test.py
+ERROR tests/helpful_test.py
+ERROR tests/hook_test.py
+ERROR tests/lock_test.py
+ERROR tests/log_test.py
+ERROR tests/main_test.py
+ERROR tests/ocsp_test.py
+ERROR tests/plugins/common_test.py
+ERROR tests/plugins/disco_test.py
+ERROR tests/plugins/dns_common_lexicon_test.py
+ERROR tests/plugins/dns_common_test.py
+ERROR tests/plugins/enhancements_test.py
+ERROR tests/plugins/manual_test.py
+ERROR tests/plugins/null_test.py
+ERROR tests/plugins/selection_test.py
+ERROR tests/plugins/standalone_test.py
+ERROR tests/plugins/storage_test.py
+ERROR tests/plugins/webroot_test.py
+ERROR tests/renewal_test.py
+ERROR tests/renewupdater_test.py
+ERROR tests/reporter_test.py
+ERROR tests/reverter_test.py
+ERROR tests/storage_test.py
+ERROR tests/util_test.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 36 errors during collection !!!!!!!!!!!!!!!!!!!
+36 errors in 1.05s
+===RUNNER===pytest
+===DONE===

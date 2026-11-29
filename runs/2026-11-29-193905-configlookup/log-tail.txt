@@ -1,0 +1,60 @@
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths|in] (/work/src/configlookup-0.1.7/test/resources, configlookup, ['', '_all', '_local', '_all', '_test2']) (utils.py:168)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths] files_to_find: ['configlookup.json', 'configlookup_all.json', 'configlookup_local.json', 'configlookup_all.json', 'configlookup_test2.json'] (utils.py:174)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths|out] => ['/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_test2.json'] (utils.py:185)
+2026-11-29 19:39:08 [    INFO] [__init__|in] (fs_refs: ['/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_test2.json'], data: ..., filter_keys: ['common', 'dev']) (reader.py:59)
+2026-11-29 19:39:08 [    INFO] [__init__|out] (reader.py:63)
+2026-11-29 19:39:08 [    INFO] [__load|out] => {'server': {'url': 'http://www.site.com', 'resources': {'mem': 9192, 'color': 'yellow', 'mem_min': 1024, 'timeout': 6}}, 'SERVER__URL': 'http://www.site.com', 'SERVER__RESOURCES__MEM': 9192, 'SERVER__RESOURCES__COLOR': 'yellow', 'SERVER__RESOURCES__MEM_MIN': 1024, 'rack': {'blade_lowspec': {'n': 3, 'mem_min': 1024}}, 'RACK__BLADE_LOWSPEC__N': 3, 'RACK__BLADE_LOWSPEC__MEM_MIN': 1024, 'name': 'myname', 'NAME': 'myname', 'name_prefix': 'dr', 'NAME_PREFIX': 'dr', 'id': 12345, 'ID': 12345, 'tags': ['server', 'api'], 'big_pswd': 'stilldummy', 'BIG_PSWD': 'stilldummy', 'dev': {'var1': 'aix'}, 'DEV__VAR1': 'aix', 'other': {'var1': 'GOLD', 'var4': 'WOODEN', 'var5': 'C', 'var6': 'WATER', 'var8': 'BIG', 'var3': 'BRONZE', 'var7': '1000'}, 'OTHER__VAR1': 'GOLD', 'OTHER__VAR4': 'WOODEN', 'OTHER__VAR5': 'C', 'OTHER__VAR6': 'WATER', 'OTHER__VAR8': 'BIG', 'SERVER__RESOURCES__TIMEOUT': 6, 'local': {'var1': 'zzs'}, 'LOCAL__VAR1': 'zzs', 'OTHER__VAR3': 'BRONZE', 'OTHER__VAR7': '1000'} (main.py:113)
+PASSED                                                                   [ 66%]
+test/test_config_json.py::test_filter_key_overridden_multiple_files_variables_overrider_env 
+-------------------------------- live log call ---------------------------------
+2026-11-29 19:39:08 [    INFO] [__load|in] (files_path=/work/src/configlookup-0.1.7/test/resources, files_prefix=None, files_additional_suffixes=['_all', '_test2'], files=None, environment=None) (main.py:72)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|in] (CONFIGLOOKUP_ENV, dev) (utils.py:190)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|out] => dev (utils.py:204)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|in] (CONFIGLOOKUP_FILE_PREFIX, configlookup) (utils.py:190)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|out] => configlookup (utils.py:204)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths|in] (/work/src/configlookup-0.1.7/test/resources, configlookup, ['', '_all', '_local', '_all', '_test2']) (utils.py:168)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths] files_to_find: ['configlookup.json', 'configlookup_all.json', 'configlookup_local.json', 'configlookup_all.json', 'configlookup_test2.json'] (utils.py:174)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths|out] => ['/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_test2.json'] (utils.py:185)
+2026-11-29 19:39:08 [    INFO] [__init__|in] (fs_refs: ['/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_test2.json'], data: ..., filter_keys: ['common', 'dev']) (reader.py:59)
+2026-11-29 19:39:08 [    INFO] [__init__|out] (reader.py:63)
+2026-11-29 19:39:08 [    INFO] [__load|out] => {'server': {'url': 'http://www.site.com', 'resources': {'mem': 9192, 'color': 'yellow', 'mem_min': 1024, 'timeout': 6}}, 'SERVER__URL': 'http://www.site.com', 'SERVER__RESOURCES__MEM': 9192, 'SERVER__RESOURCES__COLOR': 'yellow', 'SERVER__RESOURCES__MEM_MIN': 1024, 'rack': {'blade_lowspec': {'n': 3, 'mem_min': 1024}}, 'RACK__BLADE_LOWSPEC__N': 3, 'RACK__BLADE_LOWSPEC__MEM_MIN': 1024, 'name': 'myname', 'NAME': 'myname', 'name_prefix': 'dr', 'NAME_PREFIX': 'dr', 'id': 12345, 'ID': 12345, 'tags': ['server', 'api'], 'big_pswd': 'stilldummy', 'BIG_PSWD': 'stilldummy', 'dev': {'var1': 'aix'}, 'DEV__VAR1': 'aix', 'other': {'var1': 'GOLD', 'var4': 'WOODEN', 'var5': 'C', 'var6': 'WATER', 'var8': 'BIG', 'var3': 'BRONZE', 'var7': '1000'}, 'OTHER__VAR1': 'GOLD', 'OTHER__VAR4': 'WOODEN', 'OTHER__VAR5': 'C', 'OTHER__VAR6': 'WATER', 'OTHER__VAR8': 'BIG', 'SERVER__RESOURCES__TIMEOUT': 6, 'local': {'var1': 'zzs'}, 'LOCAL__VAR1': 'zzs', 'OTHER__VAR3': 'BRONZE', 'OTHER__VAR7': '1000'} (main.py:113)
+PASSED                                                                   [ 70%]
+test/test_config_json.py::test_filter_key_multiple_sources 
+-------------------------------- live log call ---------------------------------
+2026-11-29 19:39:08 [    INFO] [__load|in] (files_path=/work/src/configlookup-0.1.7/test/resources, files_prefix=None, files_additional_suffixes=['_all', '_test2'], files=None, environment=None) (main.py:72)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|in] (CONFIGLOOKUP_ENV, dev) (utils.py:190)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|out] => dev (utils.py:204)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|in] (CONFIGLOOKUP_FILE_PREFIX, configlookup) (utils.py:190)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|out] => configlookup (utils.py:204)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths|in] (/work/src/configlookup-0.1.7/test/resources, configlookup, ['', '_all', '_local', '_all', '_test2']) (utils.py:168)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths] files_to_find: ['configlookup.json', 'configlookup_all.json', 'configlookup_local.json', 'configlookup_all.json', 'configlookup_test2.json'] (utils.py:174)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths|out] => ['/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_test2.json'] (utils.py:185)
+2026-11-29 19:39:08 [    INFO] [__init__|in] (fs_refs: ['/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_all.json', '/work/src/configlookup-0.1.7/test/resources/configlookup_test2.json'], data: ..., filter_keys: ['common', 'dev']) (reader.py:59)
+2026-11-29 19:39:08 [    INFO] [__init__|out] (reader.py:63)
+2026-11-29 19:39:08 [    INFO] [__load|out] => {'server': {'url': 'http://www.site.com', 'resources': {'mem': 9192, 'color': 'yellow', 'mem_min': 1024, 'timeout': 6}}, 'SERVER__URL': 'http://www.site.com', 'SERVER__RESOURCES__MEM': 9192, 'SERVER__RESOURCES__COLOR': 'yellow', 'SERVER__RESOURCES__MEM_MIN': 1024, 'rack': {'blade_lowspec': {'n': 3, 'mem_min': 1024}}, 'RACK__BLADE_LOWSPEC__N': 3, 'RACK__BLADE_LOWSPEC__MEM_MIN': 1024, 'name': 'myname', 'NAME': 'myname', 'name_prefix': 'dr', 'NAME_PREFIX': 'dr', 'id': 12345, 'ID': 12345, 'tags': ['server', 'api'], 'big_pswd': 'stilldummy', 'BIG_PSWD': 'stilldummy', 'dev': {'var1': 'aix'}, 'DEV__VAR1': 'aix', 'other': {'var1': 'GOLD', 'var4': 'WOODEN', 'var5': 'C', 'var6': 'WATER', 'var8': 'BIG', 'var3': 'BRONZE', 'var7': '1000'}, 'OTHER__VAR1': 'GOLD', 'OTHER__VAR4': 'WOODEN', 'OTHER__VAR5': 'C', 'OTHER__VAR6': 'WATER', 'OTHER__VAR8': 'BIG', 'SERVER__RESOURCES__TIMEOUT': 6, 'local': {'var1': 'zzs'}, 'LOCAL__VAR1': 'zzs', 'OTHER__VAR3': 'BRONZE', 'OTHER__VAR7': '1000'} (main.py:113)
+PASSED                                                                   [ 74%]
+test/test_config_json.py::test_dummy_to_reset_configuration_singleton 
+-------------------------------- live log call ---------------------------------
+2026-11-29 19:39:08 [    INFO] [__load|in] (files_path=None, files_prefix=None, files_additional_suffixes=None, files=None, environment=None) (main.py:72)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|in] (CONFIGLOOKUP_ENV, dev) (utils.py:190)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|out] => dev (utils.py:204)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|in] (CONFIGLOOKUP_DIR, /work/src/configlookup-0.1.7/src/configlookup) (utils.py:190)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|out] => /work/src/configlookup-0.1.7/test/resources (utils.py:204)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|in] (CONFIGLOOKUP_FILE_PREFIX, configlookup) (utils.py:190)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.resolve_env_variable|out] => configlookup (utils.py:204)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths|in] (/work/src/configlookup-0.1.7/test/resources, configlookup, ['', '_all', '_local']) (utils.py:168)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths] files_to_find: ['configlookup.json', 'configlookup_all.json', 'configlookup_local.json'] (utils.py:174)
+2026-11-29 19:39:08 [    INFO] [ConfigurationUtils.get_config_file_paths|out] => ['/work/src/configlookup-0.1.7/test/resources/configlookup_all.json'] (utils.py:185)
+2026-11-29 19:39:08 [    INFO] [__init__|in] (fs_refs: ['/work/src/configlookup-0.1.7/test/resources/configlookup_all.json'], data: ..., filter_keys: ['common', 'dev']) (reader.py:59)
+2026-11-29 19:39:08 [    INFO] [__init__|out] (reader.py:63)
+2026-11-29 19:39:08 [    INFO] [__load|out] => {'server': {'url': 'http://www.site.com', 'resources': {'mem': 2048, 'color': 'yellow', 'mem_min': 1024}}, 'SERVER__URL': 'http://www.site.com', 'SERVER__RESOURCES__MEM': 2048, 'SERVER__RESOURCES__COLOR': 'yellow', 'SERVER__RESOURCES__MEM_MIN': 1024, 'rack': {'blade_lowspec': {'n': 3, 'mem_min': 1024}}, 'RACK__BLADE_LOWSPEC__N': 3, 'RACK__BLADE_LOWSPEC__MEM_MIN': 1024, 'name': 'myname', 'NAME': 'myname', 'name_prefix': 'mr', 'NAME_PREFIX': 'mr', 'id': 12345, 'ID': 12345, 'tags': ['server', 'api'], 'big_pswd': 'dummy', 'BIG_PSWD': 'dummy', 'dev': {'var1': 'aix'}, 'DEV__VAR1': 'aix', 'other': {'var1': 'GOLD', 'var4': 'WOODEN', 'var5': 'A', 'var6': 'AIR', 'var8': 'BLUE'}, 'OTHER__VAR1': 'GOLD', 'OTHER__VAR4': 'WOODEN', 'OTHER__VAR5': 'A', 'OTHER__VAR6': 'AIR', 'OTHER__VAR8': 'BLUE'} (main.py:113)
+PASSED                                                                   [ 77%]
+test/test_merge_dict.py::test_merge PASSED                               [ 81%]
+test/test_merge_dict.py::test_find_property PASSED                       [ 85%]
+test/test_merge_dict.py::test_variable_to_property PASSED                [ 88%]
+test/test_merge_dict.py::test_property_to_variable PASSED                [ 92%]
+test/test_merge_dict.py::test_prop_and_var_from_key PASSED               [ 96%]
+test/test_merge_dict.py::test_find_config PASSED                         [100%]
+============================== 27 passed in 0.08s ==============================
+===RUNNER===pytest
+===DONE===

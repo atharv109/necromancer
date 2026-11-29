@@ -1,0 +1,9 @@
+.................                                                        [100%]
+=============================== warnings summary ===============================
+norsourceparser/core/models.py:359
+  /work/src/norsourceparser-1.0.0rc2/norsourceparser/core/models.py:359: SyntaxWarning: invalid escape sequence '\('
+    pos_tree_pattern = '\("([\w-]+)" \("(\w+)"\)\)'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+17 passed, 1 warning in 0.13s
+===RUNNER===pytest
+===DONE===

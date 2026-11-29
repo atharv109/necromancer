@@ -1,0 +1,60 @@
+    captcha = captcha.make_captcha(string='ABCDEFG')
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 367, in make_captcha
+    captcha = self._make_captcha(string, font_size)
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 374, in _make_captcha
+    char_images = self._make_char_images(string, font, rotate=0)
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 163, in _make_char_images
+    return list(images)
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 157, in <lambda>
+    images = map(lambda c: self._make_char(c,
+                           ~~~~~~~~~~~~~~~^^^
+                                           font,
+                                           ^^^^^
+    ...<2 lines>...
+                                           resize=resize,
+                                           ^^^^^^^^^^^^^^
+                                           size=size), string)
+                                           ^^^^^^^^^^
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 86, in _make_char
+    w, h, wo, ho = self._get_char_size(font, char)
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 180, in _get_char_size
+    size = font.getsize(char)
+           ^^^^^^^^^^^^
+AttributeError: 'FreeTypeFont' object has no attribute 'getsize'
+======================================================================
+ERROR: test_make_simple_chinese_captcha (captcha.tests.GeneratorTestCase.test_make_simple_chinese_captcha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/easy-captcha-1.3.3/captcha/tests.py", line 59, in test_make_simple_chinese_captcha
+    captcha = captcha.make_captcha(string='我爱中国')
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 367, in make_captcha
+    captcha = self._make_captcha(string, font_size)
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 374, in _make_captcha
+    char_images = self._make_char_images(string, font, rotate=0)
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 163, in _make_char_images
+    return list(images)
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 157, in <lambda>
+    images = map(lambda c: self._make_char(c,
+                           ~~~~~~~~~~~~~~~^^^
+                                           font,
+                                           ^^^^^
+    ...<2 lines>...
+                                           resize=resize,
+                                           ^^^^^^^^^^^^^^
+                                           size=size), string)
+                                           ^^^^^^^^^^
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 86, in _make_char
+    w, h, wo, ho = self._get_char_size(font, char)
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/work/src/easy-captcha-1.3.3/captcha/generator.py", line 180, in _get_char_size
+    size = font.getsize(char)
+           ^^^^^^^^^^^^
+AttributeError: 'FreeTypeFont' object has no attribute 'getsize'
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+FAILED (errors=3)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

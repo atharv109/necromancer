@@ -1,0 +1,51 @@
+F..........................E.....................EE.                     [100%]
+==================================== ERRORS ====================================
+____________________ ERROR at setup of test_result_failure _____________________
+file /work/src/hippocrates-0.4.0/tests/questionnaires/test_base.py, line 70
+  def test_result_failure(questionnaire_set):
+E       fixture 'questionnaire_set' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/hippocrates-0.4.0/tests/questionnaires/test_base.py:70
+___________________ ERROR at setup of test_create_questions ____________________
+file /work/src/hippocrates-0.4.0/tests/questionnaires/test_models.py, line 9
+  def test_create_questions(questionnaire_set_json):
+E       fixture 'questionnaire_set_json' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/hippocrates-0.4.0/tests/questionnaires/test_models.py:9
+________________ ERROR at setup of test_questionnaire_iteration ________________
+file /work/src/hippocrates-0.4.0/tests/questionnaires/test_models.py, line 14
+  def test_questionnaire_iteration(questionnaire_set_json):
+E       fixture 'questionnaire_set_json' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/hippocrates-0.4.0/tests/questionnaires/test_models.py:14
+=================================== FAILURES ===================================
+________________________________ test_from_log _________________________________
+    def test_from_log():
+        filename = os.path.join(ROOT, '../fixtures/results.csv')
+>       log = from_log(filename)
+              ^^^^^^^^^^^^^^^^^^
+tests/data/test_fetcher.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+filename = '/work/src/hippocrates-0.4.0/tests/data/../fixtures/results.csv'
+    def from_log(filename: str = None) -> t.Dict:
+        """
+        Returns the csv log file as dict keyed on questionnaire
+        """
+        if not filename:
+            filename = f'{expanduser("~")}/.hippocrates/results.csv'
+        log: t.Dict = {}
+>       with open(filename, 'r') as csvfile:
+             ^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/hippocrates-0.4.0/tests/data/../fixtures/results.csv'
+hippocrates/data/fetcher.py:18: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/data/test_fetcher.py::test_from_log - FileNotFoundError: [Errno ...
+ERROR tests/questionnaires/test_base.py::test_result_failure
+ERROR tests/questionnaires/test_models.py::test_create_questions
+ERROR tests/questionnaires/test_models.py::test_questionnaire_iteration
+1 failed, 48 passed, 3 errors in 0.23s
+===RUNNER===pytest
+===DONE===

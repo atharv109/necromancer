@@ -1,0 +1,60 @@
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'TestRevolution' object has no attribute 'revolution_normal'
+tests/test_revolution.py:90: AttributeError
+______________________ TestRevolution.test_fail_property _______________________
+self = <tests.test_revolution.TestRevolution object at 0x79e42a510b00>
+    def test_fail_property(self):
+        fail_message = 'Fail'
+>       self.revolution_normal.fail = fail_message
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'TestRevolution' object has no attribute 'revolution_normal'
+tests/test_revolution.py:96: AttributeError
+___________ TestRevolution.test__make_statement_for_empty_statement ____________
+self = <tests.test_revolution.TestRevolution object at 0x79e42a594ae0>
+    def test__make_statement_for_empty_statement(self):
+>       statement = self.revolution_normal._make_statement()
+                    ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'TestRevolution' object has no attribute 'revolution_normal'
+tests/test_revolution.py:198: AttributeError
+_________ TestRevolution.test__make_statement_for_statement_with_total _________
+self = <tests.test_revolution.TestRevolution object at 0x79e42a576c90>
+    def test__make_statement_for_statement_with_total(self):
+>       statement = self.revolution_with_params._make_statement()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'TestRevolution' object has no attribute 'revolution_with_params'
+tests/test_revolution.py:204: AttributeError
+=============================== warnings summary ===============================
+tests/test_revolution.py::TestRevolution::test_start_and_stop_threads
+tests/test_revolution.py::TestRevolution::test__spin_as_decorator
+tests/test_revolution.py::TestRevolution::test__spin_with_context_manager
+tests/test_revolution.py::TestRevolution::test__spin_with_context_manager
+tests/test_revolution.py::TestRevolution::test__spin_with_for_loop_range
+tests/test_revolution.py::TestRevolution::test__spin_with_for_loop_list
+tests/test_revolution.py::TestRevolution::test__spin_manual_use_with_success
+tests/test_revolution.py::TestRevolution::test__spin_manual_use_with_fail
+  /work/src/revolution-0.3.0/revolution/revolution.py:289: DeprecationWarning: setDaemon() is deprecated, set the daemon attribute instead
+    self._main_thread.setDaemon(True)
+tests/test_revolution.py::TestRevolution::test_start_and_stop_threads
+tests/test_revolution.py::TestRevolution::test__spin_as_decorator
+tests/test_revolution.py::TestRevolution::test__spin_with_context_manager
+tests/test_revolution.py::TestRevolution::test__spin_with_context_manager
+tests/test_revolution.py::TestRevolution::test__spin_with_for_loop_range
+tests/test_revolution.py::TestRevolution::test__spin_with_for_loop_list
+tests/test_revolution.py::TestRevolution::test__spin_manual_use_with_success
+tests/test_revolution.py::TestRevolution::test__spin_manual_use_with_fail
+  /work/src/revolution-0.3.0/revolution/revolution.py:335: DeprecationWarning: setDaemon() is deprecated, set the daemon attribute instead
+    rate_thread.setDaemon(True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_colors.py::TestColor::test_init_correct - AttributeError: '...
+FAILED tests/test_colors.py::TestColor::test__verify_color - AttributeError: ...
+FAILED tests/test_colors.py::TestColor::test_color_property - AttributeError:...
+FAILED tests/test_revolution.py::TestRevolution::test_init_method_variables_for_revolution_normal
+FAILED tests/test_revolution.py::TestRevolution::test_init__method_variables_for_revolution_with_params
+FAILED tests/test_revolution.py::TestRevolution::test_success_property - Attr...
+FAILED tests/test_revolution.py::TestRevolution::test_fail_property - Attribu...
+FAILED tests/test_revolution.py::TestRevolution::test__make_statement_for_empty_statement
+FAILED tests/test_revolution.py::TestRevolution::test__make_statement_for_statement_with_total
+9 failed, 18 passed, 16 warnings in 8.61s
+===RUNNER===pytest
+===DONE===

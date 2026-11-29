@@ -1,0 +1,60 @@
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:753: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    keys = [ast.Str(key) for key in current.keys()]
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:862
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:862
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:862
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:862
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:862
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:862
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:862
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:862
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:862
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:862: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    assertmsg = ast.Str("")
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:864
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:864
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:864
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:864
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:864
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:864
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:864
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:864
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:864
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:864: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    template = ast.BinOp(assertmsg, ast.Add(), ast.Str(explanation))
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:876: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    clear = ast.Assign(variables, ast.NameConstant(None))
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_unit_hts_infer.py - TypeError: required field "lineno" missi...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+105 warnings, 1 error in 0.11s
+===RUNNER===pytest
+===DONE===

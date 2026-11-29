@@ -1,0 +1,11 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/rwalang-0.0.5/rwalang/__init__.py:5: SyntaxWarning: invalid escape sequence '\s'
+  tokens = re.compile("\s|a|u|i|e|u|o|â|ê|î|ô|û|[0-9]|[-!$%^&*()_+|~=`\{\}\[\]:\";'<>?,.\/]").split(word)
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,60 @@
+bitcoinpython/network/services.py:458: ConnectionError
+____________________ TestPrivateKeyTestnet.test_send_pay2sh ____________________
+self = <tests.test_wallet.TestPrivateKeyTestnet object at 0x7e4e9e206f50>
+    def test_send_pay2sh(self):
+        """
+        We don't yet support pay2sh, so we must throw an exception if we get one.
+        Otherwise, we could send coins into an unrecoverable blackhole, needlessly.
+        pay2sh addresses begin with 2 in testnet and 3 on mainnet.
+        """
+        private_key = PrivateKeyTestnet(WALLET_FORMAT_COMPRESSED_TEST)
+>       private_key.get_unspents()
+tests/test_wallet.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bitcoinpython/wallet.py:490: in get_unspents
+    self.unspents[:] = NetworkAPI.get_unspent_testnet(self.address)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'bitcoinpython.network.services.NetworkAPI'>
+address = 'bchtest:qzvsaasdvw6mt9j2rs3gyps673gj86flev3z0s40ln'
+    @classmethod
+    def get_unspent_testnet(cls, address):
+        """Gets all unspent transaction outputs belonging to an address on the
+        test network.
+        :param address: The address in question.
+        :type address: ``str``
+        :raises ConnectionError: If all API services fail.
+        :rtype: ``list`` of :class:`~bitcoinpython.network.meta.Unspent`
+        """
+        for api_call in cls.GET_UNSPENT_TEST:
+            try:
+                return api_call(address)
+            except cls.IGNORED_ERRORS:
+                pass
+>       raise ConnectionError('All APIs are unreachable.')
+E       ConnectionError: All APIs are unreachable.
+bitcoinpython/network/services.py:458: ConnectionError
+=============================== warnings summary ===============================
+tests/network/test_services.py: 15 warnings
+  /work/src/bitcoinpython-0.5.3/tests/utils.py:24: Warning: Unreachable API from 
+    warnings.warn('Unreachable API from '.format(f.__name__), Warning)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/network/test_services.py::TestNetworkAPI::test_get_balance_main_equal
+FAILED tests/network/test_services.py::TestNetworkAPI::test_get_balance_test_equal
+FAILED tests/network/test_services.py::TestNetworkAPI::test_get_transactions_main_equal
+FAILED tests/network/test_services.py::TestNetworkAPI::test_get_transactions_test_equal
+FAILED tests/network/test_services.py::TestNetworkAPI::test_get_unspent_main_equal
+FAILED tests/network/test_services.py::TestNetworkAPI::test_get_unspent_test_equal
+FAILED tests/test_wallet.py::TestPrivateKey::test_get_balance - ConnectionErr...
+FAILED tests/test_wallet.py::TestPrivateKey::test_get_unspent - ConnectionErr...
+FAILED tests/test_wallet.py::TestPrivateKey::test_get_transactions - Connecti...
+FAILED tests/test_wallet.py::TestPrivateKeyTestnet::test_get_balance - Connec...
+FAILED tests/test_wallet.py::TestPrivateKeyTestnet::test_get_unspent - Connec...
+FAILED tests/test_wallet.py::TestPrivateKeyTestnet::test_get_transactions - C...
+FAILED tests/test_wallet.py::TestPrivateKeyTestnet::test_send_cashaddress - C...
+FAILED tests/test_wallet.py::TestPrivateKeyTestnet::test_send - ConnectionErr...
+FAILED tests/test_wallet.py::TestPrivateKeyTestnet::test_send_pay2sh - Connec...
+15 failed, 152 passed, 15 warnings in 192.78s (0:03:12)
+===RUNNER===pytest
+===DONE===

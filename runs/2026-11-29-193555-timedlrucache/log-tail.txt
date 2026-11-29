@@ -1,0 +1,30 @@
+EEE.............                                                         [100%]
+==================================== ERRORS ====================================
+______________________ ERROR at setup of test_lru_of_size ______________________
+file /work/src/repo/tests/test_lru_cache.py, line 28
+  def test_lru_of_size(size, testContext):
+E       fixture 'size' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/repo/tests/test_lru_cache.py:28
+_______________ ERROR at setup of test_lru_with_time_constraint ________________
+file /work/src/repo/tests/test_lru_cache.py, line 96
+  def test_lru_with_time_constraint(size, timeout, testContext):
+E       fixture 'size' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/repo/tests/test_lru_cache.py:96
+________________ ERROR at setup of test_lru_with_memoized_cache ________________
+file /work/src/repo/tests/test_lru_cache.py, line 109
+  def test_lru_with_memoized_cache(size, testContext):
+E       fixture 'size' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/repo/tests/test_lru_cache.py:109
+=========================== short test summary info ============================
+ERROR tests/test_lru_cache.py::test_lru_of_size
+ERROR tests/test_lru_cache.py::test_lru_with_time_constraint
+ERROR tests/test_lru_cache.py::test_lru_with_memoized_cache
+13 passed, 3 errors in 4.04s
+===RUNNER===pytest
+===DONE===

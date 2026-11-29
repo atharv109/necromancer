@@ -1,0 +1,60 @@
+Call stack:
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 333, in close_all_connections
+    ConnectionPool.close()
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 297, in reset
+    conn.close()
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 297, in reset
+    conn.close()
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 297, in reset
+    conn.close()
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 301, in reset
+    log.info("Connection pool is clean now [Ok]")
+Message: 'Connection pool is clean now [Ok]'
+Arguments: ()
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/logging/__init__.py", line 1154, in emit
+    stream.write(msg + self.terminator)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 333, in close_all_connections
+    ConnectionPool.close()
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 297, in reset
+    conn.close()
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 297, in reset
+    conn.close()
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 301, in reset
+    log.info("Connection pool is clean now [Ok]")
+Message: 'Connection pool is clean now [Ok]'
+Arguments: ()
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/logging/__init__.py", line 1154, in emit
+    stream.write(msg + self.terminator)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 333, in close_all_connections
+    ConnectionPool.close()
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 297, in reset
+    conn.close()
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 301, in reset
+    log.info("Connection pool is clean now [Ok]")
+Message: 'Connection pool is clean now [Ok]'
+Arguments: ()
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/logging/__init__.py", line 1154, in emit
+    stream.write(msg + self.terminator)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 333, in close_all_connections
+    ConnectionPool.close()
+  File "/work/src/fairways-0.9.13/fairways/io/generic/base.py", line 301, in reset
+    log.info("Connection pool is clean now [Ok]")
+Message: 'Connection pool is clean now [Ok]'
+Arguments: ()
+===RUNNER===pytest
+===DONE===

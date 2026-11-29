@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/opentelemetry-ext-newrelic-0.1.1
+configfile: setup.cfg
+testpaths: src, tests
+collected 8 items
+tests/test_span.py ........                                              [100%]
+=============================== warnings summary ===============================
+tests/test_span.py:68
+  /work/src/opentelemetry-ext-newrelic-0.1.1/tests/test_span.py:68: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    START_TIME = datetime.utcnow()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 8 passed, 1 warning in 0.08s =========================
+===RUNNER===pytest
+===DONE===

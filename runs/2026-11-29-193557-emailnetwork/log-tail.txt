@@ -1,0 +1,11 @@
+............                                                             [100%]
+=============================== warnings summary ===============================
+emailnetwork/tests/test_extract.py: 981 warnings
+emailnetwork/tests/test_graph.py: 1 warning
+emailnetwork/tests/test_summary.py: 580 warnings
+  /work/src/emailnetwork-0.0.2/emailnetwork/utils.py:20: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    return datetime.utcfromtimestamp(mktime_tz(dt))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 1562 warnings in 1.29s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,207 @@
+--- a/pasta/augment/inline_test.py
++++ b/pasta/augment/inline_test.py
+@@ -60,7 +60,7 @@
+         NOT_A_CONSTANT += "bar"
+         ''')
+     t = ast.parse(src)
+-    with self.assertRaisesRegexp(inline.InlineError,
++    with self.assertRaisesRegex(inline.InlineError,
+                                  '\'NOT_A_CONSTANT\' is not a constant'):
+       inline.inline_name(t, 'NOT_A_CONSTANT')
+ 
+@@ -68,7 +68,7 @@
+     src = 'def func(): pass\nfunc()\n'
+     t = ast.parse(src)
+ 
+-    with self.assertRaisesRegexp(
++    with self.assertRaisesRegex(
+         inline.InlineError,
+         '\'func\' is not a constant; it has type %r' % ast.FunctionDef):
+       inline.inline_name(t, 'func')
+@@ -76,14 +76,14 @@
+   def test_inline_conditional_fails(self):
+     src = 'if define:\n  x = 1\na = x\n'
+     t = ast.parse(src)
+-    with self.assertRaisesRegexp(inline.InlineError,
++    with self.assertRaisesRegex(inline.InlineError,
+                                  '\'x\' is not a top-level name'):
+       inline.inline_name(t, 'x')
+ 
+   def test_inline_non_assign_fails(self):
+     src = 'CONSTANT1, CONSTANT2 = values'
+     t = ast.parse(src)
+-    with self.assertRaisesRegexp(
++    with self.assertRaisesRegex(
+         inline.InlineError, '\'CONSTANT1\' is not declared in an assignment'):
+       inline.inline_name(t, 'CONSTANT1')
+ 
+--- a/pasta/base/scope_test.py
++++ b/pasta/base/scope_test.py
+@@ -54,11 +54,11 @@
+     s = scope.analyze(tree)
+ 
+     self.assertItemsEqual(
+-        s.names.keys(), {
++        list(s.names.keys()), {
+             'aaa', 'bbb', 'ccc', 'fff', 'iii', 'jjj'
+         })
+     self.assertItemsEqual(
+-        s.external_references.keys(), {
++        list(s.external_references.keys()), {
+             'aaa', 'bbb', 'ccc', 'ccc.ddd', 'aaa.bbb', 'aaa.bbb.ccc', 'eee',
+             'eee.fff', 'ggg', 'ggg.hhh', 'ggg.hhh.iii', 'ggg.hhh.jjj'
+         })
+@@ -130,8 +130,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'bbb', 'ccc', 'a', 'b'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa', 'bbb', 'ccc'})
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'bbb', 'ccc', 'a', 'b'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa', 'bbb', 'ccc'})
+     
+     self.assertEqual(s.names['aaa'].definition, node_aaa)
+     self.assertEqual(s.names['bbb'].definition, node_bbb)
+@@ -160,8 +160,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'bbb', 'ccc'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa', 'bbb', 'ccc'})
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'bbb', 'ccc'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa', 'bbb', 'ccc'})
+     
+     self.assertEqual(s.names['aaa'].definition, node_aaa)
+     self.assertEqual(s.names['bbb'].definition, node_bbb)
+@@ -183,8 +183,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'foo'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa'})
++    self.assertItemsEqual(list(s.names.keys()), {'foo'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa'})
+ 
+   def test_classdef_nested_imports(self):
+     source = textwrap.dedent("""\
+@@ -198,8 +198,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'Foo'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa'})
++    self.assertItemsEqual(list(s.names.keys()), {'Foo'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa'})
+ 
+   def test_multilevel_import_reads(self):
+     source = textwrap.dedent("""\
+@@ -213,8 +213,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa'})
+-    self.assertItemsEqual(s.external_references.keys(),
++    self.assertItemsEqual(list(s.names.keys()), {'aaa'})
++    self.assertItemsEqual(list(s.external_references.keys()),
+                           {'aaa', 'aaa.bbb', 'aaa.bbb.ccc'})
+     self.assertItemsEqual(s.names['aaa'].reads, [node_ref.value.value])
+     self.assertItemsEqual(s.names['aaa'].attrs['bbb'].reads, [node_ref.value])
+@@ -236,8 +236,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'foo'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa'})
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'foo'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa'})
+     self.assertItemsEqual(s.names['aaa'].reads, [decorator, return_value])
+ 
+   def test_import_reads_in_classdef(self):
+@@ -256,8 +256,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'Foo'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa'})
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'Foo'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa'})
+     self.assertItemsEqual(s.names['aaa'].reads, [decorator, base])
+ 
+   def test_import_masked_by_function_arg(self):
+@@ -273,8 +273,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'foo'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa'})
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'foo'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa'})
+     self.assertItemsEqual(s.names['aaa'].reads, [argval])
+ 
+   def test_import_masked_by_assign(self):
+@@ -292,8 +292,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'foo'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa'})
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'foo'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa'})
+     self.assertItemsEqual(s.names['aaa'].reads, [node_aaa])
+ 
+   def test_import_in_decortator(self):
+@@ -310,8 +310,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'foo'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa'})
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'foo'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa'})
+     self.assertItemsEqual(s.names['aaa'].reads, [decorator])
+ 
+   @test_utils.requires_features('type_annotations')
+@@ -328,8 +328,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'foo'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa'})
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'foo'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa'})
+     self.assertItemsEqual(s.names['aaa'].reads, [func.returns.value])
+ 
+   @test_utils.requires_features('type_annotations')
+@@ -346,8 +346,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'foo'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa'})
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'foo'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa'})
+     self.assertItemsEqual(s.names['aaa'].reads,
+                           [func.args.args[0].annotation.value])
+ 
+@@ -367,8 +367,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'ddd'})
+-    self.assertItemsEqual(s.external_references.keys(),
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'ddd'})
++    self.assertItemsEqual(list(s.external_references.keys()),
+                           {'aaa', 'aaa.bbb', 'aaa.bbb.ccc', 'ddd', 'ddd.eee'})
+     self.assertItemsEqual(s.names['aaa'].reads,
+                           [call1, call2.value, call3.value.value])
+@@ -431,8 +431,8 @@
+ 
+     s = scope.analyze(tree)
+ 
+-    self.assertItemsEqual(s.names.keys(), {'aaa', 'C'})
+-    self.assertItemsEqual(s.external_references.keys(), {'aaa'})
++    self.assertItemsEqual(list(s.names.keys()), {'aaa', 'C'})
++    self.assertItemsEqual(list(s.external_references.keys()), {'aaa'})
+     self.assertItemsEqual(s.names['aaa'].reads,
+                           [method_aaa.body[0].value, method_bbb.body[0].value])
+     # TODO: Test references to C.aaa, C.bbb once supported

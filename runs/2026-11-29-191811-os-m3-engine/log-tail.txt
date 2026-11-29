@@ -1,0 +1,60 @@
+>       return not any([t.isAlive() for t in self._threads])
+                        ^^^^^^^^^
+E       AttributeError: 'BackendThread' object has no attribute 'isAlive'. Did you mean: 'is_alive'?
+/tmp/.local/lib/python3.13/site-packages/os_m3_engine/core/othread.py:84: AttributeError
+------------------------------ Captured log call -------------------------------
+ERROR    BackendThread-0:othread.py:35 Unexpected exception, 'TransportThread' object has no attribute 'isAlive'
+_______________________________ test_engine_003 ________________________________
+config = {}
+    def test_engine_003(config):
+        from misc import OneRecordFrontend
+        engine = create(
+            frontend_cls=OneRecordFrontend,
+            transport_cls='misc.ConfirmTransport',
+            backend_cls='misc.ConfirmBackend',
+        )
+>       engine.start()
+tests/test_engine.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/os_m3_engine/core/engine.py:41: in start
+    while not any([x.stopped() for x in m]):
+                   ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <os_m3_engine.core.othread.OthreadManager object at 0x75afbbbcae50>
+    def stopped(self):
+>       return not any([t.isAlive() for t in self._threads])
+                        ^^^^^^^^^
+E       AttributeError: 'BackendThread' object has no attribute 'isAlive'. Did you mean: 'is_alive'?
+/tmp/.local/lib/python3.13/site-packages/os_m3_engine/core/othread.py:84: AttributeError
+=============================== warnings summary ===============================
+tests/test_engine.py: 3 warnings
+tests/test_launcher.py: 27 warnings
+  /tmp/.local/lib/python3.13/site-packages/os_m3_engine/core/othread.py:75: DeprecationWarning: setDaemon() is deprecated, set the daemon attribute instead
+    list(map(lambda t: t.setDaemon(daemonic), self._threads))
+tests/test_engine.py::test_engine_002
+  /usr/local/lib/python3.13/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-1 (start)
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/os_m3_engine/core/engine.py", line 41, in start
+      while not any([x.stopped() for x in m]):
+                     ~~~~~~~~~^^
+    File "/tmp/.local/lib/python3.13/site-packages/os_m3_engine/core/othread.py", line 84, in stopped
+      return not any([t.isAlive() for t in self._threads])
+                      ^^^^^^^^^
+  AttributeError: 'BackendThread' object has no attribute 'isAlive'. Did you mean: 'is_alive'?
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_engine.py::test_engine_001 - AttributeError: 'BackendThread...
+FAILED tests/test_engine.py::test_engine_003 - AttributeError: 'BackendThread...
+2 failed, 13 passed, 31 warnings in 0.21s
+Unexpected exception, 'TransportThread' object has no attribute 'isAlive'
+===RUNNER===pytest
+===DONE===

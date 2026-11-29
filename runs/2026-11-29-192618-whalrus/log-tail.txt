@@ -1,0 +1,60 @@
+        # auxiliary memory, but they were rejected because they made
+        # too many calls to _randbelow(), making them slower and
+        # causing them to eat more entropy than necessary.
+        if not isinstance(population, _Sequence):
+>           raise TypeError("Population must be a sequence.  "
+                            "For dicts or sets, use sorted(d).")
+E           TypeError: Population must be a sequence.  For dicts or sets, use sorted(d).
+/usr/local/lib/python3.13/random.py:417: TypeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/ballots/test_BallotOrder.py: 4 warnings
+tests/converters_ballot/test_ConverterBallotGeneral.py: 2 warnings
+tests/converters_ballot/test_ConverterBallotToOrder.py: 2 warnings
+tests/converters_ballot/test_ConverterBallotToPlurality.py: 1 warning
+tests/matrices/test_Matrix.py: 2 warnings
+tests/profiles/test_Profile.py: 20 warnings
+tests/rules/test_RuleApproval.py: 2 warnings
+tests/rules/test_RuleIteratedElimination.py: 7 warnings
+tests/rules/test_RuleMaximin.py: 2 warnings
+tests/rules/test_RulePlurality.py: 89 warnings
+tests/rules/test_RuleRankedPairs.py: 3 warnings
+tests/utils/test_Utils.py: 3 warnings
+  /work/src/whalrus-0.4.6/whalrus/utils/utils.py:115: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parsed = empty_preference.parseString(s, parseAll=True).asList()
+tests/ballots/test_BallotOrder.py: 6 warnings
+tests/converters_ballot/test_ConverterBallotGeneral.py: 4 warnings
+tests/converters_ballot/test_ConverterBallotToOrder.py: 4 warnings
+tests/converters_ballot/test_ConverterBallotToPlurality.py: 2 warnings
+tests/matrices/test_Matrix.py: 4 warnings
+tests/profiles/test_Profile.py: 40 warnings
+tests/rules/test_RuleApproval.py: 4 warnings
+tests/rules/test_RuleIteratedElimination.py: 14 warnings
+tests/rules/test_RuleMaximin.py: 4 warnings
+tests/rules/test_RulePlurality.py: 168 warnings
+tests/rules/test_RuleRankedPairs.py: 6 warnings
+tests/utils/test_Utils.py: 4 warnings
+  /tmp/.local/lib/python3.13/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+    return fn(self, *args, **kwargs)
+tests/ballots/test_BallotOrder.py: 2 warnings
+tests/converters_ballot/test_ConverterBallotGeneral.py: 2 warnings
+tests/converters_ballot/test_ConverterBallotToOrder.py: 2 warnings
+tests/converters_ballot/test_ConverterBallotToPlurality.py: 1 warning
+tests/matrices/test_Matrix.py: 2 warnings
+tests/profiles/test_Profile.py: 20 warnings
+tests/rules/test_RuleApproval.py: 2 warnings
+tests/rules/test_RuleIteratedElimination.py: 7 warnings
+tests/rules/test_RuleMaximin.py: 2 warnings
+tests/rules/test_RulePlurality.py: 79 warnings
+tests/rules/test_RuleRankedPairs.py: 3 warnings
+tests/utils/test_Utils.py: 1 warning
+  /work/src/whalrus-0.4.6/whalrus/utils/utils.py:117: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parsed = weak_preference.parseString(s, parseAll=True).asList()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/priorities/test_Priority.py::test_two_elements_or_more - TypeErr...
+1 failed, 91 passed, 521 warnings in 0.90s
+===RUNNER===pytest
+===DONE===

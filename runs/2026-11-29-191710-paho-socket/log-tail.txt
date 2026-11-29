@@ -1,0 +1,20 @@
+.......E                                                                 [100%]
+==================================== ERRORS ====================================
+_____________________ ERROR at setup of test_communication _____________________
+file /work/src/paho-socket-0.0.3/test/test_integration.py, line 9
+  @pytest.mark.slow
+  def test_communication(broker):
+E       fixture 'broker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/paho-socket-0.0.3/test/test_integration.py:9
+=============================== warnings summary ===============================
+test/test_client.py::TestSockConnectAsync::test_on_tls
+  /tmp/.local/lib/python3.13/site-packages/paho/mqtt/client.py:819: DeprecationWarning: ssl.PROTOCOL_TLS is deprecated
+    context = ssl.SSLContext(tls_version)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_integration.py::test_communication
+7 passed, 1 warning, 1 error in 0.13s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_dummy.py _____________________
+tests/test_dummy.py:6: in <module>
+    from pyimporters_dummy.dummy import DummyKnowledgeParser, DummyOptionsModel
+pyimporters_dummy/dummy.py:11: in <module>
+    @dataclass
+     ^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pydantic/dataclasses.py:281: in dataclass
+    return create_dataclass if _cls is None else create_dataclass(_cls)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pydantic/dataclasses.py:132: in create_dataclass
+    raise PydanticUserError(
+E   pydantic.errors.PydanticUserError: Cannot create a Pydantic dataclass from DummyOptions as it is already a Pydantic model
+E   
+E   For further information visit https://errors.pydantic.dev/2.14/u/dataclass-on-model
+=========================== short test summary info ============================
+ERROR tests/test_dummy.py - pydantic.errors.PydanticUserError: Cannot create ...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.27s
+===RUNNER===pytest
+===DONE===

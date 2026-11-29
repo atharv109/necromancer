@@ -1,0 +1,42 @@
+......................................                                   [100%]
+=============================== warnings summary ===============================
+tests/test_collection.py:4
+  /work/src/pyprimed-2.2.2/tests/test_collection.py:4: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_hierarchyhelper.py:8
+  /work/src/pyprimed-2.2.2/tests/test_hierarchyhelper.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_methods.py:10
+  /work/src/pyprimed-2.2.2/tests/test_methods.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_methods.py:26
+  /work/src/pyprimed-2.2.2/tests/test_methods.py:26: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_methods.py:201
+  /work/src/pyprimed-2.2.2/tests/test_methods.py:201: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_personalise.py:11
+  /work/src/pyprimed-2.2.2/tests/test_personalise.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_relationshipcollection.py:9
+  /work/src/pyprimed-2.2.2/tests/test_relationshipcollection.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_relationshipcollection.py:22
+  /work/src/pyprimed-2.2.2/tests/test_relationshipcollection.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_request.py:12
+  /work/src/pyprimed-2.2.2/tests/test_request.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_resource.py:8
+  /work/src/pyprimed-2.2.2/tests/test_resource.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_result_set.py:16
+  /work/src/pyprimed-2.2.2/tests/test_result_set.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_util.py:9
+  /work/src/pyprimed-2.2.2/tests/test_util.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+38 passed, 12 warnings in 1.64s
+===RUNNER===pytest
+===DONE===

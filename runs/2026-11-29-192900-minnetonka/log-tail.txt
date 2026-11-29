@@ -1,0 +1,60 @@
+........................................................................ [ 45%]
+........................................................................ [ 68%]
+.......................................F................................ [ 90%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+_____________ ValidateAndSetAttributeTest.test_unsettable_property _____________
+self = <test_minnetonka.ValidateAndSetAttributeTest testMethod=test_unsettable_property>
+    def test_unsettable_property(self):
+        """Test setting a property that cannot be set."""
+        class _Size:
+            def __init__(self, length, width, height):
+                self._length = length
+                self._width = width
+                self._height = height
+            @property
+            def length(self):
+                return self._length
+        with model() as m:
+            Size = constant('Size', _Size(18, 16, 14))
+        self.assertEqual(Size[''].length, 18)
+>       self.assertEqual(
+            m.validate_and_set('Size', '', 17, excerpt='.length'),
+            {
+                'success': False,
+                'variable': 'Size',
+                'excerpt': '.length',
+                'treatment': '',
+                'error_code': 'Unsettable',
+                'error_message': "Error can't set attribute raised when setting amount of _Size to 17",
+                'amount': 17
+            })
+E       AssertionError: {'variable': 'Size', 'amount': 17, 'treatme[251 chars] 17"} != {'success': False, 'variable': 'Size', 'exc[159 chars]: 17}
+E         {'amount': 17,
+E          'error_code': 'Unsettable',
+E       +  'error_message': "Error can't set attribute raised when setting amount of "
+E       -  'error_message': "Error property 'length' of "
+E       -                   "'ValidateAndSetAttributeTest.test_unsettable_property.<locals>._Size' "
+E       -                   'object has no setter raised when setting amount of _Size to '
+E       -                   '17',
+E       +                   '_Size to 17',
+E       ?                    +++++++++
+E       
+E          'excerpt': '.length',
+E          'success': False,
+E          'treatment': '',
+E          'variable': 'Size'}
+test/test_minnetonka.py:4169: AssertionError
+=============================== warnings summary ===============================
+minnetonka.py:2033
+  /work/src/minnetonka-0.0.1/minnetonka.py:2033: SyntaxWarning: invalid escape sequence '\s'
+    return re.sub(',\s*\Z', '', src)
+test/test_minnetonka.py::Unitary::test_simple_variable
+  /work/src/minnetonka-0.0.1/minnetonka.py:1223: MinnetonkaWarning: Setting amount of unitary variable Bar in only one treatment
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_minnetonka.py::ValidateAndSetAttributeTest::test_unsettable_property
+1 failed, 316 passed, 2 warnings in 2.01s
+===RUNNER===pytest
+===DONE===

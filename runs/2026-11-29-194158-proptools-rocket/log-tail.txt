@@ -1,0 +1,39 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting proptools/solid_test.py ___________________
+ImportError while importing test module '/work/src/proptools-rocket-0.0.2/proptools/solid_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+proptools/solid_test.py:4: in <module>
+    from proptools import solid
+proptools/solid.py:11: in <module>
+    from scipy.integrate import cumtrapz
+E   ImportError: cannot import name 'cumtrapz' from 'scipy.integrate' (/tmp/.local/lib/python3.13/site-packages/scipy/integrate/__init__.py)
+=============================== warnings summary ===============================
+proptools/convection.py:35
+  /work/src/proptools-rocket-0.0.2/proptools/convection.py:35: SyntaxWarning: invalid escape sequence '\m'
+    \frac{h}{G c_p} = 0.023 (\frac{G D}{ \mu_b})^{-0.2} (\frac{\mu c_p}{k})_b^{-0.67}
+proptools/convection.py:120
+  /work/src/proptools-rocket-0.0.2/proptools/convection.py:120: SyntaxWarning: invalid escape sequence '\s'
+    scalar: The Bartz equation correction factor :math:`\sigma`.
+proptools/convection.py:139
+  /work/src/proptools-rocket-0.0.2/proptools/convection.py:139: SyntaxWarning: invalid escape sequence '\s'
+    scalar: The Bartz equation correction factor :math:`\sigma`.
+proptools/nozzle.py:171
+  /work/src/proptools-rocket-0.0.2/proptools/nozzle.py:171: SyntaxWarning: invalid escape sequence '\d'
+    scalar: Mass flow rate :math:`\dot{m}` [units: kilogram second**-1].
+proptools/turbopump.py:267
+  /work/src/proptools-rocket-0.0.2/proptools/turbopump.py:267: SyntaxWarning: invalid escape sequence '\e'
+    plt.ylabel('$\eta$ [-]')
+proptools/turbopump.py:302
+  /work/src/proptools-rocket-0.0.2/proptools/turbopump.py:302: SyntaxWarning: invalid escape sequence '\e'
+    plt.ylabel('$\eta$')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR proptools/solid_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+6 warnings, 1 error in 1.22s
+===RUNNER===pytest
+===DONE===

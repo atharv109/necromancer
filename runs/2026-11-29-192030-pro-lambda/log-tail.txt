@@ -1,0 +1,23 @@
+.F..                                                                     [100%]
+=================================== FAILURES ===================================
+__________________________________ test_async __________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+pro_lambda/__init__.py:7
+  /work/src/pro_lambda-0.3.5/pro_lambda/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import get_distribution, DistributionNotFound
+tests/test_main.py:20
+  /work/src/pro_lambda-0.3.5/tests/test_main.py:20: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_async - Failed: async def functions are not n...
+1 failed, 3 passed, 2 warnings in 0.15s
+===RUNNER===pytest
+===DONE===

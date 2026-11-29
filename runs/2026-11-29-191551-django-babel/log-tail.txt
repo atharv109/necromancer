@@ -1,0 +1,10 @@
+ImportError while loading conftest '/work/src/django-babel-0.6.2/tests/conftest.py'.
+tests/conftest.py:1: in <module>
+    from django.conf import settings
+/tmp/.local/lib/python3.13/site-packages/django/__init__.py:1: in <module>
+    from django.utils.version import get_version
+/tmp/.local/lib/python3.13/site-packages/django/utils/version.py:6: in <module>
+    from distutils.version import LooseVersion
+E   ModuleNotFoundError: No module named 'distutils'
+===RUNNER===pytest
+===DONE===

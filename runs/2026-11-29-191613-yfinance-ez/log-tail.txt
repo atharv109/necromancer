@@ -1,0 +1,60 @@
+        quotes['Volume'] = quotes['Volume'].fillna(0).astype(np.int64)
+        quotes.dropna(inplace=True)
+        # actions
+        dividends, splits = utils.parse_actions(data['chart']['result'][0], tz)
+        # combine
+        df = pd.concat([quotes, dividends, splits], axis=1, sort=True)
+        df['Dividends'].fillna(0, inplace=True)
+        df['Stock Splits'].fillna(0, inplace=True)
+        # index eod/intraday
+>       df.index = df.index.tz_localize('UTC').tz_convert(
+                   ^^^^^^^^^^^^^^^^^^^^
+            data['chart']['result'][0]['meta']['exchangeTimezoneName'])
+E       AttributeError: 'Index' object has no attribute 'tz_localize'
+src/yfinance_ez/base.py:205: AttributeError
+=============================== warnings summary ===============================
+src/yfinance_ez/utils.py:37
+  /work/src/yfinance_ez-0.5.6/src/yfinance_ez/utils.py:37: SyntaxWarning: invalid escape sequence '\g'
+    return [re.sub("([a-z])([A-Z])", "\g<1> \g<2>", i).title() for i in o]
+src/yfinance_ez/tests/test_base.py::test_TickerBase_get_history
+  /work/src/yfinance_ez-0.5.6/src/yfinance_ez/utils.py:102: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    quotes.sort_index(inplace=True)
+src/yfinance_ez/tests/test_base.py::test_TickerBase_get_history
+  /work/src/yfinance_ez-0.5.6/src/yfinance_ez/utils.py:47: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    df.drop(
+src/yfinance_ez/tests/test_base.py::test_TickerBase_get_history
+  /work/src/yfinance_ez-0.5.6/src/yfinance_ez/utils.py:51: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    df.rename(columns={
+src/yfinance_ez/tests/test_base.py::test_TickerBase_get_history
+  /work/src/yfinance_ez-0.5.6/src/yfinance_ez/base.py:194: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    quotes.dropna(inplace=True)
+src/yfinance_ez/tests/test_base.py::test_TickerBase_get_history
+  /work/src/yfinance_ez-0.5.6/src/yfinance_ez/utils.py:118: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    dividends.set_index("date", inplace=True)
+src/yfinance_ez/tests/test_base.py::test_TickerBase_get_history
+  /work/src/yfinance_ez-0.5.6/src/yfinance_ez/utils.py:120: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    dividends.sort_index(inplace=True)
+src/yfinance_ez/tests/test_base.py::test_TickerBase_get_history
+  /work/src/yfinance_ez-0.5.6/src/yfinance_ez/base.py:201: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+  Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+  For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+  See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+    df['Dividends'].fillna(0, inplace=True)
+src/yfinance_ez/tests/test_base.py::test_TickerBase_get_history
+  /work/src/yfinance_ez-0.5.6/src/yfinance_ez/base.py:202: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+  Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+  For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+  See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+    df['Stock Splits'].fillna(0, inplace=True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED src/yfinance_ez/tests/test_base.py::test_TickerBase_get_history - Attr...
+1 failed, 4 passed, 9 warnings in 0.80s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_import.py _____________________
+tests/test_import.py:2: in <module>
+    import sc2players
+sc2players/__init__.py:45: in <module>
+    from sc2players.playerManagement  import addPlayer, updatePlayer, getPlayer, \
+sc2players/playerManagement.py:16: in <module>
+    from sc2players import constants as c
+sc2players/constants.py:6: in <module>
+    from sc2common.constants import *
+/tmp/.local/lib/python3.13/site-packages/sc2common/constants.py:9: in <module>
+    from s2clientprotocol import data_pb2
+/tmp/.local/lib/python3.13/site-packages/s2clientprotocol/data_pb2.py:17: in <module>
+    from s2clientprotocol import common_pb2 as s2clientprotocol_dot_common__pb2
+/tmp/.local/lib/python3.13/site-packages/s2clientprotocol/common_pb2.py:32: in <module>
+    _descriptor.EnumValueDescriptor(
+/tmp/.local/lib/python3.13/site-packages/google/protobuf/descriptor.py:1031: in __new__
+    _message.Message._CheckCalledFromGeneratedFile()
+E   TypeError: Descriptors cannot be created directly.
+E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
+E   If you cannot immediately regenerate your protos, some other possible workarounds are:
+E    1. Downgrade the protobuf package to 3.20.x or lower.
+E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+E   
+E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+=============================== warnings summary ===============================
+sc2players/playerManagement.py:89
+  /work/src/sc2players-0.4.0/sc2players/playerManagement.py:89: SyntaxWarning: invalid escape sequence '\.'
+    name = re.sub("\.json$",  "", name)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_import.py - TypeError: Descriptors cannot be created directly.
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.17s
+===RUNNER===pytest
+===DONE===

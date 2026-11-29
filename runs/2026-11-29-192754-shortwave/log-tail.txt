@@ -1,0 +1,13 @@
+........................................................................ [ 79%]
+...................                                                      [100%]
+=============================== warnings summary ===============================
+shortwave/uri.py:39
+  /work/src/shortwave-1.0.0a3/shortwave/uri.py:39: SyntaxWarning: invalid escape sequence '\-'
+    scheme_pattern = re_compile(b"[A-Za-z][+\-.0-9A-Za-z]*$")
+shortwave/uri.py:41
+  /work/src/shortwave-1.0.0a3/shortwave/uri.py:41: SyntaxWarning: invalid escape sequence '\{'
+    uri_template_pattern = re_compile(b"(\{)([^{}]*)(\})")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+91 passed, 2 warnings in 0.13s
+===RUNNER===pytest
+===DONE===

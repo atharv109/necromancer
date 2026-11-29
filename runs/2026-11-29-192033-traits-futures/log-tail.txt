@@ -1,0 +1,11 @@
+==================================== ERRORS ====================================
+__________ ERROR collecting docs/source/guide/examples/test_future.py __________
+/tmp/.local/lib/python3.13/site-packages/pyface/base_toolkit.py:165: in __init__
+    raise NotImplementedError(msg % (toolkit, package, name))
+E   NotImplementedError: the null pyface.ui.null backend doesn't implement util.gui_test_assistant:GuiTestAssistant
+=========================== short test summary info ============================
+ERROR docs/source/guide/examples/test_future.py::TestMyFuture - NotImplemente...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.43s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+    import responses
+ModuleNotFoundError: No module named 'responses'
+======================================================================
+ERROR: tests.qualtrics_api.client.survey.create_survey_tests (unittest.loader._FailedTest.tests.qualtrics_api.client.survey.create_survey_tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.qualtrics_api.client.survey.create_survey_tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pytrics-1.1.0/tests/qualtrics_api/client/survey/create_survey_tests.py", line 3, in <module>
+    import responses
+ModuleNotFoundError: No module named 'responses'
+======================================================================
+ERROR: tests.qualtrics_api.client.survey.get_survey_tests (unittest.loader._FailedTest.tests.qualtrics_api.client.survey.get_survey_tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.qualtrics_api.client.survey.get_survey_tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pytrics-1.1.0/tests/qualtrics_api/client/survey/get_survey_tests.py", line 3, in <module>
+    import responses
+ModuleNotFoundError: No module named 'responses'
+======================================================================
+ERROR: tests.qualtrics_api.client.survey.publish_survey_tests (unittest.loader._FailedTest.tests.qualtrics_api.client.survey.publish_survey_tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.qualtrics_api.client.survey.publish_survey_tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pytrics-1.1.0/tests/qualtrics_api/client/survey/publish_survey_tests.py", line 3, in <module>
+    import responses
+ModuleNotFoundError: No module named 'responses'
+======================================================================
+ERROR: tests.qualtrics_api.client.survey.update_survey_tests (unittest.loader._FailedTest.tests.qualtrics_api.client.survey.update_survey_tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.qualtrics_api.client.survey.update_survey_tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pytrics-1.1.0/tests/qualtrics_api/client/survey/update_survey_tests.py", line 3, in <module>
+    import responses
+ModuleNotFoundError: No module named 'responses'
+----------------------------------------------------------------------
+Ran 105 tests in 15.131s
+FAILED (errors=16)
+===PTN==*test*.py
+===RUNNER===unittest
+===DONE===

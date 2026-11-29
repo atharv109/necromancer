@@ -1,0 +1,33 @@
+.......F                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________ TestServerTestCase.test_ssl __________________________
+self = <verktyg_server.tests.test_testing.TestServerTestCase testMethod=test_ssl>
+    def test_ssl(self):
+        def application(environ, start_response):
+            status = '200 OK'
+            headers = [('Content-type', 'text/plain; charset=utf-8')]
+            start_response(status, headers)
+            return [b'hello ssl']
+>       server_ssl_context = make_adhoc_ssl_context()
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+verktyg_server/tests/test_testing.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+verktyg_server/sslutils.py:113: in make_adhoc_ssl_context
+    cert, key = generate_adhoc_ssl_pair(host='example.com')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cn = None, host = 'example.com'
+    def generate_adhoc_ssl_pair(*, cn=None, host=None):
+>       from cryptography import x509
+E       ModuleNotFoundError: No module named 'cryptography'
+verktyg_server/sslutils.py:72: ModuleNotFoundError
+=============================== warnings summary ===============================
+verktyg_server/testing.py:15
+  /work/src/verktyg-server-0.1.6/verktyg_server/testing.py:15: PytestCollectionWarning: cannot collect test class 'TestServer' because it has a __init__ constructor (from: verktyg_server/tests/test_testing.py)
+    class TestServer(object):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED verktyg_server/tests/test_testing.py::TestServerTestCase::test_ssl - M...
+1 failed, 7 passed, 1 warning in 1.09s
+===RUNNER===pytest
+===DONE===

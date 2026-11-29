@@ -1,0 +1,9 @@
+...........................                                              [100%]
+=============================== warnings summary ===============================
+udiff/parser.py:346
+  /work/src/udiff-0.1.0/udiff/parser.py:346: SyntaxWarning: invalid escape sequence '\g'
+    r'^' + re.sub(RE_SPECIALS_RULE, '\\\\\g<1>', line_prefix) + ' "?(.+?)"?$') if line_prefix else re.compile(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+27 passed, 1 warning in 0.05s
+===RUNNER===pytest
+===DONE===

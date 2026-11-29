@@ -1,0 +1,30 @@
+.F..F.....                                                               [100%]
+=================================== FAILURES ===================================
+____________________________ test_img1_palette_json ____________________________
+tests/test_palettetools.py:11: in test_img1_palette_json
+    assert pt.extract_colors_json(IMG_BLUEHAT) == JSON_BLUEHAT
+E   AssertionError: assert {'colors': [{...ce': 0.709553} == {'colors': [{...313725}, ...}}
+E     
+E     Differing items:
+E     {'colors': [{'red': 0.0352941, 'green': 0.027451, 'blue': 0.0509804, 'hex': '#09070d'}, {'red': 0, 'green': 0.376471, ....87451, 'blue': 0.921569, 'hex': '#aedfeb'}, {'red': 0.968627, 'green': 0.929412, 'blue': 0.917647, 'hex': '#f7edea'}]} != {'colors': [{'red': 0.0509804, 'hex': '#0d0c10', 'blue': 0.0627451, 'green': 0.0470588}, {'red': 0.00392157, 'hex': '#...1dfeb', 'blue': 0.921569, 'green': 0.87451}, {'red': 0.941176, 'hex': '#f0c9b4', 'blue': 0.705882, 'green': 0.788235}]}
+E     {'average_luminance': 0.709553} != {'average_luminance': 0.708396}
+E     {'dominant...
+E     
+E     ...Full output truncated, use '-vv' to show
+____________________________ test_img2_palette_json ____________________________
+tests/test_palettetools.py:20: in test_img2_palette_json
+    assert pt.extract_colors_json(IMG_PINE) == JSON_PINE
+E   AssertionError: assert {'colors': [{...ce': 0.381837} == {'colors': [{...262745}, ...}}
+E     
+E     Differing items:
+E     {'colors': [{'red': 0.945098, 'green': 0.843137, 'blue': 0.894118, 'hex': '#f1d7e4'}, {'red': 0.784314, 'green': 0.580...5686, 'blue': 0.054902, 'hex': '#28370e'}, {'red': 0.027451, 'green': 0.0392157, 'blue': 0.0117647, 'hex': '#070a03'}]} != {'colors': [{'red': 0.964706, 'hex': '#f6e4ee', 'blue': 0.933333, 'green': 0.894118}, {'red': 0.85098, 'hex': '#d9afc3...d2d', 'blue': 0.176471, 'green': 0.364706}, {'red': 0.172549, 'hex': '#2c4309', 'blue': 0.0352941, 'green': 0.262745}]}
+E     {'average_luminance': 0.381837} != {'average_luminance': 0.38134}
+E     {'dominant_...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/test_palettetools.py::test_img1_palette_json - AssertionError: a...
+FAILED tests/test_palettetools.py::test_img2_palette_json - AssertionError: a...
+2 failed, 8 passed in 0.66s
+===RUNNER===pytest
+===DONE===

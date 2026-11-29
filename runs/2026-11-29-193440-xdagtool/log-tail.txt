@@ -1,0 +1,15 @@
+/tmp/pytest-of-unknown/pytest-0/test_file_copy10
+.......E                                                                 [100%]
+==================================== ERRORS ====================================
+_______________ ERROR at setup of TestPathsCopy.test_paths_copy1 _______________
+file /work/src/xdagtool-0.4/xdagtool/xdu_test.py, line 223
+      def test_paths_copy1(self, tmp_path: Path, shared_datadir: Path, capsys):
+E       fixture 'shared_datadir' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/xdagtool-0.4/xdagtool/xdu_test.py:223
+=========================== short test summary info ============================
+ERROR xdagtool/xdu_test.py::TestPathsCopy::test_paths_copy1
+7 passed, 1 error in 0.06s
+===RUNNER===pytest
+===DONE===

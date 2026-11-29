@@ -1,0 +1,32 @@
+===INSTALLFAIL===
+Processing ./src/x7-geom-0.7.3
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting bezier (from x7-geom==0.7.3)
+  Downloading bezier-2024.6.20.tar.gz (354 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [11 lines of output]
+      The current Python version (3.13) is not supported.
+      The supported versions are: 3.10, 3.11 and 3.12
+      Using `bezier` on an unsupported version of Python is not known to work. You
+      may be seeing this message as part of a source distribution (`sdist`) install
+      because no wheels exist on PyPI for your current Python environment. The
+      Python environment is uniquely identified by Python version, operating
+      system (ABI) and architecture (platform). You are likely seeing this message
+      because a new version of Python has been released. To disable this check, set
+      the `BEZIER_IGNORE_VERSION_CHECK` environment variable.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'bezier' when getting requirements to build wheel

@@ -1,0 +1,60 @@
+            ("cars", "Year"),
+            ("stocks", "date"),
+            ("la-riots", "death_date"),
+            ("iowa-electricity", "year"),
+            ("seattle-weather", "date"),
+            ("seattle-temps", "date"),
+            ("sf-temps", "date"),
+            ("ohlc", "date"),
+        ],
+    )
+    def test_date_types(name, col):
+>       assert data(name)[col].dtype == "datetime64[ns]"
+E       AssertionError: assert dtype('<M8[us]') == 'datetime64[ns]'
+E        +  where dtype('<M8[us]') = 0      2010-01-01 00:00:00\n1      2010-01-01 01:00:00\n2      2010-01-01 02:00:00\n3      2010-01-01 03:00:00\n4      201...10-12-31 21:00:00\n8757   2010-12-31 22:00:00\n8758   2010-12-31 23:00:00\nName: date, Length: 8759, dtype: datetime64[us].dtype
+vega_datasets/tests/test_local_datasets.py:87: AssertionError
+__________________________ test_date_types[ohlc-date] __________________________
+name = 'ohlc', col = 'date'
+    @pytest.mark.parametrize(
+        "name,col",
+        [
+            ("cars", "Year"),
+            ("stocks", "date"),
+            ("la-riots", "death_date"),
+            ("iowa-electricity", "year"),
+            ("seattle-weather", "date"),
+            ("seattle-temps", "date"),
+            ("sf-temps", "date"),
+            ("ohlc", "date"),
+        ],
+    )
+    def test_date_types(name, col):
+>       assert data(name)[col].dtype == "datetime64[ns]"
+E       AssertionError: assert dtype('<M8[us]') == 'datetime64[ns]'
+E        +  where dtype('<M8[us]') = 0    2009-06-01\n1    2009-06-02\n2    2009-06-03\n3    2009-06-04\n4    2009-06-05\n5    2009-06-08\n6    2009-06-09\n7    2...07-24\n39   2009-07-27\n40   2009-07-28\n41   2009-07-29\n42   2009-07-30\n43   2009-07-31\nName: date, dtype: datetime64[us].dtype
+vega_datasets/tests/test_local_datasets.py:87: AssertionError
+=============================== warnings summary ===============================
+vega_datasets/tests/test_local_datasets.py::test_load_local_dataset[cars]
+vega_datasets/tests/test_local_datasets.py::test_load_local_dataset[cars]
+vega_datasets/tests/test_local_datasets.py::test_load_local_dataset[cars]
+vega_datasets/tests/test_local_datasets.py::test_load_local_dataset[cars]
+vega_datasets/tests/test_local_datasets.py::test_cars_column_names
+vega_datasets/tests/test_local_datasets.py::test_date_types[cars-Year]
+  /work/src/vega_datasets-0.9.0/vega_datasets/core.py:239: Pandas4Warning: The 'convert_dates' keyword in read_json is deprecated and will be removed in a future version. Pass dtype=False to disable type conversion, or parse date columns with pd.to_datetime after reading.
+    return pd.read_json(datasource, **kwds)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED vega_datasets/tests/test_download.py::test_stock_date_parsing - Assert...
+FAILED vega_datasets/tests/test_download.py::test_download_stock_parsing - As...
+FAILED vega_datasets/tests/test_download.py::test_zipcodes_parsing - Assertio...
+FAILED vega_datasets/tests/test_local_datasets.py::test_date_types[cars-Year]
+FAILED vega_datasets/tests/test_local_datasets.py::test_date_types[stocks-date]
+FAILED vega_datasets/tests/test_local_datasets.py::test_date_types[la-riots-death_date]
+FAILED vega_datasets/tests/test_local_datasets.py::test_date_types[iowa-electricity-year]
+FAILED vega_datasets/tests/test_local_datasets.py::test_date_types[seattle-weather-date]
+FAILED vega_datasets/tests/test_local_datasets.py::test_date_types[seattle-temps-date]
+FAILED vega_datasets/tests/test_local_datasets.py::test_date_types[sf-temps-date]
+FAILED vega_datasets/tests/test_local_datasets.py::test_date_types[ohlc-date]
+11 failed, 84 passed, 6 warnings in 2.12s
+===RUNNER===pytest
+===DONE===

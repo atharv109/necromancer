@@ -1,0 +1,60 @@
+webstruct/loaders.py:32: in <module>
+    import lxml.html.clean
+/tmp/.local/lib/python3.13/site-packages/lxml/html/clean.py:18: in <module>
+    raise ImportError(
+E   ImportError: lxml.html.clean module is now a separate project lxml_html_clean.
+E   Install lxml[html-clean] or lxml_html_clean directly.
+=========================== short test summary info ============================
+ERROR webstruct/__init__.py
+ERROR webstruct/_fileresource.py
+ERROR webstruct/annotation_converter.py
+ERROR webstruct/annotation_verifier.py
+ERROR webstruct/base.py
+ERROR webstruct/crfsuite.py
+ERROR webstruct/feature_extraction.py
+ERROR webstruct/features/__init__.py
+ERROR webstruct/features/block_features.py
+ERROR webstruct/features/data_features.py
+ERROR webstruct/features/datetime_format.py
+ERROR webstruct/features/global_features.py
+ERROR webstruct/features/token_features.py
+ERROR webstruct/gazetteers/__init__.py
+ERROR webstruct/gazetteers/features.py
+ERROR webstruct/gazetteers/geonames.py
+ERROR webstruct/grouping.py
+ERROR webstruct/html_tokenizer.py
+ERROR webstruct/html_tokenizer_benchmark.py
+ERROR webstruct/infer_domain.py
+ERROR webstruct/loaders.py
+ERROR webstruct/metrics.py
+ERROR webstruct/model.py
+ERROR webstruct/model_benchmark.py
+ERROR webstruct/sequence_encoding.py
+ERROR webstruct/tests/__init__.py
+ERROR webstruct/tests/test_crfsuite.py
+ERROR webstruct/tests/test_crfsuite.py
+ERROR webstruct/tests/test_html_tokenizer.py
+ERROR webstruct/tests/test_html_tokenizer.py
+ERROR webstruct/tests/test_html_tools.py
+ERROR webstruct/tests/test_html_tools.py
+ERROR webstruct/tests/test_infer_domain.py
+ERROR webstruct/tests/test_infer_domain.py
+ERROR webstruct/tests/test_loaders.py
+ERROR webstruct/tests/test_loaders.py
+ERROR webstruct/tests/test_pattern_features.py
+ERROR webstruct/tests/test_pattern_features.py
+ERROR webstruct/tests/test_text_tokenizer.py
+ERROR webstruct/tests/test_text_tokenizer.py
+ERROR webstruct/tests/test_utils.py
+ERROR webstruct/tests/test_utils.py
+ERROR webstruct/tests/test_webannotator.py
+ERROR webstruct/tests/test_webannotator.py
+ERROR webstruct/tests/utils.py
+ERROR webstruct/text_tokenizers.py
+ERROR webstruct/utils.py
+ERROR webstruct/wapiti.py
+ERROR webstruct/webannotator.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 49 errors during collection !!!!!!!!!!!!!!!!!!!
+49 errors in 0.35s
+===RUNNER===pytest
+===DONE===

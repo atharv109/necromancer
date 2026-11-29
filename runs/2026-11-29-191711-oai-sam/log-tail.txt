@@ -1,0 +1,60 @@
+INFO     generator.verb_extender:verb_extender.py:98 Mapping: [integration.request.path.petId] to [method.request.path.petId] in requestParameters
+DEBUG    generator.verb_extender:verb_extender.py:89 Skipping verb parameter with integration name: [formData]
+DEBUG    generator.verb_extender:verb_extender.py:89 Skipping verb parameter with integration name: [formData]
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [delete /pet/{petId}]
+INFO     generator.verb_extender:verb_extender.py:98 Mapping: [integration.request.header.api_key] to [method.request.header.api_key] in requestParameters
+INFO     generator.verb_extender:verb_extender.py:98 Mapping: [integration.request.path.petId] to [method.request.path.petId] in requestParameters
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [get /store/inventory]
+DEBUG    generator.verb_extender:verb_extender.py:47 Schema not supported in responses, removing
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [post /store/order]
+DEBUG    generator.verb_extender:verb_extender.py:47 Schema not supported in responses, removing
+DEBUG    generator.verb_extender:verb_extender.py:89 Skipping verb parameter with integration name: [body]
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [get /store/order/{orderId}]
+DEBUG    generator.verb_extender:verb_extender.py:47 Schema not supported in responses, removing
+INFO     generator.verb_extender:verb_extender.py:98 Mapping: [integration.request.path.orderId] to [method.request.path.orderId] in requestParameters
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [delete /store/order/{orderId}]
+INFO     generator.verb_extender:verb_extender.py:98 Mapping: [integration.request.path.orderId] to [method.request.path.orderId] in requestParameters
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [post /user/createWithList]
+ERROR    generator.verb_extender:verb_extender.py:54 Unsupported 'default' swagger response
+DEBUG    generator.verb_extender:verb_extender.py:89 Skipping verb parameter with integration name: [body]
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [get /user/{username}]
+DEBUG    generator.verb_extender:verb_extender.py:47 Schema not supported in responses, removing
+INFO     generator.verb_extender:verb_extender.py:98 Mapping: [integration.request.path.username] to [method.request.path.username] in requestParameters
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [put /user/{username}]
+INFO     generator.verb_extender:verb_extender.py:98 Mapping: [integration.request.path.username] to [method.request.path.username] in requestParameters
+DEBUG    generator.verb_extender:verb_extender.py:89 Skipping verb parameter with integration name: [body]
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [delete /user/{username}]
+INFO     generator.verb_extender:verb_extender.py:98 Mapping: [integration.request.path.username] to [method.request.path.username] in requestParameters
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [get /user/login]
+DEBUG    generator.verb_extender:verb_extender.py:47 Schema not supported in responses, removing
+INFO     generator.verb_extender:verb_extender.py:98 Mapping: [integration.request.querystring.username] to [method.request.querystring.username] in requestParameters
+INFO     generator.verb_extender:verb_extender.py:98 Mapping: [integration.request.querystring.password] to [method.request.querystring.password] in requestParameters
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [get /user/logout]
+ERROR    generator.verb_extender:verb_extender.py:54 Unsupported 'default' swagger response
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [post /user/createWithArray]
+ERROR    generator.verb_extender:verb_extender.py:54 Unsupported 'default' swagger response
+DEBUG    generator.verb_extender:verb_extender.py:89 Skipping verb parameter with integration name: [body]
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+DEBUG    generator.generator:generator.py:183 Extending verb for route [post /user]
+ERROR    generator.verb_extender:verb_extender.py:54 Unsupported 'default' swagger response
+DEBUG    generator.verb_extender:verb_extender.py:89 Skipping verb parameter with integration name: [body]
+DEBUG    generator.verb_extender:verb_extender.py:105 Adding responses for verb
+INFO     generator.generator:generator.py:273 Saved OpenAPI template with amazon extensions to: [/work/src/oai-sam-0.0.1/out/swagger.yaml]
+INFO     generator.generator:generator.py:278 Saved SAM template file to: [/work/src/oai-sam-0.0.1/out/apigateway.yaml]
+=========================== short test summary info ============================
+FAILED test/generator_test.py::TestGenerator::test_generate_petshop - Asserti...
+========================= 1 failed, 19 passed in 0.35s =========================
+===RUNNER===pytest
+===DONE===

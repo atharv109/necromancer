@@ -1,0 +1,14 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_models.py _____________________
+tests/test_models.py:16: in <module>
+    class A(marshmallow.Model):
+tests/test_models.py:17: in A
+    test_field = marshmallow.fields.Str(missing="test_value", allow_none=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Field.__init__() got an unexpected keyword argument 'missing'
+=========================== short test summary info ============================
+ERROR tests/test_models.py - TypeError: Field.__init__() got an unexpected ke...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.15s
+===RUNNER===pytest
+===DONE===

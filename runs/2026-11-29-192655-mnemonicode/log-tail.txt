@@ -1,0 +1,60 @@
+======================================================================
+ERROR: test_input_file (mnemonicode.tests.TestEncodeCommand.test_input_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/mnemonicode-1.4.5/mnemonicode/tests/__init__.py", line 261, in test_input_file
+    p = subprocess.Popen(
+        ['mnencode', f.name], stdout=subprocess.PIPE,
+    )
+  File "/usr/local/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1992, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'mnencode'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/work/src/mnemonicode-1.4.5/mnemonicode/tests/__init__.py", line 271, in test_input_file
+    _try_kill(p)
+              ^
+UnboundLocalError: cannot access local variable 'p' where it is not associated with a value
+======================================================================
+ERROR: test_output_file (mnemonicode.tests.TestEncodeCommand.test_output_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/mnemonicode-1.4.5/mnemonicode/tests/__init__.py", line 280, in test_output_file
+    p = subprocess.Popen(
+        ['mnencode', '-o', output_path], stdin=subprocess.PIPE,
+    )
+  File "/usr/local/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1992, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'mnencode'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/work/src/mnemonicode-1.4.5/mnemonicode/tests/__init__.py", line 290, in test_output_file
+    _try_kill(p)
+              ^
+UnboundLocalError: cannot access local variable 'p' where it is not associated with a value
+----------------------------------------------------------------------
+Ran 28 tests in 0.014s
+FAILED (errors=8)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

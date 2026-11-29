@@ -1,0 +1,54 @@
+............................EEEEEE...........                            [100%]
+==================================== ERRORS ====================================
+_______________ ERROR at setup of test_images_short_style_syntax _______________
+file /work/src/ocdeployer-5.7.11/tests/test_images.py, line 36
+  def test_images_short_style_syntax(mocker, mock_oc):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mock_oc, monkeypatch, patch_os_path, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ocdeployer-5.7.11/tests/test_images.py:36
+_______________ ERROR at setup of test_images_long_style_syntax ________________
+file /work/src/ocdeployer-5.7.11/tests/test_images.py, line 49
+  def test_images_long_style_syntax(mocker, mock_oc):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mock_oc, monkeypatch, patch_os_path, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ocdeployer-5.7.11/tests/test_images.py:49
+________________ ERROR at setup of test_images_old_style_syntax ________________
+file /work/src/ocdeployer-5.7.11/tests/test_images.py, line 63
+  def test_images_old_style_syntax(mocker, mock_oc):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mock_oc, monkeypatch, patch_os_path, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ocdeployer-5.7.11/tests/test_images.py:63
+_______________ ERROR at setup of test_images_mixed_style_syntax _______________
+file /work/src/ocdeployer-5.7.11/tests/test_images.py, line 77
+  def test_images_mixed_style_syntax(mocker, mock_oc):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mock_oc, monkeypatch, patch_os_path, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ocdeployer-5.7.11/tests/test_images.py:77
+_______________ ERROR at setup of test_images_conditional_images _______________
+file /work/src/ocdeployer-5.7.11/tests/test_images.py, line 91
+  def test_images_conditional_images(mocker, mock_oc):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mock_oc, monkeypatch, patch_os_path, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ocdeployer-5.7.11/tests/test_images.py:91
+____________ ERROR at setup of test_images_conditional_ignore_image ____________
+file /work/src/ocdeployer-5.7.11/tests/test_images.py, line 105
+  def test_images_conditional_ignore_image(mocker, mock_oc):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mock_oc, monkeypatch, patch_os_path, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/ocdeployer-5.7.11/tests/test_images.py:105
+=========================== short test summary info ============================
+ERROR tests/test_images.py::test_images_short_style_syntax
+ERROR tests/test_images.py::test_images_long_style_syntax
+ERROR tests/test_images.py::test_images_old_style_syntax
+ERROR tests/test_images.py::test_images_mixed_style_syntax
+ERROR tests/test_images.py::test_images_conditional_images
+ERROR tests/test_images.py::test_images_conditional_ignore_image
+39 passed, 6 errors in 0.20s
+===RUNNER===pytest
+===DONE===

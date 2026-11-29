@@ -1,0 +1,60 @@
+      mock_open = mock.mock_open()
+      mocks = mock.Mock()
+      mocks.attach_mock(mock_exists, 'exists')
+      mocks.attach_mock(mock_open, 'open')
+      mocks.attach_mock(self.mock_logger, 'logger')
+      mocks.attach_mock(self.mock_setup._ModifyInterface, 'modify')
+      mock_exists.side_effect = [True, False]
+      with mock.patch('%s.open' % builtin, mock_open, create=False):
+        utils.Utils._DisableNetworkManager(
+            self.mock_setup, ['eth0', 'eth1'], self.mock_logger)
+        expected_calls = [
+            mock.call.exists('/etc/sysconfig/network-scripts/ifcfg-eth0'),
+            mock.call.modify(mock.ANY, 'DEVICE', 'eth0', replace=False),
+            mock.call.modify(mock.ANY, 'NM_CONTROLLED', 'no', replace=True),
+            mock.call.exists('/etc/sysconfig/network-scripts/ifcfg-eth1'),
+            mock.call.open('/etc/sysconfig/network-scripts/ifcfg-eth1', 'w'),
+            mock.call.open().__enter__(),
+            mock.call.open().write(mock.ANY),
+            mock.call.open().__exit__(None, None, None),
+            mock.call.logger.info(mock.ANY, 'eth1'),
+        ]
+>       self.assertEqual(mocks.mock_calls, expected_calls)
+E       AssertionError: [call[48 chars]h0'),
+E        call.modify('/etc/sysconfig/network-scr[553 chars]h1')] != [call[48 chars]h0'), call.modify(<ANY>, 'DEVICE', 'eth0', rep[307 chars]h1')]
+google_compute_engine/distro_lib/el_7/tests/utils_test.py:97: AssertionError
+___________________________ UtilsTest.testWriteIfcfg ___________________________
+self = <google_compute_engine.distro_lib.sles_12.tests.utils_test.UtilsTest testMethod=testWriteIfcfg>
+    def testWriteIfcfg(self):
+      mocks = mock.Mock()
+      mock_open = mock.mock_open()
+      mocks.attach_mock(mock_open, 'open')
+      with mock.patch('%s.open' % builtin, mock_open, create=False):
+        utils.Utils._WriteIfcfg(
+            self.mock_setup, ['eth1', 'eth2'], self.mock_logger)
+        expected_calls = [
+            mock.call.open('/etc/sysconfig/network/ifcfg-eth1', 'w'),
+            mock.call.open().__enter__(),
+            mock.call.open().write(mock.ANY),
+            mock.call.open().__exit__(None, None, None),
+            mock.call.open('/etc/sysconfig/network/ifcfg-eth2', 'w'),
+            mock.call.open().__enter__(),
+            mock.call.open().write(mock.ANY),
+            mock.call.open().__exit__(None, None, None),
+        ]
+>       self.assertEqual(mocks.mock_calls, expected_calls)
+E       AssertionError: [call[43 chars]'w'),
+E        call.open().__enter__(),
+E        call.open().w[476 chars]se()] != [call[43 chars]'w'), call.open().__enter__(), call.open().wri[189 chars]one)]
+google_compute_engine/distro_lib/sles_12/tests/utils_test.py:71: AssertionError
+=============================== warnings summary ===============================
+google_compute_engine/compat.py:30
+  /work/src/google-compute-engine-2.8.13/google_compute_engine/compat.py:30: DeprecationWarning: distro.linux_distribution() is deprecated. It should only be used as a compatibility shim with Python's platform.linux_distribution(). Please use distro.id(), distro.version() and distro.name() instead.
+    distribution = distro.linux_distribution()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED google_compute_engine/distro_lib/el_7/tests/utils_test.py::UtilsTest::testDisableNetworkManager
+FAILED google_compute_engine/distro_lib/sles_12/tests/utils_test.py::UtilsTest::testWriteIfcfg
+2 failed, 39 passed, 1 warning in 0.54s
+===RUNNER===pytest
+===DONE===

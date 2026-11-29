@@ -1,0 +1,9 @@
+..........................................                               [100%]
+=============================== warnings summary ===============================
+test/test_genzshcomp.py:245
+  /work/src/genzshcomp-0.6.0/test/test_genzshcomp.py:245: SyntaxWarning: invalid escape sequence '\.'
+    tests.  Default: (?:^|[\b_\./-])[Tt]est
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+42 passed, 1 warning in 0.04s
+===RUNNER===pytest
+===DONE===

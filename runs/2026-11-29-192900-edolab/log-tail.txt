@@ -1,0 +1,60 @@
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_summarise.py:7: in <module>
+    from edo.distributions import Uniform
+/tmp/.local/lib/python3.13/site-packages/edo/__init__.py:4: in <module>
+    from .optimiser import DataOptimiser
+/tmp/.local/lib/python3.13/site-packages/edo/optimiser.py:6: in <module>
+    import dask.dataframe as dd
+/tmp/.local/lib/python3.13/site-packages/dask/dataframe/__init__.py:57: in <module>
+    raise ImportError(msg) from e
+E   ImportError: Dask dataframe requirements are not installed.
+E   
+E   Please either conda or pip install as follows:
+E   
+E     conda install dask                     # either conda install
+E     python -m pip install "dask[dataframe]" --upgrade  # or python -m pip install
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/dask/compatibility.py:22
+  /tmp/.local/lib/python3.13/site-packages/dask/compatibility.py:22: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    PY_VERSION = LooseVersion(".".join(map(str, sys.version_info[:3])))
+../../../tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:8
+  /tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:8: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    _numpy_115 = LooseVersion(np.__version__) >= "1.15.0"
+../../../tmp/.local/lib/python3.13/site-packages/setuptools/_distutils/version.py:336
+../../../tmp/.local/lib/python3.13/site-packages/setuptools/_distutils/version.py:336
+../../../tmp/.local/lib/python3.13/site-packages/setuptools/_distutils/version.py:336
+../../../tmp/.local/lib/python3.13/site-packages/setuptools/_distutils/version.py:336
+../../../tmp/.local/lib/python3.13/site-packages/setuptools/_distutils/version.py:336
+../../../tmp/.local/lib/python3.13/site-packages/setuptools/_distutils/version.py:336
+  /tmp/.local/lib/python3.13/site-packages/setuptools/_distutils/version.py:336: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+../../../tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:9
+  /tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:9: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    _numpy_116 = LooseVersion(np.__version__) >= "1.16.0"
+../../../tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:10
+  /tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:10: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    _numpy_117 = LooseVersion(np.__version__) >= "1.17.0"
+../../../tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:11
+  /tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:11: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    _numpy_118 = LooseVersion(np.__version__) >= "1.18.0"
+../../../tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:12
+  /tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:12: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    _numpy_120 = LooseVersion(np.__version__) >= "1.20.0"
+../../../tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:51
+  /tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:51: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(np.__version__) < "1.15.0":
+../../../tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:201
+../../../tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:201
+  /tmp/.local/lib/python3.13/site-packages/dask/array/numpy_compat.py:201: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(np.__version__) >= LooseVersion("1.16.0") or LooseVersion(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_main.py
+ERROR tests/test_run.py
+ERROR tests/test_summarise.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+15 warnings, 3 errors in 1.14s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,10 @@
+.........................................                                [100%]
+=============================== warnings summary ===============================
+pyverm/tests/test__utils.py::Test_input_angle::test_input_angle_from_local_unit_deg
+  /work/src/pyverm-0.3.0/pyverm/tests/test__utils.py:95: PytestApproxDecimalToleranceWarning: abs=1e-07 cannot be represented exactly as a Decimal and was widened to 9.99999999999999954748111825886258685613938723690807819366455078125E-8.
+  Pass abs=Decimal('1e-07') to compare against the tolerance you wrote.
+    assert var == pytest.approx(decimal.Decimal(math.pi), abs=1e-7)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 1 warning in 0.13s
+===RUNNER===pytest
+===DONE===

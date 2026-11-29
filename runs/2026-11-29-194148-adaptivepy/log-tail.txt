@@ -1,0 +1,60 @@
+        # auxiliary memory, but they were rejected because they made
+        # too many calls to _randbelow(), making them slower and
+        # causing them to eat more entropy than necessary.
+        if not isinstance(population, _Sequence):
+>           raise TypeError("Population must be a sequence.  "
+                            "For dicts or sets, use sorted(d).")
+E           TypeError: Population must be a sequence.  For dicts or sets, use sorted(d).
+/usr/local/lib/python3.13/random.py:417: TypeError
+___________________ PullDynamicMonitorTestCase.test_register ___________________
+self = <adaptivepy.tests.monitor_tests.pull_dynamic_monitor_test.PullDynamicMonitorTestCase testMethod=test_register>
+    def test_register(self):
+        observer_mock = Mock(Observer)
+        self.assertEqual(0, self.pull_monitor.registered_count())
+        self.pull_monitor.register(observer_mock)
+        self.assertEqual(1, self.pull_monitor.registered_count())
+        self.monitor_mock.value.return_value = SomeDiscreteParameter.s_state2
+        self.pull_monitor.update()
+        self.assertTrue(observer_mock.observed_update.called)
+>       self.assertTrue(observer_mock.observed_update.called_with(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            SomeDiscreteParameter,
+            SomeDiscreteParameter.s_state0,
+            SomeDiscreteParameter.s_state2
+        ))
+adaptivepy/tests/monitor_tests/pull_dynamic_monitor_test.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <Mock name='mock.observed_update' id='138814953320336'>
+name = 'called_with'
+    def __getattr__(self, name):
+        if name in {'_mock_methods', '_mock_unsafe'}:
+            raise AttributeError(name)
+        elif self._mock_methods is not None:
+            if name not in self._mock_methods or name in _all_magics:
+                raise AttributeError("Mock object has no attribute %r" % name)
+        elif _is_magic(name):
+            raise AttributeError(name)
+        if not self._mock_unsafe and (not self._mock_methods or name not in self._mock_methods):
+            if name.startswith(('assert', 'assret', 'asert', 'aseert', 'assrt')) or name in _ATTRIB_DENY_LIST:
+>               raise AttributeError(
+                    f"{name!r} is not a valid assertion. Use a spec "
+                    f"for the mock if {name!r} is meant to be an attribute.")
+E               AttributeError: 'called_with' is not a valid assertion. Use a spec for the mock if 'called_with' is meant to be an attribute.
+/usr/local/lib/python3.13/unittest/mock.py:695: AttributeError
+=============================== warnings summary ===============================
+adaptivepy/tests/component_tests/proxyrouter_test.py:63
+  /work/src/adaptivepy-0.1.2/adaptivepy/tests/component_tests/proxyrouter_test.py:63: PytestCollectionWarning: cannot collect test class 'TestBaseProxyRouter' because it has a __init__ constructor (from: adaptivepy/tests/component_tests/proxyrouter_test.py)
+    class TestBaseProxyRouter(BaseProxyRouter):
+adaptivepy/tests/component_tests/proxyrouter_test.py:89
+  /work/src/adaptivepy-0.1.2/adaptivepy/tests/component_tests/proxyrouter_test.py:89: PytestCollectionWarning: cannot collect test class 'TestInternalProxyRouter' because it has a __init__ constructor (from: adaptivepy/tests/component_tests/proxyrouter_test.py)
+    class TestInternalProxyRouter(TestBaseProxyRouter, InternalProxyRouter):
+adaptivepy/tests/component_tests/proxyrouter_test.py:93
+  /work/src/adaptivepy-0.1.2/adaptivepy/tests/component_tests/proxyrouter_test.py:93: PytestCollectionWarning: cannot collect test class 'TestExternalProxyRouter' because it has a __init__ constructor (from: adaptivepy/tests/component_tests/proxyrouter_test.py)
+    class TestExternalProxyRouter(TestBaseProxyRouter, ExternalProxyRouter):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED adaptivepy/tests/monitor_tests/base_implementations_test.py::MonitorBaseImplementationsTestCase::test_random_monitor
+FAILED adaptivepy/tests/monitor_tests/pull_dynamic_monitor_test.py::PullDynamicMonitorTestCase::test_register
+2 failed, 23 passed, 3 warnings in 0.20s
+===RUNNER===pytest
+===DONE===

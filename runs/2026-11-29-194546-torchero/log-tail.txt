@@ -1,0 +1,15 @@
+..............                                                           [100%]
+=============================== warnings summary ===============================
+torchero/callbacks/schedulers.py:245
+  /work/src/torchero-0.1.0/torchero/callbacks/schedulers.py:245: SyntaxWarning: invalid escape sequence '\e'
+    schedule, where :math:`\eta_{max}` is set to the initial lr and
+tests/common.py:38
+  /work/src/torchero-0.1.0/tests/common.py:38: PytestCollectionWarning: cannot collect test class 'TestValidator' because it has a __init__ constructor (from: tests/test_utils.py)
+    class TestValidator(BatchValidator):
+tests/common.py:47
+  /work/src/torchero-0.1.0/tests/common.py:47: PytestCollectionWarning: cannot collect test class 'TestTrainer' because it has a __init__ constructor (from: tests/test_utils.py)
+    class TestTrainer(BatchTrainer):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 3 warnings in 4.39s
+===RUNNER===pytest
+===DONE===

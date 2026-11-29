@@ -1,0 +1,15 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting unit-test/test_Units.py ___________________
+unit-test/test_Units.py:32: in <module>
+    logger = Logging.setup_logging()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+PyMetrology/Logging/Logging.py:38: in setup_logging
+    logging_config = yaml.load(open(logging_config_file_name, 'r'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: load() missing 1 required positional argument: 'Loader'
+=========================== short test summary info ============================
+ERROR unit-test/test_Units.py - TypeError: load() missing 1 required position...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.57s
+===RUNNER===pytest
+===DONE===

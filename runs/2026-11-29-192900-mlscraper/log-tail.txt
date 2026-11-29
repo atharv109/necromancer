@@ -1,0 +1,60 @@
+    def _prep_ndarraylike(values, copy: bool = True) -> np.ndarray:
+        # values is specifically _not_ ndarray, EA, Index, or Series
+        # We only get here with `not treat_as_nested(values)`
+        if len(values) == 0:
+            # TODO: check for length-zero range, in which case return int64 dtype?
+            # TODO: reuse anything in try_cast?
+            return np.empty((0, 0), dtype=object)
+        elif isinstance(values, range):
+            arr = range_to_ndarray(values)
+            return arr[..., np.newaxis]
+        def convert(v):
+            if not is_list_like(v) or isinstance(v, ABCDataFrame):
+                return v
+            v = extract_array(v, extract_numpy=True)
+            if isinstance(v, (list, tuple, range)):
+                v = construct_1d_object_array_from_listlike(v)
+            if isinstance(v, np.ndarray) and v.dtype == object:
+                v = lib.maybe_convert_objects(v)
+            # We don't do maybe_infer_objects here bc we will end up doing
+            #  it column-by-column in ndarray_to_mgr
+            return v
+        # we could have a 1-dim or 2-dim list here
+        # this is equiv of np.asarray, but does object conversion
+        # and platform dtype preservation
+        # does not convert e.g. [1, "a", True] to ["1", "a", "True"] like
+        #  np.asarray would
+        if is_list_like(values[0]):
+>           values = np.array([convert(v) for v in values])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (14,) + inhomogeneous part.
+/tmp/.local/lib/python3.13/site-packages/pandas/core/internals/construction.py:538: ValueError
+----------------------------- Captured stdout call -----------------------------
+{'name', 'description'}
+name
+description
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_basic.py::test_multi
+tests/test_basic.py::test_multi
+tests/test_basic.py::test_multi
+tests/test_basic.py::test_multi
+tests/test_basic.py::test_multi
+tests/test_basic.py::test_multi
+  /work/src/mlscraper-0.1.2/mlscraper/__init__.py:293: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+    elements_with_value = soup.find_all(text=value)
+tests/test_basic.py::test_single
+tests/test_basic.py::test_single
+  /work/src/mlscraper-0.1.2/mlscraper/__init__.py:154: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+    text_matches = soup.find_all(text=re.compile(needle))
+tests/test_new.py::test_basic
+  /work/src/mlscraper-0.1.2/mlscraper/parser.py:39: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+    text_matches = self._soup.find_all(text=re.compile(needle))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_basic.py::test_single - ValueError: setting an array elemen...
+1 failed, 6 passed, 1 skipped, 10 warnings in 2.23s
+===RUNNER===pytest
+===DONE===

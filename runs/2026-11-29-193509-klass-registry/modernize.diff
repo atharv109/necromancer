@@ -1,0 +1,11 @@
+--- a/test/entry_points_test.py
++++ b/test/entry_points_test.py
+@@ -74,7 +74,7 @@
+             self.assertEqual(registry.get('psychic').poke_type, 'psychic')
+         finally:
+             # Clean up after ourselves.
+-            for cls in registry.values():
++            for cls in list(registry.values()):
+                 if isinstance(cls, type):
+                     try:
+                         delattr(cls, 'poke_type')

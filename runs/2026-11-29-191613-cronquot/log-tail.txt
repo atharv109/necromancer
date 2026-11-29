@@ -1,0 +1,19 @@
+.F....                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________ CronquotTest.test_has_directory ________________________
+self = <test_cronquot.CronquotTest testMethod=test_has_directory>
+    def test_has_directory(self):
+        sample_dir = os.path.join(
+                os.path.dirname(__file__), 'crontab')
+>       self.assertTrue(has_directory(sample_dir))
+E       AssertionError: False is not true
+test/test_cronquot.py:11: AssertionError
+----------------------------- Captured stdout call -----------------------------
+You must make `crontab` directory to load crontab files.
+If you don't want this name, you can chose your prefere name with argument of
+`-d`. Please see help command.
+=========================== short test summary info ============================
+FAILED test/test_cronquot.py::CronquotTest::test_has_directory - AssertionErr...
+1 failed, 5 passed in 0.02s
+===RUNNER===pytest
+===DONE===

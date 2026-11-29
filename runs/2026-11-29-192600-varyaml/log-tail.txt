@@ -1,0 +1,39 @@
+...F....                                                                 [100%]
+=================================== FAILURES ===================================
+_______________________________ test_file_lookup _______________________________
+    def test_file_lookup():
+        assert 'SECRET' not in os.environ
+>       ret = load({'fromfile':'$SECRET', 'varyaml':{'path':'.'}})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_varyaml.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_varyaml.py:7: in load
+    return varyaml.load(yaml.dump(raw), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+varyaml.py:73: in load
+    return process(data, settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+varyaml.py:50: in process
+    newval = settings.substitute(val[1:], '%s/%s' % (path, index))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <varyaml.Settings object at 0x785ea5e75940>, var = 'SECRET'
+path = '/fromfile'
+    def substitute(self, var, path):
+        if var in os.environ:
+            return yaml.safe_load(os.environ[var]) if self.parse_env else os.environ[var]
+        elif self.path and os.path.exists(os.path.join(self.path, var)):
+            return open(os.path.join(self.path, var)).read()
+        elif var in self.overrides:
+            return self.overrides[var]
+        elif var in self.defaults:
+            return self.defaults[var]
+        else:
+>           raise KeyError(var, path)
+E           KeyError: ('SECRET', '/fromfile')
+varyaml.py:32: KeyError
+=========================== short test summary info ============================
+FAILED test/test_varyaml.py::test_file_lookup - KeyError: ('SECRET', '/fromfi...
+1 failed, 7 passed in 0.07s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        the time window
+        Returns:
+            List[List[float]] -- list of configuration parameters,
+            1 row per sensor base_value, sampling_rate, total_readings,
+            total_seconds, sensor_model
+        """
+        total_seconds = (self.end_datetime - self.start_datetime).total_seconds()
+        base_values = self.generate_base_values()
+        time_slices = np.array([1.0, 60.0, 3600.0])
+        sersors_per_frequency = np.array([0.15, 0.65, 0.2]) * self.number_of_sensors
+        sampling_rates = np.concatenate(
+>           np.array([np.ones(int(x)) for x in sersors_per_frequency]) * time_slices
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+E       ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part.
+/tmp/.local/lib/python3.13/site-packages/sensorizer/sensor_emulator.py:71: ValueError
+___________________ TestSensorEmulator.test_get_all_readings ___________________
+self = <test_sensor_emulator.TestSensorEmulator object at 0x751cf40ab230>
+    def test_get_all_readings(self):
+        end_datetime = datetime.now()
+        start_datetime = datetime.now() - timedelta(hours=1)
+        se = RealisticSensorEmulator(
+            20, start_datetime=start_datetime, end_datetime=end_datetime
+        )
+>       readings = se.get_all_sensor_readers()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_sensor_emulator.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/sensorizer/sensor_emulator.py:96: in get_all_sensor_readers
+    sensor_list = self.build_sensor_list()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <sensorizer.sensor_emulator.RealisticSensorEmulator object at 0x751d461590f0>
+    @typing.no_type_check
+    def build_sensor_list(self) -> Any:
+        """
+        Builds a list of sensors with its main configuration parameters:
+        base value, sampling rate, total_readings and total_seconds for
+        the time window
+        Returns:
+            List[List[float]] -- list of configuration parameters,
+            1 row per sensor base_value, sampling_rate, total_readings,
+            total_seconds, sensor_model
+        """
+        total_seconds = (self.end_datetime - self.start_datetime).total_seconds()
+        base_values = self.generate_base_values()
+        time_slices = np.array([1.0, 60.0, 3600.0])
+        sersors_per_frequency = np.array([0.15, 0.65, 0.2]) * self.number_of_sensors
+        sampling_rates = np.concatenate(
+>           np.array([np.ones(int(x)) for x in sersors_per_frequency]) * time_slices
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+E       ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part.
+/tmp/.local/lib/python3.13/site-packages/sensorizer/sensor_emulator.py:71: ValueError
+=========================== short test summary info ============================
+FAILED tests/unit/test_sensor_emulator.py::TestSensorEmulator::test_build_sensor_list
+FAILED tests/unit/test_sensor_emulator.py::TestSensorEmulator::test_get_all_readings
+2 failed, 2 passed in 0.43s
+===RUNNER===pytest
+===DONE===

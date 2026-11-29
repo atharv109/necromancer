@@ -1,0 +1,9 @@
+.s                                                                       [100%]
+=============================== warnings summary ===============================
+tests/test_all.py::test_load_preview
+  /work/src/goesutils-1.0.8/goesutils/io.py:67: DeprecationWarning: Starting with ImageIO v3 the behavior of this function will switch to that of iio.v3.imread. To keep the current behavior (and make this warning disappear) use `import imageio.v2 as imageio` or call `imageio.v2.imread` directly.
+    img = imageio.imread(fn)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 skipped, 1 warning in 0.85s
+===RUNNER===pytest
+===DONE===

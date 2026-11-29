@@ -1,0 +1,60 @@
+_______________________ test_cli_wordcount_specific_word _______________________
+    def test_cli_wordcount_specific_word():
+        runner = CliRunner()
+        expect = "2"
+        result = runner.invoke(cli.main, ["misc", "wordcount",
+                                          "word test wordcount word",
+                                          "--word", "word"])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_cli_misc.py:75: AssertionError
+_________________ test_cli_wordcount_specific_word_not_present _________________
+    def test_cli_wordcount_specific_word_not_present():
+        runner = CliRunner()
+        expect = "0"
+        result = runner.invoke(cli.main, ["misc", "wordcount",
+                                          "word test wordcount word",
+                                          "--word", "prova"])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_cli_misc.py:85: AssertionError
+______________ test_cli_wordcount_specific_word_ignore_case_true _______________
+    def test_cli_wordcount_specific_word_ignore_case_true():
+        runner = CliRunner()
+        expect = "2"
+        result = runner.invoke(cli.main, ["misc", "wordcount",
+                                          "word test wordcount WORD",
+                                          "--word", "word", "--ignore_case"])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_cli_misc.py:114: AssertionError
+______________ test_cli_wordcount_specific_word_ignore_case_false ______________
+    def test_cli_wordcount_specific_word_ignore_case_false():
+        runner = CliRunner()
+        expect = "1"
+        result = runner.invoke(cli.main, ["misc", "wordcount",
+                                          "word test wordcount WORD",
+                                          "--word", "word"])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_cli_misc.py:124: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_misc.py: 24 warnings
+  /work/src/prestools-0.2.1/prestools/misc.py:35: DeprecationWarning: NotImplemented should not be used in a boolean context
+    return list(filter(None.__ne__, list(flattenator(iterable))))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cli_misc.py::test_cli_wordcount_specific_word - assert 2 == 0
+FAILED tests/test_cli_misc.py::test_cli_wordcount_specific_word_not_present
+FAILED tests/test_cli_misc.py::test_cli_wordcount_specific_word_ignore_case_true
+FAILED tests/test_cli_misc.py::test_cli_wordcount_specific_word_ignore_case_false
+4 failed, 111 passed, 25 warnings in 2.19s
+===RUNNER===pytest
+===DONE===

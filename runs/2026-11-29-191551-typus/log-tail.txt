@@ -1,0 +1,30 @@
+E....................................................................... [ 19%]
+........................................................................ [ 39%]
+........................................................................ [ 59%]
+........................................................................ [ 79%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+==================================== ERRORS ====================================
+_____________________ ERROR at setup of test_empty_string ______________________
+file /work/src/typus-0.2.2/tests/test_core.py, line 6
+  def test_empty_string(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/typus-0.2.2/tests/test_core.py:6
+=============================== warnings summary ===============================
+typus/utils.py:140
+  /work/src/typus-0.2.2/typus/utils.py:140: SyntaxWarning: invalid escape sequence '\,'
+    >>> split('a, b,c ,  d\,e')  # and this ones too
+tests/test_utils.py:19
+  /work/src/typus-0.2.2/tests/test_utils.py:19: SyntaxWarning: invalid escape sequence '\,'
+    ('a, b\,c', ['a', 'b,c']),
+tests/test_utils.py:56
+  /work/src/typus-0.2.2/tests/test_utils.py:56: SyntaxWarning: invalid escape sequence '\*'
+    assert split('a * b * c\*c \\b') == ['a', 'b', 'c*c \\b']
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_core.py::test_empty_string
+362 passed, 3 warnings, 1 error in 0.41s
+===RUNNER===pytest
+===DONE===

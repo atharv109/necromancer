@@ -1,0 +1,60 @@
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pytsa-0.5.4/test/test_utils.py:15
+_____________________ ERROR at setup of test_int_parameter _____________________
+file /work/src/pytsa-0.5.4/test/test_utils.py, line 67
+  def test_int_parameter(self, deco, rule):
+E       fixture 'self' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pytsa-0.5.4/test/test_utils.py:67
+____________________ ERROR at setup of test_float_parameter ____________________
+file /work/src/pytsa-0.5.4/test/test_utils.py, line 110
+  def test_float_parameter(self, deco, rule):
+E       fixture 'self' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pytsa-0.5.4/test/test_utils.py:110
+___________________ ERROR at setup of test_boolean_parameter ___________________
+file /work/src/pytsa-0.5.4/test/test_utils.py, line 153
+  def test_boolean_parameter(self, deco, rule):
+E       fixture 'self' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pytsa-0.5.4/test/test_utils.py:153
+___________________ ERROR at setup of test_string_parameter ____________________
+file /work/src/pytsa-0.5.4/test/test_utils.py, line 191
+  def test_string_parameter(self, deco, rule):
+E       fixture 'self' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pytsa-0.5.4/test/test_utils.py:191
+____________________ ERROR at setup of test_type_parameter _____________________
+file /work/src/pytsa-0.5.4/test/test_utils.py, line 234
+  def test_type_parameter(self, deco, rule):
+E       fixture 'self' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pytsa-0.5.4/test/test_utils.py:234
+=========================== short test summary info ============================
+ERROR test/test_sa_float.py::test_boolean_parameter
+ERROR test/test_sa_float.py::test_number_parameter
+ERROR test/test_sa_int.py::test_boolean_parameter
+ERROR test/test_sa_int.py::test_number_parameter
+ERROR test/test_sa_list.py::test_int_parameter
+ERROR test/test_sa_list.py::test_type_parameter
+ERROR test/test_sa_list.py::test_boolean_parameter
+ERROR test/test_sa_number.py::test_number_parameter
+ERROR test/test_sa_number.py::test_boolean_parameter
+ERROR test/test_sa_path.py::test_boolean_parameter
+ERROR test/test_sa_string.py::test_boolean_parameter
+ERROR test/test_sa_string.py::test_string_parameter
+ERROR test/test_utils.py::test_number_parameter
+ERROR test/test_utils.py::test_int_parameter
+ERROR test/test_utils.py::test_float_parameter
+ERROR test/test_utils.py::test_boolean_parameter
+ERROR test/test_utils.py::test_string_parameter
+ERROR test/test_utils.py::test_type_parameter
+207 passed, 18 errors in 0.54s
+===RUNNER===pytest
+===DONE===

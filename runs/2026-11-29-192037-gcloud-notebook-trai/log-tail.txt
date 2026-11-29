@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/gcs_utils_test.py ___________________
+ImportError while importing test module '/work/src/gcloud-notebook-training-0.0.23/tests/gcs_utils_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gcs_utils_test.py:2: in <module>
+    from gcloud_notebook_training import gcs_utils
+gcloud_notebook_training/gcs_utils.py:2: in <module>
+    from gcloud import storage
+/tmp/.local/lib/python3.13/site-packages/gcloud/__init__.py:17: in <module>
+    from pkg_resources import get_distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________________ ERROR collecting tests/utils_test.py _____________________
+ImportError while importing test module '/work/src/gcloud-notebook-training-0.0.23/tests/utils_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/utils_test.py:2: in <module>
+    from gcloud_notebook_training import utils
+gcloud_notebook_training/utils.py:3: in <module>
+    from gcloud import storage
+/tmp/.local/lib/python3.13/site-packages/gcloud/__init__.py:17: in <module>
+    from pkg_resources import get_distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/gcs_utils_test.py
+ERROR tests/utils_test.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.12s
+===RUNNER===pytest
+===DONE===

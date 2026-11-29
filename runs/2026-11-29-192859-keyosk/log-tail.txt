@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_metadata.py ____________________
+ImportError while importing test module '/work/src/keyosk-0.1.0a0/tests/test_metadata.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_metadata.py:8: in <module>
+    import toml
+E   ModuleNotFoundError: No module named 'toml'
+=========================== short test summary info ============================
+ERROR tests/test_metadata.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s
+===RUNNER===pytest
+===DONE===

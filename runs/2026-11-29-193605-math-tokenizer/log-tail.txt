@@ -1,0 +1,9 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+tokenizer/tokenizer.py:15
+  /work/src/math-tokenizer-1.0.1/tokenizer/tokenizer.py:15: SyntaxWarning: invalid escape sequence '\s'
+    function = re.sub("\s", "", function)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 0.01s
+===RUNNER===pytest
+===DONE===

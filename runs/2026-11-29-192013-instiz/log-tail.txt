@@ -1,0 +1,60 @@
+                            ^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+instiz/ichart.py:38: StopIteration
+________________________________ test_get_rank _________________________________
+class_init = <instiz.ichart.iChart object at 0x7df70a9f4180>
+    def test_get_rank(class_init):
+>       x = class_init.get_next_entry()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ichart.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+instiz/ichart.py:18: in get_next_entry
+    self._add_to_list()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <instiz.ichart.iChart object at 0x7df70a9f4180>
+    def _add_to_list(self):
+>       self.entries.append(next(self._generator))
+                            ^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+instiz/ichart.py:38: StopIteration
+____________________________ test_changes_in_entry _____________________________
+class_init = <instiz.ichart.iChart object at 0x7df70aa675c0>
+    def test_changes_in_entry(class_init):
+>       x = class_init.get_next_entry()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ichart.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+instiz/ichart.py:18: in get_next_entry
+    self._add_to_list()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <instiz.ichart.iChart object at 0x7df70aa675c0>
+    def _add_to_list(self):
+>       self.entries.append(next(self._generator))
+                            ^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+instiz/ichart.py:38: StopIteration
+__________________________ test_nice_title_formatting __________________________
+class_init = <instiz.ichart.iChart object at 0x7df70a9c71d0>
+    def test_nice_title_formatting(class_init):
+>       x = class_init.get_next_entry()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ichart.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+instiz/ichart.py:18: in get_next_entry
+    self._add_to_list()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <instiz.ichart.iChart object at 0x7df70a9c71d0>
+    def _add_to_list(self):
+>       self.entries.append(next(self._generator))
+                            ^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+instiz/ichart.py:38: StopIteration
+=========================== short test summary info ============================
+FAILED tests/test_ichart.py::test_10 - StopIteration
+FAILED tests/test_ichart.py::test_refresh_clear_entries - StopIteration
+FAILED tests/test_ichart.py::test_get_rank - StopIteration
+FAILED tests/test_ichart.py::test_changes_in_entry - StopIteration
+FAILED tests/test_ichart.py::test_nice_title_formatting - StopIteration
+5 failed, 26 passed in 6.84s
+===RUNNER===pytest
+===DONE===

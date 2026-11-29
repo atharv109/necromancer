@@ -1,0 +1,60 @@
+        formic_root = os.path.dirname(os.path.dirname(__file__))
+        print("Absolute, starting at ", formic_root)
+        rooted = FileSet(
+            include="/test/lower/lower.txt",
+            directory=formic_root,
+            default_excludes=False)
+        files = [f for f in rooted]
+>       assert len(files) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+test/test_formic.py:1193: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Absolute, starting at  /work/src/formic2-1.0.3
+_____________________ TestMiscellaneous.test_filename_case _____________________
+self = <test_formic.TestMiscellaneous object at 0x742bb8da2060>
+    def test_filename_case(self):
+        root = os.path.join(os.path.dirname(os.path.dirname(__file__)), "test")
+        for test in ["lower/lower.txt", "lower/UPPER.txt", "UPPER/lower.txt",
+                     "UPPER/UPPER.txt"]:
+            print("Testing", test)
+            found = [f for f in FileSet(include=test, directory=root)]
+>           assert len(found) == 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+test/test_formic.py:1209: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Testing lower/lower.txt
+____________________ TestMiscellaneous.test_directory_case _____________________
+self = <test_formic.TestMiscellaneous object at 0x742bb8d79b50>
+    def test_directory_case(self):
+        root = os.path.join(os.path.dirname(os.path.dirname(__file__)), "test")
+        sensitive_names = ["/lower/", "/UPP*/"]
+        insensitive_names = ["/LOWER/", "/upp*/"]
+        if os.name == "posix":
+            # FileSet is sensitive
+            for test in sensitive_names:
+                found = [f for f in FileSet(include=test, directory=root)]
+>               assert len(found) == 2
+E               assert 0 == 2
+E                +  where 0 = len([])
+test/test_formic.py:1262: AssertionError
+_______________________ TestMiscellaneous.test_symlinks ________________________
+self = <test_formic.TestMiscellaneous object at 0x742bb8ddf130>
+    def test_symlinks(self):
+        if os.name == 'posix':
+            root = os.path.join(os.path.dirname(os.path.dirname(__file__)), "test/symlinks")
+            pattern = "*.txt"
+            found = [f for f in FileSet(include=pattern, directory=root)]  # symlinks defaults to True
+>           assert len(found) == 3
+E           assert 0 == 3
+E            +  where 0 = len([])
+test/test_formic.py:1294: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_formic.py::TestMiscellaneous::test_search_prune_efficiency
+FAILED test/test_formic.py::TestMiscellaneous::test_filename_case - assert 0 ...
+FAILED test/test_formic.py::TestMiscellaneous::test_directory_case - assert 0...
+FAILED test/test_formic.py::TestMiscellaneous::test_symlinks - assert 0 == 3
+4 failed, 49 passed in 0.36s
+===RUNNER===pytest
+===DONE===

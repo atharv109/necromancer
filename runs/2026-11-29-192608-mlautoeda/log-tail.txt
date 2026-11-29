@@ -1,0 +1,60 @@
+        f"Invalid value '{value}' for dtype '{dtype}'"
+    ) from exc
+TypeError: Invalid value '[3, 1, 3, 1, 3, ..., 2, 1, 3, 1, 3]
+Length: 891
+Categories (4, object): [1, 2, 3, 'Unknown']' for dtype 'category'
+======================================================================
+ERROR: test_theil_U (tests.MLAutoEDA_tests.MLAutoEDATestCase.test_theil_U)
+Test Theil's U coefficient
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/indexing.py", line 2860, in _setitem_single_column
+    self.obj._mgr.column_setitem(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        loc, plane_indexer, value, inplace_only=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/internals/managers.py", line 1566, in column_setitem
+    col_mgr.setitem_inplace(idx, value)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/internals/managers.py", line 2284, in setitem_inplace
+    arr[indexer] = value
+    ~~~^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/arrays/_mixins.py", line 361, in __setitem__
+    value = self._validate_setitem_value(value)
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/arrays/categorical.py", line 1840, in _validate_setitem_value
+    return self._validate_listlike(value)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/arrays/categorical.py", line 2610, in _validate_listlike
+    raise TypeError(
+    ...<2 lines>...
+    )
+TypeError: Cannot set a Categorical with another, without identical categories
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/work/src/MLAutoEDA-0.2.0/tests/MLAutoEDA_tests.py", line 24, in setUp
+    dataframe.loc[:, c] = dataframe[c].cat.add_categories("Unknown").fillna("Unknown")
+    ~~~~~~~~~~~~~^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/indexing.py", line 1010, in __setitem__
+    iloc._setitem_with_indexer(indexer, value, self.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/indexing.py", line 2651, in _setitem_with_indexer
+    self._setitem_with_indexer_split_path(indexer, value, name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/indexing.py", line 2693, in _setitem_with_indexer_split_path
+    self._setitem_single_column(ilocs[0], value, pi)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/pandas/core/indexing.py", line 2879, in _setitem_single_column
+    raise TypeError(
+        f"Invalid value '{value}' for dtype '{dtype}'"
+    ) from exc
+TypeError: Invalid value '[3, 1, 3, 1, 3, ..., 2, 1, 3, 1, 3]
+Length: 891
+Categories (4, object): [1, 2, 3, 'Unknown']' for dtype 'category'
+----------------------------------------------------------------------
+Ran 7 tests in 0.111s
+FAILED (errors=7)
+===PTN==*test*.py
+===RUNNER===unittest
+===DONE===

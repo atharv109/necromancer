@@ -1,0 +1,20 @@
+...F....................................................                 [100%]
+=================================== FAILURES ===================================
+____________________ TestAxis.test_axis_traverse_attribute _____________________
+self = <test.test_axis.TestAxis testMethod=test_axis_traverse_attribute>
+    def test_axis_traverse_attribute(self):
+        "Test the attribute doctree traversal."
+>       self.assertAttributeTraversal(
+            Axis('attribute').traverse,
+            set(['backrefs', 'names', 'classes', 'dupnames', 'ids']))
+test/test_axis.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_axis.py:27: in assertAttributeTraversal
+    self.assertEqual(attributes, matches)
+E   AssertionError: Items in the second set but not the first:
+E   'backrefs'
+=========================== short test summary info ============================
+FAILED test/test_axis.py::TestAxis::test_axis_traverse_attribute - AssertionE...
+1 failed, 55 passed in 0.23s
+===RUNNER===pytest
+===DONE===

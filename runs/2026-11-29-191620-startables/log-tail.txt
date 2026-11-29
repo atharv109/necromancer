@@ -1,0 +1,9 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+pyscheme/parse.py:16
+  /work/src/startables-0.8.5/pyscheme/parse.py:16: SyntaxWarning: invalid escape sequence '\('
+    if re.match('\(.*\)$', s, re.MULTILINE):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 0.08s
+===RUNNER===pytest
+===DONE===

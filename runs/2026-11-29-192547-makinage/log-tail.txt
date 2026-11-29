@@ -1,0 +1,40 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_operators.py ___________________
+ImportError while importing test module '/work/src/makinage-0.8.0/tests/test_operators.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_operators.py:1: in <module>
+    from makinage.operator import initialize_topics
+makinage/operator.py:15: in <module>
+    import cyclotron_aiokafka as kafka
+/tmp/.local/lib/python3.13/site-packages/cyclotron_aiokafka/__init__.py:5: in <module>
+    from .kafka import Sink, Source, DataFeedMode, DataSourceType
+/tmp/.local/lib/python3.13/site-packages/cyclotron_aiokafka/kafka.py:16: in <module>
+    from kafka.partitioner import murmur2
+E   ModuleNotFoundError: No module named 'kafka'
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/rx/internal/constants.py:4
+  /tmp/.local/lib/python3.13/site-packages/rx/internal/constants.py:4: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    UTC_ZERO = datetime.utcfromtimestamp(0)
+tests/driver/test_app_sink.py:16
+  /work/src/makinage-0.8.0/tests/driver/test_app_sink.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/driver/test_app_sink.py:61
+  /work/src/makinage-0.8.0/tests/driver/test_app_sink.py:61: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/driver/test_app_source.py:14
+  /work/src/makinage-0.8.0/tests/driver/test_app_source.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/driver/test_app_source.py:56
+  /work/src/makinage-0.8.0/tests/driver/test_app_source.py:56: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_operators.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 skipped, 5 warnings, 1 error in 0.96s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+----------------------------- Captured stderr call -----------------------------
+/bin/sh: 1: jupyter: not found
+_______________________________ test_can_disable _______________________________
+    @pytest.mark.run(order=4)
+    def test_can_disable():
+>       subprocess.run('jupyter nbextension disable jupytemplate/main --sys-prefix', shell=True).check_returncode()
+tests/test_install.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = CompletedProcess(args='jupyter nbextension disable jupytemplate/main --sys-prefix', returncode=127)
+    def check_returncode(self):
+        """Raise CalledProcessError if the exit code is non-zero."""
+        if self.returncode:
+>           raise CalledProcessError(self.returncode, self.args, self.stdout,
+                                     self.stderr)
+E           subprocess.CalledProcessError: Command 'jupyter nbextension disable jupytemplate/main --sys-prefix' returned non-zero exit status 127.
+/usr/local/lib/python3.13/subprocess.py:509: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/bin/sh: 1: jupyter: not found
+______________________________ test_can_uninstall ______________________________
+    @pytest.mark.run(order=5)
+    def test_can_uninstall():
+>       subprocess.run('jupyter nbextension uninstall --py jupytemplate --sys-prefix', shell=True).check_returncode()
+tests/test_install.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = CompletedProcess(args='jupyter nbextension uninstall --py jupytemplate --sys-prefix', returncode=127)
+    def check_returncode(self):
+        """Raise CalledProcessError if the exit code is non-zero."""
+        if self.returncode:
+>           raise CalledProcessError(self.returncode, self.args, self.stdout,
+                                     self.stderr)
+E           subprocess.CalledProcessError: Command 'jupyter nbextension uninstall --py jupytemplate --sys-prefix' returned non-zero exit status 127.
+/usr/local/lib/python3.13/subprocess.py:509: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/bin/sh: 1: jupyter: not found
+=============================== warnings summary ===============================
+tests/test_install.py:6
+  /work/src/jupytemplate-0.3.0/tests/test_install.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.run - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.run(order=1)
+tests/test_install.py:11
+  /work/src/jupytemplate-0.3.0/tests/test_install.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.run - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.run(order=2)
+tests/test_install.py:16
+  /work/src/jupytemplate-0.3.0/tests/test_install.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.run - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.run(order=3)
+tests/test_install.py:21
+  /work/src/jupytemplate-0.3.0/tests/test_install.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.run - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.run(order=4)
+tests/test_install.py:26
+  /work/src/jupytemplate-0.3.0/tests/test_install.py:26: PytestUnknownMarkWarning: Unknown pytest.mark.run - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.run(order=5)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_install.py::test_can_install_package - subprocess.CalledPro...
+FAILED tests/test_install.py::test_can_install - subprocess.CalledProcessErro...
+FAILED tests/test_install.py::test_can_enable - subprocess.CalledProcessError...
+FAILED tests/test_install.py::test_can_disable - subprocess.CalledProcessErro...
+FAILED tests/test_install.py::test_can_uninstall - subprocess.CalledProcessEr...
+5 failed, 1 passed, 5 warnings in 0.35s
+===RUNNER===pytest
+===DONE===

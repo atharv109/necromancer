@@ -1,0 +1,60 @@
+        tiles: str | xyzservices.TileProvider = "OpenStreetMap",
+        min_zoom: int | None = None,
+        max_zoom: int | None = None,
+        max_native_zoom: int | None = None,
+        attr: str | None = None,
+        detect_retina: bool = False,
+        name: str | None = None,
+        overlay: bool = False,
+        control: bool = True,
+        show: bool = True,
+        no_wrap: bool = False,
+        subdomains: str = "abc",
+        tms: bool = False,
+        opacity: float = 1,
+        **kwargs,
+    ):
+        if isinstance(tiles, str):
+            if tiles.lower() == "openstreetmap":
+                tiles = "OpenStreetMap Mapnik"
+                if name is None:
+                    name = "openstreetmap"
+            try:
+                tiles = xyzservices.providers.query_name(tiles)
+            except ValueError:
+                # no match, likely a custom URL
+                pass
+        if isinstance(tiles, xyzservices.TileProvider):
+            attr = attr if attr else tiles.html_attribution  # type: ignore
+            min_zoom = min_zoom or tiles.get("min_zoom")
+            max_zoom = max_zoom or tiles.get("max_zoom")
+            subdomains = tiles.get("subdomains", subdomains)
+            if name is None:
+                name = tiles.name.replace(".", "").lower()
+            tiles = tiles.build_url(fill_subdomain=False, scale_factor="{r}")  # type: ignore
+        self.tile_name = (
+            name if name is not None else "".join(tiles.lower().strip().split())
+        )
+        super().__init__(
+            name=self.tile_name, overlay=overlay, control=control, show=show
+        )
+        self._name = "TileLayer"
+        self.tiles = tiles
+        if not attr:
+>           raise ValueError("Custom tiles must have an attribution.")
+E           ValueError: Custom tiles must have an attribution.
+/tmp/.local/lib/python3.13/site-packages/folium/raster_layers.py:141: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_activities.py::test_activity_load - FileNotFoundError: [Err...
+FAILED tests/test_activities.py::test_fetch_activities - OSError: pytest: rea...
+FAILED tests/test_map.py::test_Map_columns - ValueError: Custom tiles must ha...
+FAILED tests/test_map.py::test_map_center - ValueError: Custom tiles must hav...
+FAILED tests/test_map.py::test_activity_types[All-expected0] - ValueError: Cu...
+FAILED tests/test_map.py::test_activity_types[Run-expected1] - ValueError: Cu...
+FAILED tests/test_map.py::test_activity_types[activity_types2-expected2] - Va...
+FAILED tests/test_map.py::test_coords_by_type[True-expected0] - ValueError: C...
+FAILED tests/test_map.py::test_coords_by_type[False-expected1] - ValueError: ...
+ERROR tests/test_map.py::test_heatmap - ValueError: Custom tiles must have an...
+9 failed, 2 passed, 1 error in 1.08s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        args = ["examples/tings3.csv", "-z", "sed", r"[A-Z]//X//alias,id"]
+>       res = runclick(args)
+              ^^^^^^^^^^^^^^
+tests/test_zed.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+args = (['examples/tings3.csv', '-z', 'sed', '[A-Z]//X//alias,id'],)
+    def runclick(*args):
+>       return CliRunner(mix_stderr=False).invoke(cli, *args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
+tests/test_zed.py:13: TypeError
+_______________________________ test_zed_sortby ________________________________
+    def test_zed_sortby():
+        args = ["examples/fruits.csv", "-z", "sortby", "product:asc,season,revenue:desc"]
+>       res = runclick(args)
+              ^^^^^^^^^^^^^^
+tests/test_zed.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+args = (['examples/fruits.csv', '-z', 'sortby', 'product:asc,season,revenue:desc'],)
+    def runclick(*args):
+>       return CliRunner(mix_stderr=False).invoke(cli, *args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
+tests/test_zed.py:13: TypeError
+______________________________ test_zed_multifoo _______________________________
+    def test_zed_multifoo():
+        args = [
+            "examples/fruits.csv",
+            "-z",
+            "sed",
+            r"ora\w+//citrus",
+            "-z",
+            "query",
+            "product == 'citrus' | revenue > 100",
+            "-z",
+            "sortby",
+            "product:asc,season,revenue:desc",
+        ]
+>       res = runclick(args)
+              ^^^^^^^^^^^^^^
+tests/test_zed.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+args = (['examples/fruits.csv', '-z', 'sed', 'ora\\w+//citrus', '-z', 'query', ...],)
+    def runclick(*args):
+>       return CliRunner(mix_stderr=False).invoke(cli, *args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
+tests/test_zed.py:13: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_no_options_just_input_file - TypeError: CliRun...
+FAILED tests/test_zed.py::test_zed_dropna_any - TypeError: CliRunner.__init__...
+FAILED tests/test_zed.py::test_zed_dropna_within_cols - TypeError: CliRunner....
+FAILED tests/test_zed.py::test_zed_query - TypeError: CliRunner.__init__() go...
+FAILED tests/test_zed.py::test_zed_sed_default - TypeError: CliRunner.__init_...
+FAILED tests/test_zed.py::test_zed_sed_on_cols - TypeError: CliRunner.__init_...
+FAILED tests/test_zed.py::test_zed_sortby - TypeError: CliRunner.__init__() g...
+FAILED tests/test_zed.py::test_zed_multifoo - TypeError: CliRunner.__init__()...
+8 failed, 1 passed in 0.57s
+===RUNNER===pytest
+===DONE===

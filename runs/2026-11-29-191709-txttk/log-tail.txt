@@ -1,0 +1,18 @@
+................................................................         [100%]
+=============================== warnings summary ===============================
+txttk/nlptools.py:29
+  /work/src/txttk-0.11.0/txttk/nlptools.py:29: SyntaxWarning: invalid escape sequence '\d'
+    number_pattern = ['\d+\.\d+']
+txttk/nlptools.py:30
+  /work/src/txttk-0.11.0/txttk/nlptools.py:30: SyntaxWarning: invalid escape sequence '\w'
+    arr_pattern = ['(?: \w\.){2,3}|(?:\A|\s)(?:\w\.){2,3}|[A-Z]\. [a-z]|\svs\. |et al\.|Fig\. \d|approx\.|(?:Prof|Dr)\. (?:[A-Z]\.)?']
+txttk/nlptools.py:83
+  /work/src/txttk-0.11.0/txttk/nlptools.py:83: SyntaxWarning: invalid escape sequence '\]'
+    non_space_pattern = r'[{}]|\w'.format(re.escape('!"#$%&()*,./:;<=>?@[\]^_-`{|}~'))
+txttk/nlptools.py:45
+  /work/src/txttk-0.11.0/txttk/nlptools.py:45: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    return [r for r in result.split('###linebreak###') if r is not '']
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+64 passed, 4 warnings in 0.11s
+===RUNNER===pytest
+===DONE===

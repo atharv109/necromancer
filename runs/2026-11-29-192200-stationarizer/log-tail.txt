@@ -1,0 +1,60 @@
+ Transformations: ['Detrend'].
+INFO     stationarizer:core.py:236 --Unit Root Process--
+ ADF corrected p-val: 1.0, H0 rejected: False.
+KPSS corrected p-val: 0.054357142857142854, H0 rejected: False.
+Conclusion: Not enough proof to reject both null hypothesis.
+ Transformations: ['Detrend', 'Diffrentiate'].
+INFO     stationarizer:core.py:236 --Trend Stationary Process w/ Unit Root--
+ ADF corrected p-val: 1.0, H0 rejected: False.
+KPSS corrected p-val: 0.054357142857142854, H0 rejected: False.
+Conclusion: Not enough proof to reject both null hypothesis.
+ Transformations: ['Detrend', 'Diffrentiate'].
+INFO     stationarizer:core.py:248 Pre-transformation shape: (1000, 4), #NA: 0
+INFO     stationarizer:core.py:255 Applying transformations...
+INFO     stationarizer:core.py:259 Detrending Gaussian White Noise Process (len=1000).
+DEBUG    stationarizer:core.py:261 # NaN after detrending: 0
+INFO     stationarizer:core.py:267 Gaussian White Noise Process transformed (len=1000).
+INFO     stationarizer:core.py:259 Detrending Trend Stationary Process (len=1000).
+DEBUG    stationarizer:core.py:261 # NaN after detrending: 0
+INFO     stationarizer:core.py:267 Trend Stationary Process transformed (len=1000).
+INFO     stationarizer:core.py:259 Detrending Unit Root Process (len=1000).
+DEBUG    stationarizer:core.py:261 # NaN after detrending: 0
+INFO     stationarizer:core.py:263 Diffrentiating Unit Root Process (len=1000).
+DEBUG    stationarizer:core.py:265 # NaN after diffrencing: 0
+INFO     stationarizer:core.py:267 Unit Root Process transformed (len=999).
+INFO     stationarizer:core.py:259 Detrending Trend Stationary Process w/ Unit Root (len=1000).
+DEBUG    stationarizer:core.py:261 # NaN after detrending: 0
+INFO     stationarizer:core.py:263 Diffrentiating Trend Stationary Process w/ Unit Root (len=1000).
+DEBUG    stationarizer:core.py:265 # NaN after diffrencing: 0
+INFO     stationarizer:core.py:267 Trend Stationary Process w/ Unit Root transformed (len=999).
+INFO     stationarizer:core.py:271 Min length to trim to: 999
+DEBUG    stationarizer:core.py:276 #NA trimmed Gaussian White Noise Process (len=999): 0
+DEBUG    stationarizer:core.py:276 #NA trimmed Trend Stationary Process (len=999): 0
+DEBUG    stationarizer:core.py:276 #NA trimmed Unit Root Process (len=999): 0
+DEBUG    stationarizer:core.py:276 #NA trimmed Trend Stationary Process w/ Unit Root (len=999): 0
+DEBUG    stationarizer:core.py:281 trimmed df shape: (999, 4)
+INFO     stationarizer:core.py:287 Post trimming shape: (999, 4)
+INFO     stationarizer:core.py:299 2 series (50.0%) found with conclusion: The likely does not have a unit root, but rather is trend stationary..
+INFO     stationarizer:core.py:299 2 series (50.0%) found with conclusion: Not enough proof to reject both null hypothesis..
+=============================== warnings summary ===============================
+tests/test_simple_auto_statio.py::test_simple_autostatio
+tests/test_simple_auto_statio.py::test_simple_autostatio
+tests/test_simple_auto_statio.py::test_simple_autostatio
+tests/test_simple_auto_statio.py::test_simple_autostatio
+  /work/src/stationarizer-0.0.11/stationarizer/core.py:171: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+    result = adfuller(srs, regression="ct")
+tests/test_simple_auto_statio.py::test_simple_autostatio
+  /work/src/stationarizer-0.0.11/stationarizer/core.py:191: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+    result = kpss(srs, regression="ct")
+tests/test_simple_auto_statio.py::test_simple_autostatio
+  /work/src/stationarizer-0.0.11/stationarizer/core.py:191: FutureWarning: kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+    result = kpss(srs, regression="ct")
+tests/test_simple_auto_statio.py::test_simple_autostatio
+  /work/src/stationarizer-0.0.11/stationarizer/core.py:191: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+    result = kpss(srs, regression="ct")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_simple_auto_statio.py::test_simple_autostatio - KeyError: 0
+1 failed, 7 warnings in 2.30s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+/tmp/.local/lib/python3.13/site-packages/qpsphere/models/_bhfield/__init__.py:5: in <module>
+    from . import fetch  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/qpsphere/models/_bhfield/fetch.py:5: in <module>
+    from pkg_resources import resource_filename
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_________________ ERROR collecting tests/test_displacement.py __________________
+ImportError while importing test module '/work/src/cellsino-0.5.0/tests/test_displacement.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_displacement.py:3: in <module>
+    from cellsino import sinogram
+cellsino/__init__.py:3: in <module>
+    from .sinogram import Sinogram  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cellsino/sinogram.py:7: in <module>
+    from .propagators import prop_dict
+cellsino/propagators/__init__.py:1: in <module>
+    from .pp_rytov import Rytov
+cellsino/propagators/pp_rytov.py:2: in <module>
+    import qpsphere
+/tmp/.local/lib/python3.13/site-packages/qpsphere/__init__.py:2: in <module>
+    from . import cnvnc  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/qpsphere/cnvnc.py:4: in <module>
+    from . import imagefit
+/tmp/.local/lib/python3.13/site-packages/qpsphere/imagefit/__init__.py:1: in <module>
+    from .alg import match_phase
+/tmp/.local/lib/python3.13/site-packages/qpsphere/imagefit/alg.py:9: in <module>
+    from .interp import SpherePhaseInterpolator
+/tmp/.local/lib/python3.13/site-packages/qpsphere/imagefit/interp.py:5: in <module>
+    from .. import models
+/tmp/.local/lib/python3.13/site-packages/qpsphere/models/__init__.py:4: in <module>
+    from .mod_mie import mie
+/tmp/.local/lib/python3.13/site-packages/qpsphere/models/mod_mie.py:6: in <module>
+    from ._bhfield import simulate_sphere
+/tmp/.local/lib/python3.13/site-packages/qpsphere/models/_bhfield/__init__.py:5: in <module>
+    from . import fetch  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/qpsphere/models/_bhfield/fetch.py:5: in <module>
+    from pkg_resources import resource_filename
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/nrefocus/iface/__init__.py:21
+  /tmp/.local/lib/python3.13/site-packages/nrefocus/iface/__init__.py:21: UserWarning: Interface 'RefocusCupy' unavailable!
+    warnings.warn("Interface 'RefocusCupy' unavailable!")
+../../../tmp/.local/lib/python3.13/site-packages/qpretrieve/fourier/__init__.py:19
+  /tmp/.local/lib/python3.13/site-packages/qpretrieve/fourier/__init__.py:19: UserWarning: Interface 'FFTFilterCupy' unavailable!
+    warnings.warn("Interface 'FFTFilterCupy' unavailable!")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_basic.py
+ERROR tests/test_displacement.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 2 errors in 1.45s
+===RUNNER===pytest
+===DONE===

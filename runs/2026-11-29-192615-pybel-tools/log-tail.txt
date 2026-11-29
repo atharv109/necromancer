@@ -1,0 +1,60 @@
+    from pybel import BELGraph
+/tmp/.local/lib/python3.13/site-packages/pybel/__init__.py:12: in <module>
+    from .io.api import dump, load
+/tmp/.local/lib/python3.13/site-packages/pybel/io/__init__.py:10: in <module>
+    from .api import dump, load
+/tmp/.local/lib/python3.13/site-packages/pybel/io/api.py:9: in <module>
+    from pkg_resources import iter_entry_points
+E   ModuleNotFoundError: No module named 'pkg_resources'
+____________ ERROR collecting tests/test_reified_graph_assembler.py ____________
+ImportError while importing test module '/work/src/pybel_tools-0.9.1/tests/test_reified_graph_assembler.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_reified_graph_assembler.py:9: in <module>
+    from pybel import BELGraph
+/tmp/.local/lib/python3.13/site-packages/pybel/__init__.py:12: in <module>
+    from .io.api import dump, load
+/tmp/.local/lib/python3.13/site-packages/pybel/io/__init__.py:10: in <module>
+    from .api import dump, load
+/tmp/.local/lib/python3.13/site-packages/pybel/io/api.py:9: in <module>
+    from pkg_resources import iter_entry_points
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________________ ERROR collecting tests/test_utils.py _____________________
+ImportError while importing test module '/work/src/pybel_tools-0.9.1/tests/test_utils.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_utils.py:5: in <module>
+    from pybel_tools.utils import min_tanimoto_set_similarity
+/tmp/.local/lib/python3.13/site-packages/pybel_tools/utils.py:16: in <module>
+    from pybel import BELGraph
+/tmp/.local/lib/python3.13/site-packages/pybel/__init__.py:12: in <module>
+    from .io.api import dump, load
+/tmp/.local/lib/python3.13/site-packages/pybel/io/__init__.py:10: in <module>
+    from .api import dump, load
+/tmp/.local/lib/python3.13/site-packages/pybel/io/api.py:9: in <module>
+    from pkg_resources import iter_entry_points
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/test_analysis_stability.py
+ERROR tests/test_assemblers/test_summary_html.py
+ERROR tests/test_causalr.py
+ERROR tests/test_heat.py
+ERROR tests/test_integrate.py
+ERROR tests/test_mapping.py
+ERROR tests/test_mutation/test_bound.py
+ERROR tests/test_mutation/test_collapse.py
+ERROR tests/test_mutation/test_enrich.py
+ERROR tests/test_mutation/test_inference.py
+ERROR tests/test_node_utils.py
+ERROR tests/test_reified_graph_assembler.py
+ERROR tests/test_utils.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 13 errors during collection !!!!!!!!!!!!!!!!!!!
+13 errors in 0.57s
+===RUNNER===pytest
+===DONE===
