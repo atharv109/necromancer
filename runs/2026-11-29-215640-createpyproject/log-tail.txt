@@ -1,0 +1,16 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ CliTest.test_create ______________________________
+self = <tests.test_cli.CliTest testMethod=test_create>
+    def test_create(self):
+        runner = CliRunner()
+        result = runner.invoke(cli.main, ['create'])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+tests/test_cli.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::CliTest::test_create - assert 1 == 0
+1 failed in 0.05s
+===RUNNER===pytest
+===DONE===

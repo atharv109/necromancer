@@ -1,0 +1,26 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_application.py ___________________
+'yield' keyword is allowed in fixtures, but not in tests (test_check_missing)
+___________________ ERROR collecting test/test_ast_tools.py ____________________
+'yield' keyword is allowed in fixtures, but not in tests (test_transform_file_offset)
+________________ ERROR collecting test/test_docstring_tools.py _________________
+'yield' keyword is allowed in fixtures, but not in tests (test_parameter_from_ast)
+___________________ ERROR collecting test/test_type_tools.py ___________________
+'yield' keyword is allowed in fixtures, but not in tests (test_describe_type_annotation)
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/astor/op_util.py:92
+  /tmp/.local/lib/python3.13/site-packages/astor/op_util.py:92: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    precedence_data = dict((getattr(ast, x, None), z) for x, y, z in op_data)
+test/test_docstring_tools.py:992
+  /work/src/numpydoctor-1.1/test/test_docstring_tools.py:992: SyntaxWarning: invalid escape sequence '\o'
+    .. math:: X(e^{j\omega } ) = x(n)e^{ - j\omega n}
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_application.py - Failed: 'yield' keyword is allowed in fixtur...
+ERROR test/test_ast_tools.py - Failed: 'yield' keyword is allowed in fixtures...
+ERROR test/test_docstring_tools.py - Failed: 'yield' keyword is allowed in fi...
+ERROR test/test_type_tools.py - Failed: 'yield' keyword is allowed in fixture...
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 4 errors in 0.22s
+===RUNNER===pytest
+===DONE===

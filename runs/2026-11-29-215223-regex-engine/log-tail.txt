@@ -1,0 +1,9 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+regex_engine/regex_generator.py:197
+  /work/src/regex_engine-1.1.0/regex_engine/regex_generator.py:197: SyntaxWarning: invalid escape sequence '\.'
+    f"{start_appender_str}{non_fractional_part}\.{''.join(fractional_part)}[0-9]*"
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 0.01s
+===RUNNER===pytest
+===DONE===

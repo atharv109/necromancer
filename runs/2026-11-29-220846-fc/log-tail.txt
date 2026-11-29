@@ -1,0 +1,60 @@
+          lambda x:
+            x*=2
+            return x
+        '''
+      )).done() == [2, 4, 6]
+tests/test_fc.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lambdaBodyString = '\n      lambda x:\n        x*=2\n        return x\n    '
+    def makeMultiLineLambda(lambdaBodyString):
+      '''
+      lambda x: # x == 0
+        x=x+1
+        x=x+2
+        return x # x == 3
+      '''
+      def getRS(n=32):
+        chars = 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpeQqRrSsTtUuVvWwXxYyZz'
+        number = '0123456789'
+        alls = chars + number
+        sum = ''
+        for i in range(0, n):
+          if i == 0:
+            sum += choice(chars)
+          else:
+            sum += choice(alls)
+        return sum
+      headRe = "lambda\s+([\w\d,*_=]+):"
+      try:
+        param = search(headRe, lambdaBodyString)
+        param = param.group()
+        param = findall(headRe, param)[0]
+        funcName = getRS()
+        head = "def " + funcName + "({param}):".format(param=param)
+        spaceN = search(headRe, lambdaBodyString).span()[0] - 1
+        body = sub(headRe, '', lambdaBodyString)
+        body = sub("^\s{" + str(spaceN) + "}", "", body)
+        exec(head + body.format(self=funcName))
+        globals()[funcName] = eval(funcName)
+        return eval(funcName)
+      except Exception as e:
+>       raise FcFormatError(lambdaBodyString + " has format error," + str(e))
+E       fc.fc.FcFormatError: 
+E             lambda x:
+E               x*=2
+E               return x
+E            has format error,name 'htiHqSuvJZbdwNzS1zt9hsKvxYczWMr5' is not defined
+fc/fc.py:59: FcFormatError
+=============================== warnings summary ===============================
+fc/fc.py:42
+  /work/src/fc-0.1.12/fc/fc.py:42: SyntaxWarning: invalid escape sequence '\s'
+    headRe = "lambda\s+([\w\d,*_=]+):"
+fc/fc.py:52
+  /work/src/fc-0.1.12/fc/fc.py:52: SyntaxWarning: invalid escape sequence '\s'
+    body = sub("^\s{" + str(spaceN) + "}", "", body)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_fc.py::test_makeMultiLineLambda - fc.fc.FcFormatError: 
+1 failed, 42 passed, 2 warnings in 0.05s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        offset_cd = endrec[_ECD_OFFSET]         # offset of central directory
+        # "concat" is zero, unless zip was concatenated to another file
+        concat = endrec[_ECD_LOCATION] - size_cd - offset_cd
+        if endrec[_ECD_SIGNATURE] == stringEndArchive64:
+            # If Zip64 extension structures are present, account for them
+            concat -= (sizeEndCentDir64 + sizeEndCentDir64Locator)
+        # start_dir:  Position of start of central directory
+        start_dir = offset_cd + concat
+        fp.seek(start_dir, 0)
+        data = fp.read(size_cd)
+        fp = BytesIO(data)
+        total = 0
+        file_count = 0
+        while total < size_cd:
+            centdir = fp.read(sizeCentralDir)
+            if len(centdir) != sizeCentralDir:
+                raise BadZipFile("Truncated central directory")
+            centdir = struct.unpack(structCentralDir, centdir)
+            if centdir[_CD_SIGNATURE] != stringCentralDir:
+                raise BadZipFile("Bad magic number for central directory")
+            filename = fp.read(centdir[_CD_FILENAME_LENGTH])
+            flags = centdir[5]
+            if flags & _UTF8_EXTENSION_FLAG:
+                # UTF-8 file names extension
+                filename = filename.decode('utf-8')
+            else:
+                # Historical ZIP filename encoding
+                filename = filename.decode('cp437')
+            # Create ZipInfo instance to store file information
+            x = ZipInfo(filename)
+            x.extra = fp.read(centdir[_CD_EXTRA_FIELD_LENGTH])
+            x.comment = fp.read(centdir[_CD_COMMENT_LENGTH])
+            x.header_offset = centdir[_CD_LOCAL_HEADER_OFFSET]
+            (x.create_version, x.create_system, x.extract_version, x.reserved,
+             x.flag_bits, x.compress_type, t, d,
+             x.CRC, x.compress_size, x.file_size) = centdir[1:12]
+            if x.extract_version > MAX_EXTRACT_VERSION:
+                raise NotImplementedError("zip file version %.1f" %
+                                          (x.extract_version / 10))
+            x.volume, x.internal_attr, x.external_attr = centdir[15:18]
+            # Convert date/time code to (year, month, day, hour, min, sec)
+            x._raw_time = t
+            x.date_time = ((d >> 9) + 1980, (d >> 5) & 0xF, d & 0x1F,
+                           t >> 11, (t >> 5) & 0x3F, (t & 0x1F) * 2)
+>           x._decodeExtra()
+E           TypeError: ZipInfo._decodeExtra() missing 1 required positional argument: 'filename_crc'
+zipfile2/_lean_zipfile.py:191: TypeError
+=============================== warnings summary ===============================
+zipfile2/tests/test__zipfile.py::TestZipFile::test_multiple_archives_read
+  /usr/local/lib/python3.13/zipfile/__init__.py:1686: UserWarning: Duplicate name: 'file.py'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED zipfile2/tests/test__lean_zipfile.py::TestLeanZipFile::test_get_infos
+FAILED zipfile2/tests/test__lean_zipfile.py::TestLeanZipFile::test_read_from_name
+FAILED zipfile2/tests/test__lean_zipfile.py::TestLeanZipFile::test_read_from_zinfo
+FAILED zipfile2/tests/test__lean_zipfile.py::TestLeanZipFile::test_simple - T...
+4 failed, 24 passed, 1 warning in 0.23s
+===RUNNER===pytest
+===DONE===

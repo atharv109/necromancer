@@ -1,0 +1,23 @@
+==================================== ERRORS ====================================
+_________ ERROR collecting boardex_salesforce/tests/test_connection.py _________
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:161: in exec_module
+    source_stat, co = _rewrite_test(fn, self.config)
+/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:360: in _rewrite_test
+    co = compile(tree, fn_, "exec", dont_inherit=True)
+E   TypeError: required field "lineno" missing from alias
+=========================== short test summary info ============================
+ERROR boardex_salesforce/tests/test_connection.py - TypeError: required field...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.06s
+===RUNNER===pytest
+===DONE===

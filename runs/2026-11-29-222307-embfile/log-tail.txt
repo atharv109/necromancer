@@ -1,0 +1,28 @@
+ImportError while loading conftest '/work/src/embfile-0.1.1/tests/conftest.py'.
+tests/conftest.py:7: in <module>
+    from embfile._utils import sample_dict_subset, shuffled
+/tmp/.local/lib/python3.13/site-packages/embfile/__init__.py:1: in <module>
+    from embfile._embfile import (FORMATS, BuildMatrixOutput, associate_extension, build_matrix, open,
+/tmp/.local/lib/python3.13/site-packages/embfile/_embfile.py:10: in <module>
+    from embfile.formats import BinaryEmbFile, TextEmbFile, VVMEmbFile
+/tmp/.local/lib/python3.13/site-packages/embfile/formats/__init__.py:4: in <module>
+    from embfile.formats.vvm import VVMEmbFile
+/tmp/.local/lib/python3.13/site-packages/embfile/formats/vvm.py:91: in <module>
+    class VVMEmbFile(EmbFile, Word2Vector):
+/tmp/.local/lib/python3.13/site-packages/embfile/formats/vvm.py:192: in VVMEmbFile
+    @overrides
+     ^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/overrides/overrides.py:83: in overrides
+    return _overrides(method, check_signature, check_at_runtime)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/overrides/overrides.py:172: in _overrides
+    _validate_method(method, super_class, check_signature)
+/tmp/.local/lib/python3.13/site-packages/overrides/overrides.py:191: in _validate_method
+    ensure_signature_is_compatible(super_method, method, is_static)
+/tmp/.local/lib/python3.13/site-packages/overrides/signature.py:103: in ensure_signature_is_compatible
+    ensure_return_type_compatibility(super_type_hints, sub_type_hints, method_name)
+/tmp/.local/lib/python3.13/site-packages/overrides/signature.py:303: in ensure_return_type_compatibility
+    raise TypeError(
+E   TypeError: VVMEmbFile._loader: return type `None` is not a `<class 'embfile.core.loaders.VectorsLoader'>`.
+===RUNNER===pytest
+===DONE===

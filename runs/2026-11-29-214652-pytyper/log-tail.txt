@@ -1,0 +1,26 @@
+.............F......                                                     [100%]
+=================================== FAILURES ===================================
+______________________________ test_findillegals _______________________________
+    def test_findillegals():
+    	collection = ["The", "quick", 1, ["b", "r", "o", "w", "n"], "fox", "jumps", "over", "the", "lazy", "dog."]
+    	result = findillegals(collection, str)
+    	expected = ["int", "list"]
+>   	assert result == expected
+E    AssertionError: assert ['list', 'int'] == ['int', 'list']
+E      
+E      At index 0 diff: 'list' != 'int'
+E      Use -v to get more diff
+pytyper/tests/test_exceptions.py:13: AssertionError
+=============================== warnings summary ===============================
+pytyper/core/managers/TestData.py:4
+  /work/src/pytyper-0.1.3/pytyper/core/managers/TestData.py:4: PytestCollectionWarning: cannot collect test class 'TestData' because it has a __init__ constructor (from: pytyper/tests/managers/test_SessionData.py)
+    class TestData:
+pytyper/core/managers/TestData.py:4
+  /work/src/pytyper-0.1.3/pytyper/core/managers/TestData.py:4: PytestCollectionWarning: cannot collect test class 'TestData' because it has a __init__ constructor (from: pytyper/tests/managers/test_TestData.py)
+    class TestData:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED pytyper/tests/test_exceptions.py::test_findillegals - AssertionError: ...
+1 failed, 19 passed, 2 warnings in 0.04s
+===RUNNER===pytest
+===DONE===

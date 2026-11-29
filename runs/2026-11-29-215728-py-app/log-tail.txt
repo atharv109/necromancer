@@ -1,0 +1,17 @@
+.F........                                                               [100%]
+=================================== FAILURES ===================================
+_________________________ TestContent.test_broken_file _________________________
+self = <app.tests.test_content.TestContent testMethod=test_broken_file>
+    def test_broken_file(self):
+        content = self.content()
+        with open(content.path, "w") as fp:
+            fp.write("Offset: 20000\n")
+>       with self.assertRaises(app.content.InvalidFileFormat):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: InvalidFileFormat not raised
+app/tests/test_content.py:125: AssertionError
+=========================== short test summary info ============================
+FAILED app/tests/test_content.py::TestContent::test_broken_file - AssertionEr...
+1 failed, 9 passed in 0.04s
+===RUNNER===pytest
+===DONE===

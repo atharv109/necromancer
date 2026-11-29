@@ -1,0 +1,60 @@
+                                    distance_matrix.update({(tmp[0], header[i]): int(tmp[i + 1])})
+        except FileNotFoundError:
+>           raise Exception('File {} not found!'.format(path_to_file))
+E           Exception: File /work/src/pyMSA-0.8.1/pymsa/tests/test_matrix.txt not found!
+pymsa/core/substitution_matrix.py:68: Exception
+_ FileMatrixTestCases.test_should_get_distance_return_the_correct_values_if_there_are_no_gaps _
+path_to_file = '/work/src/pyMSA-0.8.1/pymsa/tests/test_matrix.txt'
+    @staticmethod
+    def read_matrix_from_file(path_to_file: str) -> dict:
+        distance_matrix = {}
+        header = ()
+        try:
+>           with open(path_to_file, 'r') as matrix:
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/pyMSA-0.8.1/pymsa/tests/test_matrix.txt'
+pymsa/core/substitution_matrix.py:54: FileNotFoundError
+During handling of the above exception, another exception occurred:
+self = <pymsa.tests.test_substitution_matrix.FileMatrixTestCases testMethod=test_should_get_distance_return_the_correct_values_if_there_are_no_gaps>
+    def test_should_get_distance_return_the_correct_values_if_there_are_no_gaps(self):
+>       matrix = FileMatrix(path=os.path.dirname(__file__) + '/test_matrix.txt')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pymsa/tests/test_substitution_matrix.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pymsa/core/substitution_matrix.py:46: in __init__
+    self.distance_matrix = self.read_matrix_from_file(path)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+path_to_file = '/work/src/pyMSA-0.8.1/pymsa/tests/test_matrix.txt'
+    @staticmethod
+    def read_matrix_from_file(path_to_file: str) -> dict:
+        distance_matrix = {}
+        header = ()
+        try:
+            with open(path_to_file, 'r') as matrix:
+                for line in matrix.readlines():
+                    if not line.startswith('#') and line.strip():
+                        # remove leading and trailing spaces and then replace consecutive whitespace characters
+                        tmp = re.sub("\s+", " ", line.strip()).split(" ")
+                        # if not header was specified, use the first line from the input file
+                        if line.startswith(' '):
+                            header = tmp
+                        else:
+                            for i in range(len(header) - 1):
+                                if (tmp[0], header[i + 1]) not in matrix and (header[i + 1], tmp[0]) not in matrix:
+                                    distance_matrix.update({(tmp[0], header[i]): int(tmp[i + 1])})
+        except FileNotFoundError:
+>           raise Exception('File {} not found!'.format(path_to_file))
+E           Exception: File /work/src/pyMSA-0.8.1/pymsa/tests/test_matrix.txt not found!
+pymsa/core/substitution_matrix.py:68: Exception
+=============================== warnings summary ===============================
+pymsa/core/substitution_matrix.py:58
+  /work/src/pyMSA-0.8.1/pymsa/core/substitution_matrix.py:58: SyntaxWarning: invalid escape sequence '\s'
+    tmp = re.sub("\s+", " ", line.strip()).split(" ")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED pymsa/tests/test_substitution_matrix.py::FileMatrixTestCases::test_should_default_gap_penalty_be_minus_eight
+FAILED pymsa/tests/test_substitution_matrix.py::FileMatrixTestCases::test_should_get_distance_return_the_correct_values_if_there_are_no_gaps
+2 failed, 41 passed, 1 warning in 0.09s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,25 @@
+.F.....                                                                  [100%]
+=================================== FAILURES ===================================
+______________________ Sqlite3WorkerTests.test_bad_select ______________________
+self = <sqlite3worker_test.Sqlite3WorkerTests testMethod=test_bad_select>
+    def test_bad_select(self):
+        """Test a bad select query."""
+        query = "select THIS IS BAD SQL"
+>       self.assertEqual(
+            self.sqlite3worker.execute(query),
+            (
+                "Query returned error: select THIS IS BAD SQL: "
+                "[]: no such column: THIS"))
+E       AssertionError: 'Query returned error: select THIS IS BAD SQL: []: no such column: BAD' != 'Query returned error: select THIS IS BAD SQL: []: no such column: THIS'
+E       - Query returned error: select THIS IS BAD SQL: []: no such column: BAD
+E       ?                                                                   ^^^
+E       + Query returned error: select THIS IS BAD SQL: []: no such column: THIS
+E       ?                                                                   ^^^^
+sqlite3worker_test.py:58: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    sqlite3worker:sqlite3worker.py:137 Query returned error: select THIS IS BAD SQL: []: no such column: BAD
+=========================== short test summary info ============================
+FAILED sqlite3worker_test.py::Sqlite3WorkerTests::test_bad_select - Assertion...
+1 failed, 6 passed in 2.28s
+===RUNNER===pytest
+===DONE===

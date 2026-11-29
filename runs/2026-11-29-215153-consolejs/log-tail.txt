@@ -1,0 +1,56 @@
+F.F                                                                      [100%]
+=================================== FAILURES ===================================
+_______________________________ test_console_dir _______________________________
+    def test_console_dir():
+        cjs = consolejs.create(__module__)
+        cjs.level = consolejs.DEBUG
+        console = cjs.console
+        my_dict = {'name':'Jack', 'age': 26}
+>       console.dir(my_dict)
+tests/test_dir.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+consolejs/Console.py:25: in dir
+    self.logger.debug(format_dict(xdict))
+                      ^^^^^^^^^^^^^^^^^^
+consolejs/formats.py:5: in format_dict
+    fmt = ", ".join(f"{fore.MAGENTA_3A}{k}{style.RESET}: {v}" for k, v in xdict.items())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.0 = <dict_itemiterator object at 0x787e96740770>
+>   fmt = ", ".join(f"{fore.MAGENTA_3A}{k}{style.RESET}: {v}" for k, v in xdict.items())
+                       ^^^^^^^^^^^^^^^
+E   AttributeError: 'function' object has no attribute 'MAGENTA_3A'
+consolejs/formats.py:5: AttributeError
+______________________________ test_all_instance _______________________________
+    def test_all_instance():
+        cjs = consolejs.create(__module__)
+        cjs.level = consolejs.DEBUG
+        env_map = Env()
+>       env_map.get_shell()
+tests/test_selfmodule.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_selfmodule.py:22: in get_shell
+    is_other_user('test')
+tests/test_selfmodule.py:11: in is_other_user
+    console.debug("{user=}")
+consolejs/Console.py:19: in debug
+    expr_msg, fn_name = _expr_debug(rstr)
+                        ^^^^^^^^^^^^^^^^^
+consolejs/expr_debug.py:34: in _expr_debug
+    f"{format_idn(e)}=" + str(eval(e, frame.f_globals, frame.f_locals))
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idn = 'user'
+    def format_idn(idn):
+>       fmt = f"{fore.LIGHT_BLUE}{style.BOLD}{idn}{style.RESET}"
+                 ^^^^^^^^^^^^^^^
+E       AttributeError: 'function' object has no attribute 'LIGHT_BLUE'
+consolejs/formats.py:16: AttributeError
+----------------------------- Captured stdout call -----------------------------
+it works
+=========================== short test summary info ============================
+FAILED tests/test_dir.py::test_console_dir - AttributeError: 'function' objec...
+FAILED tests/test_selfmodule.py::test_all_instance - AttributeError: 'functio...
+2 failed, 1 passed in 0.12s
+===RUNNER===pytest
+===DONE===

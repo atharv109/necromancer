@@ -1,0 +1,31 @@
+..F.F...............                                                     [100%]
+=================================== FAILURES ===================================
+___________________________________ test_cli ___________________________________
+    def test_cli():
+        """Test the CLI."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_cli.py:13: AssertionError
+_______________________________ test_cli_config ________________________________
+    def test_cli_config():
+        """Test the config command group."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main, ["config"])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_cli.py:31: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_cli - assert 2 == 0
+FAILED tests/test_cli.py::test_cli_config - assert 2 == 0
+2 failed, 18 passed, 1 warning in 0.35s
+===RUNNER===pytest
+===DONE===

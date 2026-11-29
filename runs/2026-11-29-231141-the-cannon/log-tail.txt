@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting thecannon/tests/test_utils.py ________________
+ImportError while importing test module '/work/src/the-cannon-0.2.6/thecannon/tests/test_utils.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+thecannon/__init__.py:7: in <module>
+    from numpy import RankWarning
+E   ImportError: cannot import name 'RankWarning' from 'numpy' (/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py)
+=========================== short test summary info ============================
+ERROR thecannon/tests/test_utils.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.31s
+===RUNNER===pytest
+===DONE===

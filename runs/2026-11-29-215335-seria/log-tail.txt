@@ -1,0 +1,60 @@
+    def validate_yaml(stream):
+        stream.seek(0)
+        try:
+>           _ = yaml.load(stream)
+                ^^^^^^^^^^^^^^^^^
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+seria/providers.py:105: TypeError
+=============================== warnings summary ===============================
+tests/test_cli.py::TestSeriaCLI::test_cli_xml_to_xml_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_xml_to_json_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_xml_to_yaml_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_json_to_json_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_json_to_xml_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_json_to_yaml_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_yaml_to_yaml_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_yaml_to_json_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_yaml_to_xml_to_stdout
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1371: UserWarning: The parameter --yml is used more than once. Remove its duplicate as parameters should be unique.
+    parser = self.make_parser(ctx)
+tests/test_cli.py::TestSeriaCLI::test_cli_xml_to_xml_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_xml_to_json_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_xml_to_yaml_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_json_to_json_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_json_to_xml_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_json_to_yaml_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_yaml_to_yaml_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_yaml_to_json_to_stdout
+tests/test_cli.py::TestSeriaCLI::test_cli_yaml_to_xml_to_stdout
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1364: UserWarning: The parameter --yml is used more than once. Remove its duplicate as parameters should be unique.
+    self.parse_args(ctx, args)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::TestSeriaCLI::test_cli_xml_to_xml_to_stdout - TypeE...
+FAILED tests/test_cli.py::TestSeriaCLI::test_cli_xml_to_json_to_stdout - Type...
+FAILED tests/test_cli.py::TestSeriaCLI::test_cli_xml_to_yaml_to_stdout - Type...
+FAILED tests/test_cli.py::TestSeriaCLI::test_cli_json_to_json_to_stdout - Typ...
+FAILED tests/test_cli.py::TestSeriaCLI::test_cli_json_to_xml_to_stdout - Type...
+FAILED tests/test_cli.py::TestSeriaCLI::test_cli_json_to_yaml_to_stdout - Typ...
+FAILED tests/test_cli.py::TestSeriaCLI::test_cli_yaml_to_yaml_to_stdout - Typ...
+FAILED tests/test_cli.py::TestSeriaCLI::test_cli_yaml_to_json_to_stdout - Typ...
+FAILED tests/test_cli.py::TestSeriaCLI::test_cli_yaml_to_xml_to_stdout - Type...
+FAILED tests/test_seria.py::TestSeriaFuncs::test_validate_yaml_good - TypeErr...
+FAILED tests/test_seria.py::TestSeriaFuncs::test_validate_yaml_bad - TypeErro...
+FAILED tests/test_seria.py::TestSeriaFuncs::test_validate_yaml_with_good_json_input
+FAILED tests/test_seria.py::TestSeriaFuncs::test_validate_yaml_with_bad_json_input
+FAILED tests/test_seria.py::TestSeriaFuncs::test_get_format_with_good_json_input
+FAILED tests/test_seria.py::TestSeriaFuncs::test_get_format_with_bad_json_input
+FAILED tests/test_seria.py::TestSeriaFuncs::test_get_format_with_good_yaml_input
+FAILED tests/test_seria.py::TestSeriaFuncs::test_get_format_with_bad_yaml_input
+FAILED tests/test_seria.py::TestSeriaFuncs::test_get_format_with_good_xml_input
+FAILED tests/test_seria.py::TestSeriaFuncs::test_get_format_with_bad_xml_input
+FAILED tests/test_seria.py::TestSeria::test_get_formats_when_stream_changes
+FAILED tests/test_seria.py::TestSeria::test_format_property_access - TypeErro...
+FAILED tests/test_seria.py::TestSeriaRoundTrips::test_xml_to_json_to_xml - Ty...
+FAILED tests/test_seria.py::TestSeriaRoundTrips::test_xml_to_yaml_to_xml - Ty...
+FAILED tests/test_seria.py::TestSeriaRoundTrips::test_yaml_to_json_to_yaml - ...
+FAILED tests/test_seria.py::TestSeriaRoundTrips::test_yaml_to_xml_to_yaml - T...
+25 failed, 6 passed, 18 warnings in 0.40s
+===RUNNER===pytest
+===DONE===

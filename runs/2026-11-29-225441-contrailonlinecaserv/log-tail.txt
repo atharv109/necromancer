@@ -1,0 +1,60 @@
+        password = b'b'
+>       base64String = base64.encodestring(b'%s:%s' % (username, password))[:-1]
+                       ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'base64' has no attribute 'encodestring'
+contrail/security/onlineca/server/test/test_httpbasicauth.py:181: AttributeError
+=============================== warnings summary ===============================
+contrail/__init__.py:19
+  /work/src/ContrailOnlineCAService-0.4.0/contrail/__init__.py:19: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    __import__('pkg_resources').declare_namespace(__name__)
+../../../tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:3148
+../../../tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:3148
+  /tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:3148: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('paste')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+contrail/__init__.py:19
+  /work/src/ContrailOnlineCAService-0.4.0/contrail/__init__.py:19: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('contrail')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    __import__('pkg_resources').declare_namespace(__name__)
+contrail/security/__init__.py:19
+  /work/src/ContrailOnlineCAService-0.4.0/contrail/security/__init__.py:19: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('contrail.security')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    __import__('pkg_resources').declare_namespace(__name__)
+../../../tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:2560
+  /tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:2560: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('contrail')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(parent)
+contrail/security/onlineca/__init__.py:19
+  /work/src/ContrailOnlineCAService-0.4.0/contrail/security/onlineca/__init__.py:19: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('contrail.security.onlineca')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    __import__('pkg_resources').declare_namespace(__name__)
+../../../tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:2560
+  /tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:2560: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('contrail.security')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(parent)
+contrail/security/onlineca/server/test/test_client_register.py:32
+  /work/src/ContrailOnlineCAService-0.4.0/contrail/security/onlineca/server/test/test_client_register.py:32: PytestCollectionWarning: cannot collect test class 'TestApp' because it has a __init__ constructor (from: contrail/security/onlineca/server/test/test_client_register.py)
+    class TestApp(object):
+contrail/security/onlineca/server/test/test_httpbasicauth.py:24
+  /work/src/ContrailOnlineCAService-0.4.0/contrail/security/onlineca/server/test/test_httpbasicauth.py:24: PytestCollectionWarning: cannot collect test class 'TestApp' because it has a __init__ constructor (from: contrail/security/onlineca/server/test/test_httpbasicauth.py)
+    class TestApp(object):
+contrail/security/onlineca/server/test/test_httpbasicauth.py:47
+  /work/src/ContrailOnlineCAService-0.4.0/contrail/security/onlineca/server/test/test_httpbasicauth.py:47: PytestCollectionWarning: cannot collect test class 'TestHttpBasicAuthCallBackAppMiddleware' because it has a __init__ constructor (from: contrail/security/onlineca/server/test/test_httpbasicauth.py)
+    class TestHttpBasicAuthCallBackAppMiddleware(object):
+contrail/security/onlineca/server/test/test_httpbasicauth.py:78
+  /work/src/ContrailOnlineCAService-0.4.0/contrail/security/onlineca/server/test/test_httpbasicauth.py:78: PytestCollectionWarning: cannot collect test class 'TestHttpBasicAuthCallBackMiddleware' because it has a __init__ constructor (from: contrail/security/onlineca/server/test/test_httpbasicauth.py)
+    class TestHttpBasicAuthCallBackMiddleware(object):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED contrail/security/onlineca/server/test/test_client_register.py::TestClientRegisterMiddleware::test01_valid_client
+FAILED contrail/security/onlineca/server/test/test_client_register.py::TestClientRegisterMiddleware::test02_invalid_client_and_username
+FAILED contrail/security/onlineca/server/test/test_client_register.py::TestClientRegisterMiddleware::test03_invalid_client
+FAILED contrail/security/onlineca/server/test/test_client_register.py::TestClientRegisterMiddleware::test04_valid_username
+FAILED contrail/security/onlineca/server/test/test_client_register.py::TestClientRegisterMiddleware::test05_unsecured_path
+FAILED contrail/security/onlineca/server/test/test_httpbasicauth.py::HttpBasicAuthMiddlewareTestCase::test02ValidCredentials
+FAILED contrail/security/onlineca/server/test/test_httpbasicauth.py::HttpBasicAuthMiddlewareTestCase::test03InvalidCredentials
+FAILED contrail/security/onlineca/server/test/test_httpbasicauth.py::HttpBasicAuthMiddlewareTestCase::test04SimpleCBMiddlewareWithValidCredentials
+FAILED contrail/security/onlineca/server/test/test_httpbasicauth.py::HttpBasicAuthMiddlewareTestCase::test05SimpleCBMiddlewareWithInvalidCredentials
+9 failed, 1 passed, 12 warnings in 0.18s
+===RUNNER===pytest
+===DONE===

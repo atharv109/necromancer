@@ -1,0 +1,22 @@
+--- a/test/test_anhxa.py
++++ b/test/test_anhxa.py
+@@ -195,7 +195,7 @@
+     def test_different_key_mapping(self):
+         p1 = to_obj(Person, {'name': 'Yin', 'age': 10, 'pid': '001'})
+         o2j_map = {'pid': 'perid'}
+-        j2o_map = {v: k for k, v in o2j_map.items()}
++        j2o_map = {v: k for k, v in list(o2j_map.items())}
+         p1j = to_json(p1, **o2j_map)
+         p2 = to_obj(Person, p1j, **j2o_map)
+         self.assertEqual(p1, p2)
+--- a/test/test_deko.py
++++ b/test/test_deko.py
+@@ -236,7 +236,7 @@
+ 
+     def test_dekoigo(self):
+         if dekoigo.igo_available():
+-            print(dekoigo.parse(txt))
++            print((dekoigo.parse(txt)))
+         else:
+             getLogger().warning("igo is not available, all dekoigo tests will be skipped")
+ 

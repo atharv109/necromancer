@@ -1,0 +1,60 @@
+  File "/usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py", line 737, in _loadconftestmodules
+    mod = self._importconftest(
+        conftestpath,
+    ...<2 lines>...
+        consider_namespace_packages=consider_namespace_packages,
+    )
+  File "/usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py", line 813, in _importconftest
+    self.consider_conftest(mod, registration_name=conftestpath_plugin_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py", line 900, in consider_conftest
+    self.register(conftestmodule, name=registration_name)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py", line 604, in register
+    plugin_name = super().register(plugin, name)
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 254, in register
+    hook._maybe_apply_history(hookimpl)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_caller.py", line 269, in _maybe_apply_history
+    res = self._hookexec(self.name, [method], kwargs, False)
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 147, in _multicall
+    res = hook_impl.function(*args)
+  File "/work/src/satextrato-0.4/tests/conftest.py", line 77, in pytest_addoption
+    parser.addoption(
+    ~~~~~~~~~~~~~~~~^
+            '--config-file',
+            ^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+                )
+                ^
+        )
+        ^
+  File "/usr/local/lib/python3.13/site-packages/_pytest/config/argparsing.py", line 206, in addoption
+    self._anonymous.addoption(*opts, **attrs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/_pytest/config/argparsing.py", line 471, in addoption
+    self._addoption_inner(opts, attrs, allow_reserved=False)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/_pytest/config/argparsing.py", line 486, in _addoption_inner
+    action = self._arggroup.add_argument(*opts, **attrs)
+  File "/usr/local/lib/python3.13/argparse.py", line 1517, in add_argument
+    return self._add_action(action)
+           ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/argparse.py", line 1724, in _add_action
+    action = super(_ArgumentGroup, self)._add_action(action)
+  File "/usr/local/lib/python3.13/argparse.py", line 1531, in _add_action
+    self._check_conflict(action)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/argparse.py", line 1673, in _check_conflict
+    conflict_handler(action, confl_optionals)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/argparse.py", line 1682, in _handle_conflict_error
+    raise ArgumentError(action, message % conflict_string)
+argparse.ArgumentError: argument --config-file: conflicting option string: --config-file
+===RUNNER===pytest
+===DONE===

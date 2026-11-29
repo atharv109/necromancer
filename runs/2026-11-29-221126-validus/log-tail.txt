@@ -1,0 +1,19 @@
+...................................................                      [100%]
+=============================== warnings summary ===============================
+validus/validators.py:881
+  /work/src/validus-0.3.0/validus/validators.py:881: SyntaxWarning: invalid escape sequence '\.'
+    tld_re = r'\.(?!-)(?:[a-z' + ul + '-]{2,63}|xn--[a-z0-9]{1,59})(?<!-)\.?'  # may have a trailing dot
+validus/validators.py:883
+  /work/src/validus-0.3.0/validus/validators.py:883: SyntaxWarning: invalid escape sequence '\d'
+    url = re.compile(r'^(ftp|tcp|rtmp|udp|wss?|https?)://(?:\S+(?::\S*)?@)?(?:' + ipv4_re + '|' + ipv6_re + '|' + host_re + ')(?::\d{2,5})?(?:[/?#][^\s]*)?\Z', re.IGNORECASE)
+tests/test_validators.py::TestValidators::test_istime
+  /work/src/validus-0.3.0/validus/validators.py:847: DeprecationWarning: Parsing dates involving a day of month without a year specified is ambiguious
+  and fails to parse leap day. The default behavior will change in Python 3.15
+  to either always raise an exception or to use a different default year (TBD).
+  To avoid trouble, add a specific year to the input & format.
+  See https://github.com/python/cpython/issues/70647.
+    time_obj = time.strptime(value, fmt)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+51 passed, 3 warnings in 0.13s
+===RUNNER===pytest
+===DONE===

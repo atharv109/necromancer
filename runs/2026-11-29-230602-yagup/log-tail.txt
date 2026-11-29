@@ -1,0 +1,60 @@
+=============================== warnings summary ===============================
+yagup/schema.py:37
+  /work/src/yagup-0.1.1/yagup/schema.py:37: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    .setParseAction(pyparsing_common.downcaseTokens)
+yagup/schema.py:38
+  /work/src/yagup-0.1.1/yagup/schema.py:38: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    .setResultsName("host")
+yagup/schema.py:40
+  /work/src/yagup-0.1.1/yagup/schema.py:40: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    PORT = Word(nums).setParseAction(lambda toks: int(toks[0])).setResultsName("port")
+yagup/schema.py:40
+  /work/src/yagup-0.1.1/yagup/schema.py:40: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    PORT = Word(nums).setParseAction(lambda toks: int(toks[0])).setResultsName("port")
+yagup/schema.py:41
+  /work/src/yagup-0.1.1/yagup/schema.py:41: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    USER = Word(alphanums, alphanums + "_-").setResultsName("user")
+yagup/schema.py:42
+  /work/src/yagup-0.1.1/yagup/schema.py:42: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    PATH = Word(alphanums + "+,/._-~").setResultsName("path")
+yagup/schema.py:44
+  /work/src/yagup-0.1.1/yagup/schema.py:44: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    LOCAL_URL = ((Keyword("file").setResultsName("scheme") + "://") | "/") + PATH
+yagup/schema.py:27
+yagup/schema.py:27
+yagup/schema.py:27
+yagup/schema.py:27
+  /work/src/yagup-0.1.1/yagup/schema.py:27: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    .setParseAction(pyparsing_common.downcaseTokens)
+yagup/schema.py:28
+yagup/schema.py:28
+yagup/schema.py:28
+yagup/schema.py:28
+  /work/src/yagup-0.1.1/yagup/schema.py:28: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    .setResultsName("scheme")
+yagup/schema.py:47
+  /work/src/yagup-0.1.1/yagup/schema.py:47: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    (scheme("http") | scheme("https")).setResultsName("scheme")
+yagup/schema.py:67
+  /work/src/yagup-0.1.1/yagup/schema.py:67: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    ).setParseAction(set_default_scheme)
+yagup/test/test_parse.py: 34 warnings
+  /work/src/yagup-0.1.1/yagup/__init__.py:30: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    res = URL.parseString(url, parseAll=True)
+yagup/test/test_parse.py: 34 warnings
+  /tmp/.local/lib/python3.13/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+    return fn(self, *args, **kwargs)
+yagup/test/test_parse.py::test_parse_valid[https://github.com/kinkerl/glowing-octo-succotash.git-expected0]
+yagup/test/test_parse.py::test_parse_valid[https://github.com/kinkerl/glowing-octo-succotash.git-expected0]
+yagup/test/test_parse.py::test_parse_valid[http://github.com/kinkerl/glowing-octo-succotash.git-expected3]
+yagup/test/test_parse.py::test_parse_valid[git://github.com/kinkerl/glowing-octo-succotash.git-expected4]
+yagup/test/test_parse.py::test_parse_valid[ssh://github.com/kinkerl/glowing-octo-succotash.git-expected6]
+  /tmp/.local/lib/python3.13/site-packages/pyparsing/core.py:290: PyparsingDeprecationWarning: 'downcaseTokens' deprecated - use 'downcase_tokens'
+    ret = func(*args[limit:])
+yagup/test/test_parse.py: 60 warnings
+  /tmp/.local/lib/python3.13/site-packages/pyparsing/core.py:287: PyparsingDeprecationWarning: 'downcaseTokens' deprecated - use 'downcase_tokens'
+    return func(*args[limit:])
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+34 passed, 150 warnings in 0.07s
+===RUNNER===pytest
+===DONE===

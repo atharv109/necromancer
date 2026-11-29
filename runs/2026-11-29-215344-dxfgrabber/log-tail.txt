@@ -1,0 +1,23 @@
+........................................................................ [ 28%]
+........................................................................ [ 57%]
+........................................................................ [ 86%]
+......s..........................                                        [100%]
+=============================== warnings summary ===============================
+dxfgrabber/dxfentities.py:856
+  /work/src/dxfgrabber-1.0.1/dxfgrabber/dxfentities.py:856: SyntaxWarning: invalid escape sequence '\P'
+    return self.raw_text.split('\P')
+tests/test_read_proe_ac1018.py:9
+  /work/src/dxfgrabber-1.0.1/tests/test_read_proe_ac1018.py:9: SyntaxWarning: invalid escape sequence '\S'
+    FILE = "D:\Source\dxftest\ProE_AC1018.dxf"
+tests/test_read_proe_ac1018.py:19
+  /work/src/dxfgrabber-1.0.1/tests/test_read_proe_ac1018.py:19: SyntaxWarning: invalid escape sequence '\S'
+    dwg = dxfgrabber.readfile("D:\Source\dxftest\ProE_AC1018.dxf")
+tests/test_read_proe_ac1018.py::test_file_not_exists
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_read_proe_ac1018.py::test_file_not_exists returned <class 'bool'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+248 passed, 1 skipped, 4 warnings in 0.43s
+===RUNNER===pytest
+===DONE===

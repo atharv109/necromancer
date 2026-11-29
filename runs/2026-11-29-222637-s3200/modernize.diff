@@ -1,0 +1,81 @@
+--- a/s3200/test/dummy.py
++++ b/s3200/test/dummy.py
+@@ -106,7 +106,7 @@
+         return ret
+ 
+     def do_processing(self):
+-        for key, value in DummySerial.COMM_LIST.items():
++        for key, value in list(DummySerial.COMM_LIST.items()):
+             r = re.compile(key)
+             hex_string = core.convert_bytes_to_hex(bytes(self.out_buffer)).upper()
+             if r.match(hex_string):
+--- a/s3200/test/test_connection.py
++++ b/s3200/test/test_connection.py
+@@ -16,8 +16,8 @@
+         f = Frame(b'\x30', b'\x00\x62')
+         return_frame = self.c.send_frame(f)
+ 
+-        self.assertEquals(return_frame.command, b'\x30')
+-        self.assertEquals(return_frame.payload, b'\x00\x37')
++        self.assertEqual(return_frame.command, b'\x30')
++        self.assertEqual(return_frame.payload, b'\x00\x37')
+ 
+         # Test what does happen when a wrong checksum error occurs
+         f = Frame(b'\x30', b'\x00\x59')
+--- a/s3200/test/test_s3200.py
++++ b/s3200/test/test_s3200.py
+@@ -16,17 +16,17 @@
+     def test_get_value(self):  #ok
+         t = self.s.get_value('residual_oxygen')
+         #print(t)
+-        self.assertEquals(432.2, t)
++        self.assertEqual(432.2, t)
+         #print(str(t[0]) + ": " + str(t[1]))
+ 
+     def test_test_connection(self):  #ok
+         self.assertTrue(self.s.test_connection())
+ 
+     def test_get_datetime(self): #ok
+-        self.assertEquals(datetime.datetime(2010, 11, 21, 18, 31), self.s.get_datetime())
++        self.assertEqual(datetime.datetime(2010, 11, 21, 18, 31), self.s.get_datetime())
+ 
+     def test_get_version(self):  #ok '50.04.05.09'
+-        self.assertEquals('50.04.04.14', self.s.get_version())
++        self.assertEqual('50.04.04.14', self.s.get_version())
+ 
+     def test_get_errors(self):  #ok
+         #print(str(self.s.get_errors()[0]))
+@@ -52,11 +52,11 @@
+ 
+     def test_get_menu(self):  #ok
+         item = self.s.get_menu()[0]
+-        self.assertEquals("Proportionalfaktor des Mischerreglers", item["text"])
+-        self.assertEquals(b'\x00\x53', item["address"])
++        self.assertEqual("Proportionalfaktor des Mischerreglers", item["text"])
++        self.assertEqual(b'\x00\x53', item["address"])
+ 
+     def test_get_setting(self):  #ok
+-        self.assertEquals(84, self.s.get_setting('heating_boiler_should_temperature'))
++        self.assertEqual(84, self.s.get_setting('heating_boiler_should_temperature'))
+ 
+     def test_get_setting_info(self):  #ok
+         #print("test_get_setting_info: " + str(self.s.get_setting_info('heating_boiler_should_temperature')))
+@@ -88,15 +88,15 @@
+ 
+     def test_get_digital_input(self):  #no
+         #print("test_get_digital_input: " + str(self.s.get_digital_input('door_contact')))
+-        self.assertEquals(True, self.s.get_digital_input('door_contact'))
++        self.assertEqual(True, self.s.get_digital_input('door_contact'))
+ 
+     def test_get_digital_output(self):  #no
+         #print("test_get_digital_output: " + str(self.s.get_digital_output('heating_circuit_pump_1')))
+-        self.assertEquals(True, self.s.get_digital_output('heating_circuit_pump_1'))
++        self.assertEqual(True, self.s.get_digital_output('heating_circuit_pump_1'))
+ 
+     def test_get_analog_output(self):
+         #print("test_get_analog_output: " + str(self.s.get_analog_output('primary_air')))
+-        self.assertEquals(99, self.s.get_analog_output('primary_air'))
++        self.assertEqual(99, self.s.get_analog_output('primary_air'))
+ 
+     def test_get_available_values(self):  #ok
+         #print("test_get_available_values: " + str(self.s.get_available_values()))

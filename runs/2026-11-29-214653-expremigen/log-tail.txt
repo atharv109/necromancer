@@ -1,0 +1,60 @@
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 907, in _parse
+    parser._nm_raise(self, c_pos, parser)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 1731, in _nm_raise
+    raise self.nm
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 418, in _parse
+    result = e.parse(parser)
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 300, in parse
+    result = self._parse(parser)
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 379, in _parse
+    result = e.parse(parser)
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 300, in parse
+    result = self._parse(parser)
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 379, in _parse
+    result = e.parse(parser)
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 798, in parse
+    result = self._parse(parser)
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 907, in _parse
+    parser._nm_raise(self, c_pos, parser)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 1731, in _nm_raise
+    raise self.nm
+arpeggio.NoMatch: Expected '
+ol' or '\pdur' or '\lag' or '	empo' or '\cc' or '<' or 'acousticbassdrum' or 'electricsnare' or 'chinesecymbal' or 'acousticsnare' or 'splashcymbal' or 'shortwhistle' or 'opentriangle' or 'mutetriangle' or 'highfloortom' or 'crashsymbal2' or 'crashsymbal1' or 'ridecymbal2' or 'ridecymbal1' or 'openhiconga' or 'mutehiconga' or 'lowoodblock' or 'lowfloortom' or 'longwhistle' or 'hiwoodblock' or 'hightimbale' or 'closedhihat' or 'tambourine' or 'shortguiro' or 'pedalhihat' or 'lowtimbale' or 'highmidtom' or 'brushswirl' or 'vibraslap' or 'sidestick' or 'openhihat' or 'opencuica' or 'mutecuica' or 'lowmidtom' or 'longguiro' or 'highbongo' or 'highagogo' or 'brushslap' or 'ridebell' or 'lowconga' or 'lowbongo' or 'lowagogo' or 'handclap' or 'brushtap' or 'bassdrum' or 'maracas' or 'hightom' or 'cowbell' or 'shaker' or 'lowtom' or 'claves' or 'cabasa' or 'vis' or 'tam' or 'swh' or 'spc' or 'sis' or 'shk' or 'shg' or 'rib' or 'rc2' or 'rc1' or 'phh' or 'opt' or 'opc' or 'ohh' or 'ohc' or 'mut' or 'muc' or 'mhc' or 'mar' or 'lwh' or 'lwb' or 'lot' or 'lom' or 'log' or 'loc' or 'lob' or 'lmt' or 'lft' or 'lag' or 'hwb' or 'hmt' or 'hit' or 'him' or 'hib' or 'hft' or 'hag' or 'hac' or 'els' or 'cs1' or 'cob' or 'cla' or 'chh' or 'chc' or 'cc2' or 'cab' or 'brw' or 'brt' or 'brs' or 'bad' or 'acs' or 'abd' or 'a' or 'b' or 'c' or 'd' or 'e' or 'f' or 'g' or 'r' or 'with' or EOF at position (3, 32) => '{staccato}*\tempo[all'.
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/work/src/expremigen-0.0.2/tests/testmispel.py", line 190, in test_tempogeneratorforsection
+    m.parse(r"""
+    ~~~~~~~^^^^^
+    with track 1 channel 1 time 0:
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        c4_4\pdur{staccato}\tempo[allegretto] d e f g a b c5\pdur[legato] d e\tempo{120} d c_1\tempo[40]\pdur[staccato]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """)
+    ^^^^
+  File "/work/src/expremigen-0.0.2/expremigen/mispel/mispel.py", line 181, in parse
+    self.model = self.mm.model_from_str(thestring)
+                 ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/textx/metamodel.py", line 723, in model_from_str
+    model = self._parser_blueprint.clone().get_model_from_str(
+        model_str, debug=debug, pre_ref_resolution_callback=kwargs_callback
+    )
+  File "/tmp/.local/lib/python3.13/site-packages/textx/model.py", line 397, in get_model_from_str
+    self.parse(model_str, file_name=file_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/arpeggio/__init__.py", line 1525, in parse
+    self.parse_tree = self._parse()
+                      ~~~~~~~~~~~^^
+  File "/tmp/.local/lib/python3.13/site-packages/textx/model.py", line 340, in _parse
+    raise TextXSyntaxError(
+    ...<6 lines>...
+    ) from e
+textx.exceptions.TextXSyntaxError: None:3:32: Expected '
+ol' or '\pdur' or '\lag' or '	empo' or '\cc' or '<' or 'acousticbassdrum' or 'electricsnare' or 'chinesecymbal' or 'acousticsnare' or 'splashcymbal' or 'shortwhistle' or 'opentriangle' or 'mutetriangle' or 'highfloortom' or 'crashsymbal2' or 'crashsymbal1' or 'ridecymbal2' or 'ridecymbal1' or 'openhiconga' or 'mutehiconga' or 'lowoodblock' or 'lowfloortom' or 'longwhistle' or 'hiwoodblock' or 'hightimbale' or 'closedhihat' or 'tambourine' or 'shortguiro' or 'pedalhihat' or 'lowtimbale' or 'highmidtom' or 'brushswirl' or 'vibraslap' or 'sidestick' or 'openhihat' or 'opencuica' or 'mutecuica' or 'lowmidtom' or 'longguiro' or 'highbongo' or 'highagogo' or 'brushslap' or 'ridebell' or 'lowconga' or 'lowbongo' or 'lowagogo' or 'handclap' or 'brushtap' or 'bassdrum' or 'maracas' or 'hightom' or 'cowbell' or 'shaker' or 'lowtom' or 'claves' or 'cabasa' or 'vis' or 'tam' or 'swh' or 'spc' or 'sis' or 'shk' or 'shg' or 'rib' or 'rc2' or 'rc1' or 'phh' or 'opt' or 'opc' or 'ohh' or 'ohc' or 'mut' or 'muc' or 'mhc' or 'mar' or 'lwh' or 'lwb' or 'lot' or 'lom' or 'log' or 'loc' or 'lob' or 'lmt' or 'lft' or 'lag' or 'hwb' or 'hmt' or 'hit' or 'him' or 'hib' or 'hft' or 'hag' or 'hac' or 'els' or 'cs1' or 'cob' or 'cla' or 'chh' or 'chc' or 'cc2' or 'cab' or 'brw' or 'brt' or 'brs' or 'bad' or 'acs' or 'abd' or 'a' or 'b' or 'c' or 'd' or 'e' or 'f' or 'g' or 'r' or 'with' or EOF => '{staccato}*\tempo[all'
+----------------------------------------------------------------------
+Ran 84 tests in 1.369s
+FAILED (errors=10)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

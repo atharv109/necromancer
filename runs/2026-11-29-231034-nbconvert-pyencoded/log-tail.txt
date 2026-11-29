@@ -1,0 +1,60 @@
+    from ipython_genutils.py3compat import string_types
+E   ModuleNotFoundError: No module named 'ipython_genutils'
+___________ ERROR collecting nbconvert/writers/tests/test_stdout.py ____________
+ImportError while importing test module '/work/src/nbconvert-pyencoded-5.3.2.dev1/nbconvert/writers/tests/test_stdout.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nbconvert/__init__.py:4: in <module>
+    from .exporters import *
+nbconvert/exporters/__init__.py:1: in <module>
+    from .base import (export, get_exporter,
+nbconvert/exporters/base.py:14: in <module>
+    from ipython_genutils.py3compat import string_types
+E   ModuleNotFoundError: No module named 'ipython_genutils'
+=========================== short test summary info ============================
+ERROR nbconvert/exporters/tests/test_asciidoc.py
+ERROR nbconvert/exporters/tests/test_export.py
+ERROR nbconvert/exporters/tests/test_exporter.py
+ERROR nbconvert/exporters/tests/test_html.py
+ERROR nbconvert/exporters/tests/test_latex.py
+ERROR nbconvert/exporters/tests/test_markdown.py
+ERROR nbconvert/exporters/tests/test_notebook.py
+ERROR nbconvert/exporters/tests/test_pdf.py
+ERROR nbconvert/exporters/tests/test_python.py
+ERROR nbconvert/exporters/tests/test_rst.py
+ERROR nbconvert/exporters/tests/test_script.py
+ERROR nbconvert/exporters/tests/test_slides.py
+ERROR nbconvert/exporters/tests/test_templateexporter.py
+ERROR nbconvert/filters/tests/test_ansi.py
+ERROR nbconvert/filters/tests/test_citation.py
+ERROR nbconvert/filters/tests/test_datatypefilter.py
+ERROR nbconvert/filters/tests/test_highlight.py
+ERROR nbconvert/filters/tests/test_latex.py
+ERROR nbconvert/filters/tests/test_markdown.py
+ERROR nbconvert/filters/tests/test_metadata.py
+ERROR nbconvert/filters/tests/test_strings.py
+ERROR nbconvert/postprocessors/tests/test_serve.py
+ERROR nbconvert/preprocessors/tests/test_clearoutput.py
+ERROR nbconvert/preprocessors/tests/test_coalescestreams.py
+ERROR nbconvert/preprocessors/tests/test_csshtmlheader.py
+ERROR nbconvert/preprocessors/tests/test_execute.py
+ERROR nbconvert/preprocessors/tests/test_extractoutput.py
+ERROR nbconvert/preprocessors/tests/test_highlightmagics.py
+ERROR nbconvert/preprocessors/tests/test_latex.py
+ERROR nbconvert/preprocessors/tests/test_regexremove.py
+ERROR nbconvert/preprocessors/tests/test_sanitize.py
+ERROR nbconvert/preprocessors/tests/test_svg2pdf.py
+ERROR nbconvert/preprocessors/tests/test_tagremove.py
+ERROR nbconvert/tests/test_nbconvertapp.py
+ERROR nbconvert/utils/tests/test_io.py
+ERROR nbconvert/utils/tests/test_pandoc.py
+ERROR nbconvert/writers/tests/test_debug.py
+ERROR nbconvert/writers/tests/test_files.py
+ERROR nbconvert/writers/tests/test_stdout.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 39 errors during collection !!!!!!!!!!!!!!!!!!!
+39 errors in 0.30s
+===RUNNER===pytest
+===DONE===

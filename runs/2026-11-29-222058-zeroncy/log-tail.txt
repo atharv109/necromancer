@@ -1,0 +1,9 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+zeroncy/__init__.py:3
+  /work/src/zeroncy-1.0.2/zeroncy/__init__.py:3: SyntaxWarning: invalid escape sequence '\ '
+    /   |       |     | |     | |\     | |       \     /
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 0.02s
+===RUNNER===pytest
+===DONE===

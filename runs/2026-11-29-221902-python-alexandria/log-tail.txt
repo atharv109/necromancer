@@ -1,0 +1,53 @@
+...F.......F..................FFFF                                       [100%]
+=================================== FAILURES ===================================
+_______________________ ArrayTests.test_list_to_ndarrays _______________________
+self = <tests.test_data_structs.ArrayTests testMethod=test_list_to_ndarrays>
+    def test_list_to_ndarrays(self):
+        z = [1, 2, 3, 4]
+        zz = array.lists_to_ndarrays(z)
+        assert type(zz) == np.ndarray
+>       assert type(zz[0]) == np.ndarray
+                    ^^^^^
+E       IndexError: index 0 is out of bounds for axis 0 with size 0
+tests/test_data_structs.py:46: IndexError
+__________________________ Tests.test_file_management __________________________
+self = <tests.test_file.Tests testMethod=test_file_management>
+    def test_file_management(self):
+>       print((search.find_file("txt", "resources")))
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: module 'alexandria.file.search' has no attribute 'find_file'
+tests/test_file.py:12: AttributeError
+_______________________________ Tests.test_ramp ________________________________
+self = <tests.test_signals.Tests testMethod=test_ramp>
+    def test_ramp(self):
+>       from mpl_plotter.presets.publication import two_d
+E       ModuleNotFoundError: No module named 'mpl_plotter'
+tests/test_signals.py:21: ModuleNotFoundError
+______________________________ Tests.test_square _______________________________
+self = <tests.test_signals.Tests testMethod=test_square>
+    def test_square(self):
+>       from mpl_plotter.presets.publication import two_d
+E       ModuleNotFoundError: No module named 'mpl_plotter'
+tests/test_signals.py:28: ModuleNotFoundError
+_______________________________ Tests.test_step ________________________________
+self = <tests.test_signals.Tests testMethod=test_step>
+    def test_step(self):
+>       from mpl_plotter.presets.publication import two_d
+E       ModuleNotFoundError: No module named 'mpl_plotter'
+tests/test_signals.py:14: ModuleNotFoundError
+____________________________ Tests.test_triangular _____________________________
+self = <tests.test_signals.Tests testMethod=test_triangular>
+    def test_triangular(self):
+>       from mpl_plotter.presets.publication import two_d
+E       ModuleNotFoundError: No module named 'mpl_plotter'
+tests/test_signals.py:36: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_data_structs.py::ArrayTests::test_list_to_ndarrays - IndexE...
+FAILED tests/test_file.py::Tests::test_file_management - AttributeError: modu...
+FAILED tests/test_signals.py::Tests::test_ramp - ModuleNotFoundError: No modu...
+FAILED tests/test_signals.py::Tests::test_square - ModuleNotFoundError: No mo...
+FAILED tests/test_signals.py::Tests::test_step - ModuleNotFoundError: No modu...
+FAILED tests/test_signals.py::Tests::test_triangular - ModuleNotFoundError: N...
+6 failed, 28 passed in 0.82s
+===RUNNER===pytest
+===DONE===

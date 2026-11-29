@@ -1,0 +1,60 @@
+/usr/local/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/usr/local/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/usr/local/lib/python3.13/site-packages/_pytest/python.py:698: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+path = PosixPath('/work/src/ninsiiah-0.1.0/__init__.py')
+config = <_pytest.config.Config object at 0x7e16134afb60>
+    def importtestmodule(
+        path: Path,
+        config: Config,
+    ):
+        # We assume we are only called once per module.
+        importmode = config.getoption("--import-mode")
+        try:
+            mod = import_path(
+                path,
+                mode=importmode,
+                root=config.rootpath,
+                consider_namespace_packages=config.getini("consider_namespace_packages"),
+            )
+        except SyntaxError as e:
+>           raise nodes.Collector.CollectError(
+                ExceptionInfo.from_current().getrepr(style="short")
+            ) from e
+E           _pytest.nodes.Collector.CollectError: /usr/local/lib/python3.13/site-packages/_pytest/python.py:528: in importtestmodule
+E               mod = import_path(
+E           /usr/local/lib/python3.13/site-packages/_pytest/pathlib.py:640: in import_path
+E               importlib.import_module(module_name)
+E           /usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+E               return _bootstrap._gcd_import(name[level:], package, level)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           <frozen importlib._bootstrap>:1404: in _gcd_import
+E               ???
+E           <frozen importlib._bootstrap>:1369: in _find_and_load
+E               ???
+E           <frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+E               ???
+E           <frozen importlib._bootstrap>:935: in _load_unlocked
+E               ???
+E           <frozen importlib._bootstrap_external>:1023: in exec_module
+E               ???
+E           <frozen importlib._bootstrap_external>:1161: in get_code
+E               ???
+E           <frozen importlib._bootstrap_external>:1091: in source_to_code
+E               ???
+E           <frozen importlib._bootstrap>:488: in _call_with_frames_removed
+E               ???
+E           E     File "/work/src/ninsiiah-0.1.0/__init__.py", line 4
+E           E       __author__ = First Last <achampion.emma@gmail.com>'
+E           E                                                         ^
+E           E   SyntaxError: unterminated string literal (detected at line 4)
+/usr/local/lib/python3.13/site-packages/_pytest/python.py:535: CollectError
+=========================== short test summary info ============================
+ERROR tests/test_sample.py::test_pass - _pytest.nodes.Collector.CollectError:...
+1 error in 0.17s
+===RUNNER===pytest
+===DONE===

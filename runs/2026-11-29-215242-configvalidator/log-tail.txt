@@ -1,0 +1,60 @@
+        def _(ins, val):
+            raise Exception("error 123")
+        type("DEMO_CLASS", (Validator,), {"validate": _})
+        v = OneOffValidator(validators=["DEMO_CLASS"])
+        with self.assertRaises(ValidatorException) as e:
+            v.validate("")
+        self.assertEqual(1, len(e.exception.errors))
+        error_msg, excp = e.exception.errors[0]
+>       self.assertEquals('Unknown Error', error_msg)
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Test' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+test/test_validators.py:608: AttributeError
+______________________________ Test.test_or_error ______________________________
+self = <test_validators.Test testMethod=test_or_error>
+    def test_or_error(self):
+        from configvalidator.validators import OrValidator, Validator
+        from configvalidator.tools.basics import DATA_VALIDATOR
+        def _(ins, val):
+            raise Exception("error 123")
+        type("DEMO_CLASS", (Validator,), {"validate": _})
+        v = OrValidator(validators=["DEMO_CLASS"])
+        with self.assertRaises(ValidatorException) as e:
+            v.validate("")
+        self.assertEqual(1, len(e.exception.errors))
+        error_msg, excp = e.exception.errors[0]
+>       self.assertEquals('Unknown Error', error_msg)
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Test' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+test/test_validators.py:528: AttributeError
+_____________________________ Test.test_url_error ______________________________
+self = <test_validators.Test testMethod=test_url_error>
+    def test_url_error(self):
+        from configvalidator.validators import UrlValidator
+        e = UrlValidator()
+        with mock.patch('configvalidator.validators.urlparse') as m:
+            m.side_effect = Exception('fooBar')
+            with self.assertRaises(ValidatorException) as e1:
+                e.validate("in")
+            self.assertEqual(1, len(e1.exception.errors))
+            error_msg, excp = e1.exception.errors[0]
+>           self.assertEquals('Unknown Error', error_msg)
+            ^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Test' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+test/test_validators.py:455: AttributeError
+=========================== short test summary info ============================
+FAILED test/test_cert_validators.py::Test::test_CertValidator_error - ModuleN...
+FAILED test/test_cert_validators.py::Test::test_cert - ModuleNotFoundError: N...
+FAILED test/test_cert_validators.py::Test::test_cert_1 - ModuleNotFoundError:...
+FAILED test/test_cert_validators.py::Test::test_cert_XXXXXXXXXXX - ModuleNotF...
+FAILED test/test_cert_validators.py::Test::test_cert_load - ModuleNotFoundErr...
+FAILED test/test_validators.py::Test::test_and_error - AttributeError: 'Test'...
+FAILED test/test_validators.py::Test::test_ipv4_error - AttributeError: 'Test...
+FAILED test/test_validators.py::Test::test_ipv6 - configvalidator.tools.excep...
+FAILED test/test_validators.py::Test::test_ipv6_error - AttributeError: 'Test...
+FAILED test/test_validators.py::Test::test_one_off_errors - AttributeError: '...
+FAILED test/test_validators.py::Test::test_or_error - AttributeError: 'Test' ...
+FAILED test/test_validators.py::Test::test_url_error - AttributeError: 'Test'...
+12 failed, 90 passed in 0.64s
+===RUNNER===pytest
+===DONE===

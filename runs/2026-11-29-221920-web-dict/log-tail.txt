@@ -1,0 +1,9 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+web_dict/core/prviders/spanishdict.py:42
+  /work/src/web_dict-0.1.91/web_dict/core/prviders/spanishdict.py:42: SyntaxWarning: invalid escape sequence '\s'
+    "SD_DICTIONARY_RESULTS_PROPS\s?=(?P<c>.+);.+global.SD_WORD_ROOT_PROPS.+",
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning in 3.16s
+===RUNNER===pytest
+===DONE===

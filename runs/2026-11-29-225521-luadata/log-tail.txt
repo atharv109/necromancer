@@ -1,0 +1,25 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+E
+======================================================================
+ERROR: luadata.serializer.__test__ (unittest.loader._FailedTest.luadata.serializer.__test__)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: luadata.serializer.__test__
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/luadata-1.0.5/luadata/serializer/__test__.py", line 2, in <module>
+    from serialize import serialize
+ModuleNotFoundError: No module named 'serialize'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==*test*.py
+===RUNNER===unittest
+===DONE===

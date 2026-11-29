@@ -1,0 +1,14 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ TestSet.test_sra_bioproject __________________________
+self = <tests.test_jupyter.TestSet testMethod=test_sra_bioproject>
+    def test_sra_bioproject(self):
+        df = runs_from_bioproject_id('PRJNA339968', 'veraalva@ncbi.nlm.nih.gov')
+>       self.assertEqual(len(df), 34)
+E       AssertionError: 0 != 34
+tests/test_jupyter.py:16: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_jupyter.py::TestSet::test_sra_bioproject - AssertionError: ...
+1 failed in 13.34s
+===RUNNER===pytest
+===DONE===

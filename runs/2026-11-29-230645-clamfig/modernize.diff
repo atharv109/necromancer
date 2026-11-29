@@ -1,0 +1,58 @@
+--- a/tests/test_dataclass.py
++++ b/tests/test_dataclass.py
+@@ -66,7 +66,7 @@
+     assert state==state2
+     data = json.dumps(state, indent=2)
+     print(data)
+-    print(yaml.dump(state, sort_keys=False))
++    print((yaml.dump(state, sort_keys=False)))
+     r = Dates.from_state(json.loads(data))
+     assert r.d == obj.d and r.t == obj.t and r.dt == r.dt
+ 
+@@ -85,7 +85,7 @@
+     state = obj.get_state()
+     data = json.dumps(state, indent=2)
+     print(data)
+-    print(yaml.dump(state, sort_keys=False))
++    print((yaml.dump(state, sort_keys=False)))
+     state2 = json.loads(data)
+     r = User.from_state(state2)
+     assert r.options.a == obj.options.a and r.options.b == obj.options.b
+@@ -96,7 +96,7 @@
+     state = obj.get_state()
+     data = json.dumps(state, indent=2)
+     print(data)
+-    print(yaml.dump(state, sort_keys=False))
++    print((yaml.dump(state, sort_keys=False)))
+     r = File.from_state(json.loads(data))
+     assert r.name == obj.name and r.data == obj.data
+ 
+@@ -108,7 +108,7 @@
+     state = obj.get_state()
+     data = json.dumps(state, indent=2)
+     print(data)
+-    print(yaml.dump(state, sort_keys=False))
++    print((yaml.dump(state, sort_keys=False)))
+     r = Page.from_state(json.loads(data))
+     assert len(r.files) == 2
+     assert r.files[0].name == f1.name and r.files[0].data == f1.data
+@@ -146,7 +146,7 @@
+     state = obj.get_state()
+     data = json.dumps(state, indent=2)
+     print(data)
+-    print(yaml.dump(state, sort_keys=False))
++    print((yaml.dump(state, sort_keys=False)))
+     r = PageDict.from_state(json.loads(data))
+     assert len(r.files) == 3
+     assert r.files['id1'].name == f1.name and r.files['id1'].data == f1.data
+@@ -156,8 +156,8 @@
+ 
+ def test_fields():
+     obj = User(options=Options(a=True, b="Yes"))
+-    print(obj.__repr__())
+-    print(asdict(obj))
++    print((obj.__repr__()))
++    print((asdict(obj)))
+ 
+ 
+ 

@@ -1,0 +1,27 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+porcodio/ascii_list.py:6
+  /work/src/porcodio-1.0.0/porcodio/ascii_list.py:6: SyntaxWarning: invalid escape sequence '\ '
+    | '_ \ / _ \| '__/ __/ _ \ / _` | |/ _ \
+porcodio/ascii_list.py:16
+  /work/src/porcodio-1.0.0/porcodio/ascii_list.py:16: SyntaxWarning: invalid escape sequence '\ '
+    | |  |_   __ \   | || |   .'    `.   | || | |_   __ \    | || |   .' ___  |  | || |   .'    `.   | || | |_   ___ `.  | || |    |_   _|   | || |   .'    `.   | |
+porcodio/ascii_list.py:89
+  /work/src/porcodio-1.0.0/porcodio/ascii_list.py:89: SyntaxWarning: invalid escape sequence '\ '
+    (  __ \    / __ \   (   __ \     / ___)   / __ \   (_  __ \    (_   _)   / __ \
+porcodio/ascii_list.py:108
+  /work/src/porcodio-1.0.0/porcodio/ascii_list.py:108: SyntaxWarning: invalid escape sequence '\ '
+    /\ \  __
+porcodio/ascii_list.py:119
+  /work/src/porcodio-1.0.0/porcodio/ascii_list.py:119: SyntaxWarning: invalid escape sequence '\ '
+    | |  | \ / |  | \ | |  | \ | |     / |  | \ | | \ \   | |  / |  | \
+porcodio/ascii_list.py:127
+  /work/src/porcodio-1.0.0/porcodio/ascii_list.py:127: SyntaxWarning: invalid escape sequence '\|'
+    |/__\|/__\|/__\|/__\|/__\|/__\|/__\|/__\|
+porcodio/ascii_list.py:134
+  /work/src/porcodio-1.0.0/porcodio/ascii_list.py:134: SyntaxWarning: invalid escape sequence '\ '
+    | $$  \ $$| $$  \ $$| $$  \__/| $$      | $$  \ $$| $$  | $$| $$| $$  \ $$
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 7 warnings in 0.01s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+E       AssertionError: 0 != 1
+src/long_weekends/test/unit/test_long_weekends.py:247: AssertionError
+___________________ TestLongWeekends.test_start_as_datetime ____________________
+self = <long_weekends.test.unit.test_long_weekends.TestLongWeekends testMethod=test_start_as_datetime>
+    def test_start_as_datetime(self):
+        #          date  weekend  holiday  bridge long_weekend
+        # 0  2020-11-30    False    False       -            -
+        # 1  2020-12-01    False    False   False        False
+        # 2  2020-12-02    False    False   False        False
+        # 3  2020-12-03    False    False   False        False
+        # 4  2020-12-04    False     True   False         True
+        # 5  2020-12-05     True    False   False         True
+        # 6  2020-12-06     True    False       -            -
+        start = datetime(2020, 12, 1)
+        end = '2020-12-05'
+        holidays = ['2020-12-04']
+        bridges, long_weekends = spot_holiday_bridges(
+            start=start, end=end, holidays=holidays)
+        self.assertEqual(bridges, [])
+>       self.assertEqual(len(long_weekends), 2)
+E       AssertionError: 0 != 2
+src/long_weekends/test/unit/test_long_weekends.py:171: AssertionError
+________________ TestLongWeekends.test_start_one_day_before_end ________________
+self = <long_weekends.test.unit.test_long_weekends.TestLongWeekends testMethod=test_start_one_day_before_end>
+    def test_start_one_day_before_end(self):
+        #          date  weekend  holiday  bridge long_weekend
+        # 0  2020-12-02    False    False       -            -
+        # 1  2020-12-03    False     True   False         True
+        # 2  2020-12-04    False    False    True         True
+        # 3  2020-12-05     True    False       -            -
+        start = datetime(2020, 12, 3)
+        end = datetime(2020, 12, 4)
+        holidays = ['2020-12-03']
+        bridges, long_weekends = spot_holiday_bridges(
+            start=start, end=end, holidays=holidays)
+>       self.assertEqual(len(bridges), 1)
+E       AssertionError: 0 != 1
+src/long_weekends/test/unit/test_long_weekends.py:225: AssertionError
+=============================== warnings summary ===============================
+src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test1
+src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test2
+src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test_holidays_as_datetime
+src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test_no_holidays
+src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test_start_and_end_as_datetime
+src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test_start_and_end_not_exact_dates
+src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test_start_as_datetime
+src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test_start_one_day_before_end
+  /work/src/python-long-weekends-0.1.1/src/long_weekends/long_weekends.py:40: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+    dow = dates.dt.dayofweek
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test1
+FAILED src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test2
+FAILED src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test_start_and_end_as_datetime
+FAILED src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test_start_and_end_not_exact_dates
+FAILED src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test_start_as_datetime
+FAILED src/long_weekends/test/unit/test_long_weekends.py::TestLongWeekends::test_start_one_day_before_end
+6 failed, 4 passed, 8 warnings in 0.53s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,9 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/click/core.py:1651
+  /tmp/.local/lib/python3.13/site-packages/click/core.py:1651: PytestCollectionWarning: cannot collect 'test' because it is not a function.
+    def __call__(self, *args: t.Any, **kwargs: t.Any) -> t.Any:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 0.02s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        """
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               ConnectionRefusedError: [Errno 111] Connection refused
+/usr/local/lib/python3.13/socket.py:853: ConnectionRefusedError
+=============================== warnings summary ===============================
+bitcoind_mock/bitcoind.py:194
+  /work/src/bitcoind_mock-0.0.5/bitcoind_mock/bitcoind.py:194: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if isinstance(rawtx, str) and len(rawtx) % 2 is 0:
+bitcoind_mock/bitcoind.py:210
+  /work/src/bitcoind_mock-0.0.5/bitcoind_mock/bitcoind.py:210: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if isinstance(rawtx, str) and len(rawtx) % 2 is 0:
+test/unit/test_bitcoind_mock.py::test_get_new_block_data
+  /usr/local/lib/python3.13/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-1 (run)
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/bitcoind_mock-0.0.5/bitcoind_mock/bitcoind.py", line 434, in run
+      app.run(host=host, port=port)
+      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/flask/app.py", line 662, in run
+      run_simple(t.cast(str, host), port, self, **options)
+      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/werkzeug/serving.py", line 1095, in run_simple
+      fd = int(os.environ["WERKZEUG_SERVER_FD"])
+               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+    File "<frozen os>", line 717, in __getitem__
+  KeyError: 'WERKZEUG_SERVER_FD'
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/unit/test_bitcoind_mock.py::test_generate - ConnectionRefusedErro...
+FAILED test/unit/test_bitcoind_mock.py::test_create_fork - ConnectionRefusedE...
+FAILED test/unit/test_bitcoind_mock.py::test_getblockcount - ConnectionRefuse...
+FAILED test/unit/test_bitcoind_mock.py::test_getbestblockhash - ConnectionRef...
+FAILED test/unit/test_bitcoind_mock.py::test_help - ConnectionRefusedError: [...
+ERROR test/unit/test_bitcoind_mock.py::test_getblock - ConnectionRefusedError...
+ERROR test/unit/test_bitcoind_mock.py::test_decoderawtransaction - Connection...
+ERROR test/unit/test_bitcoind_mock.py::test_sendrawtransaction - ConnectionRe...
+ERROR test/unit/test_bitcoind_mock.py::test_getrawtransaction - ConnectionRef...
+ERROR test/unit/test_bitcoind_mock.py::test_getblockhash - ConnectionRefusedE...
+5 failed, 5 passed, 3 warnings, 5 errors in 1.88s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+>       assert local_token == loaded_config['client']['token']
+E       AssertionError: assert 'apiToken-local' == 'TOKEN'
+E         
+E         - TOKEN
+E         + apiToken-local
+/work/src/exos-okta-1.2.1/tests/unit/test_client.py:387: AssertionError
+______________ test_constructor_precedence_highest_rank_env_vars _______________
+fs = <pyfakefs.fake_filesystem.FakeFilesystem object at 0x77a325bbe550>
+    def test_constructor_precedence_highest_rank_env_vars(fs):
+        # Setup Local config
+        fs.pause()
+        local_sample = os.path.join(os.path.dirname(
+            __file__), "files", "SSWS-sample-local.yaml")
+        with open(local_sample) as file:
+            local_config = yaml.load(file, Loader=yaml.SafeLoader)
+            local_org_url = local_config["okta"]["client"]["orgUrl"]
+            local_token = local_config["okta"]["client"]["token"]
+            fs.resume()
+            fs.create_file(_LOCAL_YAML_PATH, contents=yaml.dump(local_config))
+        # Setup env. vars
+        env_org_url = "https://test.env.okta.com"
+        env_token = "envTOKEN"
+        os.environ["OKTA_CLIENT_ORGURL"] = env_org_url
+        os.environ["OKTA_CLIENT_TOKEN"] = env_token
+        client = OktaClient()
+        loaded_config = client.get_config()
+        os.environ.pop("OKTA_CLIENT_ORGURL")
+        os.environ.pop("OKTA_CLIENT_TOKEN")
+>       assert local_org_url != loaded_config['client']['orgUrl']
+E       AssertionError: assert 'https://test.local.okta.com' != 'https://test.local.okta.com'
+/work/src/exos-okta-1.2.1/tests/unit/test_client.py:417: AssertionError
+___________________________ test_client_invalid_url ____________________________
+    @ pytest.mark.asyncio
+    async def test_client_invalid_url():
+        http_client = HTTPClient({
+            'requestTimeout': REQUEST_TIMEOUT,
+            'headers': {}
+        })
+        req, res_details, resp_body, error = await http_client.send_request({
+            'method': 'GET',
+            'url': "",
+            'headers': {},
+            'data': {}
+        })
+        assert all(values in [None] for values in [req, res_details, resp_body])
+        assert issubclass(type(error), aiohttp.ClientError)
+>       assert type(error) == aiohttp.InvalidURL
+E       AssertionError: assert <class 'aiohttp.client_exceptions.InvalidUrlClientError'> == <class 'aiohttp.client_exceptions.InvalidURL'>
+E        +  where <class 'aiohttp.client_exceptions.InvalidUrlClientError'> = type(<InvalidUrlClientError >)
+E        +  and   <class 'aiohttp.client_exceptions.InvalidURL'> = aiohttp.InvalidURL
+tests/unit/test_http_client.py:149: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_client.py::test_constructor_env_vars_SSWS - ValueError: 
+FAILED tests/unit/test_client.py::test_constructor_env_vars_PK - ValueError: 
+FAILED tests/unit/test_client.py::test_constructor_precedence_highest_rank_local_yaml
+FAILED tests/unit/test_client.py::test_constructor_precedence_highest_rank_env_vars
+FAILED tests/unit/test_http_client.py::test_client_invalid_url - AssertionErr...
+5 failed, 212 passed, 7 skipped in 9.58s
+===RUNNER===pytest
+===DONE===

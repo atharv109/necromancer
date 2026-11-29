@@ -1,0 +1,20 @@
+--- a/tests/test_jinja_vanish.py
++++ b/tests/test_jinja_vanish.py
+@@ -9,7 +9,7 @@
+ @pytest.fixture()
+ def escape_func():
+     def begin_end_escape_func(v):
+-        print('ESCAPING {!r}'.format(v))
++        print(('ESCAPING {!r}'.format(v)))
+         if isinstance(v, Markup):
+             return v
+         return Markup('BEGIN' + v + 'END')
+@@ -23,7 +23,7 @@
+ 
+ @pytest.fixture()
+ def val_b():
+-    return u'üä>230-<a>'
++    return 'üä>230-<a>'
+ 
+ 
+ @pytest.fixture()

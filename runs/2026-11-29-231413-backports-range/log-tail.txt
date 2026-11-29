@@ -1,0 +1,27 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: backports.range (unittest.loader._FailedTest.backports.range)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: backports.range
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/backports/range/__init__.py", line 8, in <module>
+    from .pyrange import range
+  File "/tmp/.local/lib/python3.13/site-packages/backports/range/pyrange.py", line 12, in <module>
+    from .pyrange_iterator import range_iterator
+  File "/tmp/.local/lib/python3.13/site-packages/backports/range/pyrange_iterator.py", line 46, in <module>
+    _abc.Iterator.register(range_iterator)
+    ^^^^^^^^^^^^^
+AttributeError: module 'collections' has no attribute 'Iterator'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,11 @@
+ImportError while loading conftest '/work/src/flask-rest-api-0.17.1/tests/conftest.py'.
+tests/conftest.py:9: in <module>
+    from flask_rest_api.compat import MARSHMALLOW_VERSION_MAJOR
+flask_rest_api/__init__.py:8: in <module>
+    from .blueprint import Blueprint  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flask_rest_api/blueprint.py:44: in <module>
+    from flask.views import MethodViewType
+E   ImportError: cannot import name 'MethodViewType' from 'flask.views' (/tmp/.local/lib/python3.13/site-packages/flask/views.py)
+===RUNNER===pytest
+===DONE===

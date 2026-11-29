@@ -1,0 +1,60 @@
+    response = handle_uncaught_exception(
+/tmp/.local/lib/python3.13/site-packages/django/core/handlers/exception.py:56: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+michaeljackson/middleware.py:9: in __call__
+    response = self.get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/handlers/exception.py:58: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/handlers/exception.py:142: in response_for_exception
+    response = handle_uncaught_exception(
+/tmp/.local/lib/python3.13/site-packages/django/core/handlers/exception.py:56: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/handlers/base.py:183: in _get_response
+    callback, callback_args, callback_kwargs = self.resolve_request(request)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/handlers/base.py:315: in resolve_request
+    resolver_match = resolver.resolve(request.path_info)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/urls/resolvers.py:676: in resolve
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/urls/resolvers.py:729: in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/urls/resolvers.py:722: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   from django.conf.urls import url
+E   ImportError: cannot import name 'url' from 'django.conf.urls' (/tmp/.local/lib/python3.13/site-packages/django/conf/urls/__init__.py). Did you mean: 'urls'?
+michaeljackson/tests/urls.py:1: ImportError
+=========================== short test summary info ============================
+FAILED michaeljackson/tests/test_middleware.py::MJMiddlewareTestCase::test_response
+1 failed in 0.47s
+===RUNNER===pytest
+===DONE===

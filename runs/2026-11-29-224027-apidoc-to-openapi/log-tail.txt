@@ -1,0 +1,60 @@
+    def test_build_parameters():
+        successes = []
+        successes.append(ApiSuccess("@apiSuccess (200) {Object} articles"))
+        successes.append(ApiSuccess("@apiSuccess (200) {String} articles.author"))
+        successes.append(ApiSuccess("@apiSuccess (200) {String} articles.created_at"))
+        successes.append(ApiSuccess("@apiSuccess (200) {Object[]} articles.tanks"))
+        successes.append(ApiSuccess("@apiSuccess (200) {String} articles.tanks.chassis"))
+        successes.append(ApiSuccess("@apiSuccess (200) {String} articles.tanks.cannon"))
+        parameters_obj = ApiSuccess.build_parameters(successes)
+        # import json
+        # print(json.dumps(parameters_obj, indent=2, sort_keys=False))
+>       assert parameters_obj == {
+            "articles": {
+                "type": "object",
+                "properties": {
+                    "author": {"type": "string"},
+                    "created_at": {"type": "string"},
+                    "tanks": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {"chassis": {"type": "string"}, "cannon": {"type": "string"}},
+                        },
+                    },
+                },
+            }
+        }
+E       AssertionError: assert {'200': {'art...': {...}}}}}}} == {'articles': ...': {...}}}}}}}
+E         
+E         Left contains 1 more item:
+E         {'200': {'articles': {'properties': {'author': {'type': 'string'},
+E                                              'created_at': {'type': 'string'},
+E                                              'tanks': {'items': {'properties': {'cannon': {'type': 'string'},
+E                                                                                 'chassis': {'type': 'string'}},
+E                                                                  'type': 'object'},...
+E         
+E         ...Full output truncated, use '-vv' to show
+tests/api_success_test.py:58: AssertionError
+__________________________ test_build_parameters_one ___________________________
+    def test_build_parameters_one():
+        successes = []
+        successes.append(ApiSuccess("@apiSuccess (200) {Number} id"))
+        parameters_obj = ApiSuccess.build_parameters(successes)
+        # import json
+        # print(json.dumps(parameters_obj, indent=2, sort_keys=False))
+>       assert parameters_obj == {"id": {"type": "number"}}
+E       AssertionError: assert {'200': {'id'...': 'number'}}} == {'id': {'type': 'number'}}
+E         
+E         Left contains 1 more item:
+E         {'200': {'id': {'type': 'number'}}}
+E         Right contains 1 more item:
+E         {'id': {'type': 'number'}}
+E         Use -v to get more diff
+tests/api_success_test.py:84: AssertionError
+=========================== short test summary info ============================
+FAILED tests/api_success_test.py::test_build_parameters - AssertionError: ass...
+FAILED tests/api_success_test.py::test_build_parameters_one - AssertionError:...
+2 failed, 20 passed in 0.06s
+===RUNNER===pytest
+===DONE===

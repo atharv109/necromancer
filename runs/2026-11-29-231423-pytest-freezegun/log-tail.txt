@@ -1,0 +1,6 @@
+Error while loading plugin "pytest11".
+pytest_freezegun.py:6: in <module>
+    from freezegun import freeze_time
+E   ModuleNotFoundError: No module named 'freezegun'
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 68, in <module>
+        File "<string>", line 21, in get_version
+        File "/tmp/pip-build-env-ntsa9bds/overlay/lib/python3.13/site-packages/setuptools_scm/_get_version.py", line 59, in get_version
+          return _get_version_public(
+              root=root,
+          ...<18 lines>...
+              _env=env,
+          )
+        File "/tmp/pip-build-env-ntsa9bds/overlay/lib/python3.13/site-packages/vcs_versioning/_get_version_impl.py", line 379, in get_version
+          maybe_version = _get_version(config, force_write_version_files=True)
+        File "/tmp/pip-build-env-ntsa9bds/overlay/lib/python3.13/site-packages/vcs_versioning/_get_version_impl.py", line 195, in _get_version
+          return _finalize(scm_version, config, force_write=force_write_version_files)
+        File "/tmp/pip-build-env-ntsa9bds/overlay/lib/python3.13/site-packages/vcs_versioning/_get_version_impl.py", line 60, in _finalize
+          write_version_files(config, version=version_string, scm_version=applied)
+          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-ntsa9bds/overlay/lib/python3.13/site-packages/vcs_versioning/_get_version_impl.py", line 153, in write_version_files
+          dump_version(
+          ~~~~~~~~~~~~^
+              root=config.root,
+              ^^^^^^^^^^^^^^^^^
+          ...<3 lines>...
+              template=config.write_to_template,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          )
+          ^
+        File "/tmp/pip-build-env-ntsa9bds/overlay/lib/python3.13/site-packages/vcs_versioning/_dump_version.py", line 155, in dump_version
+          write_to.relative_to(root)
+          ~~~~~~~~~~~~~~~~~~~~^^^^^^
+        File "/usr/local/lib/python3.13/pathlib/_local.py", line 385, in relative_to
+          raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+      ValueError: '/work/src/mockselector-0.2.3/mockselector/version.py' is not in the subpath of '.'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/mockselector-0.2.3' when getting requirements to build wheel

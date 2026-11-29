@@ -1,0 +1,60 @@
+sktools/encoders.py:15: in <module>
+    class NestedTargetEncoder(BaseEstimator, util.TransformerWithTargetMixin):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'category_encoders.utils' has no attribute 'TransformerWithTargetMixin'
+___________________ ERROR collecting tests/test_ensemble.py ____________________
+tests/test_ensemble.py:7: in <module>
+    import sktools
+sktools/__init__.py:10: in <module>
+    from .encoders import QuantileEncoder, NestedTargetEncoder, SummaryEncoder
+sktools/encoders.py:15: in <module>
+    class NestedTargetEncoder(BaseEstimator, util.TransformerWithTargetMixin):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'category_encoders.utils' has no attribute 'TransformerWithTargetMixin'
+_________________ ERROR collecting tests/test_linear_model.py __________________
+tests/test_linear_model.py:7: in <module>
+    import sktools
+sktools/__init__.py:10: in <module>
+    from .encoders import QuantileEncoder, NestedTargetEncoder, SummaryEncoder
+sktools/encoders.py:15: in <module>
+    class NestedTargetEncoder(BaseEstimator, util.TransformerWithTargetMixin):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'category_encoders.utils' has no attribute 'TransformerWithTargetMixin'
+________________ ERROR collecting tests/test_model_selection.py ________________
+tests/test_model_selection.py:7: in <module>
+    import sktools
+sktools/__init__.py:10: in <module>
+    from .encoders import QuantileEncoder, NestedTargetEncoder, SummaryEncoder
+sktools/encoders.py:15: in <module>
+    class NestedTargetEncoder(BaseEstimator, util.TransformerWithTargetMixin):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'category_encoders.utils' has no attribute 'TransformerWithTargetMixin'
+_________________ ERROR collecting tests/test_preprocessing.py _________________
+tests/test_preprocessing.py:7: in <module>
+    import sktools
+sktools/__init__.py:10: in <module>
+    from .encoders import QuantileEncoder, NestedTargetEncoder, SummaryEncoder
+sktools/encoders.py:15: in <module>
+    class NestedTargetEncoder(BaseEstimator, util.TransformerWithTargetMixin):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'category_encoders.utils' has no attribute 'TransformerWithTargetMixin'
+____________________ ERROR collecting tests/test_sktools.py ____________________
+tests/test_sktools.py:7: in <module>
+    import sktools
+sktools/__init__.py:10: in <module>
+    from .encoders import QuantileEncoder, NestedTargetEncoder, SummaryEncoder
+sktools/encoders.py:15: in <module>
+    class NestedTargetEncoder(BaseEstimator, util.TransformerWithTargetMixin):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'category_encoders.utils' has no attribute 'TransformerWithTargetMixin'
+=========================== short test summary info ============================
+ERROR tests/test_encoders.py - AttributeError: module 'category_encoders.util...
+ERROR tests/test_ensemble.py - AttributeError: module 'category_encoders.util...
+ERROR tests/test_linear_model.py - AttributeError: module 'category_encoders....
+ERROR tests/test_model_selection.py - AttributeError: module 'category_encode...
+ERROR tests/test_preprocessing.py - AttributeError: module 'category_encoders...
+ERROR tests/test_sktools.py - AttributeError: module 'category_encoders.utils...
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+6 errors in 1.72s
+===RUNNER===pytest
+===DONE===

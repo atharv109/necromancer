@@ -1,0 +1,60 @@
+        self = _mock_self
+        # separate from _increment_mock_call so that awaited functions are
+        # executed separately from their call, also AsyncMock overrides this method
+        effect = self.side_effect
+        if effect is not None:
+            if _is_exception(effect):
+>               raise effect
+E               requests.exceptions.RequestException
+/tmp/.local/lib/python3.13/site-packages/mock/mock.py:1251: RequestException
+During handling of the above exception, another exception occurred:
+self = <certbot_regru.dns_test.RegRuClientTest testMethod=test_add_txt_record_error_send_request>
+    def test_add_txt_record_error_send_request(self):
+        self.http.send.side_effect = HTTP_ERROR
+>       self.assertRaises(errors.PluginError, self.client.add_txt_record, self.record_name, self.record_content)
+certbot_regru/dns_test.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+certbot_regru/dns.py:89: in add_txt_record
+    logger.error('Encountered error adding TXT record: %d %s', e, e)
+/usr/local/lib/python3.13/logging/__init__.py:1554: in error
+    self._log(ERROR, msg, args, **kwargs)
+/usr/local/lib/python3.13/logging/__init__.py:1670: in _log
+    self.handle(record)
+/usr/local/lib/python3.13/logging/__init__.py:1686: in handle
+    self.callHandlers(record)
+/usr/local/lib/python3.13/logging/__init__.py:1746: in callHandlers
+    hdlr.handle(record)
+/usr/local/lib/python3.13/logging/__init__.py:1027: in handle
+    self.emit(record)
+/usr/local/lib/python3.13/site-packages/_pytest/logging.py:406: in emit
+    super().emit(record)
+/usr/local/lib/python3.13/logging/__init__.py:1159: in emit
+    self.handleError(record)
+/usr/local/lib/python3.13/logging/__init__.py:1151: in emit
+    msg = self.format(record)
+          ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/logging/__init__.py:999: in format
+    return fmt.format(record)
+           ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/logging/__init__.py:712: in format
+    record.message = record.getMessage()
+                     ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def getMessage(self):
+        """
+        Return the message for this LogRecord.
+        Return the message for this LogRecord after merging any user-supplied
+        arguments with the message.
+        """
+        msg = str(self.msg)
+        if self.args:
+>           msg = msg % self.args
+                  ^^^^^^^^^^^^^^^
+E           TypeError: %d format: a real number is required, not RequestException
+/usr/local/lib/python3.13/logging/__init__.py:400: TypeError
+=========================== short test summary info ============================
+FAILED certbot_regru/dns_test.py::AuthenticatorTest::test_perform - ValueErro...
+FAILED certbot_regru/dns_test.py::RegRuClientTest::test_add_txt_record_error_send_request
+2 failed, 13 passed in 0.37s
+===RUNNER===pytest
+===DONE===

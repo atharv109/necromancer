@@ -1,0 +1,40 @@
+F.........................................................               [100%]
+=================================== FAILURES ===================================
+_______________________ JsonableProxyTest.test_decorator _______________________
+self = <tests.test_proxy.JsonableProxyTest testMethod=test_decorator>
+    def test_decorator(self):
+        from jsonable_objects.interfaces import IJsonable
+        from jsonable_objects.proxy import proxy
+        from jsonable_objects.proxy import Field
+        @proxy(dict)
+        class Foo(object):
+            ''' Foo '''
+            id = Field()
+>       self.assertEqual(' Foo ', Foo.__doc__)
+E       AssertionError: ' Foo ' != 'Foo '
+E       -  Foo 
+E       ? -
+E       + Foo
+tests/test_proxy.py:75: AssertionError
+=============================== warnings summary ===============================
+tests/test_proxy.py::ProxyForDictTest::test_proxy_itemFormat
+  /work/src/repo/tests/test_proxy.py:1120: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    datetime1 = datetime.utcnow()
+tests/test_proxy.py::ProxyForDictTest::test_proxy_itemFormat
+  /work/src/repo/tests/test_proxy.py:1121: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    datetime2 = datetime.utcnow()
+tests/test_proxy.py::ProxyForDictTest::test_proxy_keyFormat_and_itemFormat
+  /work/src/repo/tests/test_proxy.py:1022: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    datetime1 = datetime.utcnow()
+tests/test_proxy.py::ProxyForDictTest::test_proxy_keyFormat_and_itemFormat
+  /work/src/repo/tests/test_proxy.py:1023: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    datetime2 = datetime.utcnow()
+tests/test_proxy.py::ProxyForDictTest::test_proxy_keyFormat_and_itemFormat
+  /work/src/repo/tests/test_proxy.py:1047: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    mapping, 'QUX', datetime.utcnow()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_proxy.py::JsonableProxyTest::test_decorator - AssertionErro...
+1 failed, 57 passed, 5 warnings in 0.12s
+===RUNNER===pytest
+===DONE===

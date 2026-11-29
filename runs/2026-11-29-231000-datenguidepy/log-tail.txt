@@ -1,0 +1,60 @@
+            except ValueError:
+                raise ValueError(
+                    f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
+                    f"or a single float to set both timeouts to the same value."
+                )
+        elif isinstance(timeout, TimeoutSauce):
+            resolved_timeout = timeout
+        else:
+            resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)
+        try:
+            resp = conn.urlopen(
+                method=request.method,
+                url=url,
+                body=request.body,  # type: ignore[arg-type]  # urllib3 stubs don't accept Iterable[bytes | str]
+                headers=request.headers,  # type: ignore[arg-type]  # urllib3#3072
+                redirect=False,
+                assert_same_host=False,
+                preload_content=False,
+                decode_content=False,
+                retries=self.max_retries,
+                timeout=resolved_timeout,
+                chunked=chunked,
+            )
+        except (ProtocolError, OSError) as err:
+            raise ConnectionError(err, request=request)
+        except MaxRetryError as e:
+            if isinstance(e.reason, ConnectTimeoutError):
+                # TODO: Remove this in 3.0.0: see #2811
+                if not isinstance(e.reason, NewConnectionError):
+                    raise ConnectTimeout(e, request=request)
+            if isinstance(e.reason, ResponseError):
+                raise RetryError(e, request=request)
+            if isinstance(e.reason, _ProxyError):
+                raise ProxyError(e, request=request)
+            if isinstance(e.reason, _SSLError):
+                # This branch is for urllib3 v1.22 and later.
+                raise SSLError(e, request=request)
+>           raise ConnectionError(e, request=request)
+E           requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api-next.datengui.de', port=443): Max retries exceeded with url: /graphql (Caused by NameResolutionError("HTTPSConnection(host='api-next.datengui.de', port=443): Failed to resolve 'api-next.datengui.de' ([Errno -2] Name or service not known)"))
+/tmp/.local/lib/python3.13/site-packages/requests/adapters.py:729: ConnectionError
+=========================== short test summary info ============================
+FAILED tests/functional_tests/test_functional.py::test_get_query_specific_stat_meta
+FAILED tests/functional_tests/test_functional.py::test_get_query_specific_enum_meta
+FAILED tests/functional_tests/test_functional.py::test_get_query_specific_unit_meta
+FAILED tests/functional_tests/test_query_builder.py::test_get_all_stats_info
+FAILED tests/functional_tests/test_query_builder.py::test_get_field_info - re...
+FAILED tests/unit_tests/test_output_transformer.py::test_output_transformer_format_options
+FAILED tests/unit_tests/test_output_transformer.py::test_output_transformer_format_options_multi_enum
+FAILED tests/unit_tests/test_output_transformer.py::test_output_transformer_auto_join_enum
+FAILED tests/unit_tests/test_query_builder.py::test_invalid_region_name_raises_exception
+FAILED tests/unit_tests/test_query_builder.py::test_missing_statistic_field_raises_exception
+ERROR tests/functional_tests/test_functional.py::test_query_executioner_workflow
+ERROR tests/functional_tests/test_functional.py::test_build_execute_transform_integration
+ERROR tests/functional_tests/test_functional.py::test_build_execute_transform_integration_multi_region
+ERROR tests/functional_tests/test_functional.py::test_build_execute_transform_integration_all_regions
+ERROR tests/functional_tests/test_query_builder.py::test_process_query - requ...
+ERROR tests/functional_tests/test_query_builder.py::test_get_fields_with_return_type
+10 failed, 59 passed, 6 errors in 2.10s
+===RUNNER===pytest
+===DONE===

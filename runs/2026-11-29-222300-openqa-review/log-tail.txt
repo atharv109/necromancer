@@ -1,0 +1,60 @@
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:86 args: Namespace(verbose=5, dry_run=True, dry_run_rsync=False, config_path='/tmp/tmpo5djvpj1/config_file', openqa_host='https://openqa.opensuse.org', product='Leap 42.2', group_id=19, check_against_build='0046', whitelist='', match='open*-42.2*x86_64*', match_hdds=None, check_build='last', run_once=True, release_file='.release_info', sleeptime=0, load=True, load_dir='/work/src/repo/tests/tumblesle/0046_0056_new_release', dest='/tmp/tmpo5djvpj1/dest/', post_release_hook=None, seen_maxlen=1, src='/tmp/tmpo5djvpj1/src/')
+INFO     openqa_review.tumblesle_release:tumblesle_release.py:102 Whitelist content for Leap 42.2: ['arm7l-foo', 'bar@uefi']
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:218 Checking last builds on https://openqa.opensuse.org ...
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:186 Finding most recent ISO matching regex '(?s:open(?>.*?\-42\.2)(?>.*?x86_64).*)\Z'
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:221 Found last ISO openSUSE-Leap-42.2-NET-x86_64-Build0056-Media.iso
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:229 Found last build 0056
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:194 Getting jobs in build 0056 ...
+INFO     openqa_review.tumblesle_release:tumblesle_release.py:235 Most recent build 0056: passed: 45, failed: 24
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:255 Retrieving results for released build 0046
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:194 Getting jobs in build 0046 ...
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:274 0056: 45/24 vs. 0046: 31/39
+INFO     openqa_review.tumblesle_release:tumblesle_release.py:286 Found new good build 0056
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:353 Releasing new TumbleSLE: Build 0056
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:320 Calling 'rsync -aHP --include=**/open*-42.2*x86_64*0056* --include=iso/ --include=hdd/ --include=repo/ --filter=+ repo/open*-42.2*x86_64*0056*/** --exclude=* /tmp/tmpo5djvpj1/src/ /tmp/tmpo5djvpj1/dest/0056/'
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:335 Updating symlinks within 0056/ for each asset (Build0056->current)
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:342 Updating folder symlinks 0056/ -> release/
+INFO     openqa_review.tumblesle_release:tumblesle_release.py:345 Would symlink /tmp/tmpo5djvpj1/dest/0056/ -> /tmp/tmpo5djvpj1/dest/release
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:326 Updating release_info file
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:329 New release info as yaml: Leap 42.2:
+  build: '0056'
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:363 Release DONE
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:139 No notification channel enabled, discarding notify.
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:86 args: Namespace(verbose=5, dry_run=True, dry_run_rsync=True, config_path='/tmp/tmpo5djvpj1/config_file', openqa_host='https://openqa.opensuse.org', product='Leap 42.2', group_id=19, check_against_build='0046', whitelist='', match='open*-42.2*x86_64*', match_hdds=None, check_build='last', run_once=True, release_file='.release_info', sleeptime=0, load=True, load_dir='/work/src/repo/tests/tumblesle/0046_0056_new_release', dest='/tmp/tmpo5djvpj1/dest/', post_release_hook=None, seen_maxlen=1, src='/tmp/tmpo5djvpj1/src/')
+INFO     openqa_review.tumblesle_release:tumblesle_release.py:102 Whitelist content for Leap 42.2: ['arm7l-foo', 'bar@uefi']
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:218 Checking last builds on https://openqa.opensuse.org ...
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:186 Finding most recent ISO matching regex '(?s:open(?>.*?\-42\.2)(?>.*?x86_64).*)\Z'
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:221 Found last ISO openSUSE-Leap-42.2-NET-x86_64-Build0056-Media.iso
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:229 Found last build 0056
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:194 Getting jobs in build 0056 ...
+INFO     openqa_review.tumblesle_release:tumblesle_release.py:235 Most recent build 0056: passed: 45, failed: 24
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:255 Retrieving results for released build 0046
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:194 Getting jobs in build 0046 ...
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:274 0056: 45/24 vs. 0046: 31/39
+INFO     openqa_review.tumblesle_release:tumblesle_release.py:286 Found new good build 0056
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:353 Releasing new TumbleSLE: Build 0056
+DEBUG    openqa_review.tumblesle_release:tumblesle_release.py:320 Calling 'rsync -aHP --dry-run --include=**/open*-42.2*x86_64*0056* --include=iso/ --include=hdd/ --include=repo/ --filter=+ repo/open*-42.2*x86_64*0056*/** --exclude=* /tmp/tmpo5djvpj1/src/ /tmp/tmpo5djvpj1/dest/0056/'
+=============================== warnings summary ===============================
+tests/test_openqa_review.py::test_bugrefs_with_report_links
+tests/test_openqa_review.py::test_bugrefs_with_report_links_new_issue
+  /work/src/repo/openqa_review/openqa_review.py:543: DeprecationWarning: urllib.parse.splitquery() is deprecated as of 3.8, use urllib.parse.urlparse() instead
+    current_build_overview = splitquery(test_details_page.find(id="current-build-overview").a["href"])
+tests/test_openqa_review.py::test_reminder_comments_on_referenced_bugs_are_posted
+tests/test_openqa_review.py::test_reminder_comments_on_referenced_bugs_are_posted
+tests/test_openqa_review.py::test_reminder_comments_on_referenced_bugs_are_posted
+tests/test_openqa_review.py::test_reminder_comments_on_referenced_bugs_are_posted
+tests/test_openqa_review.py::test_reminder_comments_on_referenced_bugs_are_posted
+  /work/src/repo/openqa_review/openqa_review.py:1485: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    if (datetime.datetime.utcnow() - issue.last_comment).days >= min_days_unchanged:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_openqa_review.py::test_ha_tests_yields_valid_report_with_valid_build_nr
+FAILED tests/test_openqa_review.py::test_openqa_45_bootstrap_4_can_parse_failed_modules
+FAILED tests/test_openqa_review.py::test_non_number_build_nr_also_finds_valid_review_build_urls
+FAILED tests/test_openqa_review.py::test_builds_with_lower_number_but_more_recent_version_get_compared_correctly
+FAILED tests/test_openqa_review.py::test_skip_passed - packaging.version.Inva...
+FAILED tests/test_tumblesle_release.py::test_compare_old_bad_against_new_good_yields_release
+ERROR tests/test_tumblesle_release.py::test_notifications_are_sent
+6 failed, 38 passed, 7 warnings, 1 error in 2.96s
+===RUNNER===pytest
+===DONE===

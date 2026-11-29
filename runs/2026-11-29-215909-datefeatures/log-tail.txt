@@ -1,0 +1,60 @@
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Test_DateComponents' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+test/test_datecomponents.py:79: AttributeError
+_________________________ Test_ShoppingHolidays.test1 __________________________
+self = <test.test_shoppingholidays.Test_ShoppingHolidays testMethod=test1>
+    def test1(self):
+        # Singles Day (China) 2017
+        x = datetime(2017, 11, 11)
+        hd = ShoppingHolidays(country='all')
+        y = hd.fit_transform(x).toarray()[0, 0]
+>       self.assertEquals(y, True)
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Test_ShoppingHolidays' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+test/test_shoppingholidays.py:15: AttributeError
+_________________________ Test_ShoppingHolidays.test2 __________________________
+self = <test.test_shoppingholidays.Test_ShoppingHolidays testMethod=test2>
+    def test2(self):
+        # Singles Day (China) 2017
+        x = [datetime(2017, 11, 11)]
+        hd = ShoppingHolidays(country='all')
+        y = hd.fit_transform(x).toarray()[0, 0]
+>       self.assertEquals(y, True)
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Test_ShoppingHolidays' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+test/test_shoppingholidays.py:22: AttributeError
+_________________________ Test_ShoppingHolidays.test3 __________________________
+self = <test.test_shoppingholidays.Test_ShoppingHolidays testMethod=test3>
+    def test3(self):
+        # Singles Day (China) 2017
+        x = np.array([datetime(2017, 11, 11)])
+        hd = ShoppingHolidays(country='all')
+        y = hd.fit_transform(x).toarray()[0, 0]
+>       self.assertEquals(y, True)
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Test_ShoppingHolidays' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+test/test_shoppingholidays.py:29: AttributeError
+=============================== warnings summary ===============================
+test/test_datecomponents.py::Test_DateComponents::test3a
+test/test_datecomponents.py::Test_DateComponents::test3b
+  /work/src/datefeatures-0.3.2/datefeatures/datecomponents.py:109: Pandas4Warning: Series.dt.dayofyear is deprecated and will be removed in a future version. Use Series.dt.day_of_year instead.
+    Z[colnam] = getattr(X_[fld].dt, attr)
+test/test_datecomponents.py::Test_DateComponents::test3a
+test/test_datecomponents.py::Test_DateComponents::test3b
+  /work/src/datefeatures-0.3.2/datefeatures/datecomponents.py:109: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+    Z[colnam] = getattr(X_[fld].dt, attr)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_datecomponents.py::Test_DateComponents::test1 - TypeError: I...
+FAILED test/test_datecomponents.py::Test_DateComponents::test2a - TypeError: ...
+FAILED test/test_datecomponents.py::Test_DateComponents::test2b - TypeError: ...
+FAILED test/test_datecomponents.py::Test_DateComponents::test2c - TypeError: ...
+FAILED test/test_datecomponents.py::Test_DateComponents::test3a - AttributeEr...
+FAILED test/test_datecomponents.py::Test_DateComponents::test3b - AttributeEr...
+FAILED test/test_datecomponents.py::Test_DateComponents::test4 - AttributeErr...
+FAILED test/test_shoppingholidays.py::Test_ShoppingHolidays::test1 - Attribut...
+FAILED test/test_shoppingholidays.py::Test_ShoppingHolidays::test2 - Attribut...
+FAILED test/test_shoppingholidays.py::Test_ShoppingHolidays::test3 - Attribut...
+10 failed, 6 passed, 4 warnings in 2.01s
+===RUNNER===pytest
+===DONE===

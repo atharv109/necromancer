@@ -1,0 +1,11 @@
+--- a/test/testRewrapped/reWrapTest.py
++++ b/test/testRewrapped/reWrapTest.py
+@@ -106,7 +106,7 @@
+             matchOn = "\w+", re.IGNORECASE | re.MULTILINE  # @UndefinedVariable
+             word = matched.g0
+         
+-        self.assertEquals(re.compile('\\w+', re.IGNORECASE | re.MULTILINE),  # @UndefinedVariable
++        self.assertEqual(re.compile('\\w+', re.IGNORECASE | re.MULTILINE),  # @UndefinedVariable
+                           IgnoreCase._pattern)
+ 
+     def testInvalidTuple(self):

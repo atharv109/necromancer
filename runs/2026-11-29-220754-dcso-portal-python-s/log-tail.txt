@@ -1,0 +1,60 @@
+>           request.execute_dict()
+lib/dcso/portal/util/test_graphql.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/dcso/portal/util/graphql.py:121: in execute_dict
+    response = json.loads(res, cls=GraphQLJSONDecoder)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/json/__init__.py:365: in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/json/decoder.py:361: in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+lib/dcso/portal/util/graphql.py:41: in object_hook
+    o[k] = decode_utc_iso8601(v)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def decode_utc_iso8601(s: str) -> datetime:
+        """Decodes a UTC ISO 8601 formatted timestamp and returns it as a
+        non-naive `datetime.datetime` instance.
+        Since the Python method datetime.fromisoformat does only support
+        timezone designator offsets, we must translate zone designators.
+        The 'Z' and ' UTC' (note space) zone designators are translated
+        as '+00:00'.
+        Any timestamp that does not contain a timezone designator, offset
+        or name, or is not UTC, is considered invalid and ValueError is raised.
+        Note that only microsecond precision is supported. For example,
+        nanoseconds will be truncated and rounded till microseconds.
+        """
+        zero_hour = '+00:00'
+        try:
+>           if not s[-6:] == zero_hour:
+                   ^^^^^^
+E           KeyError: slice(-6, None, None)
+lib/dcso/portal/util/temporal.py:41: KeyError
+=============================== warnings summary ===============================
+lib/dcso/portal/auth/test_auth.py::TestAuth::test_something
+lib/dcso/portal/auth/test_token.py::TestToken::test_init_graphql_response
+lib/dcso/portal/auth/test_token.py::TestToken::test_init_graphql_response_expired_token
+lib/dcso/portal/auth/test_token.py::TestToken::test_init_graphql_response_temporary
+  /work/src/dcso_portal_python_sdk-1.0.0b4/lib/dcso/portal/auth/token.py:57: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    self.expires = datetime.utcfromtimestamp(payload['exp']).replace(tzinfo=timezone.utc)
+lib/dcso/portal/auth/test_auth.py::TestAuth::test_something
+lib/dcso/portal/auth/test_auth.py::TestAuth::test_something
+lib/dcso/portal/auth/test_token.py::TestToken::test_init_graphql_response
+lib/dcso/portal/auth/test_token.py::TestToken::test_init_graphql_response
+lib/dcso/portal/auth/test_token.py::TestToken::test_init_graphql_response_expired_token
+lib/dcso/portal/auth/test_token.py::TestToken::test_init_graphql_response_temporary
+lib/dcso/portal/util/test_temporal.py::TestUTCNow::test_timezone_is_utc
+  /work/src/dcso_portal_python_sdk-1.0.0b4/lib/dcso/portal/util/temporal.py:8: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return datetime.utcnow().replace(tzinfo=timezone.utc)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED lib/dcso/portal/util/test_graphql.py::TestGraphQLRequest::test_pong - ...
+FAILED lib/dcso/portal/util/test_graphql.py::TestGraphQLRequest::test_with_error
+2 failed, 20 passed, 11 warnings, 16 subtests passed in 0.18s
+===RUNNER===pytest
+===DONE===

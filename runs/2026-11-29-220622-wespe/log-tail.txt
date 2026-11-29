@@ -1,0 +1,42 @@
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 warning in 0.01s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: wespe.batch_uploaders (unittest.loader._FailedTest.wespe.batch_uploaders)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: wespe.batch_uploaders
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/wespe-0.2.4/wespe/batch_uploaders/__init__.py", line 1, in <module>
+    from .facebook import FacebookBatchUploader  # NOQA
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/wespe-0.2.4/wespe/batch_uploaders/facebook/__init__.py", line 1, in <module>
+    from .facebook_batch import FacebookBatch  # NOQA
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/wespe-0.2.4/wespe/batch_uploaders/facebook/facebook_batch.py", line 5, in <module>
+    from facebook_business.api import FacebookAdsApi, FacebookRequest, FacebookResponse
+  File "/tmp/.local/lib/python3.13/site-packages/facebook_business/__init__.py", line 22, in <module>
+    from facebook_business.api import FacebookAdsApi
+  File "/tmp/.local/lib/python3.13/site-packages/facebook_business/api.py", line 42, in <module>
+    from facebook_business.adobjects.objectparser import ObjectParser
+  File "/tmp/.local/lib/python3.13/site-packages/facebook_business/adobjects/objectparser.py", line 24, in <module>
+    from facebook_business.adobjects.abstractobject import AbstractObject
+  File "/tmp/.local/lib/python3.13/site-packages/facebook_business/adobjects/abstractobject.py", line 29, in <module>
+    class AbstractObject(collections.MutableMapping):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collections' has no attribute 'MutableMapping'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

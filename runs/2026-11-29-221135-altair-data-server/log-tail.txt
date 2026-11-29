@@ -1,0 +1,45 @@
+==================================== ERRORS ====================================
+_______ ERROR collecting altair_data_server/tests/test_altair_server.py ________
+ImportError while importing test module '/work/src/altair_data_server-0.4.1/altair_data_server/tests/test_altair_server.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+altair_data_server/__init__.py:11: in <module>
+    from ._altair_server import AltairDataServer, data_server, data_server_proxied
+altair_data_server/_altair_server.py:12: in <module>
+    import pandas as pd
+E   ModuleNotFoundError: No module named 'pandas'
+_________ ERROR collecting altair_data_server/tests/test_entrypoint.py _________
+ImportError while importing test module '/work/src/altair_data_server-0.4.1/altair_data_server/tests/test_entrypoint.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+altair_data_server/__init__.py:11: in <module>
+    from ._altair_server import AltairDataServer, data_server, data_server_proxied
+altair_data_server/_altair_server.py:12: in <module>
+    import pandas as pd
+E   ModuleNotFoundError: No module named 'pandas'
+__________ ERROR collecting altair_data_server/tests/test_provider.py __________
+ImportError while importing test module '/work/src/altair_data_server-0.4.1/altair_data_server/tests/test_provider.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+altair_data_server/__init__.py:11: in <module>
+    from ._altair_server import AltairDataServer, data_server, data_server_proxied
+altair_data_server/_altair_server.py:12: in <module>
+    import pandas as pd
+E   ModuleNotFoundError: No module named 'pandas'
+=========================== short test summary info ============================
+ERROR altair_data_server/tests/test_altair_server.py
+ERROR altair_data_server/tests/test_entrypoint.py
+ERROR altair_data_server/tests/test_provider.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.43s
+===RUNNER===pytest
+===DONE===

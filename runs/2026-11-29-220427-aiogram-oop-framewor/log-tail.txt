@@ -1,0 +1,39 @@
+no tests ran in 0.03s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: aiogram_oop_framework.filters (unittest.loader._FailedTest.aiogram_oop_framework.filters)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: aiogram_oop_framework.filters
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/aiogram_oop_framework-0.9.5/aiogram_oop_framework/filters/__init__.py", line 1, in <module>
+    from .filters import filter_execute
+  File "/work/src/aiogram_oop_framework-0.9.5/aiogram_oop_framework/filters/filters.py", line 7, in <module>
+    from aiogram.utils import helper
+ImportError: cannot import name 'helper' from 'aiogram.utils' (/tmp/.local/lib/python3.13/site-packages/aiogram/utils/__init__.py)
+======================================================================
+ERROR: aiogram_oop_framework.views (unittest.loader._FailedTest.aiogram_oop_framework.views)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: aiogram_oop_framework.views
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/aiogram_oop_framework-0.9.5/aiogram_oop_framework/views/__init__.py", line 1, in <module>
+    from .callback_query import CallbackQueryView
+  File "/work/src/aiogram_oop_framework-0.9.5/aiogram_oop_framework/views/callback_query.py", line 2, in <module>
+    from aiogram.dispatcher import FSMContext, Dispatcher
+ImportError: cannot import name 'FSMContext' from 'aiogram.dispatcher' (/tmp/.local/lib/python3.13/site-packages/aiogram/dispatcher/__init__.py)
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

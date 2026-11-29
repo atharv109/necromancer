@@ -1,0 +1,146 @@
+--- a/tests/test_main.py
++++ b/tests/test_main.py
+@@ -22,18 +22,18 @@
+         config = ConfigParserPlus()
+         config.read(os.path.join(fixtures_dir, 'case1', 'common.ini'))
+ 
+-        self.assertEquals(config.get('main', 'bla'), 'ble')
+-        self.assertEquals(config.get('oi', 'x'), 'y')
++        self.assertEqual(config.get('main', 'bla'), 'ble')
++        self.assertEqual(config.get('oi', 'x'), 'y')
+ 
+     def test_case2_grandfather(self):
+         config = ConfigParserPlus()
+         config.read(os.path.join(fixtures_dir, 'case2', 'grandfather.ini'))
+ 
+-        self.assertEquals(config.get('person', 'name'), 'gf')
+-        self.assertEquals(config.get('person', 'age'), '100')
+-        self.assertEquals(config.get('person', 'family'), 'Waitman')
++        self.assertEqual(config.get('person', 'name'), 'gf')
++        self.assertEqual(config.get('person', 'age'), '100')
++        self.assertEqual(config.get('person', 'family'), 'Waitman')
+ 
+-        self.assertEquals(config.get('grandfather', 'profession'), 'slave')
++        self.assertEqual(config.get('grandfather', 'profession'), 'slave')
+ 
+         self.assertDoesNotHaveSection(config, 'father')
+         self.assertDoesNotHaveSection(config, 'child')
+@@ -44,18 +44,18 @@
+         config = ConfigParserPlus()
+         config.read(os.path.join(fixtures_dir, 'case2', 'father.ini'))
+ 
+-        self.assertEquals(config.get('person', 'name'), 'f')
+-        self.assertEquals(config.get('person', 'age'), '50')
+-        self.assertEquals(config.get('person', 'family'), 'Waitman')
++        self.assertEqual(config.get('person', 'name'), 'f')
++        self.assertEqual(config.get('person', 'age'), '50')
++        self.assertEqual(config.get('person', 'family'), 'Waitman')
+ 
+-        self.assertEquals(config.get('grandfather', 'profession'), 'slave')
++        self.assertEqual(config.get('grandfather', 'profession'), 'slave')
+ 
+-        self.assertEquals(config.get('father', 'profession'), 'woodworker')
++        self.assertEqual(config.get('father', 'profession'), 'woodworker')
+ 
+-        self.assertEquals(config.get('foo', 'only_father'), 'true')
++        self.assertEqual(config.get('foo', 'only_father'), 'true')
+ 
+-        self.assertEquals(config.get('entire_block', 'x'), 'x')
+-        self.assertEquals(config.get('entire_block', 'y'), 'y')
++        self.assertEqual(config.get('entire_block', 'x'), 'x')
++        self.assertEqual(config.get('entire_block', 'y'), 'y')
+ 
+         self.assertDoesNotHaveSection(config, 'child')
+ 
+@@ -63,17 +63,17 @@
+         config = ConfigParserPlus()
+         config.read(os.path.join(fixtures_dir, 'case2', 'child.ini'))
+ 
+-        self.assertEquals(config.get('person', 'name'), 'c')
+-        self.assertEquals(config.get('person', 'age'), '30')
+-        self.assertEquals(config.get('person', 'family'), 'Waitman')
++        self.assertEqual(config.get('person', 'name'), 'c')
++        self.assertEqual(config.get('person', 'age'), '30')
++        self.assertEqual(config.get('person', 'family'), 'Waitman')
+ 
+-        self.assertEquals(config.get('grandfather', 'profession'), 'slave')
++        self.assertEqual(config.get('grandfather', 'profession'), 'slave')
+ 
+-        self.assertEquals(config.get('father', 'profession'), 'woodworker')
++        self.assertEqual(config.get('father', 'profession'), 'woodworker')
+ 
+-        self.assertEquals(config.get('child', 'profession'), 'systems analyst')
++        self.assertEqual(config.get('child', 'profession'), 'systems analyst')
+ 
+-        self.assertEquals(config.get('entire_block', 'z'), 'z')
++        self.assertEqual(config.get('entire_block', 'z'), 'z')
+ 
+         self.assertDoesNotHaveSection(config, 'foo')
+ 
+@@ -81,11 +81,11 @@
+         config = ConfigParserPlus()
+         config.read(os.path.join(fixtures_dir, 'case3', 'father', 'grandfather', 'base.ini'))
+ 
+-        self.assertEquals(config.get('person', 'name'), 'gf')
+-        self.assertEquals(config.get('person', 'age'), '100')
+-        self.assertEquals(config.get('person', 'family'), 'Waitman')
++        self.assertEqual(config.get('person', 'name'), 'gf')
++        self.assertEqual(config.get('person', 'age'), '100')
++        self.assertEqual(config.get('person', 'family'), 'Waitman')
+ 
+-        self.assertEquals(config.get('grandfather', 'profession'), 'slave')
++        self.assertEqual(config.get('grandfather', 'profession'), 'slave')
+ 
+         self.assertDoesNotHaveSection(config, 'father')
+         self.assertDoesNotHaveSection(config, 'child')
+@@ -96,18 +96,18 @@
+         config = ConfigParserPlus()
+         config.read(os.path.join(fixtures_dir, 'case3', 'father', 'base.ini'))
+ 
+-        self.assertEquals(config.get('person', 'name'), 'f')
+-        self.assertEquals(config.get('person', 'age'), '50')
+-        self.assertEquals(config.get('person', 'family'), 'Waitman')
++        self.assertEqual(config.get('person', 'name'), 'f')
++        self.assertEqual(config.get('person', 'age'), '50')
++        self.assertEqual(config.get('person', 'family'), 'Waitman')
+ 
+-        self.assertEquals(config.get('grandfather', 'profession'), 'slave')
++        self.assertEqual(config.get('grandfather', 'profession'), 'slave')
+ 
+-        self.assertEquals(config.get('father', 'profession'), 'woodworker')
++        self.assertEqual(config.get('father', 'profession'), 'woodworker')
+ 
+-        self.assertEquals(config.get('foo', 'only_father'), 'true')
++        self.assertEqual(config.get('foo', 'only_father'), 'true')
+ 
+-        self.assertEquals(config.get('entire_block', 'x'), 'x')
+-        self.assertEquals(config.get('entire_block', 'y'), 'y')
++        self.assertEqual(config.get('entire_block', 'x'), 'x')
++        self.assertEqual(config.get('entire_block', 'y'), 'y')
+ 
+         self.assertDoesNotHaveSection(config, 'child')
+ 
+@@ -115,16 +115,16 @@
+         config = ConfigParserPlus()
+         config.read(os.path.join(fixtures_dir, 'case3', 'child.ini'))
+ 
+-        self.assertEquals(config.get('person', 'name'), 'c')
+-        self.assertEquals(config.get('person', 'age'), '30')
+-        self.assertEquals(config.get('person', 'family'), 'Waitman')
++        self.assertEqual(config.get('person', 'name'), 'c')
++        self.assertEqual(config.get('person', 'age'), '30')
++        self.assertEqual(config.get('person', 'family'), 'Waitman')
+ 
+-        self.assertEquals(config.get('grandfather', 'profession'), 'slave')
++        self.assertEqual(config.get('grandfather', 'profession'), 'slave')
+ 
+-        self.assertEquals(config.get('father', 'profession'), 'woodworker')
++        self.assertEqual(config.get('father', 'profession'), 'woodworker')
+ 
+-        self.assertEquals(config.get('child', 'profession'), 'systems analyst')
++        self.assertEqual(config.get('child', 'profession'), 'systems analyst')
+ 
+-        self.assertEquals(config.get('entire_block', 'z'), 'z')
++        self.assertEqual(config.get('entire_block', 'z'), 'z')
+ 
+         self.assertDoesNotHaveSection(config, 'foo')

@@ -1,0 +1,60 @@
+                        m = re.search(exp_exc_pattern, exc_message)
+                        assert m, \
+                            "Unexpected exception message:\n" \
+                            "  Expected pattern: {exp}\n" \
+                            "  Actual message: {act}\n". \
+                            format(act=exc_message, exp=exp_exc_pattern)
+                    # In combination with exceptions, we do not verify warnings
+                    # (they could have been issued before or after the
+                    # exception).
+                else:
+                    if condition == 'pdb':
+                        pdb.set_trace()
+                    test_func(testcase, **kwargs)  # not expecting an exception
+                    ret = None  # Test function has returned (debugging hint)
+                    assert len(rec_warnings) >= 1
+        else:
+>           with pytest.warns(None) as rec_warnings:
+                 ^^^^^^^^^^^^^^^^^^
+E           TypeError: exceptions must be derived from Warning, not <class 'NoneType'>
+tests/utils/simplified_test_function.py:192: TypeError
+=========================== short test summary info ============================
+FAILED tests/unittest/test_easy_vault.py::test_vault_init[Order of positional parameters-kwargs0-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_init[Names of keyword arguments-kwargs1-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_init[Omitted required parameter: filepath-kwargs2-TypeError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_init[Omitted optional parameter: password-kwargs3-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_init[Invalid type for parameter: password-kwargs4-TypeError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_init[Vault file does not exist (no error at init time)-kwargs5-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_is_encrypted[Non-existing vault file-kwargs0-EasyVaultFileError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_is_encrypted[Decrypted vault file-kwargs1-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_is_encrypted[Encrypted vault file-kwargs2-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_is_encrypted[Encrypted vault file with incorrect moniker (detected as decrypted)-kwargs3-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_encrypt[Decrypted vault file-kwargs0-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_encrypt[Encrypted vault file-kwargs1-EasyVaultEncryptError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_encrypt[Decrypted vault file but no password provided-kwargs2-EasyVaultEncryptError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_encrypt[Non-existing vault file-kwargs3-EasyVaultFileError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_decrypt[Encrypted vault file-kwargs0-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_decrypt[Decrypted vault file-kwargs1-EasyVaultDecryptError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_decrypt[Encrypted vault file but no password provided-kwargs2-EasyVaultDecryptError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_decrypt[Non-existing vault file-kwargs3-EasyVaultFileError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_bytes[Encrypted vault file-kwargs0-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_bytes[Decrypted vault file-kwargs1-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_bytes[Encrypted vault file but no password provided-kwargs2-EasyVaultDecryptError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_bytes[Encrypted vault file with incorrect password provided-kwargs3-EasyVaultDecryptError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_bytes[Decrypted vault file but no password provided-kwargs4-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_bytes[Non-existing vault file-kwargs5-EasyVaultFileError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_text[Encrypted vault file-kwargs0-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_text[Decrypted vault file-kwargs1-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_text[Encrypted vault file but no password provided-kwargs2-EasyVaultDecryptError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_text[Encrypted vault file with incorrect password provided-kwargs3-EasyVaultDecryptError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_text[Decrypted vault file but no password provided-kwargs4-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_text[Non-existing vault file-kwargs5-EasyVaultFileError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_yaml[Encrypted vault file-kwargs0-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_yaml[Decrypted vault file-kwargs1-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_yaml[Encrypted vault file but no password provided-kwargs2-EasyVaultDecryptError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_yaml[Encrypted vault file with incorrect password provided-kwargs3-EasyVaultDecryptError-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_yaml[Decrypted vault file but no password provided-kwargs4-None-None-True]
+FAILED tests/unittest/test_easy_vault.py::test_vault_get_yaml[Non-existing vault file-kwargs5-EasyVaultFileError-None-True]
+36 failed, 44 passed, 25 skipped in 0.96s
+===RUNNER===pytest
+===DONE===

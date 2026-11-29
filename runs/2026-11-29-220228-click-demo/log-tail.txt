@@ -1,0 +1,39 @@
+.F..FF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________ TestClick_demo.test_command_bye ________________________
+self = <tests.test_click_demo.TestClick_demo testMethod=test_command_bye>
+    def test_command_bye(self):
+        """Testing Command Bye"""
+        runner = CliRunner()
+        result = runner.invoke(click_demo.bye)
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+tests/test_click_demo.py:49: AssertionError
+______________________ TestClick_demo.test_command_hello _______________________
+self = <tests.test_click_demo.TestClick_demo testMethod=test_command_hello>
+    def test_command_hello(self):
+        """Testing Command Hello"""
+        runner = CliRunner()
+        result = runner.invoke(click_demo.hello)
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+tests/test_click_demo.py:68: AssertionError
+________________________ TestClick_demo.test_command_hi ________________________
+self = <tests.test_click_demo.TestClick_demo testMethod=test_command_hi>
+    def test_command_hi(self):
+        """Testing Command Hi"""
+        runner = CliRunner()
+        result = runner.invoke(click_demo.hi)
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+tests/test_click_demo.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_click_demo.py::TestClick_demo::test_command_bye - assert 1 ...
+FAILED tests/test_click_demo.py::TestClick_demo::test_command_hello - assert ...
+FAILED tests/test_click_demo.py::TestClick_demo::test_command_hi - assert 1 == 0
+3 failed, 3 passed in 0.05s
+===RUNNER===pytest
+===DONE===

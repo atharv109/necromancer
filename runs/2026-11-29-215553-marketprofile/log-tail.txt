@@ -1,0 +1,36 @@
+EEEEEE.                                                                  [100%]
+==================================== ERRORS ====================================
+____________ ERROR at setup of MarketProfileTest.test_round_to_row _____________
+tests/market_profile_test.py:9: in market_profile
+    df = pd.read_csv(
+E   TypeError: read_csv() got an unexpected keyword argument 'date_parser'
+____________ ERROR at setup of MarketProfileTest.test_create_slice _____________
+tests/market_profile_test.py:9: in market_profile
+    df = pd.read_csv(
+E   TypeError: read_csv() got an unexpected keyword argument 'date_parser'
+___________ ERROR at setup of MarketProfileTest.test_initial_balance ___________
+tests/market_profile_test.py:9: in market_profile
+    df = pd.read_csv(
+E   TypeError: read_csv() got an unexpected keyword argument 'date_parser'
+_____________ ERROR at setup of MarketProfileTest.test_open_range ______________
+tests/market_profile_test.py:9: in market_profile
+    df = pd.read_csv(
+E   TypeError: read_csv() got an unexpected keyword argument 'date_parser'
+_________ ERROR at setup of MarketProfileTest.test_profile_attributes __________
+tests/market_profile_test.py:9: in market_profile
+    df = pd.read_csv(
+E   TypeError: read_csv() got an unexpected keyword argument 'date_parser'
+_______________ ERROR at setup of MarketProfileTest.test_as_dict _______________
+tests/market_profile_test.py:9: in market_profile
+    df = pd.read_csv(
+E   TypeError: read_csv() got an unexpected keyword argument 'date_parser'
+=========================== short test summary info ============================
+ERROR tests/market_profile_test.py::MarketProfileTest::test_round_to_row - Ty...
+ERROR tests/market_profile_test.py::MarketProfileTest::test_create_slice - Ty...
+ERROR tests/market_profile_test.py::MarketProfileTest::test_initial_balance
+ERROR tests/market_profile_test.py::MarketProfileTest::test_open_range - Type...
+ERROR tests/market_profile_test.py::MarketProfileTest::test_profile_attributes
+ERROR tests/market_profile_test.py::MarketProfileTest::test_as_dict - TypeErr...
+1 passed, 6 errors in 1.22s
+===RUNNER===pytest
+===DONE===

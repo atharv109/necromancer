@@ -1,0 +1,22 @@
+..................EE                                                     [100%]
+==================================== ERRORS ====================================
+_____________________ ERROR at setup of test_init_network ______________________
+file /work/src/py_rete-0.0.6/benchmarks/test_network.py, line 32
+  def test_init_network(benchmark):
+E       fixture 'benchmark' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/py_rete-0.0.6/benchmarks/test_network.py:32
+_______________________ ERROR at setup of test_add_wmes ________________________
+file /work/src/py_rete-0.0.6/benchmarks/test_network.py, line 36
+  def test_add_wmes(benchmark):
+E       fixture 'benchmark' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/py_rete-0.0.6/benchmarks/test_network.py:36
+=========================== short test summary info ============================
+ERROR benchmarks/test_network.py::test_init_network
+ERROR benchmarks/test_network.py::test_add_wmes
+18 passed, 2 errors in 0.06s
+===RUNNER===pytest
+===DONE===

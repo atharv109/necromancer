@@ -1,0 +1,60 @@
+  - pytest-twisted
+_________________ test_calls_if_signature_is_correct[secret1] __________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_________________ test_does_not_call_if_signature_is_incorrect _________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+tests/test_webhook.py:75
+  /work/src/quart-github-webhook-0.3/tests/test_webhook.py:75: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_webhook.py:86
+  /work/src/quart-github-webhook-0.3/tests/test_webhook.py:86: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_webhook.py:98
+  /work/src/quart-github-webhook-0.3/tests/test_webhook.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_webhook.py:112
+  /work/src/quart-github-webhook-0.3/tests/test_webhook.py:112: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_webhook.py:126
+  /work/src/quart-github-webhook-0.3/tests/test_webhook.py:126: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_webhook.py:133
+  /work/src/quart-github-webhook-0.3/tests/test_webhook.py:133: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_webhook.py:152
+  /work/src/quart-github-webhook-0.3/tests/test_webhook.py:152: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_webhook.py:167
+  /work/src/quart-github-webhook-0.3/tests/test_webhook.py:167: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_webhook.py:176
+  /work/src/quart-github-webhook-0.3/tests/test_webhook.py:176: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_webhook.py::test_calls_if_signature_is_correct[secret0] - F...
+FAILED tests/test_webhook.py::test_calls_if_signature_is_correct[secret1] - F...
+FAILED tests/test_webhook.py::test_does_not_call_if_signature_is_incorrect - ...
+ERROR tests/test_webhook.py::test_run_push_hook - TypeError: App.add_url_rule...
+ERROR tests/test_webhook.py::test_run_push_hook_urlencoded - TypeError: App.a...
+ERROR tests/test_webhook.py::test_do_not_run_push_hook_on_ping - TypeError: A...
+ERROR tests/test_webhook.py::test_do_not_run_push_hook_on_ping_urlencoded - T...
+ERROR tests/test_webhook.py::test_can_handle_zero_events - TypeError: App.add...
+ERROR tests/test_webhook.py::test_request_has_no_data - TypeError: App.add_ur...
+ERROR tests/test_webhook.py::test_request_had_headers - TypeError: App.add_ur...
+3 failed, 1 passed, 9 warnings, 7 errors in 0.45s
+===RUNNER===pytest
+===DONE===

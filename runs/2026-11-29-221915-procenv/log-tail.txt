@@ -1,0 +1,60 @@
+            self.app.run_and_wait_for_application()
+>       loop_mock.run_until_complete.assert_called_once_with(
+            run_application_mock.return_value,
+        )
+procenv/applications_test.py:243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/unittest/mock.py:991: in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <MagicMock name='mock.run_until_complete' id='128031181132128'>
+args = (<AsyncMock name='run_application()' id='128031181132800'>,), kwargs = {}
+    def assert_called_with(self, /, *args, **kwargs):
+        """assert that the last call was made with the specified arguments.
+        Raises an AssertionError if the args and keyword args passed in are
+        different to the last call to the mock."""
+        if self.call_args is None:
+            expected = self._format_mock_call_signature(args, kwargs)
+            actual = 'not called.'
+            error_message = ('expected call not found.\nExpected: %s\n  Actual: %s'
+                    % (expected, actual))
+            raise AssertionError(error_message)
+        def _error_message():
+            msg = self._format_mock_failure_message(args, kwargs)
+            return msg
+        expected = self._call_matcher(_Call((args, kwargs), two=True))
+        actual = self._call_matcher(self.call_args)
+        if actual != expected:
+            cause = expected if isinstance(expected, Exception) else None
+>           raise AssertionError(_error_message()) from cause
+E           AssertionError: expected call not found.
+E           Expected: run_until_complete(<AsyncMock name='run_application()' id='128031181132800'>)
+E             Actual: run_until_complete(<coroutine object AsyncMockMixin._execute_mock_call at 0x747195115440>)
+/usr/local/lib/python3.13/unittest/mock.py:979: AssertionError
+_____________________________ test_detect_procfile _____________________________
+    def test_detect_procfile():
+        """
+        This test asserts that `detect_procfile` returns the appropriate
+        `Procfile` (if it does exist), by taking into account the `PROCFILE`
+        environment variable. If no Procfile exists, then `None` should be
+        returned.
+        """
+        cwd = os.getcwd()
+        # Assert that calling `detect_procfile` in a directory without a file
+        # named `Procfile` and without the `PROCFILE` environment variable set,
+        # `None` is returned.
+>       os.chdir(os.path.join(cwd, 'procenv/fixtures/procfile_scum'))
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/procenv-0.1.2/procenv/fixtures/procfile_scum'
+procenv/utils_test.py:20: FileNotFoundError
+=============================== warnings summary ===============================
+procenv/applications_test.py::ProcfileApplicationTest::test_cmd
+  /work/src/procenv-0.1.2/procenv/applications_test.py:30: DeprecationWarning: There is no current event loop
+    self.loop = asyncio.get_event_loop()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED procenv/applications_test.py::ProcfileApplicationTest::test_run_and_wait_for_application
+FAILED procenv/utils_test.py::test_detect_procfile - FileNotFoundError: [Errn...
+2 failed, 22 passed, 1 warning in 0.21s
+===RUNNER===pytest
+===DONE===

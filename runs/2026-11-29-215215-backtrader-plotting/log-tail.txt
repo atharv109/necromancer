@@ -1,0 +1,51 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: backtrader_plotting (unittest.loader._FailedTest.backtrader_plotting)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: backtrader_plotting
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/backtrader_plotting-2.0.0/backtrader_plotting/__init__.py", line 1, in <module>
+    from backtrader_plotting.bokeh.bokeh import Bokeh
+  File "/work/src/backtrader_plotting-2.0.0/backtrader_plotting/bokeh/__init__.py", line 1, in <module>
+    from backtrader_plotting.bokeh.bokeh_webapp import BokehWebapp
+  File "/work/src/backtrader_plotting-2.0.0/backtrader_plotting/bokeh/bokeh_webapp.py", line 4, in <module>
+    from bokeh.application.handlers.function import FunctionHandler
+  File "/tmp/.local/lib/python3.13/site-packages/bokeh/application/__init__.py", line 28, in <module>
+    from .application import Application
+  File "/tmp/.local/lib/python3.13/site-packages/bokeh/application/application.py", line 33, in <module>
+    from ..document import Document
+  File "/tmp/.local/lib/python3.13/site-packages/bokeh/document/__init__.py", line 35, in <module>
+    from .document import DEFAULT_TITLE ; DEFAULT_TITLE
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/bokeh/document/document.py", line 49, in <module>
+    from ..core.query import find
+  File "/tmp/.local/lib/python3.13/site-packages/bokeh/core/query.py", line 26, in <module>
+    from ..model import Model
+  File "/tmp/.local/lib/python3.13/site-packages/bokeh/model.py", line 30, in <module>
+    from .core.properties import AnyRef, Bool, Dict, Instance, List, Nullable, String
+  File "/tmp/.local/lib/python3.13/site-packages/bokeh/core/properties.py", line 270, in <module>
+    from .property.auto import Auto; Auto
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/bokeh/core/property/auto.py", line 22, in <module>
+    from .enum import Enum
+  File "/tmp/.local/lib/python3.13/site-packages/bokeh/core/property/enum.py", line 24, in <module>
+    from .primitive import String
+  File "/tmp/.local/lib/python3.13/site-packages/bokeh/core/property/primitive.py", line 34, in <module>
+    bokeh_bool_types += (np.bool8,)
+                         ^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py", line 769, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+AttributeError: module 'numpy' has no attribute 'bool8'. Did you mean: 'bool'?
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

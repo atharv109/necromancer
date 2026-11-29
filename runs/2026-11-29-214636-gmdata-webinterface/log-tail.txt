@@ -1,0 +1,60 @@
+        # ensure we have somewhere to put the data
+        manualdir = os.path.join(str(tmpdir), 'manual')
+        funcdir = os.path.join(os.path.dirname(manualdir), 'via__fetch_data')
+        for dir_ in (manualdir, funcdir):
+            os.mkdir(dir_)
+        manualfile = []
+        funcfile = []
+        for filename_ in expected_filenames:
+            manualfile.append(os.path.join(manualdir, filename_))
+            funcfile.append(os.path.join(funcdir, filename_))
+        # 'manual' way
+        for station_ in stations:
+            config = cws.ParsedConfigFile(configpath, service)
+            form_data = cws.FormData(config)
+            form_data.set_datasets(start_date, end_date, station_, cadence,
+                                   service)
+            req_wdc = cws.DataRequest()
+            req_wdc.read_attributes(config)
+            req_wdc.set_form_data(form_data.as_dict())
+            resp_wdc = rq.post(
+                req_wdc.url, data=req_wdc.form_data, headers=req_wdc.headers
+            )
+>           cws.check_response(resp_wdc.status_code, resp_wdc.content)
+gmdata_webinterface/tests/functional_tests.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+status_code = 500
+content = b'<!doctype html>\n<title>Site Maintenance</title>\n<style>\n  body { text-align: center; padding: 150px; }\n  h1 { fo...enance at the moment. We&rsquo;ll be back online shortly!</p>\n        <p>&mdash; The Team</p>\n    </div>\n</article>'
+    def check_response(status_code, content):
+        """
+        Check if the server response is 'ok' (see `requests.codes`).
+        It's probably 'ok' 200, or 'internal_server_error' 500 because the server
+        is misbehaving.
+        Parameters
+        ----------
+        status_code: http status code from post request response
+        content: stream content from post request response
+        Returns
+        -------
+        none
+        Raises
+        ------
+        ValueError: if http code is not 'ok' (200), or is 'ok' but empty
+            `filelist` returned
+        """
+        if status_code != rq.codes.ok:
+            mess = ("unexpected http response code from server: " +
+                    "{}, '{}'")
+            mess = mess.format(status_code,
+                               rq.status_codes._codes[status_code][0])
+>           raise ValueError(mess)
+E           ValueError: unexpected http response code from server: 500, 'internal_server_error'
+gmdata_webinterface/consume_webservices.py:189: ValueError
+=========================== short test summary info ============================
+FAILED gmdata_webinterface/tests/functional_tests.py::test_getting_wdc_format_hour_data_from_wdc
+FAILED gmdata_webinterface/tests/functional_tests.py::test_getting_iaga_format_minute_data_from_wdc
+FAILED gmdata_webinterface/tests/functional_tests.py::test_fetch_station_data_wdc_format_hour_data_from_wdc
+FAILED gmdata_webinterface/tests/functional_tests.py::test_fetch_data_wdc_format_hour_data_from_wdc
+4 failed, 27 passed in 1.48s
+===RUNNER===pytest
+===DONE===

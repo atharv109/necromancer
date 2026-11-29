@@ -1,0 +1,60 @@
+            kwargs['stderr'] = PIPE
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command 'drvn_installer' returned non-zero exit status 127.
+/usr/local/lib/python3.13/subprocess.py:578: CalledProcessError
+During handling of the above exception, another exception occurred:
+self = <test_installer_script.TestDrvnInstallerScript object at 0x745b649991d0>
+workspace = PosixPath('/tmp/python_installer/integration_workspace')
+    def test_normal_run_exits_with_returncode_zero(self, workspace):
+>       _assert_returncode_zero("drvn_installer", cwd=workspace)
+tests/integration/test_installer_script.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+args = ('drvn_installer',)
+kwargs = {'cwd': PosixPath('/tmp/python_installer/integration_workspace'), 'check': True}
+    def try_cmd(*args, **kwargs):
+        kwargs["check"] = True
+        try:
+            completed_process = cmd(*args, **kwargs)
+        except subprocess.CalledProcessError as e:
+            msg = f"Command '{e.cmd}' returned non-zero exit status {e.returncode}."
+            if e.stdout or e.stderr:
+                msg += "\n"
+            if e.stdout:
+                msg += f"\nHere is its stdout:\n{e.stdout.decode()}"
+            if e.stderr:
+                msg += f"\nHere is its stderr:\n{e.stderr.decode()}"
+>           raise RuntimeError(msg)
+E           RuntimeError: Command 'drvn_installer' returned non-zero exit status 127.
+/tmp/.local/lib/python3.13/site-packages/drvn/installer/_utils.py:25: RuntimeError
+----------------------------- Captured stderr call -----------------------------
+/bin/bash: line 1: drvn_installer: command not found
+=========================== short test summary info ============================
+FAILED tests/integration/test_installer_script.py::TestDrvnInstallerScript::test_help_exits_with_returncode_zero
+FAILED tests/integration/test_installer_script.py::TestDrvnInstallerScript::test_normal_run_exits_with_returncode_zero
+2 failed, 3 passed in 0.20s
+===RUNNER===pytest
+===DONE===

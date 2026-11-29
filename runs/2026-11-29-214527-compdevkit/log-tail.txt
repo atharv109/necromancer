@@ -1,0 +1,36 @@
+===INSTALLFAIL===
+Processing ./src/compdevkit-1.6.1
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting paramtools>=0.7.0 (from compdevkit==0.0.0)
+  Downloading paramtools-0.20.0-py3-none-any.whl.metadata (11 kB)
+Collecting boto3 (from compdevkit==0.0.0)
+  Downloading boto3-1.44.13-py3-none-any.whl.metadata (6.6 kB)
+Collecting s3like>=1.3.1 (from compdevkit==0.0.0)
+  Downloading s3like-1.5.0-py3-none-any.whl.metadata (1.4 kB)
+WARNING: Ignoring version 1.5.0 of s3like since it has invalid metadata:
+Requested s3like>=1.3.1 from https://files.pythonhosted.org/packages/d9/48/75319bc2520d25692f78848f3aab743e5c7f4d528d7eb25fe9a40ffe63b9/s3like-1.5.0-py3-none-any.whl (from compdevkit==0.0.0) has invalid metadata: .* suffix can only be used with `==` or `!=` operators
+    marshmallow (>=3.*)
+                 ~~~~^
+Please use pip<24.1 if you need to use this version.
+  Downloading s3like-1.4.0-py3-none-any.whl.metadata (1.4 kB)
+WARNING: Ignoring version 1.4.0 of s3like since it has invalid metadata:
+Requested s3like>=1.3.1 from https://files.pythonhosted.org/packages/4d/79/a247575fdf16e4a24dc30d6abb9a0fd4c131b630fea4be0c18b2b74fb31b/s3like-1.4.0-py3-none-any.whl (from compdevkit==0.0.0) has invalid metadata: .* suffix can only be used with `==` or `!=` operators
+    marshmallow (>=3.*)
+                 ~~~~^
+Please use pip<24.1 if you need to use this version.
+  Downloading s3like-1.3.1-py3-none-any.whl.metadata (1.4 kB)
+WARNING: Ignoring version 1.3.1 of s3like since it has invalid metadata:
+Requested s3like>=1.3.1 from https://files.pythonhosted.org/packages/d8/33/dd0daf30626007eeeaeb997f92c3942fe4a0c7a0cee9ac22881218ef314f/s3like-1.3.1-py3-none-any.whl (from compdevkit==0.0.0) has invalid metadata: .* suffix can only be used with `==` or `!=` operators
+    marshmallow (>=3.*)
+                 ~~~~^
+Please use pip<24.1 if you need to use this version.
+INFO: pip is looking at multiple versions of compdevkit to determine which version is compatible with other requirements. This could take a while.
+ERROR: Could not find a version that satisfies the requirement s3like>=1.3.1 (from compdevkit) (from versions: 1.0.0, 1.0.1, 1.0.2, 1.1.0, 1.2.0, 1.3.0, 1.3.1, 1.4.0, 1.5.0)
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: No matching distribution found for s3like>=1.3.1

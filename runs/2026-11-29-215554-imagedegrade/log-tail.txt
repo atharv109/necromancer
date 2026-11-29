@@ -1,0 +1,43 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_______________________________ tests.test_blur ________________________________
+self = <tests.test_imagedegrade.tests testMethod=test_blur>
+    def setUp(self): # it is called before each test
+>       self.np = misc.face()
+                  ^^^^^^^^^
+E       AttributeError: module 'scipy.misc' has no attribute 'face'
+tests/test_imagedegrade.py:32: AttributeError
+________________________________ tests.test_jpg ________________________________
+self = <tests.test_imagedegrade.tests testMethod=test_jpg>
+    def setUp(self): # it is called before each test
+>       self.np = misc.face()
+                  ^^^^^^^^^
+E       AttributeError: module 'scipy.misc' has no attribute 'face'
+tests/test_imagedegrade.py:32: AttributeError
+_______________________________ tests.test_noise _______________________________
+self = <tests.test_imagedegrade.tests testMethod=test_noise>
+    def setUp(self): # it is called before each test
+>       self.np = misc.face()
+                  ^^^^^^^^^
+E       AttributeError: module 'scipy.misc' has no attribute 'face'
+tests/test_imagedegrade.py:32: AttributeError
+____________________________ tests.test_saltpepper _____________________________
+self = <tests.test_imagedegrade.tests testMethod=test_saltpepper>
+    def setUp(self): # it is called before each test
+>       self.np = misc.face()
+                  ^^^^^^^^^
+E       AttributeError: module 'scipy.misc' has no attribute 'face'
+tests/test_imagedegrade.py:32: AttributeError
+=============================== warnings summary ===============================
+tests/test_imagedegrade.py:17
+  /work/src/imagedegrade-0.2.3/tests/test_imagedegrade.py:17: DeprecationWarning: scipy.misc is deprecated and will be removed in 2.0.0
+    from scipy import misc
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_imagedegrade.py::tests::test_blur - AttributeError: module ...
+FAILED tests/test_imagedegrade.py::tests::test_jpg - AttributeError: module '...
+FAILED tests/test_imagedegrade.py::tests::test_noise - AttributeError: module...
+FAILED tests/test_imagedegrade.py::tests::test_saltpepper - AttributeError: m...
+4 failed, 1 warning in 0.65s
+===RUNNER===pytest
+===DONE===

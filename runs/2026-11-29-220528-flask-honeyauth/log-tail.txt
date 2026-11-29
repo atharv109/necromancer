@@ -1,0 +1,30 @@
+................................................................FF.      [100%]
+=================================== FAILURES ===================================
+_________________ HTTPAuthTestCase.test_token_auth_login_valid _________________
+self = <tests.test_token.HTTPAuthTestCase testMethod=test_token_auth_login_valid>
+    def test_token_auth_login_valid(self):
+        response = self.client.get(
+                '/protected', headers={'Authorization':
+                                                           'MyToken this-is-the-token!'})
+>       self.assertEqual(response.data.decode('utf-8'), 'token_auth:user')
+E       AssertionError: 'error' != 'token_auth:user'
+E       - error
+E       + token_auth:user
+tests/test_token.py:84: AssertionError
+_________ HTTPAuthTestCase.test_token_auth_login_valid_different_case __________
+self = <tests.test_token.HTTPAuthTestCase testMethod=test_token_auth_login_valid_different_case>
+    def test_token_auth_login_valid_different_case(self):
+        response = self.client.get(
+                '/protected', headers={'Authorization':
+                                                           'mytoken this-is-the-token!'})
+>       self.assertEqual(response.data.decode('utf-8'), 'token_auth:user')
+E       AssertionError: 'error' != 'token_auth:user'
+E       - error
+E       + token_auth:user
+tests/test_token.py:90: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_token.py::HTTPAuthTestCase::test_token_auth_login_valid - A...
+FAILED tests/test_token.py::HTTPAuthTestCase::test_token_auth_login_valid_different_case
+2 failed, 65 passed in 0.29s
+===RUNNER===pytest
+===DONE===

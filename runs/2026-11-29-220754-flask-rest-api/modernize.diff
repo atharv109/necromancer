@@ -1,0 +1,11 @@
+--- a/tests/test_blueprint.py
++++ b/tests/test_blueprint.py
+@@ -80,7 +80,7 @@
+                 assert 'consumes' not in get
+ 
+     @pytest.mark.parametrize('openapi_version', ('2.0', '3.0.2'))
+-    @pytest.mark.parametrize('location', REQUEST_BODY_CONTENT_TYPE.keys())
++    @pytest.mark.parametrize('location', list(REQUEST_BODY_CONTENT_TYPE.keys()))
+     @pytest.mark.parametrize('content_type', ('application/x-custom', None))
+     def test_blueprint_arguments_content_type(
+             self, app, schemas, location, content_type, openapi_version):

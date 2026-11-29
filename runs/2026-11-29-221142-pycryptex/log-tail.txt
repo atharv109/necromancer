@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_pss_4096_sha512_mgf1_32_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_2048_sha3_512_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_3072_sha3_256_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/ecdsa_secp224r1_sha224_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_4096_sha384_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_2048_sha512_256_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_2048_sha3_384_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_2048_sha512_224_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/ecdsa_secp256r1_sha512_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/ecdsa_secp256r1_sha256_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_3072_sha3_384_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/ecdsa_secp224r1_sha224_p1363_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_4096_sha512_256_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_3072_sha512_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/ecdsa_secp224r1_sha512_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_2048_sha3_256_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_pss_2048_sha1_mgf1_20_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_pss_2048_sha512_256_mgf1_28_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/ecdsa_secp384r1_sha384_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/ecdsa_secp224r1_sha3_224_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/dsa_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/ecdsa_secp521r1_sha3_512_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      copying lib/Crypto/SelfTest/Signature/test_vectors/wycheproof/rsa_signature_2048_sha3_224_test.json -> build/lib.linux-x86_64-cpython-313/Crypto/SelfTest/Signature/test_vectors/wycheproof
+      running build_ext
+      building 'Crypto.Hash._MD2' extension
+      gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -DPYCRYPTO_LITTLE_ENDIAN -DSYS_BITS=64 -DLTC_NO_ASM -Isrc/ -I/usr/local/include/python3.13 -c src/MD2.c -o build/temp.linux-x86_64-cpython-313/src/MD2.o
+      error: [Errno 2] No such file or directory: 'gcc'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for pycryptodome
+Successfully built pycryptex
+Failed to build pycryptodome
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> pycryptodome

@@ -1,0 +1,44 @@
+F...F...                                                                 [100%]
+=================================== FAILURES ===================================
+___________ ArgumentErrorTest.test_constructor_with_no_or_empty_name ___________
+self = <test_exceptions.ArgumentErrorTest testMethod=test_constructor_with_no_or_empty_name>
+    def test_constructor_with_no_or_empty_name(self):
+        with self.assertRaises(TypeError):
+            ArgumentError(None)
+        with self.assertRaises(ValueError):
+>           ArgumentError("  \t ")
+tests/test_exceptions.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def __init__(self, name: str, msg="Bad arg!"):
+        if not isinstance(name, str):
+            raise TypeError(name)
+        if not name:
+            raise ValueError(name)
+>       value = frames.get_creation(self).frame.f_locals[name]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: "local variable ''  \\t '' is not defined"
+hed_exceptions/exceptions.py:23: KeyError
+______________________ FramesTest.test_get_caller_direct _______________________
+self = <test_frames.FramesTest testMethod=test_get_caller_direct>
+    def test_get_caller_direct(self):
+        def called_method():
+            return frames.get_caller()
+        def caller_method():
+            local_str = "s"
+            local_int = 2
+            return called_method()
+        fi = caller_method()
+        self.assertEqual("caller_method", fi.function)
+        self.assertEqual(__file__, fi.filename)
+>       self.assertDictEqual(
+            dict(called_method=called_method, local_str="s", local_int=2),
+            fi.frame.f_locals
+        )
+E       AssertionError: {'local_str': 's', 'local_int': 2, 'called_method': <function FramesTest.test_get_caller_direct.<locals>.called_method at 0x779a3822eb60>} is not an instance of <class 'dict'> : Second argument is not a dictionary
+tests/test_frames.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_exceptions.py::ArgumentErrorTest::test_constructor_with_no_or_empty_name
+FAILED tests/test_frames.py::FramesTest::test_get_caller_direct - AssertionEr...
+2 failed, 6 passed in 0.03s
+===RUNNER===pytest
+===DONE===

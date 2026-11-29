@@ -1,0 +1,25 @@
+..........                                                               [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_gpplot.py::test_ridgeplot
+tests/test_gpplot.py::test_ridgeplot
+tests/test_gpplot.py::test_ridgeplot
+  /tmp/.local/lib/python3.13/site-packages/seaborn/axisgrid.py:854: FutureWarning: 
+  `shade` is now deprecated in favor of `fill`; setting `fill=True`.
+  This will become an error in seaborn v0.14.0; please update your code.
+    func(*plot_args, **plot_kwargs)
+tests/test_gpplot.py::test_density_rugplot
+tests/test_gpplot.py::test_density_rugplot
+  /work/src/gpplot-0.5.0/gpplot/plots.py:302: UserWarning: 
+  The `a` parameter has been replaced; use `x`, `y`, and/or `data` instead.
+  Please update your code; This will become an error in seaborn v0.14.0.
+    sns.rugplot(a=data.loc[data[y] == value, x], height=1, ax=ax[i + 1], color=rug_color, alpha=rug_alpha, **kwargs)
+tests/test_gpplot.py::test_dark_boxplot
+  /tmp/.local/lib/python3.13/site-packages/seaborn/categorical.py:700: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+    artists = ax.bxp(**boxplot_kws)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 7 warnings in 3.27s
+===RUNNER===pytest
+===DONE===

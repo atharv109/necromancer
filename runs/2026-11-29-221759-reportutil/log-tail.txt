@@ -1,0 +1,40 @@
+==================================== ERRORS ====================================
+___________ ERROR collecting reportutil/unittests/test_reportutil.py ___________
+ImportError while importing test module '/work/src/reportutil-0.0.6/reportutil/unittests/test_reportutil.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+reportutil/__init__.py:9: in <module>
+    from .report import Report
+reportutil/report.py:5: in <module>
+    from .components import ReportDirNode
+reportutil/components/__init__.py:3: in <module>
+    from .dir import ReportDirNode
+reportutil/components/dir.py:10: in <module>
+    from .node import ReportNode
+reportutil/components/node.py:6: in <module>
+    from .._config import register_report_config
+reportutil/_config.py:4: in <module>
+    from configurationutil import (Configuration,
+/tmp/.local/lib/python3.13/site-packages/configurationutil/__init__.py:7: in <module>
+    import configurationutil.configuration as cfg_params
+/tmp/.local/lib/python3.13/site-packages/configurationutil/configuration.py:15: in <module>
+    from configurationutil.cfg_providers.json_provider import JSONConfig
+/tmp/.local/lib/python3.13/site-packages/configurationutil/cfg_providers/__init__.py:3: in <module>
+    from .json_provider import JSONConfig
+/tmp/.local/lib/python3.13/site-packages/configurationutil/cfg_providers/json_provider.py:6: in <module>
+    from collections import Mapping
+E   ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/timingsutil/time_constants.py:5
+  /tmp/.local/lib/python3.13/site-packages/timingsutil/time_constants.py:5: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    TZ_ADJUST = (_dt.now() - _dt.utcnow()).seconds
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR reportutil/unittests/test_reportutil.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.23s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,20 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_________________________ test_command_line_interface __________________________
+    def test_command_line_interface():
+        runner = CliRunner()
+        result = runner.invoke(jsonapp_cli.cli)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_jsonapp.py:38: AssertionError
+=============================== warnings summary ===============================
+jsonapp/utils/string_util.py:54
+  /work/src/jsonapp-package-0.1.2/jsonapp/utils/string_util.py:54: SyntaxWarning: invalid escape sequence '\s'
+    updated_string = re.sub('[\s+]', '', self.string)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_jsonapp.py::test_command_line_interface - assert 2 == 0
+1 failed, 1 passed, 1 warning in 0.04s
+===RUNNER===pytest
+===DONE===

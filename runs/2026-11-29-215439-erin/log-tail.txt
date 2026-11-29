@@ -1,0 +1,60 @@
+tests/fake_plugins/schema/schema_extension.py:1: in <module>
+    from discord.ext import commands
+/tmp/.local/lib/python3.13/site-packages/discord/__init__.py:25: in <module>
+    from .client import Client
+/tmp/.local/lib/python3.13/site-packages/discord/client.py:33: in <module>
+    import aiohttp
+/tmp/.local/lib/python3.13/site-packages/aiohttp/__init__.py:6: in <module>
+    from .client import (
+/tmp/.local/lib/python3.13/site-packages/aiohttp/client.py:35: in <module>
+    from . import hdrs, http, payload
+/tmp/.local/lib/python3.13/site-packages/aiohttp/http.py:7: in <module>
+    from .http_parser import (
+/tmp/.local/lib/python3.13/site-packages/aiohttp/http_parser.py:15: in <module>
+    from .helpers import NO_EXTENSIONS, BaseTimerContext
+/tmp/.local/lib/python3.13/site-packages/aiohttp/helpers.py:6: in <module>
+    import cgi
+E   ModuleNotFoundError: No module named 'cgi'
+________ ERROR collecting tests/fake_plugins/schema/schema_extension.py ________
+ImportError while importing test module '/work/src/erin-0.1.0a4/tests/fake_plugins/schema/schema_extension.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/fake_plugins/schema/__init__.py:1: in <module>
+    from tests.fake_plugins.schema.schema_extension import SchemaCommand
+tests/fake_plugins/schema/schema_extension.py:1: in <module>
+    from discord.ext import commands
+/tmp/.local/lib/python3.13/site-packages/discord/__init__.py:25: in <module>
+    from .client import Client
+/tmp/.local/lib/python3.13/site-packages/discord/client.py:33: in <module>
+    import aiohttp
+/tmp/.local/lib/python3.13/site-packages/aiohttp/__init__.py:6: in <module>
+    from .client import (
+/tmp/.local/lib/python3.13/site-packages/aiohttp/client.py:35: in <module>
+    from . import hdrs, http, payload
+/tmp/.local/lib/python3.13/site-packages/aiohttp/http.py:7: in <module>
+    from .http_parser import (
+/tmp/.local/lib/python3.13/site-packages/aiohttp/http_parser.py:15: in <module>
+    from .helpers import NO_EXTENSIONS, BaseTimerContext
+/tmp/.local/lib/python3.13/site-packages/aiohttp/helpers.py:6: in <module>
+    import cgi
+E   ModuleNotFoundError: No module named 'cgi'
+=========================== short test summary info ============================
+ERROR tests/fake_plugins/broken/__init__.py
+ERROR tests/fake_plugins/broken/broken_extension.py
+ERROR tests/fake_plugins/core/__init__.py
+ERROR tests/fake_plugins/core/error/__init__.py
+ERROR tests/fake_plugins/core/error/command_error_handler.py
+ERROR tests/fake_plugins/core/navigation/__init__.py
+ERROR tests/fake_plugins/core/navigation/help.py
+ERROR tests/fake_plugins/core/navigation/paginator.py
+ERROR tests/fake_plugins/core/startup/__init__.py
+ERROR tests/fake_plugins/core/startup/login.py
+ERROR tests/fake_plugins/schema/__init__.py
+ERROR tests/fake_plugins/schema/schema_extension.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 12 errors during collection !!!!!!!!!!!!!!!!!!!
+12 errors in 0.70s
+===RUNNER===pytest
+===DONE===

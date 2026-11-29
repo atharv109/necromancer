@@ -1,0 +1,20 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_eventsbase.py ___________________
+ImportError while importing test module '/work/src/bidsphysio.events-21.6.24/tests/test_eventsbase.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_eventsbase.py:14: in <module>
+    from bidsphysio.events.eventsbase import (EventSignal,
+/tmp/.local/lib/python3.13/site-packages/bidsphysio/events/__init__.py:1: in <module>
+    __import__('pkg_resources').declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/test_eventsbase.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.29s
+===RUNNER===pytest
+===DONE===

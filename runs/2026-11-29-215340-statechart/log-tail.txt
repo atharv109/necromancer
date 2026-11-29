@@ -1,0 +1,9 @@
+..................................................                       [100%]
+=============================== warnings summary ===============================
+statechart/pseudostates.py:113
+  /work/src/statechart-0.4.2/statechart/pseudostates.py:113: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if len(self.transitions) is not 0:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+50 passed, 1 warning in 0.09s
+===RUNNER===pytest
+===DONE===

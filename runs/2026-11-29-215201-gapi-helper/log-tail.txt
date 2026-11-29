@@ -1,0 +1,60 @@
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/gapi-helper-0.2.4/gapi_helper/sheets/__init__.py", line 2, in <module>
+    from .range import Range
+  File "/work/src/gapi-helper-0.2.4/gapi_helper/sheets/range.py", line 3, in <module>
+    from simpletasks_data.helpers import num2col, range2tab
+  File "/tmp/.local/lib/python3.13/site-packages/simpletasks_data/__init__.py", line 1, in <module>
+    from .importsource import ImportCsv, ImportMode, ImportSource, ImportTable
+  File "/tmp/.local/lib/python3.13/site-packages/simpletasks_data/importsource.py", line 9, in <module>
+    from .mapping import DestinationModel, Mapping, SourceModel, SourceType, _Column
+  File "/tmp/.local/lib/python3.13/site-packages/simpletasks_data/mapping.py", line 6, in <module>
+    from flask_sqlalchemy.model import Model as BaseModel
+  File "/tmp/.local/lib/python3.13/site-packages/flask_sqlalchemy/__init__.py", line 14, in <module>
+    from flask import _app_ctx_stack, abort, current_app, request
+  File "/tmp/.local/lib/python3.13/site-packages/flask/__init__.py", line 14, in <module>
+    from jinja2 import escape
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/__init__.py", line 12, in <module>
+    from .environment import Environment
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/environment.py", line 25, in <module>
+    from .defaults import BLOCK_END_STRING
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/defaults.py", line 3, in <module>
+    from .filters import FILTERS as DEFAULT_FILTERS  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/filters.py", line 13, in <module>
+    from markupsafe import soft_unicode
+ImportError: cannot import name 'soft_unicode' from 'markupsafe' (/tmp/.local/lib/python3.13/site-packages/markupsafe/__init__.py)
+======================================================================
+ERROR: gapi_helper.tasks (unittest.loader._FailedTest.gapi_helper.tasks)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: gapi_helper.tasks
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/gapi-helper-0.2.4/gapi_helper/tasks/__init__.py", line 6, in <module>
+    from .dumptask import DumpTask
+  File "/work/src/gapi-helper-0.2.4/gapi_helper/tasks/dumptask.py", line 4, in <module>
+    from flask_sqlalchemy.model import Model as BaseModel
+  File "/tmp/.local/lib/python3.13/site-packages/flask_sqlalchemy/__init__.py", line 14, in <module>
+    from flask import _app_ctx_stack, abort, current_app, request
+  File "/tmp/.local/lib/python3.13/site-packages/flask/__init__.py", line 14, in <module>
+    from jinja2 import escape
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/__init__.py", line 12, in <module>
+    from .environment import Environment
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/environment.py", line 25, in <module>
+    from .defaults import BLOCK_END_STRING
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/defaults.py", line 3, in <module>
+    from .filters import FILTERS as DEFAULT_FILTERS  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/jinja2/filters.py", line 13, in <module>
+    from markupsafe import soft_unicode
+ImportError: cannot import name 'soft_unicode' from 'markupsafe' (/tmp/.local/lib/python3.13/site-packages/markupsafe/__init__.py)
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

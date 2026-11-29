@@ -1,0 +1,60 @@
+    def test_flash_read(self):
+>       binfile = bincopy.BinFile('tests/files/test_flash_read.s19')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pictools.py:456: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/bincopy.py:748: in __init__
+    self.add_file(filename, overwrite=overwrite)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <bincopy.BinFile object at 0x70168f445940>
+filename = 'tests/files/test_flash_read.s19', overwrite = False
+    def add_file(self, filename, overwrite=False):
+        """Open given file and add its data by guessing its format. The format
+        must be Motorola S-Records, Intel HEX, TI-TXT. Set `overwrite`
+        to ``True`` to allow already added data to be overwritten.
+        """
+>       with open(filename, 'r') as fin:
+             ^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tests/files/test_flash_read.s19'
+/tmp/.local/lib/python3.13/site-packages/bincopy.py:1188: FileNotFoundError
+_______________________ PicToolsTest.test_flash_read_all _______________________
+self = <tests.test_pictools.PicToolsTest testMethod=test_flash_read_all>
+    def test_flash_read_all(self):
+>       binfile = bincopy.BinFile('tests/files/test_flash_read_all.s19')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pictools.py:421: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/bincopy.py:748: in __init__
+    self.add_file(filename, overwrite=overwrite)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <bincopy.BinFile object at 0x70168eada850>
+filename = 'tests/files/test_flash_read_all.s19', overwrite = False
+    def add_file(self, filename, overwrite=False):
+        """Open given file and add its data by guessing its format. The format
+        must be Motorola S-Records, Intel HEX, TI-TXT. Set `overwrite`
+        to ``True`` to allow already added data to be overwritten.
+        """
+>       with open(filename, 'r') as fin:
+             ^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tests/files/test_flash_read_all.s19'
+/tmp/.local/lib/python3.13/site-packages/bincopy.py:1188: FileNotFoundError
+____________ PicToolsTest.test_generate_ramapp_upload_instructions _____________
+self = <tests.test_pictools.PicToolsTest testMethod=test_generate_ramapp_upload_instructions>
+    def test_generate_ramapp_upload_instructions(self):
+        argv = [
+            'pictools',
+            'generate_ramapp_upload_instructions',
+            'tests/files/ramapp.out',
+            'test_generate_ramapp_upload_instructions.i'
+        ]
+>       with open('tests/files/ramapp.dis', 'rb') as fin:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tests/files/ramapp.dis'
+tests/test_pictools.py:659: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_pictools.py::PicToolsTest::test_flash_read - FileNotFoundEr...
+FAILED tests/test_pictools.py::PicToolsTest::test_flash_read_all - FileNotFou...
+FAILED tests/test_pictools.py::PicToolsTest::test_generate_ramapp_upload_instructions
+3 failed, 21 passed in 0.34s
+===RUNNER===pytest
+===DONE===

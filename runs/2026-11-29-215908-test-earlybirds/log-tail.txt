@@ -1,0 +1,51 @@
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+________________________________ test_write_csv ________________________________
+    def test_write_csv():
+        folder = tempfile.mkdtemp()
+        knn = KNN()
+        knn.output_path = folder + '/output.csv'
+        knn.evaluation_set = {
+            1: [[110, 5.056565], [1968, 5.0], [4878, 3.0], [54503, 1.056464464], [91542, 0.3545465]],
+            2: [[79, 3.08987], [141, 2.0], [260, 10.066566], [1210, 5.0]],
+        }
+        knn.write_csv()
+>       assert filecmp.cmp(knn.output_path,  os.getcwd() + '/resource/test_write_csv.csv')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_model.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+f1 = '/tmp/tmprvyqablv/output.csv'
+f2 = '/work/src/test_earlybirds-0.1.5/resource/test_write_csv.csv'
+shallow = True
+    def cmp(f1, f2, shallow=True):
+        """Compare two files.
+        Arguments:
+        f1 -- First file name
+        f2 -- Second file name
+        shallow -- treat files as identical if their stat signatures (type, size,
+                   mtime) are identical. Otherwise, files are considered different
+                   if their sizes or contents differ.  [default: True]
+        Return value:
+        True if the files are the same, False otherwise.
+        This function uses a cache for past comparisons and the results,
+        with cache entries invalidated if their stat information
+        changes.  The cache may be cleared by calling clear_cache().
+        """
+        s1 = _sig(os.stat(f1))
+>       s2 = _sig(os.stat(f2))
+                  ^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/test_earlybirds-0.1.5/resource/test_write_csv.csv'
+/usr/local/lib/python3.13/filecmp.py:54: FileNotFoundError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_model.py::test_get_movies
+  /tmp/.local/lib/python3.13/site-packages/scipy/sparse/_index.py:174: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil and dok are more efficient.
+    self._set_intXint(row, col, x.flat[0])
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_model.py::test_write_csv - FileNotFoundError: [Errno 2] No ...
+1 failed, 4 passed, 2 warnings in 0.71s
+===RUNNER===pytest
+===DONE===

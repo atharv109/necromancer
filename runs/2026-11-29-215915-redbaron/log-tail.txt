@@ -1,0 +1,20 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_bounding_box.py __________________
+Fixture "red" called directly. Fixtures are not meant to be called directly,
+but are created automatically when test functions request them as parameters.
+See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and
+https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly
+=============================== warnings summary ===============================
+redbaron/base_nodes.py:1256
+  /work/src/redbaron-0.9.2/redbaron/base_nodes.py:1256: SyntaxWarning: invalid escape sequence '\s'
+    if re.match("^\s*%s" % indented_type, string):
+redbaron/base_nodes.py:690
+  /work/src/redbaron-0.9.2/redbaron/base_nodes.py:690: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if self.on_attribute is "root":
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_bounding_box.py - Failed: Fixture "red" called directly. Fix...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 1 error in 2.06s
+===RUNNER===pytest
+===DONE===

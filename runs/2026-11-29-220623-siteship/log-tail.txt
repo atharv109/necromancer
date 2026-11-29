@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_siteship.py ____________________
+ImportError while importing test module '/work/src/siteship-0.1.2/tests/test_siteship.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_siteship.py:11: in <module>
+    from siteship import cli
+siteship/cli.py:24: in <module>
+    from tinynetrc import Netrc
+/tmp/.local/lib/python3.13/site-packages/tinynetrc.py:5: in <module>
+    from collections import MutableMapping, defaultdict
+E   ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_siteship.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.15s
+===RUNNER===pytest
+===DONE===

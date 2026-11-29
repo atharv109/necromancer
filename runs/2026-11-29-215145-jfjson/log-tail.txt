@@ -1,0 +1,22 @@
+.F..........                                                             [100%]
+=================================== FAILURES ===================================
+________________________ TestRead.test_list_type_error _________________________
+self = <test_core.TestRead testMethod=test_list_type_error>
+    def test_list_type_error(self) -> None:
+        with self.assertRaises(JsonConversionError) as context:
+            read({"s": "text"}, List[C])
+        self.assertEqual(context.exception.loc, ".")
+>       self.assertEqual(
+            context.exception.msg,
+            "Found <class 'dict'>, but was expecting typing.List[test.test_core.C]",
+        )
+E       AssertionError: "Found <class 'dict'>, but was expecting typing.List[test_core.C]" != "Found <class 'dict'>, but was expecting typing.List[test.test_core.C]"
+E       - Found <class 'dict'>, but was expecting typing.List[test_core.C]
+E       + Found <class 'dict'>, but was expecting typing.List[test.test_core.C]
+E       ?                                                         +++++
+test/test_core.py:73: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_core.py::TestRead::test_list_type_error - AssertionError: "F...
+1 failed, 11 passed in 0.03s
+===RUNNER===pytest
+===DONE===

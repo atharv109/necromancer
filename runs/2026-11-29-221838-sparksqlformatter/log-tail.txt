@@ -1,0 +1,60 @@
+  /work/src/sparksqlformatter-0.1.12/sparksqlformatter/src/tokenizer.py:64: SyntaxWarning: invalid escape sequence '\s'
+    self.WHITESPACE_REGEX = u'^(\s+)'
+sparksqlformatter/src/tokenizer.py:66
+  /work/src/sparksqlformatter-0.1.12/sparksqlformatter/src/tokenizer.py:66: SyntaxWarning: invalid escape sequence '\{'
+    self.OPERATOR_REGEX = u'^([^\{\}]!=|<>|==|<=|>=|!=|!<|!>|\|\||::|->>|->|~~\*|~~|!~~\*|!~~|~\*|!~\*|!~|:=|.)'
+sparksqlformatter/src/tokenizer.py:68
+  /work/src/sparksqlformatter-0.1.12/sparksqlformatter/src/tokenizer.py:68: SyntaxWarning: invalid escape sequence '\/'
+    self.BLOCK_COMMENT_REGEX = u'(\/\*(?s).*?\*\/)'  # (?s) is inline flag for re.DOTALL
+sparksqlformatter/src/tokenizer.py:122
+  /work/src/sparksqlformatter-0.1.12/sparksqlformatter/src/tokenizer.py:122: SyntaxWarning: invalid escape sequence '\s'
+    pattern=' ', repl='\\\s+', string=keywordsString
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_alter_table_alter_column
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_alter_table_modify
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_block_comment
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_case_when
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_case_when_with_expression
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_case_when_with_parentheses
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_create_table_using_data_source
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_ignore_case_when_in_other_string
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_insert_without_into
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_line_comment
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_line_comment_followed_by_close_paren
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_line_comment_followed_by_comma
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_line_comment_followed_by_open_paren
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_lowercase_case_when
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_nested_case_when
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_operator_spacing
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_operator_with_parentheses
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_parentheses
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_backquotes
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_between_and
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_group_by
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_group_by_style_not_split_on_comma
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_group_by_style_split_on_comma
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_lateral_view_explode
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_left_join_and
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_long_table_name
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_nested_and_in_where
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_nested_subquery
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_order_by
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_order_by_with_desc
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_over_clause
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_string_formatting_with_keyword
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_string_regex_containing_operators
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_subquery
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_subquery_inline_comment
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_unicode_char
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_query_union_all
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_select_with_function
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_select_with_left_join
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_select_with_udf
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_simple_select
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_style_indent
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_style_lines_between_queries
+FAILED sparksqlformatter/tests/sparksqlformatter_test.py::Test::test_style_reserved_keyword_uppercase
+44 failed, 5 warnings in 2.24s
+===RUNNER===pytest
+===DONE===

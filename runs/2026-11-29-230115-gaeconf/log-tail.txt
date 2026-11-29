@@ -1,0 +1,32 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+_______________________________ test_yaml_output _______________________________
+    def test_yaml_output():
+        """Tests simple run of gaeconf."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main, ['-m', 'tests/example.yaml', '-s', 'backend-staging'])
+>       assert "automatic_scaling" in result.stdout
+E       assert 'automatic_scaling' in ''
+E        +  where '' = <Result AttributeError('\n"load()" has been removed, use\n\n  yaml = YAML(typ=\'rt\')\n  yaml.load(...)\n\nand registe...le "/work/src/gaeconf-0.1.3/gaeconf/gaeconf.py", line 166\n\n        obj = yaml.load(stream, Loader=yaml.Loader)\n\n')>.stdout
+tests/test_gaeconf.py:23: AssertionError
+______________ test_yaml_output_with_overriden_host_env_variables ______________
+env_vars = None
+    def test_yaml_output_with_overriden_host_env_variables(env_vars):
+        """Tests simple run of gaeconf."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main, ['-m', 'tests/example.yaml', '-s', 'backend-staging', '-e', 'CUSTOM_ENV', '-e', 'ANOTHER_ENV'])
+>       assert "automatic_scaling" in result.stdout
+E       assert 'automatic_scaling' in ''
+E        +  where '' = <Result AttributeError('\n"load()" has been removed, use\n\n  yaml = YAML(typ=\'rt\')\n  yaml.load(...)\n\nand registe...le "/work/src/gaeconf-0.1.3/gaeconf/gaeconf.py", line 166\n\n        obj = yaml.load(stream, Loader=yaml.Loader)\n\n')>.stdout
+tests/test_gaeconf.py:31: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_gaeconf.py::test_yaml_output - assert 'automatic_scaling' i...
+FAILED tests/test_gaeconf.py::test_yaml_output_with_overriden_host_env_variables
+2 failed, 1 passed, 1 warning in 0.14s
+===RUNNER===pytest
+===DONE===

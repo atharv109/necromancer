@@ -1,0 +1,14 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+lancet/cli.py:39
+  /work/src/lancet-0.8.1/lancet/cli.py:39: DeprecationWarning: 'BaseCommand' is deprecated and will be removed in Click 9.0. Use 'Command' instead.
+    class SubprocessExecuter(click.BaseCommand):
+lancet/test/test_configuration.py::test_setup_command
+lancet/test/test_configuration.py::test_init_command
+lancet/test/test_services.py::test_logout_command
+  /work/src/lancet-0.8.1/lancet/test/helpers.py:13: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 4 warnings in 0.28s
+===RUNNER===pytest
+===DONE===

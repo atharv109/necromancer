@@ -1,0 +1,17 @@
+ImportError while loading conftest '/work/src/swagger-stub-api-0.1.4/tests/conftest.py'.
+tests/conftest.py:4: in <module>
+    from swagger_stub_api.app import app as _app
+swagger_stub_api/app.py:6: in <module>
+    from .mock.response import MockResponseBuilder
+swagger_stub_api/mock/response.py:3: in <module>
+    from .config import MockResponseConfig
+swagger_stub_api/mock/config.py:1: in <module>
+    from swagger_parser import SwaggerParser
+/tmp/.local/lib/python3.13/site-packages/swagger_parser/__init__.py:3: in <module>
+    from .swagger_parser import SwaggerParser  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/swagger_parser/swagger_parser.py:10: in <module>
+    import six
+E   ModuleNotFoundError: No module named 'six'
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,16 @@
+===INSTALLFAIL===
+Processing ./src/unittest-prettify-1.0.post4
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [1 lines of output]
+      error in unittest-prettify setup command: 'python_requires' must be a string containing valid version specifiers; Invalid specifier: '>=3.5.*'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/unittest-prettify-1.0.post4' when getting requirements to build wheel

@@ -1,0 +1,20 @@
+==================================== ERRORS ====================================
+__________________________ ERROR collecting tests.py ___________________________
+tests.py:12: in <module>
+    @pytest.fixture('function')
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1609: in fixture
+    return fixture_marker(fixture_function)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1449: in __call__
+    fixture_definition = FixtureFunctionDefinition(
+/usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1475: in __init__
+    self.name = fixture_function_marker.name or function.__name__
+                                                ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'str' object has no attribute '__name__'. Did you mean: '__ne__'?
+=========================== short test summary info ============================
+ERROR tests.py - AttributeError: 'str' object has no attribute '__name__'. Di...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.12s
+===RUNNER===pytest
+===DONE===

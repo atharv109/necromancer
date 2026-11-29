@@ -1,0 +1,10 @@
+ImportError while loading conftest '/work/src/repo/test/conftest.py'.
+test/conftest.py:6: in <module>
+    from flask_allows import Requirement
+/tmp/.local/lib/python3.13/site-packages/flask_allows/__init__.py:5: in <module>
+    from .requirements import (
+/tmp/.local/lib/python3.13/site-packages/flask_allows/requirements.py:6: in <module>
+    from flask._compat import with_metaclass
+E   ModuleNotFoundError: No module named 'flask._compat'
+===RUNNER===pytest
+===DONE===

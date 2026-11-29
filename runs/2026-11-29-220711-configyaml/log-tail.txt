@@ -1,0 +1,9 @@
+....................................................                     [100%]
+=============================== warnings summary ===============================
+configyaml/config/base.py:70
+  /work/src/configyaml-0.5.2/configyaml/config/base.py:70: SyntaxWarning: invalid escape sequence '\$'
+    elif isinstance(value, str) and value.startswith('\$'):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+52 passed, 1 warning in 0.08s
+===RUNNER===pytest
+===DONE===

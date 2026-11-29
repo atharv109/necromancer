@@ -1,0 +1,26 @@
+F.......................................................                 [100%]
+=================================== FAILURES ===================================
+____________________________ TestIgnores.test_build ____________________________
+self = <test_build.TestIgnores testMethod=test_build>
+    def test_build(self):
+        self.package.create()
+        zf = zipfile.ZipFile(self.package.build.package)
+        files = zf.namelist()
+>       self.assertListEqual(files, ['another.py', 'main.py'])
+E       AssertionError: Lists differ: ['main.py', 'another.py'] != ['another.py', 'main.py']
+E       
+E       First differing element 0:
+E       'main.py'
+E       'another.py'
+E       
+E       - ['main.py', 'another.py']
+E       + ['another.py', 'main.py']
+tests/test_build.py:21: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+=========================== short test summary info ============================
+FAILED tests/test_build.py::TestIgnores::test_build - AssertionError: Lists d...
+1 failed, 55 passed in 0.68s
+===RUNNER===pytest
+===DONE===

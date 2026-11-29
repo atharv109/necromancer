@@ -1,0 +1,60 @@
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sci_analysis/__init__.py:20: in <module>
+    from .analysis import analyze, analyse
+sci_analysis/analysis/__init__.py:6: in <module>
+    from .hypo_tests import NormTest, KSTest, TwoSampleKSTest, MannWhitney, TTest, Anova, Kruskal, EqualVariance
+sci_analysis/analysis/hypo_tests.py:6: in <module>
+    from .base import Analysis, std_output
+sci_analysis/analysis/base.py:22: in <module>
+    from numpy import float_, int_
+E   ImportError: cannot import name 'float_' from 'numpy' (/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py). Did you mean: 'float16'?
+______________ ERROR collecting sci_analysis/test/test_vector.py _______________
+ImportError while importing test module '/work/src/sci_analysis-2.2.1/sci_analysis/test/test_vector.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sci_analysis/__init__.py:20: in <module>
+    from .analysis import analyze, analyse
+sci_analysis/analysis/__init__.py:6: in <module>
+    from .hypo_tests import NormTest, KSTest, TwoSampleKSTest, MannWhitney, TTest, Anova, Kruskal, EqualVariance
+sci_analysis/analysis/hypo_tests.py:6: in <module>
+    from .base import Analysis, std_output
+sci_analysis/analysis/base.py:22: in <module>
+    from numpy import float_, int_
+E   ImportError: cannot import name 'float_' from 'numpy' (/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py). Did you mean: 'float16'?
+=========================== short test summary info ============================
+ERROR sci_analysis/test/test_analyze.py
+ERROR sci_analysis/test/test_anova.py
+ERROR sci_analysis/test/test_cat_statistics.py
+ERROR sci_analysis/test/test_categorical.py
+ERROR sci_analysis/test/test_correlation.py
+ERROR sci_analysis/test/test_data_operations.py
+ERROR sci_analysis/test/test_determine_analysis_type.py
+ERROR sci_analysis/test/test_equalvariance.py
+ERROR sci_analysis/test/test_graph_boxplots.py
+ERROR sci_analysis/test/test_graph_frequency.py
+ERROR sci_analysis/test/test_graph_groupscatter.py
+ERROR sci_analysis/test/test_graph_histo.py
+ERROR sci_analysis/test/test_graph_scatter.py
+ERROR sci_analysis/test/test_groupcorrelation.py
+ERROR sci_analysis/test/test_grouplinregress.py
+ERROR sci_analysis/test/test_groupstatistics.py
+ERROR sci_analysis/test/test_kruskal.py
+ERROR sci_analysis/test/test_kstest.py
+ERROR sci_analysis/test/test_linregress.py
+ERROR sci_analysis/test/test_mannwhitney.py
+ERROR sci_analysis/test/test_normtest.py
+ERROR sci_analysis/test/test_statistics.py
+ERROR sci_analysis/test/test_ttest.py
+ERROR sci_analysis/test/test_twosampleks.py
+ERROR sci_analysis/test/test_vector.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 25 errors during collection !!!!!!!!!!!!!!!!!!!
+25 errors in 1.65s
+===RUNNER===pytest
+===DONE===

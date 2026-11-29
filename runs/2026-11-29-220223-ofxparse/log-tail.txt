@@ -1,0 +1,60 @@
+    stmtrs_ofx = ofx.findAll('stmtrs')
+tests/test_parse.py: 25 warnings
+tests/test_write.py: 2 warnings
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:949: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for transaction_ofx in stmt_ofx.findAll('stmttrn'):
+tests/test_parse.py: 32 warnings
+tests/test_write.py: 3 warnings
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:449: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    ccstmtrs_ofx = ofx.findAll('ccstmtrs')
+tests/test_parse.py: 32 warnings
+tests/test_write.py: 3 warnings
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:454: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    invstmtrs_ofx = ofx.findAll('invstmtrs')
+tests/test_parse.py::TestOfxFile::testTextStartsWithTag
+tests/test_parse.py::TestOfxPreprocessedFile::testTextStartsWithTag
+tests/test_parse.py::TestParse::testMultipleAccounts
+tests/test_parse.py::TestInvestmentAccount::testThatParseCanCreateAnInvestmentAccount
+tests/test_parse.py::TestSuncorpBankStatement::testCDATATransactions
+tests/test_parse.py::TestGracefulFailures::testErrorInTransactionList
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:30: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+  Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+  If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+      from bs4 import XMLParsedAsHTMLWarning
+      import warnings
+      warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+    return BeautifulSoup(fh, 'html.parser')
+tests/test_parse.py: 65 warnings
+tests/test_write.py: 5 warnings
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:712: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for investment_ofx in invstmtrs_ofx.findAll(transaction_type):
+tests/test_parse.py: 260 warnings
+tests/test_write.py: 20 warnings
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:727: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for investment_ofx in invstmtrs_ofx.findAll(transaction_type):
+tests/test_parse.py: 13 warnings
+tests/test_write.py: 1 warning
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:739: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for transaction_ofx in invstmtrs_ofx.findAll('invbanktran'):
+tests/test_parse.py: 11 warnings
+tests/test_write.py: 1 warning
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:573: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for secinfo_ofx in seclist_ofx.findAll('secinfo'):
+tests/test_parse.py: 13 warnings
+tests/test_write.py: 3 warnings
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:740: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for stmt_ofx in transaction_ofx.findAll('stmttrn'):
+tests/test_parse.py::TestFidelityInvestmentStatement::testBalanceList
+tests/test_parse.py::TestFidelityInvestmentStatement::testForUnclosedTags
+tests/test_parse.py::TestFidelityInvestmentStatement::testSecurityListSuccess
+tests/test_parse.py::TestTDAmeritrade::testPositions
+tests/test_write.py::TestOfxWrite::test_write
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:770: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for balance_ofx in ballist_ofx.findAll('bal'):
+tests/test_parse.py::TestAccountInfoAggregation::testForFourAccounts
+  /work/src/ofxparse-0.21/ofxparse/ofxparse.py:514: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for i in acctinfors_ofx.findAll('acctinfo'):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+67 passed, 539 warnings in 0.45s
+===RUNNER===pytest
+===DONE===

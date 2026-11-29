@@ -1,0 +1,29 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_escaping _________________________________
+tpl = <Template memory:72eff748fe00>
+tpl_src = ('hello {{a}} \nworld {{b}}\nsafe {{a|safe}}\n escaped {{b|e}}\n.', 'hello BEGINfoo\\.$<<barEND \nworld BEGINüä>230-<a>END\nsafe foo\\.$<<bar\n escaped BEGINüä>230-<a>END\n.')
+val_a = 'foo\\.$<<bar', val_b = 'üä>230-<a>'
+    def test_escaping(tpl, tpl_src, val_a, val_b):
+        src, result = tpl_src
+>       assert tpl.render(a=val_a, b=val_b) == result
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_jinja_vanish.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/tmp/.local/lib/python3.13/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   TypeError: DynAutoEscapeEnvironment.__init__.<locals>.<lambda>() missing 1 required positional argument: 'v'
+<template>:1: TypeError
+---------------------------- Captured stdout setup -----------------------------
+ESCAPING 'foo\\.$<<bar'
+ESCAPING 'üä>230-<a>'
+ESCAPING 'üä>230-<a>'
+=========================== short test summary info ============================
+FAILED tests/test_jinja_vanish.py::test_escaping - TypeError: DynAutoEscapeEn...
+1 failed in 0.06s
+===RUNNER===pytest
+===DONE===

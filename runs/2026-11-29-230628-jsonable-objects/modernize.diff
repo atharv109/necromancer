@@ -1,0 +1,1073 @@
+--- a/tests/test_proxy.py
++++ b/tests/test_proxy.py
+@@ -41,7 +41,7 @@
+         }
+         jsonable = JsonableProxy.validate(d)
+ 
+-        self.assertEquals(d, jsonable.__jsonable__)
++        self.assertEqual(d, jsonable.__jsonable__)
+         self.assertTrue(
+             IJsonable in list(providedBy(jsonable))
+         )
+@@ -56,7 +56,7 @@
+             'foo': 123,
+             'bar': 456,
+         })
+-        self.assertEquals(
++        self.assertEqual(
+             'Foo({"bar": 456, "foo": 123})',
+             repr(foo)
+         )
+@@ -72,8 +72,8 @@
+ 
+             id = Field()
+ 
+-        self.assertEquals(' Foo ', Foo.__doc__)
+-        self.assertEquals(__name__, Foo.__module__)
++        self.assertEqual(' Foo ', Foo.__doc__)
++        self.assertEqual(__name__, Foo.__module__)
+ 
+         @proxy(dict)
+         class Bar(object):
+@@ -100,10 +100,10 @@
+         self.assertTrue(
+             qux.__jsonable__ is root
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             qux, Qux(root)
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             'Qux[foo=Foo[id=123], bar=Bar[foo=Foo[id=456]]]',
+             repr(qux),
+         )
+@@ -114,7 +114,7 @@
+         self.assertTrue(
+             qux.foo.__jsonable__ is root[0]
+         )
+-        self.assertEquals(123, qux.foo.id)
++        self.assertEqual(123, qux.foo.id)
+ 
+         self.assertTrue(
+             IJsonable in list(providedBy(qux.bar))
+@@ -129,7 +129,7 @@
+         self.assertTrue(
+             qux.bar.foo.__jsonable__ is root[1]['foo-in-bar']
+         )
+-        self.assertEquals(456, qux.bar.foo.id)
++        self.assertEqual(456, qux.bar.foo.id)
+ 
+         self.assertRaises(KeyError, Foo, {})
+ 
+@@ -246,10 +246,10 @@
+             'bar': 123,
+         }
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d['bar'])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d['bar'])
+         self.assertRaises(TypeError, setattr, foo, 'bar', None)
+         self.assertRaises(AttributeError, delattr, foo, 'bar')
+ 
+@@ -264,23 +264,23 @@
+         d = {
+         }
+         foo = Foo(d)
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+         foo.bar = 123
+-        self.assertEquals(123, foo.bar)
+-        self.assertEquals(123, d['bar'])
+-
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
++        self.assertEqual(123, d['bar'])
++
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d['bar'])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d['bar'])
+         foo.bar = None
+-        self.assertEquals(None, foo.bar)
+-        self.assertEquals(None, d['bar'])
++        self.assertEqual(None, foo.bar)
++        self.assertEqual(None, d['bar'])
+         del foo.bar
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+         self.assertTrue('bar' not in d)
+         del foo.bar
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+         self.assertTrue('bar' not in d)
+ 
+     def test_type_int(self):
+@@ -304,30 +304,30 @@
+             'bar': 123,
+         }
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d['bar'])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d['bar'])
+         try:
+             long
+         except NameError:
+             long = int
+         foo.bar = long(456)
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d['bar'])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d['bar'])
+ 
+         d = {
+             'bar': 123.1,
+         }
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', 456.1)
+ 
+         d = {
+             'bar': '123',
+         }
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', '456')
+ 
+     def test_type_int_optional(self):
+@@ -341,43 +341,43 @@
+         d = {
+         }
+         foo = Foo(d)
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+ 
+         d = {
+             'bar': None,
+         }
+         foo = Foo(d)
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+ 
+         d = {
+             'bar': 123,
+         }
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d['bar'])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d['bar'])
+ 
+         d = {
+             'bar': 123.1,
+         }
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', 456.1)
+ 
+         d = {
+             'bar': '123',
+         }
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', '456')
+ 
+         foo.bar = None
+-        self.assertEquals(None, foo.bar)
+-        self.assertEquals(None, d['bar'])
++        self.assertEqual(None, foo.bar)
++        self.assertEqual(None, d['bar'])
+ 
+         del foo.bar
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+         self.assertTrue('bar' not in d)
+ 
+     def test_type_float(self):
+@@ -396,26 +396,26 @@
+             'bar': 123.1,
+         }
+         foo = Foo(d)
+-        self.assertEquals(123.1, foo.bar)
++        self.assertEqual(123.1, foo.bar)
+         foo.bar = 456.1
+-        self.assertEquals(456.1, foo.bar)
+-        self.assertEquals(456.1, d['bar'])
++        self.assertEqual(456.1, foo.bar)
++        self.assertEqual(456.1, d['bar'])
+ 
+         d = {
+             'bar': 123,
+         }
+         foo = Foo(d)
+-        self.assertEquals(123.0, foo.bar)
++        self.assertEqual(123.0, foo.bar)
+         foo.bar = 456
+         self.assertTrue(isinstance(foo.bar, float))
+-        self.assertEquals(456.0, foo.bar)
+-        self.assertEquals(456.0, d['bar'])
++        self.assertEqual(456.0, foo.bar)
++        self.assertEqual(456.0, d['bar'])
+ 
+         d = {
+             'bar': '123.1',
+         }
+         foo = Foo(d)
+-        self.assertEquals(123.1, foo.bar)
++        self.assertEqual(123.1, foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', '456')
+ 
+     def test_type_str(self):
+@@ -434,23 +434,23 @@
+             'bar': '123',
+         }
+         foo = Foo(d)
+-        self.assertEquals('123', foo.bar)
++        self.assertEqual('123', foo.bar)
+         foo.bar = '456'
+-        self.assertEquals('456', foo.bar)
+-        self.assertEquals('456', d['bar'])
++        self.assertEqual('456', foo.bar)
++        self.assertEqual('456', d['bar'])
+ 
+         d = {
+             'bar': 123,
+         }
+         foo = Foo(d)
+-        self.assertEquals('123', foo.bar)
++        self.assertEqual('123', foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', 456)
+ 
+         d = {
+             'bar': 123.1,
+         }
+         foo = Foo(d)
+-        self.assertEquals('123.1', foo.bar)
++        self.assertEqual('123.1', foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', 456.1)
+ 
+     def test_type_dict(self):
+@@ -507,10 +507,10 @@
+             'bar': 123
+         }
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d['bar'])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d['bar'])
+         self.assertRaises(ValueError, setattr, foo, 'bar', -456)
+ 
+         d = {
+@@ -534,10 +534,10 @@
+             'bar': 123
+         }
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d['bar'])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d['bar'])
+         self.assertRaises(ValueError, setattr, foo, 'bar', -456)
+ 
+         d = {
+@@ -566,14 +566,14 @@
+             'uuid': '27d861ac-f27e-4ef5-81af-99d2fcd976a6',
+         }
+         foo = Foo(d)
+-        self.assertEquals(
++        self.assertEqual(
+             UUID('27d861ac-f27e-4ef5-81af-99d2fcd976a6'),
+             foo.uuid,
+         )
+         uuid = UUID('b827a618-ac92-4de7-a12a-29c457de3000')
+         foo.uuid = uuid
+-        self.assertEquals(uuid, foo.uuid)
+-        self.assertEquals('b827a618-ac92-4de7-a12a-29c457de3000', d['uuid'])
++        self.assertEqual(uuid, foo.uuid)
++        self.assertEqual('b827a618-ac92-4de7-a12a-29c457de3000', d['uuid'])
+ 
+     def test_format_optional(self):
+         from jsonable_objects.proxy import proxy
+@@ -588,7 +588,7 @@
+         d = {
+         }
+         foo = Foo(d)
+-        self.assertEquals(None, foo.uuid)
++        self.assertEqual(None, foo.uuid)
+ 
+         d = {
+             'uuid': 'invalid',
+@@ -599,20 +599,20 @@
+             'uuid': '27d861ac-f27e-4ef5-81af-99d2fcd976a6',
+         }
+         foo = Foo(d)
+-        self.assertEquals(
++        self.assertEqual(
+             UUID('27d861ac-f27e-4ef5-81af-99d2fcd976a6'),
+             foo.uuid,
+         )
+         uuid = UUID('b827a618-ac92-4de7-a12a-29c457de3000')
+         foo.uuid = uuid
+-        self.assertEquals(uuid, foo.uuid)
+-        self.assertEquals('b827a618-ac92-4de7-a12a-29c457de3000', d['uuid'])
++        self.assertEqual(uuid, foo.uuid)
++        self.assertEqual('b827a618-ac92-4de7-a12a-29c457de3000', d['uuid'])
+ 
+         foo.uuid = None
+-        self.assertEquals(None, foo.uuid)
+-        self.assertEquals(None, d['uuid'])
++        self.assertEqual(None, foo.uuid)
++        self.assertEqual(None, d['uuid'])
+         del foo.uuid
+-        self.assertEquals(None, foo.uuid)
++        self.assertEqual(None, foo.uuid)
+         self.assertTrue('uuid' not in d)
+ 
+     def test_proxy_type_mismatch(self):
+@@ -658,16 +658,16 @@
+             },
+         }
+         foo = Foo(d)
+-        self.assertEquals(1, foo.bar.id)
++        self.assertEqual(1, foo.bar.id)
+ 
+         b = {
+             'id': 2,
+         }
+         foo.bar = Bar(b)
+-        self.assertEquals(2, foo.bar.id)
++        self.assertEqual(2, foo.bar.id)
+         self.assertTrue(b is d['bar'])
+         bar = Bar(b)
+-        self.assertEquals(bar, Bar({
++        self.assertEqual(bar, Bar({
+             'id': 2,
+         }))
+         self.assertTrue(bar == Bar({
+@@ -701,13 +701,13 @@
+         d = {
+         }
+         foo = Foo(d)
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+ 
+         d = {
+             'bar': None,
+         }
+         foo = Foo(d)
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+ 
+         d = {
+             'bar': {
+@@ -715,24 +715,24 @@
+             },
+         }
+         foo = Foo(d)
+-        self.assertEquals(1, foo.bar.id)
++        self.assertEqual(1, foo.bar.id)
+ 
+         b = {
+             'id': 2,
+         }
+         foo.bar = Bar(b)
+-        self.assertEquals(2, foo.bar.id)
++        self.assertEqual(2, foo.bar.id)
+         self.assertTrue(b is d['bar'])
+ 
+         self.assertRaises(TypeError, setattr, foo, 'bar', 123)
+         self.assertRaises(TypeError, setattr, foo, 'bar', [])
+ 
+         foo.bar = None
+-        self.assertEquals(None, foo.bar)
+-        self.assertEquals(None, d['bar'])
++        self.assertEqual(None, foo.bar)
++        self.assertEqual(None, d['bar'])
+ 
+         del foo.bar
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+         self.assertTrue('bar' not in d)
+ 
+     def test_proxy_and_format(self):
+@@ -770,13 +770,13 @@
+         d = {
+         }
+         foo = Foo(d)
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+ 
+         d = {
+             'bar': None,
+         }
+         foo = Foo(d)
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+ 
+         d = {
+             'bar': {
+@@ -784,28 +784,28 @@
+             },
+         }
+         foo = Foo(d)
+-        self.assertEquals(1, foo.bar.id)
++        self.assertEqual(1, foo.bar.id)
+ 
+         b = {
+             'id': 2,
+         }
+         foo.bar = Bar(b)
+-        self.assertEquals(2, foo.bar.id)
++        self.assertEqual(2, foo.bar.id)
+         self.assertTrue(b is d['bar'])
+ 
+         foo.bar = BarRecord(3)
+-        self.assertEquals(3, foo.bar.id)
+-        self.assertEquals(3, d['bar']['id'])
++        self.assertEqual(3, foo.bar.id)
++        self.assertEqual(3, d['bar']['id'])
+ 
+         self.assertRaises(TypeError, setattr, foo, 'bar', 123)
+         self.assertRaises(TypeError, setattr, foo, 'bar', [])
+ 
+         foo.bar = None
+-        self.assertEquals(None, foo.bar)
+-        self.assertEquals(None, d['bar'])
++        self.assertEqual(None, foo.bar)
++        self.assertEqual(None, d['bar'])
+ 
+         del foo.bar
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+         self.assertTrue('bar' not in d)
+ 
+     def test_inheritance_incompatible(self):
+@@ -841,7 +841,7 @@
+             'id': 123,
+         }
+         node = Node(d)
+-        self.assertEquals(123, node.id)
++        self.assertEqual(123, node.id)
+         self.assertRaises(KeyError, User, d)
+ 
+         d = {
+@@ -849,14 +849,14 @@
+             'name': 'foo',
+         }
+         user = User(d)
+-        self.assertEquals(123, user.id)
+-        self.assertEquals('foo', user.name)
++        self.assertEqual(123, user.id)
++        self.assertEqual('foo', user.name)
+         user.id = 456
+         user.name = 'bar'
+-        self.assertEquals(456, user.id)
+-        self.assertEquals('bar', user.name)
+-        self.assertEquals(456, d['id'])
+-        self.assertEquals('bar', d['name'])
++        self.assertEqual(456, user.id)
++        self.assertEqual('bar', user.name)
++        self.assertEqual(456, d['id'])
++        self.assertEqual('bar', d['name'])
+ 
+     def test_inheritance_multi(self):
+         from jsonable_objects.proxy import proxy
+@@ -905,19 +905,19 @@
+             'bar': 2,
+         }
+         mapping = Mapping(d)
+-        self.assertEquals(2, len(mapping))
+-        self.assertEquals(['bar', 'foo'], list(sorted(mapping)))
+-        self.assertEquals(1, mapping['foo'])
+-        self.assertEquals(2, mapping['bar'])
++        self.assertEqual(2, len(mapping))
++        self.assertEqual(['bar', 'foo'], list(sorted(mapping)))
++        self.assertEqual(1, mapping['foo'])
++        self.assertEqual(2, mapping['bar'])
+         self.assertRaises(KeyError, operator.getitem, mapping, 'qux')
+-        self.assertEquals(
++        self.assertEqual(
+             'Mapping({"bar": 2, "foo": 1})',
+             repr(mapping),
+         )
+         mapping['qux'] = 3
+-        self.assertEquals(3, d['qux'])
++        self.assertEqual(3, d['qux'])
+         del mapping['bar']
+-        self.assertEquals({
++        self.assertEqual({
+             'foo': 1,
+             'qux': 3,
+         }, d)
+@@ -925,7 +925,7 @@
+         self.assertTrue('foo' in mapping)
+         self.assertTrue('bar' not in mapping)
+ 
+-        self.assertEquals(mapping, Mapping(d))
++        self.assertEqual(mapping, Mapping(d))
+         self.assertTrue(mapping != Mapping({}))
+         self.assertFalse(mapping == Mapping({}))
+ 
+@@ -990,7 +990,7 @@
+         mapping[uuid1] = 'foo'
+         mapping[uuid2] = 'bar'
+ 
+-        self.assertEquals({
++        self.assertEqual({
+             str(uuid1): 'foo',
+             str(uuid2): 'bar',
+         }, d)
+@@ -998,9 +998,9 @@
+         # validate
+         mapping = Mapping(d)
+ 
+-        self.assertEquals('foo', mapping[uuid1])
+-        self.assertEquals('bar', mapping[uuid2])
+-        self.assertEquals([
++        self.assertEqual('foo', mapping[uuid1])
++        self.assertEqual('bar', mapping[uuid2])
++        self.assertEqual([
+             uuid1, uuid2,
+         ], list(sorted(mapping)))
+ 
+@@ -1026,7 +1026,7 @@
+         mapping[uuid1] = datetime1
+         mapping[uuid2] = datetime2
+ 
+-        self.assertEquals({
++        self.assertEqual({
+             str(uuid1): str(datetime1),
+             str(uuid2): str(datetime2),
+         }, d)
+@@ -1034,9 +1034,9 @@
+         # validate
+         mapping = Mapping(d)
+ 
+-        self.assertEquals(datetime1, mapping[uuid1])
+-        self.assertEquals(datetime2, mapping[uuid2])
+-        self.assertEquals([
++        self.assertEqual(datetime1, mapping[uuid1])
++        self.assertEqual(datetime2, mapping[uuid2])
++        self.assertEqual([
+             uuid1, uuid2,
+         ], list(sorted(mapping)))
+ 
+@@ -1083,12 +1083,12 @@
+         self.assertTrue(d[str(uuid1)] is foo1)
+         self.assertTrue(d[str(uuid2)] is foo2)
+ 
+-        self.assertEquals(1, mapping[uuid1].id)
+-        self.assertEquals(2, mapping[uuid2].id)
+-        self.assertEquals(Foo(foo1), mapping[uuid1])
+-        self.assertEquals(Foo(foo2), mapping[uuid2])
+-
+-        self.assertEquals([
++        self.assertEqual(1, mapping[uuid1].id)
++        self.assertEqual(2, mapping[uuid2].id)
++        self.assertEqual(Foo(foo1), mapping[uuid1])
++        self.assertEqual(Foo(foo2), mapping[uuid2])
++
++        self.assertEqual([
+             uuid1, uuid2,
+         ], list(sorted(mapping)))
+ 
+@@ -1105,7 +1105,7 @@
+         )
+ 
+         del mapping[uuid1]
+-        self.assertEquals({
++        self.assertEqual({
+             str(uuid2): foo2,
+         }, d)
+         self.assertRaises(KeyError, operator.delitem, mapping, uuid1)
+@@ -1124,14 +1124,14 @@
+         mapping['foo'] = datetime1
+         mapping['bar'] = datetime2
+ 
+-        self.assertEquals({
++        self.assertEqual({
+             'foo': str(datetime1),
+             'bar': str(datetime2),
+         }, d)
+ 
+-        self.assertEquals(datetime1, mapping['foo'])
+-        self.assertEquals(datetime2, mapping['bar'])
+-        self.assertEquals([
++        self.assertEqual(datetime1, mapping['foo'])
++        self.assertEqual(datetime2, mapping['bar'])
++        self.assertEqual([
+             'bar', 'foo',
+         ], list(sorted(mapping)))
+ 
+@@ -1170,12 +1170,12 @@
+         self.assertTrue(d[uuid1] is foo1)
+         self.assertTrue(d[uuid2] is foo2)
+ 
+-        self.assertEquals(1, mapping[uuid1].id)
+-        self.assertEquals(2, mapping[uuid2].id)
+-        self.assertEquals(Foo(foo1), mapping[uuid1])
+-        self.assertEquals(Foo(foo2), mapping[uuid2])
+-
+-        self.assertEquals([
++        self.assertEqual(1, mapping[uuid1].id)
++        self.assertEqual(2, mapping[uuid2].id)
++        self.assertEqual(Foo(foo1), mapping[uuid1])
++        self.assertEqual(Foo(foo2), mapping[uuid2])
++
++        self.assertEqual([
+             uuid1, uuid2,
+         ], list(sorted(mapping)))
+ 
+@@ -1236,10 +1236,10 @@
+ 
+         d = [123]
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d[0])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d[0])
+         self.assertRaises(TypeError, setattr, foo, 'bar', None)
+         self.assertRaises(AttributeError, delattr, foo, 'bar')
+ 
+@@ -1253,21 +1253,21 @@
+ 
+         d = [None]
+         foo = Foo(d)
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+         foo.bar = 123
+-        self.assertEquals(123, foo.bar)
+-        self.assertEquals(123, d[0])
+-
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
++        self.assertEqual(123, d[0])
++
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d[0])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d[0])
+         foo.bar = None
+-        self.assertEquals(None, foo.bar)
+-        self.assertEquals(None, d[0])
++        self.assertEqual(None, foo.bar)
++        self.assertEqual(None, d[0])
+         del foo.bar
+-        self.assertEquals(None, foo.bar)
+-        self.assertEquals(None, d[0])
++        self.assertEqual(None, foo.bar)
++        self.assertEqual(None, d[0])
+ 
+     def test_type_int(self):
+         from jsonable_objects.proxy import proxy
+@@ -1285,26 +1285,26 @@
+ 
+         d = [123]
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d[0])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d[0])
+         try:
+             long
+         except NameError:
+             long = int
+         foo.bar = long(456)
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d[0])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d[0])
+ 
+         d = [123.1]
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', 456.1)
+ 
+         d = ['123']
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', '456')
+ 
+     def test_type_int_optional(self):
+@@ -1319,32 +1319,32 @@
+ 
+         d = [None]
+         foo = Foo(d)
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+ 
+         d = [123]
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d[0])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d[0])
+ 
+         d = [123.1]
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', 456.1)
+ 
+         d = ['123']
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', '456')
+ 
+         foo.bar = None
+-        self.assertEquals(None, foo.bar)
+-        self.assertEquals(None, d[0])
++        self.assertEqual(None, foo.bar)
++        self.assertEqual(None, d[0])
+ 
+         del foo.bar
+-        self.assertEquals(None, foo.bar)
+-        self.assertEquals(None, d[0])
++        self.assertEqual(None, foo.bar)
++        self.assertEqual(None, d[0])
+ 
+     def test_type_float(self):
+         from jsonable_objects.proxy import proxy
+@@ -1358,22 +1358,22 @@
+ 
+         d = [123.1]
+         foo = Foo(d)
+-        self.assertEquals(123.1, foo.bar)
++        self.assertEqual(123.1, foo.bar)
+         foo.bar = 456.1
+-        self.assertEquals(456.1, foo.bar)
+-        self.assertEquals(456.1, d[0])
++        self.assertEqual(456.1, foo.bar)
++        self.assertEqual(456.1, d[0])
+ 
+         d = [123]
+         foo = Foo(d)
+-        self.assertEquals(123.0, foo.bar)
++        self.assertEqual(123.0, foo.bar)
+         foo.bar = 456
+         self.assertTrue(isinstance(foo.bar, float))
+-        self.assertEquals(456.0, foo.bar)
+-        self.assertEquals(456.0, d[0])
++        self.assertEqual(456.0, foo.bar)
++        self.assertEqual(456.0, d[0])
+ 
+         d = ['123.1']
+         foo = Foo(d)
+-        self.assertEquals(123.1, foo.bar)
++        self.assertEqual(123.1, foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', '456')
+ 
+     def test_type_str(self):
+@@ -1388,19 +1388,19 @@
+ 
+         d = ['123']
+         foo = Foo(d)
+-        self.assertEquals('123', foo.bar)
++        self.assertEqual('123', foo.bar)
+         foo.bar = '456'
+-        self.assertEquals('456', foo.bar)
+-        self.assertEquals('456', d[0])
++        self.assertEqual('456', foo.bar)
++        self.assertEqual('456', d[0])
+ 
+         d = [123]
+         foo = Foo(d)
+-        self.assertEquals('123', foo.bar)
++        self.assertEqual('123', foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', 456)
+ 
+         d = [123.1]
+         foo = Foo(d)
+-        self.assertEquals('123.1', foo.bar)
++        self.assertEqual('123.1', foo.bar)
+         self.assertRaises(TypeError, setattr, foo, 'bar', 456.1)
+ 
+     def test_type_dict(self):
+@@ -1443,10 +1443,10 @@
+ 
+         d = [123]
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d[0])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d[0])
+         self.assertRaises(ValueError, setattr, foo, 'bar', -456)
+ 
+         d = [-123]
+@@ -1464,10 +1464,10 @@
+ 
+         d = [123]
+         foo = Foo(d)
+-        self.assertEquals(123, foo.bar)
++        self.assertEqual(123, foo.bar)
+         foo.bar = 456
+-        self.assertEquals(456, foo.bar)
+-        self.assertEquals(456, d[0])
++        self.assertEqual(456, foo.bar)
++        self.assertEqual(456, d[0])
+         self.assertRaises(ValueError, setattr, foo, 'bar', -456)
+ 
+         d = [-123]
+@@ -1504,14 +1504,14 @@
+             '27d861ac-f27e-4ef5-81af-99d2fcd976a6',
+         ]
+         foo = Foo(d)
+-        self.assertEquals(
++        self.assertEqual(
+             UUID('27d861ac-f27e-4ef5-81af-99d2fcd976a6'),
+             foo.uuid,
+         )
+         uuid = UUID('b827a618-ac92-4de7-a12a-29c457de3000')
+         foo.uuid = uuid
+-        self.assertEquals(uuid, foo.uuid)
+-        self.assertEquals('b827a618-ac92-4de7-a12a-29c457de3000', d[0])
++        self.assertEqual(uuid, foo.uuid)
++        self.assertEqual('b827a618-ac92-4de7-a12a-29c457de3000', d[0])
+ 
+     def test_format_optional(self):
+         from jsonable_objects.interfaces import IFormat
+@@ -1544,21 +1544,21 @@
+             '27d861ac-f27e-4ef5-81af-99d2fcd976a6',
+         ]
+         foo = Foo(d)
+-        self.assertEquals(
++        self.assertEqual(
+             UUID('27d861ac-f27e-4ef5-81af-99d2fcd976a6'),
+             foo.uuid,
+         )
+         uuid = UUID('b827a618-ac92-4de7-a12a-29c457de3000')
+         foo.uuid = uuid
+-        self.assertEquals(uuid, foo.uuid)
+-        self.assertEquals('b827a618-ac92-4de7-a12a-29c457de3000', d[0])
++        self.assertEqual(uuid, foo.uuid)
++        self.assertEqual('b827a618-ac92-4de7-a12a-29c457de3000', d[0])
+ 
+         foo.uuid = None
+-        self.assertEquals(None, foo.uuid)
+-        self.assertEquals(None, d[0])
++        self.assertEqual(None, foo.uuid)
++        self.assertEqual(None, d[0])
+         del foo.uuid
+-        self.assertEquals(None, foo.uuid)
+-        self.assertEquals(None, d[0])
++        self.assertEqual(None, foo.uuid)
++        self.assertEqual(None, d[0])
+ 
+     def test_proxy_type_mismatch(self):
+         from jsonable_objects.proxy import proxy
+@@ -1597,14 +1597,14 @@
+ 
+         d = [[1]]
+         foo = Foo(d)
+-        self.assertEquals(1, foo.bar.id)
++        self.assertEqual(1, foo.bar.id)
+ 
+         b = [2]
+         foo.bar = Bar(b)
+-        self.assertEquals(2, foo.bar.id)
++        self.assertEqual(2, foo.bar.id)
+         self.assertTrue(b is d[0])
+         bar = Bar(b)
+-        self.assertEquals(bar, Bar([2]))
++        self.assertEqual(bar, Bar([2]))
+         self.assertTrue(bar == Bar([2]))
+         self.assertTrue(bar != Bar([1]))
+         self.assertFalse(bar == Bar([1]))
+@@ -1629,27 +1629,27 @@
+ 
+         d = [None]
+         foo = Foo(d)
+-        self.assertEquals(None, foo.bar)
++        self.assertEqual(None, foo.bar)
+ 
+         d = [[1]]
+         foo = Foo(d)
+-        self.assertEquals(1, foo.bar.id)
++        self.assertEqual(1, foo.bar.id)
+ 
+         b = [2]
+         foo.bar = Bar(b)
+-        self.assertEquals(2, foo.bar.id)
++        self.assertEqual(2, foo.bar.id)
+         self.assertTrue(b is d[0])
+ 
+         self.assertRaises(TypeError, setattr, foo, 'bar', 123)
+         self.assertRaises(TypeError, setattr, foo, 'bar', [])
+ 
+         foo.bar = None
+-        self.assertEquals(None, foo.bar)
+-        self.assertEquals(None, d[0])
++        self.assertEqual(None, foo.bar)
++        self.assertEqual(None, d[0])
+ 
+         del foo.bar
+-        self.assertEquals(None, foo.bar)
+-        self.assertEquals(None, d[0])
++        self.assertEqual(None, foo.bar)
++        self.assertEqual(None, d[0])
+ 
+     def test_not_specified_as_container(self):
+         from jsonable_objects.proxy import proxy
+@@ -1677,35 +1677,35 @@
+             'bar',
+         ]
+         seq = Seq(lst)
+-        self.assertEquals(2, len(seq))
+-        self.assertEquals(lst, list(seq))
+-        self.assertEquals('foo', seq[0])
+-        self.assertEquals('bar', seq[1])
+-        self.assertEquals(
++        self.assertEqual(2, len(seq))
++        self.assertEqual(lst, list(seq))
++        self.assertEqual('foo', seq[0])
++        self.assertEqual('bar', seq[1])
++        self.assertEqual(
+             'Seq(["foo", "bar"])',
+             repr(seq),
+         )
+ 
+         seq[1] = 'qux'
+-        self.assertEquals('qux', lst[1])
+-        self.assertEquals([
++        self.assertEqual('qux', lst[1])
++        self.assertEqual([
+             'foo',
+             'qux',
+         ], lst)
+ 
+         del seq[0]
+-        self.assertEquals(['qux'], lst)
++        self.assertEqual(['qux'], lst)
+         self.assertRaises(IndexError, operator.delitem, seq, 10)
+         self.assertTrue('qux' in seq)
+         self.assertTrue('foo' not in seq)
+ 
+-        self.assertEquals(seq, Seq(lst))
++        self.assertEqual(seq, Seq(lst))
+         self.assertTrue(seq != Seq([]))
+         self.assertFalse(seq == Seq([]))
+ 
+         lst = list('012345')
+         seq = Seq(lst)
+-        self.assertEquals(['0', '2', '4'], seq[0::2])
++        self.assertEqual(['0', '2', '4'], seq[0::2])
+ 
+     def test_you_cannot_mix_fieldset_and_container(self):
+         from jsonable_objects.proxy import proxy
+@@ -1778,18 +1778,18 @@
+         uuid1 = UUID('058dd15b-39d4-4189-acf3-a376efeeeebd')
+         uuid2 = UUID('51bff41d-95e8-4fb8-9923-e72741725fd0')
+         uuid3 = UUID('2add6da2-4615-4690-b4a9-73dbae2d83dd')
+-        self.assertEquals([
++        self.assertEqual([
+             uuid1, uuid2,
+         ], list(seq))
+-        self.assertEquals(uuid1, seq[0])
+-        self.assertEquals(uuid2, seq[1])
++        self.assertEqual(uuid1, seq[0])
++        self.assertEqual(uuid2, seq[1])
+ 
+         seq[1] = uuid3
+-        self.assertEquals(uuid3, seq[1])
+-        self.assertEquals([
++        self.assertEqual(uuid3, seq[1])
++        self.assertEqual([
+             uuid1, uuid3,
+         ], list(seq))
+-        self.assertEquals([
++        self.assertEqual([
+             '058dd15b-39d4-4189-acf3-a376efeeeebd',
+             '2add6da2-4615-4690-b4a9-73dbae2d83dd',
+         ], lst)
+@@ -1798,14 +1798,14 @@
+         self.assertTrue(uuid3 in seq)
+ 
+         seq[1:1] = [uuid2]
+-        self.assertEquals([
++        self.assertEqual([
+             '058dd15b-39d4-4189-acf3-a376efeeeebd',
+             '51bff41d-95e8-4fb8-9923-e72741725fd0',
+             '2add6da2-4615-4690-b4a9-73dbae2d83dd',
+         ], lst)
+         seq = Seq(lst)
+-        self.assertEquals([uuid1, uuid2], seq[0:2])
+-        self.assertEquals([uuid1, uuid3], seq[0::2])
++        self.assertEqual([uuid1, uuid2], seq[0:2])
++        self.assertEqual([uuid1, uuid3], seq[0::2])
+ 
+     def test_itemProxy(self):
+         from jsonable_objects.proxy import proxy
+@@ -1833,11 +1833,11 @@
+             foo3,
+         ]
+         seq = FooSeq(lst)
+-        self.assertEquals(1, seq[0].id)
+-        self.assertEquals(3, seq[1].id)
+-        self.assertEquals(Foo({'id': 1}), seq[0])
+-        self.assertEquals(Foo({'id': 3}), seq[1])
+-        self.assertEquals([
++        self.assertEqual(1, seq[0].id)
++        self.assertEqual(3, seq[1].id)
++        self.assertEqual(Foo({'id': 1}), seq[0])
++        self.assertEqual(Foo({'id': 3}), seq[1])
++        self.assertEqual([
+             Foo({'id': 1}),
+             Foo({'id': 3}),
+         ], list(seq))
+@@ -1854,14 +1854,14 @@
+         )
+ 
+         seq[len(seq):] = [Foo(foo3)]
+-        self.assertEquals([foo1, foo2, foo3], lst)
++        self.assertEqual([foo1, foo2, foo3], lst)
+         self.assertTrue(lst[1] is foo2)
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             [Foo(foo1), Foo(foo2)],
+             seq[0:2],
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             [Foo(foo1), Foo(foo3)],
+             seq[0::2],
+         )

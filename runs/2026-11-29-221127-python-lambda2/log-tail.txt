@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/unit/test_LambdaContext.py _______________
+ImportError while importing test module '/work/src/python-lambda2-3.4.3/tests/unit/test_LambdaContext.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_LambdaContext.py:1: in <module>
+    from aws_lambda.helpers import LambdaContext
+aws_lambda/__init__.py:7: in <module>
+    from .aws_lambda import deploy, deploy_s3, invoke, init, build, upload, cleanup_old_versions
+aws_lambda/aws_lambda.py:11: in <module>
+    from imp import load_source
+E   ModuleNotFoundError: No module named 'imp'
+________________ ERROR collecting tests/unit/test_readHelper.py ________________
+ImportError while importing test module '/work/src/python-lambda2-3.4.3/tests/unit/test_readHelper.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_readHelper.py:4: in <module>
+    from aws_lambda.helpers import read
+aws_lambda/__init__.py:7: in <module>
+    from .aws_lambda import deploy, deploy_s3, invoke, init, build, upload, cleanup_old_versions
+aws_lambda/aws_lambda.py:11: in <module>
+    from imp import load_source
+E   ModuleNotFoundError: No module named 'imp'
+=========================== short test summary info ============================
+ERROR tests/unit/test_LambdaContext.py
+ERROR tests/unit/test_readHelper.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.11s
+===RUNNER===pytest
+===DONE===

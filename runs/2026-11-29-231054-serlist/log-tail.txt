@@ -1,0 +1,24 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_selector.py ____________________
+ImportError while importing test module '/work/src/serlist-0.1.1/tests/test_selector.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_selector.py:5: in <module>
+    from serlist.selector import Selector
+serlist/__init__.py:3: in <module>
+    from .scraper import SerpScraper
+serlist/scraper.py:5: in <module>
+    from lxml.html.clean import Cleaner
+/tmp/.local/lib/python3.13/site-packages/lxml/html/clean.py:18: in <module>
+    raise ImportError(
+E   ImportError: lxml.html.clean module is now a separate project lxml_html_clean.
+E   Install lxml[html-clean] or lxml_html_clean directly.
+=========================== short test summary info ============================
+ERROR tests/test_selector.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.11s
+===RUNNER===pytest
+===DONE===

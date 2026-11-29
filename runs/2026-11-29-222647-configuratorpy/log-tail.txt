@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_configurator.py __________________
+ImportError while importing test module '/work/src/configuratorpy-0.0.5/tests/test_configurator.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_configurator.py:11: in <module>
+    from configuratorpy import *
+configuratorpy/__init__.py:1: in <module>
+    from .models import *
+configuratorpy/models.py:16: in <module>
+    import toml
+E   ModuleNotFoundError: No module named 'toml'
+____________________ ERROR collecting tests/test_helpers.py ____________________
+ImportError while importing test module '/work/src/configuratorpy-0.0.5/tests/test_helpers.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_helpers.py:11: in <module>
+    from configuratorpy import *
+configuratorpy/__init__.py:1: in <module>
+    from .models import *
+configuratorpy/models.py:16: in <module>
+    import toml
+E   ModuleNotFoundError: No module named 'toml'
+=========================== short test summary info ============================
+ERROR tests/test_configurator.py
+ERROR tests/test_helpers.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.14s
+===RUNNER===pytest
+===DONE===

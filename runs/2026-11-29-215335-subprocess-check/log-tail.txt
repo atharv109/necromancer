@@ -1,0 +1,47 @@
+.......F                                                                 [100%]
+=================================== FAILURES ===================================
+________________ test_output_in_errors_traces_output_in_errors _________________
+    def test_output_in_errors_traces_output_in_errors():
+        command = [
+            sys.executable,
+            "-c",
+            textwrap.dedent(
+                """
+                import os
+                import sys
+                sys.stdout.write('stdout')
+                sys.stderr.write('stderr')
+                if os.environ.get("EXIT_1"):
+                    sys.exit(1)
+                """,
+            ),
+        ]
+        with output_in_errors():
+            result = subprocess.run(command, check=True, capture_output=True)
+        assert result.stdout == b"stdout"
+        assert result.stderr == b"stderr"
+        with pytest.raises(subprocess.CalledProcessError) as e:
+            with output_in_errors():
+                subprocess.run(
+                    command,
+                    check=True,
+                    capture_output=True,
+                    env={"EXIT_1": "yes"},
+                )
+        exc = e.value
+        traceback_text = "".join(
+            traceback.format_exception(type(exc), exc, exc.__traceback__)
+        )
+        # Only 1 frame from our library is in the traceback
+        assert traceback_text.count("subprocess_check/_util.py") == 1
+        # subprocess.run only appears once
+>       assert traceback_text.count("subprocess.run") == 1
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of str object at 0x610d696104d0>('subprocess.run')
+E        +    where <built-in method count of str object at 0x610d696104d0> = 'Traceback (most recent call last):\n  File "/work/src/subprocess-check-0.1.0/tests/test_basics.py", line 55, in test_...\\n    sys.exit(1)\\n\']\' returned non-zero exit status 1. Output captured:\n stdout:\n  stdout\n stderr:\n  stderr\n'.count
+tests/test_basics.py:70: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_basics.py::test_output_in_errors_traces_output_in_errors - ...
+1 failed, 7 passed in 0.06s
+===RUNNER===pytest
+===DONE===

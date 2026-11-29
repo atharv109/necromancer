@@ -1,0 +1,60 @@
+        for module_info in pkgutil.iter_modules([templates_dir]):
+>           module = module_info.module_finder.find_module(module_info.name).load_module()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'FileFinder' object has no attribute 'find_module'
+kuku/templates.py:15: AttributeError
+_____________________________ test_find_templates ______________________________
+    def test_find_templates():
+>       templates = find(os.path.join(HERE, "fixtures/templates"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+kuku/tests/test_templates.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+templates_dir = '/work/src/kuku-0.1.2/kuku/tests/fixtures/templates'
+    def find(templates_dir: str) -> Templates:
+        """Given a templates directory and import all python templates"""
+        templates = {}
+        for module_info in pkgutil.iter_modules([templates_dir]):
+>           module = module_info.module_finder.find_module(module_info.name).load_module()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'FileFinder' object has no attribute 'find_module'
+kuku/templates.py:15: AttributeError
+_________________________ test_cli_values_value_files __________________________
+    def test_cli_values_value_files():
+>       values = resolve([], [VALUES_STAGING_FILE])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+kuku/tests/test_values.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+values = []
+value_files = ['/work/src/kuku-0.1.2/kuku/tests/fixtures/values/values-staging.yaml']
+    def resolve(values: List[str], value_files: List[str]) -> Context:
+        """Resolve values from cli and value files"""
+        context: Context = {}
+        for value_file in value_files:
+>           with open(value_file) as fd:
+                 ^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/kuku-0.1.2/kuku/tests/fixtures/values/values-staging.yaml'
+kuku/values.py:15: FileNotFoundError
+__________________________ test_value_files_override ___________________________
+    def test_value_files_override():
+>       values = resolve([], [VALUES_STAGING_FILE])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+kuku/tests/test_values.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+values = []
+value_files = ['/work/src/kuku-0.1.2/kuku/tests/fixtures/values/values-staging.yaml']
+    def resolve(values: List[str], value_files: List[str]) -> Context:
+        """Resolve values from cli and value files"""
+        context: Context = {}
+        for value_file in value_files:
+>           with open(value_file) as fd:
+                 ^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/kuku-0.1.2/kuku/tests/fixtures/values/values-staging.yaml'
+kuku/values.py:15: FileNotFoundError
+=========================== short test summary info ============================
+FAILED kuku/tests/test_render.py::test_render - AttributeError: 'FileFinder' ...
+FAILED kuku/tests/test_templates.py::test_find_templates - AttributeError: 'F...
+FAILED kuku/tests/test_values.py::test_cli_values_value_files - FileNotFoundE...
+FAILED kuku/tests/test_values.py::test_value_files_override - FileNotFoundErr...
+4 failed, 18 passed in 0.08s
+===RUNNER===pytest
+===DONE===

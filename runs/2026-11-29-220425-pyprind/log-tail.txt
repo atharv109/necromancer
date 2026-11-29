@@ -1,0 +1,60 @@
+        sys.stdout.flush()
+        sys.stderr.flush()
+        if monitor:
+            if not psutil_import:
+>               raise ValueError('psutil package is required when using'
+                                 ' the `monitor` option.')
+E               ValueError: psutil package is required when using the `monitor` option.
+pyprind/prog_class.py:55: ValueError
+----------------------------- Captured stdout call -----------------------------
+Warning: No valid output stream.
+_______________________________ test_monitoring ________________________________
+    def test_monitoring():
+>       bar = pyprind.ProgBar(n, monitor=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_progress_bar.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pyprind/progbar.py:47: in __init__
+    Prog.__init__(self, iterations, track_time,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[AttributeError("'ProgBar' object has no attribute 'process'") raised in repr()] ProgBar object at 0x7794926c0640>
+iterations = 100, track_time = True, stream = 2, title = '', monitor = True
+update_interval = None
+    def __init__(self, iterations, track_time, stream, title,
+                 monitor, update_interval=None):
+        """ Initializes tracking object. """
+        self.cnt = 0
+        self.title = title
+        self.max_iter = float(iterations)  # to support Python 2.x
+        self.track = track_time
+        self.start = time.time()
+        self.end = None
+        self.item_id = None
+        self.eta = None
+        self.total_time = 0.0
+        self.last_time = self.start
+        self.monitor = monitor
+        self.stream = stream
+        self.active = True
+        self._stream_out = self._no_stream
+        self._stream_flush = self._no_stream
+        self._check_stream()
+        self._print_title()
+        self.update_interval = update_interval
+        self._cached_output = ''
+        sys.stdout.flush()
+        sys.stderr.flush()
+        if monitor:
+            if not psutil_import:
+>               raise ValueError('psutil package is required when using'
+                                 ' the `monitor` option.')
+E               ValueError: psutil package is required when using the `monitor` option.
+pyprind/prog_class.py:55: ValueError
+----------------------------- Captured stdout call -----------------------------
+Warning: No valid output stream.
+=========================== short test summary info ============================
+FAILED tests/test_percentage_indicator.py::test_monitoring - ValueError: psut...
+FAILED tests/test_progress_bar.py::test_monitoring - ValueError: psutil packa...
+2 failed, 14 passed in 28.57s
+===RUNNER===pytest
+===DONE===

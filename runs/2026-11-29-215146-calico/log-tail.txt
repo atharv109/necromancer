@@ -1,0 +1,54 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_calico.py _____________________
+ImportError while importing test module '/work/src/calico-1.2.0/tests/test_calico.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_calico.py:5: in <module>
+    from pkg_resources import get_distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+______________________ ERROR collecting tests/test_cli.py ______________________
+ImportError while importing test module '/work/src/calico-1.2.0/tests/test_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cli.py:13: in <module>
+    from pkg_resources import get_distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________________ ERROR collecting tests/test_parse.py _____________________
+ImportError while importing test module '/work/src/calico-1.2.0/tests/test_parse.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_parse.py:5: in <module>
+    from calico.parse import parse_spec
+calico/__init__.py:20: in <module>
+    from distutils.spawn import find_executable
+E   ModuleNotFoundError: No module named 'distutils'
+____________________ ERROR collecting tests/test_script.py _____________________
+ImportError while importing test module '/work/src/calico-1.2.0/tests/test_script.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_script.py:3: in <module>
+    from calico.base import Action, ActionType, run_script
+calico/__init__.py:20: in <module>
+    from distutils.spawn import find_executable
+E   ModuleNotFoundError: No module named 'distutils'
+=========================== short test summary info ============================
+ERROR tests/test_calico.py
+ERROR tests/test_cli.py
+ERROR tests/test_parse.py
+ERROR tests/test_script.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.20s
+===RUNNER===pytest
+===DONE===

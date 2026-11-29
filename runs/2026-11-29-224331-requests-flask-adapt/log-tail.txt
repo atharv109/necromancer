@@ -1,0 +1,60 @@
+                    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+        try:
+            return complexjson.loads(self.text, **kwargs)
+        except JSONDecodeError as e:
+            # Catch JSON-related errors and raise as requests.JSONDecodeError
+            # This aliases json.JSONDecodeError and simplejson.JSONDecodeError
+>           raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E           requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+/tmp/.local/lib/python3.13/site-packages/requests/models.py:1120: JSONDecodeError
+___________________ test_it_can_patch_requests_with_base_url ___________________
+app = <Flask 'test_request'>
+    def test_it_can_patch_requests_with_base_url(app):
+        from requests_flask_adapter.helpers import patch_requests
+        base_url = 'http://patched_app'
+        patch_requests([(base_url, app, base_url)])
+        from requests import Session
+        res = Session().get('http://patched_app/location')
+>       assert res.headers['Location'] == '{}/location'.format(base_url)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_request.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '215'}
+key = 'Location'
+    def __getitem__(self, key: str) -> _VT:
+>       return self._store[key.lower()][1]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'location'
+/tmp/.local/lib/python3.13/site-packages/requests/structures.py:65: KeyError
+__________________________ test_it_forwards_base_url ___________________________
+app = <Flask 'test_request'>
+    def test_it_forwards_base_url(app):
+        base_url = 'https://awesome-app'
+        Session.register('https://awesome-app', app, base_url)
+        session = Session()
+        res = session.get('https://awesome-app/location', headers={'Location': '/hello_world'})
+>       assert res.headers['Location'] == 'https://awesome-app/location'
+               ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_request.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '215'}
+key = 'Location'
+    def __getitem__(self, key: str) -> _VT:
+>       return self._store[key.lower()][1]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'location'
+/tmp/.local/lib/python3.13/site-packages/requests/structures.py:65: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_request.py::test_it_makes_a_simple_get_request - requests.e...
+FAILED tests/test_request.py::test_it_makes_a_get_request_with_query_params
+FAILED tests/test_request.py::test_it_makes_a_simple_post_request - requests....
+FAILED tests/test_request.py::test_it_sends_headers - requests.exceptions.JSO...
+FAILED tests/test_request.py::test_it_can_send_and_receive_cookies - KeyError...
+FAILED tests/test_request.py::test_it_can_send_files - requests.exceptions.JS...
+FAILED tests/test_request.py::test_it_can_send_basic_auth - requests.exceptio...
+FAILED tests/test_request.py::test_it_can_patch_requests - requests.exception...
+FAILED tests/test_request.py::test_it_can_patch_requests_with_base_url - KeyE...
+FAILED tests/test_request.py::test_it_forwards_base_url - KeyError: 'location'
+10 failed, 1 passed in 0.33s
+===RUNNER===pytest
+===DONE===

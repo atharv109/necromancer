@@ -1,0 +1,28 @@
+.....F....                                                               [100%]
+=================================== FAILURES ===================================
+_________________________ SoftirqsTest.test_file2data __________________________
+self = <netutils_linux_monitoring.test_softirqs.SoftirqsTest testMethod=test_file2data>
+    def test_file2data(self):
+        for cpu in ('dualcore', 'i7'):
+            topology = Topology(fake=True)
+            for i in xrange(1, 6):
+                top = Softirqs(topology)
+                sys.argv = ['softirqs_test', '--random']
+                top.options = top.make_parser().parse_args()
+                top.options.random = True
+                top.options.softirqs_file = 'tests/softirqs/{0}/softirqs{1}'.format(cpu, i)
+>               self.assertTrue('NET_RX' in top.parse())
+                                            ^^^^^^^^^^^
+netutils_linux_monitoring/test_softirqs.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[AttributeError("'NoneType' object has no attribute 'get'") raised in repr()] Softirqs object at 0x7f4e5e22c1a0>
+    def parse(self):
+>       with open(self.options.softirqs_file) as softirq_file:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tests/softirqs/dualcore/softirqs1'
+netutils_linux_monitoring/softirqs.py:20: FileNotFoundError
+=========================== short test summary info ============================
+FAILED netutils_linux_monitoring/test_softirqs.py::SoftirqsTest::test_file2data
+1 failed, 9 passed in 0.40s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,42 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+EEfound corrupted file: '/tmp/fsdb_testvfkhgqbc/fsdbRoot/fa/7e7c/b741d5e7/b9604a5c0e65181be2e9eb3ad9'
+found corrupted file: '/tmp/fsdb_testvfkhgqbc/fsdbRoot/23/925a/783b2bf4/670ce8f6bdd8e9e457fc9e04de'
+found corrupted file: '/tmp/fsdb_testvfkhgqbc/fsdbRoot/13/0035/e7344436/ce6f4b26e504ac503a18e85dab'
+.........found corrupted file: '/tmp/fsdb_testa08uvlp7/fsdbRoot/6a/b410/a9192ec9/9fe72fa4749fcedcd66a2e55da'
+.......
+======================================================================
+ERROR: tests.fsdb_test_config (unittest.loader._FailedTest.tests.fsdb_test_config)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.fsdb_test_config
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/Fsdb-1.2.2/tests/fsdb_test_config.py", line 9, in <module>
+    from nose.tools import raises
+ModuleNotFoundError: No module named 'nose'
+======================================================================
+ERROR: tests.fsdb_test_insertion (unittest.loader._FailedTest.tests.fsdb_test_insertion)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.fsdb_test_insertion
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/Fsdb-1.2.2/tests/fsdb_test_insertion.py", line 7, in <module>
+    from nose.tools import raises
+ModuleNotFoundError: No module named 'nose'
+----------------------------------------------------------------------
+Ran 18 tests in 0.034s
+FAILED (errors=2)
+===PTN==*test*.py
+===RUNNER===unittest
+===DONE===

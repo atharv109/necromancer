@@ -1,0 +1,60 @@
+    init_admin()
+quesadiya/init_admin.py:23: in init_admin
+    engine = create_engine(db_uri, echo=False, encoding="utf-8")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>:2: in create_engine
+    return target(fn, url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/engine/create.py:699: in create_engine
+    raise TypeError(
+E   TypeError: Invalid argument(s) 'encoding' sent to create_engine(), using configuration SQLiteDialect_pysqlite/QueuePool/Engine.  Please check that the keyword arguments are appropriate for this combination of components.
+______________________ ERROR collecting test/test_run.py _______________________
+test/test_run.py:5: in <module>
+    from quesadiya.cli import run
+quesadiya/__init__.py:25: in <module>
+    init_admin()
+quesadiya/init_admin.py:23: in init_admin
+    engine = create_engine(db_uri, echo=False, encoding="utf-8")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>:2: in create_engine
+    return target(fn, url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/engine/create.py:699: in create_engine
+    raise TypeError(
+E   TypeError: Invalid argument(s) 'encoding' sent to create_engine(), using configuration SQLiteDialect_pysqlite/QueuePool/Engine.  Please check that the keyword arguments are appropriate for this combination of components.
+_____________________ ERROR collecting test/test_setup.py ______________________
+ImportError while importing test module '/work/src/quesadiya-1.0/test/test_setup.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_setup.py:17: in <module>
+    from sqlalchemy.ext.declarative.api import DeclarativeMeta
+E   ModuleNotFoundError: No module named 'sqlalchemy.ext.declarative.api'
+=============================== warnings summary ===============================
+quesadiya/db/schema.py:22
+  /work/src/quesadiya-1.0/quesadiya/db/schema.py:22: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+quesadiya/db/schema.py:52
+  /work/src/quesadiya-1.0/quesadiya/db/schema.py:52: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_create.py - TypeError: Invalid argument(s) 'encoding' sent to...
+ERROR test/test_delete.py - TypeError: Invalid argument(s) 'encoding' sent to...
+ERROR test/test_export.py - TypeError: Invalid argument(s) 'encoding' sent to...
+ERROR test/test_inspect.py - TypeError: Invalid argument(s) 'encoding' sent t...
+ERROR test/test_modify.py - TypeError: Invalid argument(s) 'encoding' sent to...
+ERROR test/test_run.py - TypeError: Invalid argument(s) 'encoding' sent to cr...
+ERROR test/test_setup.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 7 errors in 0.46s
+===RUNNER===pytest
+===DONE===

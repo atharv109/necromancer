@@ -1,0 +1,33 @@
+................                                                         [100%]
+=============================== warnings summary ===============================
+tests/test_times.py::TestTimes::test_convert_between_unix_times
+tests/test_times.py::TestTimes::test_convert_between_unix_times
+tests/test_times.py::TestTimes::test_convert_unix_time_to_datetime
+tests/test_times.py::TestTimes::test_convert_unix_time_to_datetime
+tests/test_times.py::TestTimes::test_convert_unix_time_to_datetime
+tests/test_times.py::TestTimes::test_convert_unix_time_to_datetime
+tests/test_times.py::TestTimes::test_to_universal_with_unix_timestamp
+  /work/src/repo/times2/__init__.py:95: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    return datetime.datetime.utcfromtimestamp(ut).replace(tzinfo=pytz.utc)
+tests/test_times.py::TestTimes::test_convert_between_unix_times
+tests/test_times.py::TestTimes::test_convert_between_unix_times
+tests/test_times.py::TestTimes::test_convert_datetime_aware_to_unix_time
+tests/test_times.py::TestTimes::test_convert_datetime_to_unix_time
+  /tmp/.local/lib/python3.13/site-packages/arrow/arrow.py:703: DeprecationWarning: For compatibility with the datetime.timestamp() method this property will be replaced with a method in the 1.0.0 release, please switch to the .int_timestamp property for identical behaviour as soon as possible.
+    warnings.warn(
+tests/test_times.py::TestTimes::test_now
+  /work/src/repo/times2/__init__.py:129: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    dt = datetime.datetime.utcnow().replace(tzinfo=pytz.utc)
+tests/test_times.py::TestTimes::test_to_universal_with_string
+tests/test_times.py::TestTimes::test_to_universal_with_string
+tests/test_times.py::TestTimes::test_to_universal_with_string
+tests/test_times.py::TestTimes::test_to_universal_with_string
+tests/test_times.py::TestTimes::test_to_universal_with_string
+tests/test_times.py::TestTimes::test_to_universal_with_string
+tests/test_times.py::TestTimes::test_to_universal_with_string
+  /tmp/.local/lib/python3.13/site-packages/arrow/parser.py:165: DeprecationWarning: 'maxsplit' is passed as positional argument
+    time_parts = re.split(r"[\+\-Z]", time_string, 1, re.IGNORECASE)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 19 warnings in 0.06s
+===RUNNER===pytest
+===DONE===

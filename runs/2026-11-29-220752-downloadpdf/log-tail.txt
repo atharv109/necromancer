@@ -1,0 +1,22 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: downloadpdf (unittest.loader._FailedTest.downloadpdf)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: downloadpdf
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/downloadpdf-1.0.10/downloadpdf/__init__.py", line 5, in <module>
+    from util.log import initialiseLog
+ImportError: cannot import name 'initialiseLog' from 'util.log' (/work/src/downloadpdf-1.0.10/util/log.py). Did you mean: 'initializeLog'?
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

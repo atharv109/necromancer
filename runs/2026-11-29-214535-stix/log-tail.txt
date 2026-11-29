@@ -1,0 +1,60 @@
+    from mixbox.vendor.six.moves import range
+E   ModuleNotFoundError: No module named 'mixbox.vendor.six.moves'
+_______________ ERROR collecting stix/test/threat_actor_test.py ________________
+ImportError while importing test module '/work/src/stix-1.2.0.11/stix/test/threat_actor_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stix/test/threat_actor_test.py:9: in <module>
+    from stix.test import data_marking_test
+stix/test/data_marking_test.py:8: in <module>
+    from stix.test.common import information_source_test
+stix/test/common/information_source_test.py:7: in <module>
+    from stix.test.common import structured_text_test
+stix/test/common/structured_text_test.py:11: in <module>
+    from mixbox.vendor.six.moves import range
+E   ModuleNotFoundError: No module named 'mixbox.vendor.six.moves'
+____________________ ERROR collecting stix/test/ttp_test.py ____________________
+ImportError while importing test module '/work/src/stix-1.2.0.11/stix/test/ttp_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stix/test/ttp_test.py:7: in <module>
+    from stix.test import data_marking_test
+stix/test/data_marking_test.py:8: in <module>
+    from stix.test.common import information_source_test
+stix/test/common/information_source_test.py:7: in <module>
+    from stix.test.common import structured_text_test
+stix/test/common/structured_text_test.py:11: in <module>
+    from mixbox.vendor.six.moves import range
+E   ModuleNotFoundError: No module named 'mixbox.vendor.six.moves'
+=============================== warnings summary ===============================
+stix/indicator/test_mechanism.py:55
+  /work/src/stix-1.2.0.11/stix/indicator/test_mechanism.py:55: PytestCollectionWarning: cannot collect test class 'TestMechanisms' because it has a __init__ constructor (from: stix/indicator/test_mechanism.py)
+    class TestMechanisms(stix.EntityList):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR stix/test/campaign_test.py
+ERROR stix/test/coa_test.py
+ERROR stix/test/common/activity_test.py
+ERROR stix/test/common/confidence_test.py
+ERROR stix/test/common/information_source_test.py
+ERROR stix/test/common/statement_test.py
+ERROR stix/test/common/structured_text_test.py
+ERROR stix/test/common/tools_test.py
+ERROR stix/test/core/stix_header_test.py
+ERROR stix/test/core/stix_package_test.py
+ERROR stix/test/data_marking_test.py
+ERROR stix/test/exploit_target_test.py
+ERROR stix/test/incident_test.py
+ERROR stix/test/report_test.py
+ERROR stix/test/threat_actor_test.py
+ERROR stix/test/ttp_test.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 16 errors during collection !!!!!!!!!!!!!!!!!!!
+1 warning, 16 errors in 0.62s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,13 @@
+===INSTALLFAIL===
+Processing ./src/pelican-jinja-filters-2.1.1
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Requested pelican-jinja-filters==2.1.1 from file:///work/src/pelican-jinja-filters-2.1.1 has invalid metadata: Expected matching RIGHT_PARENTHESIS for LEFT_PARENTHESIS, after version specifier
+    pelican (>=3,<4 || >=4,<5)
+            ~~~~~~~~^

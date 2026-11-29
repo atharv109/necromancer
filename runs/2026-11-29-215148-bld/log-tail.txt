@@ -1,0 +1,60 @@
+                       ['main'], ['--custom'], project_path,
+                       os.path.join(project_path, 'build'))
+        proj.run('echo foo')
+>       mock_command_run.assert_called_with('echo foo', proj.logger)
+tests/test_project.py:286: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <MagicMock name='run' id='131711541725232'>
+args = ('echo foo', <bldlib.logger.Logger object at 0x77ca7ba34aa0>)
+kwargs = {}
+    def assert_called_with(self, /, *args, **kwargs):
+        """assert that the last call was made with the specified arguments.
+        Raises an AssertionError if the args and keyword args passed in are
+        different to the last call to the mock."""
+        if self.call_args is None:
+            expected = self._format_mock_call_signature(args, kwargs)
+            actual = 'not called.'
+            error_message = ('expected call not found.\nExpected: %s\n  Actual: %s'
+                    % (expected, actual))
+>           raise AssertionError(error_message)
+E           AssertionError: expected call not found.
+E           Expected: run('echo foo', <bldlib.logger.Logger object at 0x77ca7ba34aa0>)
+E             Actual: not called.
+/usr/local/lib/python3.13/unittest/mock.py:970: AssertionError
+----------------------------- Captured stdout call -----------------------------
+foo[K
+----------------------------- Captured stderr call -----------------------------
+stty: 'standard input': Inappropriate ioctl for device
+stty: 'standard input': Inappropriate ioctl for device
+____________________________ TestProject.test_step _____________________________
+self = <tests.test_project.TestProject object at 0x77ca7ba59010>
+mock_import_module = <MagicMock name='import_module' id='131711541729264'>
+mock_timer = <MagicMock name='default_timer' id='131711541723888'>
+MockLogger = <MagicMock name='Logger' id='131711541730272'>
+MockTimeReport = <MagicMock name='TimeReport' id='131711541730944'>
+    @mock.patch('bldlib.project.TimeReport')
+    @mock.patch('bldlib.logger.Logger')
+    @mock.patch('timeit.default_timer')
+    @mock.patch('importlib.import_module')
+    def test_step(self, mock_import_module, mock_timer, MockLogger, MockTimeReport):
+        # Used to mock module load
+        mock_import_module.return_value = {}
+        project_path = os.path.join(os.environ['HOME'], 'test')
+        proj = Project({'NAME': 'test'}, 'test', '0.1.0-dev', None,
+                       ['main'], ['--custom'], project_path,
+                       os.path.join(project_path, 'build'))
+        mock_timer.side_effect = [2, 4]
+        with proj.step('name', 'description'):
+            pass
+>       proj.logger.info.assert_called_with('=== %s', 'description')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'function' object has no attribute 'assert_called_with'
+tests/test_project.py:304: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_project.py::TestProject::test_chdir - FileNotFoundError: [E...
+FAILED tests/test_project.py::TestProject::test_chdir_same_dir - FileNotFound...
+FAILED tests/test_project.py::TestProject::test_run - AssertionError: expecte...
+FAILED tests/test_project.py::TestProject::test_step - AttributeError: 'funct...
+4 failed, 20 passed in 0.23s
+===RUNNER===pytest
+===DONE===

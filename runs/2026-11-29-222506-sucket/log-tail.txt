@@ -1,0 +1,43 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: sucket (unittest.loader._FailedTest.sucket)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: sucket
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/sucket-0.3.4/sucket/__init__.py", line 5, in <module>
+    from .bucket import Bucket
+  File "/work/src/sucket-0.3.4/sucket/bucket.py", line 5, in <module>
+    import aiobotocore  # type: ignore
+    ^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/aiobotocore/__init__.py", line 1, in <module>
+    from .session import get_session, AioSession
+  File "/tmp/.local/lib/python3.13/site-packages/aiobotocore/session.py", line 2, in <module>
+    import botocore.credentials
+  File "/tmp/.local/lib/python3.13/site-packages/botocore/credentials.py", line 29, in <module>
+    import botocore.configloader
+  File "/tmp/.local/lib/python3.13/site-packages/botocore/configloader.py", line 19, in <module>
+    from botocore.compat import six
+  File "/tmp/.local/lib/python3.13/site-packages/botocore/compat.py", line 26, in <module>
+    from urllib3 import exceptions
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py", line 7, in <module>
+    from .connectionpool import HTTPConnectionPool, HTTPSConnectionPool, connection_from_url
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py", line 11, in <module>
+    from .exceptions import (
+    ...<13 lines>...
+    )
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py", line 2, in <module>
+    from .packages.six.moves.http_client import IncompleteRead as httplib_IncompleteRead
+ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

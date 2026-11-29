@@ -1,0 +1,60 @@
+        if not isinstance(expected, torch.Tensor):
+            expected = torch.tensor(expected, dtype=actual.dtype)
+        if rtol is None and atol is None:
+            rtol, atol = default_tolerances(
+                actual,
+                expected,
+                dtype_precisions={
+                    torch.float16: (1e-3, 1e-3),
+                    torch.float32: (1e-4, 1e-5),
+                    torch.float64: (1e-5, 1e-8),
+                },
+            )
+>       torch.testing.assert_close(
+            actual,
+            expected,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            check_device=True,
+            check_dtype=False,
+            check_stride=False,
+            msg=msg or None,
+        )
+E       AssertionError: The values for attribute 'shape' do not match: torch.Size([5, 2, 2]) != torch.Size([2, 2]).
+/tmp/.local/lib/python3.13/site-packages/torch/testing/_comparison.py:1729: AssertionError
+=============================== warnings summary ===============================
+tests/utils/test_math.py::test_cholesky_inverse
+  /work/src/fannypack-0.0.25/tests/utils/test_math.py:18: FutureWarning: `torch.testing.assert_allclose()` is deprecated since 1.12 and will be removed in a future release. Please use `torch.testing.assert_close()` instead. You can find detailed upgrade instructions in https://github.com/pytorch/pytorch/issues/61844.
+    torch.testing.assert_allclose(our_inverse, torch.cholesky_inverse(L[i]))
+tests/utils/test_math.py::test_cholesky_inverse_no_batch
+  /work/src/fannypack-0.0.25/tests/utils/test_math.py:28: FutureWarning: `torch.testing.assert_allclose()` is deprecated since 1.12 and will be removed in a future release. Please use `torch.testing.assert_close()` instead. You can find detailed upgrade instructions in https://github.com/pytorch/pytorch/issues/61844.
+    torch.testing.assert_allclose(
+tests/utils/test_math.py::test_cholupdate
+  /work/src/fannypack-0.0.25/tests/utils/test_math.py:59: FutureWarning: `torch.testing.assert_allclose()` is deprecated since 1.12 and will be removed in a future release. Please use `torch.testing.assert_close()` instead. You can find detailed upgrade instructions in https://github.com/pytorch/pytorch/issues/61844.
+    torch.testing.assert_allclose(
+tests/utils/test_math.py::test_tril_inverse
+  /work/src/fannypack-0.0.25/fannypack/utils/_math.py:230: UserWarning: torch.triangular_solve is deprecated in favor of torch.linalg.solve_triangularand will be removed in a future PyTorch release.
+  torch.linalg.solve_triangular has its arguments reversed and does not return a copy of one of the inputs.
+  X = torch.triangular_solve(B, A).solution
+  should be replaced with
+  X = torch.linalg.solve_triangular(A, B). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/BatchLinearAlgebra.cpp:2252.)
+    inverse = torch.triangular_solve(identity, tril_matrix, upper=False).solution
+tests/utils/test_math.py::test_tril_inverse
+  /work/src/fannypack-0.0.25/tests/utils/test_math.py:236: FutureWarning: `torch.testing.assert_allclose()` is deprecated since 1.12 and will be removed in a future release. Please use `torch.testing.assert_close()` instead. You can find detailed upgrade instructions in https://github.com/pytorch/pytorch/issues/61844.
+    torch.testing.assert_allclose(tril_matrix @ inverse, torch.eye(matrix_dim))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/utils/test_buddy_checkpointing.py::test_buddy_checkpoint_labels
+FAILED tests/utils/test_buddy_checkpointing.py::test_buddy_load_checkpoint_new_format_label
+FAILED tests/utils/test_buddy_checkpointing.py::test_buddy_load_checkpoint_new_format_path
+FAILED tests/utils/test_buddy_checkpointing.py::test_buddy_load_checkpoint_legacy_format_label
+FAILED tests/utils/test_buddy_checkpointing.py::test_buddy_load_checkpoint_legacy_format_path
+FAILED tests/utils/test_buddy_checkpointing.py::test_buddy_load_checkpoint_experiment_name
+FAILED tests/utils/test_git.py::test_get_git_commit_hash - FileNotFoundError:...
+FAILED tests/utils/test_math.py::test_cholupdate_negative - RuntimeError: Thi...
+FAILED tests/utils/test_math.py::test_cholupdate_negative_float_weight - Runt...
+FAILED tests/utils/test_math.py::test_tril_inverse - AssertionError: The valu...
+10 failed, 65 passed, 5 warnings in 117.80s (0:01:57)
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,22 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_dataclass.py ___________________
+tests/test_dataclass.py:27: in <module>
+    @dataclass
+     ^^^^^^^^^
+/usr/local/lib/python3.13/dataclasses.py:1354: in dataclass
+    return wrap(cls)
+           ^^^^^^^^^
+/usr/local/lib/python3.13/dataclasses.py:1344: in wrap
+    return _process_class(cls, init, repr, eq, order, unsafe_hash,
+/usr/local/lib/python3.13/dataclasses.py:1008: in _process_class
+    cls_fields.append(_get_field(cls, name, type, kw_only))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/dataclasses.py:860: in _get_field
+    raise ValueError(f'mutable default {type(f.default)} for field '
+E   ValueError: mutable default <class 'tests.test_dataclass.Options'> for field options is not allowed: use default_factory
+=========================== short test summary info ============================
+ERROR tests/test_dataclass.py - ValueError: mutable default <class 'tests.tes...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.11s
+===RUNNER===pytest
+===DONE===

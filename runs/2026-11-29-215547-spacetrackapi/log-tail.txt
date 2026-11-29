@@ -1,0 +1,60 @@
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/spacetrackapi-0.1.1/tests/tests_client.py", line 9, in <module>
+    import requests
+  File "/tmp/.local/lib/python3.13/site-packages/requests/__init__.py", line 58, in <module>
+    from . import utils
+  File "/tmp/.local/lib/python3.13/site-packages/requests/utils.py", line 12, in <module>
+    import cgi
+ModuleNotFoundError: No module named 'cgi'
+======================================================================
+ERROR: tests.tests_throttler (unittest.loader._FailedTest.tests.tests_throttler)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.tests_throttler
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/spacetrackapi-0.1.1/tests/tests_throttler.py", line 7, in <module>
+    from spacetrackapi.throttler import Throttler
+  File "/work/src/spacetrackapi-0.1.1/spacetrackapi/__init__.py", line 12, in <module>
+    from .client import Client
+  File "/work/src/spacetrackapi-0.1.1/spacetrackapi/client.py", line 10, in <module>
+    import requests
+  File "/tmp/.local/lib/python3.13/site-packages/requests/__init__.py", line 58, in <module>
+    from . import utils
+  File "/tmp/.local/lib/python3.13/site-packages/requests/utils.py", line 12, in <module>
+    import cgi
+ModuleNotFoundError: No module named 'cgi'
+======================================================================
+ERROR: tests.tests_urlbuilder (unittest.loader._FailedTest.tests.tests_urlbuilder)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.tests_urlbuilder
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/spacetrackapi-0.1.1/tests/tests_urlbuilder.py", line 7, in <module>
+    from spacetrackapi import urlbuilder
+  File "/work/src/spacetrackapi-0.1.1/spacetrackapi/__init__.py", line 12, in <module>
+    from .client import Client
+  File "/work/src/spacetrackapi-0.1.1/spacetrackapi/client.py", line 10, in <module>
+    import requests
+  File "/tmp/.local/lib/python3.13/site-packages/requests/__init__.py", line 58, in <module>
+    from . import utils
+  File "/tmp/.local/lib/python3.13/site-packages/requests/utils.py", line 12, in <module>
+    import cgi
+ModuleNotFoundError: No module named 'cgi'
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+FAILED (errors=4)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===
