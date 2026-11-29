@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { loadPackages, loadVerdicts } from '../data'
+import { loadCauses, loadPackages, loadVerdicts } from '../data'
+import type { CauseSummary } from '../data'
 import type { PackageInfo, VerdictEvent } from '../types'
 import { Padlock } from '../components/Glyphs'
 
@@ -54,6 +55,7 @@ export function Scoreboard() {
   const [pkgs, setPkgs] = useState<PackageInfo[] | null>(null)
   const [verdicts, setVerdicts] = useState<(VerdictEvent | null)[] | null>(null)
   const [err, setErr] = useState<string | null>(null)
+  const [causes, setCauses] = useState<Record<string, CauseSummary> | null>(null)
 
   useEffect(() => {
     let live = true
@@ -68,6 +70,7 @@ export function Scoreboard() {
       .catch((e: unknown) => {
         if (live) setErr(e instanceof Error ? e.message : String(e))
       })
+    loadCauses().then((c) => { if (live) setCauses(c) })
     return () => {
       live = false
     }
@@ -174,6 +177,21 @@ export function Scoreboard() {
           </tbody>
         </table>
       </section>
+
+      {causes ? (
+        <section className="sc-revived sc-causes">
+          <h2 className="sc-table-head">why they broke</h2>
+          <table className="sc-table">
+            <thead><tr><th scope="col">cause</th><th scope="col">packages</th><th scope="col">brought back</th><th scope="col">rate</th></tr></thead>
+            <tbody>
+              {['stdlib', 'third-party', 'toolchain', 'test', 'unclassified'].map((cause) => {
+                const row = causes[cause]
+                return row ? <tr key={cause}><td>{cause}</td><td className="mono">{row.packages}</td><td className="mono">{row.brought_back}</td><td className="mono">{(row.rate * 100).toFixed(1)}%</td></tr> : null
+              })}
+            </tbody>
+          </table>
+        </section>
+      ) : null}
 
       <footer className="sc-footer">
         <Link className="back-link" to="/">← back to the graveyard</Link>
