@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -27,7 +27,17 @@ const revive = jsonl(funnel('revive.jsonl'))
 const rerun = jsonl(funnel('rerun.jsonl'))
 const behavior = jsonl(funnel('behavior.jsonl'))
 const behaviorRevive = jsonl(funnel('behavior-revive.jsonl'))
-const audited = JSON.parse(show('runs/tiers.json'))
+const broughtTiers = ['revived', 'revived (tests modernized)', 'revived (behavior-matched)', 'restored to era']
+const stems = ['has-tests', 'era', 'behavior', 'revive']
+const transient = Object.fromEntries(stems.map((stem) => {
+  const done = new Set(jsonl(funnel(stem + '.jsonl')).map(({ name }) => name))
+  const retries = jsonl(optional('probe/funnel/' + stem + '-transient.jsonl') ?? '')
+  return [stem, { events: retries.length, unresolved: new Set(retries.filter(({ name }) => !done.has(name)).map(({ name }) => name)).size }]
+}))
+const preRuns = {
+  ezodf: ['2026-11-26-122614', '2026-11-27-031117', '2026-11-27-055104'],
+  phonetics: ['2026-11-26-003601', '2026-11-26-194115', '2026-11-26-194828', '2026-11-26-195016', '2026-11-27-060350'],
+}
 const normalize = (name) => name.toLowerCase().replace(/[-_.]+/g, '-')
 const packages = new Map()
 const latest = new Map()
@@ -48,30 +58,126 @@ for (const [source, rows] of Object.entries({ checked, era, revive, rerun, behav
   }
 }
 
-function verdictTier(row, verdict) {
-  return verdict?.tier ?? audited[row.run_id] ?? row.status
+for (const [name, ids] of Object.entries(preRuns)) {
+  for (const id of ids) runIds.add(id + '-' + name)
+}
+
+function verdictTier(row, run, eraRow) {
+  const verdict = run?.verdict
+  if (!verdict) return row.status
+  if (verdict.tier) return verdict.tier
+  const applied = run.rules.length + (verdict.modernize_transforms?.length ?? 0)
+  if (verdict.behavior_matched) return applied ? 'revived (behavior-matched)' : 'alive (behavior-verified)'
+  const { status } = verdict
+  if (status !== 'revived' && !(['failed', 'partial'].includes(status) && verdict.restored_to_era)) return status
+  const baseline = run.baseline
+  if (eraRow && baseline && baseline.install_ok !== false) {
+    const { passed = 0, failed = 0, errors = 0, failing_ids } = baseline
+    const idsMatch = failing_ids?.length !== failed + errors || !eraRow.failing_ids ||
+      failing_ids.every((id) => eraRow.failing_ids.includes(id))
+    if (idsMatch && passed + failed + errors >= eraRow.collected && passed >= eraRow.passed &&
+      failed + errors <= eraRow.failed + eraRow.errors) return 'alive (matches era)'
+  }
+  if (!applied) return 'alive (no rule applied)'
+  if (status === 'revived') return verdict.tests_modernized ? 'revived (tests modernized)' : status
+  return 'restored to era'
 }
 
 const eventsByRun = new Map()
 const missingRuns = []
-for (const id of [...runIds].sort()) {
-  if (!/^[a-z0-9][a-z0-9_.-]*$/i.test(id)) throw new Error(`Invalid run ID: ${id}`)
-  const path = `runs/${id}/events.jsonl`
-  const raw = optional(path)
+const configParser = 'MR-2026-012-configparser'
+const versioneerPackages = new Map()
+let versioneerEvents = 0
+
+function scanVersioneer(events) {
+  for (const event of events) {
+    if (event.type === 'rule_applied' && event.rule_id === configParser &&
+      event.files?.some((file) => file.split(/[\\/]/).at(-1) === 'versioneer.py')) {
+      versioneerEvents++
+      versioneerPackages.set(normalize(event.pkg), event.pkg)
+    }
+  }
+}
+
+function saveRun(id, raw) {
   if (raw === null) {
     missingRuns.push(id)
-    continue
+    return
   }
-  output.set(path, raw)
   const events = jsonl(raw)
+  scanVersioneer(events)
+  if (!runIds.has(id)) return
+  output.set(`runs/${id}/events.jsonl`, raw)
   eventsByRun.set(id, {
     baseline: events.findLast((event) => event.type === 'baseline'),
     tests: events.findLast((event) => event.type === 'tests_run'),
     verdict: events.findLast((event) => event.type === 'verdict'),
-    rules: events.filter((event) => event.type === 'rule_applied').map((event) => event.rule_id),
+    rules: events.filter((event) => event.type === 'rule_applied' || (event.type === 'test_dependency' && event.rule_id)),
+    started: events.find((event) => event.type === 'run_started'),
+    error: events.find((event) => event.type === 'error_found')?.message,
   })
-  const diff = optional(`runs/${id}/modernize.diff`)
-  if (diff !== null) output.set(`runs/${id}/modernize.diff`, diff)
+}
+
+const knownDirectories = lines(show('runs')).slice(1).filter((entry) => entry.endsWith('/'))
+  .map((entry) => entry.slice(0, -1))
+const ids = [...new Set([...runIds, ...knownDirectories])].sort()
+for (const id of ids) {
+  if (!/^[a-z0-9][a-z0-9_.-]*$/i.test(id)) throw new Error(`Invalid run ID: ${id}`)
+}
+for (let start = 0; start < ids.length; start += 48) {
+  const batch = ids.slice(start, start + 48)
+  const treePaths = batch.map((id) => `${ref}:runs/${id}`)
+  const trees = spawnSync('git', ['show', ...treePaths], options)
+  const folders = new Map()
+  if (trees.status === 0) {
+    for (const section of trees.stdout.split(/^tree /m).slice(1)) {
+      const [tree, ...entries] = lines(section)
+      folders.set(tree.slice(tree.indexOf(':runs/') + 6), new Set(entries))
+    }
+  }
+  const eventIds = batch.filter((id) => !folders.has(id) || folders.get(id).has('events.jsonl'))
+  const paths = eventIds.map((id) => `runs/${id}/events.jsonl`)
+  const rawById = new Map()
+  if (paths.length) {
+    const batchEvents = spawnSync('git', ['show', ...paths.map((path) => `${ref}:${path}`)], options)
+    if (batchEvents.status === 0) {
+      // Git concatenates blobs. Recover byte boundaries from each JSONL record's run ID.
+      try {
+        for (const line of batchEvents.stdout.match(/[^\n]+\n?|\n/g) ?? []) {
+          const id = JSON.parse(line).run_id
+          if (!eventIds.includes(id)) throw new Error('Unexpected run ID')
+          rawById.set(id, (rawById.get(id) ?? '') + line)
+        }
+      } catch {
+        // Older or unterminated log files can only be read losslessly one at a time.
+        rawById.clear()
+      }
+    }
+  }
+  for (const id of batch) {
+    const folder = folders.get(id)
+    const raw = folder && !folder.has('events.jsonl') ? null : rawById.get(id) ?? optional(`runs/${id}/events.jsonl`)
+    if (raw !== null || runIds.has(id)) saveRun(id, raw)
+    if (runIds.has(id) && (!folder || folder.has('modernize.diff'))) {
+      const diff = optional(`runs/${id}/modernize.diff`)
+      if (diff !== null) output.set(`runs/${id}/modernize.diff`, diff)
+    }
+  }
+}
+
+for (const [name, dates] of Object.entries(preRuns)) {
+  const record = packages.get(name) ?? { name }
+  const ids = dates.map((date) => date + '-' + name).sort()
+  const id = ids.at(-1)
+  const run = eventsByRun.get(id)
+  if (!run?.verdict) throw new Error('Missing pre-funnel verdict for ' + id)
+  record.preRuns = ids
+  record.preFunnel = {
+    name, run_id: id, version: run.started?.version, status: run.verdict.status,
+    reason: run.verdict.reason, after: run.verdict.after, baseline: run.baseline ?? run.verdict.before,
+  }
+  if (!latest.has(record.name)) latest.set(name, record.preFunnel)
+  packages.set(name, record)
 }
 
 const verdicts = {}
@@ -82,15 +188,15 @@ let statusFallbacks = 0
 for (const row of latest.values()) {
   if (!row.run_id) continue
   ran++
-  const verdict = eventsByRun.get(row.run_id)?.verdict
-  const tier = verdictTier(row, verdict)
-  if (!verdict?.tier && !audited[row.run_id]) statusFallbacks++
+  const run = eventsByRun.get(row.run_id)
+  const tier = verdictTier(row, run, packages.get(normalize(row.name))?.era)
+  if (!run?.verdict) statusFallbacks++
   verdicts[tier] = (verdicts[tier] ?? 0) + 1
   if (row.status !== 'already_works') broke++
   if (tier === 'already_works' || tier.startsWith('alive (')) alive[tier] = (alive[tier] ?? 0) + 1
 }
 const broughtBack = Object.fromEntries(
-  ['revived', 'revived (tests modernized)', 'restored to era'].map((tier) => [tier, verdicts[tier] ?? 0]),
+  broughtTiers.map((tier) => [tier, verdicts[tier] ?? 0]),
 )
 const withTests = checked.filter((row) => ['sdist', 'repo'].includes(row.has_tests)).length
 const worked = era.filter((row) => row.worked).length
@@ -99,8 +205,8 @@ const stages = [
   ['Checked', checked.length, 'has-tests.jsonl', 'rows', 'funnel_rows counts all result rows'],
   ['With tests', withTests, 'has-tests.jsonl', 'has_tests', 'funnel_rows counts sdist + repo'],
   ['Worked on 3.8', worked, 'era.jsonl', 'worked', 'funnel_rows counts truthy worked'],
-  ['Broke on 3.13', broke, 'revive.jsonl + rerun.jsonl', 'run_id, status', 'latest_results overlays reruns; funnel_rows counts run IDs with status other than already_works'],
-  ['Brought back', Object.values(broughtBack).reduce((sum, count) => sum + count, 0), 'revive.jsonl + rerun.jsonl + runs events and tiers.json', 'run_id, tier', 'Brought back by tier counts latest results with a run ID and a BROUGHT_BACK tier'],
+  ['Broke on 3.13', broke, 'revive.jsonl + rerun.jsonl + pre-funnel events', 'run_id, status', 'latest_results overlays reruns; funnel_rows counts run IDs with status other than already_works'],
+  ['Brought back', Object.values(broughtBack).reduce((sum, count) => sum + count, 0), 'revive.jsonl + rerun.jsonl + runs events', 'run_id, tier', 'Brought back by tier counts latest results with a run ID and a BROUGHT_BACK tier'],
 ].map(([label, count, source, field, definition]) => ({ label, count, source, field, definition }))
 write('index.json', { stages, broughtBack, alive, verdicts, ran })
 
@@ -122,12 +228,12 @@ const ruleIds = new Set()
 for (const row of [...revive, ...rerun, ...behaviorRevive]) {
   for (const rule of row.rules ?? []) ruleIds.add(rule)
 }
-for (const run of eventsByRun.values()) for (const rule of run.rules) ruleIds.add(rule)
+for (const run of eventsByRun.values()) for (const rule of run.rules) ruleIds.add(rule.rule_id)
 const ruleLinks = {}
 const unmappedRules = []
 for (const id of [...ruleIds].sort()) {
-  const shortId = id?.match(/^MR-2026-(\d{3})-/)?.[1]
-  const spec = specs.find((item) => item.shortId === `r${shortId}` || item.shortId === id?.toLowerCase())
+  const folder = id?.replace(/^MR-2026-/, 'r')
+  const spec = specs.find((item) => item.folder === folder || item.shortId === id?.toLowerCase())
   if (spec) ruleLinks[id] = spec.url
   else unmappedRules.push(id)
 }
@@ -138,50 +244,97 @@ write('kiro.json', {
   ruleLinks,
 })
 
-const causes = show('probe/causes.md', 'main').split('## Cause table')[1].split(/^## /m)[0]
-const causeCells = (line) => line.split('|').slice(1, -1).map((cell) => cell.trim())
-const causeTable = lines(causes).filter((line) => line.startsWith('|'))
-write('causes.json', { headings: causeCells(causeTable[0]), rows: causeTable.slice(2).map(causeCells) })
+write('causes.json', { status: 'pending', note: 'Causes will be recomputed after the final re-run.' })
 
-const versioneerRule = 'MR-2026-012-configparser'
-const mentionRows = [...revive, ...rerun].filter((row) => /versioneer/i.test(JSON.stringify(row)))
-const versioneer = mentionRows.filter((row) => row.rules?.includes(versioneerRule))
-  .map(({ name, status, run_id }) => ({ name, status, run_id }))
-write('versioneer.json', { rule: versioneerRule, url: ruleLinks[versioneerRule], rows: versioneer })
+const versioneerTitle = 'Modernize ConfigParser usage'
+const ruleChips = (run) => [...new Map((run?.rules ?? []).map((event) => [
+  event.rule_id, { id: event.rule_id, title: event.title ?? 'Install missing test dependency', url: ruleLinks[event.rule_id] },
+])).values()]
+const versioneer = []
+const versioneerExcluded = []
+for (const [key, name] of [...versioneerPackages].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
+  const record = packages.get(key)
+  const row = latest.get(record?.name)
+  const run = eventsByRun.get(row?.run_id)
+  if (row && broughtTiers.includes(verdictTier(row, run, record.era))) {
+    versioneer.push({ name: record.name, before: run?.verdict?.before?.passed ?? row.baseline?.passed,
+      after: row.after?.passed ?? run?.verdict?.after?.passed, rules: ruleChips(run) })
+  } else versioneerExcluded.push(record?.name ?? name)
+}
+const versioneerSpec = [...eventsByRun.values()].flatMap((run) => run.rules)
+  .find((event) => event.rule_id === configParser)
+write('versioneer.json', { rule: versioneerSpec?.title ?? versioneerTitle, url: ruleLinks[configParser], rows: versioneer })
 
+const featured = []
 const shards = Array.from({ length: 64 }, () => Object.create(null))
 const search = []
 for (const [key, record] of [...packages].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
   const shard = [...key].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0, 0) % shards.length
-  const result = record.rerun ?? record.revive ?? record.behaviorRevive
+  const result = record.rerun ?? record.revive ?? record.preFunnel ?? record.behaviorRevive
   const run = eventsByRun.get(result?.run_id)
-  const runTier = result?.run_id ? verdictTier(result, run?.verdict) : result?.status
+  const runTier = result?.run_id ? verdictTier(result, run, record.era) : result?.status
   const group = runTier ?? (record.era ? (record.era.worked ? 'worked on 3.8' : 'failed on 3.8') :
     ['repo', 'sdist'].includes(record.checked?.has_tests) ? 'with tests' :
       record.checked?.has_tests === 'none' ? 'no tests' : 'checked')
   record.runTier = runTier
   record.eventRuns = [record.revive, record.rerun, record.behaviorRevive]
-    .map((row) => row?.run_id).filter((id) => eventsByRun.has(id))
+    .map((row) => row?.run_id).concat(record.preRuns ?? []).filter((id) => eventsByRun.has(id))
   record.diffRuns = record.eventRuns.filter((id) => output.has(`runs/${id}/modernize.diff`))
+  const original = eventsByRun.get(record.revive?.run_id) ?? run
+  record.before = original?.baseline ?? original?.verdict?.before ?? record.revive?.baseline
+  record.after = result?.after ?? run?.verdict?.after
+  if (record.after && run?.tests) {
+    record.after = { collected: run.tests.collected, ...record.after }
+  }
+  record.firstError = original?.baseline?.first_error || original?.error || record.revive?.error
+  record.ruleChips = ruleChips(run)
+  if (runTier === 'revived (tests modernized)') {
+    const spec = specs.find(({ shortId }) => shortId === 't001')
+    record.ruleChips.push({ id: 't001', title: 'Test modernizer', url: spec?.url })
+  }
+  if (broughtTiers.includes(runTier)) featured.push({ name: record.name, tier: runTier,
+    before: record.before?.passed, after: record.after?.passed })
   shards[shard][key] = record
   search.push([record.name, record.era?.version ?? record.revive?.version ?? record.checked?.version ?? record.behavior?.version ?? '', group])
 }
 for (const [shard, records] of shards.entries()) write(`packages/${shard}.json`, records)
 write('search.json', search)
+const chosen = ['ezodf', 'Flask-Seeder', 'phonetics', 'jinjalint', 'atdict', 'yail']
+write('featured.json', chosen.flatMap((name) => featured.filter((item) => normalize(item.name) === normalize(name))))
+write('graveyard.json', search.filter(([, , group]) => [...broughtTiers, 'failed', 'blocked', 'partial'].includes(group)))
 
 if (output.size > 15000) throw new Error(`Import produces ${output.size} files (limit 15000)`)
 const destination = join(dashboard, 'public', 'data')
-rmSync(destination, { recursive: true, force: true })
+function prune(directory, prefix = '') {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = prefix + entry.name
+    const file = join(directory, entry.name)
+    if (entry.isDirectory()) {
+      prune(file, path + '/')
+      if (!readdirSync(file).length) rmdirSync(file)
+    } else if (!output.has(path)) unlinkSync(file)
+  }
+}
 let bytes = 0
 for (const [path, value] of output) {
   const file = join(destination, path)
-  mkdirSync(join(file, '..'), { recursive: true })
-  writeFileSync(file, value)
+  if (!existsSync(file) || readFileSync(file, 'utf8') !== value) {
+    mkdirSync(join(file, '..'), { recursive: true })
+    writeFileSync(file, value)
+  }
   bytes += Buffer.byteLength(value)
 }
+prune(destination)
+const counts = (rows, field) => rows.reduce((counts, row) => {
+  const key = row[field]
+  counts[key] = (counts[key] ?? 0) + 1
+  return counts
+}, {})
 console.log(JSON.stringify({
   pool, checked: checked.length, with_tests: withTests, era: era.length, worked, engine: ran, broke,
   verdicts, broughtBack, alive, packages: packages.size, behavior: [behavior.length, behaviorRevive.length],
-  versioneer: { mentions: mentionRows.length, matches: versioneer.length },
+  versioneer: { events: versioneerEvents, packages: versioneerPackages.size, broughtBack: versioneer.length, excluded: versioneerExcluded },
+  raw: { discovery: counts(checked, 'has_tests'), revive: counts(revive, 'status'), rerun: counts(rerun, 'status') },
+  transient,
   missingRuns, statusFallbacks, unmappedRules, files: output.size, bytes,
 }, null, 2))

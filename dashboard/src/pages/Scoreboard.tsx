@@ -1,4 +1,6 @@
-import type { CSSProperties } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
+import gsap from 'gsap'
+import { useStillness } from '../machine/kit/react/live'
 import { useData } from '../catalog'
 
 type Funnel = {
@@ -9,20 +11,28 @@ type Funnel = {
 
 export default function Scoreboard() {
   const funnel = useData<Funnel>('index.json')
-  const causes = useData<{ headings: string[]; rows: string[][] }>('causes.json')
+  const diagram = useRef<HTMLOListElement>(null)
+  const still = useStillness()
+  const ready = Boolean(funnel?.data)
+  useLayoutEffect(() => {
+    if (!diagram.current || !ready || still) return
+    const context = gsap.context(() => {
+      gsap.from('.funnel-fill', { scaleX: 0.08, opacity: 0, duration: 0.55, stagger: 0.045, ease: 'power2.out' })
+    }, diagram.current)
+    return () => context.revert()
+  }, [ready, still])
   const pool = funnel?.data?.stages[0]?.count || 1
   return (
-    <main className="ledger">
+    <main className="ledger" id="content">
       <h1 className="ledger-title">The Scoreboard</h1>
       {funnel?.error && <p role="alert">Could not load the funnel. {funnel.error}</p>}
       {!funnel && <p role="status">Loading funnel…</p>}
       {funnel?.data && (
         <>
-          <ol className="funnel" aria-label="Package funnel">
-            {funnel.data.stages.map(({ label, count, source, field, definition }, index) => (
-              <li key={label} className="funnel-stage sc-bar-row" style={{
-                '--step': index,
-                '--width': `${100 * Math.sqrt(count / pool)}%`,
+          <ol ref={diagram} className="funnel" aria-label="Package funnel">
+            {funnel.data.stages.map(({ label, count, source, field, definition }) => (
+              <li key={label} className="funnel-stage" style={{
+                '--width': `${Math.max(12, 100 * Math.cbrt(count / pool))}%`,
               } as CSSProperties} title={`${source} · ${field} · ${definition}`}>
                 <span className="funnel-fill" aria-hidden="true" />
                 <span>{label}</span><strong className="mono">{count.toLocaleString()}</strong>
@@ -37,14 +47,7 @@ export default function Scoreboard() {
       )}
       <section>
         <h2>Why packages broke on Python 3.13</h2>
-        <p>Cause analysis from the recorded main-branch snapshot.</p>
-        {causes?.error && <p role="alert">Could not load causes. {causes.error}</p>}
-        {causes?.data && (
-          <table className="ledger-table">
-            <thead><tr>{causes.data.headings.map((heading) => <th key={heading} scope="col">{heading}</th>)}</tr></thead>
-            <tbody>{causes.data.rows.map((row) => <tr key={row[0]}>{row.map((value, index) => <td key={index}>{value}</td>)}</tr>)}</tbody>
-          </table>
-        )}
+        <p>Causes will be recomputed after the final re-run.</p>
       </section>
     </main>
   )

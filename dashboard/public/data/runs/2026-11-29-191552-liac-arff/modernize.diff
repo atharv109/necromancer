@@ -1,0 +1,1332 @@
+--- a/tests/test_conversor.py
++++ b/tests/test_conversor.py
+@@ -12,14 +12,14 @@
+     def _get_arff_loader(self, return_type, type_, values=None):
+         encode_nominal = type_ == 'ENCODED_NOMINAL'
+         if values is not None:
+-            type_ = u'{' + u','.join(values) + u'}'
++            type_ = '{' + ','.join(values) + '}'
+ 
+         def load(value):
+             if self.use_sparse:
+                 data = '{ 0 %s }' % value
+             else:
+                 data = '%s,0' % value
+-            txt = textwrap.dedent(u'''
++            txt = textwrap.dedent('''
+             @RELATION testing
+ 
+             @ATTRIBUTE name {type_}
+@@ -37,7 +37,7 @@
+         conversor = self.get_conversor('REAL')
+ 
+         # From Integer
+-        fixture = u'45'
++        fixture = '45'
+         result = conversor(fixture)
+         expected = 45.0
+ 
+@@ -45,7 +45,7 @@
+         self.assertEqual(result, expected)
+ 
+         # From Float
+-        fixture = u'45.13233322'
++        fixture = '45.13233322'
+         result = conversor(fixture)
+         expected = 45.13233322
+ 
+@@ -57,7 +57,7 @@
+         conversor = self.get_conversor('NUMERIC')
+ 
+         # From Integer
+-        fixture = u'45'
++        fixture = '45'
+         result = conversor(fixture)
+         expected = 45.0
+ 
+@@ -65,7 +65,7 @@
+         self.assertEqual(result, expected)
+ 
+         # From Float
+-        fixture = u'45.13233322'
++        fixture = '45.13233322'
+         result = conversor(fixture)
+         expected = 45.13233322
+ 
+@@ -77,7 +77,7 @@
+         conversor = self.get_conversor('INTEGER')
+ 
+         # From Integer
+-        fixture = u'45'
++        fixture = '45'
+         result = conversor(fixture)
+         expected = 45
+ 
+@@ -85,7 +85,7 @@
+         self.assertEqual(result, expected)
+ 
+         # From Float
+-        fixture = u'"45.13233322"'
++        fixture = '"45.13233322"'
+         result = conversor(fixture)
+         expected = 45
+ 
+@@ -96,42 +96,42 @@
+         '''Convert string value.'''
+         conversor = self.get_conversor('STRING')
+ 
+-        fixture = u'raposa'
+-        result = conversor(fixture)
+-        expected = u'raposa'
+-        self.assertEqual(result, expected)
+-
+-        fixture = u'"raposa"'
+-        result = conversor(fixture)
+-        expected = u'raposa'
++        fixture = 'raposa'
++        result = conversor(fixture)
++        expected = 'raposa'
++        self.assertEqual(result, expected)
++
++        fixture = '"raposa"'
++        result = conversor(fixture)
++        expected = 'raposa'
+         self.assertEqual(result, expected)
+ 
+     def test_nominal(self):
+         '''Convert nominal value.'''
+-        conversor = self.get_conversor('NOMINAL', [u'a', u'b', u'3.4'])
+-
+-        fixture = u'a'
+-        result = conversor(fixture)
+-        expected = u'a'
+-        self.assertEqual(result, expected)
+-
+-        fixture = u'3.4'
+-        result = conversor(fixture)
+-        expected = u'3.4'
++        conversor = self.get_conversor('NOMINAL', ['a', 'b', '3.4'])
++
++        fixture = 'a'
++        result = conversor(fixture)
++        expected = 'a'
++        self.assertEqual(result, expected)
++
++        fixture = '3.4'
++        result = conversor(fixture)
++        expected = '3.4'
+         self.assertEqual(result, expected)
+ 
+     def test_encoded_nominal(self):
+         '''Convert nominal to encoded nominal value.'''
+-        conversor = self.get_conversor('ENCODED_NOMINAL', [u'a', u'b', u'3.4'])
+-
+-        fixtures_and_expectations = [(u'a', 0), (u'b', 1), (u'3.4', 2)]
++        conversor = self.get_conversor('ENCODED_NOMINAL', ['a', 'b', '3.4'])
++
++        fixtures_and_expectations = [('a', 0), ('b', 1), ('3.4', 2)]
+         for fixture, expected in fixtures_and_expectations:
+             result = conversor(fixture)
+             self.assertEqual(result, expected)
+ 
+     def test_null_value(self):
+         '''Values such as "?", or "".'''
+-        conversor = self.get_conversor('NOMINAL', [u'a', u'b', u'3.4'])
++        conversor = self.get_conversor('NOMINAL', ['a', 'b', '3.4'])
+         result = conversor('?')
+         expected = None
+         self.assertEqual(result, expected)
+@@ -143,7 +143,7 @@
+             expected = None
+             self.assertEqual(result, expected)
+ 
+-        conversor = self.get_conversor('ENCODED_NOMINAL', [u'a', u'b', u'3.4'])
++        conversor = self.get_conversor('ENCODED_NOMINAL', ['a', 'b', '3.4'])
+         result = conversor('?')
+         expected = None
+         self.assertEqual(result, expected)
+@@ -168,7 +168,7 @@
+         conversor = self.get_conversor('NUMERIC')
+ 
+         # From Integer
+-        fixture = u'      45     '
++        fixture = '      45     '
+         result = conversor(fixture)
+         expected = 45.0
+ 
+@@ -177,7 +177,7 @@
+ 
+     def test_invalid_nominal_value(self):
+         '''Invalid nominal value.'''
+-        conversor = self.get_conversor('NOMINAL', [u'a', u'b', u'3.4'])
++        conversor = self.get_conversor('NOMINAL', ['a', 'b', '3.4'])
+ 
+         self.assertRaises(
+             arff.BadNominalValue,
+--- a/tests/test_data.py
++++ b/tests/test_data.py
+@@ -33,14 +33,14 @@
+     # Tests for the decoding part
+     def test_conversor(self):
+         '''Basic data instances.'''
+-        conversors = [ConversorStub(str if arff.PY3 else unicode),
+-                      ConversorStub(float),
+-                      ConversorStub(int),
+-                      ConversorStub(str if arff.PY3 else unicode)]
+-
+-        fixture = u'Iris,3.4,2,Setosa'
++        conversors = [ConversorStub(str if arff.PY3 else str),
++                      ConversorStub(float),
++                      ConversorStub(int),
++                      ConversorStub(str if arff.PY3 else str)]
++
++        fixture = 'Iris,3.4,2,Setosa'
+         result, = self.data.decode_rows([fixture], conversors)
+-        expected = [u'Iris', 3.4, 2, u'Setosa']
++        expected = ['Iris', 3.4, 2, 'Setosa']
+ 
+         self.assertEqual(len(result), 4)
+         self.assertEqual(result[0], expected[0])
+@@ -50,16 +50,16 @@
+ 
+     def test_sparse(self):
+         '''Basic data instances.'''
+-        conversors = [ConversorStub(str if arff.PY3 else unicode),
+-                      ConversorStub(float),
+-                      ConversorStub(int),
+-                      ConversorStub(str if arff.PY3 else unicode),
++        conversors = [ConversorStub(str if arff.PY3 else str),
++                      ConversorStub(float),
++                      ConversorStub(int),
++                      ConversorStub(str if arff.PY3 else str),
+                       ConversorStub(float),
+                       ConversorStub(int)]
+ 
+-        fixture = u'{0 Iris,1 3.4, 2 2}'
++        fixture = '{0 Iris,1 3.4, 2 2}'
+         result, = self.data.decode_rows([fixture], conversors)
+-        expected = [u'Iris', 3.4, 2, u'0', 0.0, 0]
++        expected = ['Iris', 3.4, 2, '0', 0.0, 0]
+ 
+         self.assertEqual(len(result), len(expected))
+         for i in range(len(expected)):
+@@ -70,7 +70,7 @@
+     def test_simple(self):
+         fixture = [[1, 3, 'Renato', 'Name with spaces']]
+         result = self.data.encode_data(fixture, self.attributes)
+-        expected = u"1,3,Renato,'Name with spaces'"
++        expected = "1,3,Renato,'Name with spaces'"
+ 
+         self.assertTrue(isinstance(result, types.GeneratorType))
+         self.assertEqual(next(result), expected)
+@@ -78,7 +78,7 @@
+     def test_null_value(self):
+         fixture = [[1, None, 'Renato', '']]
+         result = self.data.encode_data(fixture, self.attributes)
+-        expected = u"1,?,Renato,?"
++        expected = "1,?,Renato,?"
+ 
+         self.assertTrue(isinstance(result, types.GeneratorType))
+         self.assertEqual(next(result), expected)
+@@ -96,7 +96,7 @@
+         }
+ 
+         encoder = arff.ArffEncoder()
+-        with self.assertRaisesRegexp(arff.BadObject,
++        with self.assertRaisesRegex(arff.BadObject,
+                                      "Instance 1 has 2 attributes, expected 1"):
+             encoder.encode(my_arff)
+ 
+@@ -112,14 +112,14 @@
+     # Tests for the decoding part
+     def test_conversor(self):
+         '''Basic data instances.'''
+-        conversors = [ConversorStub(str if arff.PY3 else unicode),
+-                      ConversorStub(float),
+-                      ConversorStub(int),
+-                      ConversorStub(str if arff.PY3 else unicode)]
+-
+-        fixture = u'{0 Iris,1 3.4,2 2,3 Setosa}'
++        conversors = [ConversorStub(str if arff.PY3 else str),
++                      ConversorStub(float),
++                      ConversorStub(int),
++                      ConversorStub(str if arff.PY3 else str)]
++
++        fixture = '{0 Iris,1 3.4,2 2,3 Setosa}'
+         result, row, col = self.data.decode_rows([fixture], conversors)
+-        expected = [u'Iris', 3.4, 2, u'Setosa']
++        expected = ['Iris', 3.4, 2, 'Setosa']
+ 
+         self.assertEqual(len(result), 4)
+         self.assertEqual(result[0], expected[0])
+@@ -131,16 +131,16 @@
+ 
+     def test_sparse(self):
+         '''Basic data instances.'''
+-        conversors = [ConversorStub(str if arff.PY3 else unicode),
+-                      ConversorStub(float),
+-                      ConversorStub(int),
+-                      ConversorStub(str if arff.PY3 else unicode),
++        conversors = [ConversorStub(str if arff.PY3 else str),
++                      ConversorStub(float),
++                      ConversorStub(int),
++                      ConversorStub(str if arff.PY3 else str),
+                       ConversorStub(float),
+                       ConversorStub(int)]
+ 
+-        fixture = u'{0 Iris,1 3.4, 2 2}'
++        fixture = '{0 Iris,1 3.4, 2 2}'
+         result, row, col = self.data.decode_rows([fixture], conversors)
+-        expected = {0: u'Iris', 1: 3.4, 2: 2}
++        expected = {0: 'Iris', 1: 3.4, 2: 2}
+ 
+         self.assertEqual(len(result), len(expected))
+         for i in range(len(expected)):
+@@ -156,7 +156,7 @@
+ 
+         self.assertTrue(isinstance(result, types.GeneratorType))
+         self.assertEqual(next(result),
+-                         u'{ 0 1,1 ?,2 Renato,3 \'Name with spaces\' }')
++                         '{ 0 1,1 ?,2 Renato,3 \'Name with spaces\' }')
+ 
+ 
+     def test_null_value(self):
+@@ -166,7 +166,7 @@
+         result = self.data.encode_data(fixture, self.attributes)
+ 
+         self.assertTrue(isinstance(result, types.GeneratorType))
+-        self.assertEqual(next(result), u'{ 0 1,1 ?,2 Renato,3 ? }')
++        self.assertEqual(next(result), '{ 0 1,1 ?,2 Renato,3 ? }')
+ 
+     def test_sparse_matrix(self):
+         fixture = COOStub([1, None, 'Renato', ''],
+@@ -203,7 +203,7 @@
+         }
+ 
+         encoder = arff.ArffEncoder()
+-        with self.assertRaisesRegexp(arff.BadObject,
++        with self.assertRaisesRegex(arff.BadObject,
+                                      "Instance 1 has at least 2 attributes, "
+                                      "expected 1"):
+             encoder.encode(my_arff)
+@@ -220,14 +220,14 @@
+     # Tests for the decoding part
+     def test_conversor(self):
+         '''Basic data instances.'''
+-        conversors = [ConversorStub(str if arff.PY3 else unicode),
+-                      ConversorStub(float),
+-                      ConversorStub(int),
+-                      ConversorStub(str if arff.PY3 else unicode)]
+-
+-        fixture = u'{0 Iris,1 3.4,2 2,3 Setosa}'
++        conversors = [ConversorStub(str if arff.PY3 else str),
++                      ConversorStub(float),
++                      ConversorStub(int),
++                      ConversorStub(str if arff.PY3 else str)]
++
++        fixture = '{0 Iris,1 3.4,2 2,3 Setosa}'
+         result, = self.data.decode_rows([fixture], conversors)
+-        expected = {0: u'Iris', 1: 3.4, 2: 2, 3: u'Setosa'}
++        expected = {0: 'Iris', 1: 3.4, 2: 2, 3: 'Setosa'}
+ 
+         self.assertEqual(len(result), 4)
+         self.assertEqual(result[0], expected[0])
+@@ -237,16 +237,16 @@
+ 
+     def test_sparse(self):
+         '''Basic data instances.'''
+-        conversors = [ConversorStub(str if arff.PY3 else unicode),
+-                      ConversorStub(float),
+-                      ConversorStub(int),
+-                      ConversorStub(str if arff.PY3 else unicode),
++        conversors = [ConversorStub(str if arff.PY3 else str),
++                      ConversorStub(float),
++                      ConversorStub(int),
++                      ConversorStub(str if arff.PY3 else str),
+                       ConversorStub(float),
+                       ConversorStub(int)]
+ 
+-        fixture = u'{0 Iris,1 3.4, 2 2}'
++        fixture = '{0 Iris,1 3.4, 2 2}'
+         result, = self.data.decode_rows([fixture], conversors)
+-        expected = [u'Iris', 3.4, 2]
++        expected = ['Iris', 3.4, 2]
+ 
+         self.assertEqual(len(result), len(expected))
+         for i in range(len(expected)):
+@@ -260,7 +260,7 @@
+ 
+         self.assertTrue(isinstance(result, types.GeneratorType))
+         self.assertEqual(next(result),
+-                         u'{ 0 1,1 ?,2 Renato,3 \'Name with spaces\' }')
++                         '{ 0 1,1 ?,2 Renato,3 \'Name with spaces\' }')
+ 
+ 
+     def test_null_value(self):
+@@ -268,7 +268,7 @@
+         result = self.data.encode_data(fixture, self.attributes)
+ 
+         self.assertTrue(isinstance(result, types.GeneratorType))
+-        self.assertEqual(next(result), u'{ 0 1,1 ?,2 Renato,3 ? }')
++        self.assertEqual(next(result), '{ 0 1,1 ?,2 Renato,3 ? }')
+ 
+     def test_sparse_matrix(self):
+         fixture = [{0: 1}]
+@@ -297,6 +297,6 @@
+         }
+ 
+         encoder = arff.ArffEncoder()
+-        with self.assertRaisesRegexp(arff.BadObject,
++        with self.assertRaisesRegex(arff.BadObject,
+                                      "Instance 1 has 2 attributes, expected 1"):
+             encoder.encode(my_arff)
+--- a/tests/test_decode.py
++++ b/tests/test_decode.py
+@@ -34,30 +34,30 @@
+ % 
+ '''
+ 
+-description = u'\nDESCRIPTION HERE\n'
+-relation = u'weather'
++description = '\nDESCRIPTION HERE\n'
++relation = 'weather'
+ attributes = [
+-    (u'outlook', [u'sunny', u'overcast', u'rainy']),
+-    (u'temperature', 'REAL'),
+-    (u'humidity', 'REAL'),
+-    (u'windy', [u'TRUE', u'FALSE']),
+-    (u'play', [u'yes', u'no'])
++    ('outlook', ['sunny', 'overcast', 'rainy']),
++    ('temperature', 'REAL'),
++    ('humidity', 'REAL'),
++    ('windy', ['TRUE', 'FALSE']),
++    ('play', ['yes', 'no'])
+     ]
+ data = [
+-    [u'sunny', 85.0, 85.0, u'FALSE', u'no'],
+-    [u'sunny', 80.0, 90.0, u'TRUE', u'no'],
+-    [u'overcast', 83.0, 86.0, u'FALSE', u'yes'],
+-    [u'rainy', 70.0, 96.0, u'FALSE', u'yes'],
+-    [u'rainy', 68.0, 80.0, u'FALSE', u'yes'],
+-    [u'rainy', 65.0, 70.0, u'TRUE', u'no'],
+-    [u'overcast', 64.0, 65.0, u'TRUE', u'yes'],
+-    [u'sunny', 72.0, 95.0, u'FALSE', u'no'],
+-    [u'sunny', 69.0, 70.0, u'FALSE', u'yes'],
+-    [u'rainy', 75.0, 80.0, u'FALSE', u'yes'],
+-    [u'sunny', 75.0, 70.0, u'TRUE', u'yes'],
+-    [u'overcast', 72.0, 90.0, u'TRUE', u'yes'],
+-    [u'overcast', 81.0, 75.0, u'FALSE', u'yes'],
+-    [u'rainy', 71.0, 91.0, u'TRUE', u'no']
++    ['sunny', 85.0, 85.0, 'FALSE', 'no'],
++    ['sunny', 80.0, 90.0, 'TRUE', 'no'],
++    ['overcast', 83.0, 86.0, 'FALSE', 'yes'],
++    ['rainy', 70.0, 96.0, 'FALSE', 'yes'],
++    ['rainy', 68.0, 80.0, 'FALSE', 'yes'],
++    ['rainy', 65.0, 70.0, 'TRUE', 'no'],
++    ['overcast', 64.0, 65.0, 'TRUE', 'yes'],
++    ['sunny', 72.0, 95.0, 'FALSE', 'no'],
++    ['sunny', 69.0, 70.0, 'FALSE', 'yes'],
++    ['rainy', 75.0, 80.0, 'FALSE', 'yes'],
++    ['sunny', 75.0, 70.0, 'TRUE', 'yes'],
++    ['overcast', 72.0, 90.0, 'TRUE', 'yes'],
++    ['overcast', 81.0, 75.0, 'FALSE', 'yes'],
++    ['rainy', 71.0, 91.0, 'TRUE', 'no']
+ ]
+ encoded_data = [
+     [0, 85.0, 85.0, 1, 1],
+@@ -77,17 +77,17 @@
+ ]
+ 
+ OBJ = {
+-    u'description': description,
+-    u'relation': relation,
+-    u'attributes': attributes,
+-    u'data': data
++    'description': description,
++    'relation': relation,
++    'attributes': attributes,
++    'data': data
+ }
+ 
+ ENCODED_OBJ = {
+-    u'description': description,
+-    u'relation': relation,
+-    u'attributes': attributes,
+-    u'data': encoded_data
++    'description': description,
++    'relation': relation,
++    'attributes': attributes,
++    'data': encoded_data
+ }
+ 
+ xor_dataset = '''% XOR Dataset
+@@ -107,11 +107,11 @@
+ %
+ '''
+ 
+-xor_description = u'XOR Dataset'
+-xor_relation = u'XOR'
+-xor_attributes = [(u'input1', u'REAL'),
+-                  (u'input2', u'REAL'),
+-                  (u'y', u'REAL')]
++xor_description = 'XOR Dataset'
++xor_relation = 'XOR'
++xor_attributes = [('input1', 'REAL'),
++                  ('input2', 'REAL'),
++                  ('y', 'REAL')]
+ xor_data_coo = ([1., 1., 1., 1., 1., 1.],
+             [1, 1, 2, 2, 3, 3],
+             [1, 2, 0, 2, 0, 1])
+@@ -120,17 +120,17 @@
+                 {0: 1., 2: 1.},
+                 {0: 1., 1: 1.}]
+ xor_object_coo = {
+-    u'description': xor_description,
+-    u'relation': xor_relation,
+-    u'attributes': xor_attributes,
+-    u'data': xor_data_coo
++    'description': xor_description,
++    'relation': xor_relation,
++    'attributes': xor_attributes,
++    'data': xor_data_coo
+ }
+ 
+ xor_object_lod = {
+-    u'description': xor_description,
+-    u'relation': xor_relation,
+-    u'attributes': xor_attributes,
+-    u'data': xor_data_lod
++    'description': xor_description,
++    'relation': xor_relation,
++    'attributes': xor_attributes,
++    'data': xor_data_lod
+ }
+ 
+ 
+@@ -323,21 +323,21 @@
+ class TestTooManyAttributes(unittest.TestCase):
+     def test_dense(self):
+         decoder = arff.ArffDecoder()
+-        with self.assertRaisesRegexp(arff.BadDataFormat,
++        with self.assertRaisesRegex(arff.BadDataFormat,
+                                      'Bad @DATA instance format in line 10: '
+                                      '\{2 a\}'):
+             decoder.decode(too_many_attributes, return_type=arff.DENSE)
+ 
+     def test_coo(self):
+         decoder = arff.ArffDecoder()
+-        with self.assertRaisesRegexp(arff.BadDataFormat,
++        with self.assertRaisesRegex(arff.BadDataFormat,
+                                      'Bad @DATA instance format in line 10: '
+                                      '\{2 a\}'):
+             decoder.decode(too_many_attributes, return_type=arff.COO)
+ 
+     def test_lod(self):
+         decoder = arff.ArffDecoder()
+-        with self.assertRaisesRegexp(arff.BadDataFormat,
++        with self.assertRaisesRegex(arff.BadDataFormat,
+                                      'Bad @DATA instance format in line 10: '
+                                      '\{2 a\}'):
+             decoder.decode(too_many_attributes, return_type=arff.LOD)
+@@ -356,7 +356,7 @@
+ class TestDuplicateAttributeName(unittest.TestCase):
+     def test_decode(self):
+         decoder = arff.ArffDecoder()
+-        with self.assertRaisesRegexp(arff.BadAttributeName,
++        with self.assertRaisesRegex(arff.BadAttributeName,
+                                      'Bad @ATTRIBUTE name attr1 at line 4, '
+                                      'this name is already in use in line 3.'):
+             decoder.decode(duplicate_attribute)
+@@ -364,7 +364,7 @@
+ 
+ class TestInvalidValues(unittest.TestCase):
+     def setUp(self):
+-        self.my_arff = textwrap.dedent(u'''
++        self.my_arff = textwrap.dedent('''
+         @RELATION testing
+         
+         @ATTRIBUTE attr1 STRING
+@@ -379,33 +379,33 @@
+ 
+ 
+         fixture = self.my_arff.format(data="a','c d'")
+-        with self.assertRaisesRegexp(arff.ArffException,
++        with self.assertRaisesRegex(arff.ArffException,
+                                      "','c d'"):
+             arff.load(fixture)
+ 
+         fixture = self.my_arff.format(data="a b, 'c d'")
+-        with self.assertRaisesRegexp(arff.ArffException,
++        with self.assertRaisesRegex(arff.ArffException,
+                                      "'c d"):
+-            print(arff.load(fixture))
++            print((arff.load(fixture)))
+ 
+         fixture = self.my_arff.format(data="'a b', c d")
+-        with self.assertRaisesRegexp(arff.ArffException,
++        with self.assertRaisesRegex(arff.ArffException,
+                                      'c d'):
+-            print(arff.load(fixture))
++            print((arff.load(fixture)))
+ 
+     def test_sparse(self):
+ 
+         fixture = self.my_arff.format(data="{0 a',1 'c d'}")
+-        with self.assertRaisesRegexp(arff.ArffException,
++        with self.assertRaisesRegex(arff.ArffException,
+                                      "',1 'c d'\}."):
+             arff.load(fixture)
+ 
+         fixture = self.my_arff.format(data="{0 a b,1 'c d'}")
+-        with self.assertRaisesRegexp(arff.ArffException,
++        with self.assertRaisesRegex(arff.ArffException,
+                                      "b,1 'c d'"):
+-            print(arff.load(fixture))
++            print((arff.load(fixture)))
+ 
+         fixture = self.my_arff.format(data="{0 'a b', 1 c d}")
+-        with self.assertRaisesRegexp(arff.ArffException,
++        with self.assertRaisesRegex(arff.ArffException,
+                                      r'.*d\}'):
+-            print(arff.load(fixture))
++            print((arff.load(fixture)))
+--- a/tests/test_decode_attribute.py
++++ b/tests/test_decode_attribute.py
+@@ -11,10 +11,10 @@
+         between attribute name and type.'''
+         decoder = self.get_decoder()
+ 
+-        fixture = u'@ATTRIBUTE      attribute-name       NUMERIC'
++        fixture = '@ATTRIBUTE      attribute-name       NUMERIC'
+ 
+         result = decoder._decode_attribute(fixture)
+-        expected = u'attribute-name'
++        expected = 'attribute-name'
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected)
+@@ -24,17 +24,17 @@
+         decoder = self.get_decoder()
+ 
+         # Double Quote
+-        fixture = u'@ATTRIBUTE "attribute-name" NUMERIC'
++        fixture = '@ATTRIBUTE "attribute-name" NUMERIC'
+         result = decoder._decode_attribute(fixture)
+-        expected = u'attribute-name'
++        expected = 'attribute-name'
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected)
+ 
+         # Simple Quote
+-        fixture = u"@ATTRIBUTE 'attribute-name' NUMERIC"
++        fixture = "@ATTRIBUTE 'attribute-name' NUMERIC"
+         result = decoder._decode_attribute(fixture)
+-        expected = u'attribute-name'
++        expected = 'attribute-name'
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected)
+@@ -44,9 +44,9 @@
+         decoder = self.get_decoder()
+ 
+         # Double Quote
+-        fixture = u'@ATTRIBUTE 0 NUMERIC'
++        fixture = '@ATTRIBUTE 0 NUMERIC'
+         result = decoder._decode_attribute(fixture)
+-        expected = u'0'
++        expected = '0'
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected)
+@@ -56,17 +56,17 @@
+         decoder = self.get_decoder()
+ 
+         # Double Quote
+-        fixture = u'@ATTRIBUTE "%attribute-name" NUMERIC'
++        fixture = '@ATTRIBUTE "%attribute-name" NUMERIC'
+         result = decoder._decode_attribute(fixture)
+-        expected = u'%attribute-name'
++        expected = '%attribute-name'
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected)
+ 
+         # Simple Quote
+-        fixture = u"@ATTRIBUTE ',attribute {} name' NUMERIC"
++        fixture = "@ATTRIBUTE ',attribute {} name' NUMERIC"
+         result = decoder._decode_attribute(fixture)
+-        expected = u',attribute {} name'
++        expected = ',attribute {} name'
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected)
+@@ -76,17 +76,17 @@
+         decoder = self.get_decoder()
+ 
+         # Double Quote
+-        fixture = u'@ATTRIBUTE "attribute name" NUMERIC'
++        fixture = '@ATTRIBUTE "attribute name" NUMERIC'
+         result = decoder._decode_attribute(fixture)
+-        expected = u'attribute name'
++        expected = 'attribute name'
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected)
+ 
+         # Simple Quote
+-        fixture = u"@ATTRIBUTE 'attribute name' NUMERIC"
++        fixture = "@ATTRIBUTE 'attribute name' NUMERIC"
+         result = decoder._decode_attribute(fixture)
+-        expected = u'attribute name'
++        expected = 'attribute name'
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected)
+@@ -95,14 +95,14 @@
+         '''Attributes with bad format.'''
+         decoder = self.get_decoder()
+ 
+-        fixture = u'@ATTRIBUTE badformat'
++        fixture = '@ATTRIBUTE badformat'
+         self.assertRaises(
+             arff.BadAttributeFormat, 
+             decoder._decode_attribute,
+             fixture
+         )
+ 
+-        fixture = u'@ATTRIBUTE NUMERIC'
++        fixture = '@ATTRIBUTE NUMERIC'
+         self.assertRaises(
+             arff.BadAttributeFormat, 
+             decoder._decode_attribute,
+@@ -113,21 +113,21 @@
+         '''Attributes with bad format.'''
+         decoder = self.get_decoder()
+ 
+-        fixture = u'@ATTRIBUTE %badformat'
++        fixture = '@ATTRIBUTE %badformat'
+         self.assertRaises(
+             arff.BadAttributeFormat, 
+             decoder._decode_attribute,
+             fixture
+         )
+ 
+-        fixture = u'@ATTRIBUTE na,me NUMERIC'
++        fixture = '@ATTRIBUTE na,me NUMERIC'
+         self.assertRaises(
+             arff.BadAttributeFormat, 
+             decoder._decode_attribute,
+             fixture
+         )
+ 
+-        fixture = u'@ATTRIBUTE {name NUMERIC'
++        fixture = '@ATTRIBUTE {name NUMERIC'
+         self.assertRaises(
+             arff.BadAttributeFormat, 
+             decoder._decode_attribute,
+--- a/tests/test_decode_attribute_types.py
++++ b/tests/test_decode_attribute_types.py
+@@ -11,18 +11,18 @@
+         decoder = self.get_decoder()
+ 
+         # Simple case
+-        fixture = u'@ATTRIBUTE attribute-name NUMERIC'
++        fixture = '@ATTRIBUTE attribute-name NUMERIC'
+         result = decoder._decode_attribute(fixture)
+-        expected = (u'attribute-name', u'NUMERIC')
++        expected = ('attribute-name', 'NUMERIC')
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected[0])
+         self.assertEqual(result[1], expected[1])
+ 
+         # Case insensitive
+-        fixture = u'@ATTRIBUTE attribute-name NuMeriC'
++        fixture = '@ATTRIBUTE attribute-name NuMeriC'
+         result = decoder._decode_attribute(fixture)
+-        expected = (u'attribute-name', u'NUMERIC')
++        expected = ('attribute-name', 'NUMERIC')
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected[0])
+@@ -33,18 +33,18 @@
+         decoder = self.get_decoder()
+ 
+         # Simple case
+-        fixture = u'@ATTRIBUTE attribute-name REAL'
++        fixture = '@ATTRIBUTE attribute-name REAL'
+         result = decoder._decode_attribute(fixture)
+-        expected = (u'attribute-name', u'REAL')
++        expected = ('attribute-name', 'REAL')
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected[0])
+         self.assertEqual(result[1], expected[1])
+ 
+         # Case insensitive
+-        fixture = u'@ATTRIBUTE attribute-name ReAl'
++        fixture = '@ATTRIBUTE attribute-name ReAl'
+         result = decoder._decode_attribute(fixture)
+-        expected = (u'attribute-name', u'REAL')
++        expected = ('attribute-name', 'REAL')
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected[0])
+@@ -55,18 +55,18 @@
+         decoder = self.get_decoder()
+ 
+         # Simple case
+-        fixture = u'@ATTRIBUTE attribute-name INTEGER'
++        fixture = '@ATTRIBUTE attribute-name INTEGER'
+         result = decoder._decode_attribute(fixture)
+-        expected = (u'attribute-name', u'INTEGER')
++        expected = ('attribute-name', 'INTEGER')
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected[0])
+         self.assertEqual(result[1], expected[1])
+ 
+         # Case insensitive
+-        fixture = u'@ATTRIBUTE attribute-name InteGeR'
++        fixture = '@ATTRIBUTE attribute-name InteGeR'
+         result = decoder._decode_attribute(fixture)
+-        expected = (u'attribute-name', u'INTEGER')
++        expected = ('attribute-name', 'INTEGER')
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected[0])
+@@ -77,18 +77,18 @@
+         decoder = self.get_decoder()
+ 
+         # Simple case
+-        fixture = u'@ATTRIBUTE attribute-name STRING'
++        fixture = '@ATTRIBUTE attribute-name STRING'
+         result = decoder._decode_attribute(fixture)
+-        expected = (u'attribute-name', u'STRING')
++        expected = ('attribute-name', 'STRING')
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected[0])
+         self.assertEqual(result[1], expected[1])
+ 
+         # Case insensitive
+-        fixture = u'@ATTRIBUTE attribute-name stRing'
++        fixture = '@ATTRIBUTE attribute-name stRing'
+         result = decoder._decode_attribute(fixture)
+-        expected = (u'attribute-name', u'STRING')
++        expected = ('attribute-name', 'STRING')
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected[0])
+@@ -99,9 +99,9 @@
+         decoder = self.get_decoder()
+ 
+         # Simple case
+-        fixture = u'@ATTRIBUTE attribute-name {a, b, c}'
++        fixture = '@ATTRIBUTE attribute-name {a, b, c}'
+         result = decoder._decode_attribute(fixture)
+-        expected = (u'attribute-name', [u'a', u'b', u'c'])
++        expected = ('attribute-name', ['a', 'b', 'c'])
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected[0])
+@@ -111,9 +111,9 @@
+         self.assertEqual(result[1][2], expected[1][2])
+ 
+         # Quoted/Spaced/Number case
+-        fixture = u'@ATTRIBUTE attribute-name {"name with spce", 1,    lol,2 }'
++        fixture = '@ATTRIBUTE attribute-name {"name with spce", 1,    lol,2 }'
+         result = decoder._decode_attribute(fixture)
+-        expected = (u'attribute-name', [u'name with spce', u'1', u'lol', u'2'])
++        expected = ('attribute-name', ['name with spce', '1', 'lol', '2'])
+ 
+         self.assertEqual(len(result), 2)
+         self.assertEqual(result[0], expected[0])
+@@ -129,7 +129,7 @@
+         decoder = self.get_decoder()
+ 
+         # Invalid type name
+-        fixture = u'@ATTRIBUTE attribute-name NON-EXIST'
++        fixture = '@ATTRIBUTE attribute-name NON-EXIST'
+         self.assertRaises(
+             arff.BadAttributeType, 
+             decoder._decode_attribute,
+@@ -137,7 +137,7 @@
+         )
+ 
+         # Invalid nominal structure
+-        fixture = u'@ATTRIBUTE attribute-name {1, 2] 3'
++        fixture = '@ATTRIBUTE attribute-name {1, 2] 3'
+         self.assertRaises(
+             arff.BadAttributeType, 
+             decoder._decode_attribute,
+--- a/tests/test_decode_comment.py
++++ b/tests/test_decode_comment.py
+@@ -10,10 +10,10 @@
+         '''Comments without any space padding or special characters.'''
+         decoder = self.get_decoder()
+ 
+-        fixture = u'%This is a simple comment.'
++        fixture = '%This is a simple comment.'
+ 
+         result = decoder._decode_comment(fixture)
+-        expected = u'This is a simple comment.'
++        expected = 'This is a simple comment.'
+ 
+         self.assertEqual(result, expected)
+ 
+@@ -21,9 +21,9 @@
+         '''Comments with space padding right after the % character.'''
+         decoder = self.get_decoder()
+ 
+-        fixture = u'% This is a simple comment.'
++        fixture = '% This is a simple comment.'
+ 
+         result = decoder._decode_comment(fixture)
+-        expected = u'This is a simple comment.'
++        expected = 'This is a simple comment.'
+ 
+         self.assertEqual(result, expected)
+--- a/tests/test_decode_data.py
++++ b/tests/test_decode_data.py
+@@ -10,7 +10,7 @@
+     """
+ 
+     def _load(self, data, n_attribs=1):
+-        txt = textwrap.dedent(u'''
++        txt = textwrap.dedent('''
+         @RELATION testing
+ 
+         {attribs}
+@@ -63,11 +63,11 @@
+         self.assertLoadsAs('"\\0"', [["\0"]])
+         self.assertLoadsAs('"\\01"', [["\01"]])
+         self.assertLoadsAs('"\\011"', [["\t"]])
+-        self.assertLoadsAs('"\\u123a"', [[u"\u123a"]])
++        self.assertLoadsAs('"\\u123a"', [["\u123a"]])
+         self.assertLoadsAs('"abc\\0abc"', [["abc\0abc"]])
+         self.assertLoadsAs('"abc\\01abc"', [["abc\01abc"]])
+         self.assertLoadsAs('"abc\\011abc"', [["abc\tabc"]])
+-        self.assertLoadsAs('"abc\\u123aabc"', [[u"abc\u123aabc"]])
++        self.assertLoadsAs('"abc\\u123aabc"', [["abc\u123aabc"]])
+         self.assertLoadsAs('"\\%"', [["%"]])  # legacy support
+ 
+     def test_bad_escapes(self):
+--- a/tests/test_decode_relation.py
++++ b/tests/test_decode_relation.py
+@@ -10,9 +10,9 @@
+         '''Relation names without spaces.'''
+         decoder = self.get_decoder()
+ 
+-        fixture = u'@RELATION relation-name'
++        fixture = '@RELATION relation-name'
+         result = decoder._decode_relation(fixture)
+-        expected = u'relation-name'
++        expected = 'relation-name'
+ 
+         self.assertEqual(result, expected)
+ 
+@@ -20,9 +20,9 @@
+         '''Relation names with padding between @RELATION and the value.'''
+         decoder = self.get_decoder()
+ 
+-        fixture = u'@RELATION     relation-name'
++        fixture = '@RELATION     relation-name'
+         result = decoder._decode_relation(fixture)
+-        expected = u'relation-name'
++        expected = 'relation-name'
+ 
+         self.assertEqual(result, expected)
+ 
+@@ -31,16 +31,16 @@
+         decoder = self.get_decoder()
+ 
+         # double quoted
+-        fixture = u'@RELATION "relation-name"'
++        fixture = '@RELATION "relation-name"'
+         result = decoder._decode_relation(fixture)
+-        expected = u'relation-name'
++        expected = 'relation-name'
+ 
+         self.assertEqual(result, expected)
+ 
+         # simple quoted
+-        fixture = u"@RELATION 'relation-name'"
++        fixture = "@RELATION 'relation-name'"
+         result = decoder._decode_relation(fixture)
+-        expected = u'relation-name'
++        expected = 'relation-name'
+ 
+         self.assertEqual(result, expected)
+ 
+@@ -49,16 +49,16 @@
+         decoder = self.get_decoder()
+ 
+         # double quoted
+-        fixture = u'@RELATION "%relation name"'
++        fixture = '@RELATION "%relation name"'
+         result = decoder._decode_relation(fixture)
+-        expected = u'%relation name'
++        expected = '%relation name'
+ 
+         self.assertEqual(result, expected)
+ 
+         # simple quoted
+-        fixture = u"@RELATION 'relation {} name'"
++        fixture = "@RELATION 'relation {} name'"
+         result = decoder._decode_relation(fixture)
+-        expected = u'relation {} name'
++        expected = 'relation {} name'
+ 
+         self.assertEqual(result, expected)
+ 
+@@ -67,16 +67,16 @@
+         decoder = self.get_decoder()
+ 
+         # double quoted
+-        fixture = u'@RELATION "relation name"'
++        fixture = '@RELATION "relation name"'
+         result = decoder._decode_relation(fixture)
+-        expected = u'relation name'
++        expected = 'relation name'
+ 
+         self.assertEqual(result, expected)
+ 
+         # simple quoted
+-        fixture = u"@RELATION 'relation name'"
++        fixture = "@RELATION 'relation name'"
+         result = decoder._decode_relation(fixture)
+-        expected = u'relation name'
++        expected = 'relation name'
+ 
+         self.assertEqual(result, expected)
+ 
+@@ -84,7 +84,7 @@
+         '''Relation names with spaces and without quotes.'''
+         decoder = self.get_decoder()
+ 
+-        fixture = u'@RELATION bad relation name'
++        fixture = '@RELATION bad relation name'
+         self.assertRaises(
+             arff.BadRelationFormat, 
+             decoder._decode_relation,
+@@ -95,14 +95,14 @@
+         '''Relation names with spaces and without quotes.'''
+         decoder = self.get_decoder()
+ 
+-        fixture = u'@RELATION %relationname'
++        fixture = '@RELATION %relationname'
+         self.assertRaises(
+             arff.BadRelationFormat, 
+             decoder._decode_relation,
+             fixture
+         )
+ 
+-        fixture = u'@RELATION relat,ionname'
++        fixture = '@RELATION relat,ionname'
+         self.assertRaises(
+             arff.BadRelationFormat, 
+             decoder._decode_relation,
+--- a/tests/test_encode.py
++++ b/tests/test_encode.py
+@@ -30,30 +30,30 @@
+ '''
+ 
+ OBJ = {
+-    u'description':u'\nDESCRIPTION HERE\n',
+-    u'relation': u'weather',
+-    u'attributes': [
+-        (u'outlook', [u'sunny', u'overcast', u'rainy']),
+-        (u'temperature', 'REAL'),
+-        (u'humidity', 'REAL'),
+-        (u'windy', [u'TRUE', u'FALSE']),
+-        (u'play', [u'yes', u'no'])
++    'description':'\nDESCRIPTION HERE\n',
++    'relation': 'weather',
++    'attributes': [
++        ('outlook', ['sunny', 'overcast', 'rainy']),
++        ('temperature', 'REAL'),
++        ('humidity', 'REAL'),
++        ('windy', ['TRUE', 'FALSE']),
++        ('play', ['yes', 'no'])
+     ],
+-    u'data': [
+-        [u'sunny', 85.0, 85.0, u'FALSE', u'no'],
+-        [u'sunny', 80.0, 90.0, u'TRUE', u'no'],
+-        [u'overcast', 83.0, 86.0, u'FALSE', u'yes'],
+-        [u'rainy', 70.0, 96.0, u'FALSE', u'yes'],
+-        [u'rainy', 68.0, 80.0, u'FALSE', u'yes'],
+-        [u'rainy', 65.0, 70.0, u'TRUE', u'no'],
+-        [u'overcast', 64.0, 65.0, u'TRUE', u'yes'],
+-        [u'sunny', 72.0, 95.0, u'FALSE', u'no'],
+-        [u'sunny', 69.0, 70.0, u'FALSE', u'yes'],
+-        [u'rainy', 75.0, 80.0, u'FALSE', u'yes'],
+-        [u'sunny', 75.0, 70.0, u'TRUE', u'yes'],
+-        [u'overcast', 72.0, 90.0, u'TRUE', u'yes'],
+-        [u'overcast', 81.0, 75.0, u'FALSE', u'yes'],
+-        [u'rainy', 71.0, 91.0, u'TRUE', u'no']
++    'data': [
++        ['sunny', 85.0, 85.0, 'FALSE', 'no'],
++        ['sunny', 80.0, 90.0, 'TRUE', 'no'],
++        ['overcast', 83.0, 86.0, 'FALSE', 'yes'],
++        ['rainy', 70.0, 96.0, 'FALSE', 'yes'],
++        ['rainy', 68.0, 80.0, 'FALSE', 'yes'],
++        ['rainy', 65.0, 70.0, 'TRUE', 'no'],
++        ['overcast', 64.0, 65.0, 'TRUE', 'yes'],
++        ['sunny', 72.0, 95.0, 'FALSE', 'no'],
++        ['sunny', 69.0, 70.0, 'FALSE', 'yes'],
++        ['rainy', 75.0, 80.0, 'FALSE', 'yes'],
++        ['sunny', 75.0, 70.0, 'TRUE', 'yes'],
++        ['overcast', 72.0, 90.0, 'TRUE', 'yes'],
++        ['overcast', 81.0, 75.0, 'FALSE', 'yes'],
++        ['rainy', 71.0, 91.0, 'TRUE', 'no']
+     ]
+ }
+ 
+@@ -166,7 +166,7 @@
+             'attributes': [('name', 'INTEGER'), ('name', 'INTEGER')],
+             'data': [[0], [1]],
+         }
+-        with self.assertRaisesRegexp(arff.BadObject,
++        with self.assertRaisesRegex(arff.BadObject,
+                                      'Trying to use attribute name "name" '
+                                      'for the second time.'):
+             encoder.encode(fixture)
+@@ -213,9 +213,9 @@
+         fixture = {
+             'relation': 'name',
+             'attributes': [('A', 'STRING'), ('B', 'STRING')],
+-            'data': [[u'a', u'b'], [u'b\u3000e', u'a']],
+-        }
+-        expected_data = u"""@RELATION name
++            'data': [['a', 'b'], ['b\u3000e', 'a']],
++        }
++        expected_data = """@RELATION name
+ 
+ @ATTRIBUTE A STRING
+ @ATTRIBUTE B STRING
+--- a/tests/test_encode_attribute.py
++++ b/tests/test_encode_attribute.py
+@@ -9,75 +9,75 @@
+     def test_attribute_name(self):
+         encoder = self.get_encoder()
+ 
+-        fixture = (u'attribute name', 'REAL')
++        fixture = ('attribute name', 'REAL')
+         result = encoder._encode_attribute(*fixture)
+-        expected = u'@ATTRIBUTE "attribute name" REAL'
++        expected = '@ATTRIBUTE "attribute name" REAL'
+ 
+         self.assertEqual(result, expected)   
+ 
+     def test_attribute_name_special(self):
+         encoder = self.get_encoder()
+ 
+-        fixture = (u'%attributename', 'REAL')
++        fixture = ('%attributename', 'REAL')
+         result = encoder._encode_attribute(*fixture)
+-        expected = u'@ATTRIBUTE "%attributename" REAL'
++        expected = '@ATTRIBUTE "%attributename" REAL'
+         self.assertEqual(result, expected)
+ 
+-        fixture = (u'attribute,name', 'REAL')
++        fixture = ('attribute,name', 'REAL')
+         result = encoder._encode_attribute(*fixture)
+-        expected = u'@ATTRIBUTE "attribute,name" REAL'
++        expected = '@ATTRIBUTE "attribute,name" REAL'
+         self.assertEqual(result, expected)
+ 
+     def test_attribute_real(self):
+         encoder = self.get_encoder()
+ 
+-        fixture = (u'attribute-name', 'REAL')
++        fixture = ('attribute-name', 'REAL')
+         result = encoder._encode_attribute(*fixture)
+-        expected = u'@ATTRIBUTE attribute-name REAL'
++        expected = '@ATTRIBUTE attribute-name REAL'
+ 
+         self.assertEqual(result, expected)
+ 
+     def test_attribute_numeric(self):
+         encoder = self.get_encoder()
+ 
+-        fixture = (u'attribute-name', 'NUMERIC')
++        fixture = ('attribute-name', 'NUMERIC')
+         result = encoder._encode_attribute(*fixture)
+-        expected = u'@ATTRIBUTE attribute-name NUMERIC'
++        expected = '@ATTRIBUTE attribute-name NUMERIC'
+ 
+         self.assertEqual(result, expected)
+ 
+     def test_attribute_integer(self):
+         encoder = self.get_encoder()
+ 
+-        fixture = (u'attribute-name', 'INTEGER')
++        fixture = ('attribute-name', 'INTEGER')
+         result = encoder._encode_attribute(*fixture)
+-        expected = u'@ATTRIBUTE attribute-name INTEGER'
++        expected = '@ATTRIBUTE attribute-name INTEGER'
+ 
+         self.assertEqual(result, expected)
+ 
+     def test_attribute_string(self):
+         encoder = self.get_encoder()
+ 
+-        fixture = (u'attribute-name', 'STRING')
++        fixture = ('attribute-name', 'STRING')
+         result = encoder._encode_attribute(*fixture)
+-        expected = u'@ATTRIBUTE attribute-name STRING'
++        expected = '@ATTRIBUTE attribute-name STRING'
+ 
+         self.assertEqual(result, expected)
+ 
+     def test_attribute_nominal(self):
+         encoder = self.get_encoder()
+ 
+-        fixture = (u'attribute-name', ['a', 'b', 'c'])
++        fixture = ('attribute-name', ['a', 'b', 'c'])
+         result = encoder._encode_attribute(*fixture)
+-        expected = u'@ATTRIBUTE attribute-name {a, b, c}'
++        expected = '@ATTRIBUTE attribute-name {a, b, c}'
+ 
+         self.assertEqual(result, expected)
+ 
+     def test_attribute_nominal_spaced(self):
+         encoder = self.get_encoder()
+ 
+-        fixture = (u'attribute-name', ['with space', 'b', 'c'])
++        fixture = ('attribute-name', ['with space', 'b', 'c'])
+         result = encoder._encode_attribute(*fixture)
+-        expected = u'@ATTRIBUTE attribute-name {\'with space\', b, c}'
++        expected = '@ATTRIBUTE attribute-name {\'with space\', b, c}'
+ 
+         self.assertEqual(result, expected)
+--- a/tests/test_encode_comment.py
++++ b/tests/test_encode_comment.py
+@@ -9,9 +9,9 @@
+     def test_simple(self):
+         encoder = self.get_encoder()
+ 
+-        fixture = u'This is a simple comment.'
++        fixture = 'This is a simple comment.'
+         result = encoder._encode_comment(fixture)
+-        expected = u'% This is a simple comment.'
++        expected = '% This is a simple comment.'
+ 
+         self.assertEqual(result, expected)
+ 
+--- a/tests/test_encode_relation.py
++++ b/tests/test_encode_relation.py
+@@ -10,9 +10,9 @@
+         '''Relation name without spaces.'''
+         encoder = self.get_encoder()
+ 
+-        fixture = u'relation-name'
++        fixture = 'relation-name'
+         result = encoder._encode_relation(fixture)
+-        expected = u'@RELATION relation-name'
++        expected = '@RELATION relation-name'
+ 
+         self.assertEqual(result, expected)
+ 
+@@ -20,9 +20,9 @@
+         '''Relation name with spaces.'''
+         encoder = self.get_encoder()
+ 
+-        fixture = u'relation name and'
++        fixture = 'relation name and'
+         result = encoder._encode_relation(fixture)
+-        expected = u'@RELATION "relation name and"'
++        expected = '@RELATION "relation name and"'
+ 
+         self.assertEqual(result, expected)
+ 
+@@ -30,15 +30,15 @@
+         '''Relation name with spaces.'''
+         encoder = self.get_encoder()
+ 
+-        fixture = u'%relationnameand'
++        fixture = '%relationnameand'
+         result = encoder._encode_relation(fixture)
+-        expected = u'@RELATION "%relationnameand"'
++        expected = '@RELATION "%relationnameand"'
+ 
+         self.assertEqual(result, expected)
+ 
+-        fixture = u'relation,nameand'
++        fixture = 'relation,nameand'
+         result = encoder._encode_relation(fixture)
+-        expected = u'@RELATION "relation,nameand"'
++        expected = '@RELATION "relation,nameand"'
+ 
+         self.assertEqual(result, expected)
+ 
+--- a/tests/test_load.py
++++ b/tests/test_load.py
+@@ -32,10 +32,10 @@
+         file_ = StringIO(ARFF)
+         obj = load(file_)
+ 
+-        self.assertEqual(obj['description'], u'XOR Dataset')
+-        self.assertEqual(obj['relation'], u'XOR')
+-        self.assertEqual(obj['attributes'][0][0], u'input1')
+-        self.assertEqual(obj['attributes'][0][1], u'REAL')
++        self.assertEqual(obj['description'], 'XOR Dataset')
++        self.assertEqual(obj['relation'], 'XOR')
++        self.assertEqual(obj['attributes'][0][0], 'input1')
++        self.assertEqual(obj['attributes'][0][1], 'REAL')
+         self.assertEqual(obj['data'][0][0], 0.0)
+         self.assertEqual(obj['data'][0][1], 0.0)
+         self.assertEqual(obj['data'][0][2], 0.0)
+--- a/tests/test_loads.py
++++ b/tests/test_loads.py
+@@ -56,10 +56,10 @@
+         loads = self.get_loads()
+         obj = loads(ARFF)
+ 
+-        self.assertEqual(obj['description'], u'XOR Dataset')
+-        self.assertEqual(obj['relation'], u'XOR')
+-        self.assertEqual(obj['attributes'][0][0], u'input1')
+-        self.assertEqual(obj['attributes'][0][1], u'REAL')
++        self.assertEqual(obj['description'], 'XOR Dataset')
++        self.assertEqual(obj['relation'], 'XOR')
++        self.assertEqual(obj['attributes'][0][0], 'input1')
++        self.assertEqual(obj['attributes'][0][1], 'REAL')
+         self.assertEqual(obj['data'][0][0], 0.0)
+         self.assertEqual(obj['data'][0][1], 0.0)
+         self.assertEqual(obj['data'][0][2], 0.0)
+@@ -68,11 +68,11 @@
+         loads = self.get_loads()
+         obj = loads(ARFF_FORMAT_CORRECT)
+ 
+-        self.assertEqual(obj['attributes'][0][0], u'number_of_files')
+-        self.assertEqual(obj['attributes'][1][0], u'lines of code')
+-        self.assertEqual(obj['attributes'][2][0], u'defect density')
++        self.assertEqual(obj['attributes'][0][0], 'number_of_files')
++        self.assertEqual(obj['attributes'][1][0], 'lines of code')
++        self.assertEqual(obj['attributes'][2][0], 'defect density')
+ 
+-        self.assertEqual(obj['relation'], u'software metric')
++        self.assertEqual(obj['relation'], 'software metric')
+ 
+     def test_format_error_relation(self):
+         fixture = '''\
+@@ -85,7 +85,7 @@
+         @data 10,10,10
+         '''
+         loads = self.get_loads()
+-        fixture = u'@ATTRIBUTE {name NUMERIC'
++        fixture = '@ATTRIBUTE {name NUMERIC'
+         self.assertRaises(arff.BadLayout, loads, fixture)
+ 
+     def test_format_error_attribute(self):
+@@ -100,7 +100,7 @@
+         '''
+ 
+         loads = self.get_loads()
+-        fixture = u'@ATTRIBUTE {name NUMERIC'
++        fixture = '@ATTRIBUTE {name NUMERIC'
+         self.assertRaises(arff.BadLayout, loads, fixture)
+ 
+     def test_sparse_input(self):

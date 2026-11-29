@@ -1,5 +1,5 @@
-import { useDeferredValue, useMemo, useRef, useState } from 'react'
-import { useVirtualizer } from '@tanstack/react-virtual'
+import { lazy, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { useWindowVirtualizer } from '@tanstack/react-virtual'
 import { Link } from 'react-router-dom'
 import { packageUrl, useData } from '../catalog'
 
@@ -11,9 +11,10 @@ const priorities = [
   'partial', 'failed', 'blocked', 'already_works',
 ]
 const number = new Intl.NumberFormat()
-const columns = 4
+const Machine = lazy(() => import('../machine/Machine'))
+type Featured = { name: string; before?: number; after?: number; tier: string }
 
-function groupRows(packages: Package[], query: string): Row[] {
+function groupRows(packages: Package[], query: string, columns: number): Row[] {
   const groups = new Map<string, Package[]>()
   for (const item of packages) {
     const name = item[0].toLowerCase()
@@ -38,41 +39,87 @@ function groupRows(packages: Package[], query: string): Row[] {
 }
 
 export function Graveyard() {
-  const result = useData<Package[]>('search.json')
+  const funnel = useData<{ stages: { label: string; count: number }[]; broughtBack: Record<string, number> }>('index.json')
+  const featured = useData<Featured[]>('featured.json')
   const [search, setSearch] = useState('')
   const query = useDeferredValue(search.trim().toLowerCase())
-  const scroll = useRef<HTMLDivElement>(null)
-  const rows = useMemo(() => groupRows(result?.data ?? [], query), [result?.data, query])
-  const virtual = useVirtualizer({
+  const [loadSearch, setLoadSearch] = useState(false)
+  const [near, setNear] = useState(false)
+  const [columns, setColumns] = useState(4)
+  const [offset, setOffset] = useState(0)
+  const catalog = useRef<HTMLDivElement>(null)
+  const local = useData<Package[]>(near ? 'graveyard.json' : null)
+  const searchable = useData<Package[]>(loadSearch ? 'search.json' : null)
+  const result = query ? searchable : local
+  const rows = useMemo(() => groupRows(result?.data ?? [], query, columns), [result?.data, query, columns])
+  useEffect(() => {
+    const node = catalog.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNear(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '600px' })
+    observer.observe(node)
+    const measure = () => {
+      setOffset(node.getBoundingClientRect().top + window.scrollY)
+      setColumns(innerWidth < 600 ? 1 : innerWidth < 1000 ? 2 : 4)
+    }
+    const resize = new ResizeObserver(measure)
+    resize.observe(node.parentElement!)
+    window.addEventListener('resize', measure)
+    measure()
+    return () => {
+      observer.disconnect()
+      resize.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [])
+  const virtual = useWindowVirtualizer({
     count: rows.length,
-    getScrollElement: () => scroll.current,
-    estimateSize: (index) => 'heading' in rows[index] ? 48 : 92,
+    scrollMargin: offset,
+    estimateSize: (index) => 'heading' in rows[index] ? 64 : 148,
     overscan: 5,
   })
+  const counts = Object.fromEntries(funnel?.data?.stages.map(({ label, count }) => [label, count]) ?? [])
+  Object.assign(counts, funnel?.data?.broughtBack)
   return (
-    <main className="stage graveyard ledger">
-      <div className="moon" aria-hidden="true" />
-      <div className="hill" aria-hidden="true" />
-      <header className="gv-header">
-        <h1 className="gv-title">Necromancer</h1>
-        <p className="gv-sub">The graveyard of Python packages</p>
-      </header>
+    <main className="ledger graveyard" id="content">
+      <section className="home-hero" aria-label="Necromancer project results">
+        <div className="hero-copy">
+          <p className="eyebrow">Python 3.8 → 3.13</p>
+          <h1><em>{counts['Brought back']?.toLocaleString() ?? '—'}</em> Python packages brought back from the dead</h1>
+          <p>Necromancer finds packages that worked in their release era, applies compatibility rules and runs their own tests again on Python 3.13.</p>
+          <Link className="primary-link" to="/score">Follow the full funnel →</Link>
+        </div>
+        <Suspense fallback={<div className="machine-placeholder" />}><Machine counts={counts} /></Suspense>
+      </section>
+      <section className="featured">
+        <h2>Featured revivals</h2>
+        <div className="feature-grid">{featured?.data?.map(({ name, before, after, tier }) => (
+          <Link className="feature-card" key={name} to={packageUrl(name)}>
+            <span>{tier}</span><strong>{name}</strong>
+            <span>{before ?? '—'} → {after ?? '—'} tests passed</span>
+          </Link>
+        ))}</div>
+      </section>
+      <section className="graveyard-catalog" aria-labelledby="graveyard-heading">
+      <h2 id="graveyard-heading">The graveyard</h2>
       <label className="catalog-search">
         Search packages
-        <input type="search" value={search} onChange={(event) => {
-          setSearch(event.target.value)
-          scroll.current?.scrollTo(0, 0)
-        }} placeholder="Package name" />
+        <input type="search" value={search} onFocus={() => setLoadSearch(true)}
+          onChange={(event) => { setLoadSearch(true); setSearch(event.target.value) }} placeholder="Package name" />
       </label>
       {result?.error ? <p role="alert">Could not load the ledger. {result.error}</p> : null}
-      {!result ? <p role="status">Consulting the ledger…</p> : null}
+      {(near || query) && !result ? <p role="status">Loading packages…</p> : null}
       {result?.data && !rows.length ? <p role="status">No matching packages.</p> : null}
-      <div className="catalog-scroll" ref={scroll} tabIndex={0} aria-label="Package results">
+      <div className="catalog-scroll" ref={catalog} role="region" aria-label="Package results">
         <div style={{ height: virtual.getTotalSize(), position: 'relative' }}>
           {virtual.getVirtualItems().map(({ index, start, size }) => {
             const row = rows[index]
             return (
-              <div key={index} className="catalog-row" style={{ height: size, transform: `translateY(${start}px)` }}>
+              <div key={index} className="catalog-row" style={{ height: size, transform: `translateY(${start - offset}px)` }}>
                 {'heading' in row ? (
                   <h2 className="gv-group-head" data-group={row.heading}>
                     {row.heading.replaceAll('_', ' ')} <span className="gv-count mono">{number.format(row.count)}</span>
@@ -81,6 +128,7 @@ export function Graveyard() {
                   <div className="catalog-stones">
                     {row.items.map(([name, version, status]) => (
                       <Link className="alive-card catalog-stone" data-status={status} to={packageUrl(name)} key={name} title={name}>
+                        <span className="grave-mark" aria-hidden="true" />
                         <span className="alive-name">{name}</span>
                         {version && <span className="alive-version mono">v{version}</span>}
                       </Link>
@@ -92,6 +140,7 @@ export function Graveyard() {
           })}
         </div>
       </div>
+      </section>
     </main>
   )
 }

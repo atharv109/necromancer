@@ -1,25 +1,29 @@
 import { Link } from 'react-router-dom'
 import { packageUrl, useData } from '../catalog'
 
+type Rule = { id: string; title: string; url?: string }
+type Result = { name: string; before?: number; after?: number; rules: Rule[] }
+
 export default function Versioneer() {
-  const result = useData<{ url?: string; rule: string; rows: { name: string; status: string; run_id: string }[] }>('versioneer.json')
+  const result = useData<{ url?: string; rule: string; rows: Result[] }>('versioneer.json')
   return (
-    <main className="ledger">
+    <main className="ledger" id="content">
       <h1 className="ledger-title">Versioneer</h1>
-      <p>Package results where the ConfigParser rule fired and the same result row mentions Versioneer.</p>
       {result?.error && <p role="alert">Could not load Versioneer results. {result.error}</p>}
       {!result && <p role="status">Loading Versioneer results…</p>}
-      {result?.data && (
-        <>
-          {result.data.url && <a href={result.data.url}>{result.data.rule}</a>}
-          {result.data.rows.length ? (
-            <ul>{result.data.rows.map(({ name, status, run_id }) => (
-              <li key={run_id}><Link to={packageUrl(name)}>{name}</Link> · {status.replaceAll('_', ' ')}</li>
-            ))}</ul>
-          ) : <p>No result row records both the rule firing and a Versioneer mention.</p>}
-          <p>A revival attributable to a bundled <code>versioneer.py</code> remains unverified.</p>
-        </>
-      )}
+      {result?.data && <>
+        <h2>{result.data.rows.length} packages brought back</h2>
+        <p>Each package had a bundled <code>versioneer.py</code> changed by the <a href={result.data.url}>{result.data.rule}</a> rule.</p>
+        <ul className="versioneer-list">{result.data.rows.map(({ name, before, after, rules }) => (
+          <li key={name}>
+            <Link to={packageUrl(name)}>{name}</Link>
+            <strong>{before ?? '—'} → {after ?? '—'} passed</strong>
+            <div className="file-links">{rules.map((rule) => rule.url
+              ? <a className="chip" href={rule.url} key={rule.id}>{rule.title}</a>
+              : <span className="chip" key={rule.id}>{rule.title}</span>)}</div>
+          </li>
+        ))}</ul>
+      </>}
     </main>
   )
 }

@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react'
-import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useLayoutEffect } from 'react'
+import { BrowserRouter, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { Graveyard } from './pages/Graveyard'
 
 const Scoreboard = lazy(() => import('./pages/Scoreboard'))
@@ -7,23 +7,35 @@ const PackagePage = lazy(() => import('./pages/PackagePage'))
 const Kiro = lazy(() => import('./pages/Kiro'))
 const Versioneer = lazy(() => import('./pages/Versioneer'))
 
+function RestoreScroll() {
+  const { pathname, hash } = useLocation()
+  const navigation = useNavigationType()
+  useLayoutEffect(() => {
+    if (!hash && navigation !== 'POP') window.scrollTo(0, 0)
+  }, [pathname, hash, navigation])
+  return null
+}
+
 export default function App() {
   return (
     <BrowserRouter>
+      <RestoreScroll />
+      <a className="skip-link" href="#content">Skip to content</a>
       <nav className="site-nav" aria-label="Dashboard">
-        <NavLink to="/" end>Graveyard</NavLink>
+        <NavLink className="brand" to="/" end>Necromancer</NavLink>
+        <a href="/#graveyard-heading">Graveyard</a>
         <NavLink to="/score">Scoreboard</NavLink>
         <NavLink to="/versioneer">Versioneer</NavLink>
         <NavLink to="/kiro">Kiro</NavLink>
       </nav>
-      <Suspense fallback={<main className="ledger">Loading page…</main>}>
+      <Suspense fallback={<main className="ledger" id="content">Loading page…</main>}>
         <Routes>
           <Route path="/" element={<Graveyard />} />
           <Route path="/score" element={<Scoreboard />} />
           <Route path="/pkg/:name" element={<PackagePage />} />
           <Route path="/versioneer" element={<Versioneer />} />
           <Route path="/kiro" element={<Kiro />} />
-          <Route path="*" element={<main className="ledger"><h1>Page not found</h1></main>} />
+          <Route path="*" element={<main className="ledger" id="content"><h1>Page not found</h1></main>} />
         </Routes>
       </Suspense>
     </BrowserRouter>

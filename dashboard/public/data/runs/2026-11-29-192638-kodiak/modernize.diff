@@ -1,0 +1,52 @@
+--- a/tests/test_args_dict_builder.py
++++ b/tests/test_args_dict_builder.py
+@@ -60,18 +60,18 @@
+ 
+ class TestArgsDictBuilder(object):
+     def test_basic(self):
+-        for col, features_dict in basic_fixture.items():
++        for col, features_dict in list(basic_fixture.items()):
+             assert adb.build(col) == features_dict
+ 
+         with pytest.raises(ValueError):
+             adb.build("foo_{a,")
+ 
+     def test_range(self):
+-        for col, features_dict in range_fixture.items():
++        for col, features_dict in list(range_fixture.items()):
+             assert adb.build(col) == features_dict
+ 
+     def test_default_colbuider(self):
+-        for col, features_dict in default_colbuilder_fixture.items():
++        for col, features_dict in list(default_colbuilder_fixture.items()):
+             assert adb.build(col) == features_dict
+ 
+         with pytest.raises(ValueError):
+--- a/tests/test_args_parser.py
++++ b/tests/test_args_parser.py
+@@ -73,15 +73,15 @@
+ 
+ class TestArgsParser(object):
+     def test_basic(self):
+-        for template, value in basic_fixture.items():
++        for template, value in list(basic_fixture.items()):
+             assert parser.parse(template) == value
+ 
+     def test_key_value(self):
+-        for template, value in key_value_fixture.items():
++        for template, value in list(key_value_fixture.items()):
+             assert parser.parse(template) == value
+ 
+     def test_range(self):
+-        for template, value in range_fixture.items():
++        for template, value in list(range_fixture.items()):
+             assert parser.parse(template) == value
+ 
+         with pytest.raises(ValueError):
+@@ -90,5 +90,5 @@
+             parser.parse("foo_{1:2:3:4}")
+ 
+     def test_mixed(self):
+-        for template, value in mixed_fixture.items():
++        for template, value in list(mixed_fixture.items()):
+             assert parser.parse(template) == value
