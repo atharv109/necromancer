@@ -1,0 +1,35 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+_______________________________ test_upload_fit ________________________________
+tests/test_upload.py:64: in test_upload_fit
+    assert result.exit_code == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = <Result KeyError('detailedImportResult')>.exit_code
+----------------------------- Captured stdout call -----------------------------
+login ticket=ST-2201783-3lKRyPIs1faXApheXhee-cas
+gols.cli INFO Debug level set on
+gols.cli INFO Uplading stuff
+gols.cli INFO Login into Garmin connect
+urllib3.connectionpool DEBUG Starting new HTTPS connection (1): sso.garmin.com:443
+urllib3.connectionpool DEBUG https://sso.garmin.com:443 "GET /sso/signin?service=https%3A%2F%2Fconnect.garmin.com%2Fmodern%2F&webhost=https%3A%2F%2Fconnect.garmin.com&source=https%3A%2F%2Fconnect.garmin.com%2Fsignin%2F&redirectAfterAccountLoginUrl=https%3A%2F%2Fconnect.garmin.com%2Fmodern%2F&redirectAfterAccountCreationUrl=https%3A%2F%2Fconnect.garmin.com%2Fmodern%2F&gauthHost=https%3A%2F%2Fsso.garmin.com%2Fsso&locale=en_US&id=gauth-widget&cssUrl=https%3A%2F%2Fstatic.garmincdn.com%2Fcom.garmin.connect%2Fui%2Fcss%2Fgauth-custom-v1.2-min.css&clientId=GarminConnect&rememberMeShown=true&rememberMeChecked=false&createAccountShown=true&openCreateAccount=false&displayNameShown=false&consumeServiceTicket=false&initialFocus=true&embedWidget=false&generateExtraServiceTicket=true&generateTwoExtraServiceTickets=false&generateNoServiceTicket=false&globalOptInShown=true&globalOptInChecked=false&mobile=false&connectLegalTerms=true&locationPromptShown=true&showPassword=true HTTP/1.1" 200 None
+urllib3.connectionpool DEBUG https://sso.garmin.com:443 "POST /sso/signin?service=https%3A%2F%2Fconnect.garmin.com%2Fmodern%2F&webhost=https%3A%2F%2Fconnect.garmin.com&source=https%3A%2F%2Fconnect.garmin.com%2Fsignin%2F&redirectAfterAccountLoginUrl=https%3A%2F%2Fconnect.garmin.com%2Fmodern%2F&redirectAfterAccountCreationUrl=https%3A%2F%2Fconnect.garmin.com%2Fmodern%2F&gauthHost=https%3A%2F%2Fsso.garmin.com%2Fsso&locale=en_US&id=gauth-widget&cssUrl=https%3A%2F%2Fstatic.garmincdn.com%2Fcom.garmin.connect%2Fui%2Fcss%2Fgauth-custom-v1.2-min.css&clientId=GarminConnect&rememberMeShown=true&rememberMeChecked=false&createAccountShown=true&openCreateAccount=false&displayNameShown=false&consumeServiceTicket=false&initialFocus=true&embedWidget=false&generateExtraServiceTicket=true&generateTwoExtraServiceTickets=false&generateNoServiceTicket=false&globalOptInShown=true&globalOptInChecked=false&mobile=false&connectLegalTerms=true&locationPromptShown=true&showPassword=true HTTP/1.1" 200 None
+urllib3.connectionpool DEBUG Starting new HTTPS connection (1): connect.garmin.com:443
+urllib3.connectionpool DEBUG https://connect.garmin.com:443 "GET /modern/activities?ticket=ST-2201783-3lKRyPIs1faXApheXhee-cas HTTP/1.1" 302 None
+urllib3.connectionpool DEBUG https://connect.garmin.com:443 "GET /app/activities?ticket=ST-2201783-3lKRyPIs1faXApheXhee-cas HTTP/1.1" 302 None
+urllib3.connectionpool DEBUG https://connect.garmin.com:443 "GET /signin/?service=https%3A%2F%2Fconnect.garmin.com%2Fapp%2Factivities HTTP/1.1" 200 None
+gols.cli INFO Let's upload stuff now
+gols.cli INFO uploading:  2015-10-01-13-08-16-Run.fit
+urllib3.connectionpool DEBUG https://connect.garmin.com:443 "POST /modern/proxy/upload-service/upload/.fit HTTP/1.1" 302 None
+urllib3.connectionpool DEBUG https://connect.garmin.com:443 "GET /app/proxy/upload-service/upload/.fit HTTP/1.1" 302 None
+urllib3.connectionpool DEBUG https://sso.garmin.com:443 "GET /portal/sso/sign-in?clientId=GarminConnect&service=https%3A%2F%2Fconnect.garmin.com%2Fapp%2Fproxy%2Fupload-service%2Fupload%2F.fit HTTP/1.1" 302 0
+urllib3.connectionpool DEBUG https://sso.garmin.com:443 "GET /portal/sso/en_US/sign-in?clientId=GarminConnect&service=https%3A%2F%2Fconnect.garmin.com%2Fapp%2Fproxy%2Fupload-service%2Fupload%2F.fit HTTP/1.1" 302 0
+urllib3.connectionpool DEBUG https://connect.garmin.com:443 "GET /app/proxy/upload-service/upload/.fit?ticket=ST-21736141-eUPKlQzyPhcYX1XGxt44-sso HTTP/1.1" 302 None
+urllib3.connectionpool DEBUG https://connect.garmin.com:443 "GET /app/proxy/upload-service/upload/.fit HTTP/1.1" 302 None
+urllib3.connectionpool DEBUG Starting new HTTPS connection (1): cmc.garmin.com:443
+urllib3.connectionpool DEBUG https://cmc.garmin.com:443 "GET /cmc/dob?applicationId=GarminConnect HTTP/1.1" 401 81
+gols.cli INFO issue with <Response [401]>, you can turn on debug for more info
+=========================== short test summary info ============================
+FAILED tests/test_upload.py::test_upload_fit - AssertionError: assert 1 == 0
+1 failed, 4 passed in 7.47s
+===RUNNER===pytest
+===DONE===

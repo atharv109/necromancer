@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/test_basic.py::test_loader
+  /work/src/repo/pysagereader/sage_ii_reader.py:596: FutureWarning: In a future version of xarray the default value for join will change from join='outer' to join='exact'. This change will result in the following ValueError: cannot be aligned with join='exact' because index/labels/sizes are not equal along these coordinates (dimensions): 'Alt_Grid' ('Alt_Grid',) The recommendation is to set join explicitly for this case.
+    xr_data = xr.merge(xr_data)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.69s
+===RUNNER===pytest
+===DONE===

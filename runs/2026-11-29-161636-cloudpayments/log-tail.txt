@@ -1,0 +1,13 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/cloudpayments-1.6.3/cloudpayments/tests.py:49: SyntaxWarning: invalid escape sequence '\/'
+  "CreatedDate": "\/Date(1401718880000)\/",
+/work/src/cloudpayments-1.6.3/cloudpayments/tests.py:159: SyntaxWarning: invalid escape sequence '\/'
+  "StartDate":"\/Date(1407343589537)\/",
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.022s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

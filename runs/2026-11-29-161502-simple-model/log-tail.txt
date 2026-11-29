@@ -1,0 +1,38 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ [doctest] README.v2.rst ____________________________
+233 
+234     >>> @Model(mutable=False)
+235     ... @Attribute('point', type=int)
+236     ... class Data(object):
+237     ...     pass
+238 
+239     >>> d = Data(point = 1)
+240     >>> d.point
+241     1
+242     >>> d.point = 2
+Differences (unified diff with -expected +actual):
+    @@ -1,3 +1,10 @@
+     Traceback (most recent call last):
+    -    ...
+    -AttributeError: can't set attribute
+    +  File "/usr/local/lib/python3.13/doctest.py", line 1399, in __run
+    +    exec(compile(example.source, filename, "single",
+    +    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    +                 compileflags, True), test.globs)
+    +                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    +  File "<doctest README.v2.rst[45]>", line 1, in <module>
+    +    d.point = 2
+    +    ^^^^^^^
+    +AttributeError: property 'fget' of 'Data' object has no setter
+/work/src/simple_model-1.3.0.post5/README.v2.rst:242: DocTestFailure
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: doctest_glob
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED README.v2.rst::README.v2.rst
+1 failed, 1 passed, 1 warning in 0.06s
+===RUNNER===pytest
+===DONE===

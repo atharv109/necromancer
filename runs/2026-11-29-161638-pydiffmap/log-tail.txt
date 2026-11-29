@@ -1,0 +1,15 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_kernel.py _____________________
+Duplicate parametrization IDs detected, but strict_parametrization_ids is set.
+Test name:      tests/test_kernel.py::TestKernel::test_matrix_output
+Parameters:     bandwidth_fxn
+Parameter sets: [None], [<function <lambda> at 0x79fbcc727c40>], [<function <lambda> at 0x79fbcc727d80>]
+IDs:            None, <lambda>, <lambda>
+Duplicates:     <lambda>
+You can fix this problem using `@pytest.mark.parametrize(..., ids=...)` or `pytest.param(..., id=...)`.
+=========================== short test summary info ============================
+ERROR tests/test_kernel.py::TestKernel
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.24s
+===RUNNER===pytest
+===DONE===

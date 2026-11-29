@@ -1,0 +1,18 @@
+.......F.......F..                                                       [100%]
+=================================== FAILURES ===================================
+________________________ test_email_attachments_docs_1 _________________________
+    def test_email_attachments_docs_1():
+>       from democritus_networking import get
+E       ModuleNotFoundError: No module named 'democritus_networking'
+tests/test_emails.py:112: ModuleNotFoundError
+_________________________ test_email_structure_docs_2 __________________________
+    def test_email_structure_docs_2():
+>       from democritus_networking import get
+E       ModuleNotFoundError: No module named 'democritus_networking'
+tests/test_emails.py:219: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_emails.py::test_email_attachments_docs_1 - ModuleNotFoundEr...
+FAILED tests/test_emails.py::test_email_structure_docs_2 - ModuleNotFoundErro...
+2 failed, 16 passed in 0.08s
+===RUNNER===pytest
+===DONE===

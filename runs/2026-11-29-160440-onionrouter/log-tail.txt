@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/onionrouter-0.6.2/conftest.py'.
+conftest.py:8: in <module>
+    from onionrouter import rerouter, config_handlers
+onionrouter/rerouter.py:6: in <module>
+    from pkg_resources import resource_filename
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

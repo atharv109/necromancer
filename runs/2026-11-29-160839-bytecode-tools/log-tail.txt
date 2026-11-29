@@ -1,0 +1,52 @@
+F.........FF........................                                     [100%]
+=================================== FAILURES ===================================
+__________________________ TestPycDecoder.test_unpack __________________________
+self = <tests.test_dis.TestPycDecoder testMethod=test_unpack>
+    def test_unpack(self):
+>       _, _, _, code_object = pycdecode(self.pyc37)
+                               ^^^^^^^^^^^^^^^^^^^^^
+tests/test_dis.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+file_or_bytes = '/work/src/bytecode_tools-0.0.2/tests/pyc_files/test.cpython-37.pyc'
+    def pycdecode(file_or_bytes):
+        """Decoding the pyc files, this will accept a pyc file or a bytes array and
+        even the io.BytesIo buffer.
+        Arguments:
+            file_or_bytes: A path path as a string or bytes array/ BytesIo object.
+        Returns: A tuple having below objects...
+            magic: magic number found in the pyc.
+            ts:  Timestamp found in the pyc.
+            size: size of the source found in the pyc.
+            Code object retrieved from the buffer/given pyc file.
+        """
+        if isinstance(file_or_bytes, str) and os.path.exists(file_or_bytes):
+            # PYC file mime type should be of `application/x-python-code`
+            assert mimetypes.guess_type(file_or_bytes)[0] == PYC_MIME_TYPE
+            fp = open(file_or_bytes, 'rb')
+        elif isinstance(file_or_bytes, bytes):
+            fp = io.BytesIO(file_or_bytes)
+        elif isinstance(file_or_bytes, io.BytesIO):
+            fp = file_or_bytes
+        else:
+>           raise ValueError('No resource found with %s' % file_or_bytes)
+E           ValueError: No resource found with /work/src/bytecode_tools-0.0.2/tests/pyc_files/test.cpython-37.pyc
+bytecode_tools/pycdecode.py:121: ValueError
+______________________ TestPycDecoder.test_decode_pyc_36 _______________________
+self = <tests.test_pyc_decoder.TestPycDecoder testMethod=test_decode_pyc_36>
+    def test_decode_pyc_36(self):
+>       self.assertTrue(os.path.exists(self.pyc36))
+E       AssertionError: False is not true
+tests/test_pyc_decoder.py:19: AssertionError
+______________________ TestPycDecoder.test_decode_pyc_37 _______________________
+self = <tests.test_pyc_decoder.TestPycDecoder testMethod=test_decode_pyc_37>
+    def test_decode_pyc_37(self):
+>       self.assertTrue(os.path.exists(self.pyc37))
+E       AssertionError: False is not true
+tests/test_pyc_decoder.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_dis.py::TestPycDecoder::test_unpack - ValueError: No resour...
+FAILED tests/test_pyc_decoder.py::TestPycDecoder::test_decode_pyc_36 - Assert...
+FAILED tests/test_pyc_decoder.py::TestPycDecoder::test_decode_pyc_37 - Assert...
+3 failed, 33 passed in 0.08s
+===RUNNER===pytest
+===DONE===

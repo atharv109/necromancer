@@ -1,0 +1,10 @@
+........................................................................ [ 84%]
+.............                                                            [100%]
+=============================== warnings summary ===============================
+test/test_Calculator.py::TestCalculator::test_sqrt
+  /tmp/.local/lib/python3.13/site-packages/undefined/Utils.py:73: RuntimeWarning: invalid value encountered in power
+    temp = np.power(val, degree)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+85 passed, 1 warning in 0.87s
+===RUNNER===pytest
+===DONE===

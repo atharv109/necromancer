@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/devconfig-0.4.8/tests/conftest.py'.
+tests/conftest.py:43: in <module>
+    import devconfig
+devconfig/__init__.py:7: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

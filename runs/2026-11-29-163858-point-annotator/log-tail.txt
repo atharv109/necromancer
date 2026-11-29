@@ -1,0 +1,60 @@
+            Available annotations (e.g. cell types), this data frame has
+            two columns: attributes column name is set by *attributes_col*
+            variable (default: Attributes) and annotations is set by
+            *annotations_col* variable (default: Annotations).
+        data : pd.DataFrame
+            Tabular input (raw) data - we need that to compute
+            scores.
+        num_all_attributes : int
+            The number of all attributes for a case (also those that do not
+            appear in the data). In the case of genes, it is the number of all
+            genes that an organism has. It is recommended to set your value,
+            in cases when the value is not set the number of attributes in
+            z_values table will be used.
+        attributes_col : str
+            The name of an attributes column in available_annotations
+            (default: Attributes").
+        annotations_col : str
+            The name of an annotations column in available_annotations
+            (default: Annotations").
+        z_threshold : float
+            The threshold for selecting the attribute. For each item, the
+            attributes with z-value above this value are selected.
+        p_value_fun : str, optional (defaults: TEST_BINOMIAL)
+            A function that calculates the p-value. It can be either
+            PFUN_BINOMIAL that uses binom.sf or
+            PFUN_HYPERGEOMETRIC that uses hypergeom.sf.
+        scoring : str, optional (default=SCORING_EXP_RATIO)
+            Type of scoring
+        Returns
+        -------
+        pd.DataFrame
+            Annotation probabilities
+        pd.DataFrame
+            Annotation FDRS.
+        """
+        if not isinstance(z_values, pd.DataFrame):
+            raise TypeError("z_values argument must be pandas DataFrame")
+        if not isinstance(available_annotations, pd.DataFrame):
+            raise TypeError("available_annotations argument must be pandas "
+                            "DataFrame")
+        if not isinstance(data, pd.DataFrame):
+            raise TypeError("data argument must be pandas DataFrame")
+        if not available_annotations[attributes_col].dtype == object:
+>           raise TypeError("The type of attributes_col column must be "
+                            "string/object")
+E           TypeError: The type of attributes_col column must be string/object
+/tmp/.local/lib/python3.13/site-packages/pointannotator/annotate_samples.py:310: TypeError
+=========================== short test summary info ============================
+FAILED pointannotator/tests/test_annotate_samples.py::TestAnnotateSamples::test_artificial_data
+FAILED pointannotator/tests/test_annotate_samples.py::TestAnnotateSamples::test_assign_annotations
+FAILED pointannotator/tests/test_annotate_samples.py::TestAnnotateSamples::test_keep_dataframe_index
+FAILED pointannotator/tests/test_annotate_samples.py::TestAnnotateSamples::test_no_num_all_attributes
+FAILED pointannotator/tests/test_annotate_samples.py::TestAnnotateSamples::test_remove_empty_column
+FAILED pointannotator/tests/test_annotate_samples.py::TestAnnotateSamples::test_scoring
+FAILED pointannotator/tests/test_annotate_samples.py::TestAnnotateSamples::test_sf
+FAILED pointannotator/tests/test_annotate_samples.py::TestAnnotateSamples::test_two_example
+8 failed, 3 passed in 1.35s
+===PYTEST_FLAGS===--import-mode=importlib
+===RUNNER===pytest
+===DONE===

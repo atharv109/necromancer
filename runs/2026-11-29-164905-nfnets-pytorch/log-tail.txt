@@ -1,0 +1,28 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/nfnets-pytorch-0.1.3/nfnets/base.py:138: SyntaxWarning: invalid escape sequence '\s'
+  \sum_{k = 0}^{C_{\text{in}} - 1} \text{weight}(C_{\text{out}_j}, k) \star \text{input}(N_i, k)
+/work/src/nfnets-pytorch-0.1.3/nfnets/base.py:317: SyntaxWarning: invalid escape sequence '\l'
+  :math:`\left\lfloor\frac{out\_channels}{in\_channels}\right\rfloor`).
+E
+======================================================================
+ERROR: nfnets (unittest.loader._FailedTest.nfnets)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: nfnets
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/nfnets-pytorch-0.1.3/nfnets/__init__.py", line 3, in <module>
+    from .agc import AGC
+  File "/work/src/nfnets-pytorch-0.1.3/nfnets/agc.py", line 5, in <module>
+    from collections import Iterable
+ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

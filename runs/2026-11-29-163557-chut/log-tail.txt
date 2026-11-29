@@ -1,0 +1,60 @@
+..............
+=================================== FAILURES ===================================
+____________________________ [doctest] chutify.rst _____________________________
+025     ...
+026     ...     -h, --help    Print this help
+027     ...     """
+028     ...     print('Hello world')
+029     ... ''') > 'myscript.py'
+030     ''
+031 
+032 Then run chutify on it::
+033 
+034     >>> print(ch.chutify('myscript.py', combine_stderr=True))
+UNEXPECTED EXCEPTION: OSError('chutify myscript.py')
+Traceback (most recent call last):
+  File "/work/src/chut-0.18/chut/__init__.py", line 383, in bg
+    p = Popen(args, **kwargs)
+  File "/usr/local/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1992, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'chutify'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/doctest.py", line 1399, in __run
+    exec(compile(example.source, filename, "single",
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 compileflags, True), test.globs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<doctest chutify.rst[6]>", line 1, in <module>
+  File "/work/src/chut-0.18/chut/__init__.py", line 503, in __str__
+    output = self.__call__()
+  File "/work/src/chut-0.18/chut/__init__.py", line 488, in __call__
+    stdout = self.stdout
+             ^^^^^^^^^^^
+  File "/work/src/chut-0.18/chut/__init__.py", line 403, in stdout
+    p = self.bg()
+  File "/work/src/chut-0.18/chut/__init__.py", line 385, in bg
+    self._raise()
+    ~~~~~~~~~~~^^
+  File "/work/src/chut-0.18/chut/__init__.py", line 591, in _raise
+    raise OSError(self.commands_line)
+OSError: chutify myscript.py
+/work/src/chut-0.18/docs/chutify.rst:34: UnexpectedException
+------------------------------ Captured log call -------------------------------
+DEBUG    chut:__init__.py:378 Popen(['rm', '-Rf', 'dist/scripts'], **{'stdin': <_io.TextIOWrapper name='<stdin>' mode='r' encoding='utf-8'>, 'stderr': -1, 'stdout': -1})
+DEBUG    chut:__init__.py:378 Popen(['chutify', 'myscript.py'], **{'stdin': <_io.TextIOWrapper name='<stdin>' mode='r' encoding='utf-8'>, 'stderr': -2, 'stdout': -1})
+=========================== short test summary info ============================
+FAILED docs/chutify.rst::chutify.rst
+1 failed, 32 passed in 1.83s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+________________________________ test_get_venv _________________________________
+    def test_get_venv():
+        """Test detection of virtual environment."""
+        try:
+            path_found = sysutils.get_venv()
+        except sysutils.NoVirtualEnvironmentException as e:
+            print(e)
+            if e.path is not None:
+                print("Directory listing:")
+                print("-" * 40)
+                for item in e.path.glob("*"):
+                    print(item)
+                print("-" * 40)
+>           raise e
+tests/test_sysutils.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_sysutils.py:43: in test_get_venv
+    path_found = sysutils.get_venv()
+                 ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def get_venv() -> Path:
+        """Determine path to active virtual environment.
+        :return: path to virtual environment.
+        :rtype: pathlib.Path
+        :raises ExecutableNotFoundException: if python not found in path.
+        :raises NoVirtualEnvironmentException: if no virtual environment was found.
+        """
+        try:
+            path = which("python").parent.parent
+        except ExecutableNotFoundException as e:
+            tb = sys.exc_info()[2]
+            raise NoVirtualEnvironmentException(caused_by=e).with_traceback(tb)
+        venv_markers = [path / "pyvenv.cfg", path / "conda-meta"]
+        if (
+            not any([marker.exists() for marker in venv_markers])
+            and "virtualenv" not in path.parts  # e.g. for travis
+        ):
+>           raise NoVirtualEnvironmentException(path=path, markers=venv_markers)
+E           xutilities.sysutils.NoVirtualEnvironmentException: path=/usr/local, markers= /usr/local/pyvenv.cfg, /usr/local/conda-meta
+xutilities/sysutils.py:79: NoVirtualEnvironmentException
+----------------------------- Captured stdout call -----------------------------
+path=/usr/local, markers= /usr/local/pyvenv.cfg, /usr/local/conda-meta
+Directory listing:
+----------------------------------------
+/usr/local/games
+/usr/local/libexec
+/usr/local/share
+/usr/local/bin
+/usr/local/sbin
+/usr/local/include
+/usr/local/etc
+/usr/local/lib
+/usr/local/src
+/usr/local/man
+----------------------------------------
+=========================== short test summary info ============================
+FAILED tests/test_sysutils.py::test_get_venv - xutilities.sysutils.NoVirtualE...
+1 failed, 5 passed in 0.03s
+===RUNNER===pytest
+===DONE===

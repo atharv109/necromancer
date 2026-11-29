@@ -1,0 +1,25 @@
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/test_sqlalchemy_bookmarker.py _____________
+tests/test_sqlalchemy_bookmarker.py:12: in <module>
+    db.create_all()
+/tmp/.local/lib/python3.13/site-packages/flask_sqlalchemy/extension.py:900: in create_all
+    self._call_for_binds(bind_key, "create_all")
+/tmp/.local/lib/python3.13/site-packages/flask_sqlalchemy/extension.py:871: in _call_for_binds
+    engine = self.engines[key]
+             ^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/flask_sqlalchemy/extension.py:687: in engines
+    app = current_app._get_current_object()  # type: ignore[attr-defined]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/werkzeug/local.py:519: in _get_current_object
+    raise RuntimeError(unbound_message) from None
+E   RuntimeError: Working outside of application context.
+E   
+E   This typically means that you attempted to use functionality that needed
+E   the current application. To solve this, set up an application context
+E   with app.app_context(). See the documentation for more information.
+=========================== short test summary info ============================
+ERROR tests/test_sqlalchemy_bookmarker.py - RuntimeError: Working outside of ...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.41s
+===RUNNER===pytest
+===DONE===

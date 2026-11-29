@@ -1,0 +1,60 @@
+tests/test_pysift.py:600
+  /work/src/libemd-0.1.0/tests/test_pysift.py:600: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+tests/test_pysift.py:601
+  /work/src/libemd-0.1.0/tests/test_pysift.py:601: PytestUnknownMarkWarning: Unknown pytest.mark.std_criterion - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.std_criterion
+tests/test_pysift.py:649
+  /work/src/libemd-0.1.0/tests/test_pysift.py:649: PytestUnknownMarkWarning: Unknown pytest.mark.snumber_criterion - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.snumber_criterion
+tests/test_pysift.py:667
+  /work/src/libemd-0.1.0/tests/test_pysift.py:667: PytestUnknownMarkWarning: Unknown pytest.mark.snumber_criterion - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.snumber_criterion
+tests/test_pysift.py:678
+  /work/src/libemd-0.1.0/tests/test_pysift.py:678: PytestUnknownMarkWarning: Unknown pytest.mark.snumber_criterion - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.snumber_criterion
+tests/test_pysift.py:698
+  /work/src/libemd-0.1.0/tests/test_pysift.py:698: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+tests/test_pysift.py:699
+  /work/src/libemd-0.1.0/tests/test_pysift.py:699: PytestUnknownMarkWarning: Unknown pytest.mark.snumber_criterion - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.snumber_criterion
+tests/test_pysift.py:714
+  /work/src/libemd-0.1.0/tests/test_pysift.py:714: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+tests/test_pysift.py:715
+  /work/src/libemd-0.1.0/tests/test_pysift.py:715: PytestUnknownMarkWarning: Unknown pytest.mark.snumber_criterion - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.snumber_criterion
+tests/test_pysift.py:771
+  /work/src/libemd-0.1.0/tests/test_pysift.py:771: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+tests/test_pysift.py:772
+  /work/src/libemd-0.1.0/tests/test_pysift.py:772: PytestUnknownMarkWarning: Unknown pytest.mark.threshold_criterion - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.threshold_criterion
+tests/test_pysift.py:792
+  /work/src/libemd-0.1.0/tests/test_pysift.py:792: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+tests/test_pysift.py:793
+  /work/src/libemd-0.1.0/tests/test_pysift.py:793: PytestUnknownMarkWarning: Unknown pytest.mark.threshold_criterion - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.threshold_criterion
+tests/test_pysift.py:808
+  /work/src/libemd-0.1.0/tests/test_pysift.py:808: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+tests/test_pysift.py:809
+  /work/src/libemd-0.1.0/tests/test_pysift.py:809: PytestUnknownMarkWarning: Unknown pytest.mark.threshold_criterion - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.threshold_criterion
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_pyemd.py::test_emd_monotonic_function_returns_self[Constant function]
+ERROR tests/test_pyemd.py::test_emd_monotonic_function_returns_self[df() > 0 (linear)]
+ERROR tests/test_pyemd.py::test_emd_monotonic_function_returns_self[df() < 0 (linear)]
+ERROR tests/test_pyemd.py::test_emd_monotonic_function_returns_self[df() > 0 (nonlinear)]
+ERROR tests/test_pyemd.py::test_emd_monotonic_function_returns_self[df() < 0 (nonlinear)]
+ERROR tests/test_pyemd.py::test_emd_up_to_max_imfs
+ERROR tests/test_pysift.py::test_pysiftSiftMaster_fit_splines[Array length 0]
+ERROR tests/test_pysift.py::test_pysiftSiftMaster_fit_splines[Array length 1]
+ERROR tests/test_pysift.py::test_pysiftSiftMaster_fit_splines[Array length 2]
+ERROR tests/test_pysift.py::test_pysiftSiftMaster_fit_splines[Array length 3]
+83 passed, 51 warnings, 10 errors in 1.60s
+===RUNNER===pytest
+===DONE===

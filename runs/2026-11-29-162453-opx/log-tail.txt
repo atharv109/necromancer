@@ -1,0 +1,25 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_debian.py _____________________
+ImportError while importing test module '/work/src/opx-1.0.1/tests/test_debian.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_debian.py:1: in <module>
+    from deb_pkg_tools.control import deb822_from_string, parse_control_fields
+/tmp/.local/lib/python3.13/site-packages/deb_pkg_tools/control.py:39: in <module>
+    from deb_pkg_tools.deps import parse_depends, RelationshipSet
+/tmp/.local/lib/python3.13/site-packages/deb_pkg_tools/deps.py:57: in <module>
+    from deb_pkg_tools.version import compare_versions
+/tmp/.local/lib/python3.13/site-packages/deb_pkg_tools/version/__init__.py:35: in <module>
+    from executor import execute
+/tmp/.local/lib/python3.13/site-packages/executor/__init__.py:47: in <module>
+    import pipes
+E   ModuleNotFoundError: No module named 'pipes'
+=========================== short test summary info ============================
+ERROR tests/test_debian.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.22s
+===RUNNER===pytest
+===DONE===

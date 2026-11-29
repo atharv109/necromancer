@@ -1,0 +1,60 @@
+E       AttributeError: 'TestGitHubContrib' object has no attribute 'contribs'
+ghcontribs/tests/test_contrib.py:70: AttributeError
+_________________________ test_get_user_contributions __________________________
+    def test_get_user_contributions():
+        # this mocks out the actualQUERY_EXAMPLE use contribution and gives us
+        # something reasonable for the results
+        mock_req = Mock(json=Mock(return_value=EXPECTED))
+        mock_query = Mock(return_value=mock_req)
+        fake_query = ("username=$USER\n" "start=$START\n" "end=$END\n")
+        template = string.Template(fake_query)
+        auth = ("auth_user", "auth_token")
+        with patch('ghcontribs.query.query', mock_query):
+            contribs = get_user_contribs(
+                user="some_user",
+                start=datetime(2021, 1, 1, tzinfo=timezone.utc),
+                end=datetime(2021, 1, 2, tzinfo=timezone.utc),
+                auth=auth,
+                query_template=template
+            )
+        assert contribs == {'hasActivityInThePast': True,
+                            'hasAnyContributions': True}
+        expected_query = ('username=some_user\n'
+                          'start="2021-01-01T00:00:00Z"\n'
+                          'end="2021-01-02T00:00:00Z"\n')
+>       assert mock_query.called_once_with([
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            expected_query, auth, GH_API_ENDPOINT
+        ])
+ghcontribs/tests/test_query.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <Mock id='124559741147456'>, name = 'called_once_with'
+    def __getattr__(self, name):
+        if name in {'_mock_methods', '_mock_unsafe'}:
+            raise AttributeError(name)
+        elif self._mock_methods is not None:
+            if name not in self._mock_methods or name in _all_magics:
+                raise AttributeError("Mock object has no attribute %r" % name)
+        elif _is_magic(name):
+            raise AttributeError(name)
+        if not self._mock_unsafe and (not self._mock_methods or name not in self._mock_methods):
+            if name.startswith(('assert', 'assret', 'asert', 'aseert', 'assrt')) or name in _ATTRIB_DENY_LIST:
+>               raise AttributeError(
+                    f"{name!r} is not a valid assertion. Use a spec "
+                    f"for the mock if {name!r} is meant to be an attribute.")
+E               AttributeError: 'called_once_with' is not a valid assertion. Use a spec for the mock if 'called_once_with' is meant to be an attribute.. Did you mean: 'assert_called_once_with'?
+/usr/local/lib/python3.13/unittest/mock.py:695: AttributeError
+=========================== short test summary info ============================
+FAILED ghcontribs/tests/test_contrib.py::TestGitHubContrib::test_url[pull] - ...
+FAILED ghcontribs/tests/test_contrib.py::TestGitHubContrib::test_url[issue]
+FAILED ghcontribs/tests/test_contrib.py::TestGitHubContrib::test_url_integration[pull]
+FAILED ghcontribs/tests/test_contrib.py::TestGitHubContrib::test_url_integration[issue]
+FAILED ghcontribs/tests/test_contrib.py::TestGitHubContrib::test_github_shortname[pull]
+FAILED ghcontribs/tests/test_contrib.py::TestGitHubContrib::test_github_shortname[issue]
+FAILED ghcontribs/tests/test_contrib.py::TestGitHubContrib::test_github_shortname[other]
+FAILED ghcontribs/tests/test_contrib.py::TestGitHubContrib::test_serialization_cycle[pull]
+FAILED ghcontribs/tests/test_contrib.py::TestGitHubContrib::test_serialization_cycle[issue]
+FAILED ghcontribs/tests/test_query.py::test_get_user_contributions - Attribut...
+10 failed, 14 passed, 5 skipped in 0.36s
+===RUNNER===pytest
+===DONE===

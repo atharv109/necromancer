@@ -1,0 +1,35 @@
+===INSTALLFAIL===
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  × Preparing metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [16 lines of output]
+      Traceback (most recent call last):
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+          ~~~~^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 175, in prepare_metadata_for_build_wheel
+          return hook(metadata_directory, config_settings)
+        File "/tmp/pip-build-env-arklk4jy/overlay/lib/python3.13/site-packages/poetry/core/masonry/api.py", line 42, in prepare_metadata_for_build_wheel
+          poetry = Factory().create_poetry(Path.cwd(), with_groups=False)
+        File "/tmp/pip-build-env-arklk4jy/overlay/lib/python3.13/site-packages/poetry/core/factory.py", line 58, in create_poetry
+          raise RuntimeError("The Poetry configuration is invalid:\n" + message)
+      RuntimeError: The Poetry configuration is invalid:
+        - tool.poetry.homepage must be uri
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+× Encountered error while generating package metadata.
+╰─> from file:///work/src/swap-exceptions-1.0.2
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

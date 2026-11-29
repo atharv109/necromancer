@@ -1,0 +1,17 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_____________________ TestCenv.test_command_line_interface _____________________
+self = <tests.test_cenv_script.TestCenv testMethod=test_command_line_interface>
+    def test_command_line_interface(self):
+        """Test the CLI."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_cenv_script.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cenv_script.py::TestCenv::test_command_line_interface - ass...
+1 failed, 2 passed in 0.05s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,48 @@
+...x....s.x........x......./work/src/taskbutler-2.2.5/tests
+...paths in this env:  /tmp
+paths in this env:  /tmp/.taskbutler
+paths in this env:  /tmp/.taskbutler/config
+paths in this env:  /tmp/.taskbutler/log
+paths in this env:  /tmp/.taskbutler/templates
+paths in this env:  /tmp/.taskbutler/config/config.ini
+paths in this env:  /work/src/taskbutler-2.2.5/taskbutler/config.ini.sample
+......                                     [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_Class_GetLabelID.py:9
+  /work/src/taskbutler-2.2.5/tests/test_Class_GetLabelID.py:9: DeprecationWarning: This is deprecated. Please install 'todoist-api-python' instead.
+    from todoist.api import TodoistAPI
+tests/test_basics.py:14
+  /work/src/taskbutler-2.2.5/tests/test_basics.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.second - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.second
+tests/test_grocery.py:14
+  /work/src/taskbutler-2.2.5/tests/test_grocery.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.second - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.second
+tests/test_Class_GetLabelID.py::TestClassGetLabelID::test_It_Should_Find_A_Given_Label
+tests/test_Class_gettaskwithlabelid.py::TestClassGetTaskWithLabelID::test_Returns_wist_with_existing_label
+  /usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'API_BEFORE' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+tests/test_Class_gettaskwithlabelid.py::TestClassGetTaskWithLabelID::test_Returns_wist_with_existing_label
+  /usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'labelID' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+tests/test_Class_gettaskwithlabelid.py::TestClassGetTaskWithLabelID::test_Returns_wist_with_existing_label
+  /usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'existingLabels' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+32 passed, 1 skipped, 3 xfailed, 8 warnings in 0.90s
+===RUNNER===pytest
+===DONE===

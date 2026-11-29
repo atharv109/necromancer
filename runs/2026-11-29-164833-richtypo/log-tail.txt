@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_rule_specs.py ___________________
+/usr/local/lib/python3.13/site-packages/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+/usr/local/lib/python3.13/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/python.py:270: in pytest_pycollect_makeitem
+    return list(collector._genfunctions(name, obj))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/python.py:496: in _genfunctions
+    self.ihook.pytest_generate_tests.call_extra(methods, dict(metafunc=metafunc))
+/usr/local/lib/python3.13/site-packages/pluggy/_caller.py:262: in call_extra
+    return self._hookexec(self.name, hookimpls, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:10: in pytest_generate_tests
+    rules += [(name, rule) for name, rule in load_from_file(ruledef)]
+                                             ^^^^^^^^^^^^^^^^^^^^^^^
+richtypo/rules.py:79: in load_from_file
+    for rule_name, rule in six.iteritems(yaml.load(f)):
+                                         ^^^^^^^^^^^^
+E   TypeError: load() missing 1 required positional argument: 'Loader'
+=============================== warnings summary ===============================
+tests/test_rule_loader.py:18
+  /work/src/richtypo-0.2.3/tests/test_rule_loader.py:18: SyntaxWarning: invalid escape sequence '\s'
+    assert rule.pattern == '\s+'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_rule_specs.py - TypeError: load() missing 1 required positio...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.23s
+===RUNNER===pytest
+===DONE===

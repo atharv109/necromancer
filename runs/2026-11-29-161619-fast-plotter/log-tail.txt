@@ -1,0 +1,54 @@
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 warning in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: fast_plotter.postproc (unittest.loader._FailedTest.fast_plotter.postproc)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: fast_plotter.postproc
+Traceback (most recent call last):
+  File "/tmp/.local/lib/python3.13/site-packages/fast_curator/catalogues/common.py", line 12, in <module>
+    uproot_numentries = uproot.numentries  # uproot3
+                        ^^^^^^^^^^^^^^^^^
+AttributeError: module 'uproot' has no attribute 'numentries'. Did you mean: 'num_entries'?
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/fast_plotter-0.10.4/fast_plotter/postproc/__init__.py", line 2, in <module>
+    from .functions import open_many
+  File "/work/src/fast_plotter-0.10.4/fast_plotter/postproc/functions.py", line 6, in <module>
+    from .query_curator import prepare_datasets_scale_factor, make_dataset_map
+  File "/work/src/fast_plotter-0.10.4/fast_plotter/postproc/query_curator.py", line 2, in <module>
+    from fast_curator import read
+  File "/tmp/.local/lib/python3.13/site-packages/fast_curator/__init__.py", line 3, in <module>
+    from . import write
+  File "/tmp/.local/lib/python3.13/site-packages/fast_curator/write.py", line 7, in <module>
+    from .catalogues import get_file_list_expander, known_expanders
+  File "/tmp/.local/lib/python3.13/site-packages/fast_curator/catalogues/__init__.py", line 1, in <module>
+    from .common import XrootdExpander, LocalGlobExpander
+  File "/tmp/.local/lib/python3.13/site-packages/fast_curator/catalogues/common.py", line 14, in <module>
+    import uproot3
+  File "/tmp/.local/lib/python3.13/site-packages/uproot3/__init__.py", line 127, in <module>
+    from uproot3.rootio import open, xrootd, http
+  File "/tmp/.local/lib/python3.13/site-packages/uproot3/rootio.py", line 28, in <module>
+    import uproot3_methods.classes
+  File "/tmp/.local/lib/python3.13/site-packages/uproot3_methods/__init__.py", line 5, in <module>
+    from uproot3_methods.classes.TVector2 import TVector2, TVector2Array
+  File "/tmp/.local/lib/python3.13/site-packages/uproot3_methods/classes/__init__.py", line 18, in <module>
+    hasmethods.loaders = dict([(module_name, loader.find_module(module_name)) for loader, module_name, is_pkg in pkgutil.walk_packages(__path__)])
+                                             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'FileFinder' object has no attribute 'find_module'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

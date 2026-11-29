@@ -1,0 +1,30 @@
+.....E..............EE................                                   [100%]
+==================================== ERRORS ====================================
+________________________ ERROR at setup of test_search _________________________
+file /work/src/rawsec-cli-1.2.0/tests/cli/command/test_search_command.py, line 28
+  def test_search(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/rawsec-cli-1.2.0/tests/cli/command/test_search_command.py:28
+__________________ ERROR at setup of test_load_inventory_json __________________
+file /work/src/rawsec-cli-1.2.0/tests/test_tools.py, line 36
+  def test_load_inventory_json(requests_mock):
+E       fixture 'requests_mock' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/rawsec-cli-1.2.0/tests/test_tools.py:36
+_______________ ERROR at setup of test_load_inventory_json_error _______________
+file /work/src/rawsec-cli-1.2.0/tests/test_tools.py, line 47
+  def test_load_inventory_json_error(requests_mock):
+E       fixture 'requests_mock' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/rawsec-cli-1.2.0/tests/test_tools.py:47
+=========================== short test summary info ============================
+ERROR tests/cli/command/test_search_command.py::test_search
+ERROR tests/test_tools.py::test_load_inventory_json
+ERROR tests/test_tools.py::test_load_inventory_json_error
+35 passed, 3 errors in 5.68s
+===RUNNER===pytest
+===DONE===

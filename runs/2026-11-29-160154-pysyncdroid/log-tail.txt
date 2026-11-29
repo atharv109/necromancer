@@ -1,0 +1,60 @@
+    self.do_sync(sync_data)
+pysyncdroid/sync.py:375: in do_sync
+    self.copy_file(src_file, dst_file)
+pysyncdroid/sync.py:349: in copy_file
+    self.gvfs_wrapper(gvfs.cp, src_file, dst_file)
+pysyncdroid/sync.py:116: in gvfs_wrapper
+    func(*args)
+pysyncdroid/gvfs.py:17: in cp
+    run_bash_cmd(["gvfs-copy", src, dst])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cmd = ['gvfs-copy', '/tmp/tmpqh9kn3cg/copy.me', '/tmp/tmp5omvt55q/Directory/copy.me']
+    def run_bash_cmd(cmd):
+        """
+        Run bash command.
+        :argument cmd: bash command
+        :type cmd: list
+        :returns str
+        """
+        _cmd = " ".join(cmd)
+        try:
+            bash_cmd = subprocess.Popen(
+                cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE
+            )
+            out, err = bash_cmd.communicate()
+            if err:
+                try:
+                    err = err.decode("utf-8")
+                except AttributeError:
+                    pass
+                # TODO use `gio` over `gvfs-*`.
+                # This started to manifest on Ubuntu 18.04.
+                if not err.startswith("This tool has been deprecated"):
+                    exc_msg = 'Command "{cmd}" failed: {err}'.format(
+                        cmd=_cmd, err=err
+                    )
+                    raise BashException(exc_msg)
+            try:
+                out = out.decode("utf-8")
+            except AttributeError:
+                pass
+            return out.strip()
+        except OSError as exc:
+            exc_msg = 'Error while trying to execute command "{cmd}": {exc}'.format(
+                cmd=_cmd, exc=exc.strerror
+            )
+>           raise OSError(exc_msg)
+E           OSError: Error while trying to execute command "gvfs-copy /tmp/tmpqh9kn3cg/copy.me /tmp/tmp5omvt55q/Directory/copy.me": No such file or directory
+pysyncdroid/utils.py:52: OSError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::TestCli::test_parser - AssertionError: "Namespace(v...
+FAILED tests/test_cli.py::TestCli::test_run - OSError: No username set in the...
+FAILED tests/test_cli.py::TestCli::test_sync_info_file - FileNotFoundError: [...
+FAILED tests/test_sync.py::TestSync::test_set_destination_subdir_absh - OSErr...
+FAILED tests/test_sync.py::TestSync::test_sync_data_template - OSError: "~/Mu...
+FAILED tests/test_sync_integration.py::TestSyncIntegration::test_sync_default
+FAILED tests/test_sync_integration.py::TestSyncIntegration::test_sync_removes_unmatched
+FAILED tests/test_sync_integration.py::TestSyncIntegration::test_sync_synchronizes_unmatched
+8 failed, 55 passed in 0.38s
+===RUNNER===pytest
+===DONE===

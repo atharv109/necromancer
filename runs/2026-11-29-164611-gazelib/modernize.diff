@@ -1,0 +1,11 @@
+--- a/tests/test_validation.py
++++ b/tests/test_validation.py
+@@ -19,7 +19,7 @@
+         self.assertFalse(unit.has_only_keys(d, ['a', 'b']))
+ 
+     def test_is_string(self):
+-        a = u'foo'
++        a = 'foo'
+         b = str('foo')
+         self.assertTrue(unit.is_string(a))
+         self.assertTrue(unit.is_string(b))

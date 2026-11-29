@@ -1,0 +1,60 @@
+            return result
+        for _ in range(10):
+            arg = np.random.normal(0, 1, arg_shape)
+>           assert assert_deriv(_function, _gradient, arg, output_mask=output_mask) == numtested
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+derivcheck/test_derivcheck.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+derivcheck/__init__.py:189: in assert_deriv
+    gradient = np.asarray(gradient(origin))
+                          ^^^^^^^^^^^^^^^^
+derivcheck/test_derivcheck.py:107: in _gradient
+    for idx, val in np.lib.index_tricks.ndenumerate(arg):
+                    ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+attr = 'index_tricks'
+    def __getattr__(attr):
+        # Warn for deprecated/removed aliases
+        import warnings
+        if attr == "emath":
+            raise AttributeError(
+                "numpy.lib.emath was an alias for emath module that was removed "
+                "in NumPy 2.0. Replace usages of numpy.lib.emath with "
+                "numpy.emath.",
+                name=None
+            )
+        elif attr in (
+            "histograms", "type_check", "nanfunctions", "function_base",
+            "arraypad", "arraysetops", "ufunclike", "utils", "twodim_base",
+            "shape_base", "polynomial", "index_tricks",
+        ):
+>           raise AttributeError(
+                f"numpy.lib.{attr} is now private. If you are using a public "
+                "function, it should be available in the main numpy namespace, "
+                "otherwise check the NumPy 2.0 migration guide.",
+                name=None
+E               AttributeError: numpy.lib.index_tricks is now private. If you are using a public function, it should be available in the main numpy namespace, otherwise check the NumPy 2.0 migration guide.
+/tmp/.local/lib/python3.13/site-packages/numpy/lib/__init__.py:77: AttributeError
+=========================== short test summary info ============================
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_0d_harm[arg_shape0]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_0d_harm[arg_shape1]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_0d_harm[arg_shape2]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_0d_harm[arg_shape3]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_0d_exp[arg_shape0] - ...
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_0d_exp[arg_shape1] - ...
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_0d_exp[arg_shape2] - ...
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_0d_exp[arg_shape3] - ...
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_nd[arg_shape0-None-1]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_nd[arg_shape1-None-100]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_nd[arg_shape2-None-144]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_nd[arg_shape3-None-576]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_nd[arg_shape4-output_mask4-15]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_nd[arg_shape5-output_mask5-8]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_extra1[arg_shape0-None-3]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_extra1[arg_shape1-None-48]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_extra1[arg_shape2-None-192]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_extra1[arg_shape3-output_mask3-24]
+FAILED derivcheck/test_derivcheck.py::test_assert_deriv_extra1[arg_shape4-output_mask4-24]
+19 failed, 12 passed in 0.51s
+===RUNNER===pytest
+===DONE===

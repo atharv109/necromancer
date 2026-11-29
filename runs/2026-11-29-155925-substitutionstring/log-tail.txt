@@ -1,0 +1,54 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting test/test_SubstitutionString.py _______________
+test/test_SubstitutionString.py:9: in <module>
+    from substitutionstring.substitution import Substitution
+substitutionstring/__init__.py:4: in <module>
+    __version__ = importlib.metadata.version("substitutionstring")
+                  ^^^^^^^^^
+E   NameError: name 'importlib' is not defined. Did you forget to import 'importlib'?
+________________ ERROR collecting test/test_combine_permute.py _________________
+test/test_combine_permute.py:9: in <module>
+    from substitutionstring.substitution import Substitution
+substitutionstring/__init__.py:4: in <module>
+    __version__ = importlib.metadata.version("substitutionstring")
+                  ^^^^^^^^^
+E   NameError: name 'importlib' is not defined. Did you forget to import 'importlib'?
+_______________ ERROR collecting test/test_compression_tools.py ________________
+test/test_compression_tools.py:7: in <module>
+    from substitutionstring.substitution import Substitution
+substitutionstring/__init__.py:4: in <module>
+    __version__ = importlib.metadata.version("substitutionstring")
+                  ^^^^^^^^^
+E   NameError: name 'importlib' is not defined. Did you forget to import 'importlib'?
+__________________ ERROR collecting test/test_substitution.py __________________
+test/test_substitution.py:10: in <module>
+    from substitutionstring.substitution import Substitution
+substitutionstring/__init__.py:4: in <module>
+    __version__ = importlib.metadata.version("substitutionstring")
+                  ^^^^^^^^^
+E   NameError: name 'importlib' is not defined. Did you forget to import 'importlib'?
+_____________ ERROR collecting test/test_substitution_sequence.py ______________
+test/test_substitution_sequence.py:11: in <module>
+    from substitutionstring.substitution import Substitution
+substitutionstring/__init__.py:4: in <module>
+    __version__ = importlib.metadata.version("substitutionstring")
+                  ^^^^^^^^^
+E   NameError: name 'importlib' is not defined. Did you forget to import 'importlib'?
+_______________ ERROR collecting test/test_substitution_tools.py _______________
+test/test_substitution_tools.py:9: in <module>
+    from substitutionstring.substitution import Substitution
+substitutionstring/__init__.py:4: in <module>
+    __version__ = importlib.metadata.version("substitutionstring")
+                  ^^^^^^^^^
+E   NameError: name 'importlib' is not defined. Did you forget to import 'importlib'?
+=========================== short test summary info ============================
+ERROR test/test_SubstitutionString.py - NameError: name 'importlib' is not de...
+ERROR test/test_combine_permute.py - NameError: name 'importlib' is not defin...
+ERROR test/test_compression_tools.py - NameError: name 'importlib' is not def...
+ERROR test/test_substitution.py - NameError: name 'importlib' is not defined....
+ERROR test/test_substitution_sequence.py - NameError: name 'importlib' is not...
+ERROR test/test_substitution_tools.py - NameError: name 'importlib' is not de...
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+6 errors in 0.08s
+===RUNNER===pytest
+===DONE===

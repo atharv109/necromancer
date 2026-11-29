@@ -1,0 +1,60 @@
+       [0, 1, 4, 2, 3],
+       [0, 1, 4, 2, 3]])
+    def helper(func, arr, solution):
+        # simple test with np.random.seed(0)
+        # -------------------------------------------------------------------------
+        res = func(arr, 10)
+>       assert np.array_equal(res, solution)
+E       assert False
+E        +  where False = <function array_equal at 0x748af9684130>(array([[0, 2, 1, 3, 4],\n       [0, 1, 2, 4, 3],\n       [0, 1, 4, 2, 3],\n       [3, 0, 1, 2, 4],\n       [4, 0, 1, 2, 3],\n       [0, 4, 1, 2, 3],\n       [1, 0, 2, 3, 4],\n       [0, 2, 1, 3, 4],\n       [1, 0, 2, 3, 4],\n       [0, 3, 1, 2, 4]]), array([[0, 1, 2, 4, 3],\n       [4, 0, 1, 2, 3],\n       [0, 3, 1, 2, 4],\n       [0, 1, 4, 2, 3],\n       [0, 3, 1, 2, 4],\n       [4, 0, 1, 2, 3],\n       [2, 0, 1, 3, 4],\n       [2, 0, 1, 3, 4],\n       [0, 1, 4, 2, 3],\n       [0, 1, 4, 2, 3]]))
+E        +    where <function array_equal at 0x748af9684130> = np.array_equal
+pybees/utils/tests/test_combinatorial_local.py:35: AssertionError
+____________________________ test_check_input_array ____________________________
+    def test_check_input_array():
+        # bad inputs
+        # -------------------------------------------------------------------------
+        with pytest.raises(TypeError) as e_info:
+>           check_input_array(np.array([[1,3,4], [1,2,3,4]]))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.
+pybees/utils/tests/test_validation.py:26: ValueError
+_________________________ test_check_coordinate_array __________________________
+    def test_check_coordinate_array():
+        # Incorrect input type
+        # -------------------------------------------------------------------------
+        msg_one = '`coordinates` must be an np.ndarray. Detected .*'
+        with pytest.raises(TypeError, match = msg_one):
+            check_coordinate_array("")
+            check_coordinate_array([])
+        # Test for finite values
+        # -------------------------------------------------------------------------
+        msg_two = "Input contains NaN, infinity or a value too large for " \
+            r"dtype\('float64'\)."
+>       with pytest.raises(ValueError, match = msg_two):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: "Input contains NaN, infinity or a value too large for dtype\\('float64'\\)."
+E         Actual message: 'Input contains NaN.'
+pybees/utils/tests/test_validation.py:152: AssertionError
+=============================== warnings summary ===============================
+pybees/utils/tests/test_combinatorial_single_obj.py:18
+  /work/src/pybees-0.0.4/pybees/utils/tests/test_combinatorial_single_obj.py:18: SyntaxWarning: invalid escape sequence '\['
+    "coordinates.shape\[0\]. Detected bee_permutation.shape\[1\] = .* " \
+pybees/utils/tests/test_combinatorial_single_obj.py:19
+  /work/src/pybees-0.0.4/pybees/utils/tests/test_combinatorial_single_obj.py:19: SyntaxWarning: invalid escape sequence '\['
+    "and coordinates.shape\[0\] = .*"
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED pybees/utils/tests/test_combinatorial_global.py::test_bad_elements[bad_element0]
+FAILED pybees/utils/tests/test_combinatorial_global.py::test_bad_elements[bad_element1]
+FAILED pybees/utils/tests/test_combinatorial_local.py::test_swap[arr0-solution0]
+FAILED pybees/utils/tests/test_combinatorial_local.py::test_swap[arr1-solution1]
+FAILED pybees/utils/tests/test_combinatorial_local.py::test_reversion[arr0-solution0]
+FAILED pybees/utils/tests/test_combinatorial_local.py::test_reversion[arr1-solution1]
+FAILED pybees/utils/tests/test_combinatorial_local.py::test_insertion[arr0-solution0]
+FAILED pybees/utils/tests/test_combinatorial_local.py::test_insertion[arr1-solution1]
+FAILED pybees/utils/tests/test_validation.py::test_check_input_array - ValueE...
+FAILED pybees/utils/tests/test_validation.py::test_check_coordinate_array - A...
+10 failed, 45 passed, 2 warnings in 5.45s
+===RUNNER===pytest
+===DONE===

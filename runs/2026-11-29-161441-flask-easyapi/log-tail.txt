@@ -1,0 +1,43 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_flask_easyapi.py _________________
+ImportError while importing test module '/work/src/flask_easyapi-0.1.1/tests/test_flask_easyapi.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_flask_easyapi.py:8: in <module>
+    from flask_easyapi import flask_easyapi  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flask_easyapi/__init__.py:15: in <module>
+    from .flask_easyapi import EasyAPI  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flask_easyapi/flask_easyapi.py:5: in <module>
+    from flask import Blueprint
+/tmp/.local/lib/python3.13/site-packages/flask/__init__.py:14: in <module>
+    from jinja2 import escape
+E   ImportError: cannot import name 'escape' from 'jinja2' (/tmp/.local/lib/python3.13/site-packages/jinja2/__init__.py)
+___________________ ERROR collecting tests/test_greet_app.py ___________________
+ImportError while importing test module '/work/src/flask_easyapi-0.1.1/tests/test_greet_app.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_greet_app.py:6: in <module>
+    from flask.testing import Client
+/tmp/.local/lib/python3.13/site-packages/flask/__init__.py:14: in <module>
+    from jinja2 import escape
+E   ImportError: cannot import name 'escape' from 'jinja2' (/tmp/.local/lib/python3.13/site-packages/jinja2/__init__.py)
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_flask_easyapi.py
+ERROR tests/test_greet_app.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 2 errors in 0.12s
+===RUNNER===pytest
+===DONE===

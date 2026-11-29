@@ -1,0 +1,11 @@
+..........s...............                                               [100%]
+=============================== warnings summary ===============================
+tests/test_fetch.py::TestExpiration::test_asctime_expires_header
+tests/test_fetch.py::TestExpiration::test_rfc1123_expires_header
+tests/test_fetch.py::TestExpiration::test_rfc850_expires_header
+  /work/src/robotexclusionrulesparser-1.7.1/tests/test_fetch.py:123: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expires = datetime.datetime.utcnow() + datetime.timedelta(minutes=90)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 1 skipped, 3 warnings in 1.13s
+===RUNNER===pytest
+===DONE===

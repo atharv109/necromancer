@@ -1,0 +1,60 @@
+    def to_json_obj(obj: Any, t: Type, use_decimal: bool = False, typecheck: bool = True, namedtuples_as_lists=False) -> Any:
+        """
+            Encodes an instance `obj` of typecheckable type `t` into a JSON object.
+            The optional `use_decimal` parameter can be used to specify that instances of
+            `decimal.Decimal` can be used in the output: if `False`, they are converted to strings.
+            This method raises `TypeError` if type `t` is not typecheckable according to `typing_json.typechecking.is_typecheckable`.
+            This method raises `TypeError` if `obj` is not of type `t` according to `typing_json.typechecking.is_instance`.
+            Currently, this method acts as follows on an instance `obj` of type `t`:
+            - if `t` is one of the JSON basic types `bool`, `int`, `float`, `str`, `NoneType`, the instance `obj` is returned unchanged;
+            - if `t` is `decimal.Decimal` and `use_decimal` is `False` (default), `str(obj)` is returned;
+            - if `t` is `decimal.Decimal` and `use_decimal` is `True`, `obj` is returned unchanged;
+            - if `t` is `None` (used as an alias for `NoneType`), `None` is returned;
+            - if `t` is an enum (i.e. `isinstance(t, EnumMeta)`), the enum value name `obj._name_` is returned;
+            - if `t` is a namedtuple according to `typing_json.typechecking.is_namedtuple` and all its fields are JSON encodable and `namedtuples_as_lists` is `False`, this method is called recursively on all field values and then an ordered dictionary is returned with the field names as names and the JSON-encoded field values as corresponding values;
+            - if `t` is a namedtuple according to `typing_json.typechecking.is_namedtuple` and all its fields are JSON encodable and `namedtuples_as_lists` is `True`, this method is called recursively on all field values and then a list is returned with the JSON-encoded field values appearing in the same order as the namedtuple fields (which are not explicitly encoded);
+            - if `t` is a typed dict according to `typing_json.typechecking.is_typed_dict` and all its values are JSON encodable, then a dictionary is returned with the same keys as `obj` and JSON-encoded values using the types specified by `t`.
+            - if `t` is `typing.Union`, the generic type arguments in the union are tried one after the other until a `u` is found such that `is_instance(obj, u)`, then `obj` is JSON-encoded using `u` as its type.
+            - if `t` is a `typing_extensions.Literal`, `obj` is returned unchanged;
+            - if `t` is one of `typing.List`, `typing.Set`, `typing.FrozenSet`, `typing.Deque` or `typing.Tuple`, a list is returned containing the elements of the original collection, recursively JSON-encoded;
+            - if `t` is a `typing.Dict` or `typing.Mapping`, a dictionary (`dict`) is returned with JSON-encoded values from the original dictionary/mapping, associated to either then JSON-encoded keys or a stringified version of the JSON-encoded keys (cf. below);
+            - if `t` is `typing.OrderedDict`, an ordered dictionary (`collections.OrderedDict`) is returned with JSON-encoded values from the original dictionary/mapping, associated to either then JSON-encoded keys or a stringified version of the JSON-encoded keys (cf. below).
+            In the case of dictionaries, it is not necessarily the case keys will be compatible with the JSON specification in their JSON-encoded form.
+            When encoding dictionaries, the keys used in the encoding follow the following criteria:
+            - if the key type is a JOSN basic type, `decimal.Decimal` or an enumeration type, the JSON encoding of the keys is used;
+            - otherwise, the stringified version of the JSON encoding (using `json.dumps`) is used;
+            Literals can only be of JSON basic type.
+            An optional parameter `typecheck` (default: `True`) can be used to skip the check that `t` be JSON encodable and that `obj` be an instance of `t`.
+            The parameter `typecheck` is set to `False` in all recursive calls (i.e. typechecking is only done once).
+            (Version 0.1.3)
+        """
+        # pylint:disable=invalid-name,too-many-return-statements,too-many-branches
+        if typecheck:
+            trace: List[str] = []
+            def failure_callback(message: str) -> None:
+                trace.append(message)
+            if not is_json_encodable(t, failure_callback=failure_callback):
+                # Argument `t` must be JSON encodable.
+>               raise TypeError("Type %s is not json-encodable. Trace:\n%s"%(str(t), "\n".join(trace)))
+E               TypeError: Type typing.List[test.test_21_from_json_obj.test_from_json_obj_large_collections_namedtuple.<locals>.Pair] is not json-encodable. Trace:
+E               Type <class 'test.test_21_from_json_obj.test_from_json_obj_large_collections_namedtuple.<locals>.Pair'> has no attribute _field_types.
+E               Attribute bases for type <class 'test.test_21_from_json_obj.test_from_json_obj_large_collections_namedtuple.<locals>.Pair'> should be [dict], found (<class 'tuple'>,) instead
+E               Type <class 'test.test_21_from_json_obj.test_from_json_obj_large_collections_namedtuple.<locals>.Pair'> is not typecheckable.
+E               Not all type arguments of type typing.List[test.test_21_from_json_obj.test_from_json_obj_large_collections_namedtuple.<locals>.Pair] are typecheckable.
+E               Type typing.List[test.test_21_from_json_obj.test_from_json_obj_large_collections_namedtuple.<locals>.Pair] is not typecheckable.
+typing_json/encoding.py:198: TypeError
+=========================== short test summary info ============================
+FAILED test/test_00_is_keyable.py::test_is_keyable_namedtuple - AssertionErro...
+FAILED test/test_01_is_typecheckable.py::test_is_typecheckable_namedtuple - A...
+FAILED test/test_02_is_instance.py::test_is_instance_namedtuple - TypeError: ...
+FAILED test/test_03_is_namedtuple.py::test_is_namedtuple_basic - AssertionErr...
+FAILED test/test_03_is_namedtuple.py::test_is_namedtuple_fake5 - AssertionErr...
+FAILED test/test_03_is_namedtuple.py::test_is_namedtuple_fake6 - AssertionErr...
+FAILED test/test_10_is_json_encodable.py::test_is_json_encodable_namedtuple
+FAILED test/test_12_to_json_obj.py::test_is_json_encodable_namedtuple - TypeE...
+FAILED test/test_12_to_json_obj.py::test_to_json_obj_large_collections_namedtuple
+FAILED test/test_21_from_json_obj.py::test_is_json_encodable_namedtuple - Typ...
+FAILED test/test_21_from_json_obj.py::test_from_json_obj_large_collections_namedtuple
+11 failed, 83 passed in 0.34s
+===RUNNER===pytest
+===DONE===

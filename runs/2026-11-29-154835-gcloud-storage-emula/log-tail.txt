@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+________ ERROR collecting gcloud_storage_emulator/tests/test_server.py _________
+ImportError while importing test module '/work/src/gcloud-storage-emulator-0.5.0/gcloud_storage_emulator/tests/test_server.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gcloud_storage_emulator/tests/test_server.py:5: in <module>
+    import fs
+/tmp/.local/lib/python3.13/site-packages/fs/__init__.py:4: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+________ ERROR collecting gcloud_storage_emulator/tests/test_storage.py ________
+ImportError while importing test module '/work/src/gcloud-storage-emulator-0.5.0/gcloud_storage_emulator/tests/test_storage.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gcloud_storage_emulator/tests/test_storage.py:7: in <module>
+    from gcloud_storage_emulator.storage import Storage
+gcloud_storage_emulator/storage.py:5: in <module>
+    import fs
+/tmp/.local/lib/python3.13/site-packages/fs/__init__.py:4: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR gcloud_storage_emulator/tests/test_server.py
+ERROR gcloud_storage_emulator/tests/test_storage.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.10s
+===RUNNER===pytest
+===DONE===

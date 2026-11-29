@@ -1,0 +1,14 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/piera-1.2.0/piera/piera.py:130: SyntaxWarning: invalid escape sequence '\g'
+  self.hierarchy.append(rformat.sub("{\g<1>}", path, count=0))
+/work/src/piera-1.2.0/piera/piera.py:134: SyntaxWarning: invalid escape sequence '\g'
+  backend.datadir = rformat.sub("{\g<1>}", backend.datadir, count=0)
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

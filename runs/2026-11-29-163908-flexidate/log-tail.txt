@@ -1,0 +1,18 @@
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+flexidate/__init__.py:91
+  /work/src/flexidate-1.4/flexidate/__init__.py:91: SyntaxWarning: invalid escape sequence '\d'
+    (?P<year> -?[\d?]+)
+flexidate/__init__.py:248
+  /work/src/flexidate-1.4/flexidate/__init__.py:248: SyntaxWarning: invalid escape sequence '\.'
+    circa_match = re.match('([^a-zA-Z]*)c\.?\s*(\d+.*)', date)
+flexidate/__init__.py:256
+  /work/src/flexidate-1.4/flexidate/__init__.py:256: SyntaxWarning: invalid escape sequence '\d'
+    p_match = re.match("^p(\d+)", date)
+flexidate/__init__.py:261
+  /work/src/flexidate-1.4/flexidate/__init__.py:261: SyntaxWarning: invalid escape sequence '\?'
+    uncertainty_match = re.match('([0-9xX]{4})\?', date)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+21 passed, 4 warnings in 0.07s
+===RUNNER===pytest
+===DONE===

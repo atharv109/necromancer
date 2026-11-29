@@ -1,0 +1,9 @@
+.............                                                            [100%]
+=============================== warnings summary ===============================
+tests/test_add_log_level.py::test_aliases_change_builtin_severity_levels
+  /work/src/logging_levels-0.3.0/tests/test_add_log_level.py:181: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    log.warn(message)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 0.05s
+===RUNNER===pytest
+===DONE===

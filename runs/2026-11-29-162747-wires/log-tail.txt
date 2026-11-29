@@ -1,0 +1,60 @@
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+______ TestWiresAPI.test_del_unknown_callable_attr_raises_attribute_error ______
+self = <tests.test_api_new_instance.TestWiresAPI testMethod=test_del_unknown_callable_attr_raises_attribute_error>
+    def test_del_unknown_callable_attr_raises_attribute_error(self):
+        """
+        Deleting an unknown Callable attribute raises AttributeError.
+        """
+        with self.assertRaises(AttributeError) as cm:
+            del self.w.this.no_such_attribute
+        exception_args = cm.exception.args
+        self.assertEqual(len(exception_args), 1)
+>       self.assertEqual(exception_args[0], 'no_such_attribute')
+E       AssertionError: "'WiresCallable' object has no attribute 'no_such_attribute'" != 'no_such_attribute'
+E       - 'WiresCallable' object has no attribute 'no_such_attribute'
+E       + no_such_attribute
+tests/mixin_test_api.py:369: AssertionError
+______ TestWiresAPI.test_del_unknown_callable_attr_raises_attribute_error ______
+self = <tests.test_api_shared_instance.TestWiresAPI testMethod=test_del_unknown_callable_attr_raises_attribute_error>
+    def test_del_unknown_callable_attr_raises_attribute_error(self):
+        """
+        Deleting an unknown Callable attribute raises AttributeError.
+        """
+        with self.assertRaises(AttributeError) as cm:
+            del self.w.this.no_such_attribute
+        exception_args = cm.exception.args
+        self.assertEqual(len(exception_args), 1)
+>       self.assertEqual(exception_args[0], 'no_such_attribute')
+E       AssertionError: "'WiresCallable' object has no attribute 'no_such_attribute'" != 'no_such_attribute'
+E       - 'WiresCallable' object has no attribute 'no_such_attribute'
+E       + no_such_attribute
+tests/mixin_test_api.py:369: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_api_new_instance.py::TestWiresAPI::test_del_unknown_callable_attr_raises_attribute_error
+FAILED tests/test_api_shared_instance.py::TestWiresAPI::test_del_unknown_callable_attr_raises_attribute_error
+2 failed, 3032 passed in 1.52s
+===RUNNER===pytest
+===DONE===

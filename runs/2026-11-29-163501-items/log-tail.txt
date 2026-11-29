@@ -1,0 +1,19 @@
+.............F                                                           [100%]
+=================================== FAILURES ===================================
+_______________________________ test_composite_1 _______________________________
+    def test_composite_1():
+        """
+        Read a JSON file, and ensure it has the same structure as Items as it
+        does in a native, non-attribute-accessible structure using OrderedDict
+        """
+        datadir, _ = os.path.split(__file__)
+        datapath = os.path.join(datadir, 'testdata', 'data1.json')
+>       with open(datapath) as f:
+             ^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/items-0.6.5/test/testdata/data1.json'
+test/test.py:198: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test.py::test_composite_1 - FileNotFoundError: [Errno 2] No such ...
+1 failed, 13 passed in 0.11s
+===RUNNER===pytest
+===DONE===

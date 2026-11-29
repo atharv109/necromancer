@@ -1,0 +1,12 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+mobiledetect/detect.py:142
+  /work/src/pymobiledetect-1.3.2/mobiledetect/detect.py:142: SyntaxWarning: invalid escape sequence '\w'
+    'BlackBerry': ['BlackBerry[\w]+/[VER]', 'BlackBerry.*Version/[VER]', 'Version/[VER]'],
+mobiledetect/detect.py:312
+  /work/src/pymobiledetect-1.3.2/mobiledetect/detect.py:312: SyntaxWarning: invalid escape sequence '\w'
+    property_pattern = property_match_string.replace('[VER]', '([\w._\+]+)')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 2 warnings in 4.61s
+===RUNNER===pytest
+===DONE===

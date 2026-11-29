@@ -1,0 +1,60 @@
+        p = tmpdir.join('test.ipynb')
+        src = str(p)
+        p1 = tmpdir.join('test.ipyml')
+        dest = str(p1)
+        nb = make_notebook()
+        nbformat.write(nb, src, 4)
+        # When
+        main(args=[src, dest])
+        # Then
+        nb1 = read_yaml(dest)
+>       assert nb1 == nb
+E       AssertionError: assert {'nbformat': ...e_result'}]}]} == {'nbformat': ...count': 2}]}]}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'cells': [{'id': '02c3d14a', 'cell_type': 'markdown', 'source': 'Hello world\n', 'metadata': {}}, {'id': 'cc8e06d9', ...uts': [{'data': {'text/plain': '[0, 1, 2]'}, 'execution_count': 2, 'metadata': {}, 'output_type': 'execute_result'}]}]} != {'cells': [{'id': '1db83b9b', 'cell_type': 'markdown', 'source': 'Hello world\n', 'metadata': {}}, {'id': 'd5adc2bc', ...uts': [{'output_type': 'execute_result', 'metadata': {}, 'data': {'text/plain': '[0, 1, 2]'}, 'execution_count': 2}]}]}
+E         Use -v to get more diff
+ipyaml/tests/test_cli.py:34: AssertionError
+_______________________________ test_nb_to_yaml ________________________________
+    def test_nb_to_yaml():
+        # Given
+        nb = make_notebook()
+        # When
+        yml = nb_to_yaml(nb)
+>       data = yaml.load(StringIO(yml))
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: load() missing 1 required positional argument: 'Loader'
+ipyaml/tests/test_convert.py:62: TypeError
+_______________________ test_nb_to_yaml_without_outputs ________________________
+    def test_nb_to_yaml_without_outputs():
+        # Given
+        nb = make_notebook()
+        # When
+        yml = nb_to_yaml(nb, dump_output=False)
+>       data = yaml.load(StringIO(yml))
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: load() missing 1 required positional argument: 'Loader'
+ipyaml/tests/test_convert.py:77: TypeError
+__________________ test_yaml_with_bad_cell_type_raises_error ___________________
+    def test_yaml_with_bad_cell_type_raises_error():
+        # Given
+        data = dedent("""\
+        cells:
+          - source: |
+              print(1)
+              print(2)
+        """)
+        s = StringIO(data)
+>       yml = yaml.load(s)
+              ^^^^^^^^^^^^
+E       TypeError: load() missing 1 required positional argument: 'Loader'
+ipyaml/tests/test_convert.py:99: TypeError
+=========================== short test summary info ============================
+FAILED ipyaml/tests/test_cli.py::test_main_simple - AssertionError: assert {'...
+FAILED ipyaml/tests/test_convert.py::test_nb_to_yaml - TypeError: load() miss...
+FAILED ipyaml/tests/test_convert.py::test_nb_to_yaml_without_outputs - TypeEr...
+FAILED ipyaml/tests/test_convert.py::test_yaml_with_bad_cell_type_raises_error
+4 failed, 4 passed in 0.17s
+===RUNNER===pytest
+===DONE===

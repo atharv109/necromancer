@@ -1,0 +1,28 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_textdata.py ____________________
+tests/test_textdata.py:5: in <module>
+    from thetextdata.textdata import embed, TextItem, TextData
+thetextdata/__init__.py:2: in <module>
+    from thetextdata.textdata import TextData, TextItem  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+thetextdata/textdata.py:5: in <module>
+    from veriservice import VeriClient
+/tmp/.local/lib/python3.13/site-packages/veriservice/__init__.py:12: in <module>
+    from veriservice import veriservice_pb2 as pb
+/tmp/.local/lib/python3.13/site-packages/veriservice/veriservice_pb2.py:36: in <module>
+    _descriptor.FieldDescriptor(
+/tmp/.local/lib/python3.13/site-packages/google/protobuf/descriptor.py:679: in __new__
+    _message.Message._CheckCalledFromGeneratedFile()
+E   TypeError: Descriptors cannot be created directly.
+E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
+E   If you cannot immediately regenerate your protos, some other possible workarounds are:
+E    1. Downgrade the protobuf package to 3.20.x or lower.
+E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+E   
+E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+=========================== short test summary info ============================
+ERROR tests/test_textdata.py - TypeError: Descriptors cannot be created direc...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.32s
+===RUNNER===pytest
+===DONE===

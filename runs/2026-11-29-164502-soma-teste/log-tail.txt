@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+soma/estilo/utils.py:57
+  /work/src/soma-teste-0.1.dev38/soma/estilo/utils.py:57: SyntaxWarning: invalid escape sequence '\.'
+    m = re.match("(^[0-9]{2}\.[0-9]{2}\.[0-9]+)", produto)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.45s
+===RUNNER===pytest
+===DONE===

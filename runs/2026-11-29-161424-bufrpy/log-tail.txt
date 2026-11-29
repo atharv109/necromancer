@@ -1,0 +1,60 @@
+>       from bitstring import ConstBitStream, Bits
+E       ImportError: cannot import name 'ConstBitStream' from 'bitstring' (/tmp/.local/lib/python3.13/site-packages/bitstring/__init__.py)
+bufrpy/bufrdec.py:315: ImportError
+___________________ TestReadBufr.test_uncompressed_operators ___________________
+self = <tests.test_read.TestReadBufr testMethod=test_uncompressed_operators>
+    def test_uncompressed_operators(self):
+>       msg = read_file("data/bt/B0000000000098013001.TXT", "data/bt/D0000000000098013001.TXT", "data/207003.bufr")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_read.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/util.py:17: in read_file
+    return _do_read(b_table_file, d_table_file, bufr_file,
+tests/util.py:14: in _do_read
+    return read_func(f, table)
+           ^^^^^^^^^^^^^^^^^^^
+tests/util.py:18: in <lambda>
+    lambda f, table: bufrpy.decode_file(f, table))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+bufrpy/bufrdec.py:555: in decode_file
+    return decode(ByteStream(f), b_table)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+bufrpy/bufrdec.py:629: in decode
+    section4 = decode_section4(rs, section3.descriptors, section3.n_subsets, section3.flags & FLAG_COMPRESSED)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+stream = <bufrpy.util.ReadableStream object at 0x7ca383d2ac30>
+descriptors = [StrongSequenceDescriptor(code=51772, length=585, descriptor_codes=[263, 289, 531, 532, 49419, 49420, 34563, 1030, 345...ntDescriptor(code=3628, length=22, scale=7, ref=-100000, significance='CHANNEL RADIANCE', unit='(W/m**2)*(1/sr)*cm')))]
+n_subsets = 2, compressed = 0
+    def decode_section4(stream, descriptors, n_subsets=1, compressed=False):
+        """
+        Decode Section 4, the data section, of a BUFR message into a :class:`.Section4` object.
+        :param ReadableStream stream: BUFR message, starting at section 4
+        :param descriptors: List of descriptors specifying message structure
+        :param int n_subsets: Number of data subsets, from section 3
+        :param bool compressed: Whether message data is compressed or not, from section 3
+        :raises NotImplementedError: if the message contains operator descriptors
+        :raises NotImplementedError: if the message contains sequence descriptors
+        """
+        REPLICATION_DESCRIPTORS = set([fxy2int("031000"), fxy2int("031001"), fxy2int("031002")])
+        REPETITION_DESCRIPTORS = set([fxy2int("031011"), fxy2int("031012")])
+>       from bitstring import ConstBitStream, Bits
+E       ImportError: cannot import name 'ConstBitStream' from 'bitstring' (/tmp/.local/lib/python3.13/site-packages/bitstring/__init__.py)
+bufrpy/bufrdec.py:315: ImportError
+=========================== short test summary info ============================
+FAILED tests/test_basic.py::TestSectionOps::test_equality - ImportError: cann...
+FAILED tests/test_read.py::TestReadBufr::test_208035 - ImportError: cannot im...
+FAILED tests/test_read.py::TestReadBufr::test_IOZX11 - assert 0 == 10
+FAILED tests/test_read.py::TestReadBufr::test_associated - ImportError: canno...
+FAILED tests/test_read.py::TestReadBufr::test_change_refval - ImportError: ca...
+FAILED tests/test_read.py::TestReadBufr::test_compressed_change_refval - Impo...
+FAILED tests/test_read.py::TestReadBufr::test_compressed_delayed_repetition
+FAILED tests/test_read.py::TestReadBufr::test_compressed_operators - ImportEr...
+FAILED tests/test_read.py::TestReadBufr::test_delayed_repetition - ImportErro...
+FAILED tests/test_read.py::TestReadBufr::test_multiple_segments - ImportError...
+FAILED tests/test_read.py::TestReadBufr::test_replication_sequence - ImportEr...
+FAILED tests/test_read.py::TestReadBufr::test_sequence - ImportError: cannot ...
+FAILED tests/test_read.py::TestReadBufr::test_uncompressed_operators - Import...
+13 failed in 0.43s
+===RUNNER===pytest
+===DONE===

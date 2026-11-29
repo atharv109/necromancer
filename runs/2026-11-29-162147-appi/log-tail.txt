@@ -1,0 +1,60 @@
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+...............................................                          [100%]
+=============================== warnings summary ===============================
+appi/ebuild.py:152
+  /work/src/appi-0.2.5/appi/ebuild.py:152: SyntaxWarning: invalid escape sequence '\s'
+    return set(re.findall('[+-]?([^\s]+)', self.vars['IUSE']))
+test/test_atom.py:9
+  /work/src/appi-0.2.5/test/test_atom.py:9: PytestCollectionWarning: cannot collect test class 'TestAtomValidityMetaclass' because it has a __init__ constructor (from: test/test_atom.py)
+    class TestAtomValidityMetaclass(type(TestCase)):
+test/test_atom.py:52
+  /work/src/appi-0.2.5/test/test_atom.py:52: PytestCollectionWarning: cannot collect test class 'TestQueryAtomStrMetaclass' because it has a __init__ constructor (from: test/test_atom.py)
+    class TestQueryAtomStrMetaclass(type(TestCase)):
+test/test_atom.py:80
+  /work/src/appi-0.2.5/test/test_atom.py:80: PytestCollectionWarning: cannot collect test class 'TestDependAtomStrMetaclass' because it has a __init__ constructor (from: test/test_atom.py)
+    class TestDependAtomStrMetaclass(type(TestCase)):
+test/test_atom.py:108
+  /work/src/appi-0.2.5/test/test_atom.py:108: PytestCollectionWarning: cannot collect test class 'TestGetVersionMetaclass' because it has a __init__ constructor (from: test/test_atom.py)
+    class TestGetVersionMetaclass(type(TestCase)):
+test/test_atom.py:148
+  /work/src/appi-0.2.5/test/test_atom.py:148: PytestCollectionWarning: cannot collect test class 'TestGetVersionGlobPatternMetaclass' because it has a __init__ constructor (from: test/test_atom.py)
+    class TestGetVersionGlobPatternMetaclass(type(TestCase)):
+test/test_atom.py:181
+  /work/src/appi-0.2.5/test/test_atom.py:181: PytestCollectionWarning: cannot collect test class 'TestGetGlobPatternMetaclass' because it has a __init__ constructor (from: test/test_atom.py)
+    class TestGetGlobPatternMetaclass(type(TestCase)):
+test/test_atom.py:230
+  /work/src/appi-0.2.5/test/test_atom.py:230: PytestCollectionWarning: cannot collect test class 'TestQueryAtomValidityMetaclass' because it has a __init__ constructor (from: test/test_atom.py)
+    class TestQueryAtomValidityMetaclass(type(TestCase)):
+test/test_ebuild.py:11
+  /work/src/appi-0.2.5/test/test_ebuild.py:11: PytestCollectionWarning: cannot collect test class 'TestEbuildValidityMetaclass' because it has a __init__ constructor (from: test/test_ebuild.py)
+    class TestEbuildValidityMetaclass(type(TestCase)):
+test/test_ebuild.py:88
+  /work/src/appi-0.2.5/test/test_ebuild.py:88: PytestCollectionWarning: cannot collect test class 'TestGetVersionMetaclass' because it has a __init__ constructor (from: test/test_ebuild.py)
+    class TestGetVersionMetaclass(type(TestCase)):
+test/test_ebuild.py:117
+  /work/src/appi-0.2.5/test/test_ebuild.py:117: PytestCollectionWarning: cannot collect test class 'TestMatchesAtomMetaclass' because it has a __init__ constructor (from: test/test_ebuild.py)
+    class TestMatchesAtomMetaclass(type(TestCase)):
+test/test_ebuild.py:167
+  /work/src/appi-0.2.5/test/test_ebuild.py:167: PytestCollectionWarning: cannot collect test class 'TestDbDirMetaclass' because it has a __init__ constructor (from: test/test_ebuild.py)
+    class TestDbDirMetaclass(type(TestCase)):
+test/test_version.py:8
+  /work/src/appi-0.2.5/test/test_version.py:8: PytestCollectionWarning: cannot collect test class 'TestVersionValidityMetaclass' because it has a __init__ constructor (from: test/test_version.py)
+    class TestVersionValidityMetaclass(type(TestCase)):
+test/test_version.py:16
+  /work/src/appi-0.2.5/test/test_version.py:16: PytestCollectionWarning: cannot collect test class 'TestVersionComparisonMetaclass' because it has a __init__ constructor (from: test/test_version.py)
+    class TestVersionComparisonMetaclass(type(TestCase)):
+test/test_version.py:61
+  /work/src/appi-0.2.5/test/test_version.py:61: PytestCollectionWarning: cannot collect test class 'TestInvalidVersionMetaclass' because it has a __init__ constructor (from: test/test_version.py)
+    class TestInvalidVersionMetaclass(type(TestCase)):
+test/test_version.py:87
+  /work/src/appi-0.2.5/test/test_version.py:87: PytestCollectionWarning: cannot collect test class 'TestTupleMetaclass' because it has a __init__ constructor (from: test/test_version.py)
+    class TestTupleMetaclass(type(TestCase)):
+test/test_version.py:170
+  /work/src/appi-0.2.5/test/test_version.py:170: PytestCollectionWarning: cannot collect test class 'TestStartswithMetaclass' because it has a __init__ constructor (from: test/test_version.py)
+    class TestStartswithMetaclass(type(TestCase)):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6743 passed, 17 warnings in 2.69s
+===RUNNER===pytest
+===DONE===

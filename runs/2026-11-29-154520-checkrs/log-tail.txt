@@ -1,0 +1,60 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/unit/test_chart_data.py ________________
+ImportError while importing test module '/work/src/checkrs-0.2.0/tests/unit/test_chart_data.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_chart_data.py:13: in <module>
+    from checkrs import ChartData
+/tmp/.local/lib/python3.13/site-packages/checkrs/__init__.py:7: in <module>
+    from .base import ChartData  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/checkrs/base.py:16: in <module>
+    from checkrs.utils import progress
+/tmp/.local/lib/python3.13/site-packages/checkrs/utils.py:13: in <module>
+    from scipy.stats import itemfreq
+E   ImportError: cannot import name 'itemfreq' from 'scipy.stats' (/tmp/.local/lib/python3.13/site-packages/scipy/stats/__init__.py)
+______________ ERROR collecting tests/unit/test_chart_protocol.py ______________
+ImportError while importing test module '/work/src/checkrs-0.2.0/tests/unit/test_chart_protocol.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_chart_protocol.py:13: in <module>
+    from checkrs import ChartData
+/tmp/.local/lib/python3.13/site-packages/checkrs/__init__.py:7: in <module>
+    from .base import ChartData  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/checkrs/base.py:16: in <module>
+    from checkrs.utils import progress
+/tmp/.local/lib/python3.13/site-packages/checkrs/utils.py:13: in <module>
+    from scipy.stats import itemfreq
+E   ImportError: cannot import name 'itemfreq' from 'scipy.stats' (/tmp/.local/lib/python3.13/site-packages/scipy/stats/__init__.py)
+_________________ ERROR collecting tests/unit/test_sim_cdf.py __________________
+ImportError while importing test module '/work/src/checkrs-0.2.0/tests/unit/test_sim_cdf.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_sim_cdf.py:13: in <module>
+    from checkrs import ChartData
+/tmp/.local/lib/python3.13/site-packages/checkrs/__init__.py:7: in <module>
+    from .base import ChartData  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/checkrs/base.py:16: in <module>
+    from checkrs.utils import progress
+/tmp/.local/lib/python3.13/site-packages/checkrs/utils.py:13: in <module>
+    from scipy.stats import itemfreq
+E   ImportError: cannot import name 'itemfreq' from 'scipy.stats' (/tmp/.local/lib/python3.13/site-packages/scipy/stats/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/unit/test_chart_data.py
+ERROR tests/unit/test_chart_protocol.py
+ERROR tests/unit/test_sim_cdf.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 3.83s
+===RUNNER===pytest
+===DONE===

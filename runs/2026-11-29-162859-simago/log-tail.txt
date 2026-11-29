@@ -1,0 +1,60 @@
+        """
+        properties = []
+        for obj in probab_objects:
+            properties.append(obj.property_name)
+        for obj in probab_objects:
+            if obj.conditions is not None:
+>               assert obj.conditions.property_name.values.all() in properties, (
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    obj.property_name
+                    + ", conditions references undefined "
+                    + "properties"
+                )
+E               AssertionError: age, conditions references undefined properties
+simago/probability.py:401: AssertionError
+----------------------------- Captured stdout call -----------------------------
+YAML folder: ./tests/testdata/PopulationClass/
+Found YAML files:
+['./tests/testdata/PopulationClass/1_sex.yml', './tests/testdata/PopulationClass/2_age.yml', './tests/testdata/PopulationClass/3_income.yml']
+Population size: 100
+Random seed: 100
+------------------------
+YAML folder: ./tests/testdata/PopulationClass/
+Found YAML files:
+['./tests/testdata/PopulationClass/1_sex.yml', './tests/testdata/PopulationClass/2_age.yml', './tests/testdata/PopulationClass/3_income.yml']
+------------------------
+Defined properties:
+['sex', 'age', 'income']
+=============================== warnings summary ===============================
+tests/test_population.py: 14 warnings
+tests/test_probability.py: 4 warnings
+  /work/src/simago-0.3.2/simago/probability.py:98: Pandas4Warning: The inplace keyword in DataFrame.drop_duplicates is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    .drop_duplicates(inplace=False)
+tests/test_population.py: 14 warnings
+tests/test_probability.py: 4 warnings
+  /work/src/simago-0.3.2/simago/probability.py:110: Pandas4Warning: The inplace keyword in DataFrame.drop_duplicates is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    .drop_duplicates(inplace=False)
+tests/test_population.py::test_PopClass_get_conditional_population
+tests/test_population.py::test_PopClass_update
+tests/test_population.py::test_PopClass_update
+tests/test_population.py::test_PopClass_update
+tests/test_population.py::test_PopClass_export
+  /work/src/simago-0.3.2/simago/probability.py:199: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    population.reset_index(inplace=True, drop=False)
+tests/test_population.py::test_PopClass_get_conditional_population
+tests/test_population.py::test_PopClass_update
+tests/test_population.py::test_PopClass_update
+tests/test_population.py::test_PopClass_update
+tests/test_population.py::test_PopClass_export
+  /work/src/simago-0.3.2/simago/probability.py:280: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    population.reset_index(inplace=True, drop=False)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_population.py::test_generate_population - AssertionError: a...
+1 failed, 20 passed, 46 warnings in 1.54s
+===RUNNER===pytest
+===DONE===

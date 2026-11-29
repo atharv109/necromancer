@@ -1,0 +1,60 @@
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+extra_metrics/test/test_softwarepatches.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+extra_metrics/package.py:10: in get_package_resource_json
+    return json.loads(get_package_resource_string(package_path, filename).decode('utf-8'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+extra_metrics/package.py:6: in get_package_resource_string
+    return pkg_resources.resource_string(package_path, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:1397: in resource_string
+    return get_provider(package_or_requirement).get_resource_string(
+/tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:1679: in get_resource_string
+    return self._get(self._fn(self.module_path, resource_name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <pkg_resources.DefaultProvider object at 0x73a457bdf980>
+path = '/work/src/filewave-extra-metrics-1.0.46/extra_metrics/test/software-update-testdata.json'
+    def _get(self, path) -> bytes:
+>       with open(path, 'rb') as stream:
+             ^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/filewave-extra-metrics-1.0.46/extra_metrics/test/software-update-testdata.json'
+/tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:1914: FileNotFoundError
+____ TestSoftwarePatchFetching.test_that_zero_data_doesnt_cause_bad_things _____
+self = <extra_metrics.test.test_softwarepatches.TestSoftwarePatchFetching testMethod=test_that_zero_data_doesnt_cause_bad_things>
+    def setUp(self):
+>       self.json_data = get_package_resource_json("extra_metrics.test", "software-update-testdata.json")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+extra_metrics/test/test_softwarepatches.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+extra_metrics/package.py:10: in get_package_resource_json
+    return json.loads(get_package_resource_string(package_path, filename).decode('utf-8'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+extra_metrics/package.py:6: in get_package_resource_string
+    return pkg_resources.resource_string(package_path, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:1397: in resource_string
+    return get_provider(package_or_requirement).get_resource_string(
+/tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:1679: in get_resource_string
+    return self._get(self._fn(self.module_path, resource_name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <pkg_resources.DefaultProvider object at 0x73a457aa3a10>
+path = '/work/src/filewave-extra-metrics-1.0.46/extra_metrics/test/software-update-testdata.json'
+    def _get(self, path) -> bytes:
+>       with open(path, 'rb') as stream:
+             ^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/filewave-extra-metrics-1.0.46/extra_metrics/test/software-update-testdata.json'
+/tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:1914: FileNotFoundError
+=============================== warnings summary ===============================
+extra_metrics/application.py:4
+  /work/src/filewave-extra-metrics-1.0.46/extra_metrics/application.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED extra_metrics/test/test_softwarepatches.py::TestEval21SoftwarePatch::test_that_software_patch_data_totals_are_correct
+FAILED extra_metrics/test/test_softwarepatches.py::TestSoftwarePatchFetching::test_that_software_patch_data_totals_are_correct
+FAILED extra_metrics/test/test_softwarepatches.py::TestSoftwarePatchFetching::test_that_zero_data_doesnt_cause_bad_things
+3 failed, 28 passed, 1 warning in 0.83s
+===RUNNER===pytest
+===DONE===

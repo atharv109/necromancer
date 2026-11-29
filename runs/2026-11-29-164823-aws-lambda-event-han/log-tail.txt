@@ -1,0 +1,23 @@
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/models/test_sns_message.py _______________
+Fixture "sns_event" called directly. Fixtures are not meant to be called directly,
+but are created automatically when test functions request them as parameters.
+See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and
+https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly
+_____________ ERROR collecting tests/test_lambda_event_handler.py ______________
+Fixture "sns_event" called directly. Fixtures are not meant to be called directly,
+but are created automatically when test functions request them as parameters.
+See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and
+https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly
+=============================== warnings summary ===============================
+tests/fixtures.py:10
+  /work/src/aws_lambda_event_handler-0.0.3/tests/fixtures.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    TIMESTAMP = datetime.datetime.utcnow().isoformat(timespec='milliseconds') + 'Z'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/models/test_sns_message.py - Failed: Fixture "sns_event" called d...
+ERROR tests/test_lambda_event_handler.py - Failed: Fixture "sns_event" called...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 2 errors in 0.08s
+===RUNNER===pytest
+===DONE===

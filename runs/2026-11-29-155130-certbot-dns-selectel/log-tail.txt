@@ -1,0 +1,30 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+________________________ AuthenticatorTest.test_perform ________________________
+self = <certbot_dns_selectel.dns_selectel_test.AuthenticatorTest testMethod=test_perform>
+    def test_perform(self):
+>       self.auth.perform([self.achall])
+certbot_dns_selectel/dns_selectel_test.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/certbot/plugins/dns_common.py:84: in perform
+    display_util.notify("Waiting %d seconds for DNS changes to propagate" %
+/tmp/.local/lib/python3.13/site-packages/certbot/display/util.py:33: in notify
+    obj.get_display().notification(msg, pause=False, decorate=False, wrap=False)
+    ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def get_display() -> Union[FileDisplay, NoninteractiveDisplay]:
+        """Get the display utility.
+        :return: the display utility
+        :rtype: Union[FileDisplay, NoninteractiveDisplay]
+        :raise: ValueError if the display utility is not configured yet.
+        """
+        if not _SERVICE.display:
+>           raise ValueError("This function was called too early in Certbot's execution "
+                             "as the display utility hasn't been configured yet.")
+E           ValueError: This function was called too early in Certbot's execution as the display utility hasn't been configured yet.
+/tmp/.local/lib/python3.13/site-packages/certbot/_internal/display/obj.py:555: ValueError
+=========================== short test summary info ============================
+FAILED certbot_dns_selectel/dns_selectel_test.py::AuthenticatorTest::test_perform
+1 failed, 4 passed in 0.37s
+===RUNNER===pytest
+===DONE===

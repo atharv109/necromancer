@@ -1,0 +1,39 @@
+--- a/tests/test_functional.py
++++ b/tests/test_functional.py
+@@ -60,7 +60,7 @@
+ 
+ RESOLVER = yaml.load(RESOLVER_CASES)
+ 
+-@pytest.mark.parametrize('case', RESOLVER.keys())
++@pytest.mark.parametrize('case', list(RESOLVER.keys()))
+ def test_path_resolver(loader, case):
+     case = RESOLVER[case]
+     result = []
+--- a/tests/test_multi_constructor.py
++++ b/tests/test_multi_constructor.py
+@@ -32,12 +32,12 @@
+ 
+ 
+ 
+-@pytest.mark.parametrize('case', DECLARED_ATTR_CASES.keys())
++@pytest.mark.parametrize('case', list(DECLARED_ATTR_CASES.keys()))
+ def test_multi_constructor_with_declared_attrs(case):
+     from tests.samples import multi_constructor
+     assert multi_constructor.declared[case] == DECLARED_ATTR_CASES[case]
+ 
+-@pytest.mark.parametrize('case', UNDECLARED_ATTR_CASES.keys())
++@pytest.mark.parametrize('case', list(UNDECLARED_ATTR_CASES.keys()))
+ def test_multi_constructor_with_undeclared_attrs(case):
+     from tests.samples import multi_constructor
+     assert multi_constructor.undeclared[case] == UNDECLARED_ATTR_CASES[case]
+--- a/tests/test_path_resolver.py
++++ b/tests/test_path_resolver.py
+@@ -193,7 +193,7 @@
+ UNIT = yaml.load(UNIT_CASES)
+ 
+ 
+-@pytest.mark.parametrize('case', UNIT.keys())
++@pytest.mark.parametrize('case', list(UNIT.keys()))
+ def test_path_resolver(loader, mocked_add_path_resolver, case):
+     case = UNIT[case]
+     initial_extensions = len(loader.extensions)

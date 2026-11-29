@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+          return run_commands(dist)
+        File "/tmp/pip-build-env-apu4nieb/overlay/lib/python3.13/site-packages/setuptools/_distutils/core.py", line 184, in run_commands
+          dist.run_commands()
+          ~~~~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-apu4nieb/overlay/lib/python3.13/site-packages/setuptools/_distutils/dist.py", line 1028, in run_commands
+          self.run_command(cmd)
+          ~~~~~~~~~~~~~~~~^^^^^
+        File "/tmp/pip-build-env-apu4nieb/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 1106, in run_command
+          super().run_command(command)
+          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/tmp/pip-build-env-apu4nieb/overlay/lib/python3.13/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+          cmd_obj.run()
+          ~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-apu4nieb/overlay/lib/python3.13/site-packages/setuptools/command/bdist_wheel.py", line 489, in run
+          self.run_command("install")
+          ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+        File "/tmp/pip-build-env-apu4nieb/overlay/lib/python3.13/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+          self.distribution.run_command(command)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/tmp/pip-build-env-apu4nieb/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 1106, in run_command
+          super().run_command(command)
+          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/tmp/pip-build-env-apu4nieb/overlay/lib/python3.13/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+          cmd_obj.run()
+          ~~~~~~~~~~~^^
+        File "<string>", line 21, in run
+        File "<string>", line 26, in _download_spacy_es
+      ModuleNotFoundError: No module named 'spacy'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for jollyjumper
+Failed to build jollyjumper
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> jollyjumper

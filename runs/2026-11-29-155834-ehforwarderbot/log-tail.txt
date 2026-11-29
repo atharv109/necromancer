@@ -1,0 +1,10 @@
+ImportError while loading conftest '/work/src/repo/tests/conftest.py'.
+tests/conftest.py:7: in <module>
+    import ehforwarderbot.config
+ehforwarderbot/config.py:9: in <module>
+    from . import utils, coordinator
+ehforwarderbot/utils.py:9: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

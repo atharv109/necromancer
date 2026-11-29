@@ -1,0 +1,19 @@
+...........F.....................                                        [100%]
+=================================== FAILURES ===================================
+_________________________________ test_do_dots _________________________________
+empty_templite = <leezy.templite.Templite object at 0x7749b7c570b0>
+    def test_do_dots(empty_templite):
+        t = empty_templite
+        assert 'N' == t._do_dots('name', 'upper', '0')
+        import sys
+>       assert 'Win32' == t._do_dots(sys, 'platform', 'title')
+E       AssertionError: assert 'Win32' == 'Linux'
+E         
+E         - Linux
+E         + Win32
+leezy/templite_test.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED leezy/templite_test.py::test_do_dots - AssertionError: assert 'Win32' ...
+1 failed, 32 passed in 0.22s
+===RUNNER===pytest
+===DONE===

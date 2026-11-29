@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+______________________ ERROR collecting czml/test_main.py ______________________
+ImportError while importing test module '/work/src/czml-0.3.3/czml/test_main.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+czml/__init__.py:18: in <module>
+    from .czml import CZML, CZMLPacket
+czml/czml.py:46: in <module>
+    from pygeoif.geometry import as_shape as asShape
+E   ImportError: cannot import name 'as_shape' from 'pygeoif.geometry' (/tmp/.local/lib/python3.13/site-packages/pygeoif/geometry.py)
+=========================== short test summary info ============================
+ERROR czml/test_main.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s
+===RUNNER===pytest
+===DONE===

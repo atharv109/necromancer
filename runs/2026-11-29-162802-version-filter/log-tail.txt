@@ -1,0 +1,51 @@
+.......................................................FFF.............. [ 84%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+__________________________________ test_caret __________________________________
+    def test_caret():
+        mask = '^1.0.0'
+        versions = ['1.0.0', '1.0.1', '1.1.0', '1.2.0-alpha', '2.0.0', '2.0.0-beta']
+        current_version = '1.0.0'
+        subset = VersionFilter.semver_filter(mask, versions, current_version)
+>       assert(2 == len(subset))
+E       AssertionError: assert 2 == 4
+E        +  where 4 = len(['1.0.1', '1.1.0', '1.2.0-alpha', '2.0.0-beta'])
+tests/test_version_filter.py:457: AssertionError
+_________________________ test_caret_babel_cli_example _________________________
+    def test_caret_babel_cli_example():
+        mask = '^L.L.L'
+        versions = [
+            '6.24.0',
+            '7.0.0-alpha.3',
+            '7.0.0-alpha.4',
+            '7.0.0-alpha.6',
+            '7.0.0-alpha.7',
+            '6.24.1',
+            '7.0.0-alpha.8',
+            '7.0.0-alpha.9',
+            '7.0.0-alpha.10',
+            '7.0.0-alpha.11',
+            '7.0.0-alpha.12',
+            '7.0.0-alpha.14',
+        ]
+        current_version = '6.24.0'
+        subset = VersionFilter.semver_filter(mask, versions, current_version)
+>       assert(1 == len(subset))
+E       AssertionError: assert 1 == 11
+E        +  where 11 = len(['6.24.1', '7.0.0-alpha.3', '7.0.0-alpha.4', '7.0.0-alpha.6', '7.0.0-alpha.7', '7.0.0-alpha.8', ...])
+tests/test_version_filter.py:480: AssertionError
+______________________________ test_semver_caret _______________________________
+    def test_semver_caret():
+        spec = Spec('^1.0.0')
+        assert(Version('1.1.0') in spec)
+>       assert(Version('1.1.0-alpha') not in spec)
+E       AssertionError: assert Version('1.1.0-alpha') not in <Spec: (<SpecItem: ^ Version('1.0.0', partial=True)>,)>
+E        +  where Version('1.1.0-alpha') = Version('1.1.0-alpha')
+tests/test_version_filter.py:487: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_version_filter.py::test_caret - AssertionError: assert 2 == 4
+FAILED tests/test_version_filter.py::test_caret_babel_cli_example - Assertion...
+FAILED tests/test_version_filter.py::test_semver_caret - AssertionError: asse...
+3 failed, 82 passed in 0.10s
+===RUNNER===pytest
+===DONE===

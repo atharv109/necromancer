@@ -1,0 +1,60 @@
+>       return abs(fval - 0.0) <= 0.000001
+                   ^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'decimal.Decimal' and 'float'
+/tmp/.local/lib/python3.13/site-packages/ofxstatement/plugins/betterment.py:131: TypeError
+_______________ TestBettermentEmpties.testAccountFilterZerosAll ________________
+self = <tests.test_betterment.TestBettermentEmpties testMethod=testAccountFilterZerosAll>
+    def testAccountFilterZerosAll(self):
+        """All lines filtered by zeros policy."""
+>       stmt = BettermentPlugin(None, {}).get_parser(ALL_ZERO_CSV_PATH).parse()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_betterment.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/ofxstatement/plugins/betterment.py:87: in parse
+    stmt_line = self.parse_record(line)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/ofxstatement/plugins/betterment.py:110: in parse_record
+    if self.statement.filter_zeros and is_zero(stmt_line.amount):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fval = Decimal('0.00')
+    def is_zero(fval):
+        """Returns whether the given float is an approximation of zero."""
+>       return abs(fval - 0.0) <= 0.000001
+                   ^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'decimal.Decimal' and 'float'
+/tmp/.local/lib/python3.13/site-packages/ofxstatement/plugins/betterment.py:131: TypeError
+_________________ TestBettermentEmpties.testEmptyEndingBalance _________________
+self = <tests.test_betterment.TestBettermentEmpties testMethod=testEmptyEndingBalance>
+    def testEmptyEndingBalance(self):
+        """Strip out pending transactions."""
+>       stmt = BettermentPlugin(None, {}).get_parser(BLANK_BAL_PATH).parse()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_betterment.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/ofxstatement/plugins/betterment.py:87: in parse
+    stmt_line = self.parse_record(line)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/ofxstatement/plugins/betterment.py:110: in parse_record
+    if self.statement.filter_zeros and is_zero(stmt_line.amount):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fval = Decimal('12.35')
+    def is_zero(fval):
+        """Returns whether the given float is an approximation of zero."""
+>       return abs(fval - 0.0) <= 0.000001
+                   ^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'decimal.Decimal' and 'float'
+/tmp/.local/lib/python3.13/site-packages/ofxstatement/plugins/betterment.py:131: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_betterment.py::TestBettermentStatement::testPositiveBalance
+FAILED tests/test_betterment.py::TestBettermentStatement::testPositiveBalanceNov2015
+FAILED tests/test_betterment.py::TestBettermentStatement::testPositiveBalanceNov2015NoCompleted
+FAILED tests/test_betterment.py::TestBettermentStatement::testZeroBalance - T...
+FAILED tests/test_betterment.py::TestBettermentSettings::testAccountNoFilterZeros
+FAILED tests/test_betterment.py::TestBettermentSettings::testBankNoFilterZeros
+FAILED tests/test_betterment.py::TestBettermentEmpties::testAccountFilterZerosAll
+FAILED tests/test_betterment.py::TestBettermentEmpties::testEmptyEndingBalance
+8 failed, 5 passed in 0.08s
+===RUNNER===pytest
+===DONE===

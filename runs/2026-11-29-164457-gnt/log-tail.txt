@@ -1,0 +1,60 @@
+    def _get_axis_number(cls, axis: Axis) -> AxisInt:
+        try:
+>           return cls._AXIS_TO_AXIS_NUMBER[axis]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+/tmp/.local/lib/python3.13/site-packages/pandas/core/generic.py:538: KeyError
+The above exception was the direct cause of the following exception:
+bigpapi_lfcs =                U6 Sequence  ...  Day 21_OVCAR8
+0     AAAGTGGAACTCAGGACATG  ...       0.245427
+1     AAAGTGGAACTCAGGACA...9182  TTCTGACTACAACATCCAGA  ...      -0.377972
+9183  TTCTGACTACAACATCCAGA  ...      -0.333385
+[9184 rows x 10 columns]
+    def test_get_guide_residuals_spline(bigpapi_lfcs):
+>       guide_residuals, model_info_df = gnt.get_guide_residuals(bigpapi_lfcs, ['CD81', 'HPRT intron'],
+                                                                 model='spline', deg=6)
+tests/test_gnt.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+gnt/score.py:569: in get_guide_residuals
+    guide_residuals, model_info_df = fit_models(filtered_anchor_base_scores, fit_genes, model, deg)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gnt/score.py:515: in fit_models
+    residuals, model_info = fit_anchor_model(group_df, fit_genes, model, deg)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gnt/score.py:479: in fit_anchor_model
+    predictions, model_info = model_spline(train_x, train_y, test_x, deg)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gnt/score.py:372: in model_spline
+    train_x = train_x.rename('x', axis=1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/series.py:5724: in rename
+    axis = self._get_axis_number(axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'pandas.Series'>, axis = 1
+    @final
+    @classmethod
+    def _get_axis_number(cls, axis: Axis) -> AxisInt:
+        try:
+            return cls._AXIS_TO_AXIS_NUMBER[axis]
+        except KeyError as err:
+>           raise ValueError(
+                f"No axis named {axis} for object type {cls.__name__}"
+            ) from err
+E           ValueError: No axis named 1 for object type Series
+/tmp/.local/lib/python3.13/site-packages/pandas/core/generic.py:540: ValueError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_gnt.py::test_command_line_interface
+  /work/src/gnt-0.3.2/tests/test_gnt.py:20: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_gnt.py::test_model_quadratic_ols - ValueError: No axis name...
+FAILED tests/test_gnt.py::test_model_spline_glm - ValueError: No axis named 1...
+FAILED tests/test_gnt.py::test_get_guide_residuals_spline - ValueError: No ax...
+3 failed, 15 passed, 2 warnings in 19.22s
+===RUNNER===pytest
+===DONE===

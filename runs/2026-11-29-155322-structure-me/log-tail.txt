@@ -1,0 +1,49 @@
+.F...                                                                    [100%]
+=================================== FAILURES ===================================
+___________________ TestFiles.test_can_create_template_file ____________________
+self = <tests.test_files.TestFiles testMethod=test_can_create_template_file>
+    def test_can_create_template_file(self):
+        create_folder(self.tmp_dir.name, "test_app")
+>       create_file(self.tmp_dir.name, "test_app", "README.md", use_template=True)
+tests/test_files.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+structure_me/helper_functions.py:98: in create_file
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+root_folder = '/tmp/tmpna_na4w9', app_name = 'test_app', file = 'README.md'
+use_template = True
+    def create_file(root_folder, app_name, file, use_template=False):
+        """Create a file in the specified target.
+        Args:
+            root_folder (str): project root folder.
+            app_name (str): project name.
+            file (str): file to be created.
+            use_template (bool, optional): whether or not to use the templates
+        Returns:
+            Nothing.
+        >>> create_file('C:/temp', 'test_app', 'README.md')
+        >>> os.path.exists('C:/temp/test_app/README.md')
+            True
+        """
+        full_file_path = os.path.join(root_folder, app_name, file)
+        content = ""
+        if use_template:
+            if file in ["README.md", "setup.cfg", "setup.py"]:
+                template_folder = os.path.realpath(
+                    os.path.join(os.getcwd(), os.path.dirname(__file__))
+                )
+                try:
+>                   with open(
+                        os.path.join(template_folder, f"data/sample_{file}"),
+                        "r",
+                        encoding="utf-8",
+                    ) as sample:
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/work/src/structure_me-1.7/structure_me/data/sample_README.md'
+structure_me/helper_functions.py:90: FileNotFoundError
+----------------------------- Captured stdout call -----------------------------
+Error reading template sample_README.md
+=========================== short test summary info ============================
+FAILED tests/test_files.py::TestFiles::test_can_create_template_file - FileNo...
+1 failed, 4 passed in 0.03s
+===RUNNER===pytest
+===DONE===

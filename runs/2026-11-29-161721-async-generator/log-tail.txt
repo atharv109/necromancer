@@ -1,0 +1,15 @@
+...........................................                              [100%]
+=============================== warnings summary ===============================
+async_generator/_tests/test_async_generator.py: 31 warnings
+async_generator/_tests/test_util.py: 14 warnings
+  /work/src/async_generator-1.10/async_generator/_impl.py:209: DeprecationWarning: the (type, exc, tb) signature of throw() is deprecated, use the single-arg signature instead.
+    result = fn(*args)
+async_generator/_tests/test_util.py::test_native_contextmanager_do_not_unchain_non_stopiteration_exceptions
+async_generator/_tests/test_util.py::test_native_contextmanager_do_not_unchain_non_stopiteration_exceptions
+async_generator/_tests/test_util.py::test_native_contextmanager_do_not_unchain_non_stopiteration_exceptions
+  /work/src/async_generator-1.10/async_generator/_util.py:53: DeprecationWarning: the (type, exc, tb) signature of athrow() is deprecated, use the single-arg signature instead.
+    await self._agen.athrow(type, value, traceback)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+43 passed, 48 warnings in 0.18s
+===RUNNER===pytest
+===DONE===

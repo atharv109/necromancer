@@ -1,0 +1,60 @@
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command 'ssh -oStrictHostKeyChecking=no -i /tmp/tmp8dk_ys0_ -p 38035 sample-user@localhost echo hello' returned non-zero exit status 127.
+/usr/local/lib/python3.13/subprocess.py:578: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/bin/sh: 1: ssh: not found
+=============================== warnings summary ===============================
+mockssh/test_server.py: 10 warnings
+mockssh/test_sftp.py: 13 warnings
+mockssh/test_streaming.py: 3 warnings
+  /work/src/mock-ssh-server-0.9.1/mockssh/server.py:131: DeprecationWarning: setDaemon() is deprecated, set the daemon attribute instead
+    t.setDaemon(True)
+mockssh/test_server.py: 5 warnings
+mockssh/test_sftp.py: 13 warnings
+mockssh/test_streaming.py: 3 warnings
+  /work/src/mock-ssh-server-0.9.1/mockssh/server.py:152: DeprecationWarning: setDaemon() is deprecated, set the daemon attribute instead
+    t.setDaemon(True)
+mockssh/test_server.py: 4 warnings
+mockssh/test_sftp.py: 13 warnings
+mockssh/test_streaming.py: 3 warnings
+  /work/src/mock-ssh-server-0.9.1/mockssh/server.py:52: DeprecationWarning: setDaemon() is deprecated, set the daemon attribute instead
+    t.setDaemon(True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED mockssh/test_server.py::test_multiple_connections1 - subprocess.Called...
+FAILED mockssh/test_server.py::test_multiple_connections2 - subprocess.Called...
+FAILED mockssh/test_server.py::test_multiple_connections3 - subprocess.Called...
+FAILED mockssh/test_server.py::test_multiple_connections4 - subprocess.Called...
+FAILED mockssh/test_server.py::test_multiple_connections5 - subprocess.Called...
+5 failed, 21 passed, 67 warnings in 4.25s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,26 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: raster_tester (unittest.loader._FailedTest.raster_tester)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: raster_tester
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/raster-tester-0.11.0/raster_tester/__init__.py", line 1, in <module>
+    from .compare import compare, array_compare, compare_properties
+  File "/work/src/raster-tester-0.11.0/raster_tester/compare.py", line 7, in <module>
+    import rasterio
+  File "/tmp/.local/lib/python3.13/site-packages/rasterio/__init__.py", line 25, in <module>
+    from rasterio._base import DatasetBase
+ImportError: libexpat.so.1: cannot open shared object file: No such file or directory
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

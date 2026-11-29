@@ -1,0 +1,29 @@
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_get.py ______________________
+ImportError while importing test module '/work/src/bio2bel_uniprot-0.0.2/tests/test_get.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_get.py:8: in <module>
+    from bio2bel_uniprot import get_mappings_df
+/tmp/.local/lib/python3.13/site-packages/bio2bel_uniprot/__init__.py:5: in <module>
+    from .parser import get_mappings_df, get_slim_mappings_df  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/bio2bel_uniprot/parser.py:11: in <module>
+    from bio2bel.downloading import make_df_getter
+/tmp/.local/lib/python3.13/site-packages/bio2bel/__init__.py:45: in <module>
+    from .manager import AbstractManager, get_bio2bel_manager_classes  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/bio2bel/manager/__init__.py:5: in <module>
+    from .abstract_manager import AbstractManager, get_bio2bel_manager_classes
+/tmp/.local/lib/python3.13/site-packages/bio2bel/manager/abstract_manager.py:13: in <module>
+    from pyobo.cli_utils import verbose_option
+E   ModuleNotFoundError: No module named 'pyobo.cli_utils'
+=========================== short test summary info ============================
+ERROR tests/test_get.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.94s
+===RUNNER===pytest
+===DONE===

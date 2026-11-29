@@ -1,0 +1,14 @@
+ImportError while loading conftest '/work/src/jinjamodificado-2.10/tests/conftest.py'.
+tests/conftest.py:14: in <module>
+    from jinja2 import loaders
+jinja2/__init__.py:33: in <module>
+    from jinja2.environment import Environment, Template
+jinja2/environment.py:15: in <module>
+    from jinja2 import nodes
+jinja2/nodes.py:19: in <module>
+    from jinja2.utils import Markup
+jinja2/utils.py:647: in <module>
+    from markupsafe import Markup, escape, soft_unicode
+E   ImportError: cannot import name 'soft_unicode' from 'markupsafe' (/tmp/.local/lib/python3.13/site-packages/markupsafe/__init__.py)
+===RUNNER===pytest
+===DONE===

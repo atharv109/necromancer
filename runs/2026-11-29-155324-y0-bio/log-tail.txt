@@ -1,0 +1,23 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/io/test_bel.py _____________________
+ImportError while importing test module '/work/src/y0_bio-0.0.1/tests/io/test_bel.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/io/test_bel.py:7: in <module>
+    import pybel
+/tmp/.local/lib/python3.13/site-packages/pybel/__init__.py:12: in <module>
+    from .io.api import dump, load
+/tmp/.local/lib/python3.13/site-packages/pybel/io/__init__.py:10: in <module>
+    from .api import dump, load
+/tmp/.local/lib/python3.13/site-packages/pybel/io/api.py:9: in <module>
+    from pkg_resources import iter_entry_points
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/io/test_bel.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.34s
+===RUNNER===pytest
+===DONE===

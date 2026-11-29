@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/dogoban-0.0.1
+configfile: pyproject.toml
+collected 4 items
+tests/test_dogoban.py ....                                               [100%]
+============================== 4 passed in 0.03s ===============================
+===RUNNER===pytest
+===DONE===

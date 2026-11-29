@@ -1,0 +1,60 @@
+    from custodia.cli import timeout
+/tmp/.local/lib/python3.13/site-packages/custodia/cli/__init__.py:9: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+______________________ ERROR collecting tests/test_ipa.py ______________________
+ImportError while importing test module '/work/src/custodia-0.6.0/tests/test_ipa.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ipa.py:11: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________________ ERROR collecting tests/test_misc.py ______________________
+ImportError while importing test module '/work/src/custodia-0.6.0/tests/test_misc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_misc.py:6: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+____________________ ERROR collecting tests/test_plugins.py ____________________
+ImportError while importing test module '/work/src/custodia-0.6.0/tests/test_plugins.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_plugins.py:6: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+____________________ ERROR collecting tests/test_server.py _____________________
+ImportError while importing test module '/work/src/custodia-0.6.0/tests/test_server.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:9: in <module>
+    from custodia.server.args import parse_args
+/tmp/.local/lib/python3.13/site-packages/custodia/server/__init__.py:7: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/functional/base.py
+ERROR tests/functional/test_basics.py
+ERROR tests/functional/test_container.py
+ERROR tests/functional/test_key.py
+ERROR tests/test_cli.py
+ERROR tests/test_ipa.py
+ERROR tests/test_misc.py
+ERROR tests/test_plugins.py
+ERROR tests/test_server.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 9 errors during collection !!!!!!!!!!!!!!!!!!!!
+9 errors in 0.37s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_json_schemas.py __________________
+ImportError while importing test module '/work/src/0x-json-schemas-2.1.0/test/test_json_schemas.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_json_schemas.py:4: in <module>
+    from zero_ex.json_schemas import _LOCAL_RESOLVER, assert_valid
+/tmp/.local/lib/python3.13/site-packages/zero_ex/json_schemas/__init__.py:16: in <module>
+    from pkg_resources import resource_string
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR test/test_json_schemas.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.07s
+===RUNNER===pytest
+===DONE===

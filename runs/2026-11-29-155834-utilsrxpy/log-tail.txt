@@ -1,0 +1,60 @@
+______________________________ test_sync_iterable ______________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+___________________________ test_slow_sync_iterable ____________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_____________________________ test_sync_exception ______________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/rx/internal/constants.py:4
+  /tmp/.local/lib/python3.13/site-packages/rx/internal/constants.py:4: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    UTC_ZERO = datetime.utcfromtimestamp(0)
+test/test_async_file.py:17
+  /work/src/UtilsRxPY-0.0.8/test/test_async_file.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @mark.asyncio
+test/test_async_iterable.py:25
+  /work/src/UtilsRxPY-0.0.8/test/test_async_iterable.py:25: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @mark.asyncio
+test/test_async_iterable.py:35
+  /work/src/UtilsRxPY-0.0.8/test/test_async_iterable.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @mark.asyncio
+test/test_sync_iterable.py:24
+  /work/src/UtilsRxPY-0.0.8/test/test_sync_iterable.py:24: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @mark.asyncio
+test/test_sync_iterable.py:41
+  /work/src/UtilsRxPY-0.0.8/test/test_sync_iterable.py:41: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @mark.asyncio
+test/test_sync_iterable.py:59
+  /work/src/UtilsRxPY-0.0.8/test/test_sync_iterable.py:59: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @mark.asyncio
+test/test_generator.py: 14 warnings
+  /tmp/.local/lib/python3.13/site-packages/rx/internal/basic.py:17: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return datetime.utcnow()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_async_file.py::test_async_files - Failed: async def function...
+FAILED test/test_async_iterable.py::test_async_iterable - Failed: async def f...
+FAILED test/test_async_iterable.py::test_async_iterable_gen - Failed: async d...
+FAILED test/test_sync_iterable.py::test_sync_iterable - Failed: async def fun...
+FAILED test/test_sync_iterable.py::test_slow_sync_iterable - Failed: async de...
+FAILED test/test_sync_iterable.py::test_sync_exception - Failed: async def fu...
+6 failed, 2 passed, 21 warnings in 0.13s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        with active_context(ctx):
+            _handle_command('north')
+>       assert cmd == expected
+E       AssertionError: assert None == 'north'
+test_adventurelib.py:162: AssertionError
+----------------------------- Captured stdout call -----------------------------
+____________________ test_register_context[confused-south] _____________________
+ctx = 'confused', expected = 'south'
+    @pytest.mark.parametrize('ctx,expected', [
+        (None, 'north'),
+        ('confused', 'south'),
+        ('confused.really', 'cauliflower'),
+    ])
+    def test_register_context(ctx, expected):
+        """The result of a command changes in different contexts."""
+        cmd = None
+        # Register out of order to test tie-breaking by context nesting depth
+        @when('north', dir='north')
+        @when('north', dir='cauliflower', context='confused.really')
+        @when('north', dir='south', context='confused')
+        def func(dir):
+            nonlocal cmd
+            cmd = dir
+        with active_context(ctx):
+            _handle_command('north')
+>       assert cmd == expected
+E       AssertionError: assert None == 'south'
+test_adventurelib.py:162: AssertionError
+----------------------------- Captured stdout call -----------------------------
+______________ test_register_context[confused.really-cauliflower] ______________
+ctx = 'confused.really', expected = 'cauliflower'
+    @pytest.mark.parametrize('ctx,expected', [
+        (None, 'north'),
+        ('confused', 'south'),
+        ('confused.really', 'cauliflower'),
+    ])
+    def test_register_context(ctx, expected):
+        """The result of a command changes in different contexts."""
+        cmd = None
+        # Register out of order to test tie-breaking by context nesting depth
+        @when('north', dir='north')
+        @when('north', dir='cauliflower', context='confused.really')
+        @when('north', dir='south', context='confused')
+        def func(dir):
+            nonlocal cmd
+            cmd = dir
+        with active_context(ctx):
+            _handle_command('north')
+>       assert cmd == expected
+E       AssertionError: assert None == 'cauliflower'
+test_adventurelib.py:162: AssertionError
+----------------------------- Captured stdout call -----------------------------
+=========================== short test summary info ============================
+FAILED test_adventurelib.py::test_register_args - AssertionError: assert None...
+FAILED test_adventurelib.py::test_register_context[None-north] - AssertionErr...
+FAILED test_adventurelib.py::test_register_context[confused-south] - Assertio...
+FAILED test_adventurelib.py::test_register_context[confused.really-cauliflower]
+4 failed, 42 passed in 0.16s
+===RUNNER===pytest
+===DONE===

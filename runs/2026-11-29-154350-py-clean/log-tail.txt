@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "/tmp/.local/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 141, in __makeattr
+    modpath, attrname = self.__map__[name]
+                        ~~~~~~~~~~~~^^^^^^
+KeyError: '__spec__'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "<frozen runpy>", line 194, in _run_module_as_main
+  File "<frozen runpy>", line 151, in _get_module_details
+  File "<frozen runpy>", line 114, in _get_module_details
+  File "/usr/local/lib/python3.13/site-packages/pytest/__init__.py", line 8, in <module>
+    from _pytest._code import ExceptionInfo
+  File "/usr/local/lib/python3.13/site-packages/_pytest/_code/__init__.py", line 5, in <module>
+    from .code import Code
+  File "/usr/local/lib/python3.13/site-packages/_pytest/_code/code.py", line 43, in <module>
+    from _pytest._io import TerminalWriter
+  File "/usr/local/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 3, in <module>
+    from .terminalwriter import get_terminal_width
+  File "/usr/local/lib/python3.13/site-packages/_pytest/_io/terminalwriter.py", line 19, in <module>
+    from ..compat import assert_never
+  File "/usr/local/lib/python3.13/site-packages/_pytest/compat.py", line 32, in <module>
+    LEGACY_PATH = py.path. local
+                  ^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 148, in __makeattr
+    result = importobj(modpath, attrname)
+  File "/tmp/.local/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 69, in importobj
+    module = __import__(modpath, None, None, ['__doc__'])
+  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1323, in _find_and_load_unlocked
+  File "/tmp/.local/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 146, in __makeattr
+    raise AttributeError(name)
+AttributeError: __spec__
+===RUNNER===pytest
+===DONE===

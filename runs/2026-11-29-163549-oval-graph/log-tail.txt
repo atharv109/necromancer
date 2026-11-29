@@ -1,0 +1,60 @@
+        (["--output", str(Path(tempfile.gettempdir() / Path(str(uuid.uuid4()))))]),
+    ])
+    @pytest.mark.usefixtures("remove_generated_reports_in_root")
+    def test_prepare_tree(args):
+        rule = 'xccdf_org.ssgproject.content_rule_package_abrt_removed'
+        client = get_client_json_to_html(rule, args)
+>       TestTools.prepare_tree_test(client, rule)
+tests_oval_graph/test_commands/test_command_line_client/test_client_json_to_html.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests_oval_graph/test_tools.py:101: in prepare_tree_test
+    results_src = client.prepare_data(rules)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+oval_graph/command_line_client/client_html_output.py:27: in prepare_data
+    self.open_results_in_web_browser(paths_to_generated_rules)
+oval_graph/command_line_client/client_html_output.py:81: in open_results_in_web_browser
+    self._open_web_browser(path_to_result)
+oval_graph/command_line_client/client_html_output.py:111: in _open_web_browser
+    default_web_browser_name = webbrowser.get().name
+                               ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+using = None
+    def get(using=None):
+        """Return a browser launcher instance appropriate for the environment."""
+        if _tryorder is None:
+            with _lock:
+                if _tryorder is None:
+                    register_standard_browsers()
+        if using is not None:
+            alternatives = [using]
+        else:
+            alternatives = _tryorder
+        for browser in alternatives:
+            if '%s' in browser:
+                # User gave us a command line, split it into name and args
+                browser = shlex.split(browser)
+                if browser[-1] == '&':
+                    return BackgroundBrowser(browser[:-1])
+                else:
+                    return GenericBrowser(browser)
+            else:
+                # User gave us a browser name or path.
+                try:
+                    command = _browsers[browser.lower()]
+                except KeyError:
+                    command = _synthesize(browser)
+                if command[1] is not None:
+                    return command[1]
+                elif command[0] is not None:
+                    return command[0]()
+>       raise Error("could not locate runnable browser")
+E       webbrowser.Error: could not locate runnable browser
+/usr/local/lib/python3.13/webbrowser.py:69: Error
+=========================== short test summary info ============================
+FAILED tests_oval_graph/test_commands/test_command_line_client/test_client_arf_to_html.py::test_prepare_tree[None]
+FAILED tests_oval_graph/test_commands/test_command_line_client/test_client_arf_to_html.py::test_prepare_tree[args1]
+FAILED tests_oval_graph/test_commands/test_command_line_client/test_client_json_to_html.py::test_prepare_tree[None]
+FAILED tests_oval_graph/test_commands/test_command_line_client/test_client_json_to_html.py::test_prepare_tree[args1]
+4 failed, 176 passed in 24.82s
+===RUNNER===pytest
+===DONE===

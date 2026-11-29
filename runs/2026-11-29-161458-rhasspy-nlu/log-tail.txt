@@ -1,0 +1,60 @@
+/tmp/.local/lib/python3.13/site-packages/networkx/readwrite/graphml.py:345: in GraphML
+    (np.float16, "float"), (np.float_, "float"),
+                            ^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:763: in __getattr__
+    raise AttributeError(
+E   AttributeError: `np.float_` was removed in the NumPy 2.0 release. Use `np.float64` instead.
+_____________________ ERROR collecting tests/test_jsgf.py ______________________
+tests/test_jsgf.py:4: in <module>
+    from rhasspynlu.ini_jsgf import get_expression_count
+rhasspynlu/__init__.py:2: in <module>
+    from .arpa_lm import arpa_to_fst, fst_to_arpa, graph_to_arpa, graph_to_arpa_small
+rhasspynlu/arpa_lm.py:10: in <module>
+    import networkx as nx
+/tmp/.local/lib/python3.13/site-packages/networkx/__init__.py:115: in <module>
+    import networkx.readwrite
+/tmp/.local/lib/python3.13/site-packages/networkx/readwrite/__init__.py:15: in <module>
+    from networkx.readwrite.graphml import *
+/tmp/.local/lib/python3.13/site-packages/networkx/readwrite/graphml.py:314: in <module>
+    class GraphML(object):
+/tmp/.local/lib/python3.13/site-packages/networkx/readwrite/graphml.py:345: in GraphML
+    (np.float16, "float"), (np.float_, "float"),
+                            ^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:763: in __getattr__
+    raise AttributeError(
+E   AttributeError: `np.float_` was removed in the NumPy 2.0 release. Use `np.float64` instead.
+__________________ ERROR collecting tests/test_jsgf_graph.py ___________________
+tests/test_jsgf_graph.py:4: in <module>
+    from rhasspynlu.ini_jsgf import parse_ini
+rhasspynlu/__init__.py:2: in <module>
+    from .arpa_lm import arpa_to_fst, fst_to_arpa, graph_to_arpa, graph_to_arpa_small
+rhasspynlu/arpa_lm.py:10: in <module>
+    import networkx as nx
+/tmp/.local/lib/python3.13/site-packages/networkx/__init__.py:115: in <module>
+    import networkx.readwrite
+/tmp/.local/lib/python3.13/site-packages/networkx/readwrite/__init__.py:15: in <module>
+    from networkx.readwrite.graphml import *
+/tmp/.local/lib/python3.13/site-packages/networkx/readwrite/graphml.py:314: in <module>
+    class GraphML(object):
+/tmp/.local/lib/python3.13/site-packages/networkx/readwrite/graphml.py:345: in GraphML
+    (np.float16, "float"), (np.float_, "float"),
+                            ^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:763: in __getattr__
+    raise AttributeError(
+E   AttributeError: `np.float_` was removed in the NumPy 2.0 release. Use `np.float64` instead.
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/networkx/release.py:136
+  /tmp/.local/lib/python3.13/site-packages/networkx/release.py:136: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    date_info = datetime.datetime.utcfromtimestamp(int(os.environ.get('SOURCE_DATE_EPOCH', time.time())))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_evaluate.py - AttributeError: `np.float_` was removed in the...
+ERROR tests/test_fsticuffs.py - AttributeError: `np.float_` was removed in th...
+ERROR tests/test_g2p.py - AttributeError: `np.float_` was removed in the NumP...
+ERROR tests/test_ini_jsgf.py - AttributeError: `np.float_` was removed in the...
+ERROR tests/test_jsgf.py - AttributeError: `np.float_` was removed in the Num...
+ERROR tests/test_jsgf_graph.py - AttributeError: `np.float_` was removed in t...
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 6 errors in 0.58s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+contrail/security/ca/test/test_ca_impl.py::CertificateAuthorityTestCase::test01_issue_fqdn_cert_with_subj_alt_names
+contrail/security/ca/test/test_ca_impl.py::CertificateAuthorityTestCase::test06_issue_cert_with_custom_ext
+  /work/src/ContrailCA-0.4.0/contrail/security/ca/cert_req.py:30: DeprecationWarning: PKey.generate_key is deprecated. You should use the key generation APIs in cryptography instead.
+    key_pair.generate_key(crypto.TYPE_RSA, nbits_for_key)
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test01_create_ca_cert_and_key
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert_with_subject_alt_names
+  /work/src/ContrailCA-0.4.0/contrail/security/ca/impl.py:259: DeprecationWarning: PKey.generate_key is deprecated. You should use the key generation APIs in cryptography instead.
+    ca_key.generate_key(crypto.TYPE_RSA, cls.MIN_KEY_NBITS_DEFAULT)
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test01_create_ca_cert_and_key
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert_with_subject_alt_names
+  /work/src/ContrailCA-0.4.0/contrail/security/ca/impl.py:264: DeprecationWarning: X509.set_version is deprecated. You should use cryptography's CertificateBuilder instead.
+    ca_cert.set_version(cls.CERTIFICATE_VERSION3)
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test01_create_ca_cert_and_key
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert_with_subject_alt_names
+  /work/src/ContrailCA-0.4.0/contrail/security/ca/impl.py:265: DeprecationWarning: X509.set_serial_number is deprecated. You should use cryptography's CertificateBuilder instead.
+    ca_cert.set_serial_number(1)
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test01_create_ca_cert_and_key
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert_with_subject_alt_names
+  /work/src/ContrailCA-0.4.0/contrail/security/ca/impl.py:268: DeprecationWarning: X509.get_subject is deprecated. You should use cryptography's X.509 APIs instead.
+    subj = ca_cert.get_subject()
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test01_create_ca_cert_and_key
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert_with_subject_alt_names
+  /work/src/ContrailCA-0.4.0/contrail/security/ca/impl.py:272: DeprecationWarning: X509.gmtime_adj_notBefore is deprecated. You should use cryptography's CertificateBuilder instead.
+    ca_cert.gmtime_adj_notBefore(not_before_time)
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test01_create_ca_cert_and_key
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert_with_subject_alt_names
+  /work/src/ContrailCA-0.4.0/contrail/security/ca/impl.py:273: DeprecationWarning: X509.gmtime_adj_notAfter is deprecated. You should use cryptography's CertificateBuilder instead.
+    ca_cert.gmtime_adj_notAfter(not_after_time)
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test01_create_ca_cert_and_key
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert_with_subject_alt_names
+  /work/src/ContrailCA-0.4.0/contrail/security/ca/impl.py:274: DeprecationWarning: X509.get_subject is deprecated. You should use cryptography's X.509 APIs instead.
+    ca_cert.set_issuer(ca_cert.get_subject())
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test01_create_ca_cert_and_key
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert_with_subject_alt_names
+  /work/src/ContrailCA-0.4.0/contrail/security/ca/impl.py:274: DeprecationWarning: X509.set_issuer is deprecated. You should use cryptography's CertificateBuilder instead.
+    ca_cert.set_issuer(ca_cert.get_subject())
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test01_create_ca_cert_and_key
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert
+contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert_with_subject_alt_names
+  /work/src/ContrailCA-0.4.0/contrail/security/ca/impl.py:275: DeprecationWarning: X509.set_pubkey is deprecated. You should use cryptography's CertificateBuilder instead.
+    ca_cert.set_pubkey(ca_key)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED contrail/security/ca/test/test_ca_callout_impl.py::CertificateAuthorityWithCalloutTestCase::test04_issue_certificate
+FAILED contrail/security/ca/test/test_ca_impl.py::CertificateAuthorityTestCase::test01_issue_fqdn_cert_with_subj_alt_names
+FAILED contrail/security/ca/test/test_ca_impl.py::CertificateAuthorityTestCase::test06_issue_cert_with_custom_ext
+FAILED contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test01_create_ca_cert_and_key
+FAILED contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert
+FAILED contrail/security/ca/test/test_cli.py::CertificateAuthorityCLITestCase::test02_issue_cert_with_subject_alt_names
+6 failed, 6 passed, 35 warnings in 0.43s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,16 @@
+........................................................................ [ 22%]
+........................................................................ [ 45%]
+........................................................................ [ 67%]
+........................................................................ [ 90%]
+...............................                                          [100%]
+=============================== warnings summary ===============================
+test/test_daf_hashavua_bavli.py: 3 warnings
+test/test_daf_yomi_bavli_calculator.py: 10 warnings
+test/test_daf_yomi_yerushalmi_calculator.py: 3 warnings
+test/test_mishna_yomis_calculator.py: 10 warnings
+  /work/src/zmanim-0.3.1/zmanim/limudim/limud_calculator.py:104: DeprecationWarning: NotImplemented should not be used in a boolean context
+    offsets = list(filter(None.__ne__, [offset, offset2]))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+319 passed, 26 warnings in 0.80s
+===RUNNER===pytest
+===DONE===

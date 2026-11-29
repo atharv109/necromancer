@@ -1,0 +1,41 @@
+===INSTALLFAIL===
+  File "/usr/local/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib/candidates.py", line 245, in _prepare
+    dist = self._prepare_distribution()
+  File "/usr/local/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib/candidates.py", line 336, in _prepare_distribution
+    return preparer.prepare_linked_requirement(self._ireq, parallel_builds=True)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pip/_internal/operations/prepare.py", line 664, in prepare_linked_requirement
+    return self._prepare_linked_requirement(req, parallel_builds)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pip/_internal/operations/prepare.py", line 783, in _prepare_linked_requirement
+    dist = _get_prepared_distribution(
+        req,
+    ...<4 lines>...
+        self.allow_editables,
+    )
+  File "/usr/local/lib/python3.13/site-packages/pip/_internal/operations/prepare.py", line 82, in _get_prepared_distribution
+    abstract_dist.prepare_distribution_metadata(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        build_env_installer, build_isolation, check_build_deps, allow_editables
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/pip/_internal/distributions/sdist.py", line 63, in prepare_distribution_metadata
+    self._install_build_reqs(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        build_env_installer, build_isolation, allow_editables=allow_editables
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/pip/_internal/distributions/sdist.py", line 160, in _install_build_reqs
+    conflicting, missing = self.req.build_env.check_requirements(build_reqs)
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pip/_internal/build_env/base.py", line 77, in check_requirements
+    req = get_requirement(req_str)
+  File "/usr/local/lib/python3.13/site-packages/pip/_internal/utils/packaging.py", line 44, in get_requirement
+    return Requirement(req_string)
+  File "/usr/local/lib/python3.13/site-packages/pip/_vendor/packaging/requirements.py", line 57, in __init__
+    raise InvalidRequirement(str(e)) from e
+pip._vendor.packaging.requirements.InvalidRequirement: Expected semicolon (after name with no version specifier) or end
+    setuptools>=>=42.0
+              ^

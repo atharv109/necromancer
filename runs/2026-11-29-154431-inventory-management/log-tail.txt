@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_OrderUpToNormal1 _____________________________
+    def test_OrderUpToNormal1():
+        data = NormalDist(40, 20).samples(1000)
+        model = OrderUpToNormal().fit(data)
+        S = model.predict(0, 2, 1, 0.98)
+>       assert approx(S, 191.14, 0.1)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: approx() is not supported in a boolean context.
+E       Did you mean: `assert a == approx(b)`?
+tests/test_OrderUpTo.py:12: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_OrderUpTo.py::test_OrderUpToNormal1 - AssertionError: appro...
+1 failed in 0.28s
+===RUNNER===pytest
+===DONE===

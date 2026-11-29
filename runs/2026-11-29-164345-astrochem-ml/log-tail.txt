@@ -1,0 +1,24 @@
+===INSTALLFAIL===
+Processing ./src/astrochem_ml-0.1.1
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting anytree<3.0.0,>=2.8.0 (from astrochem_ml==0.1.1)
+  Downloading anytree-2.13.0-py3-none-any.whl.metadata (8.0 kB)
+Collecting periodictable<2.0.0,>=1.6.0 (from astrochem_ml==0.1.1)
+  Downloading periodictable-1.7.1.tar.gz (1.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 65.7 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+INFO: pip is looking at multiple versions of astrochem-ml to determine which version is compatible with other requirements. This could take a while.
+ERROR: Could not find a version that satisfies the requirement rdkit-pypi<2022.0.0,>=2021.9.2 (from astrochem-ml) (from versions: none)
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: No matching distribution found for rdkit-pypi<2022.0.0,>=2021.9.2

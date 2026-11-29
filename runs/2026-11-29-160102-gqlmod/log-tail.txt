@@ -1,0 +1,38 @@
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_gql.py ______________________
+tests/test_gql.py:3: in <module>
+    import testmod.queries  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+/tmp/.local/lib/python3.13/site-packages/import_x/__init__.py:58: in exec_module
+    self.handle_module(module, module.__spec__.origin)
+gqlmod/importer.py:147: in handle_module
+    provider, gast, schema, errors = load_and_validate(path)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+gqlmod/importer.py:132: in load_and_validate
+    schema = query_for_schema(provider)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+gqlmod/providers.py:101: in query_for_schema
+    prov = get_provider(provider)
+           ^^^^^^^^^^^^^^^^^^^^^^
+gqlmod/providers.py:53: in get_provider
+    return _get_pmap()[name]
+           ^^^^^^^^^^^^^^^^^
+gqlmod/providers.py:34: in __missing__
+    factory = load_provider_factory(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+gqlmod/providers.py:26: in load_provider_factory
+    ep = next([e for e in importlib.metadata.entry_points(group='graphql_providers') if e.name == name])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'list' object is not an iterator
+=========================== short test summary info ============================
+ERROR tests/test_gql.py - TypeError: 'list' object is not an iterator
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.23s
+===RUNNER===pytest
+===DONE===

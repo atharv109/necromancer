@@ -1,0 +1,27 @@
+...F..........                                                           [100%]
+=================================== FAILURES ===================================
+___________________________ test_process_curve_basic ___________________________
+    def test_process_curve_basic():
+        with PDFWriter(Path("test.basic.pdf")) as doc:
+            mu = 0.5
+            pph = 4.0
+            curve = pandas.Series(
+                data=[numpy.exp(mu * i / pph) for i in range(100)],
+                index=[i / pph for i in range(100)],
+            )
+            result = process_curve(curve, constrain_n0=True, n0=0.0)
+            # self.assertAlmostEqual(mu, slope, 6, msg='growth rate (mu)={}'.format(mu))
+            doc.write("#0 n0=1", result)
+            print(result.growth_phases)
+>           assert len(result.growth_phases) == 1
+E           assert 2 == 1
+E            +  where 2 = len([GrowthPhase(start=22.25, end=24.75, slope=np.float64(0.5000000000000002), intercept=np.float64(1.199040866595165e-14)...p.float64(4.4408920985006247e-16), n0=0.0, SNR=np.float64(2.4736985288650326e+30), rank=np.float64(57.61814135349161))])
+E            +    where [GrowthPhase(start=22.25, end=24.75, slope=np.float64(0.5000000000000002), intercept=np.float64(1.199040866595165e-14)...p.float64(4.4408920985006247e-16), n0=0.0, SNR=np.float64(2.4736985288650326e+30), rank=np.float64(57.61814135349161))] = AnnotatedGrowthCurve(series=0.00          1.000000\n0.25          1.133148\n0.50          1.284025\n0.75          1.45499....float64(4.4408920985006247e-16), n0=0.0, SNR=np.float64(2.4736985288650326e+30), rank=np.float64(57.61814135349161))]).growth_phases
+tests/api_test.py:66: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[GrowthPhase(start=22.25, end=24.75, slope=np.float64(0.5000000000000002), intercept=np.float64(1.199040866595165e-14), n0=0.0, SNR=np.float64(3.6000625345638717e+30), rank=np.float64(100.0)), GrowthPhase(start=1.25, end=3.0, slope=np.float64(0.5000000000000001), intercept=np.float64(4.4408920985006247e-16), n0=0.0, SNR=np.float64(2.4736985288650326e+30), rank=np.float64(57.61814135349161))]
+=========================== short test summary info ============================
+FAILED tests/api_test.py::test_process_curve_basic - assert 2 == 1
+1 failed, 13 passed in 2.41s
+===RUNNER===pytest
+===DONE===

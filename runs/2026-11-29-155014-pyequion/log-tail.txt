@@ -1,0 +1,60 @@
+self = <pyequion.core.MassBalance object at 0x7d01fd995cc0>
+species = [<pyequion.core.Specie object at 0x7d01fdb647e0>, <pyequion.core.Specie object at 0x7d01fdb64890>, <pyequion.core.Spec...t at 0x7d01fdb649f0>, <pyequion.core.Specie object at 0x7d01fdb64aa0>, <pyequion.core.Specie object at 0x7d01fdb64b50>]
+c_feed = array([], dtype=float64)
+    def mass_balance(self, species, c_feed):
+        "Calculation residual: feed - the sum of species"
+        summed = np.sum(
+            np.array(
+                [
+                    self.stoic_coefs[j]
+                    * 10.0 ** (species[self.idx_species[j]].logc)
+                    for j in range(len(self.idx_species))
+                ]
+            )
+        )
+        if self.feed_is_unknown:
+            mb = 0.0 - summed
+        else:
+            feed_summed = 0.0  # np.array([0.0])
+            for i_f, coef in self.idx_feed:
+>               feed_summed += c_feed[i_f] * coef
+                               ^^^^^^^^^^^
+E               IndexError: index 0 is out of bounds for axis 0 with size 0
+pyequion/core.py:244: IndexError
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/lark/utils.py:171
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:171: DeprecationWarning: module 'sre_parse' is deprecated
+    import sre_parse
+../../../tmp/.local/lib/python3.13/site-packages/lark/utils.py:172
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:172: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+tests/test_reactions_species_builder.py::test_engine_zemaits_na2so4_caso4
+  /work/src/pyequion-0.0.5.5/pyequion/core.py:687: RuntimeWarning: overflow encountered in scalar power
+    I += 10.0 ** specie.logc * specie.z ** 2
+tests/test_reactions_species_builder.py::test_engine_zemaits_na2so4_caso4
+  /work/src/pyequion-0.0.5.5/pyequion/activity_coefficients.py:121: RuntimeWarning: invalid value encountered in scalar divide
+    -A * sp.z ** 2 * np.sqrt(I) / (1 + B * a * np.sqrt(I)) + b * I
+tests/test_reactions_species_builder.py::test_engine_zemaits_na2so4_caso4
+  /work/src/pyequion-0.0.5.5/pyequion/activity_coefficients.py:121: RuntimeWarning: invalid value encountered in scalar multiply
+    -A * sp.z ** 2 * np.sqrt(I) / (1 + B * a * np.sqrt(I)) + b * I
+tests/test_reactions_species_builder.py::test_engine_zemaits_na2so4_caso4
+  /work/src/pyequion-0.0.5.5/pyequion/activity_coefficients.py:907: RuntimeWarning: invalid value encountered in scalar divide
+    logGamma = -A * z ** 2 * (sqI / (1.0 + sqI) - 0.3 * I)
+tests/test_reactions_species_builder.py::test_engine_zemaits_na2so4_caso4
+  /work/src/pyequion-0.0.5.5/pyequion/core.py:234: RuntimeWarning: overflow encountered in scalar power
+    * 10.0 ** (species[self.idx_species[j]].logc)
+tests/test_reactions_species_builder.py::test_engine_zemaits_na2so4_caso4
+  /work/src/pyequion-0.0.5.5/pyequion/core.py:660: RuntimeWarning: overflow encountered in scalar power
+    aux += sp.z * 10.0 ** sp.logc
+tests/test_reactions_species_builder.py::test_engine_zemaits_na2so4_caso4
+  /work/src/pyequion-0.0.5.5/pyequion/core.py:660: RuntimeWarning: invalid value encountered in scalar add
+    aux += sp.z * 10.0 ** sp.logc
+tests/test_reactions_species_builder.py::test_engine_zemaits_na2so4_caso4
+  /work/src/pyequion-0.0.5.5/pyequion/core.py:660: RuntimeWarning: invalid value encountered in scalar multiply
+    aux += sp.z * 10.0 ** sp.logc
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_reactions_species_builder.py::test_engine_water_co2_solve_fixed_pH_closing_equation
+1 failed, 98 passed, 3 xfailed, 10 warnings in 8.88s
+===RUNNER===pytest
+===DONE===

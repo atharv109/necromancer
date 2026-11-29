@@ -1,0 +1,6 @@
+ImportError while loading conftest '/work/src/setuptools-changelog-1.0.0/tests/conftest.py'.
+tests/conftest.py:21: in <module>
+    import setuptools
+E   ModuleNotFoundError: No module named 'setuptools'
+===RUNNER===pytest
+===DONE===

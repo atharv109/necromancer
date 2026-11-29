@@ -1,0 +1,60 @@
+  /work/src/braulio-0.3.0/braulio/files.py:208: SyntaxWarning: invalid escape sequence '\s'
+    version_pattern = re.compile("_?_?version_?_?\s?=\s?(?:'|\")")
+braulio/version.py:7
+  /work/src/braulio-0.3.0/braulio/version.py:7: SyntaxWarning: invalid escape sequence '\d'
+    "(?P<major>\d+)"  # Major part
+braulio/version.py:8
+  /work/src/braulio-0.3.0/braulio/version.py:8: SyntaxWarning: invalid escape sequence '\.'
+    "(?:\.(?P<minor>\d+))?"  # Minor part (optional)
+braulio/version.py:9
+  /work/src/braulio-0.3.0/braulio/version.py:9: SyntaxWarning: invalid escape sequence '\.'
+    "(?:\.(?P<patch>\d+))?"  # Patch part (optional)
+braulio/version.py:10
+  /work/src/braulio-0.3.0/braulio/version.py:10: SyntaxWarning: invalid escape sequence '\.'
+    "(?:\.?(?P<stage>[a-z]+)(?P<n>\d+))?"  # Pre-release (optional)
+braulio/version.py:38
+  /work/src/braulio-0.3.0/braulio/version.py:38: SyntaxWarning: invalid escape sequence '\.'
+    "^(?:{major}\.{minor}\.{patch})"  # Required parts
+braulio/version.py:39
+  /work/src/braulio-0.3.0/braulio/version.py:39: SyntaxWarning: invalid escape sequence '\.'
+    "(?:\.?(?P<stage>[a-z]+)?\{n\})?$"  # Optional parts
+tests/test_config.py::TestUpdateConfigFile::test_empty_directory
+  /work/src/braulio-0.3.0/tests/test_config.py:171: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_config.py::TestUpdateConfigFile::test_setup_cfg_exists
+  /work/src/braulio-0.3.0/tests/test_config.py:186: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_init_command.py::test_empty_repository[CUSTOM.rst]
+tests/test_init_command.py::test_empty_repository[None]
+  /work/src/braulio-0.3.0/tests/test_init_command.py:22: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_init_command.py::test_changelog_filename_option
+  /work/src/braulio-0.3.0/tests/test_init_command.py:37: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_init_command.py::test_known_changelog_found[HISTORY.rst-y]
+tests/test_init_command.py::test_known_changelog_found[HISTORY.rst-n]
+tests/test_init_command.py::test_known_changelog_found[CHANGELOG.rst-y]
+tests/test_init_command.py::test_known_changelog_found[CHANGELOG.rst-n]
+tests/test_init_command.py::test_known_changelog_found[CHANGES.rst-y]
+tests/test_init_command.py::test_known_changelog_found[CHANGES.rst-n]
+  /work/src/braulio-0.3.0/tests/test_init_command.py:66: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_release_command.py::test_changelog_not_found
+  /work/src/braulio-0.3.0/tests/test_release_command.py:339: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_git.py::TestRunCommand::test_non_zero_exit_code - FileNotFo...
+FAILED tests/test_git.py::TestGitAdd::test_when_provided_files_does_not_exits
+FAILED tests/test_init_command.py::test_empty_repository[None] - assert 1 == 0
+FAILED tests/test_init_command.py::test_known_changelog_found[HISTORY.rst-n]
+FAILED tests/test_init_command.py::test_known_changelog_found[CHANGELOG.rst-n]
+FAILED tests/test_init_command.py::test_known_changelog_found[CHANGES.rst-n]
+FAILED tests/test_release_command.py::test_release_from_pre_release_stage - A...
+FAILED tests/test_release_command.py::test_output_after_confirmation_prompt[options0]
+FAILED tests/test_release_command.py::test_output_after_confirmation_prompt[options1]
+FAILED tests/test_release_command.py::test_label_pattern_option[cfg0-option0]
+FAILED tests/test_release_command.py::test_label_pattern_option[cfg1-option1]
+11 failed, 323 passed, 23 warnings in 1.07s
+===RUNNER===pytest
+===DONE===

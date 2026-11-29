@@ -1,0 +1,454 @@
+--- a/examples/basic/test_filter_and_linestatements.py
++++ b/examples/basic/test_filter_and_linestatements.py
+@@ -22,4 +22,4 @@
+ % endfilter
+ """)
+ 
+-print(tmpl.render(seq=range(10)))
++print((tmpl.render(seq=range(10))))
+--- a/examples/basic/test_loop_filter.py
++++ b/examples/basic/test_loop_filter.py
+@@ -9,4 +9,4 @@
+ if condition: {{ 1 if foo else 0 }}
+ """)
+ 
+-print(tmpl.render(foo=True))
++print((tmpl.render(foo=True)))
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -40,7 +40,7 @@
+     def test_finalizer(self, env):
+         def finalize_none_empty(value):
+             if value is None:
+-                value = u''
++                value = ''
+             return value
+         env = Environment(finalize=finalize_none_empty)
+         tmpl = env.from_string('{% for item in seq %}|{{ item }}{% endfor %}')
+@@ -173,8 +173,8 @@
+                                "}} - {{ item }}</li>{%- endfor %}</ul>")
+         stream = tmpl.stream(seq=list(range(4)))
+         stream.enable_buffering(size=3)
+-        assert next(stream) == u'<ul><li>1 - 0</li><li>2 - 1</li>'
+-        assert next(stream) == u'<li>3 - 2</li><li>4 - 3</li></ul>'
++        assert next(stream) == '<ul><li>1 - 0</li><li>2 - 1</li>'
++        assert next(stream) == '<li>3 - 2</li><li>4 - 3</li></ul>'
+ 
+     def test_streaming_behavior(self, env):
+         tmpl = env.from_string("")
+@@ -188,7 +188,7 @@
+     def test_dump_stream(self, env):
+         tmp = tempfile.mkdtemp()
+         try:
+-            tmpl = env.from_string(u"\u2713")
++            tmpl = env.from_string("\u2713")
+             stream = tmpl.stream()
+             stream.dump(os.path.join(tmp, 'dump.txt'), 'utf-8')
+             with open(os.path.join(tmp, 'dump.txt'), 'rb') as f:
+@@ -229,7 +229,7 @@
+ 
+         logging_undefined = make_logging_undefined(DebugLogger())
+         env = Environment(undefined=logging_undefined)
+-        assert env.from_string('{{ missing }}').render() == u''
++        assert env.from_string('{{ missing }}').render() == ''
+         pytest.raises(UndefinedError,
+                       env.from_string('{{ missing.attribute }}').render)
+         assert env.from_string('{{ missing|list }}').render() == '[]'
+@@ -247,7 +247,7 @@
+ 
+     def test_default_undefined(self):
+         env = Environment(undefined=Undefined)
+-        assert env.from_string('{{ missing }}').render() == u''
++        assert env.from_string('{{ missing }}').render() == ''
+         pytest.raises(UndefinedError,
+                       env.from_string('{{ missing.attribute }}').render)
+         assert env.from_string('{{ missing|list }}').render() == '[]'
+@@ -267,7 +267,7 @@
+         assert env.from_string('{{ missing is not defined }}').render() \
+             == 'True'
+         assert env.from_string('{{ foo.missing }}').render(foo=42) \
+-            == u"{{ no such element: int object['missing'] }}"
++            == "{{ no such element: int object['missing'] }}"
+         assert env.from_string('{{ not missing }}').render() == 'True'
+ 
+     def test_strict_undefined(self):
+--- a/tests/test_core_tags.py
++++ b/tests/test_core_tags.py
+@@ -392,7 +392,7 @@
+     def test_block(self, env_trim):
+         tmpl = env_trim.from_string('{% set foo %}42{% endset %}{{ foo }}')
+         assert tmpl.render() == '42'
+-        assert tmpl.module.foo == u'42'
++        assert tmpl.module.foo == '42'
+ 
+     def test_block_escaping(self):
+         env = Environment(autoescape=True)
+@@ -464,7 +464,7 @@
+             '{% set foo | trim | length | string %} 42    {% endset %}'
+             '{{ foo }}')
+         assert tmpl.render() == '2'
+-        assert tmpl.module.foo == u'2'
++        assert tmpl.module.foo == '2'
+ 
+     def test_block_filtered_set(self, env_trim):
+         def _myfilter(val, arg):
+@@ -478,7 +478,7 @@
+             '{% endset %}'
+             '{{ foo }}')
+         assert tmpl.render() == '11'
+-        assert tmpl.module.foo == u'11'
++        assert tmpl.module.foo == '11'
+ 
+ 
+ @pytest.mark.core_tags
+--- a/tests/test_ext.py
++++ b/tests/test_ext.py
+@@ -56,14 +56,14 @@
+ 
+ languages = {
+     'de': {
+-        'missing':                      u'fehlend',
+-        'watch out':                    u'pass auf',
+-        'One user online':              u'Ein Benutzer online',
+-        '%(user_count)s users online':  u'%(user_count)s Benutzer online',
+-        'User: %(num)s':                u'Benutzer: %(num)s',
+-        'User: %(count)s':              u'Benutzer: %(count)s',
+-        '%(num)s apple':                u'%(num)s Apfel',
+-        '%(num)s apples':               u'%(num)s Äpfel'
++        'missing':                      'fehlend',
++        'watch out':                    'pass auf',
++        'One user online':              'Ein Benutzer online',
++        '%(user_count)s users online':  '%(user_count)s Benutzer online',
++        'User: %(num)s':                'Benutzer: %(num)s',
++        'User: %(count)s':              'Benutzer: %(count)s',
++        '%(num)s apple':                '%(num)s Apfel',
++        '%(num)s apples':               '%(num)s Äpfel'
+     }
+ }
+ 
+@@ -316,9 +316,9 @@
+         '''.encode('ascii'))  # make python 3 happy
+         assert list(babel_extract(source,
+                                   ('gettext', 'ngettext', '_'), [], {})) == [
+-            (2, 'gettext', u'Hello World', []),
+-            (3, 'gettext', u'Hello World', []),
+-            (4, 'ngettext', (u'%(users)s user', u'%(users)s users', None), [])
++            (2, 'gettext', 'Hello World', []),
++            (3, 'gettext', 'Hello World', []),
++            (4, 'ngettext', ('%(users)s user', '%(users)s users', None), [])
+         ]
+ 
+     def test_extract_trimmed(self):
+@@ -331,9 +331,9 @@
+         '''.encode('ascii'))  # make python 3 happy
+         assert list(babel_extract(source,
+                                   ('gettext', 'ngettext', '_'), [], {})) == [
+-            (2, 'gettext', u' Hello  \n  World', []),
+-            (4, 'gettext', u'Hello World', []),
+-            (6, 'ngettext', (u'%(users)s user', u'%(users)s users', None), [])
++            (2, 'gettext', ' Hello  \n  World', []),
++            (4, 'gettext', 'Hello World', []),
++            (6, 'ngettext', ('%(users)s user', '%(users)s users', None), [])
+         ]
+ 
+     def test_extract_trimmed_option(self):
+@@ -347,9 +347,9 @@
+         opts = {'trimmed': 'true'}
+         assert list(babel_extract(source,
+                                   ('gettext', 'ngettext', '_'), [], opts)) == [
+-            (2, 'gettext', u' Hello  \n  World', []),
+-            (4, 'gettext', u'Hello World', []),
+-            (6, 'ngettext', (u'%(users)s user', u'%(users)s users', None), [])
++            (2, 'gettext', ' Hello  \n  World', []),
++            (4, 'gettext', 'Hello World', []),
++            (6, 'ngettext', ('%(users)s user', '%(users)s users', None), [])
+         ]
+ 
+     def test_comment_extract(self):
+@@ -364,9 +364,9 @@
+         assert list(babel_extract(source,
+                                   ('gettext', 'ngettext', '_'),
+                                   ['trans', ':'], {})) == [
+-            (3, 'gettext', u'Hello World', ['first']),
+-            (4, 'gettext', u'Hello World', ['second']),
+-            (6, 'ngettext', (u'%(users)s user', u'%(users)s users', None),
++            (3, 'gettext', 'Hello World', ['first']),
++            (4, 'gettext', 'Hello World', ['second']),
++            (6, 'ngettext', ('%(users)s user', '%(users)s users', None),
+              ['third'])
+         ]
+ 
+@@ -432,13 +432,13 @@
+     def test_newstyle_plural(self):
+         tmpl = newstyle_i18n_env.get_template('ngettext.html')
+         assert tmpl.render(LANGUAGE='de', apples=1) == '1 Apfel'
+-        assert tmpl.render(LANGUAGE='de', apples=5) == u'5 Äpfel'
++        assert tmpl.render(LANGUAGE='de', apples=5) == '5 Äpfel'
+ 
+     def test_autoescape_support(self):
+         env = Environment(extensions=['jinja2.ext.autoescape',
+                                       'jinja2.ext.i18n'])
+         env.install_gettext_callables(
+-            lambda x: u'<strong>Wert: %(name)s</strong>',
++            lambda x: '<strong>Wert: %(name)s</strong>',
+             lambda s, p, n: s, newstyle=True)
+         t = env.from_string('{% autoescape ae %}{{ gettext("foo", name='
+                             '"<test>") }}{% endautoescape %}')
+@@ -455,7 +455,7 @@
+ 
+     def test_num_used_twice(self):
+         tmpl = newstyle_i18n_env.get_template('ngettext_long.html')
+-        assert tmpl.render(apples=5, LANGUAGE='de') == u'5 Äpfel'
++        assert tmpl.render(apples=5, LANGUAGE='de') == '5 Äpfel'
+ 
+     def test_num_called_num(self):
+         source = newstyle_i18n_env.compile('''
+@@ -500,7 +500,7 @@
+             {{ "<HelloWorld>" }}
+         ''')
+         assert tmpl.render().split() == \
+-            [u'&lt;HelloWorld&gt;', u'<HelloWorld>', u'&lt;HelloWorld&gt;']
++            ['&lt;HelloWorld&gt;', '<HelloWorld>', '&lt;HelloWorld&gt;']
+ 
+         env = Environment(extensions=['jinja2.ext.autoescape'],
+                           autoescape=False)
+@@ -512,7 +512,7 @@
+             {{ "<HelloWorld>" }}
+         ''')
+         assert tmpl.render().split() == \
+-            [u'<HelloWorld>', u'&lt;HelloWorld&gt;', u'<HelloWorld>']
++            ['<HelloWorld>', '&lt;HelloWorld&gt;', '<HelloWorld>']
+ 
+     def test_nonvolatile(self):
+         env = Environment(extensions=['jinja2.ext.autoescape'],
+--- a/tests/test_features.py
++++ b/tests/test_features.py
+@@ -28,7 +28,7 @@
+ 
+     env.policies['compiler.ascii_str'] = False
+     t = env.from_string('{{ "foo"|assert }}')
+-    t.render(expected_type=unicode)
++    t.render(expected_type=str)
+ 
+     env.policies['compiler.ascii_str'] = True
+     t = env.from_string('{{ "foo"|assert }}')
+@@ -36,5 +36,5 @@
+ 
+     for val in True, False:
+         env.policies['compiler.ascii_str'] = val
+-        t = env.from_string(u'{{ "\N{SNOWMAN}"|assert }}')
+-        t.render(expected_type=unicode)
++        t = env.from_string('{{ "\N{SNOWMAN}"|assert }}')
++        t.render(expected_type=str)
+--- a/tests/test_filters.py
++++ b/tests/test_filters.py
+@@ -506,7 +506,7 @@
+ 
+     def test_forceescape(self, env):
+         tmpl = env.from_string('{{ x|forceescape }}')
+-        assert tmpl.render(x=Markup('<div />')) == u'&lt;div /&gt;'
++        assert tmpl.render(x=Markup('<div />')) == '&lt;div /&gt;'
+ 
+     def test_safe(self, env):
+         env = Environment(autoescape=True)
+@@ -520,12 +520,12 @@
+         tmpl = env.from_string('{{ "Hello, world!"|urlencode }}')
+         assert tmpl.render() == 'Hello%2C%20world%21'
+         tmpl = env.from_string('{{ o|urlencode }}')
+-        assert tmpl.render(o=u"Hello, world\u203d") \
++        assert tmpl.render(o="Hello, world\u203d") \
+             == "Hello%2C%20world%E2%80%BD"
+         assert tmpl.render(o=(("f", 1),)) == "f=1"
+         assert tmpl.render(o=(('f', 1), ("z", 2))) == "f=1&amp;z=2"
+-        assert tmpl.render(o=((u"\u203d", 1),)) == "%E2%80%BD=1"
+-        assert tmpl.render(o={u"\u203d": 1}) == "%E2%80%BD=1"
++        assert tmpl.render(o=(("\u203d", 1),)) == "%E2%80%BD=1"
++        assert tmpl.render(o={"\u203d": 1}) == "%E2%80%BD=1"
+         assert tmpl.render(o={0: 1}) == "0=1"
+ 
+     def test_simple_map(self, env):
+--- a/tests/test_idtracking.py
++++ b/tests/test_idtracking.py
+@@ -37,22 +37,22 @@
+ 
+ def test_complex():
+     title_block = nodes.Block('title', [
+-        nodes.Output([nodes.TemplateData(u'Page Title')])
++        nodes.Output([nodes.TemplateData('Page Title')])
+     ], False)
+ 
+     render_title_macro = nodes.Macro('render_title', [nodes.Name('title', 'param')], [], [
+         nodes.Output([
+-            nodes.TemplateData(u'\n  <div class="title">\n    <h1>'),
++            nodes.TemplateData('\n  <div class="title">\n    <h1>'),
+             nodes.Name('title', 'load'),
+-            nodes.TemplateData(u'</h1>\n    <p>'),
++            nodes.TemplateData('</h1>\n    <p>'),
+             nodes.Name('subtitle', 'load'),
+-            nodes.TemplateData(u'</p>\n    ')]),
++            nodes.TemplateData('</p>\n    ')]),
+         nodes.Assign(
+             nodes.Name('subtitle', 'store'), nodes.Const('something else')),
+         nodes.Output([
+-            nodes.TemplateData(u'\n    <p>'),
++            nodes.TemplateData('\n    <p>'),
+             nodes.Name('subtitle', 'load'),
+-            nodes.TemplateData(u'</p>\n  </div>\n'),
++            nodes.TemplateData('</p>\n  </div>\n'),
+             nodes.If(
+                 nodes.Name('something', 'load'), [
+                     nodes.Assign(nodes.Name('title_upper', 'store'),
+@@ -67,21 +67,21 @@
+         nodes.Name('item', 'store'),
+         nodes.Name('seq', 'load'), [
+             nodes.Output([
+-                nodes.TemplateData(u'\n    <li>'),
++                nodes.TemplateData('\n    <li>'),
+                 nodes.Name('item', 'load'),
+-                nodes.TemplateData(u'</li>\n    <span>')]),
++                nodes.TemplateData('</li>\n    <span>')]),
+             nodes.Include(nodes.Const('helper.html'), True, False),
+             nodes.Output([
+-                nodes.TemplateData(u'</span>\n  ')])], [], None, False)
++                nodes.TemplateData('</span>\n  ')])], [], None, False)
+ 
+     body_block = nodes.Block('body', [
+         nodes.Output([
+-            nodes.TemplateData(u'\n  '),
++            nodes.TemplateData('\n  '),
+             nodes.Call(nodes.Name('render_title', 'load'), [
+                 nodes.Name('item', 'load')], [], None, None),
+-            nodes.TemplateData(u'\n  <ul>\n  ')]),
++            nodes.TemplateData('\n  <ul>\n  ')]),
+         for_loop,
+-        nodes.Output([nodes.TemplateData(u'\n  </ul>\n')])],
++        nodes.Output([nodes.TemplateData('\n  </ul>\n')])],
+         False)
+ 
+     tmpl = nodes.Template([
+--- a/tests/test_inheritance.py
++++ b/tests/test_inheritance.py
+@@ -236,7 +236,7 @@
+         {% block content %}&nbsp;{% endblock %}
+         '''
+         })).get_template("test.html").render().split() \
+-            == [u'outer_box', u'my_macro']
++            == ['outer_box', 'my_macro']
+ 
+     def test_double_extends(self, env):
+         """Ensures that a template with more than 1 {% extends ... %} usage
+--- a/tests/test_lexnparse.py
++++ b/tests/test_lexnparse.py
+@@ -86,15 +86,15 @@
+             == ("<ul>\n  <li>0</li>\n  ""<li>1</li>\n  <li>2</li>\n</ul>")
+ 
+     def test_string_escapes(self, env):
+-        for char in u'\0', u'\u2668', u'\xe4', u'\t', u'\r', u'\n':
++        for char in '\0', '\u2668', '\xe4', '\t', '\r', '\n':
+             tmpl = env.from_string('{{ %s }}' % jinja_string_repr(char))
+             assert tmpl.render() == char
+-        assert env.from_string('{{ "\N{HOT SPRINGS}" }}').render() == u'\u2668'
++        assert env.from_string('{{ "\N{HOT SPRINGS}" }}').render() == '\u2668'
+ 
+     def test_bytefallback(self, env):
+         from pprint import pformat
+-        tmpl = env.from_string(u'''{{ 'foo'|pprint }}|{{ 'bär'|pprint }}''')
+-        assert tmpl.render() == pformat('foo') + '|' + pformat(u'bär')
++        tmpl = env.from_string('''{{ 'foo'|pprint }}|{{ 'bär'|pprint }}''')
++        assert tmpl.render() == pformat('foo') + '|' + pformat('bär')
+ 
+     def test_operators(self, env):
+         from jinja2.lexer import operators
+@@ -127,25 +127,25 @@
+                 assert result == expect, (keep, template, result, expect)
+ 
+     @pytest.mark.parametrize('name,valid2,valid3', (
+-        (u'foo', True, True),
+-        (u'föö', False, True),
+-        (u'き', False, True),
+-        (u'_', True, True),
+-        (u'1a', False, False),  # invalid ascii start
+-        (u'a-', False, False),  # invalid ascii continue
+-        (u'🐍', False, False),  # invalid unicode start
+-        (u'a🐍', False, False),  # invalid unicode continue
++        ('foo', True, True),
++        ('föö', False, True),
++        ('き', False, True),
++        ('_', True, True),
++        ('1a', False, False),  # invalid ascii start
++        ('a-', False, False),  # invalid ascii continue
++        ('🐍', False, False),  # invalid unicode start
++        ('a🐍', False, False),  # invalid unicode continue
+         # start characters not matched by \w
+-        (u'\u1885', False, True),
+-        (u'\u1886', False, True),
+-        (u'\u2118', False, True),
+-        (u'\u212e', False, True),
++        ('\u1885', False, True),
++        ('\u1886', False, True),
++        ('\u2118', False, True),
++        ('\u212e', False, True),
+         # continue character not matched by \w
+-        (u'\xb7', False, False),
+-        (u'a\xb7', False, True),
++        ('\xb7', False, False),
++        ('a\xb7', False, True),
+     ))
+     def test_name(self, env, name, valid2, valid3):
+-        t = u'{{ ' + name + u' }}'
++        t = '{{ ' + name + ' }}'
+ 
+         if (valid2 and PY2) or (valid3 and not PY2):
+             # valid for version being tested, shouldn't raise
+@@ -431,7 +431,7 @@
+             def __getitem__(self, x):
+                 return x
+         t = env.from_string('{{ foo[1, 2] }}')
+-        assert t.render(foo=Foo()) == u'(1, 2)'
++        assert t.render(foo=Foo()) == '(1, 2)'
+ 
+     def test_raw2(self, env):
+         tmpl = env.from_string('{% raw %}{{ FOO }} and {% BAR %}{% endraw %}')
+--- a/tests/test_loader.py
++++ b/tests/test_loader.py
+@@ -71,7 +71,7 @@
+ 
+         class TestLoader(loaders.BaseLoader):
+             def get_source(self, environment, template):
+-                return u'foo', None, lambda: not changed
++                return 'foo', None, lambda: not changed
+         env = Environment(loader=TestLoader(), cache_size=-1)
+         tmpl = env.get_template('template')
+         assert tmpl is env.get_template('template')
+--- a/tests/test_regression.py
++++ b/tests/test_regression.py
+@@ -174,7 +174,7 @@
+             {{ x }}
+         ''')
+         rv = t.render(foo=[1]).strip()
+-        assert rv == u'1'
++        assert rv == '1'
+ 
+     def test_call_with_args(self, env):
+         t = Template("""{% macro dump_users(users) -%}
+@@ -199,13 +199,13 @@
+             'realname': 'something else',
+             'description': 'test'
+         }]).splitlines()] == [
+-            u'<ul><li><p>apo</p><dl>',
+-            u'<dl>Realname</dl>',
+-            u'<dd>something else</dd>',
+-            u'<dl>Description</dl>',
+-            u'<dd>test</dd>',
+-            u'</dl>',
+-            u'</li></ul>'
++            '<ul><li><p>apo</p><dl>',
++            '<dl>Realname</dl>',
++            '<dd>something else</dd>',
++            '<dl>Description</dl>',
++            '<dd>test</dd>',
++            '</dl>',
++            '</li></ul>'
+         ]
+ 
+     def test_empty_if_condition_fails(self, env):

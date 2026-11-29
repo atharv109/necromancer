@@ -1,0 +1,32 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/Flask-Swag-0.1.2/flask_swag/__init__.py:84: SyntaxWarning: invalid escape sequence '\*'
+  :param \*args: args to be passed to :meth:`init_app`
+E
+======================================================================
+ERROR: flask_swag (unittest.loader._FailedTest.flask_swag)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: flask_swag
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/Flask-Swag-0.1.2/flask_swag/__init__.py", line 15, in <module>
+    from . import core
+  File "/work/src/Flask-Swag-0.1.2/flask_swag/core.py", line 10, in <module>
+    from . import schemas
+  File "/work/src/Flask-Swag-0.1.2/flask_swag/schemas.py", line 34, in <module>
+    class ItemsSchema(MappingSchema):
+    ...<61 lines>...
+        min_properties = fields.Integer(dump_to='minProperties')
+  File "/work/src/Flask-Swag-0.1.2/flask_swag/schemas.py", line 54, in ItemsSchema
+    collection_format = fields.String(dump_to='collectionFormat')
+TypeError: Field.__init__() got an unexpected keyword argument 'dump_to'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,60 @@
+    def load_names():
+      global NAMES
+      NAMES = {'male':[],'female':[],'last':[]}
+      try:
+>       NAMES = json.load(os.path.join(RANDOM_BASE_DIR,'names_csv','all_names.json'))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+random_things/__init__.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fp = '/work/src/randomthings-1.2.1.6/random_things/names_csv/all_names.json'
+cls = None, object_hook = None, parse_float = None, parse_int = None
+parse_constant = None, object_pairs_hook = None, kw = {}
+    def load(fp, *, cls=None, object_hook=None, parse_float=None,
+            parse_int=None, parse_constant=None, object_pairs_hook=None, **kw):
+        """Deserialize ``fp`` (a ``.read()``-supporting file-like object containing
+        a JSON document) to a Python object.
+        ``object_hook`` is an optional function that will be called with the
+        result of any object literal decode (a ``dict``). The return value of
+        ``object_hook`` will be used instead of the ``dict``. This feature
+        can be used to implement custom decoders (e.g. JSON-RPC class hinting).
+        ``object_pairs_hook`` is an optional function that will be called with
+        the result of any object literal decoded with an ordered list of pairs.
+        The return value of ``object_pairs_hook`` will be used instead of the
+        ``dict``.  This feature can be used to implement custom decoders.  If
+        ``object_hook`` is also defined, the ``object_pairs_hook`` takes
+        priority.
+        To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
+        kwarg; otherwise ``JSONDecoder`` is used.
+        """
+>       return loads(fp.read(),
+                     ^^^^^^^
+            cls=cls, object_hook=object_hook,
+            parse_float=parse_float, parse_int=parse_int,
+            parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+E       AttributeError: 'str' object has no attribute 'read'
+/usr/local/lib/python3.13/json/__init__.py:298: AttributeError
+During handling of the above exception, another exception occurred:
+self = <random_things_test.TestRandomCalls testMethod=test_random_name>
+    def test_random_name(self):
+>     name = random_things.random_name()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/random_things_test.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+random_things/__init__.py:124: in random_name
+    load_names()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def load_names():
+      global NAMES
+      NAMES = {'male':[],'female':[],'last':[]}
+      try:
+        NAMES = json.load(os.path.join(RANDOM_BASE_DIR,'names_csv','all_names.json'))
+      except Exception as err:
+>       names_loaded = csv.DictReader(open(os.path.join(RANDOM_BASE_DIR,'names_csv','all_names.csv'),'rU'))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid mode: 'rU'
+random_things/__init__.py:107: ValueError
+=========================== short test summary info ============================
+FAILED tests/random_things_test.py::TestRandomCalls::test_random_name - Value...
+1 failed, 10 passed in 0.11s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_converters.py:3: in <module>
+    from exchange_escuela_it.bases.exchange_converters import USDCoverter
+exchange_escuela_it/__init__.py:1: in <module>
+    from .converter import Converter as Converter
+exchange_escuela_it/converter.py:1: in <module>
+    from .bases import USDCoverter, EURCoverter
+exchange_escuela_it/bases/__init__.py:1: in <module>
+    from .exchange_converters import USDCoverter, EURCoverter
+exchange_escuela_it/bases/exchange_converters/__init__.py:1: in <module>
+    from .usd_converter import USDCoverter
+exchange_escuela_it/bases/exchange_converters/usd_converter.py:1: in <module>
+    import requests
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:43: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:8: in <module>
+    from .connectionpool import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import (
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+_______________ ERROR collecting tests/test_unittes_converter.py _______________
+ImportError while importing test module '/work/src/exchange_escuela_it-0.1.2/tests/test_unittes_converter.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_unittes_converter.py:3: in <module>
+    from exchange_escuela_it.converter import Converter
+exchange_escuela_it/__init__.py:1: in <module>
+    from .converter import Converter as Converter
+exchange_escuela_it/converter.py:1: in <module>
+    from .bases import USDCoverter, EURCoverter
+exchange_escuela_it/bases/__init__.py:1: in <module>
+    from .exchange_converters import USDCoverter, EURCoverter
+exchange_escuela_it/bases/exchange_converters/__init__.py:1: in <module>
+    from .usd_converter import USDCoverter
+exchange_escuela_it/bases/exchange_converters/usd_converter.py:1: in <module>
+    import requests
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:43: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:8: in <module>
+    from .connectionpool import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import (
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+=========================== short test summary info ============================
+ERROR tests/test_base_exchange_converter.py
+ERROR tests/test_converter.py
+ERROR tests/test_converters.py
+ERROR tests/test_unittes_converter.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.23s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,44 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: discord_fate_bot (unittest.loader._FailedTest.discord_fate_bot)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: discord_fate_bot
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/discord-fate-bot-0.4.0/discord_fate_bot/__init__.py", line 4, in <module>
+    from .console_script import main
+  File "/work/src/discord-fate-bot-0.4.0/discord_fate_bot/console_script.py", line 4, in <module>
+    from .bot import DiscordFateBot
+  File "/work/src/discord-fate-bot-0.4.0/discord_fate_bot/bot.py", line 1, in <module>
+    from discord.ext.commands import Bot, Cog
+  File "/tmp/.local/lib/python3.13/site-packages/discord/__init__.py", line 25, in <module>
+    from .client import Client
+  File "/tmp/.local/lib/python3.13/site-packages/discord/client.py", line 33, in <module>
+    import aiohttp
+  File "/tmp/.local/lib/python3.13/site-packages/aiohttp/__init__.py", line 6, in <module>
+    from .client import (
+    ...<31 lines>...
+    )
+  File "/tmp/.local/lib/python3.13/site-packages/aiohttp/client.py", line 35, in <module>
+    from . import hdrs, http, payload
+  File "/tmp/.local/lib/python3.13/site-packages/aiohttp/http.py", line 7, in <module>
+    from .http_parser import (
+    ...<6 lines>...
+    )
+  File "/tmp/.local/lib/python3.13/site-packages/aiohttp/http_parser.py", line 15, in <module>
+    from .helpers import NO_EXTENSIONS, BaseTimerContext
+  File "/tmp/.local/lib/python3.13/site-packages/aiohttp/helpers.py", line 6, in <module>
+    import cgi
+ModuleNotFoundError: No module named 'cgi'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

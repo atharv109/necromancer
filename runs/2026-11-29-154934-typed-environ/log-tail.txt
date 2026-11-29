@@ -1,0 +1,26 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: typed_environ (unittest.loader._FailedTest.typed_environ)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: typed_environ
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/typed-environ-1.0.1/typed_environ/__init__.py", line 1, in <module>
+    from . import _env
+  File "/work/src/typed-environ-1.0.1/typed_environ/_env.py", line 3, in <module>
+    from . import _val
+  File "/work/src/typed-environ-1.0.1/typed_environ/_val.py", line 2, in <module>
+    from distutils.util import strtobool as _strtobool
+ModuleNotFoundError: No module named 'distutils'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

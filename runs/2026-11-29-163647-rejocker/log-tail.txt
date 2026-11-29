@@ -1,0 +1,29 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: rejocker (unittest.loader._FailedTest.rejocker)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: rejocker
+Traceback (most recent call last):
+  File "/work/src/rejocker-0.5/rejocker/__init__.py", line 30, in <module>
+    with open(REJOCKER_DATA_SOURCE) as json_file:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/work/src/rejocker-0.5/rejocker/resources/example.json'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/rejocker-0.5/rejocker/__init__.py", line 34, in <module>
+    sys.exit(127)
+    ~~~~~~~~^^^^^
+SystemExit: 127
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

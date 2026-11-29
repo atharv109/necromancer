@@ -1,0 +1,60 @@
+        host: str | None = None,
+        files: dict[str, list[HTTPFile]] | None = None,
+        connection: HTTPConnection | None = None,
+        start_line: RequestStartLine | None = None,
+        server_connection: object | None = None,
+    ) -> None:
+        if method is not None or uri is not None:
+            warnings.warn(
+                "The method, uri, and version arguments to HTTPServerRequest are deprecated and "
+                "will be removed in Tornado 6.7. Use the start_line argument instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+        if start_line is None:
+            warnings.warn(
+                "The start_line argument to HTTPServerRequest will be required in Tornado 6.7.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            start_line = RequestStartLine(method or "GET", uri or "/", version)
+            del method, uri, version
+        self.method, self.uri, self.version = start_line
+        self.headers = headers or HTTPHeaders()
+        if host is not None:
+            warnings.warn(
+                "The host argument to HTTPServerRequest is deprecated and will be removed "
+                "in Tornado 6.7. Use headers['Host'] instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            self.headers["Host"] = host
+            del host
+        self.body = body or b""
+        # set remote IP and protocol
+        context = getattr(connection, "context", None)
+        self.remote_ip = getattr(context, "remote_ip", None)
+        self.protocol = getattr(context, "protocol", "http")
+        try:
+            self.host = self.headers["Host"]
+        except KeyError:
+            if self.version == "HTTP/1.0":
+                # HTTP/1.0 does not require the Host header.
+                self.host = "127.0.0.1"
+            else:
+>               raise HTTPInputError("Missing Host header")
+E               tornado.httputil.HTTPInputError: Missing Host header
+/tmp/.local/lib/python3.13/site-packages/tornado/httputil.py:538: HTTPInputError
+=============================== warnings summary ===============================
+tests/test_handlers.py::TestEvaluateHandler::test_request_to_result
+  /work/src/alt-tabpy-0.0.2/tests/test_handlers.py:11: DeprecationWarning: The method, uri, and version arguments to HTTPServerRequest are deprecated and will be removed in Tornado 6.7. Use the start_line argument instead.
+    request = tornado.httputil.HTTPServerRequest(
+tests/test_handlers.py::TestEvaluateHandler::test_request_to_result
+  /work/src/alt-tabpy-0.0.2/tests/test_handlers.py:11: DeprecationWarning: The start_line argument to HTTPServerRequest will be required in Tornado 6.7.
+    request = tornado.httputil.HTTPServerRequest(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_handlers.py::TestEvaluateHandler::test_request_to_result - ...
+1 failed, 1 passed, 2 warnings in 0.15s
+===RUNNER===pytest
+===DONE===

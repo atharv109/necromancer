@@ -1,0 +1,49 @@
+.........................F...F......                                     [100%]
+=================================== FAILURES ===================================
+_________________________ TestItypes.test_idefaultdict _________________________
+self = <tests.test_itypes.TestItypes testMethod=test_idefaultdict>
+    def test_idefaultdict(self):
+        self.test_idict(cls=partial(IDefaultDict, None))
+        with self.assertRaises(TypeError):
+            IDefaultDict("test")
+        d = IDefaultDict(int)
+        self.assertEqual(d["test"], 0)
+        self.assertEqual(d["test"], 0)
+        expected_repr = "IDefaultDict(%r, [(IStr('test'), 0)])" % int
+>       self.assertEqual(repr(d), expected_repr)
+E       AssertionError: "IDefaultDict(<class 'int'>, {IStr('test'): 0})" != "IDefaultDict(<class 'int'>, [(IStr('test'), 0)])"
+E       - IDefaultDict(<class 'int'>, {IStr('test'): 0})
+E       ?                             ^            ^  ^
+E       + IDefaultDict(<class 'int'>, [(IStr('test'), 0)])
+E       ?                             ^^            ^  ^^
+tests/test_itypes.py:62: AssertionError
+____________________________ TestItypes.test_idict _____________________________
+self = <tests.test_itypes.TestItypes testMethod=test_idict>
+cls = <class 'pyrcb2.itypes.IDict'>
+    def test_idict(self, cls=IDict):
+        d = cls(test=20)
+        d["Test^"] = 10
+        d["TEST~"] += 5
+        self.assertEqual(d["Test"], 20)
+        self.assertEqual(d["TEST~"], 15)
+        self.assertEqual(str(list(d.keys())[1]), "Test^")
+        if cls is IDict:
+            expected_repr = "IDict([(IStr('test'), 20), (IStr('Test^'), 15)])"
+>           self.assertEqual(repr(d), expected_repr)
+E           AssertionError: "IDict({IStr('test'): 20, IStr('Test^'): 15})" != "IDict([(IStr('test'), 20), (IStr('Test^'), 15)])"
+E           - IDict({IStr('test'): 20, IStr('Test^'): 15})
+E           ?       ^            ^                  ^   ^
+E           + IDict([(IStr('test'), 20), (IStr('Test^'), 15)])
+E           ?       ^^            ^   +  +             ^   ^^
+tests/test_itypes.py:52: AssertionError
+=============================== warnings summary ===============================
+tests/test_accounts.py::TestAccountTracker::test_account_known
+  /work/src/pyrcb2-0.6.2/tests/tests.py:90: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_itypes.py::TestItypes::test_idefaultdict - AssertionError: ...
+FAILED tests/test_itypes.py::TestItypes::test_idict - AssertionError: "IDict(...
+2 failed, 34 passed, 1 warning in 0.51s
+===RUNNER===pytest
+===DONE===

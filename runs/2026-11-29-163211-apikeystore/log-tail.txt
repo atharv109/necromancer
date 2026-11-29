@@ -1,0 +1,16 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+apikeystore/vaults.py:208
+  /work/src/apikeystore-0.0.10/apikeystore/vaults.py:208: SyntaxWarning: invalid escape sequence '\/'
+    if re.match('^(http)(s){0,1}:\/\/', urlBase):
+test/test_credMethods.py::TestCredMethods::test_addCred
+test/test_credMethods.py::TestCredMethods::test_addCred
+test/test_credMethods.py::TestCredMethods::test_addCred
+test/test_credMethods.py::TestCredMethods::test_addCred
+test/test_credMethods.py::TestCredMethods::test_getCred
+  /work/src/apikeystore-0.0.10/apikeystore/vaults.py:195: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    created = str(datetime.datetime.utcnow())
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 6 warnings in 2.18s
+===RUNNER===pytest
+===DONE===

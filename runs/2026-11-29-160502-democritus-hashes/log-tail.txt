@@ -1,0 +1,23 @@
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+____________________________ test_ssdeep_compare_1 _____________________________
+    def test_ssdeep_compare_1():
+        # compare the same string
+        result = ssdeep_compare(
+            ssdeep('when in the course of human events it becomes necessary'),
+            ssdeep('when in the course of human events it becomes necessary'),
+        )
+        assert result == 100
+        # compare slightly different strings
+        result = ssdeep_compare(
+            ssdeep('when in the course of human events it becomes unnecessary'),
+            ssdeep('when in the course of human events it becomes necessary'),
+        )
+>       assert result == 14
+E       assert 18 == 14
+tests/test_hashes.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_hashes.py::test_ssdeep_compare_1 - assert 18 == 14
+1 failed, 5 passed in 0.04s
+===RUNNER===pytest
+===DONE===

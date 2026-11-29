@@ -1,0 +1,9 @@
+........................                                                 [100%]
+=============================== warnings summary ===============================
+test/test_ropes.py::Test::test_split
+  /work/src/pyropes-1.4/pyropes/Ropes.py:73: UserWarning: Smaller leafsizes will cause serious performance issues. Use big integer like, 8, 16, 32, 64.
+    warnings.warn("Smaller leafsizes will cause serious performance"
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+24 passed, 1 warning in 189.35s (0:03:09)
+===RUNNER===pytest
+===DONE===

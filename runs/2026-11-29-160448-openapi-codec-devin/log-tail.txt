@@ -1,0 +1,28 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: openapi_codec (unittest.loader._FailedTest.openapi_codec)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: openapi_codec
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/openapi-codec-devin-1.0.0/openapi_codec/__init__.py", line 3, in <module>
+    from coreapi.codecs.base import BaseCodec
+  File "/tmp/.local/lib/python3.13/site-packages/coreapi/__init__.py", line 2, in <module>
+    from coreapi import codecs, exceptions, transports, utils
+  File "/tmp/.local/lib/python3.13/site-packages/coreapi/codecs/__init__.py", line 5, in <module>
+    from coreapi.codecs.download import DownloadCodec
+  File "/tmp/.local/lib/python3.13/site-packages/coreapi/codecs/download.py", line 5, in <module>
+    import cgi
+ModuleNotFoundError: No module named 'cgi'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

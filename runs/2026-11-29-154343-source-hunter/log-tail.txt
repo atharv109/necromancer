@@ -1,0 +1,27 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+source_hunter/parser.py:42
+  /work/src/source_hunter-0.40/source_hunter/parser.py:42: SyntaxWarning: invalid escape sequence '\w'
+    import_pattern = re.compile('from ([\w.]+) import (\([\w, \n]+\)|[\w_, ]+\n)')
+source_hunter/parser.py:53
+  /work/src/source_hunter-0.40/source_hunter/parser.py:53: SyntaxWarning: invalid escape sequence '\w'
+    import_pattern = re.compile('[^ \w_]import ([\w_, ]+)')
+source_hunter/parser.py:122
+  /work/src/source_hunter-0.40/source_hunter/parser.py:122: SyntaxWarning: invalid escape sequence '\w'
+    func_name = re.findall('def ([\w_]+)\([\w \t,_]*\):[\t ]*', statement)
+source_hunter/parser.py:126
+  /work/src/source_hunter-0.40/source_hunter/parser.py:126: SyntaxWarning: invalid escape sequence '\w'
+    class_name = re.findall('class ([\w_]+).*:', statement)
+source_hunter/parser.py:156
+  /work/src/source_hunter-0.40/source_hunter/parser.py:156: SyntaxWarning: invalid escape sequence '\('
+    direct_use_pattern = re.compile('{}\('.format(mod))
+source_hunter/parser.py:158
+  /work/src/source_hunter-0.40/source_hunter/parser.py:158: SyntaxWarning: invalid escape sequence '\w'
+    use_sub_pattern = re.compile('{}([.\w_]*)\('.format(mod))
+source_hunter/parser.py:160
+  /work/src/source_hunter-0.40/source_hunter/parser.py:160: SyntaxWarning: invalid escape sequence '\w'
+    super_class_pattern = re.compile('class [\w_]+\({}\)'.format(mod))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 7 warnings in 0.03s
+===RUNNER===pytest
+===DONE===

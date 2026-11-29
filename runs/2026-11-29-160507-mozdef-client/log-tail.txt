@@ -1,0 +1,49 @@
+...FFF................                                                   [100%]
+=================================== FAILURES ===================================
+________________________ TestMozDefCompliance.test_init ________________________
+self = <test_compliance.TestMozDefCompliance object at 0x750ad0d3f750>
+    def test_init(self):
+        compliance = MozDefCompliance('http://127.0.0.1')
+        assert compliance.validate() is False
+        compliance.summary = 'compliance item'
+        assert compliance.validate() is True
+        compliance.construct()
+        assert compliance.validate_log() is False
+>       compliance.details = self.compmsg
+                             ^^^^^^^^^^^^
+E       AttributeError: 'TestMozDefCompliance' object has no attribute 'compmsg'
+tests/mozdef_client/test_compliance.py:40: AttributeError
+___________________ TestMozDefCompliance.test_syslog_convert ___________________
+self = <test_compliance.TestMozDefCompliance object at 0x750ad0d3f610>
+    def test_syslog_convert(self):
+        compliance = MozDefCompliance('http://127.0.0.1')
+>       compliance.log = self.compmsg
+                         ^^^^^^^^^^^^
+E       AttributeError: 'TestMozDefCompliance' object has no attribute 'compmsg'
+tests/mozdef_client/test_compliance.py:46: AttributeError
+____________________ TestMozDefCompliance.test_syslog_send _____________________
+self = <test_compliance.TestMozDefCompliance object at 0x750ad0da8e90>
+    def test_syslog_send(self):
+        compliance = MozDefCompliance('http://127.0.0.1')
+        compliance.summary = 'compliance item'
+>       compliance.details = self.compmsg
+                             ^^^^^^^^^^^^
+E       AttributeError: 'TestMozDefCompliance' object has no attribute 'compmsg'
+tests/mozdef_client/test_compliance.py:52: AttributeError
+=============================== warnings summary ===============================
+tests/mozdef_client/test_compliance.py::TestMozDefCompliance::test_init
+tests/mozdef_client/test_event.py::TestMozDefEvent::test_construct
+tests/mozdef_client/test_event.py::TestMozDefEvent::test_event_syslog
+tests/mozdef_client/test_event.py::TestMozDefEvent::test_event_syslog
+tests/mozdef_client/test_msg.py::TestMozDefMsg::test_simple_syslog
+tests/mozdef_client/test_msg.py::TestMozDefMsg::test_details_syslog
+  /work/src/mozdef_client-1.1/mozdef_client/event.py:119: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    pytz.timezone('UTC').localize(datetime.utcnow()).isoformat()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mozdef_client/test_compliance.py::TestMozDefCompliance::test_init
+FAILED tests/mozdef_client/test_compliance.py::TestMozDefCompliance::test_syslog_convert
+FAILED tests/mozdef_client/test_compliance.py::TestMozDefCompliance::test_syslog_send
+3 failed, 19 passed, 6 warnings in 0.24s
+===RUNNER===pytest
+===DONE===

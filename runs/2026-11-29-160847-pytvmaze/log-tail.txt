@@ -1,0 +1,60 @@
+        self.assertIsInstance(show1, Show)
+        self.assertTrue(hasattr(show1, 'episodes'))
+        with self.assertRaises(SeasonNotFound):
+            show1[999]
+        with self.assertRaises(EpisodeNotFound):
+            show1[1][999]
+        show2 = tvm.get_show(tvdb_id=81189, embed='episodes')
+        self.assertIsInstance(show2, Show)
+        self.assertTrue(hasattr(show2, 'episodes'))
+        show3 = tvm.get_show(tvrage_id=24493, embed='episodes')
+        self.assertIsInstance(show3, Show)
+        self.assertTrue(hasattr(show3, 'episodes'))
+        show31 = tvm.get_show(imdb_id='tt3107288', embed='episodes')
+        self.assertIsInstance(show31, Show)
+        self.assertTrue(hasattr(show31, 'episodes'))
+        show4 = tvm.get_show(show_name='person of interest', embed='episodes')
+        self.assertIsInstance(show4, Show)
+        self.assertTrue(hasattr(show4, 'episodes'))
+>       show5 = tvm.get_show(show_name='utopia', show_country='au', show_network='abc', embed='episodes')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_tvmaze.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pytvmaze/tvmaze.py:669: in get_show
+    show = self._get_show_by_search(show_name, show_year, show_network, show_language,
+pytvmaze/tvmaze.py:721: in _get_show_by_search
+    show = self._get_show_with_qualifiers(show_name, qualifiers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <pytvmaze.tvmaze.TVMaze object at 0x70e3cc1b6d50>, show_name = 'utopia'
+qualifiers = ['abc', 'au']
+    def _get_show_with_qualifiers(self, show_name, qualifiers):
+        shows = get_show_list(show_name)
+        best_match = -1  # Initialize match value score
+        show_match = None
+        for show in shows:
+            if show.premiered:
+                premiered = show.premiered[:-6].lower()
+            else:
+                premiered = None
+            if show.network and show.network.name:
+                network = show.network.name.lower()
+            else:
+                network = None
+            if show.web_channel and show.web_channel.name:
+                web_channel = show.web_channel.name.lower()
+            else:
+                web_channel = None
+            if show.network and show.network.code:
+                country = show.network.code.lower()
+            else:
+>               if show.web_channel and show.web_channel.code:
+                                        ^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'WebChannel' object has no attribute 'code'
+pytvmaze/tvmaze.py:697: AttributeError
+=========================== short test summary info ============================
+FAILED test/test_tvmaze.py::EndpointTests::test_episode_list - AssertionError...
+FAILED test/test_tvmaze.py::ObjectTests::test_get_show - AttributeError: 'Web...
+2 failed, 44 passed in 24.40s
+===RUNNER===pytest
+===DONE===

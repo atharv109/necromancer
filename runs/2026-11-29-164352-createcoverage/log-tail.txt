@@ -1,0 +1,51 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/createcoverage-1.5/createcoverage/tests.py:73: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmphnkzst1z/bin/test' mode='w' encoding='UTF-8'>
+  open(testbinary, 'w').write('hello')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO: Running tests in coverage mode (can take a long time)
+INFO: Wrote coverage files to htmlcov
+INFO: Opened reports in your browser.
+../work/src/createcoverage-1.5/createcoverage/tests.py:82: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpzrn7bgop/bin/test' mode='w' encoding='UTF-8'>
+  open(testbinary, 'w').write('hello')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/createcoverage-1.5/createcoverage/tests.py:83: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpzrn7bgop/bin/coverage' mode='w' encoding='UTF-8'>
+  open(coveragebinary, 'w').write('hello')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO: Running tests in coverage mode (can take a long time)
+INFO: Wrote coverage files to htmlcov
+INFO: Opened reports in your browser.
+INFO: Running tests in coverage mode (can take a long time)
+INFO: Wrote coverage files to htmlcov
+INFO: Opened reports in your browser.
+./work/src/createcoverage-1.5/createcoverage/tests.py:96: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmphluso1vi/bin/test' mode='w' encoding='UTF-8'>
+  open(testbinary, 'w').write('hello')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/createcoverage-1.5/createcoverage/tests.py:97: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmphluso1vi/bin/coverage' mode='w' encoding='UTF-8'>
+  open(coveragebinary, 'w').write('hello')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO: Running tests in coverage mode (can take a long time)
+INFO: Wrote coverage files to output
+INFO: Running tests in coverage mode (can take a long time)
+INFO: Wrote coverage files to output
+./work/src/createcoverage-1.5/createcoverage/tests.py:111: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp2ap0dbr2/bin/test' mode='w' encoding='UTF-8'>
+  open(testbinary, 'w').write('hello')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/createcoverage-1.5/createcoverage/tests.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp2ap0dbr2/bin/coverage' mode='w' encoding='UTF-8'>
+  open(coveragebinary, 'w').write('hello')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO: Running tests in coverage mode (can take a long time)
+INFO: Wrote coverage files to htmlcov
+INFO: Opened reports in your browser.
+.INFO: b''
+.ERROR: Something went wrong when executing 'non_existing_command'
+ERROR: Returncode: 127
+ERROR: Output:
+ERROR: b'/bin/sh: 1: non_existing_command: not found\n'
+.
+----------------------------------------------------------------------
+Ran 7 tests in 0.012s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

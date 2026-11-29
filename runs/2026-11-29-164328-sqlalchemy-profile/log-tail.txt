@@ -1,0 +1,60 @@
+         When a single dictionary is passed, the DBAPI ``cursor.execute()``
+         method will be used.
+        :param execution_options: optional dictionary of execution options,
+         which will be associated with the statement execution.  This
+         dictionary can provide a subset of the options that are accepted
+         by :meth:`_engine.Connection.execution_options`.
+        :return: a :class:`_engine.Result` object.
+        """
+        distilled_parameters = _distill_params_20(parameters)
+        try:
+            meth = statement._execute_on_connection
+        except AttributeError as err:
+>           raise exc.ObjectNotExecutableError(statement) from err
+E           sqlalchemy.exc.ObjectNotExecutableError: Not an executable object: 'SELECT 1'
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1492: ObjectNotExecutableError
+______________ Test_StatementProfiler.test_statements_with_params ______________
+self = <sqlalchemy_profile.tests.test_profile.Test_StatementProfiler testMethod=test_statements_with_params>
+    def test_statements_with_params(self):
+        session = self.session_maker()
+        profiler = StatementProfiler(self.engine)
+>       with profiler, session.begin(subtransactions=True):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Session.begin() got an unexpected keyword argument 'subtransactions'
+sqlalchemy_profile/tests/test_profile.py:148: TypeError
+______________________ Test_StatementProfiler.test_update ______________________
+self = <sqlalchemy_profile.tests.test_profile.Test_StatementProfiler testMethod=test_update>
+    def test_update(self):
+        session = self.session_maker()
+        profiler = StatementProfiler(self.engine)
+        profiler.start()
+        user = _User(name='Alice')
+>       with session.begin(subtransactions=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Session.begin() got an unexpected keyword argument 'subtransactions'
+sqlalchemy_profile/tests/test_profile.py:105: TypeError
+=============================== warnings summary ===============================
+sqlalchemy_profile/tests/test_api.py:18
+  /work/src/sqlalchemy-profile-0.1.0/sqlalchemy_profile/tests/test_api.py:18: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative.declarative_base()
+sqlalchemy_profile/tests/test_profile.py:17
+  /work/src/sqlalchemy-profile-0.1.0/sqlalchemy_profile/tests/test_profile.py:17: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative.declarative_base()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED sqlalchemy_profile/tests/test_api.py::Test_sqlprofile::test - TypeErro...
+FAILED sqlalchemy_profile/tests/test_api.py::Test_sqlprofile::test_count_mismatch
+FAILED sqlalchemy_profile/tests/test_api.py::Test_sqlprofile::test_raw_execute
+FAILED sqlalchemy_profile/tests/test_api.py::Test_sqlprofile::test_seq_mismatch
+FAILED sqlalchemy_profile/tests/test_profile.py::Test_StatementProfiler::test_clear
+FAILED sqlalchemy_profile/tests/test_profile.py::Test_StatementProfiler::test_count
+FAILED sqlalchemy_profile/tests/test_profile.py::Test_StatementProfiler::test_delete
+FAILED sqlalchemy_profile/tests/test_profile.py::Test_StatementProfiler::test_insert
+FAILED sqlalchemy_profile/tests/test_profile.py::Test_StatementProfiler::test_raw_execute
+FAILED sqlalchemy_profile/tests/test_profile.py::Test_StatementProfiler::test_sequence
+FAILED sqlalchemy_profile/tests/test_profile.py::Test_StatementProfiler::test_statements
+FAILED sqlalchemy_profile/tests/test_profile.py::Test_StatementProfiler::test_statements_with_params
+FAILED sqlalchemy_profile/tests/test_profile.py::Test_StatementProfiler::test_update
+13 failed, 1 passed, 2 warnings in 0.43s
+===RUNNER===pytest
+===DONE===

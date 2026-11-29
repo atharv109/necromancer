@@ -1,0 +1,27 @@
+.......F.....F...                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_popen_bash ________________________________
+capsys = <_pytest.capture.CaptureFixture object at 0x7e0b284a0d60>
+    def test_popen_bash(capsys):
+        with dualitee.Popen('echo $SHELL', shell=True, executable='bash') as process:
+            stdout_buffer, stderr_buffer = process.communicate()
+        returncode = process.returncode
+        stdout_sys, stderr_sys = capsys.readouterr()
+>       assert 'bash' in stdout_buffer
+E       AssertionError: assert 'bash' in '/bin/sh\n'
+tests/test_popen.py:123: AssertionError
+_______________________________ test_popen_bash ________________________________
+capsys = <_pytest.capture.CaptureFixture object at 0x7e0b284def50>
+    def test_popen_bash(capsys):
+        process = dualitee.run('echo $SHELL', shell=True, executable='bash')
+        stdout_sys, stderr_sys = capsys.readouterr()
+>       assert 'bash' in process.stdout
+E       AssertionError: assert 'bash' in '/bin/sh\n'
+E        +  where '/bin/sh\n' = CompletedProcess(args='echo $SHELL', returncode=0, stdout='/bin/sh\n', stderr='').stdout
+tests/test_run.py:46: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_popen.py::test_popen_bash - AssertionError: assert 'bash' i...
+FAILED tests/test_run.py::test_popen_bash - AssertionError: assert 'bash' in ...
+2 failed, 15 passed in 0.12s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,18 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+orio/main/tuner/search/tests/test_annealing.py::test_annealing
+  /work/src/orio-0.6.1/orio/main/util/globals.py:252: SyntaxWarning: invalid escape sequence '\('
+    self.funcName = list(filter(None,re.split('\n|\(|\)| ',src[0])))[1]
+orio/main/tuner/search/tests/test_annealing.py::test_annealing
+  /work/src/orio-0.6.1/orio/main/util/globals.py:264: SyntaxWarning: invalid escape sequence '\['
+    inputs = [_f for _f in re.split('param| |\[|\]|=|;',line) if _f]
+orio/main/tuner/search/tests/test_annealing.py::test_annealing
+  /work/src/orio-0.6.1/orio/main/util/globals.py:276: SyntaxWarning: invalid escape sequence '\['
+    inputs2 = [_f for _f in re.split('\[|\]',inputs[j-1]) if _f]
+orio/main/tuner/search/tests/test_annealing.py::test_annealing
+  /work/src/orio-0.6.1/orio/main/tuner/ptest_driver.py:221: SyntaxWarning: invalid escape sequence '\w'
+    match_obj = re.search('@(?P<alphanum>\w*)@', build_cmd)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 4 warnings in 0.16s
+===RUNNER===pytest
+===DONE===

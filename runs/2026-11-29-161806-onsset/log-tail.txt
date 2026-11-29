@@ -1,0 +1,60 @@
+        # RUN_PARAM: these are the annual household electricity targets
+        tier_1 = 38.7  # 38.7 refers to kWh/household/year. It is the mean value between Tier 1 and Tier 2
+        tier_2 = 219
+        tier_3 = 803
+        tier_4 = 2117
+        tier_5 = 2993
+        onsseter.prepare_wtf_tier_columns(num_people_per_hh_rural, num_people_per_hh_urban,
+                                          tier_1, tier_2, tier_3, tier_4, tier_5)
+        onsseter.condition_df()
+        onsseter.df[SET_GRID_PENALTY] = onsseter.grid_penalties(onsseter.df)
+        onsseter.df[SET_WINDCF] = onsseter.calc_wind_cfs()
+        pop_actual = specs_data.loc[0, SPE_POP]
+        pop_future_high = specs_data.loc[0, SPE_POP_FUTURE + 'High']
+        pop_future_low = specs_data.loc[0, SPE_POP_FUTURE + 'Low']
+        urban_current = specs_data.loc[0, SPE_URBAN]
+        urban_future = specs_data.loc[0, SPE_URBAN_FUTURE]
+        start_year = int(specs_data.loc[0, SPE_START_YEAR])
+        end_year = int(specs_data.loc[0, SPE_END_YEAR])
+        intermediate_year = 2025
+        elec_actual = specs_data.loc[0, SPE_ELEC]
+        elec_actual_urban = specs_data.loc[0, SPE_ELEC_URBAN]
+        elec_actual_rural = specs_data.loc[0, SPE_ELEC_RURAL]
+        pop_modelled, urban_modelled = onsseter.calibrate_current_pop_and_urban(pop_actual, urban_current)
+        onsseter.project_pop_and_urban(pop_modelled, pop_future_high, pop_future_low, urban_modelled,
+                                       urban_future, start_year, end_year, intermediate_year)
+        elec_modelled, rural_elec_ratio, urban_elec_ratio = \
+            onsseter.elec_current_and_future(elec_actual, elec_actual_urban, elec_actual_rural, start_year)
+        # In case there are limitations in the way grid expansion is moving in a country,
+        # this can be reflected through gridspeed.
+        # In this case the parameter is set to a very high value therefore is not taken into account.
+        specs_data.loc[0, SPE_URBAN_MODELLED] = urban_modelled
+        specs_data.loc[0, SPE_ELEC_MODELLED] = elec_modelled
+        specs_data.loc[0, 'rural_elec_ratio_modelled'] = rural_elec_ratio
+        specs_data.loc[0, 'urban_elec_ratio_modelled'] = urban_elec_ratio
+        book = load_workbook(specs_path)
+        writer = pd.ExcelWriter(specs_path_calib, engine='openpyxl')
+>       writer.book = book
+        ^^^^^^^^^^^
+E       AttributeError: property 'book' of 'OpenpyxlWriter' object has no setter
+onsset/runner.py:98: AttributeError
+----------------------------- Captured stdout call -----------------------------
+The calibrated population differs by 0.00. In case this is not acceptable please revise this part of the code
+We have identified the existence of transformers or MV lines as input data; therefore we proceed using those for the calibration
+The modelled electrification rate differ by 0.00. Urban elec. rate differ by 0.00 and Rural elec. rate differ by 0.00. 
+If this is not acceptable please revise this part of the algorithm
+=============================== warnings summary ===============================
+onsset/__init__.py:8
+  /work/src/onsset-1.1a6/onsset/__init__.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import get_distribution, DistributionNotFound
+test/test_runner.py::test_regression_summary
+  /work/src/onsset-1.1a6/onsset/onsset.py:770: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    self.df.sort_values(by=[SET_Y_DEG, SET_X_DEG], inplace=True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_grid_penalty.py::TestSettlementProcessor::test_grid_penalties
+FAILED test/test_runner.py::test_regression_summary - AttributeError: propert...
+2 failed, 8 passed, 2 warnings in 1.29s
+===RUNNER===pytest
+===DONE===

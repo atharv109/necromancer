@@ -1,0 +1,60 @@
+    return float(df["treynor"][-1]) if tail else df
+                 ^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/series.py:1102: in __getitem__
+    return self._get_value(key)
+           ^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/series.py:1189: in _get_value
+    loc = self.index.get_loc(label)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py:2237: in get_loc
+    raise KeyError(key)
+E   KeyError: -1
+__________________________________ test_alpha __________________________________
+tests/test_finance_calculator.py:64: in test_alpha
+    alpha = fc.get_alpha(scheme_data, benchmark_data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/finance_calculator/api.py:240: in get_alpha
+    return float(df["alpha"][-1]) if tail else df
+                 ^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/series.py:1102: in __getitem__
+    return self._get_value(key)
+           ^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/series.py:1189: in _get_value
+    loc = self.index.get_loc(label)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py:2237: in get_loc
+    raise KeyError(key)
+E   KeyError: -1
+=============================== warnings summary ===============================
+tests/test_finance_calculator.py: 19 warnings
+  /work/src/finance-calculator-0.0.6/src/finance_calculator/api.py:46: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    nav_data.set_index("date", inplace=True)
+tests/test_finance_calculator.py::test_ratio_calculator
+tests/test_finance_calculator.py::test_benchmark_nav_created_from_risk_free_rate
+tests/test_finance_calculator.py::test_sharpe
+tests/test_finance_calculator.py::test_sortino
+tests/test_finance_calculator.py::test_upside_capture
+tests/test_finance_calculator.py::test_downside_capture
+tests/test_finance_calculator.py::test_beta
+tests/test_finance_calculator.py::test_treynor
+tests/test_finance_calculator.py::test_alpha
+  /tmp/.local/lib/python3.13/site-packages/finance_calculator/calculators/ratio_calculator.py:57: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+    combo_df = scheme_df.join(benchmark_df, how="left", rsuffix="_benchmark")
+tests/test_finance_calculator.py::test_treynor
+  /tmp/.local/lib/python3.13/site-packages/finance_calculator/calculators/ratio_calculator.py:64: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+    df = df.join(beta_df, how="inner", rsuffix="_beta")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_finance_calculator.py::test_drawdown - KeyError: -1
+FAILED tests/test_finance_calculator.py::test_volatility - KeyError: -1
+FAILED tests/test_finance_calculator.py::test_sharpe - KeyError: -1
+FAILED tests/test_finance_calculator.py::test_sortino - KeyError: -1
+FAILED tests/test_finance_calculator.py::test_upside_capture - KeyError: -1
+FAILED tests/test_finance_calculator.py::test_downside_capture - KeyError: -1
+FAILED tests/test_finance_calculator.py::test_beta - KeyError: -1
+FAILED tests/test_finance_calculator.py::test_treynor - KeyError: -1
+FAILED tests/test_finance_calculator.py::test_alpha - KeyError: -1
+9 failed, 4 passed, 29 warnings in 1.12s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,9 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+test/test_parser.py:22
+  /work/src/git_diff_lines-0.0.1/test/test_parser.py:22: SyntaxWarning: invalid escape sequence '\ '
+    \ No newline at end of file
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 0.02s
+===RUNNER===pytest
+===DONE===

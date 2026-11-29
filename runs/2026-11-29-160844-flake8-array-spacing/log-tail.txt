@@ -1,0 +1,60 @@
+            except ChildProcessError:
+                pass
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'flake8'
+/usr/local/lib/python3.13/subprocess.py:1992: FileNotFoundError
+=========================== short test summary info ============================
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_installed - Fil...
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[\n     array([[x / 2.0,       0.],\n            [0.,      -y / 2.0]])-]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[\n     np.array([[x / 2.0,       0.],\n               [0.,      -y / 2.0]])-]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[[x / 2.0,       0.], [0.,      -y / 2.0]]-output2]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[ -3.  + 4.1j + 2,  -10e-2 +  20e+2j ]-]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[[ 1  , 2 ]  ,  [3, 4]]-]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[[ a  , b ]  ,  [a, b]]-output5]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[ np.inf , 1  , 2 , numpy.nan , -inf  ]-]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a, b]-]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[ a, b]-./bad.py:1:2: A201 whitespace after '[']
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a, b ]-./bad.py:1:6: A202 whitespace before ']']
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a  + b, b]-./bad.py:1:3: A221 multiple spaces before operator]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a +  b, b]-./bad.py:1:5: A222 multiple spaces after operator]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[ a,  b ]-output12]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a,  b]-./bad.py:1:4: A241 multiple spaces after ',']
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a,  b]  # noqa: E501-./bad.py:1:4: A241 multiple spaces after ',']
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a,  b]  # noqa: E501,-./bad.py:1:4: A241 multiple spaces after ',']
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a,  b]  # noqa-]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a,  b]  # noqa: E241-]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a,  b]  # noqa: E-]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[[a,  b]  # noqa: E2,E501-]
+FAILED flake8_array_spacing/tests/test_array_spacing.py::test_array_spacing[quotes  = [0x2013] # endash-output20]
+22 failed in 0.57s
+===RUNNER===pytest
+===DONE===

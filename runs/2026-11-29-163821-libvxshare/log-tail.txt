@@ -1,0 +1,25 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting libvxshare/tests/test_apiv2.py ________________
+ImportError while importing test module '/work/src/libvxshare-1.0.0/libvxshare/tests/test_apiv2.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+libvxshare/tests/test_apiv2.py:5: in <module>
+    from requests import HTTPError
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:43: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:7: in <module>
+    from .connectionpool import HTTPConnectionPool, HTTPSConnectionPool, connection_from_url
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import IncompleteRead as httplib_IncompleteRead
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+=========================== short test summary info ============================
+ERROR libvxshare/tests/test_apiv2.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.17s
+===RUNNER===pytest
+===DONE===

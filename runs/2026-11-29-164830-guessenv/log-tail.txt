@@ -1,0 +1,60 @@
+>       assert e.required_environment_variables == set(['one', 'six', 'seven'])
+E       AssertionError: assert set() == {'one', 'seven', 'six'}
+E         
+E         Extra items in the right set:
+E         'one'
+E         'six'
+E         'seven'
+E         Use -v to get more diff
+test/test_guesser.py:23: AssertionError
+___________________________ test_environ_method_call ___________________________
+    def test_environ_method_call():
+        e = guesser.EnvVisitor()
+        e.parse_and_visit('''
+        import os
+        KEY = os.environ['foo'].strip()
+        '''.replace('    ', ''))
+        assert e.optional_environment_variables == set()
+>       assert e.required_environment_variables == set(['foo'])
+E       AssertionError: assert set() == {'foo'}
+E         
+E         Extra items in the right set:
+E         'foo'
+E         Use -v to get more diff
+test/test_guesser.py:34: AssertionError
+_________________________________ test_nested __________________________________
+    def test_nested():
+        e = guesser.EnvVisitor()
+        e.parse_and_visit('''
+        import os
+        FOO = os.environ[os.environ['foo']]
+        BAR = os.getenv(os.getenv('bar'))
+        '''.replace('    ', ''))
+        assert e.optional_environment_variables == set(['bar'])
+>       assert e.required_environment_variables == set(['foo'])
+E       AssertionError: assert set() == {'foo'}
+E         
+E         Extra items in the right set:
+E         'foo'
+E         Use -v to get more diff
+test/test_guesser.py:46: AssertionError
+=============================== warnings summary ===============================
+test/test_guesser.py::test_basic
+test/test_guesser.py::test_basic
+test/test_guesser.py::test_basic
+  /work/src/guessenv-0.2/guessenv/guesser.py:31: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    if len(call.args) >= 1 and isinstance(call.args[0], ast.Str):
+test/test_guesser.py::test_basic
+test/test_guesser.py::test_basic
+test/test_guesser.py::test_nested
+test/test_guesser.py::test_nested
+  /work/src/guessenv-0.2/guessenv/guesser.py:28: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    if len(call.args) >= 1 and isinstance(call.args[0], ast.Str):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_guesser.py::test_basic - AssertionError: assert set() == {'o...
+FAILED test/test_guesser.py::test_environ_method_call - AssertionError: asser...
+FAILED test/test_guesser.py::test_nested - AssertionError: assert set() == {'...
+3 failed, 7 warnings in 0.03s
+===RUNNER===pytest
+===DONE===

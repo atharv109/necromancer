@@ -1,0 +1,60 @@
+	Found 0 integrity violation(s).
+Checking feature 'ice'...
+	TYPE: Found str, expected object
+	Done checking feature 'ice'.
+	Found 1 integrity violation(s).
+Checking feature 'plasma'...
+	TYPE: Found str, expected object
+	Done checking feature 'plasma'.
+	Found 1 integrity violation(s).
+Done validating DataFrame. Found 2 integrity violation(s).
+______________________________ test_import_schema ______________________________
+    def test_import_schema():
+        fg = FrameGuard(df)
+>       fg.import_schema("./tests/test_schema.yml")
+tests/test_frameguard.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <frameguard.frameguard.FrameGuard object at 0x77fbe2397d10>
+path = './tests/test_schema.yml', validate = True
+    def import_schema(self, path, validate=True):
+        """
+        Import a schema in YAML or JSON form.
+        Parameters
+        ----------
+        path : str
+            The file path from which to load the schema
+        validate : bool, optional, default: True
+            Whether to validate the schema after importing it
+        """
+        extension = path.split(".")[-1]
+        if extension not in ("yml", "yaml", "json"):
+            raise FrameGuardError("Unrecognized file extension.")
+        p = pathlib.Path(path)
+        if not p.exists():
+>           raise FrameGuardError("Cannot find file at given path.")
+E           frameguard.frameguard.FrameGuardError: Cannot find file at given path.
+frameguard/frameguard.py:530: FrameGuardError
+=============================== warnings summary ===============================
+tests/test_frameguard.py::test_add_constraint
+  /work/src/frameguard-0.1.1/frameguard/frameguard.py:208: SchemaWarning: Type mismatch for 'ice'. Skipping...
+    warnings.warn(
+tests/test_frameguard.py::test_add_constraint
+  /work/src/frameguard-0.1.1/frameguard/frameguard.py:208: SchemaWarning: Type mismatch for 'plasma'. Skipping...
+    warnings.warn(
+tests/test_frameguard.py::test_remove
+  /work/src/frameguard-0.1.1/frameguard/frameguard.py:457: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    self._df.drop(index=index, inplace=True)
+tests/test_frameguard.py::test_remove
+  /work/src/frameguard-0.1.1/frameguard/frameguard.py:459: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    self._df.reset_index(drop=True, inplace=True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_frameguard.py::test_detect_schema - AssertionError: assert ...
+FAILED tests/test_frameguard.py::test_add_constraint - AssertionError: assert...
+FAILED tests/test_frameguard.py::test_append - frameguard.frameguard.FrameGua...
+FAILED tests/test_frameguard.py::test_import_schema - frameguard.frameguard.F...
+4 failed, 2 passed, 4 warnings in 0.54s
+===RUNNER===pytest
+===DONE===

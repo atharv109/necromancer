@@ -1,0 +1,31 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_rendering.py ___________________
+ImportError while importing test module '/work/src/repo/tests/test_rendering.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rendering.py:2: in <module>
+    from pip.index import Link
+/tmp/.local/lib/python3.13/site-packages/pip/__init__.py:21: in <module>
+    from pip._vendor.urllib3.exceptions import DependencyWarning
+/tmp/.local/lib/python3.13/site-packages/pip/_vendor/urllib3/__init__.py:8: in <module>
+    from .connectionpool import (
+/tmp/.local/lib/python3.13/site-packages/pip/_vendor/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/pip/_vendor/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import (
+E   ModuleNotFoundError: No module named 'pip._vendor.urllib3.packages.six.moves'
+=============================== warnings summary ===============================
+tests/test_config.py:24
+  /work/src/repo/tests/test_config.py:24: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_rendering.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.11s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,49 @@
+==================================== ERRORS ====================================
+____ ERROR collecting icontract_hypothesis/pyicontract_hypothesis/_test.py _____
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+icontract_hypothesis/__init__.py:1556: in <module>
+    _hook_into_icontract_and_hypothesis()
+icontract_hypothesis/__init__.py:1548: in _hook_into_icontract_and_hypothesis
+    hypothesis.internal.reflection.extract_lambda_source
+E   AttributeError: module 'hypothesis.internal.reflection' has no attribute 'extract_lambda_source'
+=============================== warnings summary ===============================
+tests/pyicontract_hypothesis/test_test.py:208
+  /work/src/icontract-hypothesis-1.1.7/tests/pyicontract_hypothesis/test_test.py:208: SyntaxWarning: invalid escape sequence '\('
+    out = re.sub("\(time delta [^)]*\)", "(time delta <erased>)", stdout.getvalue())
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR icontract_hypothesis/pyicontract_hypothesis/_test.py - AttributeError: ...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.78s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,9 @@
+............................                                             [100%]
+=============================== warnings summary ===============================
+tests/test_async_generator.py::TestGenerators::test_binary_template
+  /work/src/pycont-0.0.4/tests/test_async_generator.py:10: DeprecationWarning: There is no current event loop
+    cls.loop = asyncio.get_event_loop()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+28 passed, 1 warning in 0.12s
+===RUNNER===pytest
+===DONE===
