@@ -43,3 +43,15 @@ The graveyard fetches a compact name index after route mount and renders only vi
 The Cloudflare Pages redirect file puts asset and data rules before the requested SPA catchall. Pages applies the first matching proxy rule even when the original path matches a static asset. Production preview verifies the app locally. [Cloudflare Pages proxy rules](https://developers.cloudflare.com/pages/configuration/redirects/#proxying)
 
 The first TypeScript check identified a nullable scoreboard value, which was corrected. A later sandboxed build completed TypeScript and hit a directory read denial in esbuild. The approved build succeeded and produced 3,979 files, below the 20,000-file deploy limit. The importer and Vite build enforce a 15,000-data-file ceiling.
+
+Two import runs against the pinned data ref produced identical output, with 3,931 files each. The stage and tier counts above match the combined tables in the generated `probe/funnel-report.md` committed on that same ref. This comparison used the checked-in output of `report.py`.
+
+Production preview at `127.0.0.1:4173` rendered `/`, `/score`, `/pkg/Flask-Seeder`, `/versioneer`, and `/kiro` with no console errors or uncaught page exceptions. The screenshot script now fails on either kind of browser error. It also verified case-insensitive Flask-Seeder prefix search, bounded graveyard rendering, and disabled scoreboard animation with reduced motion enabled. All five PNGs in `dashboard/screenshots/polish-*.png` are 1920×1080. The preview server was stopped after capture.
+
+Flask-Seeder rendered all three columns in order. The counts below follow the displayed order of passed, failed, errors, and collected. The rule chip linked to the r011 Kiro spec.
+
+| Column | Passed | Failed | Errors | Collected |
+| --- | ---: | ---: | ---: | ---: |
+| 3.8 era run | 85 | 0 | 0 | 85 |
+| 3.13 before | 0 | 0 | 13 | 13 |
+| 3.13 after | 85 | 0 | 0 | 85 |

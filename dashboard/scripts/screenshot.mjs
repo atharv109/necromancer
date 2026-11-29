@@ -19,6 +19,11 @@ try {
     ['/versioneer', 'versioneer', 'a[href*="r012-configparser"]'],
     ['/kiro', 'kiro', '.ledger-table'],
   ]
+  const browserErrors = []
+  page.on('pageerror', (error) => browserErrors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') browserErrors.push(message.text())
+  })
   for (const [route, name, selector] of routes) {
     await page.goto(`${process.env.PREVIEW_URL ?? base}${route}`)
     await page.locator(selector).first().waitFor()
@@ -48,7 +53,8 @@ try {
       await match.waitFor()
       if (await match.getAttribute('href') !== '/pkg/Flask-Seeder') throw new Error('Wrong package search target')
     }
-    console.log(`Captured ${route}`)
+    if (browserErrors.length) throw new Error(`${route}: ${browserErrors.join('\n')}`)
+    console.log(`Captured ${route} with no browser errors`)
   }
 } finally {
   await browser?.close()
