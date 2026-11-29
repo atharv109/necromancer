@@ -10,6 +10,7 @@ import os
 import sys
 import tarfile
 import zipfile
+from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from common import HERE, Transient, append_jsonl, fetch_bytes, open_url, read_jsonl
@@ -20,15 +21,21 @@ TRANSIENT = HERE / "has-tests-transient.jsonl"
 MAX_SDIST = 25 * 1024 ** 2
 MAX_REPO_STREAM = 80 * 1024 ** 2
 WORKERS = 6
+TRANSIENT_RETRY_CAP = 3
 POOL_OFFSET = int(os.environ.get("NECRO_POOL_OFFSET", "0"))
 
 
 def eligible_rows(pool, done, transient, offset=POOL_OFFSET):
     """Unfinished partition rows plus pre-partition rows explicitly being retried."""
     seen = {r["name"] for r in done}
-    retry = {r["name"] for r in transient}
+    transient_counts = Counter(r["name"] for r in transient)
+    retry = {name for name, count in transient_counts.items()
+             if count < TRANSIENT_RETRY_CAP}
+    capped = {name for name, count in transient_counts.items()
+              if count >= TRANSIENT_RETRY_CAP}
     return (row for index, row in enumerate(pool)
-            if row["name"] not in seen and (index >= offset or row["name"] in retry))
+            if row["name"] not in seen and row["name"] not in capped
+            and (index >= offset or row["name"] in retry))
 
 
 def test_member(path):
@@ -112,8 +119,16 @@ def check(row):
 def main(target=600):
     pool = read_jsonl(HERE / "pool.jsonl")
     done = read_jsonl(OUT)
+    transient_rows = read_jsonl(TRANSIENT)
+    transient_counts = Counter(r["name"] for r in transient_rows)
+    capped = {name for name, count in transient_counts.items()
+              if count >= TRANSIENT_RETRY_CAP}
+    done_names = {r["name"] for r in done}
+    skipped = len({row["name"] for row in pool
+                   if row["name"] not in done_names and row["name"] in capped})
+    print("transient retry cap: skipped=%d" % skipped, flush=True)
     passed = sum(r["has_tests"] in ("sdist", "repo") for r in done)
-    todo = eligible_rows(pool, done, read_jsonl(TRANSIENT))
+    todo = eligible_rows(pool, done, transient_rows)
     running, checked, transient = {}, len(done), 0
     with ThreadPoolExecutor(WORKERS) as ex:
         while True:
