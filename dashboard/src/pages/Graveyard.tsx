@@ -70,10 +70,10 @@ function Stone({ className }: { className?: string }) {
       <rect x="40" y="334" width="240" height="44" rx="6" fill="var(--stone-edge)" />
       <path d="M62 336 L62 96 Q62 28 160 28 Q258 28 258 96 L258 336 Z" fill="var(--stone)" stroke="var(--stone-edge)" strokeWidth="2" />
       <path d="M74 328 L74 100 Q74 40 160 40 Q246 40 246 100 L246 328" fill="none" stroke="var(--line)" strokeWidth="1.4" />
-      <text x="160" y="150" textAnchor="middle" fontSize="58" fill="var(--bone)" style={{ fontFamily: 'var(--fraktur)' }}>R.I.P.</text>
-      <text x="160" y="196" textAnchor="middle" fontSize="20" fill="var(--ash)" style={{ fontFamily: 'var(--mono)', letterSpacing: 2 }}>python 3.8 → 3.13</text>
-      <text x="160" y="252" textAnchor="middle" fontSize="30" fill="rgba(142,134,115,.9)" style={{ fontFamily: 'var(--fraktur)' }}>here lies a package</text>
-      <text x="160" y="298" textAnchor="middle" fontSize="20" fill="var(--ash)" style={{ fontFamily: 'var(--mono)' }}>its tests were its soul</text>
+      <text x="160" y="140" textAnchor="middle" fontSize="58" fill="var(--bone)" style={{ fontFamily: 'var(--fraktur)' }}>R.I.P.</text>
+      <text x="160" y="200" textAnchor="middle" fontSize="20" fill="var(--ash)" style={{ fontFamily: 'var(--mono)', letterSpacing: 2 }}>python 3.8 → 3.13</text>
+      <text x="160" y="254" textAnchor="middle" fontSize="30" fill="rgba(142,134,115,.9)" style={{ fontFamily: 'var(--fraktur)' }}>here lies a package</text>
+      <text x="160" y="306" textAnchor="middle" fontSize="20" fill="var(--ash)" style={{ fontFamily: 'var(--mono)' }}>its tests were its soul</text>
     </svg>
   )
 }

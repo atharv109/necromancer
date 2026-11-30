@@ -148,8 +148,8 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   opacity: var(--crack); z-index: 2; pointer-events: none;
 }
 .hero-half { width: clamp(220px, 20vw, 320px); justify-self: center; grid-area: 1 / 1; }
-.hero-half.left { transform: translate(calc(-2% - var(--crack) * 9%), calc(var(--crack) * 3%)) rotate(calc(var(--crack) * -1.5deg)); }
-.hero-half.right { transform: translate(calc(2% + var(--crack) * 9%), calc(var(--crack) * 3%)) rotate(calc(var(--crack) * 1.5deg)); }
+.hero-half.left { transform: translate(calc(var(--crack) * -9%), calc(var(--crack) * 3%)) rotate(calc(var(--crack) * -1.5deg)); }
+.hero-half.right { transform: translate(calc(var(--crack) * 9%), calc(var(--crack) * 3%)) rotate(calc(var(--crack) * 1.5deg)); }
 .risen-number { position: relative; z-index: 1; font-family: var(--fraktur); font-size: clamp(3.6rem, 1rem + 8vw, 9.5rem); color: var(--bone); text-align: center; line-height: 1; margin-bottom: var(--sp-2); grid-area: 1 / 1; align-self: center; justify-self: center; }
 .hero-stone figcaption { position: relative; z-index: 1; text-align: center; color: var(--ash); padding-bottom: var(--sp-2); grid-area: 2 / 1; }
 
