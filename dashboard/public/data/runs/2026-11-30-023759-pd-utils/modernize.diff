@@ -1,0 +1,38 @@
+--- a/tests/test_pandas.py
++++ b/tests/test_pandas.py
+@@ -470,7 +470,7 @@
+         assert_frame_equal(self.expect_avgs_wt, self.w_avgs, check_dtype=False)
+ 
+     def test_portfolio_construction(self):
+-        print(self.ports)
++        print((self.ports))
+         assert_frame_equal(self.expect_ports, self.ports, check_dtype=False)
+         assert_frame_equal(self.expect_ports, self.w_ports, check_dtype=False)
+ 
+@@ -524,7 +524,7 @@
+ 
+         rb = pd_utils.reg_by(indf, "weight", "RET", "key", cons=False)
+ 
+-        print("Reg by: ", rb)
++        print(("Reg by: ", rb))
+ 
+         assert_frame_equal(expect_df, rb)
+ 
+@@ -543,7 +543,7 @@
+ 
+         rb = pd_utils.reg_by(indf, "weight", "RET", "key")
+ 
+-        print("Reg by: ", rb)
++        print(("Reg by: ", rb))
+ 
+         assert_frame_equal(expect_df, rb)
+ 
+@@ -564,7 +564,7 @@
+ 
+         rb = pd_utils.reg_by(indf, "weight", "RET", "key")
+ 
+-        print("Reg by: ", rb)
++        print(("Reg by: ", rb))
+ 
+         assert_frame_equal(expect_df, rb)
+ 

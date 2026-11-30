@@ -1,0 +1,11 @@
+--- a/tests/test_core.py
++++ b/tests/test_core.py
+@@ -187,7 +187,7 @@
+ 
+ 
+ def test_print():
+-    print(SpaceConvention("asl"))
++    print((SpaceConvention("asl")))
+ 
+ 
+ def test_iteration():

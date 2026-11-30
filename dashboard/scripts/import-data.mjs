@@ -419,6 +419,53 @@ for (const [key, record] of [...packages].sort(([a], [b]) => a < b ? -1 : a > b 
   search.push([record.name, record.era?.version ?? record.revive?.version ?? record.checked?.version ?? record.behavior?.version ?? '', group])
 }
 for (const [shard, records] of shards.entries()) write(`packages/${shard}.json`, records)
+
+const DISTRICT_LABEL = {
+  'pkg_resources': 'pkg_resources Quarter',
+  'configparser / versioneer.py': 'configparser/versioneer Crypt',
+  'distutils': 'distutils Ruins',
+  'collections ABCs': 'collections ABCs Yard',
+  'PEP 594 module': 'PEP 594 Catacombs',
+  'imp': 'imp Vault',
+  'undeclared dependency': 'undeclared dependency Mausoleum',
+  'third-party change': 'third-party change Chapel',
+  'test-expectation drift': 'test-expectation drift Garden',
+  'toolchain': 'toolchain Works',
+}
+// One headstone per package with a recorded run: an era row, or any funnel row
+// (revive, rerun, behavior-revive, or the pre-funnel revivals — ezodf and
+// phonetics carry only preFunnel rows). Without the wider set two revived
+// packages would be missing from the grounds while the rising counter says they rose.
+// Colour = run tier, with the era fallback for packages the engine never ran:
+// worked in its era -> alive, otherwise it died before modernity. A broken
+// package's killer gives it a district; everything with no recorded killer
+// (the unknown killer, and the packages that never broke) goes to the plain field.
+const graveState = (record) => {
+  const tier = record.runTier
+  if (broughtTiers.includes(tier)) return 'risen'
+  if (tier === 'already_works' || tier?.startsWith('alive (')) return 'alive'
+  if (tier) return 'dead'
+  if (record.era) return record.era.worked ? 'alive' : 'dead'
+  return null
+}
+const graveTally = () => ({ alive: 0, dead: 0, risen: 0 })
+const districts = Object.entries(DISTRICT_LABEL).map(([killer, label]) => ({ killer, label, ...graveTally() }))
+const districtByKiller = new Map(districts.map((district) => [district.killer, district]))
+const plain = graveTally()
+let graves = 0
+for (const record of packages.values()) {
+  if (!record.era && !record.revive && !record.rerun && !record.behaviorRevive && !record.preFunnel) continue
+  const state = graveState(record)
+  if (!state) continue
+  graves++
+  // eslint-disable-next-line no-prototype-builtins
+  const target = record.killer && Object.prototype.hasOwnProperty.call(DISTRICT_LABEL, record.killer)
+    ? districtByKiller.get(record.killer) : plain
+  target[state]++
+}
+for (const district of districts) district.saved = district.dead + district.risen
+write('districts.json', { total: graves, districts, plain, tiers: verdicts })
+
 write('search.json', search)
 const chosen = ['ezodf', 'Flask-Seeder', 'phonetics', 'jinjalint', 'atdict', 'yail']
 write('featured.json', chosen.flatMap((name) => featured.filter((item) => normalize(item.name) === normalize(name))))
@@ -455,6 +502,8 @@ console.log(JSON.stringify({
   pool, checked: checked.length, with_tests: withTests, era: era.length, worked, engine: ran, broke,
   verdicts, broughtBack, alive, packages: packages.size, behavior: [behavior.length, behaviorRevive.length],
   versioneer: { events: versioneerEvents, packages: versioneerPackages.size, broughtBack: versioneer.length, excluded: versioneerExcluded },
+  districts: { total: graves, named: districts.reduce((sum, district) => sum + district.saved, 0),
+    unknown: causes['unknown']?.died + causes['unknown']?.broughtBack, plain },
   raw: { discovery: counts(checked, 'has_tests'), revive: counts(revive, 'status'), rerun: counts(rerun, 'status') },
   transient,
   missingRuns, statusFallbacks, unmappedRules, files: output.size, bytes,

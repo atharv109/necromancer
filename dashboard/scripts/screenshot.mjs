@@ -20,7 +20,7 @@ try {
   })
 
   const routes = [
-    ['/', 'home', '.machine-art svg'],
+    ['/ledger', 'ledger', '.machine-art svg'],
     ['/score', 'score', '.register-stage'],
     ['/pkg/ezodf', 'pkg-ezodf', '.res-line'],
     ['/pkg/Flask-Seeder', 'pkg-flask-seeder', '.res-line',
@@ -54,7 +54,7 @@ try {
   console.log(`Versioneer: ${rows} rows, summary consistent`)
 
   // The machine still answers.
-  await page.goto(`${process.env.PREVIEW_URL ?? base}/`)
+  await page.goto(`${process.env.PREVIEW_URL ?? base}/ledger`)
   const art = page.locator('.machine-art svg')
   await art.waitFor()
   await page.getByRole('button', { name: 'Prove', exact: true }).click()
@@ -67,7 +67,7 @@ try {
   const detail = await details.newPage()
   detail.on('pageerror', (error) => browserErrors.push(error.message))
   detail.on('console', (message) => { if (message.type() === 'error') browserErrors.push(message.text()) })
-  await detail.goto(`${process.env.PREVIEW_URL ?? base}/`)
+  await detail.goto(`${process.env.PREVIEW_URL ?? base}/ledger`)
   await detail.locator('.machine-art svg').screenshot({ path: path.join(outDir, 'necro-phase1-machine-dark-4x.png') })
   await detail.getByRole('button', { name: 'Light drawing' }).click()
   await detail.locator('.machine-art svg').screenshot({ path: path.join(outDir, 'necro-phase1-machine-light-4x.png') })

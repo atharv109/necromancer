@@ -1,0 +1,37 @@
+--- a/tests/proxy/test_std.py
++++ b/tests/proxy/test_std.py
+@@ -394,7 +394,7 @@
+     assert logging.Logger.manager.loggerClass is None
+     # 3 loggers defined above, plus the PlaceHolder for 'foo.bar'
+     assert len(logging.Logger.manager.loggerDict) == 4
+-    for logger in logging.Logger.manager.loggerDict.values():
++    for logger in list(logging.Logger.manager.loggerDict.values()):
+         if isinstance(logger, logging.PlaceHolder):
+             continue
+         assert isinstance(logger, logging.Logger)
+@@ -406,7 +406,7 @@
+     assert logging.Logger.manager.loggerClass == std.StdLoggerProxy
+     # 3 loggers defined above, plus the PlaceHolder for 'foo.bar'
+     assert len(logging.Logger.manager.loggerDict) == 4
+-    for logger in logging.Logger.manager.loggerDict.values():
++    for logger in list(logging.Logger.manager.loggerDict.values()):
+         if isinstance(logger, logging.PlaceHolder):
+             continue
+         assert isinstance(logger, std.StdLoggerProxy)
+--- a/tests/test_containerlog.py
++++ b/tests/test_containerlog.py
+@@ -432,12 +432,12 @@
+         "foo": containerlog.Logger("foo", manager=containerlog.manager),
+     }
+     assert containerlog.manager.level == containerlog.DEBUG
+-    for logger in containerlog.manager.loggers.values():
++    for logger in list(containerlog.manager.loggers.values()):
+         assert logger.level == containerlog.DEBUG
+ 
+     containerlog.set_level(containerlog.ERROR)
+     assert containerlog.manager.level == containerlog.ERROR
+-    for logger in containerlog.manager.loggers.values():
++    for logger in list(containerlog.manager.loggers.values()):
+         assert logger.level == containerlog.ERROR
+ 
+ 

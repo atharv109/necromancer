@@ -1,0 +1,22 @@
+--- a/altair_transform/tests/test_vegaexpr.py
++++ b/altair_transform/tests/test_vegaexpr.py
+@@ -125,7 +125,7 @@
+ }
+ 
+ 
+-@pytest.mark.parametrize("expression,expected", EXPRESSIONS.items())
++@pytest.mark.parametrize("expression,expected", list(EXPRESSIONS.items()))
+ def test_vegajs_expressions(expression, expected):
+     result = eval_vegajs(expression)
+     if isinstance(result, float):
+--- a/altair_transform/utils/tests/_testcases.py
++++ b/altair_transform/utils/tests/_testcases.py
+@@ -18,7 +18,7 @@
+     """A simple class to enable testing of attribute & item access"""
+ 
+     def __init__(self, **kwargs):
+-        for key, val in kwargs.items():
++        for key, val in list(kwargs.items()):
+             setattr(self, key, val)
+ 
+     def __getitem__(self, item):

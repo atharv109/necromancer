@@ -1,0 +1,9 @@
+--- a/tests/test_inventory.py
++++ b/tests/test_inventory.py
+@@ -63,5 +63,5 @@
+         "dc_Two": ["hostThree"],
+     }
+     exported_raw = exporters.export_to_ansible_json(get_host_group())
+-    exported = {key: sorted(value) for key, value in json.loads(exported_raw).items()}
++    exported = {key: sorted(value) for key, value in list(json.loads(exported_raw).items())}
+     assert exported == expected

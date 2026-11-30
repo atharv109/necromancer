@@ -1,0 +1,147 @@
+--- a/tests/test_qsqla.py
++++ b/tests/test_qsqla.py
+@@ -52,37 +52,37 @@
+     def test_without_operator(self):
+         param = "field"
+         name, operator = qsqla.split_operator(param)
+-        self.assertEquals(name, param)
+-        self.assertEquals(operator, "eq")
++        self.assertEqual(name, param)
++        self.assertEqual(operator, "eq")
+ 
+     def test_with_operator(self):
+         param = "field__eq"
+         name, operator = qsqla.split_operator(param)
+-        self.assertEquals(name, "field")
+-        self.assertEquals(operator, "eq")
++        self.assertEqual(name, "field")
++        self.assertEqual(operator, "eq")
+ 
+     def test_with_operator_fancy_name(self):
+         param = "field_with__underscore__eq"
+         name, operator = qsqla.split_operator(param)
+-        self.assertEquals(name, "field_with__underscore")
+-        self.assertEquals(operator, "eq")
++        self.assertEqual(name, "field_with__underscore")
++        self.assertEqual(operator, "eq")
+ 
+ 
+ class TestSqlaFilter(unittest.TestCase):
+     def test_empty(self):
+         f = {}
+         filters = qsqla.build_filters(f)
+-        self.assertEquals(filters, [])
++        self.assertEqual(filters, [])
+ 
+     def test_one_without_operator(self):
+         f = {"age": 55}
+         filters = qsqla.build_filters(f)
+-        self.assertEquals(filters, [{"name": "age", "op": "eq", "val": 55}])
++        self.assertEqual(filters, [{"name": "age", "op": "eq", "val": 55}])
+ 
+     def test_one_with_operator(self):
+         f = {"age__gt": 55}
+         filters = qsqla.build_filters(f)
+-        self.assertEquals(filters, [{"name": "age", "op": "gt", "val": 55}])
++        self.assertEqual(filters, [{"name": "age", "op": "gt", "val": 55}])
+ 
+     def test_multiple(self):
+         f = {"age__eq": 55, "surname__like": "%joe%"}
+@@ -90,7 +90,7 @@
+         expected = [{"name": "surname", "op": "like", "val": "%joe%"},
+                     {"name": "age", "op": "eq", "val": 55}]
+ 
+-        self.assertEquals(sorted(filters, key=itemgetter("name")), 
++        self.assertEqual(sorted(filters, key=itemgetter("name")), 
+                           sorted(expected, key=itemgetter("name")))
+ 
+ 
+@@ -139,7 +139,7 @@
+     def assertEqualColumns(self, first, second):
+         first_columns = set(c.name for c in first.columns)
+         second_columns = set(c.name for c in second.columns)
+-        self.assertEquals(first_columns, second_columns)
++        self.assertEqual(first_columns, second_columns)
+ 
+     def test_no_filters(self):
+         sel = self.location.select()
+@@ -162,36 +162,36 @@
+         limit = 2
+         query = qsqla.query(self.user.select(), [], limit=limit)
+         rows = self.db.execute(query)
+-        self.assertEquals(len(list(rows)), limit)
++        self.assertEqual(len(list(rows)), limit)
+ 
+     def test_upper_bound_limit(self):
+         query = qsqla.query(self.user.select(), [], limit=1, upper_bound_limit=2)
+         rows = self.db.execute(query)
+-        self.assertEquals(len(list(rows)), 1)
++        self.assertEqual(len(list(rows)), 1)
+ 
+         query = qsqla.query(self.user.select(), [], limit=500, upper_bound_limit=2)
+         rows = self.db.execute(query)
+-        self.assertEquals(len(list(rows)), 2)
++        self.assertEqual(len(list(rows)), 2)
+ 
+     def test_offset(self):
+         query = qsqla.query(self.user.select(), [], offset=2)
+         rows = self.db.execute(query)
+-        self.assertEquals(len(list(rows)), 1)
++        self.assertEqual(len(list(rows)), 1)
+ 
+     def test_order_with_default_ascending(self):
+         query = qsqla.query(self.user.select(), [], order="u_id")
+         rows = self.db.execute(query)
+-        self.assertEquals([row.u_id for row in rows], [1, 2, 3])
++        self.assertEqual([row.u_id for row in rows], [1, 2, 3])
+ 
+     def test_order_with_forced_ascending(self):
+         query = qsqla.query(self.user.select(), [], order="u_id", asc=True)
+         rows = self.db.execute(query)
+-        self.assertEquals([row.u_id for row in rows], [1, 2, 3])
++        self.assertEqual([row.u_id for row in rows], [1, 2, 3])
+ 
+     def test_order_with_forced_descending(self):
+         query = qsqla.query(self.user.select(), [], order="u_id", asc=False)
+         rows = self.db.execute(query)
+-        self.assertEquals([row.u_id for row in rows], [3, 2, 1])
++        self.assertEqual([row.u_id for row in rows], [3, 2, 1])
+ 
+ 
+ class TestSqlaQueryORM(DBTestCase):
+@@ -200,30 +200,30 @@
+         query = qsqla.query(User, [], limit=2)
+         query.session = self.session
+         rows = query.all()
+-        self.assertEquals(len(list(rows)), 2)
++        self.assertEqual(len(list(rows)), 2)
+ 
+     def test_offset(self):
+         query = qsqla.query(User, [], offset=2)
+         query.session = self.session
+         rows = query.all()
+-        self.assertEquals(len(list(rows)), 1)
++        self.assertEqual(len(list(rows)), 1)
+ 
+     def test_order_with_default_ascending(self):
+         query = qsqla.query(User, [], order="u_id")
+         query.session = self.session
+         rows = query.all()
+-        self.assertEquals([row.u_id for row in rows], [1, 2, 3])
++        self.assertEqual([row.u_id for row in rows], [1, 2, 3])
+ 
+     def test_order_with_forced_ascending(self):
+         query = qsqla.query(User, [], order="u_id", asc=True)
+         query.session = self.session
+         rows = query.all()
+-        self.assertEquals([row.u_id for row in rows], [1, 2, 3])
++        self.assertEqual([row.u_id for row in rows], [1, 2, 3])
+ 
+     def test_order_with_forced_descending(self):
+         query = qsqla.query(self.user.select(), [], order="u_id", asc=False)
+         rows = self.db.execute(query)
+-        self.assertEquals([row.u_id for row in rows], [3, 2, 1])
++        self.assertEqual([row.u_id for row in rows], [3, 2, 1])
+ 
+ 
+ class TestOperators(DBTestCase):

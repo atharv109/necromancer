@@ -360,3 +360,222 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   .site-nav { min-height: 126px; padding-top: var(--sp-4); }
   .ledger { padding-top: 2.5rem; }
 }
+
+/* ─────────────────────────── Necropolis Phase 2a ─────────────────────────── */
+
+.necro-page {
+  position: relative;
+  min-height: 100vh;
+  background: var(--ink);
+}
+
+.necro-canvas-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.necro-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+/* Preloader gate */
+.necro-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.necro-gate-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(50% + 1px);
+  background:
+    linear-gradient(180deg, rgba(26, 23, 20, 0.96), rgba(14, 12, 11, 0.99)),
+    var(--ink);
+  transition: transform 1.35s var(--ease);
+}
+
+.necro-gate-panel.left { left: 0; box-shadow: 1px 0 0 var(--line); }
+.necro-gate-panel.right { right: 0; box-shadow: -1px 0 0 var(--line); }
+.necro-gate.open .necro-gate-panel.left { transform: translateX(-101%); }
+.necro-gate.open .necro-gate-panel.right { transform: translateX(101%); }
+
+.necro-gate-copy {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  transition: opacity 0.6s var(--ease);
+}
+
+.necro-gate.open .necro-gate-copy { opacity: 0; }
+
+.necro-candle .flame {
+  fill: var(--brass);
+  transform-origin: 20px 20px;
+  opacity: 0.25;
+  transition: opacity 1.1s ease;
+}
+
+.necro-gate.lit .necro-candle .flame { opacity: 1; animation: candle-flicker 0.9s ease-in-out infinite alternate; }
+.necro-gate.open .necro-candle .flame { animation: none; }
+
+@keyframes candle-flicker {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.12, 1.3) translateY(-1.5px); }
+}
+
+.necro-candle .wax { fill: var(--stone); stroke: var(--line); }
+.necro-candle .dish { fill: var(--stone-edge); }
+
+.necro-summon {
+  margin-top: 8px;
+  font-family: var(--body-font);
+  color: var(--bone);
+  letter-spacing: 0.04em;
+}
+
+.necro-summon .mono { color: var(--ash); font-size: 0.85em; }
+
+/* Scroll track and chapters */
+.necro-track { position: relative; z-index: 2; }
+
+.necro-section { position: relative; }
+
+.necro-panel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 var(--safe);
+  pointer-events: none;
+}
+
+.necro-panel a { pointer-events: auto; }
+
+.necro-title {
+  font-family: var(--fraktur);
+  font-weight: 400;
+  font-size: clamp(4.2rem, 6.4vw + 2rem, 10.5rem);
+  line-height: 0.95;
+  color: var(--bone);
+  margin: 0;
+  text-shadow: 0 0 42px rgba(232, 223, 201, 0.16);
+}
+
+.necro-title .lt { display: inline-block; will-change: transform, opacity; }
+
+.necro-line {
+  margin: 1.6rem 0 0;
+  font-family: var(--body-font);
+  font-size: var(--fs-m);
+  color: var(--ash);
+  max-width: 34ch;
+  line-height: 1.5;
+}
+
+.necro-eyebrow {
+  margin: 0 0 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.necro-counter {
+  font-family: var(--fraktur);
+  font-size: clamp(5rem, 9vw, 12rem);
+  line-height: 1;
+  color: var(--life-text);
+  text-shadow: 0 0 48px rgba(79, 122, 106, 0.4);
+  display: block;
+}
+
+.necro-sub {
+  margin: 0.6rem 0 0;
+  font-family: var(--body-font);
+  color: var(--ash);
+  font-style: italic;
+}
+
+.necro-story {
+  margin-top: 34vh;
+  max-width: 46ch;
+}
+
+.necro-story h3 {
+  margin: 0;
+  font-family: var(--fraktur);
+  font-size: var(--fs-xl);
+  color: var(--bone);
+}
+
+.necro-story-line {
+  margin: 0.5rem 0 0;
+  font-family: var(--body-font);
+  font-size: var(--fs-m);
+  color: var(--ash);
+}
+
+.necro-story-line .mono, .necro-story-line strong { color: var(--life-text); }
+
+.necro-quiet-link {
+  display: inline-block;
+  margin-top: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
+}
+
+.necro-quiet-link:hover { color: var(--bone); }
+
+/* Reduced-motion / no-WebGL posters */
+.necro-posters {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.necro-art {
+  position: absolute;
+  inset: 12vh 0 auto;
+  width: 100%;
+  height: auto;
+  opacity: 0.8;
+}
+
+.necro-poster {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 var(--safe);
+}
+
+.necro-stories-poster { display: contents; }
+.necro-stories-poster .necro-story { margin-top: 3.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .necro-gate-panel { transition: none; }
+  .necro-candle .flame { animation: none !important; }
+}

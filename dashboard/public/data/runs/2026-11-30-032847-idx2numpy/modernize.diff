@@ -1,0 +1,11 @@
+--- a/idx2numpy/test/converters_test.py
++++ b/idx2numpy/test/converters_test.py
+@@ -22,7 +22,7 @@
+             return [x for x in nd]
+ 
+         def assertSequenceEqual(self, seq1, seq2):
+-            self.assertEquals(list(seq1), list(seq2))
++            self.assertEqual(list(seq1), list(seq2))
+ else:
+     class TestCaseBase(unittest.TestCase):
+         @staticmethod

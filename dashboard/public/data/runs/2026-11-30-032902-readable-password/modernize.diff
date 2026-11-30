@@ -1,0 +1,21 @@
+--- a/readable_password/test_readable_password.py
++++ b/readable_password/test_readable_password.py
+@@ -7,14 +7,14 @@
+         '''
+         To test the length of the password
+         '''
+-        self.assertEquals(len(readable_password(10)), 10)
+-        self.assertEquals(len(readable_password(3)), 6)
++        self.assertEqual(len(readable_password(10)), 10)
++        self.assertEqual(len(readable_password(3)), 6)
+     
+     def test_has_upper_case(self):
+-        self.assertEquals(str.istitle(readable_password(10)), True)
++        self.assertEqual(str.istitle(readable_password(10)), True)
+     
+     def test_has_full_lower_case(self):
+-        self.assertEquals(str.islower(readable_password(10, incl_upper=False)), True)
++        self.assertEqual(str.islower(readable_password(10, incl_upper=False)), True)
+ 
+     def test_has_numbers(self):
+         password = readable_password(10)

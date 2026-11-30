@@ -1,0 +1,13 @@
+--- a/tests/test.py
++++ b/tests/test.py
+@@ -209,8 +209,8 @@
+ 
+     def test_get_fields(self):
+         fields = self.mv.get_fields()
+-        self.assertTrue('dbsnp' in fields.keys())
+-        self.assertTrue('clinvar' in fields.keys())
++        self.assertTrue('dbsnp' in list(fields.keys()))
++        self.assertTrue('clinvar' in list(fields.keys()))
+ 
+ if __name__ == '__main__':
+     unittest.main()
