@@ -185,6 +185,72 @@ const alive = {}
 let ran = 0
 let broke = 0
 let statusFallbacks = 0
+const killerOrder = ['pkg_resources', 'distutils', 'imp', 'collections ABCs', 'configparser / versioneer.py',
+  'PEP 594 module', 'undeclared dependency', 'third-party change', 'test-expectation drift', 'toolchain', 'unknown']
+const KILLER_RELEASE = {
+  'pkg_resources': 'setuptools 82',
+  'distutils': 'Python 3.12',
+  'imp': 'Python 3.12',
+  'collections ABCs': 'Python 3.10',
+  'configparser / versioneer.py': 'Python 3.12',
+  'PEP 594 module': 'Python 3.13',
+}
+const RULE_KILLER = {
+  'MR-2026-011-pkg-resources': 'pkg_resources',
+  'MR-2026-009-distutils-setup': 'distutils',
+  'MR-2026-001-imp-to-importlib': 'imp',
+  'MR-2026-005-collections-abc': 'collections ABCs',
+  'MR-2026-012-configparser': 'configparser / versioneer.py',
+  'MR-2026-006-pep594-modules': 'PEP 594 module',
+}
+const PEP594 = ['aifc', 'asynchat', 'asyncore', 'audioop', 'cgi', 'cgitb', 'chunk', 'crypt', 'imghdr',
+  'mailcap', 'msilib', 'nis', 'nntplib', 'ossaudiodev', 'pipes', 'sndhdr', 'spwd', 'sunau',
+  'telnetlib', 'uu', 'xdrlib']
+const TOOLCHAIN = /No matching distribution|is not installable|Failed to build|compil|gcc|libexpat|shared object|timeout|timed out|sandbox|behavior-match could not run|behavior mismatch|kept calls returned|exit code|not supported|pip-install-|meson |BackendUnavailable|metadata-generation-failed|requires a different Python|install/i
+
+function classifyKiller(tier, errorText, appliedRules, reason) {
+  const err = String(errorText ?? '').replace(/^\s*E\s+/, '')
+  for (const rule of appliedRules) if (RULE_KILLER[rule]) return RULE_KILLER[rule]
+  if (/break is inside a test file|forbids editing tests/.test(reason ?? '')) return 'test-expectation drift'
+  if (tier === 'version_mismatch' || tier === 'engine_abort') return 'toolchain'
+  if (/configparser|versioneer/.test(err)) return 'configparser / versioneer.py'
+  if (/distutils/.test(err)) return 'distutils'
+  const missing = err.match(/No module named ['"]([^'"]+)['"]/)
+  if (missing) {
+    const mod = missing[1].split('.')[0]
+    if (mod === 'pkg_resources') return 'pkg_resources'
+    if (mod === 'distutils') return 'distutils'
+    if (mod === 'imp') return 'imp'
+    if (PEP594.includes(mod)) return 'PEP 594 module'
+    if (/^collections/.test(missing[1])) return 'collections ABCs'
+    return 'undeclared dependency'
+  }
+  if (/cannot import name .* from ['"]?collections\b|module ['"]collections['"] has no attribute/.test(err)) return 'collections ABCs'
+  if (/\bfrom imp import|module ['"]imp['"]/.test(err)) return 'imp'
+  if (appliedRules.includes('MR-2026-010-missing-dependency')) return 'undeclared dependency'
+  if (/pkg_resources/.test(err)) return 'pkg_resources'
+  if (/site-packages\/[a-zA-Z0-9_.-]+|soft_unicode|deprecated, use|removed in/.test(err)) return 'third-party change'
+  if (TOOLCHAIN.test(err) || tier === 'blocked') return 'toolchain'
+  if (/^FAILED |^ERROR tests|^ERROR: tests|AssertionError|assert/.test(err) || /^FAILED|^ERROR tests/.test(reason ?? '')) return 'test-expectation drift'
+  return 'unknown'
+}
+
+function refusal(tier, reason) {
+  if (/break is inside a test file/.test(reason ?? '')) return 'its break lives inside a test file, and we never rewrite tests.'
+  if (/behavior-match could not run|behavior mismatch|kept calls returned/.test(reason ?? '')) return 'we could not prove a revival behaves exactly like the original on 3.8.'
+  if (/sandbox run exceeded the 180s timeout|suite cannot be run with pytest/.test(reason ?? '')) return 'its tests never finished inside the sandglass, so we could not judge them.'
+  if (/matched but changed nothing/.test(reason ?? '')) return 'its spell matched the files, but could not cure the recorded break.'
+  if (/path escapes source root/.test(reason ?? '')) return 'its fix would reach outside the package’s own source, so we stood down.'
+  if (/no matching rule for remaining error|no matching rule; no error line found/.test(reason ?? '')) return 'no spell in the book matches the break it still suffers on Python 3.13.'
+  if (tier === 'blocked') return 'our rig could not stage a runnable environment for it.'
+  return 'its run failed in a way no recorded reason names.'
+}
+
+const causes = Object.fromEntries(killerOrder.map((killer) => [killer, { died: 0, broughtBack: 0 }]))
+const refusals = new Map()
+const souls = new Map()
+let soulsTotal = 0
+
 for (const row of latest.values()) {
   if (!row.run_id) continue
   ran++
@@ -192,9 +258,27 @@ for (const row of latest.values()) {
   const tier = verdictTier(row, run, packages.get(normalize(row.name))?.era)
   if (!run?.verdict) statusFallbacks++
   verdicts[tier] = (verdicts[tier] ?? 0) + 1
-  if (row.status !== 'already_works') broke++
   if (tier === 'already_works' || tier.startsWith('alive (')) alive[tier] = (alive[tier] ?? 0) + 1
+  if (row.status === 'already_works') continue
+  broke++
+  const killer = classifyKiller(tier, run?.baseline?.first_error || run?.error || row.error,
+    (run?.rules ?? []).map((event) => event.rule_id), row.reason ?? run?.verdict?.reason)
+  const brought = broughtTiers.includes(tier)
+  causes[killer][brought ? 'broughtBack' : 'died']++
+  const record = packages.get(normalize(row.name))
+  if (record) record.killer = killer
+  if (brought) {
+    soulsTotal++
+    const applied = new Set((run?.rules ?? []).map((event) => event.rule_id).filter(Boolean))
+    for (const rule of applied) souls.set(rule, (souls.get(rule) ?? 0) + 1)
+    if (run?.verdict?.tests_modernized) souls.set('t001', (souls.get('t001') ?? 0) + 1)
+  } else {
+    const sentence = refusal(tier, row.reason ?? run?.verdict?.reason)
+    if (record) record.refusal = sentence
+    refusals.set(sentence, (refusals.get(sentence) ?? 0) + 1)
+  }
 }
+for (const value of Object.values(causes)) value.saved = value.died + value.broughtBack
 const broughtBack = Object.fromEntries(
   broughtTiers.map((tier) => [tier, verdicts[tier] ?? 0]),
 )
@@ -244,7 +328,43 @@ write('kiro.json', {
   ruleLinks,
 })
 
-write('causes.json', { status: 'pending', note: 'Causes will be recomputed after the final re-run.' })
+write('causes.json', {
+  total: broke,
+  broughtBack: soulsTotal,
+  unknown: (causes['unknown']?.died ?? 0) + (causes['unknown']?.broughtBack ?? 0),
+  killers: killerOrder.map((killer) => ({ killer, release: KILLER_RELEASE[killer] ?? null, ...causes[killer] })),
+})
+const SPELLS = [
+  ['r012', 'The Unbinding of versioneer', 'rewrites the stale configparser calls a bundled versioneer.py makes'],
+  ['r011', 'The pkg_resources Rite', 'rewires pkg_resources imports onto importlib.resources'],
+  ['r010', 'Summoning the Forgotten Dependency', 'installs the test-only dependency the package never declared'],
+  ['r005', 'The ABC Translocation', 'moves collections aliases over to collections.abc'],
+  ['r006', 'The PEP 594 Exhumation', 'replaces removed stdlib modules with maintained stand-ins'],
+  ['r009', 'The distutils Rebirth', 'restores distutils through setuptools'],
+  ['r001', 'The imp Exorcism', 'replaces deleted imp calls with importlib'],
+  ['r002', 'The Open-U Unsealing', 'reopens "U" file modes as plain readers'],
+  ['r003', 'The Version Consecration', 'coerces version strings onto PEP 440'],
+  ['r004', 'The Author’s 2to3', 'applies the author’s own 2to3'],
+  ['r007', 'The flask.ext Severance', 'severs flask.ext imports to flask_'],
+  ['t001', 'The Modernizing Quill', 'rewrites the package’s own tests in modern idiom, never weaker'],
+]
+const SPELL_RULE = {
+  r001: 'MR-2026-001-imp-to-importlib', r002: 'MR-2026-002-open-u-mode',
+  r003: 'MR-2026-003-pep440-version', r004: 'MR-2026-004-author-2to3',
+  r005: 'MR-2026-005-collections-abc', r006: 'MR-2026-006-pep594-modules',
+  r007: 'MR-2026-007-flask-ext', r009: 'MR-2026-009-distutils-setup',
+  r010: 'MR-2026-010-missing-dependency', r011: 'MR-2026-011-pkg-resources',
+  r012: 'MR-2026-012-configparser', t001: 't001',
+}
+write('spells.json', SPELLS.map(([shortId, name, fixes]) => {
+  const ruleId = SPELL_RULE[shortId]
+  return { shortId, name, fixes, souls: souls.get(ruleId) ?? 0, ruleId,
+    url: ruleLinks[ruleId] ?? specs.find(({ folder }) => folder === shortId || folder.startsWith(shortId + '-'))?.url }
+}))
+write('refusals.json', {
+  total: broke - soulsTotal,
+  reasons: [...refusals.entries()].map(([text, count]) => ({ text, count })).sort((a, b) => b.count - a.count),
+})
 
 const versioneerTitle = 'Modernize ConfigParser usage'
 const ruleChips = (run) => [...new Map((run?.rules ?? []).map((event) => [

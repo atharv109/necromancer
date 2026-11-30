@@ -4,25 +4,36 @@ import { packageUrl, useData } from '../catalog'
 type Rule = { id: string; title: string; url?: string }
 type Result = { name: string; before?: number; after?: number; rules: Rule[] }
 
+/** The Crypt — every package entombed by one stale versioneer.py, ranked by tests recovered. */
 export default function Versioneer() {
   const result = useData<{ url?: string; rule: string; rows: Result[] }>('versioneer.json')
+  const rows = (result?.data?.rows ?? [])
+    .slice()
+    .sort((a, b) => ((b.after ?? 0) - (b.before ?? 0)) - ((a.after ?? 0) - (a.before ?? 0)))
   return (
     <main className="ledger" id="content">
-      <h1 className="ledger-title">Versioneer</h1>
-      {result?.error && <p role="alert">Could not load Versioneer results. {result.error}</p>}
-      {!result && <p role="status">Loading Versioneer results…</p>}
+      <h1 className="ledger-title">The Crypt</h1>
+      <p className="saved-note">What one stale versioneer.py buried — and what we brought back.</p>
+      {result?.error && <p role="alert">Could not load the crypt. {result.error}</p>}
+      {!result && <p role="status">Opening the crypt…</p>}
       {result?.data && <>
-        <h2>{result.data.rows.length} packages brought back</h2>
-        <p>Each package had a bundled <code>versioneer.py</code> changed by the <a href={result.data.url}>{result.data.rule}</a> rule.</p>
-        <ul className="versioneer-list">{result.data.rows.map(({ name, before, after, rules }) => (
-          <li key={name}>
-            <Link to={packageUrl(name)}>{name}</Link>
-            <strong>{before ?? '—'} → {after ?? '—'} passed</strong>
-            <div className="file-links">{rules.map((rule) => rule.url
-              ? <a className="chip" href={rule.url} key={rule.id}>{rule.title}</a>
-              : <span className="chip" key={rule.id}>{rule.title}</span>)}</div>
-          </li>
-        ))}</ul>
+        <p>
+          <strong>{result.data.rows.length} packages brought back</strong>
+          {' '}through this one stale file, by the rule <a href={result.data.url}>{result.data.rule}</a>.
+        </p>
+        <ul className="versioneer-list">{rows.map(({ name, before, after, rules }) => {
+          const recovered = (after ?? 0) - (before ?? 0)
+          return (
+            <li key={name}>
+              <Link to={packageUrl(name)}>{name}</Link>
+              <strong>{before ?? '—'} → {after ?? '—'} passed</strong>
+              <div className="file-links">{rules.map((rule) => rule.url
+                ? <a className="chip" href={rule.url} key={rule.id}>{rule.title}</a>
+                : <span className="chip" key={rule.id}>{rule.title}</span>)}</div>
+              <p className="saved-note">{recovered > 0 ? `${recovered} tests recovered` : 'tests not recorded'}</p>
+            </li>
+          )
+        })}</ul>
       </>}
     </main>
   )

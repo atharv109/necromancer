@@ -2,25 +2,30 @@ import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { packageKey, packageShard, useData } from '../catalog'
 import { DiffView } from '../components/DiffView'
-import type { RunEvent } from '../types'
+import { DeathCertificate } from '../components/DeathCertificate'
+import { ResurrectionRecord } from '../components/ResurrectionRecord'
+import { firstErrorLine, killerText } from '../components/killerText'
+import type { RuleAppliedEvent, RunEvent } from '../types'
 
-type Counts = { passed?: number; failed?: number; errors?: number; collected?: number; first_error?: string }
+type Counts = { passed?: number; failed?: number; errors?: number; collected?: number }
 type Rule = { id: string; title: string; url?: string }
-type Run = { version?: string; run_id?: string; error?: string; reason?: string }
-type RecordData = {
+type Spell = { shortId: string; name: string; fixes: string; souls: number; ruleId: string; url?: string }
+type PkgRecord = {
   name: string
-  era?: Run & Counts
-  revive?: Run
-  rerun?: Run
-  preFunnel?: Run
-  behaviorRevive?: Run
+  revive?: { version?: string; run_id?: string; reason?: string }
+  rerun?: { version?: string; run_id?: string; reason?: string }
+  checked?: { version?: string }
+  era?: { version: string; release_date?: string; passed?: number; failed?: number; errors?: number; collected?: number }
+  preFunnel?: { version?: string; run_id?: string }
+  killer?: string
+  refusal?: string
   runTier?: string
+  firstError?: string
   before?: Counts
   after?: Counts
-  firstError?: string
-  ruleChips: Rule[]
   eventRuns: string[]
   diffRuns: string[]
+  ruleChips: Rule[]
 }
 
 function useRunText(path: string | null) {
@@ -45,78 +50,111 @@ function useRunText(path: string | null) {
 export default function PackagePage() {
   const { name = '' } = useParams()
   const key = packageKey(name)
-  const result = useData<Record<string, RecordData>>(`packages/${packageShard(key)}.json`)
+  const result = useData<Record<string, PkgRecord>>(`packages/${packageShard(key)}.json`)
   const pkg = result?.data && Object.hasOwn(result.data, key) ? result.data[key] : undefined
+  const spells = useData<Spell[]>('spells.json')
+  const causes = useData<{ killers: { killer: string; release: string | null }[] }>('causes.json')
+  const final = pkg?.rerun ?? pkg?.revive ?? pkg?.preFunnel
+  const run = final?.run_id
+  const log = useRunText(run && pkg?.eventRuns.includes(run) ? `${run}/events.jsonl` : null)
+  const diffLog = useRunText(run && pkg?.diffRuns.includes(run) ? `${run}/modernize.diff` : null)
+  const events = useMemo(() => parseEvents(log?.text), [log?.text])
+  const diffs: RuleAppliedEvent[] = (events ?? [])
+    .filter((event): event is RuleAppliedEvent => event.type === 'rule_applied' && Boolean(event.diff?.trim()))
+  const spellsFor = (chipId: string) => (spells?.data ?? []).find((spell) => spell.ruleId === chipId)
+  const release = (pkg?.killer && causes?.data?.killers.find((row) => row.killer === pkg.killer)?.release) ?? null
   return (
     <main className="ledger" id="content">
       <h1 className="ledger-title">{pkg?.name ?? name}</h1>
       {!result && <p role="status">Loading package runs…</p>}
-      {result?.error && <p role="alert">Could not load the package record. {result.error}</p>}
+      {result?.error && <p role="alert">Coroner could not load the package record. {result.error}</p>}
       {result?.data && !pkg && <p>No package record found.</p>}
-      {pkg && <PackageRuns key={key} pkg={pkg} />}
+      {pkg && (
+        <CertificateBlock pkg={pkg} spellsFor={spellsFor} release={release} diffLog={diffLog?.text} diffs={diffs} />
+      )}
     </main>
   )
 }
 
-function PackageRuns({ pkg }: { pkg: RecordData }) {
-  const final = pkg.rerun ?? pkg.revive ?? pkg.preFunnel ?? pkg.behaviorRevive
-  const run = final?.run_id
-  const log = useRunText(run && pkg.eventRuns.includes(run) ? `${run}/events.jsonl` : null)
-  const diffLog = useRunText(run && pkg.diffRuns.includes(run) ? `${run}/modernize.diff` : null)
-  const events = useMemoEvents(log?.text)
-  const diffs = events?.filter((event) => event.type === 'rule_applied' && event.diff?.trim()) ?? []
-  const missing = pkg.firstError?.match(/No module named ['"]([^'"]+)['"]/)
-  const alias = pkg.firstError?.match(/has no attribute ['"]([^'"]+)['"]/)
-  const failure = missing ? `Python could not import ${missing[1]}.` : alias
-    ? `Python could not find ${alias[1]}.` : pkg.firstError?.replace(/^\s*E\s+/, '')
+function parseEvents(text?: string): RunEvent[] | null {
+  if (!text) return null
+  try {
+    return text.split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line) as RunEvent)
+  } catch {
+    return null
+  }
+}
+
+function CertificateBlock({ pkg, spellsFor, release, diffLog, diffs }: {
+  pkg: PkgRecord
+  spellsFor: (id: string) => Spell | undefined
+  release: string | null
+  diffLog?: string
+  diffs: RuleAppliedEvent[]
+}) {
+  const saved = Boolean(pkg.runTier && (pkg.runTier.startsWith('revived') || pkg.runTier === 'restored to era'))
+  const era = pkg.era
+  const mainSpell = pkg.ruleChips.map((chip) => spellsFor(chip.id)).find(Boolean)
+  const eraCounts = era ? { passed: era.passed, failed: era.failed, errors: era.errors, collected: era.collected } : undefined
+  const plainError = firstErrorLine(pkg.firstError)
+  const killedBy = killerText(pkg.killer)
+  const amendments = (
+    <div className="amendments">
+      {pkg.ruleChips.map((chip, index) => {
+        const event = diffs[index]
+        const spell = spellsFor(chip.id)
+        return (
+          <details key={chip.id} open={index === 0}>
+            <summary>{spell?.name ?? chip.title} <span className="mono">({chip.id})</span></summary>
+            {event?.diff ? <DiffView diff={event.diff} /> : <p>no recorded diff for this rule</p>}
+          </details>
+        )
+      })}
+      {diffLog ? (
+        <details open={!pkg.ruleChips.length}>
+          <summary>The Modernizing Quill <span className="mono">(t001)</span></summary>
+          <DiffView diff={diffLog} />
+        </details>
+      ) : null}
+      {!pkg.ruleChips.length && !diffLog && <p>no recorded amendment for this run</p>}
+    </div>
+  )
   return (
     <>
-      {pkg.runTier && <p className="package-meta">{pkg.runTier.replaceAll('_', ' ')}</p>}
-      <p className="package-story">
-        {failure ? <>Died on Python 3.13: {failure} </> : 'No Python 3.13 failure was recorded. '}
-        {pkg.ruleChips.length ? <>Necromancer applied {pkg.ruleChips.map((rule, index) => (
-          <span key={rule.id}>{index > 0 && ', '}{rule.url ? <a className="chip" href={rule.url}>{rule.title}</a> : rule.title}</span>
-        ))}. </> : 'No rule was applied. '}
-        {pkg.before?.passed !== undefined && pkg.after?.passed !== undefined
-          && <strong>Tests passed: {pkg.before.passed} → {pkg.after.passed}.</strong>}
-      </p>
-      <div className="test-columns">
-        <TestColumn title="3.8 era run" counts={pkg.era} error={pkg.era?.first_error} />
-        <TestColumn title="3.13 before" counts={pkg.before} error={pkg.firstError} />
-        <TestColumn title="3.13 after" counts={pkg.after} error={pkg.after?.first_error ?? final?.error} />
-      </div>
-      <section>
-        <h2>Recorded changes</h2>
-        {log?.error || diffLog?.error ? <p role="alert">Could not load all recorded changes.</p> : null}
-        {diffs.map((event) => event.type === 'rule_applied' && <details key={event.seq}>
-          <summary>{event.title}</summary><DiffView diff={event.diff} />
-        </details>)}
-        {diffLog?.text && <details><summary>Test modernizer diff</summary><DiffView diff={diffLog.text} /></details>}
-        {!diffs.length && !diffLog?.text && <p>{run && pkg.eventRuns.includes(run) && !log
-          ? 'Loading recorded changes…' : 'no recorded diff for this run'}</p>}
-      </section>
-      {pkg.eventRuns.length > 0 && <details>
-        <summary>Run details</summary>
+      <DeathCertificate
+        name={pkg.name}
+        version={pkg.revive?.version ?? pkg.checked?.version ?? pkg.preFunnel?.version}
+        eraVersion={era?.version}
+        eraYear={era?.release_date?.slice(0, 4)}
+        eraCounts={eraCounts}
+        killedBy={killedBy}
+        release={release}
+        runTier={pkg.runTier}
+      />
+      {saved
+        ? (
+          <ResurrectionRecord
+            name={pkg.name}
+            tier={pkg.runTier}
+            spellName={mainSpell?.name}
+            ruleId={mainSpell?.shortId}
+            specUrl={mainSpell?.url ?? pkg.ruleChips[0]?.url}
+            before={pkg.before?.passed}
+            after={pkg.after?.passed}
+            beforeTotal={pkg.after?.collected}
+            diff={amendments}
+          />
+        )
+        : (
+          <div className="not-saved">
+            <strong>NOT SAVED.</strong> {(pkg.refusal ?? 'no recorded refusal reason').toString()}
+            {plainError && <p className="mono">{plainError}</p>}
+          </div>
+        )}
+      <details className="coroners-notes">
+        <summary>Coroner's notes</summary>
         <ul>{pkg.eventRuns.map((id) => <li key={id}><a href={`/data/runs/${id}/events.jsonl`}>{id}</a></li>)}</ul>
-      </details>}
+      </details>
     </>
-  )
-}
-
-function useMemoEvents(text?: string): RunEvent[] | null {
-  return useMemo(() => text ? text.split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line) as RunEvent) : null, [text])
-}
-
-function TestColumn({ title, counts, error }: { title: string; counts?: Counts; error?: string }) {
-  const fields = ['passed', 'failed', 'errors', 'collected'] as const
-  return (
-    <section className="test-column">
-      <h2>{title}</h2>
-      <dl className="ledger-stats">
-        {fields.map((field) => <div key={field}><dt>{field}</dt><dd className="mono">{counts?.[field] ?? '—'}</dd></div>)}
-      </dl>
-      <h3>First error</h3>
-      <p className="test-error mono">{error || (counts ? 'None recorded' : 'No run recorded')}</p>
-    </section>
   )
 }

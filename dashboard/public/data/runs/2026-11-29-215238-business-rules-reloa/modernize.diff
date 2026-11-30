@@ -1,0 +1,84 @@
+--- a/test/test_actions_class.py
++++ b/test/test_actions_class.py
+@@ -38,7 +38,7 @@
+         err_string = (
+             "Unknown field type blah specified for action some_action" " param foo"
+         )
+-        with self.assertRaisesRegexp(AssertionError, err_string):
++        with self.assertRaisesRegex(AssertionError, err_string):
+ 
+             @rule_action(params={"foo": "blah"})
+             def some_action(self, foo):
+@@ -46,7 +46,7 @@
+ 
+     def test_rule_action_doesnt_allow_unknown_parameter_name(self):
+         err_string = "Unknown parameter name foo specified for action some_action"
+-        with self.assertRaisesRegexp(AssertionError, err_string):
++        with self.assertRaisesRegex(AssertionError, err_string):
+ 
+             @rule_action(params={"foo": "blah"})
+             def some_action(self):
+--- a/test/test_engine_logic.py
++++ b/test/test_engine_logic.py
+@@ -179,5 +179,5 @@
+     def test_do_with_invalid_action(self):
+         actions = [{"name": "fakeone"}]
+         err_string = "Action fakeone is not defined in class BaseActions"
+-        with self.assertRaisesRegexp(AssertionError, err_string):
++        with self.assertRaisesRegex(AssertionError, err_string):
+             engine.do_actions(actions, BaseActions())
+--- a/test/test_integration.py
++++ b/test/test_integration.py
+@@ -76,7 +76,7 @@
+     def test_check_incorrect_method_name(self):
+         condition = {"name": "food", "operator": "equal_to", "value": "m"}
+         err_string = "Variable food is not defined in class SomeVariables"
+-        with self.assertRaisesRegexp(AssertionError, err_string):
++        with self.assertRaisesRegex(AssertionError, err_string):
+             check_condition(condition, SomeVariables())
+ 
+     def test_check_incorrect_operator_name(self):
+--- a/test/test_operators.py
++++ b/test/test_operators.py
+@@ -54,7 +54,7 @@
+ class NumericOperatorTests(TestCase):
+     def test_instantiate(self):
+         err_string = "foo is not a valid numeric type"
+-        with self.assertRaisesRegexp(AssertionError, err_string):
++        with self.assertRaisesRegex(AssertionError, err_string):
+             NumericType("foo")
+ 
+     def test_numeric_type_validates_and_casts_decimal(self):
+@@ -83,7 +83,7 @@
+ 
+     def test_other_value_not_numeric(self):
+         error_string = "10 is not a valid numeric type"
+-        with self.assertRaisesRegexp(AssertionError, error_string):
++        with self.assertRaisesRegex(AssertionError, error_string):
+             NumericType(10).equal_to("10")
+ 
+     def test_numeric_greater_than(self):
+@@ -120,10 +120,10 @@
+ class BooleanOperatorTests(TestCase):
+     def test_instantiate(self):
+         err_string = "foo is not a valid boolean type"
+-        with self.assertRaisesRegexp(AssertionError, err_string):
++        with self.assertRaisesRegex(AssertionError, err_string):
+             BooleanType("foo")
+         err_string = "None is not a valid boolean type"
+-        with self.assertRaisesRegexp(AssertionError, err_string):
++        with self.assertRaisesRegex(AssertionError, err_string):
+             BooleanType(None)
+ 
+     def test_boolean_is_true_and_is_false(self):
+--- a/test/test_variables.py
++++ b/test/test_variables.py
+@@ -31,7 +31,7 @@
+         err_string = (
+             "a_string is not instance of BaseType in rule_variable " "field_type"
+         )
+-        with self.assertRaisesRegexp(AssertionError, err_string):
++        with self.assertRaisesRegex(AssertionError, err_string):
+ 
+             @rule_variable("a_string")
+             def some_test_function(self):

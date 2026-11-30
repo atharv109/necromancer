@@ -1,14 +1,35 @@
 ﻿# Necromancer
 
-## Concept card
+## Concept card — Phase 1 (Necropolis)
 
-- **Idea** — A repair shop for Python packages, where the test bench decides what can return to service.
-- **Metaphor** — An industrial four-station line beside an outdoor graveyard.
-- **Signature** — The machine brings the selected station into focus and changes its live evidence readout.
-- **Emotion** — Curiosity and the satisfaction of a repair proved.
-- **Motion verb** — Engage, then settle.
-- **Screenshot** — The tally beside a four-stage machine, with the intake, test bench, press and verification station all visible.
+```text
+Idea:        Python 3.13 buried thousands of packages; this site is the necropolis where
+             every death is autopsied and some graves are opened from above.
+Metaphor:    A Victorian necropolis: engraved headstones, a coroner's ledger, a mortuary
+             machine, and wax seals of office stamped on every case.
+Signature:   The hero headstone cracks open as you scroll and the resurrection count
+             climbs out of it; CSS scroll-driven animation, static without support.
+Emotion:     Playful-spooky on the surface, sober and exact underneath.
+Motion verb: Swell and settle, like earth heaving once and lying still.
+Screenshot:  The cracked headstone with 161 rising in fraktur, oxblood cause bars glowing
+             faintly behind it.
+```
 
-The alternative concepts were a field survey (originality 3, fit 4, feasibility 5, portability 4) and an archival ledger (3, 4, 5, 5). The repair shop (5, 5, 4, 1) follows the actual sequence from package discovery to a verified compatibility patch.
-
-Keep Vite and React. Use the display and body families, dark and paper surfaces, amber and live green defined in src/styles.css. The hero pairs the return count with the machine. Featured cases form a compact grid, the graveyard uses a full-width catalogue, the score uses a narrowing funnel, package stories use three test benches, and the Kiro and Versioneer pages read as reference lists. Keep 60px clearance at desktop recording size, with a stacked composition on phones. The machine is still at rest and the shared motion clock responds only to station selection or the funnel entrance. Reduced motion displays each final state.
+- Palette: `--ink #0E0C0B` ground, `--soot #1A1714` cards, `--bone #E8DFC9` text/headstones,
+  `--ash #8C8273` secondary text and ledger rules, `--oxblood #7A1F1F` fills/seals/bars only
+  (death), `--verdigris #4F7A6A` fills/seals only (life), `--brass #B08D57` links/highlights.
+  Derived tints use `color-mix()` of these same tokens only.
+- Type: `UnifrakturMaguntia` (Google Fonts, self-hosted via @fontsource) for headlines and big
+  numbers only; `EB Garamond` for reading text; `JetBrains Mono` for code, versions, test counts.
+- One committed dark theme. Text 20px and up at the 1920px recording size. Motifs: engraved
+  headstones with chiselled text, ruled ledger lines, wax seals per tier, faint SVG paper grain.
+- Motion: one clock (GSAP ticker for the count-up and the machine readout; CSS scroll-driven
+  `view-timeline` timelines for the crack and reveals). No endless loops; the only repeated idle
+  motion is the anatomy machine's, which is paused until the user picks a station or the figure
+  is onscreen. Reduced motion: every final state shown immediately, animations disabled at the
+  query level; the crack and reveals fall back to their end states when the browser lacks
+  support (no animation declared without `@supports`).
+- Scale of theatre: an in-project dashboard gets no loader, no WebGL; the craft budget goes to
+  type, the engraved stone system, the ledger tables and one signature scroll moment.
+- Single theme note: red means death and green means life everywhere; oxblood is never body
+  text (it fails AA on ink), so spoken "death" text is set in bone or ash over oxblood fills.

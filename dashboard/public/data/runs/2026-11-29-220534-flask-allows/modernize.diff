@@ -1,0 +1,11 @@
+--- a/test/test_integration.py
++++ b/test/test_integration.py
+@@ -482,7 +482,7 @@
+     assert data == {"foo": "foo", "bar": "bar"}
+ 
+ 
+-@pytest.mark.parametrize("user", users.keys())
++@pytest.mark.parametrize("user", list(users.keys()))
+ def test_guarded_application_allows_everyone_to_index(guarded_app_client, user):
+     rv = guarded_app_client.get("/", headers={"Authorization": user})
+     assert rv.status_code == 200

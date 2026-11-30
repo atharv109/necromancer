@@ -1,0 +1,286 @@
+--- a/ledgerman/tests/core/account.py
++++ b/ledgerman/tests/core/account.py
+@@ -29,12 +29,12 @@
+         amount = Money("10000 EUR")
+ 
+         cash.debit(amount, loan)
+-        self.assertEquals(
++        self.assertEqual(
+             cash.balance,
+             amount,
+             "Debiting to a debit account should increase the account.",
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             loan.balance,
+             amount,
+             "Debiting to a debit account should increase the account credited from.",
+@@ -42,7 +42,7 @@
+ 
+         loan.debit(amount, cash)
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             loan.balance,
+             Money("0 EUR"),
+             "Loan should be 0 after it is payed off.",
+@@ -59,12 +59,12 @@
+         amount = Money("10000 EUR")
+ 
+         cash.increase(amount, loan)
+-        self.assertEquals(
++        self.assertEqual(
+             cash.balance,
+             amount,
+             "Increase on a debit account should debit to it.",
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             loan.balance,
+             amount,
+             "Increase on a debit account should credit the account decreased by it.",
+@@ -72,7 +72,7 @@
+ 
+         loan.decrease(amount, cash)
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             loan.balance,
+             Money("0 EUR"),
+             "Loan should be 0 after it is payed off.",
+@@ -100,10 +100,10 @@
+         a1 = Account("debit")
+         a2 = Account.deserialize(a1.serialize())
+ 
+-        self.assertEquals(a1, a2)
++        self.assertEqual(a1, a2)
+ 
+         a3 = Account("debit")
+         a3.debit("20 EUR", a1)
+         a4 = Account.deserialize(a3.serialize())
+ 
+-        self.assertEquals(a3, a4)
++        self.assertEqual(a3, a4)
+--- a/ledgerman/tests/core/exchange.py
++++ b/ledgerman/tests/core/exchange.py
+@@ -48,19 +48,19 @@
+             "Second-level Money conversions should work properly.",
+         )
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             e.convert(Money("1 A"), "D"),
+             Money("1764 D"),
+             "Third-level Money conversions should work properly.",
+         )
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             e.convert(Money("1 A"), "E"),
+             Money("5292 E"),
+             "Fourth-level Money conversions should work properly.",
+         )
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             e.convert(Money("1 A"), "F"),
+             Money("26460 F"),
+             "Fifth-level Money conversions should work properly.",
+@@ -72,7 +72,7 @@
+         Exchange: Test equality function
+         """
+ 
+-        self.assertEquals(Exchange(["A", "B", 1]), Exchange(["A", "B", 1]))
++        self.assertEqual(Exchange(["A", "B", 1]), Exchange(["A", "B", 1]))
+ 
+     def test_serialization(self):
+ 
+@@ -83,4 +83,4 @@
+         e1 = Exchange(["A", "B", 3.2])
+         e2 = Exchange.deserialize(e1.serialize())
+ 
+-        self.assertEquals(e1, e2)
++        self.assertEqual(e1, e2)
+--- a/ledgerman/tests/core/exchange_rate.py
++++ b/ledgerman/tests/core/exchange_rate.py
+@@ -25,7 +25,7 @@
+ 
+         e = ExchangeRate("EUR", "USD", 1.2)
+         i = e.inverse()
+-        self.assertEquals(e, e.inverse())
++        self.assertEqual(e, e.inverse())
+ 
+     def test_convert(self):
+ 
+@@ -35,12 +35,12 @@
+ 
+         e = ExchangeRate("A", "XYZ", 2)
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             e.convert(Money("3 A")),
+             Money("6 XYZ"),
+             "Forward money conversions should work properly.",
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             e.convert(Money("3 XYZ")),
+             Money("1.5 A"),
+             "Backwards money conversions should work properly.",
+@@ -52,11 +52,11 @@
+         ExchangeRate: Test equality function
+         """
+ 
+-        self.assertEquals(ExchangeRate("A", "B", 1), ExchangeRate("A", "B", 1))
+-        self.assertEquals(ExchangeRate("A", "C", 2), ExchangeRate("C", "A", 0.5))
+-        self.assertEquals(ExchangeRate("A", "C", 3), ExchangeRate("C", "A", 1 / 3))
+-        self.assertEquals(ExchangeRate("A", "C", 1.2), ExchangeRate("C", "A", 1 / 1.2))
+-        self.assertEquals(ExchangeRate("A", "C", 1), ExchangeRate("C", "A", 1))
++        self.assertEqual(ExchangeRate("A", "B", 1), ExchangeRate("A", "B", 1))
++        self.assertEqual(ExchangeRate("A", "C", 2), ExchangeRate("C", "A", 0.5))
++        self.assertEqual(ExchangeRate("A", "C", 3), ExchangeRate("C", "A", 1 / 3))
++        self.assertEqual(ExchangeRate("A", "C", 1.2), ExchangeRate("C", "A", 1 / 1.2))
++        self.assertEqual(ExchangeRate("A", "C", 1), ExchangeRate("C", "A", 1))
+ 
+     def test_hash(self):
+ 
+@@ -68,7 +68,7 @@
+             hash(ExchangeRate("A", "B", 2)) == hash(ExchangeRate("A", "B", 3)),
+             "Different Rates should hash differently.",
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             hash(ExchangeRate("A", "B", 2)),
+             hash(ExchangeRate("B", "A", 0.5)),
+             "Inverse Rates should hash equally.",
+@@ -83,4 +83,4 @@
+         e1 = ExchangeRate("A", "B", 3.2)
+         e2 = ExchangeRate.deserialize(e1.serialize())
+ 
+-        self.assertEquals(e1, e2)
++        self.assertEqual(e1, e2)
+--- a/ledgerman/tests/core/journal.py
++++ b/ledgerman/tests/core/journal.py
+@@ -26,4 +26,4 @@
+         j1 = Journal()
+         j2 = Journal.deserialize(j1.serialize())
+ 
+-        self.assertEquals(j1, j2)
++        self.assertEqual(j1, j2)
+--- a/ledgerman/tests/core/money.py
++++ b/ledgerman/tests/core/money.py
+@@ -32,9 +32,9 @@
+         Money: Test representation
+         """
+ 
+-        print(Money())
+-        print(Money("1.8 BTC"))
+-        print(Money("1.888876502928 BTC", precision=1))
++        print((Money()))
++        print((Money("1.8 BTC")))
++        print((Money("1.888876502928 BTC", precision=1)))
+ 
+     def test_to(self):
+ 
+@@ -57,9 +57,9 @@
+         Money: Test equality functions
+         """
+ 
+-        self.assertEquals(Money(), Money())
+-        self.assertEquals(Money(), Money("0 EUR"))
+-        self.assertEquals(Money("100 EUR"), Money("100 EUR"))
++        self.assertEqual(Money(), Money())
++        self.assertEqual(Money(), Money("0 EUR"))
++        self.assertEqual(Money("100 EUR"), Money("100 EUR"))
+ 
+         self.assertTrue(Money() == Money("0 EUR"))
+         self.assertFalse(Money() != Money("0 EUR"))
+@@ -67,7 +67,7 @@
+         self.assertTrue(Money() != Money("12 EUR"))
+         self.assertFalse(Money() == Money("12 EUR"))
+ 
+-        self.assertEquals(Money("1.0 EUR"), Money("1 EUR"))
++        self.assertEqual(Money("1.0 EUR"), Money("1 EUR"))
+         self.assertTrue(Money("1.01 EUR", precision=1) == Money("1 EUR"))
+         self.assertFalse(Money("1.01 EUR", precision=2) == Money("1 EUR"))
+ 
+@@ -77,10 +77,10 @@
+         Money: Test addition
+         """
+ 
+-        self.assertEquals(Money("100 EUR"), Money("50 EUR") + Money("50 EUR"))
+-        self.assertEquals(Money("1 EUR"), Money("0 EUR") + Money("1 EUR"))
+-        self.assertEquals(Money("1.50 EUR"), Money("1.23 EUR") + Money(".27 EUR"))
+-        self.assertEquals(Money("1.00 EUR"), Money("1.23 EUR") + Money("-.23 EUR"))
++        self.assertEqual(Money("100 EUR"), Money("50 EUR") + Money("50 EUR"))
++        self.assertEqual(Money("1 EUR"), Money("0 EUR") + Money("1 EUR"))
++        self.assertEqual(Money("1.50 EUR"), Money("1.23 EUR") + Money(".27 EUR"))
++        self.assertEqual(Money("1.00 EUR"), Money("1.23 EUR") + Money("-.23 EUR"))
+ 
+     def test_sub(self):
+ 
+@@ -88,9 +88,9 @@
+         Money: Test subtraction
+         """
+ 
+-        self.assertEquals(Money("0 EUR"), Money("50 EUR") - Money("50 EUR"))
+-        self.assertEquals(Money("-1 EUR"), Money("0 EUR") - Money("1 EUR"))
+-        self.assertEquals(Money("1.50 EUR"), Money("2.00 EUR") - Money(".50 EUR"))
++        self.assertEqual(Money("0 EUR"), Money("50 EUR") - Money("50 EUR"))
++        self.assertEqual(Money("-1 EUR"), Money("0 EUR") - Money("1 EUR"))
++        self.assertEqual(Money("1.50 EUR"), Money("2.00 EUR") - Money(".50 EUR"))
+ 
+     def test_neg(self):
+ 
+@@ -98,8 +98,8 @@
+         Money: Test negation
+         """
+ 
+-        self.assertEquals(Money("0 EUR") - Money("2 EUR"), -Money("2 EUR"))
+-        self.assertEquals(Money("0 EUR") - Money("-2 EUR"), -Money("-2 EUR"))
++        self.assertEqual(Money("0 EUR") - Money("2 EUR"), -Money("2 EUR"))
++        self.assertEqual(Money("0 EUR") - Money("-2 EUR"), -Money("-2 EUR"))
+ 
+     def test_mul(self):
+ 
+@@ -113,11 +113,11 @@
+         except TypeError:
+             pass
+ 
+-        self.assertEquals(Money("0 EUR") * 100, Money("0 EUR"))
+-        self.assertEquals(Money("1 EUR") * 5, Money("5 EUR"))
+-        self.assertEquals(Money("1 EUR") * 5.33, Money("5.33 EUR"))
+-        self.assertEquals(Money("1 EUR") * 5.3344, Money("5.3344 EUR"))
+-        self.assertEquals(Money("2 EUR") * -5, Money("-10 EUR"))
++        self.assertEqual(Money("0 EUR") * 100, Money("0 EUR"))
++        self.assertEqual(Money("1 EUR") * 5, Money("5 EUR"))
++        self.assertEqual(Money("1 EUR") * 5.33, Money("5.33 EUR"))
++        self.assertEqual(Money("1 EUR") * 5.3344, Money("5.3344 EUR"))
++        self.assertEqual(Money("2 EUR") * -5, Money("-10 EUR"))
+ 
+     def test_div(self):
+ 
+@@ -125,12 +125,12 @@
+         Money: Test division
+         """
+ 
+-        self.assertEquals(Money("2 EUR") / Money("2 EUR"), 1)
+-        self.assertEquals(Money("4 EUR") / Money("2 EUR"), 2)
+-        self.assertEquals(Money("3 EUR") / Money("2 EUR"), 3 / 2)
++        self.assertEqual(Money("2 EUR") / Money("2 EUR"), 1)
++        self.assertEqual(Money("4 EUR") / Money("2 EUR"), 2)
++        self.assertEqual(Money("3 EUR") / Money("2 EUR"), 3 / 2)
+ 
+-        self.assertEquals(Money("3 EUR") / 2, Money("1.5 EUR"))
+-        self.assertEquals(Money("100 EUR") / 3, Money("200 EUR") / 6)
++        self.assertEqual(Money("3 EUR") / 2, Money("1.5 EUR"))
++        self.assertEqual(Money("100 EUR") / 3, Money("200 EUR") / 6)
+ 
+     def test_serialization(self):
+ 
+@@ -141,4 +141,4 @@
+         m1 = Money("9.76 EUR")
+         m2 = Money.deserialize(m1.serialize())
+ 
+-        self.assertEquals(m1, m2)
++        self.assertEqual(m1, m2)

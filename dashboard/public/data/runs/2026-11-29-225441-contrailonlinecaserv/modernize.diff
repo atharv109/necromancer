@@ -1,0 +1,10 @@
+--- a/contrail/security/onlineca/server/test/test_httpbasicauth.py
++++ b/contrail/security/onlineca/server/test/test_httpbasicauth.py
+@@ -183,6 +183,6 @@
+         headers = {'Authorization': authHeader}
+         
+         response = self.app.get('/certificate/', headers=headers, status=401)       
+-        self.assert_(response, 'Null response')
++        self.assertTrue(response, 'Null response')
+ 
+     

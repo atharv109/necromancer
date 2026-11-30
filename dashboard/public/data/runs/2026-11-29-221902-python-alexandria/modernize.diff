@@ -1,0 +1,46 @@
+--- a/tests/test_data_structs.py
++++ b/tests/test_data_structs.py
+@@ -37,7 +37,7 @@
+         assert array.dx_v(x)[-1] == 2
+ 
+     def test_pretty(self):
+-        print(array.pretty_array(x))
++        print((array.pretty_array(x)))
+ 
+     def test_list_to_ndarrays(self):
+         z = [1, 2, 3, 4]
+@@ -49,10 +49,10 @@
+ class DatetimeTests(unittest.TestCase):
+ 
+     def test_str_dt(self):
+-        print(datetime.string_to_datetime(["1999-02-3"]))
++        print((datetime.string_to_datetime(["1999-02-3"])))
+ 
+     def test_dt_str(self):
+-        print(datetime.datetime_to_string([dt.datetime(1999, 2, 3)], fmt="%m-%d-%Y"))
++        print((datetime.datetime_to_string([dt.datetime(1999, 2, 3)], fmt="%m-%d-%Y")))
+ 
+     def test_dt_n(self):
+         d = datetime.datetime_to_days([dt.datetime(1999, 2, 3), dt.datetime(1999, 2, 4)])
+--- a/tests/test_file.py
++++ b/tests/test_file.py
+@@ -9,7 +9,7 @@
+ class Tests(unittest.TestCase):
+ 
+     def test_file_management(self):
+-        print(search.find_file("txt", "resources"))
++        print((search.find_file("txt", "resources")))
+ 
+     def test_file_methods(self):
+         pass
+--- a/tests/test_general.py
++++ b/tests/test_general.py
+@@ -20,7 +20,7 @@
+         assert logic.if_none(None, "b") == "b"
+ 
+     def test_project(self):
+-        print(paths.root())
++        print((paths.root()))
+ 
+     def test_runtime(self):
+         pass

@@ -1,11 +1,13 @@
 import { lazy, Suspense, useLayoutEffect } from 'react'
 import { BrowserRouter, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
-import { Graveyard } from './pages/Graveyard'
+import Graveyard from './pages/Graveyard'
 
 const Scoreboard = lazy(() => import('./pages/Scoreboard'))
 const PackagePage = lazy(() => import('./pages/PackagePage'))
 const Kiro = lazy(() => import('./pages/Kiro'))
 const Versioneer = lazy(() => import('./pages/Versioneer'))
+
+const REPO = 'https://github.com/atharv109/necromancer'
 
 function RestoreScroll() {
   const { pathname, hash } = useLocation()
@@ -21,12 +23,12 @@ export default function App() {
     <BrowserRouter>
       <RestoreScroll />
       <a className="skip-link" href="#content">Skip to content</a>
-      <nav className="site-nav" aria-label="Dashboard">
+      <nav className="site-nav" aria-label="Necropolis">
         <NavLink className="brand" to="/" end>Necromancer</NavLink>
-        <a href="/#graveyard-heading">Graveyard</a>
-        <NavLink to="/score">Scoreboard</NavLink>
-        <NavLink to="/versioneer">Versioneer</NavLink>
-        <NavLink to="/kiro">Kiro</NavLink>
+        <NavLink to="/score">The Register</NavLink>
+        <NavLink to="/versioneer">The Crypt</NavLink>
+        <NavLink to="/kiro">The Grimoire</NavLink>
+        <a href={`${REPO}/blob/main/DEVLOG.md`}>Devlog</a>
       </nav>
       <Suspense fallback={<main className="ledger" id="content">Loading page…</main>}>
         <Routes>
@@ -37,6 +39,10 @@ export default function App() {
           <Route path="/kiro" element={<Kiro />} />
           <Route path="*" element={<main className="ledger" id="content"><h1>Page not found</h1></main>} />
         </Routes>
+        <footer className="main-foot">
+          <a href={REPO}>GitHub repo</a>
+          <a href={`${REPO}/blob/main/DEVLOG.md`}>Devlog</a>
+        </footer>
       </Suspense>
     </BrowserRouter>
   )

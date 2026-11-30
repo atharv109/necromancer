@@ -1,0 +1,48 @@
+--- a/tests/test_pyfpgrowth.py
++++ b/tests/test_pyfpgrowth.py
+@@ -29,25 +29,25 @@
+         """
+         Create a root node and test that it has no parent.
+         """
+-        self.assertEquals(self.node.has_child(3), False)
+-        self.assertEquals(self.node.has_child(2), True)
++        self.assertEqual(self.node.has_child(3), False)
++        self.assertEqual(self.node.has_child(2), True)
+ 
+     def test_get_child(self):
+         """
+         Test that getChild() returns a node for a valid value
+         and None for an invalid value.
+         """
+-        self.assertNotEquals(self.node.get_child(2), None)
+-        self.assertEquals(self.node.get_child(5), None)
++        self.assertNotEqual(self.node.get_child(2), None)
++        self.assertEqual(self.node.get_child(5), None)
+ 
+     def test_add_child(self):
+         """
+         Test that addChild() successfully adds a child node.
+         """
+-        self.assertEquals(self.node.get_child(3), None)
++        self.assertEqual(self.node.get_child(3), None)
+         self.node.add_child(3)
+-        self.assertNotEquals(self.node.get_child(3), None)
+-        self.assertEquals(type(self.node.get_child(3)), type(self.node))
++        self.assertNotEqual(self.node.get_child(3), None)
++        self.assertEqual(type(self.node.get_child(3)), type(self.node))
+ 
+ 
+ class FPTreeTests(unittest.TestCase):
+@@ -63,9 +63,9 @@
+         frequent = {1: 12, 2: 43, 6: 32}
+         headers = tree.build_header_table(frequent)
+ 
+-        self.assertEquals(headers[1], None)
+-        self.assertEquals(headers[2], None)
+-        self.assertEquals(headers[6], None)
++        self.assertEqual(headers[1], None)
++        self.assertEqual(headers[2], None)
++        self.assertEqual(headers[6], None)
+ 
+ 
+ class FPGrowthTests(unittest.TestCase):

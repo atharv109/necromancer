@@ -1,0 +1,38 @@
+--- a/tests/test_core_base.py
++++ b/tests/test_core_base.py
+@@ -27,7 +27,7 @@
+         _create_called_with = MockEmbFile._create_kwargs
+         assert _create_called_with.vocab_size == REFERENCE_VOCAB_SIZE
+         assert _create_called_with.vector_size == REFERENCE_VECTOR_SIZE
+-        assert _create_called_with.pairs == reference_dict.items()
++        assert _create_called_with.pairs == list(reference_dict.items())
+ 
+     def test_create_with_iterator(self, reference_pairs):
+         MockEmbFile.create('fake_path', iter(reference_pairs))
+--- a/tests/test_files.py
++++ b/tests/test_files.py
+@@ -28,8 +28,8 @@
+ 
+ 
+ def assert_equiv_word2vec(actual, target):
+-    assert actual.keys() == target.keys()
+-    for word, target_vector in target.items():
++    assert list(actual.keys()) == list(target.keys())
++    for word, target_vector in list(target.items()):
+         assert numpy.allclose(actual[word], target_vector)
+ 
+ 
+@@ -186,11 +186,11 @@
+         pairs = {'hello': numpy.array([1, 2]), 'world': [3, 4], 'how': [1, 2]}
+ 
+         with pytest.warns(UserWarning):
+-            self.CLS.create(tmp_path / 'file', word_vectors=iter(pairs.items()),
++            self.CLS.create(tmp_path / 'file', word_vectors=iter(list(pairs.items())),
+                             vocab_size=len(pairs) + 2, overwrite=True)
+ 
+         with pytest.warns(UserWarning):
+-            self.CLS.create(tmp_path / 'file', word_vectors=iter(pairs.items()),
++            self.CLS.create(tmp_path / 'file', word_vectors=iter(list(pairs.items())),
+                             vocab_size=len(pairs) - 1, overwrite=True)
+ 
+     def test_repr(self, file):

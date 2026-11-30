@@ -1,0 +1,153 @@
+--- a/tests/test_times.py
++++ b/tests/test_times.py
+@@ -27,19 +27,19 @@
+         ny_time = self.time_in_ny
+         ams_time = self.time_in_ams
+ 
+-        self.assertEquals(times.to_universal(ny_time),
++        self.assertEqual(times.to_universal(ny_time),
+                           self.sometime_univ)
+-        self.assertEquals(times.to_universal(ams_time),
++        self.assertEqual(times.to_universal(ams_time),
+                           self.sometime_univ)
+ 
+-        self.assertEquals(ny_time.hour, 6)
+-        self.assertEquals(times.to_universal(ny_time).hour, 11)
++        self.assertEqual(ny_time.hour, 6)
++        self.assertEqual(times.to_universal(ny_time).hour, 11)
+ 
+-        self.assertEquals(ams_time.hour, 12)
+-        self.assertEquals(times.to_universal(ams_time).hour, 11)
++        self.assertEqual(ams_time.hour, 12)
++        self.assertEqual(times.to_universal(ams_time).hour, 11)
+ 
+         # Test alias from_local, too
+-        self.assertEquals(times.from_local(ny_time), self.sometime_univ)
++        self.assertEqual(times.from_local(ny_time), self.sometime_univ)
+ 
+     def test_to_universal_without_tzinfo(self):
+         """Convert local dates without timezone info to universal date"""
+@@ -51,17 +51,17 @@
+ 
+         # When time has no tzinfo attached, it should be specified explicitly
+         est = 'EST'
+-        self.assertEquals(times.to_universal(ny_time, est),
++        self.assertEqual(times.to_universal(ny_time, est),
+                           self.sometime_univ)
+ 
+         # ...or simply with a string
+-        self.assertEquals(times.to_universal(ams_time, 'Europe/Amsterdam'),
++        self.assertEqual(times.to_universal(ams_time, 'Europe/Amsterdam'),
+                           self.sometime_univ)
+ 
+     def test_to_universal_with_unix_timestamp(self):
+         """Convert UNIX timestamps to universal date"""
+         unix_time = 1328257004.456  # as returned by time.time()
+-        self.assertEquals(
++        self.assertEqual(
+             times.to_universal(unix_time),
+             pytz.utc.localize(datetime(2012, 2, 3, 8, 16, 44, 456000))
+         )
+@@ -70,17 +70,17 @@
+         dt = self.sometime_univ
+ 
+         # Timezone-aware strings
+-        self.assertEquals(dt, times.to_universal('2012-02-02 00:56:31+13:00'))
+-        self.assertEquals(dt, times.to_universal('2012-02-01 12:56:31+01:00'))
+-        self.assertEquals(dt, times.to_universal('2012-02-01 06:56:31-05:00'))
++        self.assertEqual(dt, times.to_universal('2012-02-02 00:56:31+13:00'))
++        self.assertEqual(dt, times.to_universal('2012-02-01 12:56:31+01:00'))
++        self.assertEqual(dt, times.to_universal('2012-02-01 06:56:31-05:00'))
+ 
+         # Timezone-less strings require explicit source timezone
+-        self.assertEquals(dt, times.to_universal('2012-02-02 00:56:31', 'Pacific/Auckland'))
+-        self.assertEquals(dt, times.to_universal('2012-02-01 12:56:31', 'CET'))
+-        self.assertEquals(dt, times.to_universal('2012-02-01 06:56:31', 'EST'))
++        self.assertEqual(dt, times.to_universal('2012-02-02 00:56:31', 'Pacific/Auckland'))
++        self.assertEqual(dt, times.to_universal('2012-02-01 12:56:31', 'CET'))
++        self.assertEqual(dt, times.to_universal('2012-02-01 06:56:31', 'EST'))
+ 
+         # Without a timezone, UTC is assumed
+-        self.assertEquals(dt, times.to_universal('2012-02-01 11:56:31'))
++        self.assertEqual(dt, times.to_universal('2012-02-01 11:56:31'))
+ 
+     def test_to_universal_rejects_non_date_arguments(self):
+         """to_universal rejects non-date arguments"""
+@@ -90,18 +90,18 @@
+     def test_convert_unix_time_to_datetime(self):  # noqa
+         """Can convert from UNIX time to universal time."""
+         unix_time = 1328257004.456  # as returned by time.time()
+-        self.assertEquals(
++        self.assertEqual(
+             times.from_unix(unix_time),
+             pytz.utc.localize(datetime(2012, 2, 3, 8, 16, 44, 456000))
+         )
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             times.format(times.from_unix(unix_time), 'UTC'),
+             '2012-02-03T08:16:44.456000+00:00')
+-        self.assertEquals(
++        self.assertEqual(
+             times.format(times.from_unix(unix_time), 'Europe/Amsterdam'),
+             '2012-02-03T09:16:44.456000+01:00')
+-        self.assertEquals(
++        self.assertEqual(
+             times.format(times.from_unix(unix_time), 'Pacific/Auckland'),
+             '2012-02-03T21:16:44.456000+13:00')
+ 
+@@ -118,7 +118,7 @@
+ 
+     def test_convert_datetime_aware_to_unix_time(self):  # noqa
+         """Convert datetime aware time to universal time."""
+-        self.assertEquals(
++        self.assertEqual(
+                 times.to_unix(times.to_local(datetime(2012, 2, 3, 8, 16, 44), 'Europe/Warsaw')),
+                 1328257004.0
+                 )
+@@ -131,9 +131,9 @@
+     def test_convert_universal_to_local(self):  # noqa
+         """Convert universal time to local time"""
+         univ = self.sometime_univ
+-        self.assertEquals(times.to_local(univ, 'Europe/Amsterdam'),
++        self.assertEqual(times.to_local(univ, 'Europe/Amsterdam'),
+                           self.time_in_ams)
+-        self.assertEquals(times.to_local(univ, 'EST'),
++        self.assertEqual(times.to_local(univ, 'EST'),
+                           self.time_in_ny)
+ 
+     def test_convert_allow_local_to_local(self):
+@@ -147,26 +147,26 @@
+         auckland = 'Pacific/Auckland'
+         est = 'EST'
+         ams = 'Europe/Amsterdam'
+-        self.assertEquals(times.format(dt, auckland),
++        self.assertEqual(times.format(dt, auckland),
+                           '2012-02-02T00:56:31+13:00')
+-        self.assertEquals(times.format(dt, ams), '2012-02-01T12:56:31+01:00')
+-        self.assertEquals(times.format(dt, est), '2012-02-01T06:56:31-05:00')
++        self.assertEqual(times.format(dt, ams), '2012-02-01T12:56:31+01:00')
++        self.assertEqual(times.format(dt, est), '2012-02-01T06:56:31-05:00')
+ 
+     def test_custom_format(self):
+         dt = self.sometime_univ
+         auckland = 'Pacific/Auckland'
+         est = 'EST'
+-        self.assertEquals(times.format(dt, auckland, '%H'), '00')
+-        self.assertEquals(times.format(dt, est, '%H'), '06')
++        self.assertEqual(times.format(dt, auckland, '%H'), '00')
++        self.assertEqual(times.format(dt, est, '%H'), '06')
+ 
+     def test_convert_between_unix_times(self):  # noqa
+         """Can convert UNIX time to universal time and back."""
+         given_unix = 1328257004.456  # as returned by time.time()
+-        self.assertEquals(
++        self.assertEqual(
+             times.to_unix(times.from_unix(given_unix)),
+             int(given_unix)
+         )
+ 
+         given_dt = self.sometime_univ
+-        self.assertEquals(times.from_unix(times.to_unix(given_dt)),
++        self.assertEqual(times.from_unix(times.to_unix(given_dt)),
+                           given_dt)
