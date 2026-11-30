@@ -1,0 +1,60 @@
+/usr/local/lib/python3.13/inspect.py:3396: in signature
+    return Signature.from_callable(obj, follow_wrapped=follow_wrapped,
+/usr/local/lib/python3.13/inspect.py:3119: in from_callable
+    return _signature_from_callable(obj, sigcls=cls,
+/usr/local/lib/python3.13/inspect.py:2528: in _signature_from_callable
+    raise TypeError('{!r} is not a callable object'.format(obj))
+E   TypeError: 316 is not a callable object
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+interface/__init__.py:2: in <module>
+    from .interface import implements, Interface, InvalidImplementation
+interface/interface.py:316: in <module>
+    class Interface(with_metaclass(InterfaceMeta)):
+interface/compat.py:73: in __new__
+    return meta(name, bases, d)
+           ^^^^^^^^^^^^^^^^^^^^
+interface/interface.py:125: in __new__
+    raise_from(TypeError(errmsg), e)
+<string>:1: in raise_from
+    ???
+E   TypeError: Couldn't parse signature for field Interface.__firstlineno__ of type int.
+=========================== short test summary info ============================
+ERROR interface/tests/test_functional.py - TypeError: Couldn't parse signatur...
+ERROR interface/tests/test_interface.py - TypeError: Couldn't parse signature...
+ERROR interface/tests/test_typecheck.py - TypeError: Couldn't parse signature...
+ERROR interface/tests/test_utils.py - TypeError: Couldn't parse signature for...
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.23s
+===RUNNER===pytest
+===DONE===

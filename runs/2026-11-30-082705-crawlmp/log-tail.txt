@@ -1,0 +1,19 @@
+........................................................................ [ 71%]
+.............................                                            [100%]
+=============================== warnings summary ===============================
+crawlMp/tests/test_fileCrawler.py:68
+crawlMp/tests/test_fileCrawler.py:68
+crawlMp/tests/test_fileCrawler.py:68
+crawlMp/tests/test_fileCrawler.py:68
+  /work/src/crawlMp-0.3.7/crawlMp/tests/test_fileCrawler.py:68: SyntaxWarning: invalid escape sequence '\.'
+    @pytest.mark.parametrize("pattern", ["\.py$", "\.svg$", "\.rst$", "\.build$|\.pyf$"], ids=["r0", "r1", "r2", "r3"])
+crawlMp/tests/test_fileCrawler.py:99
+  /work/src/crawlMp-0.3.7/crawlMp/tests/test_fileCrawler.py:99: SyntaxWarning: invalid escape sequence '\.'
+    manager = CrawlMp(CrawlerSearchFs, links=["/"], num_proc=num_proc, pattern="\.py$", max_depth=2,
+crawlMp/tests/test_crawlMp.py: 65 warnings
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=23) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+101 passed, 70 warnings in 106.87s (0:01:46)
+===RUNNER===pytest
+===DONE===

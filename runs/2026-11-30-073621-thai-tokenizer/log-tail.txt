@@ -1,0 +1,31 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: thai_tokenizer (unittest.loader._FailedTest.thai_tokenizer)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: thai_tokenizer
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/thai_tokenizer-0.2.5/thai_tokenizer/__init__.py", line 1, in <module>
+    from .data import bpe_merges
+  File "/work/src/thai_tokenizer-0.2.5/thai_tokenizer/data/__init__.py", line 7, in <module>
+    for line in resources.open_text(__name__, 'bpe_merges.jsonl'):
+                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/importlib/resources/_functional.py", line 20, in open_text
+    return resource.open('r', encoding=encoding, errors=errors)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/work/src/thai_tokenizer-0.2.5/thai_tokenizer/data/bpe_merges.jsonl'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

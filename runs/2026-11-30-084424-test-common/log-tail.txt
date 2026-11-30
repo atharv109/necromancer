@@ -1,0 +1,33 @@
+.............                                                            [100%]
+=============================== warnings summary ===============================
+test_common/tests/test_crypto.py:10
+  /work/src/test_common-1.3.0.post3/test_common/tests/test_crypto.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.crypto - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.crypto
+test_common/tests/test_ops.py:11
+  /work/src/test_common-1.3.0.post3/test_common/tests/test_ops.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.ops - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.ops
+test_common/tests/test_ops.py:19
+  /work/src/test_common-1.3.0.post3/test_common/tests/test_ops.py:19: PytestUnknownMarkWarning: Unknown pytest.mark.ops - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.ops
+test_common/tests/test_ops.py:29
+  /work/src/test_common-1.3.0.post3/test_common/tests/test_ops.py:29: PytestUnknownMarkWarning: Unknown pytest.mark.ops - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.ops
+test_common/tests/test_ops.py:47
+  /work/src/test_common-1.3.0.post3/test_common/tests/test_ops.py:47: PytestUnknownMarkWarning: Unknown pytest.mark.ops - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.ops
+test_common/tests/test_ops.py:58
+  /work/src/test_common-1.3.0.post3/test_common/tests/test_ops.py:58: PytestUnknownMarkWarning: Unknown pytest.mark.ops - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.ops
+test_common/tests/test_random_strings.py:6
+  /work/src/test_common-1.3.0.post3/test_common/tests/test_random_strings.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.strings - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.strings
+test_common/tests/test_system_output.py:8
+  /work/src/test_common-1.3.0.post3/test_common/tests/test_system_output.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.output - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.output
+test_common/tests/test_timing.py:10
+  /work/src/test_common-1.3.0.post3/test_common/tests/test_timing.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.timing - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timing
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 9 warnings in 1.03s
+===RUNNER===pytest
+===DONE===

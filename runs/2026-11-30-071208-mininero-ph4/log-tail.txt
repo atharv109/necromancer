@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting mnero_test/test_basic.py ___________________
+ImportError while importing test module '/work/src/mininero_ph4-0.0.1/mnero_test/test_basic.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mnero_test/test_basic.py:8: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR mnero_test/test_basic.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s
+===RUNNER===pytest
+===DONE===

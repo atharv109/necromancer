@@ -1,0 +1,27 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: airpress (unittest.loader._FailedTest.airpress)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: airpress
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/airpress-1.0.3/airpress/__init__.py", line 3, in <module>
+    from .compressor import PKPass
+  File "/work/src/airpress-1.0.3/airpress/compressor.py", line 6, in <module>
+    from .crypto import pkcs7_sign
+  File "/work/src/airpress-1.0.3/airpress/crypto.py", line 22, in <module>
+    flag=copenssl.PKCS7_BINARY | copenssl.PKCS7_DETACHED):
+         ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'lib' has no attribute 'PKCS7_BINARY'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,27 @@
+........................................................F.....F......... [ 78%]
+....................                                                     [100%]
+=================================== FAILURES ===================================
+___________________________________ test_any ___________________________________
+    def test_any():
+        pyow('foo', pyow.any(pyow.string.max_length(4), pyow.number))
+>       with pytest.raises(ArgumentError, message='Any predicate failed with the following errors\n - Expected string to have a maximum length of `2`, got `foo`\n - Expected argument to be of type `int` but received type `str`'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Unexpected keyword arguments passed to pytest.raises: message
+E       Use context-manager form instead?
+tests/test_pyow.py:57: TypeError
+_____________________________ test_set_deep_equal ______________________________
+    def test_set_deep_equal():
+        pyow(set((1, 2)), pyow.set.deep_equal(set((1, 2))))
+        pyow(set(['foo', 1, (1, 2, )]), pyow.set.deep_equal(set(['foo', 1, (1, 2, )])))
+>       with pytest.raises(ArgumentError, match=re.escape("Expected set to deep equal `['foo', 1]`, got `{2, 'foo'}`")):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: "Expected\\ set\\ to\\ deep\\ equal\\ `\\['foo',\\ 1\\]`,\\ got\\ `\\{2,\\ 'foo'\\}`"
+E         Actual message: '("Expected set to deep equal `[\'foo\', 1]`, got `{\'foo\', 2}`", <pyow.pyow object at 0x757667fe12b0>)'
+tests/test_set_predicate.py:44: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pyow.py::test_any - TypeError: Unexpected keyword arguments...
+FAILED tests/test_set_predicate.py::test_set_deep_equal - AssertionError: Reg...
+2 failed, 90 passed in 0.11s
+===RUNNER===pytest
+===DONE===

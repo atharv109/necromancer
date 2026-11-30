@@ -1,0 +1,25 @@
+..F...                                                                   [100%]
+=================================== FAILURES ===================================
+____________________________ GATest.test_crossover _____________________________
+self = <tests.GA_test.GATest testMethod=test_crossover>
+    def test_crossover(self):
+        random.seed(0)
+        p = [{
+            "X": 1,
+            "Y": 2
+        }, {
+            "X": 2000,
+            "Y": 4000
+        }, {
+            "X": 500,
+            "Y": 1000
+        }]
+>       p = GA.crossover(p, 6)
+            ^^^^^^^^^^^^^^^^^^
+E       TypeError: crossover() missing 1 required positional argument: 'population_size'
+tests/GA_test.py:69: TypeError
+=========================== short test summary info ============================
+FAILED tests/GA_test.py::GATest::test_crossover - TypeError: crossover() miss...
+1 failed, 5 passed in 0.02s
+===RUNNER===pytest
+===DONE===

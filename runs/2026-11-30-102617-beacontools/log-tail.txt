@@ -1,0 +1,29 @@
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1810
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1810: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.
+    self.args, self.args_source = self._decide_args(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 warning in 0.01s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: beacontools.backend (unittest.loader._FailedTest.beacontools.backend)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: beacontools.backend
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/beacontools-2.1.0/beacontools/backend/__init__.py", line 5, in <module>
+    from .linux import *
+  File "/work/src/beacontools-2.1.0/beacontools/backend/linux.py", line 2, in <module>
+    from bluetooth import _bluetooth as bluez
+ModuleNotFoundError: No module named 'bluetooth'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

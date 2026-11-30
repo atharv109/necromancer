@@ -1,0 +1,33 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/expdf-0.3.0/expdf/pdfnode.py:23: SyntaxWarning: invalid escape sequence '\w'
+  use numbers and letters(i.e. \w in regex) and lower them to
+E
+======================================================================
+ERROR: expdf (unittest.loader._FailedTest.expdf)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: expdf
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/expdf-0.3.0/expdf/__init__.py", line 41, in <module>
+    from .parser import ExPDFParser
+  File "/work/src/expdf-0.3.0/expdf/parser.py", line 13, in <module>
+    from pdfminer.pdfparser import PDFParser
+  File "/tmp/.local/lib/python3.13/site-packages/pdfminer/pdfparser.py", line 4, in <module>
+    from .psparser import PSStackParser
+  File "/tmp/.local/lib/python3.13/site-packages/pdfminer/psparser.py", line 18, in <module>
+    from .utils import choplist
+  File "/tmp/.local/lib/python3.13/site-packages/pdfminer/utils.py", line 13, in <module>
+    import chardet  # For str encoding detection in Py3
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'chardet'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

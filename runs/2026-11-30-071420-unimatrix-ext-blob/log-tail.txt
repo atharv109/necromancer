@@ -1,0 +1,15 @@
+Error while loading plugin "pytest11".
+/tmp/.local/lib/python3.13/site-packages/ioc/__init__.py:10: in <module>
+    from ioc import schema
+/tmp/.local/lib/python3.13/site-packages/ioc/schema/__init__.py:2: in <module>
+    from ioc.schema.parser import SchemaParser as Parser
+/tmp/.local/lib/python3.13/site-packages/ioc/schema/parser.py:7: in <module>
+    from ioc.schema.adapters import SymbolDependencyAdapter
+/tmp/.local/lib/python3.13/site-packages/ioc/schema/adapters.py:60: in <module>
+    class SymbolDependencyAdapter(marshmallow.Schema):
+/tmp/.local/lib/python3.13/site-packages/ioc/schema/adapters.py:65: in SymbolDependencyAdapter
+    visibility = marshmallow.fields.String(missing='public', choices=['public','internal'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Field.__init__() got an unexpected keyword argument 'missing'
+===RUNNER===pytest
+===DONE===

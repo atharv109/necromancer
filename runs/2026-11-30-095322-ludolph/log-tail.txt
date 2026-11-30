@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File "/tmp/pip-build-env-64vo7qj2/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-64vo7qj2/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-64vo7qj2/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-64vo7qj2/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 19, in <module>
+        File "/tmp/pip-install-iasecxkf/sleekxmpp_0ba0138cef404e15ad9b0f2cabff27b4/sleekxmpp/__init__.py", line 20, in <module>
+          from sleekxmpp.stanza import Message, Presence, Iq
+        File "/tmp/pip-install-iasecxkf/sleekxmpp_0ba0138cef404e15ad9b0f2cabff27b4/sleekxmpp/stanza/__init__.py", line 10, in <module>
+          from sleekxmpp.stanza.error import Error
+        File "/tmp/pip-install-iasecxkf/sleekxmpp_0ba0138cef404e15ad9b0f2cabff27b4/sleekxmpp/stanza/error.py", line 9, in <module>
+          from sleekxmpp.xmlstream import ElementBase, ET
+        File "/tmp/pip-install-iasecxkf/sleekxmpp_0ba0138cef404e15ad9b0f2cabff27b4/sleekxmpp/xmlstream/__init__.py", line 9, in <module>
+          from sleekxmpp.jid import JID
+        File "/tmp/pip-install-iasecxkf/sleekxmpp_0ba0138cef404e15ad9b0f2cabff27b4/sleekxmpp/jid.py", line 25, in <module>
+          from sleekxmpp.thirdparty import OrderedDict
+        File "/tmp/pip-install-iasecxkf/sleekxmpp_0ba0138cef404e15ad9b0f2cabff27b4/sleekxmpp/thirdparty/__init__.py", line 13, in <module>
+          from sleekxmpp.thirdparty.orderedset import OrderedSet
+        File "/tmp/pip-install-iasecxkf/sleekxmpp_0ba0138cef404e15ad9b0f2cabff27b4/sleekxmpp/thirdparty/orderedset.py", line 25, in <module>
+          class OrderedSet(collections.MutableSet):
+                           ^^^^^^^^^^^^^^^^^^^^^^
+      AttributeError: module 'collections' has no attribute 'MutableSet'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'sleekxmpp' when getting requirements to build wheel

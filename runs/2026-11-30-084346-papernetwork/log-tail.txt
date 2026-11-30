@@ -1,0 +1,60 @@
+            if my_paper['paperId'] in self.graph.nodes:
+                for pre_paper in self.graph.predecessors(my_paper['paperId']):
+                    paper_type.update({pre_paper: PRE_COLLECTION_PAPER})
+        # Tag all the collection papers with bb=1 (note that this will overwrite the 5 from above)
+        for paper in self.graph.nodes():
+            if paper in self.collection.paperIds:
+                paper_type.update({paper: COLLECTION_PAPER})
+            times_citing_collection[paper] = 0  # initialize 0 otherwise datatables complains
+        # Set the total number of incoming citations for each node, including references. This helps to find which references are often cited
+        for ix, indeg in self.graph.in_degree():
+            self._graph.nodes[ix]['in_degree'] = indeg
+        for my_paper in self.collection.paperIds:
+            for pre_paper in self.graph.predecessors(my_paper):  # Limit the citation count to only the collection
+                times_citing_collection[pre_paper] = times_citing_collection.get(pre_paper, 0) + 1  # count the outgoing references to collection papers
+        nx.set_node_attributes(self._graph, paper_type, 'corpus')
+        #nx.set_node_attributes(self._graph,citesize, 'citesize')
+        #nx.set_node_attributes(self._graph, id_dict,'id_name')
+        nx.set_node_attributes(self._graph, times_citing_collection, 'out_degree')
+        if mimimum_citation_count_of_references > 1 or minimum_times_citing_collection > 1:
+            #degree_dict = dict(G.in_degree(G.nodes()))
+            # Always include the collection it self (last part of the list)
+            nodes_to_plot = [k for k, v in dict(self.graph.in_degree(self.graph.nodes())).items() if v >= mimimum_citation_count_of_references] + [k for k, v in times_citing_collection.items() if v >= minimum_times_citing_collection] + self.collection.paperIds
+            self._graph = self.graph.subgraph(nodes_to_plot)
+>       data = json_graph.node_link_data(self.graph, attrs={'id':'id', 'source': 'source', 'target': 'target', 'key': 'key'})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: node_link_data() got an unexpected keyword argument 'attrs'
+papernetwork/core.py:394: TypeError
+_________________________________ test_pn_init _________________________________
+    def test_pn_init():
+        list_of_jsons = ['tests/test_files/paper-a.json', 'tests/test_files/paper-k.json']
+        my_network = PaperNetwork(filename_list=list_of_jsons)
+        assert len(my_network.collection) == 2
+    # Turns of while devving
+        list_of_dois = ['10.1093/nar/gkw1328']
+>       my_network = PaperNetwork(filename_list=list_of_jsons, doi_list=list_of_dois)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_papernetwork.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+papernetwork/core.py:261: in __init__
+    self.collection.load_from_semantic_scholar(doi_list)
+papernetwork/core.py:182: in load_from_semantic_scholar
+    new_paper.load_from_semantic_scholar(this_doi)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = Paper({}), doi = '10.1093/nar/gkw1328'
+    def load_from_semantic_scholar(self, doi):
+        url = 'https://api.semanticscholar.org/v1/paper/'
+        data = self.load_url("{}{}".format(url, doi))
+        if not data:
+>           raise ValueError("Download failed")
+E           ValueError: Download failed
+papernetwork/core.py:105: ValueError
+----------------------------- Captured stdout call -----------------------------
+Could not download page
+=========================== short test summary info ============================
+FAILED tests/test_papernetwork.py::test_load_from_semantic_scholar - ValueErr...
+FAILED tests/test_papernetwork.py::test_paper_json - TypeError: node_link_dat...
+FAILED tests/test_papernetwork.py::test_pn_init - ValueError: Download failed
+3 failed, 23 passed in 0.67s
+===RUNNER===pytest
+===DONE===

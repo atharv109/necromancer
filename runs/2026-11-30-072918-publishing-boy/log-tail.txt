@@ -1,0 +1,52 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_plugins.py ____________________
+tests/test_plugins.py:13: in <module>
+    from tests.fixtures import (
+tests/fixtures.py:11: in <module>
+    storage.save(filename, ContentFile(content))
+/tmp/.local/lib/python3.13/site-packages/django/core/files/storage/base.py:44: in save
+    name = self.get_available_name(name, max_length=max_length)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/files/storage/base.py:93: in get_available_name
+    while not self.is_name_available(name, max_length=max_length):
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/files/storage/filesystem.py:174: in is_name_available
+    return super().is_name_available(name, max_length=max_length)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/files/storage/base.py:56: in is_name_available
+    return not self.exists(name) and not exceeds_max_length
+               ^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/files/storage/filesystem.py:182: in exists
+    return os.path.lexists(self.path(name))
+                           ^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/files/storage/filesystem.py:196: in path
+    return safe_join(self.location, name)
+                     ^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/files/storage/filesystem.py:45: in location
+    return os.path.abspath(self.base_location)
+                           ^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/core/files/storage/filesystem.py:41: in base_location
+    return self._value_or_setting(self._location, settings.MEDIA_ROOT)
+                                                  ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/conf/__init__.py:122: in __getattr__
+    self._setup(name)
+/tmp/.local/lib/python3.13/site-packages/django/conf/__init__.py:102: in _setup
+    raise ImproperlyConfigured(
+E   django.core.exceptions.ImproperlyConfigured: Requested setting MEDIA_ROOT, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_plugins.py - django.core.exceptions.ImproperlyConfigured: Re...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.21s
+===RUNNER===pytest
+===DONE===

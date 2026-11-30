@@ -1,0 +1,30 @@
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_cli.py ______________________
+ImportError while importing test module '/work/src/qwif-0.0.5/tests/test_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cli.py:4: in <module>
+    from qwif import cli, contents
+/tmp/.local/lib/python3.13/site-packages/qwif/cli.py:7: in <module>
+    from pkg_resources import get_distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/qwif/contents.py:331
+  /tmp/.local/lib/python3.13/site-packages/qwif/contents.py:331: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    created: str = datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+../../../tmp/.local/lib/python3.13/site-packages/qwif/contents.py:340
+  /tmp/.local/lib/python3.13/site-packages/qwif/contents.py:340: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    dtstamp: str = datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+../../../tmp/.local/lib/python3.13/site-packages/qwif/contents.py:343
+  /tmp/.local/lib/python3.13/site-packages/qwif/contents.py:343: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    f"{datetime.utcnow().strftime('%Y%m%dT%H%M%SZ')}"
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_cli.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+3 warnings, 1 error in 0.12s
+===RUNNER===pytest
+===DONE===

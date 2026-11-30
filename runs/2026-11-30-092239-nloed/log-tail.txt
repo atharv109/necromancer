@@ -1,0 +1,60 @@
+Return status:  Solve_Succeeded
+Iteration count:  6
+___________ ERROR at setup of test_design_instantiation[Candidates] ____________
+linear_model = <nloed.model.Model object at 0x718059d6c7d0>
+discrete_input_struct = {'Inputs': ['x1', 'x2'], 'Candidates': [[-1, 0, 1], [-1, 0, 1]]}
+    @pytest.fixture
+    def discrete_design(linear_model,discrete_input_struct):
+        #define input struct
+        nominal_param = [1,1]
+        objective = 'D'
+        # generate the optimal approximate (relaxed) design
+>       linear_design = nl.Design(linear_model,
+                                  nominal_param,
+                                  objective,
+                                  discrete_inputs=discrete_input_struct)
+tests/conftest.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nloed/design.py:320: in __init__
+    relaxed_design = relaxed_design.append(design_row, ignore_index=True)
+                     ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = Empty DataFrame
+Columns: [x1, x2, Variable, Weights]
+Index: []
+name = 'append'
+    @final
+    def __getattr__(self, name: str):
+        """
+        After regular attribute access, try looking up the name
+        This allows simpler access to columns for interactive use.
+        """
+        # Note: obj.x will always call obj.__getattribute__('x') prior to
+        # calling obj.__getattr__('x').
+        if (
+            name not in self._internal_names_set
+            and name not in self._metadata
+            and name not in self._accessors
+            and self._info_axis._can_hold_identifiers_and_holds_name(name)
+        ):
+            return self[name]
+>       return object.__getattribute__(self, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'DataFrame' object has no attribute 'append'
+/tmp/.local/lib/python3.13/site-packages/pandas/core/generic.py:6434: AttributeError
+---------------------------- Captured stdout setup -----------------------------
+Setting up optimization problem...problem set-up complete.
+Begining optimization:
+Optimization failed!
+Return status:  Invalid_Number_Detected
+Iteration count:  0
+---------------------------- Captured stderr setup -----------------------------
+CasADi - 2026-11-30 09:22:59 WARNING("solver:nlp_grad_f failed: NaN detected for output grad_f_x, at (row 0, col 0).") [.../casadi/core/oracle_function.cpp:411]
+CasADi - 2026-11-30 09:22:59 WARNING("solver:nlp_grad_f failed: NaN detected for output grad_f_x, at (row 0, col 0).") [.../casadi/core/oracle_function.cpp:411]
+=========================== short test summary info ============================
+ERROR tests/test_design.py::test_design_instantiation[Bounds] - AttributeErro...
+ERROR tests/test_design.py::test_design_instantiation[Grid] - AttributeError:...
+ERROR tests/test_design.py::test_design_instantiation[Candidates] - Attribute...
+1 passed, 3 errors in 0.47s
+===RUNNER===pytest
+===DONE===

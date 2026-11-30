@@ -1,0 +1,11 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/http-lazy-headers-0.1.dev0/http_lazy_headers/shared/cleaners.py:155: SyntaxWarning: invalid escape sequence '\;'
+  text/html;foo=bar;bar="foo\;bar"
+................................................................................................
+----------------------------------------------------------------------
+Ran 96 tests in 0.003s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

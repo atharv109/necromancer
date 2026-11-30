@@ -1,0 +1,29 @@
+.............................x................xF                         [100%]
+=================================== FAILURES ===================================
+___________________ test_get_terminal_size_stty_return_type ____________________
+    def test_get_terminal_size_stty_return_type():
+>       size_stty = get_terminal_size_stty()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+src/dictsdiff/tests/test_utils.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def get_terminal_size_stty():
+>       with open('/dev/tty') as stdin:
+             ^^^^^^^^^^^^^^^^
+E       OSError: [Errno 6] No such device or address: '/dev/tty'
+src/dictsdiff/utils.py:5: OSError
+=============================== warnings summary ===============================
+src/dictsdiff/tests/test_cli.py: 8 warnings
+src/dictsdiff/tests/test_core.py: 34 warnings
+  /work/src/dictsdiff-0.1.1/src/dictsdiff/core.py:27: Pandas4Warning: Passing a list to DataFrame.from_dict is deprecated. Use the DataFrame constructor instead.
+    df = pandas.DataFrame.from_dict([dict(iteritemsdeep(d)) for d in dicts])
+src/dictsdiff/tests/test_core.py::test_info_keys_with_nonexistent_info_keys
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but src/dictsdiff/tests/test_core.py::test_info_keys_with_nonexistent_info_keys returned <class 'dictsdiff.core.DictsDiff'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED src/dictsdiff/tests/test_utils.py::test_get_terminal_size_stty_return_type
+1 failed, 45 passed, 2 xfailed, 43 warnings in 0.63s
+===RUNNER===pytest
+===DONE===

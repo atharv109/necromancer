@@ -1,0 +1,10 @@
+Error while loading plugin "pytest11".
+pytest_scenario/plugin.py:8: in <module>
+    from attrdict import AttrDict
+/tmp/.local/lib/python3.13/site-packages/attrdict/__init__.py:5: in <module>
+    from attrdict.mapping import AttrMap
+/tmp/.local/lib/python3.13/site-packages/attrdict/mapping.py:4: in <module>
+    from collections import Mapping
+E   ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+===RUNNER===pytest
+===DONE===

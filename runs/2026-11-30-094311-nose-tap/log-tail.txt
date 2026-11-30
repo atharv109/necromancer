@@ -1,0 +1,25 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting nose_tap/tests/test_plugin.py ________________
+ImportError while importing test module '/work/src/nose-tap-3.0/nose_tap/tests/test_plugin.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nose_tap/tests/test_plugin.py:9: in <module>
+    from nose import case
+/tmp/.local/lib/python3.13/site-packages/nose/__init__.py:1: in <module>
+    from nose.core import collector, main, run, run_exit, runmodule
+/tmp/.local/lib/python3.13/site-packages/nose/core.py:12: in <module>
+    from nose.loader import defaultTestLoader
+/tmp/.local/lib/python3.13/site-packages/nose/loader.py:21: in <module>
+    from nose.importer import Importer, add_path, remove_path
+/tmp/.local/lib/python3.13/site-packages/nose/importer.py:12: in <module>
+    from imp import find_module, load_module, acquire_lock, release_lock
+E   ModuleNotFoundError: No module named 'imp'
+=========================== short test summary info ============================
+ERROR nose_tap/tests/test_plugin.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.19s
+===RUNNER===pytest
+===DONE===

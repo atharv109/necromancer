@@ -1,0 +1,22 @@
+.......E..E                                                              [100%]
+==================================== ERRORS ====================================
+___________________ ERROR at setup of TestTask.test_task_run ___________________
+file /work/src/pro-net-task-1.0/test/test_task.py, line 83
+      def test_task_run(self, mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pro-net-task-1.0/test/test_task.py:83
+____________ ERROR at setup of TestTask.test_task_set_update_queue _____________
+file /work/src/pro-net-task-1.0/test/test_task.py, line 103
+      def test_task_set_update_queue(self, mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pro-net-task-1.0/test/test_task.py:103
+=========================== short test summary info ============================
+ERROR test/test_task.py::TestTask::test_task_run
+ERROR test/test_task.py::TestTask::test_task_set_update_queue
+9 passed, 2 errors in 0.02s
+===RUNNER===pytest
+===DONE===

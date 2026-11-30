@@ -1,0 +1,60 @@
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+/usr/local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+test/test_diff_parser.py:42: in <module>
+    class Differ(object):
+test/test_diff_parser.py:43: in Differ
+    grammar = load_grammar()
+              ^^^^^^^^^^^^^^
+marso/grammar.py:272: in load_grammar
+    return load_grammar(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^
+marso/grammar.py:270: in load_grammar
+    raise NotImplementedError(message)
+E   NotImplementedError: Python version 3.13 is currently not supported.
+__________________ ERROR collecting test/test_diff_parser.py ___________________
+marso/grammar.py:256: in load_grammar
+    with open(path) as f:
+         ^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/work/src/marso-0.0.3/marso/grammar/python313.txt'
+During handling of the above exception, another exception occurred:
+test/test_diff_parser.py:42: in <module>
+    class Differ(object):
+test/test_diff_parser.py:43: in Differ
+    grammar = load_grammar()
+              ^^^^^^^^^^^^^^
+marso/grammar.py:272: in load_grammar
+    return load_grammar(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^
+marso/grammar.py:270: in load_grammar
+    raise NotImplementedError(message)
+E   NotImplementedError: Python version 3.13 is currently not supported.
+__________________ ERROR collecting test/test_diff_parser.py ___________________
+marso/grammar.py:256: in load_grammar
+    with open(path) as f:
+         ^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/work/src/marso-0.0.3/marso/grammar/python313.txt'
+During handling of the above exception, another exception occurred:
+test/test_diff_parser.py:42: in <module>
+    class Differ(object):
+test/test_diff_parser.py:43: in Differ
+    grammar = load_grammar()
+              ^^^^^^^^^^^^^^
+marso/grammar.py:272: in load_grammar
+    return load_grammar(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^
+marso/grammar.py:270: in load_grammar
+    raise NotImplementedError(message)
+E   NotImplementedError: Python version 3.13 is currently not supported.
+=========================== short test summary info ============================
+ERROR test/fuzz_diff_parser.py - NotImplementedError: Python version 3.13 is ...
+ERROR test/test_diff_parser.py - NotImplementedError: Python version 3.13 is ...
+ERROR test/test_diff_parser.py - NotImplementedError: Python version 3.13 is ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.37s
+===RUNNER===pytest
+===DONE===

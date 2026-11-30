@@ -1,0 +1,60 @@
+planterbox/plugin.py:85: in makeSuiteFromFeature
+    MyFeatureTestCase(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <planterbox.tests.test_feature.transplant_class.<locals>.C testMethod=nota>
+feature_path = '/work/src/planterbox-0.7.2/planterbox/tests/test_feature/basic.feature'
+scenarios_to_run = set(), feature_text = None
+config = <nose2.config.Config object at 0x7fd3d7cf8050>, tag_list = ()
+    def __init__(self, feature_path, scenarios_to_run=None, feature_text=None,
+                 config=None, tag_list=()):
+        super(FeatureTestCase, self).__init__('nota')
+        self.feature_path = feature_path
+        self.scenarios_to_run = scenarios_to_run
+        self.config = config
+        if feature_text is None:
+>           with io.open(feature_path, mode='r', encoding='utf-8') as f:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/planterbox-0.7.2/planterbox/tests/test_feature/basic.feature'
+planterbox/feature.py:72: FileNotFoundError
+__________________ TestPlanterboxPluginFlags.testNoCheckOnly ___________________
+self = <planterbox.tests.test_plugin.TestPlanterboxPluginFlags testMethod=testNoCheckOnly>
+    def testNoCheckOnly(self):
+        mock_event = mock.Mock()
+        mock_event.configure_mock(
+            name='planterbox.tests.test_feature:basic.feature',
+        )
+>       suite = self.pp.loadTestsFromName(mock_event)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+planterbox/tests/test_plugin.py:379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+planterbox/plugin.py:147: in loadTestsFromName
+    features = list(self._from_names([event.name]))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+planterbox/plugin.py:162: in _from_names
+    suite = self.makeSuiteFromFeature(
+planterbox/plugin.py:94: in makeSuiteFromFeature
+    MyFeatureTestCase(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <planterbox.tests.test_feature.transplant_class.<locals>.C testMethod=nota>
+feature_path = '/work/src/planterbox-0.7.2/planterbox/tests/test_feature/basic.feature'
+scenarios_to_run = set(), feature_text = None
+config = <nose2.config.Config object at 0x7fd3d7f0fc50>, tag_list = []
+    def __init__(self, feature_path, scenarios_to_run=None, feature_text=None,
+                 config=None, tag_list=()):
+        super(FeatureTestCase, self).__init__('nota')
+        self.feature_path = feature_path
+        self.scenarios_to_run = scenarios_to_run
+        self.config = config
+        if feature_text is None:
+>           with io.open(feature_path, mode='r', encoding='utf-8') as f:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/planterbox-0.7.2/planterbox/tests/test_feature/basic.feature'
+planterbox/feature.py:72: FileNotFoundError
+=========================== short test summary info ============================
+FAILED planterbox/tests/test_parse_feature.py::TestParseFeature::test_with_basic
+FAILED planterbox/tests/test_parse_feature.py::TestParseFeature::test_with_basic_examples
+FAILED planterbox/tests/test_plugin.py::TestPlanterboxPluginFlags::testCheckOnly
+FAILED planterbox/tests/test_plugin.py::TestPlanterboxPluginFlags::testNoCheckOnly
+4 failed, 31 passed in 0.17s
+===RUNNER===pytest
+===DONE===

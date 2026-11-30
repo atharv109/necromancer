@@ -1,0 +1,60 @@
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers.py:304: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    slice=ast.Index(value=AstStr(s=arg_name)),
+test/test_fixers.py: 10 warnings
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers_unpacking_generalization.py:199: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    chain_val = ast.Dict(keys=[AstStr(s=keyword.arg)], values=[keyword.value])
+test/test_fixers.py::test_fixers[fixture45]
+test/test_fixers.py::test_fixers[fixture46]
+  /work/src/lib3to6-202107.1047/src/lib3to6/checkers.py:195: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    if isinstance(subnode, ast.Expr) and isinstance(subnode.value, ast.Str):
+test/test_fixers.py::test_fixers[fixture45]
+test/test_fixers.py::test_fixers[fixture45]
+test/test_fixers.py::test_fixers[fixture46]
+test/test_fixers.py::test_fixers[fixture46]
+test/test_fixers.py::test_fixers[fixture47]
+test/test_fixers.py::test_fixers[fixture47]
+test/test_fixers.py::test_fixers[fixture48]
+test/test_fixers.py::test_fixers[fixture48]
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers.py:437: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    elts.append(ast.Tuple(elts=[AstStr(s=tgt.id), assign.annotation], ctx=ast.Load()))
+test/test_fixers.py::test_fixers[fixture45]
+test/test_fixers.py::test_fixers[fixture46]
+test/test_fixers.py::test_fixers[fixture47]
+test/test_fixers.py::test_fixers[fixture48]
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers.py:443: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    args=[AstStr(s=node.name), ast.List(elts=elts, ctx=ast.Load())],
+test/test_fixers.py::test_fixers[fixture56]
+test/test_fixers.py::test_fixers[fixture57]
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers_namedexpr.py:67: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    value=ast.NameConstant(value=True, kind=None),
+test/test_fixers.py: 37 warnings
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers.py:71: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    return node is None or any(isinstance(node, cntype) for cntype in common.ConstantNodeTypes)
+test/test_fixers.py: 37 warnings
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers.py:71: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    return node is None or any(isinstance(node, cntype) for cntype in common.ConstantNodeTypes)
+test/test_fixers.py: 37 warnings
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers.py:71: DeprecationWarning: ast.Bytes is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    return node is None or any(isinstance(node, cntype) for cntype in common.ConstantNodeTypes)
+test/test_fixers.py: 37 warnings
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers.py:71: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    return node is None or any(isinstance(node, cntype) for cntype in common.ConstantNodeTypes)
+test/test_fixers.py: 37 warnings
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers.py:71: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    return node is None or any(isinstance(node, cntype) for cntype in common.ConstantNodeTypes)
+test/test_fixers.py::test_fixers[fixture59]
+test/test_fixers.py::test_fixers[fixture59]
+test/test_fixers.py::test_fixers[fixture59]
+test/test_fixers.py::test_fixers[fixture59]
+test/test_fixers.py::test_fixers[fixture59]
+test/test_fixers.py::test_fixers[fixture60]
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers.py:154: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    setattr(node, attrname, AstStr(anno.id))
+test/test_fixers.py::test_fixers[fixture59]
+test/test_fixers.py::test_fixers[fixture60]
+  /work/src/lib3to6-202107.1047/src/lib3to6/fixers.py:123: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    val.slice = AstStr(idx.id)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+102 passed, 18327 warnings in 0.37s
+===RUNNER===pytest
+===DONE===

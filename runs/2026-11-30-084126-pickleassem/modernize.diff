@@ -1,0 +1,45 @@
+--- a/test_pickleassem.py
++++ b/test_pickleassem.py
+@@ -111,13 +111,13 @@
+             ('push_binbytes8', b'\xcc\xdd'),
+             ('push_short_binbytes', b'\xcc' * 255),
+             ('push_unicode', 'hello "world"\n'),
+-            ('push_unicode', '\u4e2d\u6587'),
++            ('push_unicode', '\\u4e2d\\u6587'),
+             ('push_binunicode', 'hello "world"\n'),
+-            ('push_binunicode', '\u4e2d\u6587'),
++            ('push_binunicode', '\\u4e2d\\u6587'),
+             ('push_binunicode8', 'hello "world"\n'),
+-            ('push_binunicode8', '\u4e2d\u6587'),
++            ('push_binunicode8', '\\u4e2d\\u6587'),
+             ('push_short_binunicode', 'A' * 255),
+-            ('push_short_binunicode', '\u4e2d\u6587'),
++            ('push_short_binunicode', '\\u4e2d\\u6587'),
+         ]  # type: list[tuple[str, object]]
+ 
+         if DEFAULT_TEST_PROTO >= 5:  # pragma: no cover
+@@ -388,9 +388,9 @@
+             (b'foo', 3, PROTO + p8(3) + SHORT_BINBYTES + b'\x03foo.'),
+             (b'x' * 255, 3, PROTO + p8(3) + SHORT_BINBYTES + p8(255) + b'x' * 255 + b'.'),
+             (b'x' * 256, 3, PROTO + p8(3) + BINBYTES + p32(256) + b'x' * 256 + b'.'),
+-            ('bar\n\u4e2d\u6587', 0, UNICODE + br'bar\u000a\u4e2d\u6587' + b'\n.'),
+-            ('bar\n\u4e2d\u6587', 3, PROTO + p8(3) + BINUNICODE + p32(10) + b'bar\n\xe4\xb8\xad\xe6\x96\x87.'),
+-            ('bar\n\u4e2d\u6587', 4, PROTO + p8(4) + SHORT_BINUNICODE + p8(10) + b'bar\n\xe4\xb8\xad\xe6\x96\x87.'),
++            ('bar\n\\u4e2d\\u6587', 0, UNICODE + br'bar\u000a\u4e2d\u6587' + b'\n.'),
++            ('bar\n\\u4e2d\\u6587', 3, PROTO + p8(3) + BINUNICODE + p32(10) + b'bar\n\xe4\xb8\xad\xe6\x96\x87.'),
++            ('bar\n\\u4e2d\\u6587', 4, PROTO + p8(4) + SHORT_BINUNICODE + p8(10) + b'bar\n\xe4\xb8\xad\xe6\x96\x87.'),
+             ('x' * 256, 4, PROTO + p8(4) + BINUNICODE + p32(256) + b'x' * 256 + b'.'),
+             ((), 0, MARK + TUPLE + b'.'),
+             ((), 1, EMPTY_TUPLE + b'.'),
+@@ -454,9 +454,9 @@
+         test_cases = [
+             ('push_string', '\xcc', 'latin-1'),
+             ('push_binstring', '\xcc', 'latin-1'),
+-            ('push_binstring', '\u4e2d\u6587', 'utf-8'),
++            ('push_binstring', '\\u4e2d\\u6587', 'utf-8'),
+             ('push_short_binstring', '\xcc', 'latin-1'),
+-            ('push_short_binstring', '\u4e2d\u6587', 'utf-8'),
++            ('push_short_binstring', '\\u4e2d\\u6587', 'utf-8'),
+         ]  # type: list[tuple[str, str, str]]
+ 
+         for test_case in test_cases:

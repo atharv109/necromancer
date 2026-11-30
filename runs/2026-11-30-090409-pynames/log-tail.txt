@@ -1,0 +1,14 @@
+...............................E.......                                  [100%]
+==================================== ERRORS ====================================
+________________________ ERROR at setup of test_method _________________________
+file /work/src/pynames-0.2.4/pynames/tests/test_generators.py, line 20
+      def test_method(self):
+E       fixture 'self' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pynames-0.2.4/pynames/tests/test_generators.py:20
+=========================== short test summary info ============================
+ERROR pynames/tests/test_generators.py::test_method
+38 passed, 1 error in 0.08s
+===RUNNER===pytest
+===DONE===

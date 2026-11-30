@@ -1,0 +1,60 @@
+record_path = None
+    def test_record_has_path(record_path):
+>       assert site.record_has_path(record_path, 'setuptools/__init__.py')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/work/src/sputnik-0.9.3/sputnik/tests/test_site.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+record_path = None, path = 'setuptools/__init__.py'
+    def record_has_path(record_path, path):
+>       with open(record_path) as f:
+             ^^^^^^^^^^^^^^^^^
+E       TypeError: expected str, bytes or os.PathLike object, not NoneType
+/work/src/sputnik-0.9.3/sputnik/site.py:41: TypeError
+=============================== warnings summary ===============================
+sputnik/tests/test_remote.py:11
+  /work/src/sputnik-0.9.3/sputnik/tests/test_remote.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.remote - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote
+sputnik/tests/test_remote.py:20
+  /work/src/sputnik-0.9.3/sputnik/tests/test_remote.py:20: PytestUnknownMarkWarning: Unknown pytest.mark.remote - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote
+sputnik/tests/test_remote.py:29
+  /work/src/sputnik-0.9.3/sputnik/tests/test_remote.py:29: PytestUnknownMarkWarning: Unknown pytest.mark.remote - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote
+sputnik/tests/test_remote.py:42
+  /work/src/sputnik-0.9.3/sputnik/tests/test_remote.py:42: PytestUnknownMarkWarning: Unknown pytest.mark.remote - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote
+sputnik/tests/test_remote.py:62
+  /work/src/sputnik-0.9.3/sputnik/tests/test_remote.py:62: PytestUnknownMarkWarning: Unknown pytest.mark.remote - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote
+sputnik/tests/test_archive.py: 5 warnings
+sputnik/tests/test_package.py: 4 warnings
+sputnik/tests/test_sputnik.py: 4 warnings
+  /work/src/sputnik-0.9.3/sputnik/archive_writer.py:81: FutureWarning: GzipFile was opened for writing, but this will change in future Python releases.  Specify the mode argument for opening it for writing.
+    gz = gzip.GzipFile(fileobj=self.archive,
+sputnik/tests/test_cache.py: 18 warnings
+sputnik/tests/test_constraint.py: 20 warnings
+sputnik/tests/test_sputnik.py: 4 warnings
+  /work/src/sputnik-0.9.3/sputnik/util.py:49: DeprecationWarning: Function 'semver.match' is deprecated. Deprecated since version 2.10.0.  This function will be removed in semver 3. Use the respective 'semver.Version.match' instead.
+    return all(semver.match(version, c) for c in constraints)
+sputnik/tests/test_cache.py: 25 warnings
+  /work/src/sputnik-0.9.3/sputnik/package_stub.py:97: PendingDeprecationWarning: Function 'semver.compare' is deprecated. Deprecated since version 3.0.0.  Still under investigation, see #258. Use the respective 'semver.Version.compare' instead.
+    return semver.compare(self.version, other.version) < 0
+sputnik/tests/test_constraint.py::test_string_match
+  /work/src/sputnik-0.9.3/sputnik/package_stub.py:101: PendingDeprecationWarning: Function 'semver.compare' is deprecated. Deprecated since version 3.0.0.  Still under investigation, see #258. Use the respective 'semver.Version.compare' instead.
+    return semver.compare(self.version, other.version) == 0
+sputnik/tests/test_package.py::test_file_path_same_build_directory
+sputnik/tests/test_sputnik.py::test_build_install_remove
+sputnik/tests/test_sputnik.py::test_install_incompatible
+sputnik/tests/test_sputnik.py::test_purge
+  /work/src/sputnik-0.9.3/sputnik/archive_reader.py:91: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+    self.tar.extract(member, extract_path)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED sputnik/tests/test_site.py::test_get_record_path - AssertionError: ass...
+FAILED sputnik/tests/test_site.py::test_record_has_path - TypeError: expected...
+ERROR sputnik/tests/test_archive.py::test_create_and_extract - Failed: Fixtur...
+ERROR sputnik/tests/test_package.py::test_package_file_load - Failed: Fixture...
+ERROR sputnik/tests/test_package.py::test_package_file_path - Failed: Fixture...
+2 failed, 29 passed, 5 skipped, 2 xfailed, 90 warnings, 3 errors in 2.57s
+===RUNNER===pytest
+===DONE===

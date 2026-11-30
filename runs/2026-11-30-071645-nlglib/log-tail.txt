@@ -1,0 +1,60 @@
+        with self.socket as sock:
+            sock.send_string(data)
+            result = sock.recv_string()
+            if 'Exception: XML unmarshal error' == result:
+>               raise ServerError(result)
+E               nlglib.realisation.simplenlg.client.ServerError: Exception: XML unmarshal error
+nlglib/realisation/simplenlg/client.py:127: ServerError
+_______________________ TestSimplenlgTutorial.test_tense _______________________
+self = <tests.test_simplenlg_tutorial.TestSimplenlgTutorial testMethod=test_tense>
+    def test_tense(self):
+        expected = 'Mary chases the monkey.'
+        c = Clause('Mary', 'chase', 'the monkey')
+>       actual = self.realiser(c)
+                 ^^^^^^^^^^^^^^^^
+tests/test_simplenlg_tutorial.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nlglib/realisation/basic.py:20: in __call__
+    return self.realise(msg, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nlglib/realisation/basic.py:47: in realise
+    return self.element(msg, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nlglib/realisation/simplenlg/realisation.py:35: in element
+    result = self.client.xml_request(v.to_xml())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <nlglib.realisation.simplenlg.client.SimplenlgClient object at 0x734281c570e0>
+data = '<?xml version="1.0" encoding="utf-8"?>\n<nlg:NLGSpec xmlns="http://simplenlg.googlecode.com/svn/trunk/res/xml"\nxmlns...bject">\n      <base>the+monkey</base>\n    </compl>\n  </vp>\n</child>\n\n</Document>\n</nlg:Request>\n</nlg:NLGSpec>'
+    def xml_request(self, data):
+        with self.socket as sock:
+            sock.send_string(data)
+            result = sock.recv_string()
+            if 'Exception: XML unmarshal error' == result:
+>               raise ServerError(result)
+E               nlglib.realisation.simplenlg.client.ServerError: Exception: XML unmarshal error
+nlglib/realisation/simplenlg/client.py:127: ServerError
+=========================== short test summary info ============================
+FAILED tests/test_simplenlg_tutorial.py::TestSimplenlgTutorial::test_complements
+FAILED tests/test_simplenlg_tutorial.py::TestSimplenlgTutorial::test_coordinated_clause
+FAILED tests/test_simplenlg_tutorial.py::TestSimplenlgTutorial::test_coordinations
+FAILED tests/test_simplenlg_tutorial.py::TestSimplenlgTutorial::test_interrogative
+FAILED tests/test_simplenlg_tutorial.py::TestSimplenlgTutorial::test_modifiers
+FAILED tests/test_simplenlg_tutorial.py::TestSimplenlgTutorial::test_negation
+FAILED tests/test_simplenlg_tutorial.py::TestSimplenlgTutorial::test_paragraph
+FAILED tests/test_simplenlg_tutorial.py::TestSimplenlgTutorial::test_prepositional_phrase
+FAILED tests/test_simplenlg_tutorial.py::TestSimplenlgTutorial::test_subordinate_clause
+FAILED tests/test_simplenlg_tutorial.py::TestSimplenlgTutorial::test_tense - ...
+ERROR tests/test_simplenlg.py::TestSimplenlgClient::test_complex_sentence - n...
+ERROR tests/test_simplenlg.py::TestSimplenlgClient::test_coordination - nlgli...
+ERROR tests/test_simplenlg.py::TestSimplenlgClient::test_snlg_1 - nlglib.real...
+ERROR tests/test_simplenlg.py::TestSimplenlgClient::test_snlg_2 - nlglib.real...
+ERROR tests/test_simplenlg.py::TestSimplenlgClient::test_snlg_3 - nlglib.real...
+ERROR tests/test_simplenlg.py::TestSimplenlgClient::test_snlg_4 - nlglib.real...
+ERROR tests/test_simplenlg.py::TestSimplenlgClient::test_snlg_5 - nlglib.real...
+ERROR tests/test_simplenlg.py::TestSimplenlgClient::test_snlg_6 - nlglib.real...
+ERROR tests/test_simplenlg.py::TestSimplenlgClient::test_snlg_7 - nlglib.real...
+ERROR tests/test_simplenlg.py::TestSimplenlgClient::test_socket - nlglib.real...
+10 failed, 189 passed, 10 errors, 16 subtests passed in 3.67s
+===RUNNER===pytest
+===DONE===

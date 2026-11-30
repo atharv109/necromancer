@@ -1,0 +1,16 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/uplook-1.1.1/uplook/__init__.py:148: SyntaxWarning: invalid escape sequence '\s'
+  m = re.match('(?P<type>~~?)\s?(?P<function>\w+?)\s?\((?P<ref>.*?)\)$', value)
+/work/src/uplook-1.1.1/uplook/__init__.py:274: SyntaxWarning: invalid escape sequence '\s'
+  m = re.match('^(".*?"|\'.*?\')\s*,\s*(".*?"|\'.*?\')$', value)
+/work/src/uplook-1.1.1/uplook/__init__.py:279: SyntaxWarning: invalid escape sequence '\s'
+  m = re.match('^(".*?"|\'.*?\')\s*,\s*([^"\'].*[^"\'])$', value)
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

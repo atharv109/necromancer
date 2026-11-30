@@ -1,0 +1,65 @@
+--- a/tests/test_siscompleter.py
++++ b/tests/test_siscompleter.py
+@@ -35,7 +35,7 @@
+         Tests the get_files() function.
+         """
+         files = siscompleter.get_files()
+-        for file_param in files.keys():
++        for file_param in list(files.keys()):
+             self.assertIsNone(files[file_param], "files don't have sub-parameters")
+             self.assertEqual(type(file_param), str, "files should be strings")
+ 
+@@ -44,7 +44,7 @@
+         Tests the get_folders() function.
+         """
+         folders = siscompleter.get_folders()
+-        for folder_param in folders.keys():
++        for folder_param in list(folders.keys()):
+             self.assertIsNone(folders[folder_param], "folders don't have sub-parameters")
+             self.assertEqual(type(folder_param), str, "folders should be strings")
+ 
+@@ -60,7 +60,7 @@
+             k, v = stack.pop()
+             if isinstance(v, dict):
+                 if k not in visited:
+-                    stack.extend(v.items())
++                    stack.extend(list(v.items()))
+             else:
+                 self.assertIsNone(v, "the sub-parameter has to be None (or a dictionary)")
+                 self.assertEqual(type(k), str, "parameter should be a string")
+@@ -79,7 +79,7 @@
+             k, v = stack.pop()
+             if isinstance(v, dict):
+                 if k not in visited:
+-                    stack.extend(v.items())
++                    stack.extend(list(v.items()))
+             else:
+                 self.assertIsNone(v, "the sub-parameter has to be None (or a dictionary)")
+                 self.assertEqual(type(k), str, "parameter should be a string")
+@@ -98,7 +98,7 @@
+             k, v = stack.pop()
+             if isinstance(v, dict):
+                 if k not in visited:
+-                    stack.extend(v.items())
++                    stack.extend(list(v.items()))
+             else:
+                 self.assertIsNone(v, "the sub-parameter has to be None (or a dictionary)")
+                 self.assertEqual(type(k), str, "parameter should be a string")
+@@ -117,7 +117,7 @@
+             k, v = stack.pop()
+             if isinstance(v, dict):
+                 if k not in visited:
+-                    stack.extend(v.items())
++                    stack.extend(list(v.items()))
+             else:
+                 self.assertIsNone(v, "the sub-parameter has to be None (or a dictionary)")
+                 self.assertEqual(type(k), str, "parameter should be a string")
+@@ -130,7 +130,7 @@
+         """
+         params = siscompleter.get_source_params()
+ 
+-        for param in params.keys():
++        for param in list(params.keys()):
+             self.assertIsNone(params[param], "params don't have sub-parameters")
+             self.assertEqual(type(param), str, "param should be strings")
+ 

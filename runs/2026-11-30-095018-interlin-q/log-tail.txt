@@ -1,0 +1,30 @@
+.......sss....                                                           [100%]
+=============================== warnings summary ===============================
+tests/test_controller_host.py: 4 warnings
+tests/test_distributed_cnot.py: 8 warnings
+  /tmp/.local/lib/python3.13/site-packages/qunetsim/backends/eqsn_backend.py:50: DeprecationWarning: notifyAll() is deprecated, use notify_all() instead
+    self._read_ready.notifyAll()
+tests/test_controller_host.py: 99 warnings
+tests/test_distributed_cnot.py: 33 warnings
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=34) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+tests/test_distributed_cnot.py: 102953 warnings
+  /tmp/.local/lib/python3.13/site-packages/qunetsim/backends/rw_lock.py:45: DeprecationWarning: notifyAll() is deprecated, use notify_all() instead
+    self._read_ready.notifyAll()
+tests/test_distributed_cnot.py: 20 warnings
+  /tmp/.local/lib/python3.13/site-packages/eqsn/shared_dict.py:75: DeprecationWarning: notifyAll() is deprecated, use notify_all() instead
+    self._read_ready.notifyAll()
+tests/test_distributed_cnot.py::TestDistributedCnot::test_cnot_4
+tests/test_distributed_cnot.py::TestDistributedCnot::test_cnot_4
+tests/test_distributed_cnot.py::TestDistributedCnot::test_cnot_4
+tests/test_distributed_cnot.py::TestDistributedCnot::test_cnot_4
+tests/test_distributed_cnot.py::TestDistributedCnot::test_cnot_4
+tests/test_distributed_cnot.py::TestDistributedCnot::test_cnot_4
+tests/test_distributed_cnot.py::TestDistributedCnot::test_cnot_4
+tests/test_distributed_cnot.py::TestDistributedCnot::test_cnot_4
+  /tmp/.local/lib/python3.13/site-packages/qunetsim/backends/eqsn_backend.py:35: DeprecationWarning: notifyAll() is deprecated, use notify_all() instead
+    self._read_ready.notifyAll()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 3 skipped, 103125 warnings in 23.08s
+===RUNNER===pytest
+===DONE===

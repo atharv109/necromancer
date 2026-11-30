@@ -1,0 +1,36 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: templates_email (unittest.loader._FailedTest.templates_email)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: templates_email
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/django-templates-email-1.0.1/templates_email/__init__.py", line 2, in <module>
+    from .helpers import send  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/django-templates-email-1.0.1/templates_email/helpers.py", line 4, in <module>
+    from .merge import MergedEmail
+  File "/work/src/django-templates-email-1.0.1/templates_email/merge.py", line 9, in <module>
+    from .config import default_fallback_language
+  File "/work/src/django-templates-email-1.0.1/templates_email/config.py", line 3, in <module>
+    _templates_email_settings = getattr(settings, 'TEMPLATES_EMAIL', None)
+  File "/tmp/.local/lib/python3.13/site-packages/django/conf/__init__.py", line 122, in __getattr__
+    self._setup(name)
+    ~~~~~~~~~~~^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/django/conf/__init__.py", line 102, in _setup
+    raise ImproperlyConfigured(
+    ...<4 lines>...
+    )
+django.core.exceptions.ImproperlyConfigured: Requested setting TEMPLATES_EMAIL, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

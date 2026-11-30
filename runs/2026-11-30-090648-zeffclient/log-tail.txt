@@ -1,0 +1,32 @@
+==================================== ERRORS ====================================
+________ ERROR collecting tests/zeffTestSuite/record/test_formatter.py _________
+ImportError while importing test module '/work/src/ZeffClient-1.0.3/tests/zeffTestSuite/record/test_formatter.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/zeffTestSuite/record/test_formatter.py:26: in <module>
+    from zeff.record import (
+/tmp/.local/lib/python3.13/site-packages/zeff/__init__.py:50: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+__________ ERROR collecting tests/zeffTestSuite/record/test_record.py __________
+ImportError while importing test module '/work/src/ZeffClient-1.0.3/tests/zeffTestSuite/record/test_record.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/zeffTestSuite/record/test_record.py:26: in <module>
+    from zeff.record import (
+/tmp/.local/lib/python3.13/site-packages/zeff/__init__.py:50: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/zeffTestSuite/record/test_formatter.py
+ERROR tests/zeffTestSuite/record/test_record.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 2 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+2 errors in 0.03s
+===RUNNER===pytest
+===DONE===

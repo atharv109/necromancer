@@ -1,0 +1,15 @@
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/test_web_platform_tests.py _______________
+tests/test_web_platform_tests.py:14: in <module>
+    testdata = json.loads(testdata, encoding="utf-8")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/json/__init__.py:365: in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^
+E   TypeError: JSONDecoder.__init__() got an unexpected keyword argument 'encoding'
+=========================== short test summary info ============================
+ERROR tests/test_web_platform_tests.py - TypeError: JSONDecoder.__init__() go...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.12s
+===RUNNER===pytest
+===DONE===

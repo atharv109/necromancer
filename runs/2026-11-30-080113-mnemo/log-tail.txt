@@ -1,0 +1,20 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting mnemo/tests/test_main.py ___________________
+ImportError while importing test module '/work/src/mnemo-0.0.2/mnemo/tests/test_main.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+mnemo/__init__.py:6: in <module>
+    from mnemo import const, session
+mnemo/session.py:6: in <module>
+    import bottle  # type: ignore
+    ^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/bottle.py:38: in <module>
+    import base64, cgi, email.utils, functools, hmac, itertools, mimetypes,\
+E   ModuleNotFoundError: No module named 'cgi'
+=========================== short test summary info ============================
+ERROR mnemo/tests/test_main.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.12s
+===PYTEST_FLAGS===--import-mode=importlib
+===RUNNER===pytest
+===DONE===

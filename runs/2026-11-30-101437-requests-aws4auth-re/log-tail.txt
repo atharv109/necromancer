@@ -1,0 +1,60 @@
+requests_aws4auth/test/requests_aws4auth_test.py:825: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/requests/models.py:361: in prepare
+    p.prepare(
+/tmp/.local/lib/python3.13/site-packages/requests/models.py:440: in prepare
+    self.prepare_headers(headers)
+/tmp/.local/lib/python3.13/site-packages/requests/models.py:570: in prepare_headers
+    check_header_validity(header)
+/tmp/.local/lib/python3.13/site-packages/requests/utils.py:1095: in check_header_validity
+    _validate_header_part(header, value, 1)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+header = ('My-header1', '    a   b   c '), header_part = '    a   b   c '
+header_validator_index = 1
+    def _validate_header_part(
+        header: tuple[str | bytes, str | bytes],
+        header_part: str | bytes,
+        header_validator_index: int,
+    ) -> None:
+        if isinstance(header_part, str):
+            validator = _HEADER_VALIDATORS_STR[header_validator_index]
+        elif isinstance(header_part, bytes):  # type: ignore[reportUnnecessaryIsInstance]
+            # runtime guard for non-str/bytes input
+            validator = _HEADER_VALIDATORS_BYTE[header_validator_index]
+        else:
+            raise InvalidHeader(
+                f"Header part ({header_part!r}) from {header} "
+                f"must be of type str or bytes, not {type(header_part)}"
+            )
+        if not validator.match(header_part):  # type: ignore[arg-type]
+            header_kind = "name" if header_validator_index == 0 else "value"
+>           raise InvalidHeader(
+                f"Invalid leading whitespace, reserved character(s), or return "
+                f"character(s) in header {header_kind}: {header_part!r}"
+            )
+E           requests.exceptions.InvalidHeader: Invalid leading whitespace, reserved character(s), or return character(s) in header value: '    a   b   c '
+/tmp/.local/lib/python3.13/site-packages/requests/utils.py:1116: InvalidHeader
+=============================== warnings summary ===============================
+requests_aws4auth/test/requests_aws4auth_test.py:176
+  /work/src/requests-aws4auth-redux-0.40/requests_aws4auth/test/requests_aws4auth_test.py:176: SyntaxWarning: invalid escape sequence '\.'
+    match = re.search('^([a-z]+) (.*) (http/[0-9]\.[0-9])$', lines[0], re.I)
+requests_aws4auth/test/requests_aws4auth_test.py::AWS4_SigningKey_Test::test_date
+  /work/src/requests-aws4auth-redux-0.40/requests_aws4auth/test/requests_aws4auth_test.py:224: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    test_date = datetime.datetime.utcnow().strftime('%Y%m%d')
+requests_aws4auth/test/requests_aws4auth_test.py: 28 warnings
+  /work/src/requests-aws4auth-redux-0.40/requests_aws4auth/aws4signingkey.py:89: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.date = date or datetime.utcnow().strftime('%Y%m%d')
+requests_aws4auth/test/requests_aws4auth_test.py::AWS4Auth_Instantiate_Test::test_instantiate_from_args
+  /work/src/requests-aws4auth-redux-0.40/requests_aws4auth/test/requests_aws4auth_test.py:353: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    test_date = datetime.datetime.utcnow().strftime('%Y%m%d')
+requests_aws4auth/test/requests_aws4auth_test.py::AWS4Auth_Date_Test::test_aws4auth_add_header
+requests_aws4auth/test/requests_aws4auth_test.py::AWS4Auth_RequestSign_Test::test_generate_empty_body_signature
+requests_aws4auth/test/requests_aws4auth_test.py::AWS4Auth_RequestSign_Test::test_sts_creds_include_security_token_header
+  /work/src/requests-aws4auth-redux-0.40/requests_aws4auth/aws4auth.py:373: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.datetime.utcnow()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED requests_aws4auth/test/requests_aws4auth_test.py::AWS4Auth_GetCanonicalHeaders_Test::test_headers_amz_example
+1 failed, 61 passed, 4 skipped, 34 warnings in 0.18s
+===RUNNER===pytest
+===DONE===

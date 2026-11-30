@@ -1,0 +1,33 @@
+===INSTALLFAIL===
+Building wheels for collected packages: baclang
+  Building wheel for baclang (pyproject.toml): started
+  Building wheel for baclang (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  × Building wheel for baclang (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [20 lines of output]
+      /tmp/pip-build-env-_gtalk_1/overlay/lib/python3.13/site-packages/setuptools/dist.py:332: InformationOnly: Normalizing 'v1.0.7' to '1.0.7'
+        self.metadata.version = self._normalize_version(self.metadata.version)
+      /tmp/pip-build-env-_gtalk_1/overlay/lib/python3.13/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+      !!
+              ********************************************************************************
+              Please consider removing the following classifiers in favor of a SPDX license expression:
+              License :: OSI Approved :: BSD License
+              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+              ********************************************************************************
+      !!
+        self._finalize_license_expression()
+      running bdist_wheel
+      running build
+      installing to build/bdist.linux-x86_64/wheel
+      running install
+      baclang has been renamed to baconlangAborting installation.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for baclang
+Failed to build baclang
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> baclang

@@ -1,0 +1,50 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting loggingtools/tests/test_cli.py ________________
+loggingtools/tests/test_cli.py:8: in <module>
+    from loggingtools.cli import config
+loggingtools/cli.py:8: in <module>
+    from loggingtools.config import FORMATS, CONFIG_DICT
+loggingtools/config.py:14: in <module>
+    CONFIG_DICT = yaml.load(fp, Loader=yaml.RoundTripLoader)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/ruamel/yaml/main.py:1089: in load
+    error_deprecation('load', 'load', arg=_error_dep_arg, comment=_error_dep_comment)
+/tmp/.local/lib/python3.13/site-packages/ruamel/yaml/main.py:1043: in error_deprecation
+    raise AttributeError(s, name=None)
+E   AttributeError: 
+E   "load()" has been removed, use
+E   
+E     yaml = YAML(typ='rt')
+E     yaml.load(...)
+E   
+E   and register any classes that you use, or check the tag attribute on the loaded data,
+E   instead of file "/work/src/loggingtools-0.0.4/loggingtools/config.py", line 14
+E   
+E       CONFIG_DICT = yaml.load(fp, Loader=yaml.RoundTripLoader)
+___________ ERROR collecting loggingtools/tests/test_loggingtools.py ___________
+loggingtools/tests/test_loggingtools.py:6: in <module>
+    from loggingtools.config import CONF_PATHS, LOGGER_NAME
+loggingtools/config.py:14: in <module>
+    CONFIG_DICT = yaml.load(fp, Loader=yaml.RoundTripLoader)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/ruamel/yaml/main.py:1089: in load
+    error_deprecation('load', 'load', arg=_error_dep_arg, comment=_error_dep_comment)
+/tmp/.local/lib/python3.13/site-packages/ruamel/yaml/main.py:1043: in error_deprecation
+    raise AttributeError(s, name=None)
+E   AttributeError: 
+E   "load()" has been removed, use
+E   
+E     yaml = YAML(typ='rt')
+E     yaml.load(...)
+E   
+E   and register any classes that you use, or check the tag attribute on the loaded data,
+E   instead of file "/work/src/loggingtools-0.0.4/loggingtools/config.py", line 14
+E   
+E       CONFIG_DICT = yaml.load(fp, Loader=yaml.RoundTripLoader)
+=========================== short test summary info ============================
+ERROR loggingtools/tests/test_cli.py - AttributeError: 
+ERROR loggingtools/tests/test_loggingtools.py - AttributeError: 
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.15s
+===RUNNER===pytest
+===DONE===

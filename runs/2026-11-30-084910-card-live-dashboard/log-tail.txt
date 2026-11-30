@@ -1,0 +1,60 @@
+card_live_dashboard/test/unit/model/test_CardLiveData.py:6: in <module>
+    from card_live_dashboard.model.CardLiveData import CardLiveData
+card_live_dashboard/model/__init__.py:4: in <module>
+    world = region_codes.get_un_m49_regions_naturalearth()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+card_live_dashboard/service/GeographicRegionCodesService.py:134: in get_un_m49_regions_naturalearth
+    world = geopandas.read_file(geopandas.datasets.get_path('naturalearth_lowres'))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/geopandas/datasets/__init__.py:18: in get_path
+    raise AttributeError(error_msg)
+E   AttributeError: The geopandas.dataset has been deprecated and was removed in GeoPandas 1.0. You can get the original 'naturalearth_lowres' data from https://www.naturalearthdata.com/downloads/110m-cultural-vectors/.
+____ ERROR collecting card_live_dashboard/test/unit/model/test_RGIParser.py ____
+card_live_dashboard/test/unit/model/test_RGIParser.py:4: in <module>
+    from card_live_dashboard.model.RGIParser import RGIParser
+card_live_dashboard/model/__init__.py:4: in <module>
+    world = region_codes.get_un_m49_regions_naturalearth()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+card_live_dashboard/service/GeographicRegionCodesService.py:134: in get_un_m49_regions_naturalearth
+    world = geopandas.read_file(geopandas.datasets.get_path('naturalearth_lowres'))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/geopandas/datasets/__init__.py:18: in get_path
+    raise AttributeError(error_msg)
+E   AttributeError: The geopandas.dataset has been deprecated and was removed in GeoPandas 1.0. You can get the original 'naturalearth_lowres' data from https://www.naturalearthdata.com/downloads/110m-cultural-vectors/.
+_ ERROR collecting card_live_dashboard/test/unit/service/test_CardLiveDataLoader.py _
+card_live_dashboard/test/unit/service/test_CardLiveDataLoader.py:9: in <module>
+    from card_live_dashboard.model.data_modifiers.AddGeographicNamesModifier import AddGeographicNamesModifier
+card_live_dashboard/model/__init__.py:4: in <module>
+    world = region_codes.get_un_m49_regions_naturalearth()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+card_live_dashboard/service/GeographicRegionCodesService.py:134: in get_un_m49_regions_naturalearth
+    world = geopandas.read_file(geopandas.datasets.get_path('naturalearth_lowres'))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/geopandas/datasets/__init__.py:18: in get_path
+    raise AttributeError(error_msg)
+E   AttributeError: The geopandas.dataset has been deprecated and was removed in GeoPandas 1.0. You can get the original 'naturalearth_lowres' data from https://www.naturalearthdata.com/downloads/110m-cultural-vectors/.
+_ ERROR collecting card_live_dashboard/test/unit/service/test_TaxonomicParser.py _
+ImportError while importing test module '/work/src/card-live-dashboard-0.6.0/card_live_dashboard/test/unit/service/test_TaxonomicParser.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+card_live_dashboard/test/unit/service/test_TaxonomicParser.py:4: in <module>
+    from ete3 import NCBITaxa
+/tmp/.local/lib/python3.13/site-packages/ete3/__init__.py:51: in <module>
+    from .ncbi_taxonomy import *
+/tmp/.local/lib/python3.13/site-packages/ete3/ncbi_taxonomy/__init__.py:40: in <module>
+    from .ncbiquery import *
+/tmp/.local/lib/python3.13/site-packages/ete3/ncbi_taxonomy/ncbiquery.py:61: in <module>
+    import six
+E   ModuleNotFoundError: No module named 'six'
+=========================== short test summary info ============================
+ERROR card_live_dashboard/test/unit/model/test_CardLiveData.py - AttributeErr...
+ERROR card_live_dashboard/test/unit/model/test_RGIParser.py - AttributeError:...
+ERROR card_live_dashboard/test/unit/service/test_CardLiveDataLoader.py - Attr...
+ERROR card_live_dashboard/test/unit/service/test_TaxonomicParser.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.88s
+===RUNNER===pytest
+===DONE===

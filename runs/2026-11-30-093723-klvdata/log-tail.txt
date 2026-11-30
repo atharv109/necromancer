@@ -1,0 +1,60 @@
+        # samples directory of this module's test is patched to correct the value.
+>       with open('./data/DynamicOnlyMISMMSPacketData.bin', 'rb') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: './data/DynamicOnlyMISMMSPacketData.bin'
+test/test_common.py:208: FileNotFoundError
+_____________________________ Checksum.test_basic2 _____________________________
+self = <test_common.Checksum testMethod=test_basic2>
+    def test_basic2(self):
+        # Sample data from MISB ST 0902.5. DynamicConstantMISMMSPacketData is patched
+        # to obtain correct checksum.
+>       with open('./data/DynamicConstantMISMMSPacketData.bin', 'rb') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: './data/DynamicConstantMISMMSPacketData.bin'
+test/test_common.py:217: FileNotFoundError
+_______________________ ParserSingleShort.test_st0601_1 ________________________
+self = <test_misb.ParserSingleShort testMethod=test_st0601_1>
+    def test_st0601_1(self):
+        # This test vector from MISB ST0902.5. Some errors may have been hand corrected.
+        # Annex C for "Dynamic and Constant" MISMMS Packet Data.  Sample data from MISB ST 0902.5
+        klv = bytes()
+>       with open('./data/DynamicConstantMISMMSPacketData.bin', 'rb') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: './data/DynamicConstantMISMMSPacketData.bin'
+test/test_misb.py:53: FileNotFoundError
+__________________________ ParserSingleLong.test_key ___________________________
+self = <test_parser.ParserSingleLong testMethod=test_key>
+    def setUp(self):
+        self.packet = bytes()
+        # Sample data from MISB ST 0902.5
+>       with open('./data/DynamicConstantMISMMSPacketData.bin', 'rb') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: './data/DynamicConstantMISMMSPacketData.bin'
+test/test_parser.py:56: FileNotFoundError
+_________________________ ParserSingleLong.test_value __________________________
+self = <test_parser.ParserSingleLong testMethod=test_value>
+    def setUp(self):
+        self.packet = bytes()
+        # Sample data from MISB ST 0902.5
+>       with open('./data/DynamicConstantMISMMSPacketData.bin', 'rb') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: './data/DynamicConstantMISMMSPacketData.bin'
+test/test_parser.py:56: FileNotFoundError
+______________________ ParserSingleLong.test_singlepacket ______________________
+self = <test_streamparser.ParserSingleLong testMethod=test_singlepacket>
+    def test_singlepacket(self):
+        # Example from MISB ST 0902.5
+>       with open('./data/DynamicConstantMISMMSPacketData.bin', 'rb') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: './data/DynamicConstantMISMMSPacketData.bin'
+test/test_streamparser.py:31: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test_common.py::Checksum::test_basic1 - FileNotFoundError: [Errno...
+FAILED test/test_common.py::Checksum::test_basic2 - FileNotFoundError: [Errno...
+FAILED test/test_misb.py::ParserSingleShort::test_st0601_1 - FileNotFoundErro...
+FAILED test/test_parser.py::ParserSingleLong::test_key - FileNotFoundError: [...
+FAILED test/test_parser.py::ParserSingleLong::test_value - FileNotFoundError:...
+FAILED test/test_streamparser.py::ParserSingleLong::test_singlepacket - FileN...
+6 failed, 110 passed, 7 subtests passed in 0.11s
+===RUNNER===pytest
+===DONE===

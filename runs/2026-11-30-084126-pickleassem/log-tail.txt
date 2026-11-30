@@ -1,0 +1,60 @@
+            (True, 1, TRUE + b'.'),
+            (False, 2, PROTO + p8(2) + NEWFALSE + b'.'),
+            (1, 0, INT + b'1\n.'),
+            (255, 1, BININT1 + p8(255) + b'.'),
+            (256, 1, BININT2 + p16(256) + b'.'),
+            (65535, 1, BININT2 + p16(65535) + b'.'),
+            (65536, 1, BININT + p32(65536, signed=True) + b'.'),
+            (-1, 1, BININT + p32(-1, signed=True) + b'.'),
+            (2 ** 31 - 1, 1, BININT + p32(2 ** 31 - 1, signed=True) + b'.'),
+            (2 ** 31, 1, INT + b'2147483648\n.'),
+            (2 ** 31, 2, PROTO + p8(2) + LONG1 + p8(5) + pack(2 ** 31, endian='<', signed=True) + b'.'),
+            (2 ** 2039 - 1, 2, PROTO + p8(2) + LONG1 + p8(255) + pack(2 ** 2039 - 1, endian='<', signed=True) + b'.'),
+            (2 ** 2039, 2, PROTO + p8(2) + LONG4 + p32(256) + pack(2 ** 2039, endian='<', signed=True) + b'.'),
+            (2.1, 0, FLOAT + b'2.1\n.'),
+            (2.1, 1, BINFLOAT + struct.pack('>d', 2.1) + b'.'),
+            (b'foo', 3, PROTO + p8(3) + SHORT_BINBYTES + b'\x03foo.'),
+            (b'x' * 255, 3, PROTO + p8(3) + SHORT_BINBYTES + p8(255) + b'x' * 255 + b'.'),
+            (b'x' * 256, 3, PROTO + p8(3) + BINBYTES + p32(256) + b'x' * 256 + b'.'),
+            ('bar\n\\u4e2d\\u6587', 0, UNICODE + br'bar\u000a\u4e2d\u6587' + b'\n.'),
+            ('bar\n\\u4e2d\\u6587', 3, PROTO + p8(3) + BINUNICODE + p32(10) + b'bar\n\xe4\xb8\xad\xe6\x96\x87.'),
+            ('bar\n\\u4e2d\\u6587', 4, PROTO + p8(4) + SHORT_BINUNICODE + p8(10) + b'bar\n\xe4\xb8\xad\xe6\x96\x87.'),
+            ('x' * 256, 4, PROTO + p8(4) + BINUNICODE + p32(256) + b'x' * 256 + b'.'),
+            ((), 0, MARK + TUPLE + b'.'),
+            ((), 1, EMPTY_TUPLE + b'.'),
+            ((1,), 1, MARK + BININT1 + p8(1) + TUPLE + b'.'),
+            ((1,), 2, PROTO + p8(2) + BININT1 + p8(1) + TUPLE1 + b'.'),
+            ((1, 2), 2, PROTO + p8(2) + BININT1 + p8(1) + BININT1 + p8(2) + TUPLE2 + b'.'),
+            ((1, 2, 3), 2, PROTO + p8(2) + BININT1 + p8(1) + BININT1 + p8(2) + BININT1 + p8(3) + TUPLE3 + b'.'),
+            ((1, 2, 3, 4), 2, PROTO + p8(2) + MARK + BININT1 + p8(1) + BININT1 + p8(2) + BININT1 + p8(3) + BININT1 + p8(4) + TUPLE + b'.'),  # noqa: E501  # pylint: disable=line-too-long
+            ([], 0, MARK + LIST + b'.'),
+            ([], 1, EMPTY_LIST + b'.'),
+            ([1, 2], 1, MARK + BININT1 + p8(1) + BININT1 + p8(2) + LIST + b'.'),
+            ({}, 0, MARK + DICT + b'.'),
+            ({}, 1, EMPTY_DICT + b'.'),
+            ({1: 2}, 1, MARK + BININT1 + p8(1) + BININT1 + p8(2) + DICT + b'.'),
+        ]  # type: list[tuple[object, int, bytes]]
+        for test_case in test_cases:
+            arg, proto, expected_result = test_case
+            with self.subTest(test_case=test_case):
+                pa = PickleAssembler(proto=proto)
+                pa.util_push(arg)
+                result = pa.assemble()
+>               self.assertEqual(result, expected_result)
+E               AssertionError: b'\x80\x04\x8c\x10bar\n\\u4e2d\\u6587.' != b'\x80\x04\x8c\nbar\n\xe4\xb8\xad\xe6\x96\x87.'
+test_pickleassem.py:416: AssertionError
+=========================== short test summary info ============================
+SUBFAILED(test_case='build_inst') test_pickleassem.py::TestPickleAssembler::test_build
+SUBFAILED(test_case='build_obj') test_pickleassem.py::TestPickleAssembler::test_build
+SUBFAILED(test_case='build_newobj') test_pickleassem.py::TestPickleAssembler::test_build
+SUBFAILED(test_case='build_newobj_ex') test_pickleassem.py::TestPickleAssembler::test_build
+SUBFAILED(test_case='build_stack_global') test_pickleassem.py::TestPickleAssembler::test_build
+SUBFAILED(test_case='build_reduce') test_pickleassem.py::TestPickleAssembler::test_build
+SUBFAILED(test_case='build_build') test_pickleassem.py::TestPickleAssembler::test_build
+FAILED test_pickleassem.py::TestPickleAssembler::test_push_global - Attribute...
+SUBFAILED(test_case=('bar\n\\u4e2d\\u6587', 0, b'Vbar\\u000a\\u4e2d\\u6587\n.')) test_pickleassem.py::TestPickleAssembler::test_util_push
+SUBFAILED(test_case=('bar\n\\u4e2d\\u6587', 3, b'\x80\x03X\n\x00\x00\x00bar\n\xe4\xb8\xad\xe6\x96\x87.')) test_pickleassem.py::TestPickleAssembler::test_util_push
+SUBFAILED(test_case=('bar\n\\u4e2d\\u6587', 4, b'\x80\x04\x8c\nbar\n\xe4\xb8\xad\xe6\x96\x87.')) test_pickleassem.py::TestPickleAssembler::test_util_push
+11 failed, 22 passed, 270 subtests passed in 0.22s
+===RUNNER===pytest
+===DONE===

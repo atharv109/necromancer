@@ -1,0 +1,19 @@
+.F................                                                       [100%]
+=================================== FAILURES ===================================
+_____________________ TestDockerPrettyPs.test_clean_output _____________________
+self = <tests.test_dockerprettyps.TestDockerPrettyPs object at 0x774535de79d0>
+    def test_clean_output(self):
+        """
+        Tests the dockerprettyps.clean_output() method to make sure it takes the standard out from a 'docker ps' command
+        and properly translated that into a usable set of docker container data.
+        """
+        dir_path = os.path.dirname(os.path.realpath(__file__))
+>       data = open(os.path.join(dir_path, "data", "raw_docker_ps.txt"), "r").read()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/docker-pretty-ps-1.0.2/tests/data/raw_docker_ps.txt'
+tests/test_dockerprettyps.py:30: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_dockerprettyps.py::TestDockerPrettyPs::test_clean_output - ...
+1 failed, 17 passed in 0.05s
+===RUNNER===pytest
+===DONE===

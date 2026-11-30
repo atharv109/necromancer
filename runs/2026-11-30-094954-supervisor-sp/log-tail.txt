@@ -1,0 +1,60 @@
+supervisor/process.py:21: in <module>
+    from supervisor.options import decode_wait_status
+supervisor/options.py:55: in <module>
+    from supervisor import xmlrpc
+supervisor/xmlrpc.py:20: in <module>
+    from supervisor.medusa.http_server import get_header
+supervisor/medusa/http_server.py:23: in <module>
+    import supervisor.medusa.producers as producers
+supervisor/medusa/producers.py:14: in <module>
+    from asynchat import find_prefix_at_end
+E   ModuleNotFoundError: No module named 'asynchat'
+_______________ ERROR collecting supervisor/tests/test_xmlrpc.py _______________
+ImportError while importing test module '/work/src/supervisor-sp-1.0.1/supervisor/tests/test_xmlrpc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+supervisor/tests/test_xmlrpc.py:3: in <module>
+    from supervisor.tests.base import DummySupervisor
+supervisor/tests/base.py:713: in <module>
+    class DummySupervisorRPCNamespace:
+supervisor/tests/base.py:720: in DummySupervisorRPCNamespace
+    from supervisor.process import ProcessStates
+supervisor/process.py:21: in <module>
+    from supervisor.options import decode_wait_status
+supervisor/options.py:55: in <module>
+    from supervisor import xmlrpc
+supervisor/xmlrpc.py:20: in <module>
+    from supervisor.medusa.http_server import get_header
+supervisor/medusa/http_server.py:23: in <module>
+    import supervisor.medusa.producers as producers
+supervisor/medusa/producers.py:14: in <module>
+    from asynchat import find_prefix_at_end
+E   ModuleNotFoundError: No module named 'asynchat'
+=============================== warnings summary ===============================
+supervisor/options.py:13
+  /work/src/supervisor-sp-1.0.1/supervisor/options.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR supervisor/tests/test_datatypes.py
+ERROR supervisor/tests/test_dispatchers.py
+ERROR supervisor/tests/test_end_to_end.py
+ERROR supervisor/tests/test_events.py
+ERROR supervisor/tests/test_http.py
+ERROR supervisor/tests/test_loggers.py
+ERROR supervisor/tests/test_options.py
+ERROR supervisor/tests/test_poller.py
+ERROR supervisor/tests/test_process.py
+ERROR supervisor/tests/test_rpcinterfaces.py
+ERROR supervisor/tests/test_socket_manager.py
+ERROR supervisor/tests/test_supervisorctl.py
+ERROR supervisor/tests/test_supervisord.py
+ERROR supervisor/tests/test_web.py
+ERROR supervisor/tests/test_xmlrpc.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 15 errors during collection !!!!!!!!!!!!!!!!!!!
+1 warning, 15 errors in 1.38s
+===RUNNER===pytest
+===DONE===

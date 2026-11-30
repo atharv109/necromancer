@@ -1,0 +1,60 @@
+F.F.........F.F.........                                                 [100%]
+=================================== FAILURES ===================================
+________________________ TestBettersis.test_production _________________________
+self = <tests.test_bettersis.TestBettersis testMethod=test_production>
+    def test_production(self):
+        """
+        Makes sure that we are in production mode.
+        """
+>       self.assertFalse(bettersis.boold, "boold should be False in production mode")
+                         ^^^^^^^^^^^^^^^
+E       AttributeError: module 'bettersis' has no attribute 'boold'
+tests/test_bettersis.py:31: AttributeError
+______________________ TestSiscompleter.test_get_commands ______________________
+self = <tests.test_siscompleter.TestSiscompleter testMethod=test_get_commands>
+    def test_get_commands(self):
+        """
+        Tests the get_commands() function.
+        """
+        commands = siscompleter.get_commands()
+>       stack = list(commands.items())
+                     ^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'items'
+tests/test_siscompleter.py:114: AttributeError
+________________________ TestBettersis.test_production _________________________
+self = <tests.test_bettersis.TestBettersis testMethod=test_production>
+    def test_production(self):
+        """
+        Makes sure that we are in production mode.
+        """
+>       self.assertFalse(bettersis.boold, "boold should be False in production mode")
+                         ^^^^^^^^^^^^^^^
+E       AttributeError: module 'bettersis' has no attribute 'boold'
+tests/test_bettersis.py:31: AttributeError
+______________________ TestSiscompleter.test_get_commands ______________________
+self = <tests.test_siscompleter.TestSiscompleter testMethod=test_get_commands>
+    def test_get_commands(self):
+        """
+        Tests the get_commands() function.
+        """
+        commands = siscompleter.get_commands()
+>       stack = list(commands.items())
+                     ^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'items'
+tests/test_siscompleter.py:114: AttributeError
+=============================== warnings summary ===============================
+tests/test_texteditor.py:22
+  /work/src/repo/tests/test_texteditor.py:22: PytestCollectionWarning: cannot collect test class 'TestText' because it has a __init__ constructor (from: tests/test_all.py)
+    class TestText:
+tests/test_texteditor.py:22
+  /work/src/repo/tests/test_texteditor.py:22: PytestCollectionWarning: cannot collect test class 'TestText' because it has a __init__ constructor (from: tests/test_texteditor.py)
+    class TestText:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_all.py::TestBettersis::test_production - AttributeError: mo...
+FAILED tests/test_all.py::TestSiscompleter::test_get_commands - AttributeErro...
+FAILED tests/test_bettersis.py::TestBettersis::test_production - AttributeErr...
+FAILED tests/test_siscompleter.py::TestSiscompleter::test_get_commands - Attr...
+4 failed, 20 passed, 2 warnings in 0.98s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/src/mapbind-1.0/tests/__init__.py", line 39, in bad_times
+    a, b, c, d = mapbind(data)
+                 ~~~~~~~^^^^^^
+  File "/work/src/mapbind-1.0/mapbind/__init__.py", line 275, in mapbind
+    dest_names = bindings(caller)
+  File "/work/src/mapbind-1.0/mapbind/__init__.py", line 238, in bindings
+    raise ValueError(msg)
+ValueError: unsupported non-binding operation, 'STORE_FAST_STORE_FAST'
+======================================================================
+ERROR: test_present (tests.TestMapBind.test_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/mapbind-1.0/tests/__init__.py", line 25, in test_present
+    a, b, c = mapbind(data)
+              ~~~~~~~^^^^^^
+  File "/work/src/mapbind-1.0/mapbind/__init__.py", line 275, in mapbind
+    dest_names = bindings(caller)
+  File "/work/src/mapbind-1.0/mapbind/__init__.py", line 238, in bindings
+    raise ValueError(msg)
+ValueError: unsupported non-binding operation, 'STORE_FAST_STORE_FAST'
+======================================================================
+ERROR: test_missing (tests.TestObjBind.test_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/mapbind-1.0/tests/__init__.py", line 86, in test_missing
+    self.assertRaises(AttributeError, bad_times)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 795, in assertRaises
+    return context.handle('assertRaises', args, kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 238, in handle
+    callable_obj(*args, **kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/src/mapbind-1.0/tests/__init__.py", line 84, in bad_times
+    a, b, c, d = objbind(data)
+                 ~~~~~~~^^^^^^
+  File "/work/src/mapbind-1.0/mapbind/__init__.py", line 301, in objbind
+    dest_names = bindings(caller)
+  File "/work/src/mapbind-1.0/mapbind/__init__.py", line 238, in bindings
+    raise ValueError(msg)
+ValueError: unsupported non-binding operation, 'STORE_FAST_STORE_FAST'
+======================================================================
+ERROR: test_present (tests.TestObjBind.test_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/mapbind-1.0/tests/__init__.py", line 70, in test_present
+    a, b, c = objbind(data)
+              ~~~~~~~^^^^^^
+  File "/work/src/mapbind-1.0/mapbind/__init__.py", line 301, in objbind
+    dest_names = bindings(caller)
+  File "/work/src/mapbind-1.0/mapbind/__init__.py", line 238, in bindings
+    raise ValueError(msg)
+ValueError: unsupported non-binding operation, 'STORE_FAST_STORE_FAST'
+----------------------------------------------------------------------
+Ran 10 tests in 0.005s
+FAILED (errors=6)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

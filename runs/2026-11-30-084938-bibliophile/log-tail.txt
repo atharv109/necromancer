@@ -1,0 +1,18 @@
+........................                                                 [100%]
+=============================== warnings summary ===============================
+bibliophile/tests/bibliocommons/test_parse.py::BookFromRSSTest::test_book_from_rss_item
+  /work/src/bibliophile-1.0.0/bibliophile/bibliocommons/parse.py:106: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+    call_num = desc_soup.find('b', text='Call #:')
+bibliophile/tests/bibliocommons/test_parse.py::BookFromRSSTest::test_book_from_rss_item
+  /work/src/bibliophile-1.0.0/bibliophile/bibliocommons/parse.py:109: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+    author_label = desc_soup.find('b', text='Author:')
+bibliophile/tests/bibliocommons/test_parse.py::BookFromRSSTest::test_book_from_rss_item
+  /work/src/bibliophile-1.0.0/bibliophile/bibliocommons/parse.py:112: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+    desc_label = desc_soup.find('b', text='Description:')
+bibliophile/tests/goodreads/test_shelf.py::ShelfTests::test_wanted_books
+  /work/src/bibliophile-1.0.0/bibliophile/goodreads/shelf.py:72: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for review_tag in body.find('reviews').findAll('review'):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+24 passed, 4 warnings in 0.30s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/awesome-codename-1.0.0
+configfile: pytest.ini
+collected 0 items / 2 errors
+==================================== ERRORS ====================================
+_______________ ERROR collecting tests/test_generate_codename.py _______________
+ImportError while importing test module '/work/src/awesome-codename-1.0.0/tests/test_generate_codename.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_generate_codename.py:1: in <module>
+    from awesome_codename import generate_codename
+/tmp/.local/lib/python3.13/site-packages/awesome_codename/__init__.py:4: in <module>
+    from .data import load
+/tmp/.local/lib/python3.13/site-packages/awesome_codename/data/__init__.py:1: in <module>
+    from pkg_resources import resource_string
+E   ModuleNotFoundError: No module named 'pkg_resources'
+________________ ERROR collecting tests/test_package_import.py _________________
+ImportError while importing test module '/work/src/awesome-codename-1.0.0/tests/test_package_import.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_package_import.py:1: in <module>
+    import awesome_codename
+/tmp/.local/lib/python3.13/site-packages/awesome_codename/__init__.py:4: in <module>
+    from .data import load
+/tmp/.local/lib/python3.13/site-packages/awesome_codename/data/__init__.py:1: in <module>
+    from pkg_resources import resource_string
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_generate_codename.py
+ERROR tests/test_package_import.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+========================= 1 warning, 2 errors in 0.10s =========================
+===RUNNER===pytest
+===DONE===

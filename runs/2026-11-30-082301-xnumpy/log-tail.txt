@@ -1,0 +1,60 @@
+        raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+    AttributeError: module 'numpy' has no attribute 'product'
+----------------------------------------------------------------------
+File "/work/src/xnumpy-0.1.3/xnumpy/core.py", line 422, in xnumpy.core.product
+Failed example:
+    product([
+        numpy.arange(2, dtype=numpy.uint64),
+        numpy.arange(3, dtype=numpy.uint64),
+        numpy.arange(4, dtype=numpy.uint64)
+    ])
+Exception raised:
+    Traceback (most recent call last):
+      File "/usr/local/lib/python3.13/doctest.py", line 1399, in __run
+        exec(compile(example.source, filename, "single",
+        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     compileflags, True), test.globs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<doctest xnumpy.core.product[2]>", line 1, in <module>
+        product([
+        ~~~~~~~^^
+            numpy.arange(2, dtype=numpy.uint64),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            numpy.arange(3, dtype=numpy.uint64),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            numpy.arange(4, dtype=numpy.uint64)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ])
+        ^^
+      File "/work/src/xnumpy-0.1.3/xnumpy/core.py", line 493, in product
+        result_shape = numpy.product(array_shapes), len(arrays)
+                       ^^^^^^^^^^^^^
+      File "/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py", line 769, in __getattr__
+        raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+    AttributeError: module 'numpy' has no attribute 'product'
+----------------------------------------------------------------------
+File "/work/src/xnumpy-0.1.3/xnumpy/core.py", line 452, in xnumpy.core.product
+Failed example:
+    product(numpy.diag((1, 2, 3)).astype(numpy.uint64))
+Exception raised:
+    Traceback (most recent call last):
+      File "/usr/local/lib/python3.13/doctest.py", line 1399, in __run
+        exec(compile(example.source, filename, "single",
+        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     compileflags, True), test.globs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<doctest xnumpy.core.product[3]>", line 1, in <module>
+        product(numpy.diag((1, 2, 3)).astype(numpy.uint64))
+        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/work/src/xnumpy-0.1.3/xnumpy/core.py", line 493, in product
+        result_shape = numpy.product(array_shapes), len(arrays)
+                       ^^^^^^^^^^^^^
+      File "/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py", line 769, in __getattr__
+        raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+    AttributeError: module 'numpy' has no attribute 'product'
+----------------------------------------------------------------------
+Ran 5 tests in 0.065s
+FAILED (failures=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

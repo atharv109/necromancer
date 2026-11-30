@@ -1,0 +1,18 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/blockstack-zones-py3-0.19.1/blockstack_zones/parse_zone_file.py:173: SyntaxWarning: invalid escape sequence '\;'
+  tok = tok.replace(";", "\;")
+/work/src/blockstack-zones-py3-0.19.1/blockstack_zones/record_processors.py:86: SyntaxWarning: invalid escape sequence '\;'
+  data_dup[i][field] = data_dup[i][field].replace(";", "\;")
+/work/src/blockstack-zones-py3-0.19.1/blockstack_zones/record_processors.py:187: SyntaxWarning: invalid escape sequence '\;'
+  datum["txt"] = " ".join(['"%s"' % entry.replace(";", "\;")
+/work/src/blockstack-zones-py3-0.19.1/blockstack_zones/record_processors.py:190: SyntaxWarning: invalid escape sequence '\;'
+  datum["txt"] = '"%s"' % datum["txt"].replace(";", "\;")
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

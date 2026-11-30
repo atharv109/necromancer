@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/pydbpedia-0.0.3
+configfile: setup.cfg
+collected 0 items
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1810
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1810: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.
+    self.args, self.args_source = self._decide_args(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== 1 warning in 0.01s ==============================
+===RUNNER===pytest
+E
+======================================================================
+ERROR: pydbpedia (unittest.loader._FailedTest.pydbpedia)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pydbpedia
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pydbpedia-0.0.3/pydbpedia/__init__.py", line 1, in <module>
+    from .pyDBpedia import PyDBpedia
+  File "/work/src/pydbpedia-0.0.3/pydbpedia/pyDBpedia.py", line 7, in <module>
+    import requests
+  File "/tmp/.local/lib/python3.13/site-packages/requests/__init__.py", line 43, in <module>
+    import urllib3
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py", line 7, in <module>
+    from .connectionpool import HTTPConnectionPool, HTTPSConnectionPool, connection_from_url
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py", line 11, in <module>
+    from .exceptions import (
+    ...<13 lines>...
+    )
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py", line 2, in <module>
+    from .packages.six.moves.http_client import IncompleteRead as httplib_IncompleteRead
+ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

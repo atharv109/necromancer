@@ -1,0 +1,60 @@
+                                          ~~~^^^^^^^^^^^^^
+  File "<frozen os>", line 717, in __getitem__
+KeyError: 'REDIS_URL'
+======================================================================
+ERROR: test_empty_transaction (e2e.redis_transaction_tests.RedisTransactionTests.test_empty_transaction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/work/src/aioredis-models-3.0.0/e2e/redis_transaction_tests.py", line 14, in asyncSetUp
+    await super().asyncSetUp()
+  File "/work/src/aioredis-models-3.0.0/e2e/redis_tests.py", line 9, in asyncSetUp
+    self._redis = await create_redis_pool(env['REDIS_URL'])
+                                          ~~~^^^^^^^^^^^^^
+  File "<frozen os>", line 717, in __getitem__
+KeyError: 'REDIS_URL'
+======================================================================
+ERROR: test_external_transaction (e2e.redis_transaction_tests.RedisTransactionTests.test_external_transaction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/work/src/aioredis-models-3.0.0/e2e/redis_transaction_tests.py", line 14, in asyncSetUp
+    await super().asyncSetUp()
+  File "/work/src/aioredis-models-3.0.0/e2e/redis_tests.py", line 9, in asyncSetUp
+    self._redis = await create_redis_pool(env['REDIS_URL'])
+                                          ~~~^^^^^^^^^^^^^
+  File "<frozen os>", line 717, in __getitem__
+KeyError: 'REDIS_URL'
+======================================================================
+ERROR: test_simple_transaction (e2e.redis_transaction_tests.RedisTransactionTests.test_simple_transaction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/work/src/aioredis-models-3.0.0/e2e/redis_transaction_tests.py", line 14, in asyncSetUp
+    await super().asyncSetUp()
+  File "/work/src/aioredis-models-3.0.0/e2e/redis_tests.py", line 9, in asyncSetUp
+    self._redis = await create_redis_pool(env['REDIS_URL'])
+                                          ~~~^^^^^^^^^^^^^
+  File "<frozen os>", line 717, in __getitem__
+KeyError: 'REDIS_URL'
+----------------------------------------------------------------------
+Ran 22 tests in 0.027s
+FAILED (errors=22)
+===PTN==*test*.py
+===RUNNER===unittest
+===DONE===

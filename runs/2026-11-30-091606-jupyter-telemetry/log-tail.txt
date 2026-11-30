@@ -1,0 +1,17 @@
+..............                                                           [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/pythonjsonlogger/jsonlogger.py:11
+  /tmp/.local/lib/python3.13/site-packages/pythonjsonlogger/jsonlogger.py:11: DeprecationWarning: pythonjsonlogger.jsonlogger has been moved to pythonjsonlogger.json
+    warnings.warn(
+tests/test_register_schema.py::test_timestamp_override
+  /work/src/jupyter_telemetry-0.1.0/tests/test_register_schema.py:84: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    timestamp_override = datetime.utcnow() - timedelta(days=1)
+tests/test_register_schema.py::test_record_event
+tests/test_register_schema.py::test_unique_logger_instances
+tests/test_register_schema.py::test_unique_logger_instances
+  /work/src/jupyter_telemetry-0.1.0/jupyter_telemetry/eventlog.py:147: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    timestamp = datetime.utcnow()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 5 warnings in 0.10s
+===RUNNER===pytest
+===DONE===

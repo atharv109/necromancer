@@ -1,0 +1,60 @@
+    returncode, stdout, stderr = run_exodus(args)
+                                 ^^^^^^^^^^^^^^^^
+tests/test_cli.py:33: in run_exodus
+    process = subprocess.Popen(
+/usr/local/lib/python3.13/subprocess.py:1040: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.13/subprocess.py:1992: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'exodus'
+________________________ test_writing_bundle_to_stdout _________________________
+tests/test_cli.py:122: in test_writing_bundle_to_stdout
+    returncode, stdout, stderr = run_exodus(args)
+                                 ^^^^^^^^^^^^^^^^
+tests/test_cli.py:33: in run_exodus
+    process = subprocess.Popen(
+/usr/local/lib/python3.13/subprocess.py:1040: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.13/subprocess.py:1992: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'exodus'
+_________________________ test_writing_tarball_to_disk _________________________
+tests/test_cli.py:132: in test_writing_tarball_to_disk
+    returncode, stdout, stderr = run_exodus(args)
+                                 ^^^^^^^^^^^^^^^^
+tests/test_cli.py:33: in run_exodus
+    process = subprocess.Popen(
+/usr/local/lib/python3.13/subprocess.py:1040: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.13/subprocess.py:1992: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'exodus'
+________________________ test_writing_tarball_to_stdout ________________________
+tests/test_cli.py:144: in test_writing_tarball_to_stdout
+    returncode, stdout, stderr = run_exodus(args, universal_newlines=False)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cli.py:33: in run_exodus
+    process = subprocess.Popen(
+/usr/local/lib/python3.13/subprocess.py:1040: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.13/subprocess.py:1992: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'exodus'
+=============================== warnings summary ===============================
+tests/test_bundling.py: 332 warnings
+tests/test_dependency_detection.py: 2 warnings
+tests/test_launchers.py: 7 warnings
+  /work/src/exodus-bundler-2.0.4/src/exodus_bundler/launchers.py:26: DeprecationWarning: Use shutil.which instead of find_executable
+    executable = find_executable_original(binary_name)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_bundling.py::test_create_unpackaged_bundle_detects_dependencies[True]
+FAILED tests/test_cli.py::test_adding_additional_files - FileNotFoundError: [...
+FAILED tests/test_cli.py::test_missing_binary - FileNotFoundError: [Errno 2] ...
+FAILED tests/test_cli.py::test_writing_bundle_to_disk - FileNotFoundError: [E...
+FAILED tests/test_cli.py::test_writing_bundle_to_stdout - FileNotFoundError: ...
+FAILED tests/test_cli.py::test_writing_tarball_to_disk - FileNotFoundError: [...
+FAILED tests/test_cli.py::test_writing_tarball_to_stdout - FileNotFoundError:...
+7 failed, 71 passed, 341 warnings in 1.04s
+===RUNNER===pytest
+===DONE===

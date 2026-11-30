@@ -1,0 +1,9 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+tests/test_scheduler.py::test_scheduler_running
+  /work/src/cronster-0.1.1/cronster/scheduler.py:18: SyntaxWarning: invalid escape sequence '\/'
+    / ___/ ___/ __ \/ __ \/ ___/ __/ _ \/ ___/
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning in 0.18s
+===RUNNER===pytest
+===DONE===

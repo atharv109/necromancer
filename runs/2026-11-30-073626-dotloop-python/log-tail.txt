@@ -1,0 +1,12 @@
+......................                                                   [100%]
+=============================== warnings summary ===============================
+tests/__init__.py:4
+  /work/src/dotloop-python-0.1.1/tests/__init__.py:4: PytestCollectionWarning: cannot collect test class 'Test' because it has a __init__ constructor (from: tests/test_authentication.py)
+    class Test(TypedDict):
+tests/__init__.py:4
+  /work/src/dotloop-python-0.1.1/tests/__init__.py:4: PytestCollectionWarning: cannot collect test class 'Test' because it has a __init__ constructor (from: tests/test_idioms.py)
+    class Test(TypedDict):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 2 warnings in 0.23s
+===RUNNER===pytest
+===DONE===

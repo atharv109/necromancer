@@ -1,0 +1,37 @@
+===INSTALLFAIL===
+      warn: it looks like you have an existing rustup settings file at:
+      warn: /tmp/.cache/puccinialin/rustup/settings.toml
+      warn: getpwuid_r: couldn't get user data
+      info: profile set to minimal
+      info: setting default host tuple to x86_64-unknown-linux-gnu
+      warn: Updating existing toolchain, profile choice will be ignored
+      info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+      info: default toolchain set to stable-x86_64-unknown-linux-gnu
+      warn: no default linker (`cc`) was found in your PATH
+      warn: many Rust crates require a system C toolchain to build
+      Checking if cargo is installed
+      cargo 1.100.1 (3acc79c0c 2026-11-05)
+      Rust not found, installing into a temporary directory
+      Running `maturin pep517 build-wheel -i /usr/local/bin/python3.13 --compatibility off`
+      🍹 Building a mixed python/rust project
+      🐍 Found CPython 3.13 at /usr/local/bin/python3.13
+      🔗 Found pyo3 bindings
+         Compiling target-lexicon v0.12.6
+      error: linker `cc` not found
+        |
+        = note: No such file or directory (os error 2)
+      error: could not compile `target-lexicon` (build script) due to 1 previous error
+      💥 maturin failed
+        Caused by: Failed to build a native library through cargo
+        Caused by: Cargo build finished with "exit status: 101": `env -u CARGO PYO3_BUILD_EXTENSION_MODULE="1" PYO3_ENVIRONMENT_SIGNATURE="cpython-3.13-64bit" PYO3_PYTHON="/usr/local/bin/python3.13" PYTHON_SYS_EXECUTABLE="/usr/local/bin/python3.13" "cargo" "rustc" "--profile" "release" "--message-format" "json-render-diagnostics" "--manifest-path" "/tmp/pip-install-k2xl9_h_/pendulum_8126d663b08c44138fbcef36a205db12/rust/Cargo.toml" "--lib" "--crate-type" "cdylib"`
+      Error: command ['maturin', 'pep517', 'build-wheel', '-i', '/usr/local/bin/python3.13', '--compatibility', 'off'] returned non-zero exit status 1
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for pendulum
+Successfully built tbm-utils
+Failed to build pendulum
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> pendulum

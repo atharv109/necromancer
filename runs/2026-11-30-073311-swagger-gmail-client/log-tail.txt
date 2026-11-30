@@ -1,0 +1,13 @@
+........................................................................ [ 71%]
+.............................                                            [100%]
+=============================== warnings summary ===============================
+gmail_client/api_client.py:252
+  /work/src/swagger-gmail-client-1.0.1/gmail_client/api_client.py:252: SyntaxWarning: invalid escape sequence '\['
+    sub_kls = re.match('list\[(.*)\]', klass).group(1)
+gmail_client/api_client.py:257
+  /work/src/swagger-gmail-client-1.0.1/gmail_client/api_client.py:257: SyntaxWarning: invalid escape sequence '\('
+    sub_kls = re.match('dict\(([^,]*), (.*)\)', klass).group(2)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+101 passed, 2 warnings in 0.20s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,16 @@
+F.........                                                               [100%]
+=================================== FAILURES ===================================
+__________________________ test_location_distance_to ___________________________
+    def test_location_distance_to():
+        l1 = Location(28.434816, 77.049327)
+        l2 = Location(28.443195, 77.057225)
+>       assert 1208.6872544594537 == geodesic_location_distance(l1, l2).meters
+E       assert 1208.6872544594537 == 1208.6872544594532
+E        +  where 1208.6872544594532 = Distance(1.2086872544594534).meters
+E        +    where Distance(1.2086872544594534) = geodesic_location_distance(Location(lat=28.434816, lng=77.049327), Location(lat=28.443195, lng=77.057225))
+tests/test_distance.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_distance.py::test_location_distance_to - assert 1208.687254...
+1 failed, 9 passed in 0.40s
+===RUNNER===pytest
+===DONE===

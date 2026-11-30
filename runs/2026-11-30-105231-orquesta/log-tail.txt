@@ -1,0 +1,60 @@
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_data_flow.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_error_handling.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_eval_retry.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_pause_and_resume.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_pending_and_resume.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_performance.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_rerun.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_task_status.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_with_items.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_with_items_cancel.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_with_items_failure.py
+ERROR orquesta/tests/unit/conducting/test_workflow_conductor_with_items_pause_and_resume.py
+ERROR orquesta/tests/unit/conducting/test_workflow_state.py
+ERROR orquesta/tests/unit/expressions/test_facade_jinja_ctx_by_dot_notation.py
+ERROR orquesta/tests/unit/expressions/test_facade_jinja_ctx_by_function_arg.py
+ERROR orquesta/tests/unit/expressions/test_facade_jinja_validate.py
+ERROR orquesta/tests/unit/expressions/test_facade_yaql_ctx_by_dot_notation.py
+ERROR orquesta/tests/unit/expressions/test_facade_yaql_ctx_by_function_arg.py
+ERROR orquesta/tests/unit/expressions/test_facade_yaql_validate.py
+ERROR orquesta/tests/unit/expressions/test_jinja_ctx_by_dot_notation.py
+ERROR orquesta/tests/unit/expressions/test_jinja_ctx_by_function_arg.py
+ERROR orquesta/tests/unit/expressions/test_jinja_eval_by_dot_notation.py
+ERROR orquesta/tests/unit/expressions/test_jinja_eval_by_function_arg.py
+ERROR orquesta/tests/unit/expressions/test_jinja_eval_custom_function.py
+ERROR orquesta/tests/unit/expressions/test_jinja_eval_raw_blocks.py
+ERROR orquesta/tests/unit/expressions/test_jinja_validate.py
+ERROR orquesta/tests/unit/expressions/test_yaql_ctx_by_dot_notation.py
+ERROR orquesta/tests/unit/expressions/test_yaql_ctx_by_function_arg.py
+ERROR orquesta/tests/unit/expressions/test_yaql_ctx_query.py
+ERROR orquesta/tests/unit/expressions/test_yaql_eval_by_dot_notation.py
+ERROR orquesta/tests/unit/expressions/test_yaql_eval_by_function_arg.py
+ERROR orquesta/tests/unit/expressions/test_yaql_eval_custom_function.py
+ERROR orquesta/tests/unit/expressions/test_yaql_validate.py
+ERROR orquesta/tests/unit/graphing/test_workflow_graph.py
+ERROR orquesta/tests/unit/specs/mistral/test_base_spec.py - AttributeError: m...
+ERROR orquesta/tests/unit/specs/mistral/test_task_spec.py - AttributeError: m...
+ERROR orquesta/tests/unit/specs/mistral/test_workflow_spec.py - AttributeErro...
+ERROR orquesta/tests/unit/specs/mistral/test_workflow_spec_validate.py
+ERROR orquesta/tests/unit/specs/mistral/test_workflow_spec_validate_vars.py
+ERROR orquesta/tests/unit/specs/native/test_base_spec.py - AttributeError: mo...
+ERROR orquesta/tests/unit/specs/native/test_task_spec.py - AttributeError: mo...
+ERROR orquesta/tests/unit/specs/native/test_workflow_spec.py - AttributeError...
+ERROR orquesta/tests/unit/specs/native/test_workflow_spec_validate.py
+ERROR orquesta/tests/unit/specs/native/test_workflow_spec_validate_vars.py
+ERROR orquesta/tests/unit/specs/test_base_spec.py - AttributeError: module 'c...
+ERROR orquesta/tests/unit/specs/test_base_spec_serialize.py - AttributeError:...
+ERROR orquesta/tests/unit/specs/test_base_spec_yaml.py - AttributeError: modu...
+ERROR orquesta/tests/unit/specs/test_spec_loader.py - AttributeError: module ...
+ERROR orquesta/tests/unit/states/native/test_workflow_branching.py
+ERROR orquesta/tests/unit/states/native/test_workflow_error_handling.py
+ERROR orquesta/tests/unit/states/native/test_workflow_sequential.py
+ERROR orquesta/tests/unit/states/native/test_workflow_with_items.py
+ERROR orquesta/tests/unit/states/native/test_workflow_with_items_cancel.py
+ERROR orquesta/tests/unit/states/native/test_workflow_with_items_pause_and_resume.py
+ERROR orquesta/tests/unit/states/test_workflow_state_machine.py
+ERROR orquesta/tests/unit/utils/test_specs.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 94 errors during collection !!!!!!!!!!!!!!!!!!!
+94 errors in 3.73s
+===RUNNER===pytest
+===DONE===

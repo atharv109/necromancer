@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+Processing ./src/lovage-0.0.7
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting boto3<2.0.0,>=1.17.38 (from lovage==0.0.7)
+  Downloading boto3-1.44.15-py3-none-any.whl.metadata (6.6 kB)
+Collecting globster==0.1.0 (from lovage==0.0.7)
+  Downloading globster-0.1.0.tar.gz (14 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting troposphere<3.0.0,>=2.7.0 (from lovage==0.0.7)
+  Downloading troposphere-2.7.1.tar.gz (205 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [5 lines of output]
+      /tmp/pip-build-env-_p_72z7g/overlay/lib/python3.13/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'test_suite'
+        warnings.warn(msg)
+      /tmp/pip-build-env-_p_72z7g/overlay/lib/python3.13/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+        warnings.warn(msg)
+      error in troposphere setup command: use_2to3 is invalid.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'troposphere' when getting requirements to build wheel

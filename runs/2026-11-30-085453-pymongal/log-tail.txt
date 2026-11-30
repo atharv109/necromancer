@@ -1,0 +1,27 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_mongo_database.py _________________
+ImportError while importing test module '/work/src/pymongal-0.0.2/tests/test_mongo_database.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mongo_database.py:4: in <module>
+    from pymongal.database_mongo import MongoDatabase
+pymongal/database_mongo.py:3: in <module>
+    from pymongo import MongoClient
+/tmp/.local/lib/python3.13/site-packages/pymongo/__init__.py:83: in <module>
+    from pymongo.collection import ReturnDocument
+/tmp/.local/lib/python3.13/site-packages/pymongo/collection.py:21: in <module>
+    from bson.code import Code
+/tmp/.local/lib/python3.13/site-packages/bson/__init__.py:34: in <module>
+    from bson.codec_options import (
+/tmp/.local/lib/python3.13/site-packages/bson/codec_options.py:19: in <module>
+    from collections import MutableMapping, namedtuple
+E   ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_mongo_database.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.10s
+===RUNNER===pytest
+===DONE===

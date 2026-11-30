@@ -1,0 +1,90 @@
+--- a/tests/client/test_client.py
++++ b/tests/client/test_client.py
+@@ -60,7 +60,7 @@
+ 
+     await x._event_dispatcher({'d': None, 't': 'ILLEGAL TYPE'})
+ 
+-    print(caplog.text)
++    print((caplog.text))
+ 
+     assert 'ILLEGAL TYPE' in caplog.text
+     assert 'Encountered unknown event' in caplog.text
+--- a/tests/helpers/command_handler/test_basics.py
++++ b/tests/helpers/command_handler/test_basics.py
+@@ -43,7 +43,7 @@
+     mock_id = Mock(Snowflake)
+ 
+     command_handler.register_global_callback(mock_str, mock_func, mock_id)
+-    print(command_handler.registered_commands)
++    print((command_handler.registered_commands))
+ 
+     assert mock_str in command_handler.global_lookup
+     assert mock_id in command_handler.registered_commands
+@@ -60,7 +60,7 @@
+     mock_id = Mock(Snowflake)
+ 
+     command_handler.register_guild_callback(mock_str, mock_func, mock_id, mock_id)
+-    print(command_handler.registered_commands)
++    print((command_handler.registered_commands))
+ 
+     assert (mock_str, mock_id) in command_handler.guild_lookup
+     assert mock_id in command_handler.registered_commands
+@@ -79,7 +79,7 @@
+     mock_id = Mock(Snowflake)
+ 
+     command_handler.register_interaction_custom_id(mock_id, mock_func, False)
+-    print(command_handler.registered_commands)
++    print((command_handler.registered_commands))
+ 
+     assert mock_id in command_handler.registered_custom_ids
+ 
+--- a/tests/objects/channel/test_importer.py
++++ b/tests/objects/channel/test_importer.py
+@@ -18,7 +18,7 @@
+         for sample in samples.all:
+ 
+             obj = ChannelImporter().from_dict(sample)
+-            print(type(obj))
++            print((type(obj)))
+             assert isinstance(obj, Channel)
+ 
+     def test_text_channel(self):
+--- a/tests/objects/interactions/test_interaction_structure.py
++++ b/tests/objects/interactions/test_interaction_structure.py
+@@ -103,7 +103,7 @@
+     obj = Interaction().from_dict(samples.all_types)
+     assert obj is not None
+     mock_api.get_channel.assert_not_called()
+-    print(mock_api.get_user.call_args)
++    print((mock_api.get_user.call_args))
+     mock_api.get_user.assert_not_called()
+     mock_api.get_guild_roles.assert_not_called()
+ 
+--- a/tests/objects/permissions/test_permissions.py
++++ b/tests/objects/permissions/test_permissions.py
+@@ -32,7 +32,7 @@
+     x = Permissions(bitfield)
+     y = Permissions(x)
+     print(f'{bitfield:b}')
+-    print(x, y)
++    print((x, y))
+     assert x == y
+     with pytest.raises(AssertionError):
+         assert x != y
+--- a/tests/objects/test_snowflake.py
++++ b/tests/objects/test_snowflake.py
+@@ -25,10 +25,10 @@
+         print(s)
+ 
+         print(f'Timestamp: {datetime.datetime.fromtimestamp(s.timestamp)}')
+-        print(s.timestamp)
+-        print(s.worker_id)
+-        print(s.process_id)
+-        print(s.increment)
++        print((s.timestamp))
++        print((s.worker_id))
++        print((s.process_id))
++        print((s.increment))
+ 
+         assert type(s) is Snowflake
+ 

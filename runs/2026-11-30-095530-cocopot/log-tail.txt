@@ -1,0 +1,28 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/Cocopot-0.2/cocopot/app.py:414: SyntaxWarning: invalid escape sequence '\s'
+  handled.  A special case are `~cocopot.exception.HTTPException`\s which are forwarded by
+E
+======================================================================
+ERROR: cocopot (unittest.loader._FailedTest.cocopot)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: cocopot
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/Cocopot-0.2/cocopot/__init__.py", line 5, in <module>
+    from .app import Cocopot
+  File "/work/src/Cocopot-0.2/cocopot/app.py", line 17, in <module>
+    from .request import Request
+  File "/work/src/Cocopot-0.2/cocopot/request.py", line 4, in <module>
+    import cgi
+ModuleNotFoundError: No module named 'cgi'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

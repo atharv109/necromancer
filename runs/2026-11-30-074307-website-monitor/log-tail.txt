@@ -1,0 +1,32 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_website_monitor.py ________________
+ImportError while importing test module '/work/src/website_monitor-0.1.2/tests/test_website_monitor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_website_monitor.py:9: in <module>
+    from website_monitor.website_monitor import Config, Monitor
+website_monitor/website_monitor.py:15: in <module>
+    import requests
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:43: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:8: in <module>
+    from .connectionpool import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import (
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_website_monitor.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.10s
+===RUNNER===pytest
+===DONE===

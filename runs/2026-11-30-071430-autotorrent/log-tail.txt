@@ -1,0 +1,14 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/autotorrent-1.7.1/autotorrent/clients/rtorrent.py:89: SyntaxWarning: invalid escape sequence '\s'
+  scgi_info = re.findall('^\s*scgi_(port|local)\s*=\s*(.+)\s*$', config_data, re.MULTILINE)
+/work/src/autotorrent-1.7.1/autotorrent/clients/deluge.py:83: SyntaxWarning: invalid escape sequence '\s'
+  daemon_port = re.findall('"daemon_port":\s*(\d+)', config_data)
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/changelogdir-3.1.0
+configfile: setup.cfg
+collected 8 items
+tests/test_changelogdir.py ........                                      [100%]
+============================== 8 passed in 0.05s ===============================
+===RUNNER===pytest
+===DONE===

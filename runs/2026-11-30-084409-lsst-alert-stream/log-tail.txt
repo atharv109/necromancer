@@ -1,0 +1,25 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ TestSerialization.test_serialize_alert_round_trip _______________
+self = <test_serialization.TestSerialization testMethod=test_serialize_alert_round_trip>
+    def test_serialize_alert_round_trip(self):
+        alert = mock_alert(1)
+>       serialized = serialization.serialize_alert(alert)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_serialization.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/lsst/alert/stream/serialization.py:78: in serialize_alert
+    fastavro.schemaless_writer(buf, schema, alert)
+fastavro/_write.pyx:814: in fastavro._write.schemaless_writer
+    ???
+fastavro/_write.pyx:465: in fastavro._write.write_data
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   ValueError: no value and no default for diaSourceId
+fastavro/_write.pyx:404: ValueError
+=========================== short test summary info ============================
+FAILED test/test_serialization.py::TestSerialization::test_serialize_alert_round_trip
+1 failed in 0.33s
+===RUNNER===pytest
+===DONE===

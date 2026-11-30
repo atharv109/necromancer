@@ -1,0 +1,60 @@
+_______________ ERROR at setup of test_log_immediate_exceptions ________________
+file /work/src/futureproof-0.3.1/tests/test_futureproof.py, line 55
+  def test_log_immediate_exceptions(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, process_executor, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, thread_executor, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/futureproof-0.3.1/tests/test_futureproof.py:55
+_______ ERROR at setup of test_context_manager_log_immediate_exceptions ________
+file /work/src/futureproof-0.3.1/tests/test_futureproof.py, line 77
+  def test_context_manager_log_immediate_exceptions(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, process_executor, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, thread_executor, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/futureproof-0.3.1/tests/test_futureproof.py:77
+____________ ERROR at setup of test_process_pool_executor_3_7_only _____________
+file /work/src/futureproof-0.3.1/tests/test_futureproof.py, line 210
+  def test_process_pool_executor_3_7_only(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, process_executor, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, thread_executor, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/futureproof-0.3.1/tests/test_futureproof.py:210
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_futureproof.py:89
+  /work/src/futureproof-0.3.1/tests/test_futureproof.py:89: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(60)
+tests/test_futureproof.py:134
+  /work/src/futureproof-0.3.1/tests/test_futureproof.py:134: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(60)
+tests/test_futureproof.py:145
+  /work/src/futureproof-0.3.1/tests/test_futureproof.py:145: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(60)
+tests/test_futureproof.py:163
+  /work/src/futureproof-0.3.1/tests/test_futureproof.py:163: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(10)
+tests/test_futureproof.py:175
+  /work/src/futureproof-0.3.1/tests/test_futureproof.py:175: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(10)
+tests/test_futureproof.py:187
+  /work/src/futureproof-0.3.1/tests/test_futureproof.py:187: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(3)
+tests/test_futureproof.py:234
+  /work/src/futureproof-0.3.1/tests/test_futureproof.py:234: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(5)
+tests/test_futureproof.py:256
+  /work/src/futureproof-0.3.1/tests/test_futureproof.py:256: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(5)
+tests/test_futureproof.py:280
+  /work/src/futureproof-0.3.1/tests/test_futureproof.py:280: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(5)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_futureproof.py::test_log_immediate_exceptions
+ERROR tests/test_futureproof.py::test_context_manager_log_immediate_exceptions
+ERROR tests/test_futureproof.py::test_process_pool_executor_3_7_only
+======= 12 passed, 3 skipped, 10 warnings, 3 errors in 92.55s (0:01:32) ========
+===RUNNER===pytest
+===DONE===

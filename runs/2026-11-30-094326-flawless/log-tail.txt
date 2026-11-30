@@ -1,0 +1,15 @@
+..........................                                               [100%]
+=============================== warnings summary ===============================
+flawless/server/service.py:72
+  /work/src/flawless-0.4.5/flawless/server/service.py:72: SyntaxWarning: invalid escape sequence '\s'
+    self_fragment = None if not self.code_fragment else re.sub("\s+", " ", self.code_fragment.strip())
+flawless/server/service.py:73
+  /work/src/flawless-0.4.5/flawless/server/service.py:73: SyntaxWarning: invalid escape sequence '\s'
+    other_fragment = None if not other.code_fragment else re.sub("\s+", " ", other.code_fragment.strip())
+flawless/server/service.py:99
+  /work/src/flawless-0.4.5/flawless/server/service.py:99: SyntaxWarning: invalid escape sequence '\s'
+    self.raise_exception_pattern = re.compile('^\s*raise[ \n]')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 3 warnings in 0.13s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,19 @@
+......................................F.                                 [100%]
+=================================== FAILURES ===================================
+________________________________ test_row_repr _________________________________
+    def test_row_repr():
+        tab = Table(x=[1, 2, 3, 4], y=[2, 3, 4, 5], z=[3, 4, 5, 16])
+        r = repr(tab.rows[1])
+>       assert "x=2" in r
+E       AssertionError: assert 'x=2' in 'Row(1, x=np.int64(2), y=np.int64(3), z=np.int64(4))'
+ntab/test/test_row.py:32: AssertionError
+=============================== warnings summary ===============================
+ntab/nplib.py:7
+  /work/src/ntab-0.3.2/ntab/nplib.py:7: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    NAT = np.datetime64("nat")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ntab/test/test_row.py::test_row_repr - AssertionError: assert 'x=2' in...
+1 failed, 39 passed, 1 warning in 0.37s
+===RUNNER===pytest
+===DONE===

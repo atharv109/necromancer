@@ -1,0 +1,27 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+sensu_plugin/tests/test_check.py:9
+  /work/src/sensu_plugin-0.8.0/sensu_plugin/tests/test_check.py:9: PytestCollectionWarning: cannot collect test class 'TestSensuPluginCheck' because it has a __init__ constructor (from: sensu_plugin/tests/test_check.py)
+    class TestSensuPluginCheck(object):
+sensu_plugin/tests/test_handler.py:36
+  /work/src/sensu_plugin-0.8.0/sensu_plugin/tests/test_handler.py:36: PytestCollectionWarning: cannot collect test class 'TestSensuHandler' because it has a __init__ constructor (from: sensu_plugin/tests/test_handler.py)
+    class TestSensuHandler(object):
+sensu_plugin/tests/test_metric.py:19
+  /work/src/sensu_plugin-0.8.0/sensu_plugin/tests/test_metric.py:19: PytestCollectionWarning: cannot collect test class 'TestSensuPluginMetricGraphite' because it has a __init__ constructor (from: sensu_plugin/tests/test_metric.py)
+    class TestSensuPluginMetricGraphite(object):
+sensu_plugin/tests/test_metric.py:38
+  /work/src/sensu_plugin-0.8.0/sensu_plugin/tests/test_metric.py:38: PytestCollectionWarning: cannot collect test class 'TestSensuPluginMetricInfluxdb' because it has a __init__ constructor (from: sensu_plugin/tests/test_metric.py)
+    class TestSensuPluginMetricInfluxdb(object):
+sensu_plugin/tests/test_metric.py:67
+  /work/src/sensu_plugin-0.8.0/sensu_plugin/tests/test_metric.py:67: PytestCollectionWarning: cannot collect test class 'TestSensuPluginMetricJSON' because it has a __init__ constructor (from: sensu_plugin/tests/test_metric.py)
+    class TestSensuPluginMetricJSON(object):
+sensu_plugin/tests/test_metric.py:84
+  /work/src/sensu_plugin-0.8.0/sensu_plugin/tests/test_metric.py:84: PytestCollectionWarning: cannot collect test class 'TestSensuPluginMetricStatsd' because it has a __init__ constructor (from: sensu_plugin/tests/test_metric.py)
+    class TestSensuPluginMetricStatsd(object):
+sensu_plugin/tests/test_plugin.py:20
+  /work/src/sensu_plugin-0.8.0/sensu_plugin/tests/test_plugin.py:20: PytestCollectionWarning: cannot collect test class 'TestSensuPlugin' because it has a __init__ constructor (from: sensu_plugin/tests/test_plugin.py)
+    class TestSensuPlugin(object):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 7 warnings in 0.18s
+===RUNNER===pytest
+===DONE===

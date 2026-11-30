@@ -1,0 +1,28 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: generic_design_patterns (unittest.loader._FailedTest.generic_design_patterns)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: generic_design_patterns
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/generic_design_patterns-1.1.10/generic_design_patterns/__init__.py", line 5, in <module>
+    from . import plugin
+  File "/work/src/generic_design_patterns-1.1.10/generic_design_patterns/plugin.py", line 2, in <module>
+    import yapsy.PluginFileLocator
+  File "/tmp/.local/lib/python3.13/site-packages/yapsy/PluginFileLocator.py", line 61, in <module>
+    from yapsy.PluginInfo import PluginInfo
+  File "/tmp/.local/lib/python3.13/site-packages/yapsy/PluginInfo.py", line 15, in <module>
+    from distutils.version import StrictVersion
+ModuleNotFoundError: No module named 'distutils'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

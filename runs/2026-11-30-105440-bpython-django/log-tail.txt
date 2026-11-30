@@ -1,0 +1,60 @@
+bpython/test/test_brackets_completion.py:4: in <module>
+    from bpython.curtsiesfrontend import repl as curtsiesrepl
+bpython/curtsiesfrontend/repl.py:19: in <module>
+    import blessings
+E   ModuleNotFoundError: No module named 'blessings'
+________________ ERROR collecting bpython/test/test_curtsies.py ________________
+ImportError while importing test module '/work/src/bpython-django-0.22.11/bpython/test/test_curtsies.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+bpython/test/test_curtsies.py:4: in <module>
+    from bpython.curtsies import combined_events
+bpython/curtsies.py:21: in <module>
+    from .curtsiesfrontend.repl import BaseRepl
+bpython/curtsiesfrontend/repl.py:19: in <module>
+    import blessings
+E   ModuleNotFoundError: No module named 'blessings'
+___________ ERROR collecting bpython/test/test_curtsies_painting.py ____________
+ImportError while importing test module '/work/src/bpython-django-0.22.11/bpython/test/test_curtsies_painting.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+bpython/test/test_curtsies_painting.py:18: in <module>
+    from bpython.curtsiesfrontend.repl import BaseRepl
+bpython/curtsiesfrontend/repl.py:19: in <module>
+    import blessings
+E   ModuleNotFoundError: No module named 'blessings'
+_____________ ERROR collecting bpython/test/test_curtsies_repl.py ______________
+ImportError while importing test module '/work/src/bpython-django-0.22.11/bpython/test/test_curtsies_repl.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+bpython/test/test_curtsies_repl.py:12: in <module>
+    from bpython.curtsiesfrontend import repl as curtsiesrepl
+bpython/curtsiesfrontend/repl.py:19: in <module>
+    import blessings
+E   ModuleNotFoundError: No module named 'blessings'
+=============================== warnings summary ===============================
+bpython/simpleeval.py:39
+  /work/src/bpython-django-0.22.11/bpython/simpleeval.py:39: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _string_type_nodes = (ast.Str, ast.Bytes)
+bpython/simpleeval.py:39
+  /work/src/bpython-django-0.22.11/bpython/simpleeval.py:39: DeprecationWarning: ast.Bytes is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _string_type_nodes = (ast.Str, ast.Bytes)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR bpython/test/test_brackets_completion.py
+ERROR bpython/test/test_curtsies.py
+ERROR bpython/test/test_curtsies_painting.py
+ERROR bpython/test/test_curtsies_repl.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 4 errors in 0.56s
+===RUNNER===pytest
+===DONE===

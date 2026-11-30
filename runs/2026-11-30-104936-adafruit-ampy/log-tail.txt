@@ -1,0 +1,60 @@
+            # rethrow it as something more descriptive.
+            try:
+                if ex.args[2].decode("utf-8").find("OSError: [Errno 2] ENOENT") != -1:
+                    raise RuntimeError("No such file: {0}".format(filename))
+                else:
+                    raise ex
+            except UnicodeDecodeError:
+                raise ex
+        self._pyboard.exit_raw_repl()
+>       return binascii.unhexlify(out)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       binascii.Error: Odd-length string
+ampy/files.py:86: Error
+________________________ TestFiles.test_run_with_output ________________________
+self = <test_files.TestFiles testMethod=test_run_with_output>
+    def test_run_with_output(self):
+        pyboard = mock.Mock()
+        pyboard.execfile = mock.Mock(return_value=b"Hello world")
+        board_files = files.Files(pyboard)
+        with tempfile.NamedTemporaryFile() as program:
+            program.write(b'print("Hello world")')
+            program.flush()
+            output = board_files.run(program.name)
+>       self.assertEqual(output, b"Hello world")
+E       AssertionError: None != b'Hello world'
+tests/test_files.py:157: AssertionError
+______________________ TestFiles.test_run_without_output _______________________
+self = <test_files.TestFiles testMethod=test_run_without_output>
+    def test_run_without_output(self):
+        pyboard = mock.Mock()
+        pyboard.exec_raw_no_follow = mock.Mock()
+        board_files = files.Files(pyboard)
+        with tempfile.NamedTemporaryFile() as program:
+            program.write(b'print("Hello world")')
+            program.flush()
+            output = board_files.run(program.name, wait_output=False)
+        self.assertEqual(output, None)
+>       pyboard.exec_raw_no_follow.assert_called_once_with(b'print("Hello world")')
+tests/test_files.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <Mock name='mock.exec_raw_no_follow' id='124513773321056'>
+args = (b'print("Hello world")',), kwargs = {}
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'exec_raw_no_follow' to be called once. Called 0 times.
+/usr/local/lib/python3.13/unittest/mock.py:990: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_files.py::TestFiles::test_get_with_data - binascii.Error: O...
+FAILED tests/test_files.py::TestFiles::test_run_with_output - AssertionError:...
+FAILED tests/test_files.py::TestFiles::test_run_without_output - AssertionErr...
+3 failed, 12 passed in 0.15s
+===RUNNER===pytest
+===DONE===

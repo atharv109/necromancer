@@ -1,0 +1,42 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: spikewidgets (unittest.loader._FailedTest.spikewidgets)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: spikewidgets
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/spikewidgets-0.5.4/spikewidgets/__init__.py", line 4, in <module>
+    from .widgets.sortingperformancewidget import *
+  File "/work/src/spikewidgets-0.5.4/spikewidgets/widgets/sortingperformancewidget/__init__.py", line 1, in <module>
+    from .sortingperformancewidget import plot_sorting_performance
+  File "/work/src/spikewidgets-0.5.4/spikewidgets/widgets/sortingperformancewidget/sortingperformancewidget.py", line 2, in <module>
+    import spikecomparison as sc
+  File "/tmp/.local/lib/python3.13/site-packages/spikecomparison/__init__.py", line 12, in <module>
+    from .groundtruthstudy import GroundTruthStudy
+  File "/tmp/.local/lib/python3.13/site-packages/spikecomparison/groundtruthstudy.py", line 12, in <module>
+    from .studytools import (setup_comparison_study, run_study_sorters, get_rec_names,
+                             get_one_recording, copy_sortings_to_npz, iter_computed_names,
+                             iter_computed_sorting, collect_run_times)
+  File "/tmp/.local/lib/python3.13/site-packages/spikecomparison/studytools.py", line 25, in <module>
+    from spikesorters.sorterlist import sorter_dict
+  File "/tmp/.local/lib/python3.13/site-packages/spikesorters/__init__.py", line 1, in <module>
+    from .sorterlist import *
+  File "/tmp/.local/lib/python3.13/site-packages/spikesorters/sorterlist.py", line 3, in <module>
+    from .tridesclous import TridesclousSorter
+  File "/tmp/.local/lib/python3.13/site-packages/spikesorters/tridesclous/__init__.py", line 1, in <module>
+    from .tridesclous import TridesclousSorter
+  File "/tmp/.local/lib/python3.13/site-packages/spikesorters/tridesclous/tridesclous.py", line 9, in <module>
+    import distutils.version
+ModuleNotFoundError: No module named 'distutils'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

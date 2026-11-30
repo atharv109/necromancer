@@ -1,0 +1,60 @@
+test_astutil.py::TestBrokenParseRecovery::testMissingClosingBraceRecover
+  /work/src/repo/gcl/ast.py:1014: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    term = (term - p.ZeroOrMore(p.oneOf(operator_syms) - term)).setParseAction(mkBinOps)
+gcl/ast.py:1022
+gcl/ast.py:1022
+test_astutil.py::TestBrokenParseRecovery::testMissingClosingBraceRecover
+test_astutil.py::TestBrokenParseRecovery::testMissingClosingBraceRecover
+  /work/src/repo/gcl/ast.py:1022: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    term = (term - p.ZeroOrMore(p.oneOf(operator_syms) - term)).setParseAction(mkBinOps)
+gcl/ast.py:1022
+gcl/ast.py:1022
+test_astutil.py::TestBrokenParseRecovery::testMissingClosingBraceRecover
+test_astutil.py::TestBrokenParseRecovery::testMissingClosingBraceRecover
+  /work/src/repo/gcl/ast.py:1022: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    term = (term - p.ZeroOrMore(p.oneOf(operator_syms) - term)).setParseAction(mkBinOps)
+gcl/query.py:26
+  /work/src/repo/gcl/query.py:26: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    variable = gcl_grammar.variable.copy().setParseAction(lambda x: str(x[0]))
+gcl/query.py:27
+  /work/src/repo/gcl/query.py:27: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    alts = ast.bracketedList('{', '}', ',', variable).setParseAction(mkAlternates)
+gcl/query.py:29
+  /work/src/repo/gcl/query.py:29: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    list_index = ast.sym('[') + gcl_grammar.integer.copy().setParseAction(lambda ts: int(ts[1])) + ast.sym(']')
+test_astutil.py: 12 warnings
+test_functions.py: 13 warnings
+test_gcl.py: 123 warnings
+test_query.py: 18 warnings
+test_schema.py: 30 warnings
+test_util.py: 5 warnings
+  /work/src/repo/gcl/ast.py:1061: PyparsingDeprecationWarning: 'parseWithTabs' deprecated - use 'parse_with_tabs'
+    return root.parseWithTabs().parseString(s, parseAll=True)[0]
+test_astutil.py: 12 warnings
+test_functions.py: 13 warnings
+test_gcl.py: 123 warnings
+test_query.py: 18 warnings
+test_schema.py: 30 warnings
+test_util.py: 5 warnings
+  /work/src/repo/gcl/ast.py:1061: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return root.parseWithTabs().parseString(s, parseAll=True)[0]
+test_astutil.py: 12 warnings
+test_functions.py: 13 warnings
+test_gcl.py: 123 warnings
+test_query.py: 32 warnings
+test_schema.py: 30 warnings
+test_util.py: 5 warnings
+  /tmp/.local/lib/python3.13/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+    return fn(self, *args, **kwargs)
+test_astutil.py::TestEnumerateScope::testIncludeDefaultBuiltins
+  /usr/local/lib/python3.13/unittest/case.py:707: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method TestEnumerateScope.testIncludeDefaultBuiltins of <test_astutil.TestEnumerateScope testMethod=testIncludeDefaultBuiltins>>)
+    return self.run(*args, **kwds)
+test_query.py: 14 warnings
+  /work/src/repo/gcl/query.py:38: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return selector.parseString(s, parseAll=True)[0]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_schema.py::TestSchemaObjects::testScalarIntFails - TypeError: ass...
+1 failed, 209 passed, 774 warnings in 1.35s
+===RUNNER===pytest
+===DONE===

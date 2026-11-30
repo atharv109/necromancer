@@ -1,0 +1,12 @@
+ImportError while loading conftest '/work/src/ngsindex-0.1.7/tests/conftest.py'.
+tests/__init__.py:5: in <module>
+    from ngsindex import *
+ngsindex/__init__.py:12: in <module>
+    from ngsindex.utils import BinReader
+ngsindex/utils.py:7: in <module>
+    from xphyle import xopen
+/tmp/.local/lib/python3.13/site-packages/xphyle/__init__.py:34: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

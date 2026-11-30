@@ -1,0 +1,32 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting pybgen/tests/test_parallel.py ________________
+ImportError while importing test module '/work/src/pybgen-0.7.1/pybgen/tests/test_parallel.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pybgen/tests/__init__.py:28: in <module>
+    from .test_pybgen import reader_tests
+pybgen/tests/test_pybgen.py:31: in <module>
+    from pkg_resources import resource_filename
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_________________ ERROR collecting pybgen/tests/test_pybgen.py _________________
+ImportError while importing test module '/work/src/pybgen-0.7.1/pybgen/tests/test_pybgen.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pybgen/tests/__init__.py:28: in <module>
+    from .test_pybgen import reader_tests
+pybgen/tests/test_pybgen.py:31: in <module>
+    from pkg_resources import resource_filename
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR pybgen/tests/test_parallel.py
+ERROR pybgen/tests/test_pybgen.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.43s
+===RUNNER===pytest
+===DONE===

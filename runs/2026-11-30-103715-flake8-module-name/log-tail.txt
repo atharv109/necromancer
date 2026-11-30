@@ -1,0 +1,18 @@
+........F.                                                               [100%]
+=================================== FAILURES ===================================
+_______________________________ test_end_to_end ________________________________
+    def test_end_to_end():
+        cmd = "flake8 --ignore=N999, flake8_module_name.py"
+        proc = subprocess.Popen(cmd, shell=True)
+        proc.wait()
+>       assert proc.returncode == 0
+E       AssertionError: assert 127 == 0
+E        +  where 127 = <Popen: returncode: 127 args: 'flake8 --ignore=N999, flake8_module_name.py'>.returncode
+test_flake8_module_name.py:38: AssertionError
+----------------------------- Captured stderr call -----------------------------
+/bin/sh: 1: flake8: not found
+=========================== short test summary info ============================
+FAILED test_flake8_module_name.py::test_end_to_end - AssertionError: assert 1...
+1 failed, 9 passed in 0.21s
+===RUNNER===pytest
+===DONE===

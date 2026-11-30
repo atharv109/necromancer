@@ -1,0 +1,60 @@
+E   ModuleNotFoundError: No module named 'redis'
+=============================== warnings summary ===============================
+tests/test_tuco.py: 30 warnings
+  /tmp/.local/lib/python3.13/site-packages/tuco/base.py:78: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return mockable_utcnow()
+tests/test_tuco.py::test_timeout
+tests/test_tuco.py::test_timeout
+  /tmp/.local/lib/python3.13/site-packages/tuco/base.py:221: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    if datetime.utcnow().replace(tzinfo=pytz.UTC) < (self.current_state_date + timeout.timedelta):
+tests/test_tuco.py::test_locking_without_id
+  /usr/local/lib/python3.13/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-2 (lock_it_all)
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/tuco-0.3.0/tests/test_tuco.py", line 386, in lock_it_all
+      fsm.trigger("Hold")
+      ~~~~~~~~~~~^^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/tuco/base.py", line 207, in trigger
+      self._trigger_error(event)
+      ~~~~~~~~~~~~~~~~~~~^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/tuco/base.py", line 184, in _trigger_error
+      error = self._states[self.current_state].error
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  AttributeError: 'FinalState' object has no attribute 'error'
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+tests/test_tuco.py::test_redis_locking
+  /usr/local/lib/python3.13/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-3 (lock_it_all)
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/tuco-0.3.0/tests/test_tuco.py", line 424, in lock_it_all
+      with TestFSM(StateHolder()):
+           ~~~~~~~^^^^^^^^^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/tuco/base.py", line 52, in __init__
+      self.lock = self.lock_class(self, self.id_field)
+                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/tuco-0.3.0/tests/test_tuco.py", line 410, in __init__
+      import redis
+  ModuleNotFoundError: No module named 'redis'
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_graph_creation.py::test_svg - RuntimeError: Graphviz could ...
+FAILED tests/test_graph_creation.py::test_empty_fsm - RuntimeError: Graphviz ...
+FAILED tests/test_tuco.py::test_redis_locking - ModuleNotFoundError: No modul...
+3 failed, 14 passed, 34 warnings in 1.68s
+===RUNNER===pytest
+===DONE===

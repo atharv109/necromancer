@@ -1,0 +1,18 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/dcard-spider-0.3.0/dcard/manager.py:62: SyntaxWarning: invalid escape sequence '\?'
+  for char in re.sub('[\?\\\\/><:"|\*\.]', '', meta['title']).strip()
+/work/src/dcard-spider-0.3.0/dcard/manager.py:96: SyntaxWarning: invalid escape sequence '\S'
+  reg_images = re.compile('http[s]?://\S+\.(?:jpg|png|gif)')
+/work/src/dcard-spider-0.3.0/dcard/manager.py:97: SyntaxWarning: invalid escape sequence '\w'
+  reg_imgur = re.compile('http[s]?://imgur.com/(\w+)')
+/work/src/dcard-spider-0.3.0/dcard/manager.py:98: SyntaxWarning: invalid escape sequence '\w'
+  reg_imgur_file = re.compile('http[s]?://i.imgur.com/\w+\.(?:jpg|png|gif)')
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

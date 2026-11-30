@@ -1,0 +1,28 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: nwss (unittest.loader._FailedTest.nwss)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: nwss
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/nwss-1.0.1/nwss/__init__.py", line 1, in <module>
+    from nwss.schemas import WaterSampleSchema
+  File "/work/src/nwss-1.0.1/nwss/schemas.py", line 10, in <module>
+    class CollectionSite():
+    ...<50 lines>...
+        )
+  File "/work/src/nwss-1.0.1/nwss/schemas.py", line 16, in CollectionSite
+    county_names = nwss_fields.ListString(missing=None)
+TypeError: Field.__init__() got an unexpected keyword argument 'missing'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

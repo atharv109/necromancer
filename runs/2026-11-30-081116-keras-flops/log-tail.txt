@@ -1,0 +1,40 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796026306.053130      37 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+I0000 00:00:1796026306.158153      37 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796026307.623880      37 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+E
+======================================================================
+ERROR: keras_flops (unittest.loader._FailedTest.keras_flops)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: keras_flops
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/keras-flops-0.1.2/keras_flops/__init__.py", line 1, in <module>
+    from .flops_calculation import get_flops
+  File "/work/src/keras-flops-0.1.2/keras_flops/flops_calculation.py", line 9, in <module>
+    import keras_flops.flops_registory
+  File "/work/src/keras-flops-0.1.2/keras_flops/flops_registory.py", line 38, in <module>
+    @ops.RegisterStatistics("AddV2", "flops")
+     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/tensorflow/python/framework/ops.py", line 1921, in __call__
+    _stats_registry.register(f, self._op_type + "," + self._statistic_type)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/tensorflow/python/framework/registry.py", line 57, in register
+    raise KeyError(
+    ...<2 lines>...
+        (self._name, name, frame.name, frame.filename, frame.lineno))
+KeyError: "Registering two statistical functions with name 'AddV2,flops'! (Previous registration was in register /tmp/.local/lib/python3.13/site-packages/tensorflow/python/framework/registry.py:65)"
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

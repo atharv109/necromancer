@@ -1,0 +1,41 @@
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/lsshipper/test_connection.py ______________
+tests/lsshipper/test_connection.py:4: in <module>
+    from lsshipper.connection import logstash_connection
+lsshipper/connection.py:5: in <module>
+    import async_timeout
+/tmp/.local/lib/python3.13/site-packages/async_timeout/__init__.py:7: in <module>
+    class timeout:
+/tmp/.local/lib/python3.13/site-packages/async_timeout/__init__.py:39: in timeout
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+_____________ ERROR collecting tests/lsshipper/test_reader_aio.py ______________
+tests/lsshipper/test_reader_aio.py:2: in <module>
+    from lsshipper.reader_aio import get_line
+lsshipper/reader_aio.py:2: in <module>
+    import aiofiles
+/tmp/.local/lib/python3.13/site-packages/aiofiles/__init__.py:2: in <module>
+    from .threadpool import open
+/tmp/.local/lib/python3.13/site-packages/aiofiles/threadpool/__init__.py:8: in <module>
+    from .binary import AsyncBufferedIOBase, AsyncBufferedReader, AsyncFileIO
+/tmp/.local/lib/python3.13/site-packages/aiofiles/threadpool/binary.py:1: in <module>
+    from ..base import AsyncBase
+/tmp/.local/lib/python3.13/site-packages/aiofiles/base.py:7: in <module>
+    class AsyncBase:
+/tmp/.local/lib/python3.13/site-packages/aiofiles/base.py:14: in AsyncBase
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+=============================== warnings summary ===============================
+lsshipper/reader_aio.py:22
+  /work/src/lsshipper-0.1.8/lsshipper/reader_aio.py:22: SyntaxWarning: "is" with 'bytes' literal. Did you mean "=="?
+    if s is b'':
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/lsshipper/test_connection.py - AttributeError: module 'asyncio' h...
+ERROR tests/lsshipper/test_reader_aio.py - AttributeError: module 'asyncio' h...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 2 errors in 0.16s
+===RUNNER===pytest
+===DONE===

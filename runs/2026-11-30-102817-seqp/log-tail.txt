@@ -1,0 +1,30 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: seqp.integration.fairseq (unittest.loader._FailedTest.seqp.integration.fairseq)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: seqp.integration.fairseq
+Traceback (most recent call last):
+  File "/work/src/seqp-0.1/seqp/integration/fairseq/dictionary.py", line 8, in <module>
+    from fairseq.data import Dictionary
+ModuleNotFoundError: No module named 'fairseq'
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/seqp-0.1/seqp/integration/fairseq/__init__.py", line 7, in <module>
+    from seqp.integration.fairseq.dictionary import vocab_to_dictionary
+  File "/work/src/seqp-0.1/seqp/integration/fairseq/dictionary.py", line 10, in <module>
+    assert False, "Fairseq is needed for seqp integration with fairseq!"
+           ^^^^^
+AssertionError: Fairseq is needed for seqp integration with fairseq!
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

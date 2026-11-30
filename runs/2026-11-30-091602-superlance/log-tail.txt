@@ -1,0 +1,9 @@
+......................................................................   [100%]
+=============================== warnings summary ===============================
+superlance/tests/test_process_state_monitor.py:9
+  /work/src/superlance-2.0.0/superlance/tests/test_process_state_monitor.py:9: PytestCollectionWarning: cannot collect test class 'TestProcessStateMonitor' because it has a __init__ constructor (from: superlance/tests/test_process_state_monitor.py)
+    class TestProcessStateMonitor(ProcessStateMonitor):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+70 passed, 1 warning in 0.32s
+===RUNNER===pytest
+===DONE===

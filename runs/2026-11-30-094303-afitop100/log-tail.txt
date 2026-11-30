@@ -1,0 +1,29 @@
+F......                                                                  [100%]
+=================================== FAILURES ===================================
+___________________ TestAFITop100.test_get_afi_list_by_year ____________________
+self = <afitop100.tests.test_afitop100.TestAFITop100 testMethod=test_get_afi_list_by_year>
+    def test_get_afi_list_by_year(self):
+        afi_1998 = self.afitop100.get_afi_list_by_year(1998)
+        afi_2007 = self.afitop100.get_afi_list_by_year(2007)
+>       self.assertEqual(len(afi_1998), 100)
+E       AssertionError: 0 != 100
+afitop100/tests/test_afitop100.py:19: AssertionError
+=============================== warnings summary ===============================
+afitop100/tests/test_afitop100.py::TestAFITop100::test_get_afi_list_by_year
+afitop100/tests/test_afitop100.py::TestAFITop100::test_get_afi_list_by_year_csv
+afitop100/tests/test_afitop100.py::TestAFITop100::test_get_afi_list_by_year_json
+afitop100/tests/test_afitop100.py::TestAFITop100::test_get_film_by_title
+afitop100/tests/test_afitop100.py::TestAFITop100::test_get_rank_movement
+afitop100/tests/test_afitop100.py::TestAFITop100::test_get_top_100_of_all_time
+afitop100/tests/test_afitop100.py::TestAFITop100::test_get_top_100_of_all_time_json
+  /work/src/afitop100-1.0.1/afitop100/afi.py:35: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for row in table.findAll("tr"):
+afitop100/tests/test_afitop100.py: 868 warnings
+  /work/src/afitop100-1.0.1/afitop100/afi.py:36: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    cells = row.findAll("td")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED afitop100/tests/test_afitop100.py::TestAFITop100::test_get_afi_list_by_year
+1 failed, 6 passed, 875 warnings in 3.75s
+===RUNNER===pytest
+===DONE===

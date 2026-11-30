@@ -1,0 +1,60 @@
+    def test_pointcloud_simplex(self):
+        df = generate_noisy_pointcloud(n=10, d=2)
+        bd = PointcloudDepth(df, containment='simplex')
+        self.assertIsInstance(bd, pd.Series)
+        self.assertIsInstance(bd.ordered(), pd.Series)
+        self.assertIsInstance(bd.median(), pd.Series)
+        self.assertIsInstance(bd.deepest(n=2), pd.Series)
+        self.assertIsInstance(bd.outlying(n=2), pd.Series)
+>       self.assertIsInstance(PointcloudDepth(df, K=2, containment='simplex'), pd.Series)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_statdepth.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+statdepth/depth/depth.py:352: in PointcloudDepth
+    depth = _samplepointwisedepth(data=data, to_compute=to_compute, K=K, containment=containment)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+statdepth/depth/calculations/_pointcloud.py:118: in _samplepointwisedepth
+    sdata = sdata.append(data.loc[time, :])
+            ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self =           0         1
+2  0.773669  0.163296
+5  1.275140 -0.132947
+9  0.322991  1.402938
+1 -0.409336 -0.428334
+4  1.749475 -0.805634
+name = 'append'
+    @final
+    def __getattr__(self, name: str):
+        """
+        After regular attribute access, try looking up the name
+        This allows simpler access to columns for interactive use.
+        """
+        # Note: obj.x will always call obj.__getattribute__('x') prior to
+        # calling obj.__getattr__('x').
+        if (
+            name not in self._internal_names_set
+            and name not in self._metadata
+            and name not in self._accessors
+            and self._info_axis._can_hold_identifiers_and_holds_name(name)
+        ):
+            return self[name]
+>       return object.__getattribute__(self, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'DataFrame' object has no attribute 'append'
+/tmp/.local/lib/python3.13/site-packages/pandas/core/generic.py:6434: AttributeError
+=============================== warnings summary ===============================
+statdepth/depth/calculations/_containment.py:47
+  /work/src/statdepth-1.0.0/statdepth/depth/calculations/_containment.py:47: SyntaxWarning: invalid escape sequence '\l'
+    Produces \lambda_r with the given input data, using the standard ordering on R as the definition for containment.
+statdepth/depth/calculations/_containment.py:15
+  /work/src/statdepth-1.0.0/statdepth/depth/calculations/_containment.py:15: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+    np.testing.suppress_warnings()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_statdepth.py::TestStatdepth::test_pointcloud_l1 - Attribute...
+FAILED tests/test_statdepth.py::TestStatdepth::test_pointcloud_oja - statdept...
+FAILED tests/test_statdepth.py::TestStatdepth::test_pointcloud_simplex - Attr...
+3 failed, 2 passed, 2 warnings in 3.34s
+===RUNNER===pytest
+===DONE===

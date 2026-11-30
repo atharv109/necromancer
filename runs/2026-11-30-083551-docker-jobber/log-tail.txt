@@ -1,0 +1,9 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/jsonmerge/resolver.py:2
+  /tmp/.local/lib/python3.13/site-packages/jsonmerge/resolver.py:2: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema.validators import RefResolver, urldefrag, urljoin
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 1 warning in 0.20s
+===RUNNER===pytest
+===DONE===

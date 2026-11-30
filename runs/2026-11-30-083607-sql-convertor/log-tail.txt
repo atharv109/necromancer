@@ -1,0 +1,60 @@
+    col_stm.setParseAction(self.helper.parse_col)
+sql_convertor/source/sql/parser.py:59
+sql_convertor/tests/test_peewee_emit.py::TestPeeWeeEmit::test_emit
+sql_convertor/tests/test_sql_parser.py::TestSQLParser::test_parse
+  /work/src/sql-convertor-0.0.8/sql_convertor/source/sql/parser.py:59: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    key.setParseAction(self.helper.parse_table_attr)
+sql_convertor/source/sql/parser.py:62
+sql_convertor/tests/test_peewee_emit.py::TestPeeWeeEmit::test_emit
+sql_convertor/tests/test_sql_parser.py::TestSQLParser::test_parse
+  /work/src/sql-convertor-0.0.8/sql_convertor/source/sql/parser.py:62: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    cols_def = delimitedList(col_stm | key_stm)
+sql_convertor/source/sql/parser.py:67
+sql_convertor/tests/test_peewee_emit.py::TestPeeWeeEmit::test_emit
+sql_convertor/tests/test_sql_parser.py::TestSQLParser::test_parse
+  /work/src/sql-convertor-0.0.8/sql_convertor/source/sql/parser.py:67: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    single_table_def.setParseAction(self.helper.parse_table_def)
+sql_convertor/source/sql/parser.py:71
+sql_convertor/tests/test_peewee_emit.py::TestPeeWeeEmit::test_emit
+sql_convertor/tests/test_sql_parser.py::TestSQLParser::test_parse
+  /work/src/sql-convertor-0.0.8/sql_convertor/source/sql/parser.py:71: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    table_name = table_name.setParseAction(self.helper.remove_quotes)
+sql_convertor/source/sql/parser.py:72
+sql_convertor/tests/test_peewee_emit.py::TestPeeWeeEmit::test_emit
+sql_convertor/tests/test_sql_parser.py::TestSQLParser::test_parse
+  /work/src/sql-convertor-0.0.8/sql_convertor/source/sql/parser.py:72: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    table_name.setParseAction(self.helper.parse_table)
+sql_convertor/source/sql/parser.py:76
+sql_convertor/tests/test_peewee_emit.py::TestPeeWeeEmit::test_emit
+sql_convertor/tests/test_sql_parser.py::TestSQLParser::test_parse
+  /work/src/sql-convertor-0.0.8/sql_convertor/source/sql/parser.py:76: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    + table_name.setResultsName("tablename")
+sql_convertor/source/sql/parser.py:78
+sql_convertor/tests/test_peewee_emit.py::TestPeeWeeEmit::test_emit
+sql_convertor/tests/test_sql_parser.py::TestSQLParser::test_parse
+  /work/src/sql-convertor-0.0.8/sql_convertor/source/sql/parser.py:78: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    + cols_def.setResultsName("columns")
+sql_convertor/source/sql/parser.py:80
+sql_convertor/tests/test_peewee_emit.py::TestPeeWeeEmit::test_emit
+sql_convertor/tests/test_sql_parser.py::TestSQLParser::test_parse
+  /work/src/sql-convertor-0.0.8/sql_convertor/source/sql/parser.py:80: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    + table_def.setResultsName("tabledef")
+sql_convertor/source/base.py:21
+sql_convertor/tests/test_peewee_emit.py::TestPeeWeeEmit::test_emit
+sql_convertor/tests/test_sql_parser.py::TestSQLParser::test_parse
+  /work/src/sql-convertor-0.0.8/sql_convertor/source/base.py:21: PyparsingDeprecationWarning: 'searchString' deprecated - use 'search_string'
+    for match in self.defs.searchString(string):
+../../../tmp/.local/lib/python3.13/site-packages/pyparsing/core.py:290
+sql_convertor/tests/test_peewee_emit.py::TestPeeWeeEmit::test_emit
+sql_convertor/tests/test_sql_parser.py::TestSQLParser::test_parse
+  /tmp/.local/lib/python3.13/site-packages/pyparsing/core.py:290: PyparsingDeprecationWarning: 'removeQuotes' deprecated - use 'remove_quotes'
+    ret = func(*args[limit:])
+../../../tmp/.local/lib/python3.13/site-packages/pyparsing/core.py:287: 1 warning
+sql_convertor/tests/test_peewee_emit.py: 20 warnings
+sql_convertor/tests/test_sql_parser.py: 20 warnings
+  /tmp/.local/lib/python3.13/site-packages/pyparsing/core.py:287: PyparsingDeprecationWarning: 'removeQuotes' deprecated - use 'remove_quotes'
+    return func(*args[limit:])
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 110 warnings in 0.07s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,33 @@
+...........FFF.........                                                  [100%]
+=================================== FAILURES ===================================
+_______________________ TestCasseteBpjs.test_monthly_fee _______________________
+self = <tax_bpjs.test.test_cassette_bpjs.TestCasseteBpjs testMethod=test_monthly_fee>
+    def test_monthly_fee(self):
+        fullpath = os.path.join(__location__, 'monthly_bpjs_case.json')
+>       with open(fullpath) as f:
+             ^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/tax_bpjs-1.0.5/tax_bpjs/test/monthly_bpjs_case.json'
+tax_bpjs/test/test_cassette_bpjs.py:36: FileNotFoundError
+______________________ TestCasseteTax.test_calculate_tax _______________________
+self = <tax_bpjs.test.test_cassette_tax.TestCasseteTax testMethod=test_calculate_tax>
+    def test_calculate_tax(self):
+        fullpath = os.path.join(__location__, 'tax_case.json')
+>       with open(fullpath) as f:
+             ^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/tax_bpjs-1.0.5/tax_bpjs/test/tax_case.json'
+tax_bpjs/test/test_cassette_tax.py:26: FileNotFoundError
+________________ TestCasseteTax.test_calculate_tax_outstanding _________________
+self = <tax_bpjs.test.test_cassette_tax.TestCasseteTax testMethod=test_calculate_tax_outstanding>
+    def test_calculate_tax_outstanding(self):
+        fullpath = os.path.join(__location__, 'tax_outstanding_case.json')
+>       with open(fullpath) as f:
+             ^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/tax_bpjs-1.0.5/tax_bpjs/test/tax_outstanding_case.json'
+tax_bpjs/test/test_cassette_tax.py:51: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tax_bpjs/test/test_cassette_bpjs.py::TestCasseteBpjs::test_monthly_fee
+FAILED tax_bpjs/test/test_cassette_tax.py::TestCasseteTax::test_calculate_tax
+FAILED tax_bpjs/test/test_cassette_tax.py::TestCasseteTax::test_calculate_tax_outstanding
+3 failed, 20 passed in 0.05s
+===RUNNER===pytest
+===DONE===

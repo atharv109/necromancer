@@ -1,0 +1,60 @@
+        elif attr == "matlib":
+            import numpy.matlib as matlib
+            return matlib
+        elif attr == "f2py":
+            import numpy.f2py as f2py
+            return f2py
+        elif attr == "typing":
+            import numpy.typing as typing
+            return typing
+        elif attr == "rec":
+            import numpy.rec as rec
+            return rec
+        elif attr == "char":
+            import numpy.char as char
+            return char
+        elif attr == "core":
+            import numpy.core as core
+            return core
+        elif attr == "strings":
+            import numpy.strings as strings
+            return strings
+        if attr in __future_scalars__:
+            # And future warnings for those that will change, but also give
+            # the AttributeError
+            warnings.warn(
+                f"In the future `np.{attr}` will be defined as the "
+                "corresponding NumPy scalar.", FutureWarning, stacklevel=2)
+        if attr in __former_attrs__:
+            raise AttributeError(__former_attrs__[attr], name=None)
+        if attr in __expired_attributes__:
+>           raise AttributeError(
+                f"`np.{attr}` was removed in the NumPy 2.0 release. "
+                f"{__expired_attributes__[attr]}",
+                name=None
+            )
+E           AttributeError: `np.Inf` was removed in the NumPy 2.0 release. Use `np.inf` instead.
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:763: AttributeError
+=============================== warnings summary ===============================
+fglib/tests/test_inference.py::TestInference::test_msa
+  /work/src/fglib-0.2.3/fglib/rv.py:369: RuntimeWarning: divide by zero encountered in log
+    return Discrete(np.log(self.pmf), *self.dim)
+fglib/tests/test_inference.py::TestInference::test_msa
+  /work/src/fglib-0.2.3/fglib/rv.py:314: RuntimeWarning: invalid value encountered in divide
+    pmf /= np.sum(pmf)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED fglib/tests/test_nodes.py::TestVariableNode::test_label - AttributeErr...
+FAILED fglib/tests/test_rv.py::TestGaussian::test_addition_1D_1 - AttributeEr...
+FAILED fglib/tests/test_rv.py::TestGaussian::test_argmax - AttributeError: `n...
+FAILED fglib/tests/test_rv.py::TestGaussian::test_equality - AttributeError: ...
+FAILED fglib/tests/test_rv.py::TestGaussian::test_initialization - AttributeE...
+FAILED fglib/tests/test_rv.py::TestGaussian::test_marginalize - AttributeErro...
+FAILED fglib/tests/test_rv.py::TestGaussian::test_maximize - AttributeError: ...
+FAILED fglib/tests/test_rv.py::TestGaussian::test_multiplication_1D_1 - Attri...
+FAILED fglib/tests/test_rv.py::TestGaussian::test_subtraction_1D_1 - Attribut...
+FAILED fglib/tests/test_rv.py::TestGaussian::test_unit_element_1D - Attribute...
+FAILED fglib/tests/test_rv.py::TestGaussian::test_unit_element_2D - Attribute...
+11 failed, 24 passed, 10 skipped, 2 warnings in 0.54s
+===RUNNER===pytest
+===DONE===

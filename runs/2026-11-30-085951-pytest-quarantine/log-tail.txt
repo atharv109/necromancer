@@ -1,0 +1,60 @@
+test_error_failed_passed.py Ex.                                          [100%]
+==================================== ERRORS ====================================
+_________________________ ERROR at setup of test_error _________________________
+    @pytest.fixture
+    def error():
+>       assert False
+E       assert False
+test_error_failed_passed.py:5: AssertionError
+=========================== short test summary info ============================
+ERROR test_error_failed_passed.py::test_error - assert False
+==================== 1 passed, 1 xfailed, 1 error in 0.01s =====================
+______________________ TestUseQuarantine.test_only_extra _______________________
+self = <test_quarantine.TestUseQuarantine object at 0x7962aebffe10>
+testdir = <Testdir local('/tmp/pytest-of-unknown/pytest-0/test_only_extra0')>
+error_failed_passed = local('/tmp/pytest-of-unknown/pytest-0/test_only_extra0/test_error_failed_passed.py')
+    def test_only_extra(self, testdir, error_failed_passed):
+        testdir.write_path(
+            QUARANTINE_PATH,
+            """\
+            test_error_failed_passed.py::test_extra
+            """,
+        )
+        result = testdir.runpytest("--quarantine", QUARANTINE_PATH)
+        assert result.ret == EXIT_TESTSFAILED
+>       result.assert_outcomes(passed=1, failed=1, error=1)
+E       TypeError: RunResult.assert_outcomes() got an unexpected keyword argument 'error'. Did you mean 'errors'?
+/work/src/pytest_quarantine-2.0.0/tests/test_quarantine.py:262: TypeError
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/pytest-of-unknown/pytest-0/test_only_extra0
+plugins: pytest_quarantine-2.0.0
+collected 3 items
+added mark.xfail to 0 of 1 item from quarantine.txt
+test_error_failed_passed.py EF.                                          [100%]
+==================================== ERRORS ====================================
+_________________________ ERROR at setup of test_error _________________________
+    @pytest.fixture
+    def error():
+>       assert False
+E       assert False
+test_error_failed_passed.py:5: AssertionError
+=================================== FAILURES ===================================
+_________________________________ test_failed __________________________________
+    def test_failed():
+>       assert False
+E       assert False
+test_error_failed_passed.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED test_error_failed_passed.py::test_failed - assert False
+ERROR test_error_failed_passed.py::test_error - assert False
+===================== 1 failed, 1 passed, 1 error in 0.01s =====================
+=========================== short test summary info ============================
+FAILED tests/test_quarantine.py::TestSaveQuarantine::test_write_failures[quarantine.txt]
+FAILED tests/test_quarantine.py::TestSaveQuarantine::test_write_failures[reports/quarantine.txt]
+FAILED tests/test_quarantine.py::TestUseQuarantine::test_partial - TypeError:...
+FAILED tests/test_quarantine.py::TestUseQuarantine::test_only_extra - TypeErr...
+4 failed, 13 passed in 0.45s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        '--output', self.workdir / 'defconfig_merged',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 415, in check_call
+    retcode = call(*popenargs, **kwargs)
+  File "/usr/local/lib/python3.13/subprocess.py", line 396, in call
+    with Popen(*popenargs, **kwargs) as p:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1992, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'kconfgen'
+======================================================================
+ERROR: test_cli (tests.tests.SplitTests.test_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/kconfgen-1.2.2/tests/tests.py", line 441, in test_cli
+    subprocess.check_call([
+    ~~~~~~~~~~~~~~~~~~~~~^^
+        'kconfgen', 'split',
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        self.workdir / 'defconfig',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 415, in check_call
+    retcode = call(*popenargs, **kwargs)
+  File "/usr/local/lib/python3.13/subprocess.py", line 396, in call
+    with Popen(*popenargs, **kwargs) as p:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1992, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'kconfgen'
+----------------------------------------------------------------------
+Ran 18 tests in 0.031s
+FAILED (errors=9)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,60 @@
+>       scanner = fzsl.scanner_from_configparser('rule', parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_scanner.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fzsl/scanner.py:389: in scanner_from_configparser
+    scanner = plugin_scanner_from_configparser(section, parser)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+section = 'rule'
+parser = <configparser.RawConfigParser object at 0x7f44b9e7d2b0>
+    def plugin_scanner_from_configparser(section, parser):
+        """
+        Create a plugin scanner from a config parser section.  A plugin
+        scanner is defined in an external python file.  The configparser
+        must have the 'path' and 'object' options defined.  Any other
+        options (excluding 'type') are passed as keyword arguments to
+        the scanner constructor.  Note that each option value passed in
+        this manner will be a string.
+        @option type    - this must be set to python
+        @option path    - path to the python file containing the scanner
+        @option object  - name of the scanner object
+        @param section  - section of the config defining a Scanner
+        @param parser   - parser contining definition
+        @return         - Object derived from the base Scanner class as
+                          defined by the config section
+        """
+        if not parser.has_option(section, 'path'):
+            raise ConfigError('path not specified for section "%s"' % (section,))
+        if not parser.has_option(section, 'object'):
+            raise ConfigError('object not specified for section "%s"' % (section,))
+        kwds = {}
+        for option in parser.options(section):
+            if option in ('type', 'path', 'object'):
+                continue
+            kwds[option] = parser.get(section, option)
+        env = {}
+        path = parser.get(section, 'path')
+        obj = parser.get(section, 'object')
+        try:
+            with open(path) as fp:
+                exec(compile(fp.read(), path, 'exec'), env)
+        except Exception as e:
+>           raise ConfigError('Failed to load plugin "%s": %s' % (
+                path, str(e)))
+E           fzsl.scanner.ConfigError: Failed to load plugin "/work/src/fzsl-0.4/test/plugins/test_plugin.py": [Errno 2] No such file or directory: '/work/src/fzsl-0.4/test/plugins/test_plugin.py'
+fzsl/scanner.py:357: ConfigError
+________________________ SimpleScannerTest.test_scanner ________________________
+self = <test_scanner.SimpleScannerTest testMethod=test_scanner>
+    def test_scanner(self):
+        cache = tempfile.NamedTemporaryFile(dir=TESTDIR, mode='w')
+>       with open(os.path.join(TESTDIR, 'files'), 'r') as src:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/fzsl-0.4/test/files'
+test/test_scanner.py:75: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test_scanner.py::SimpleScannerTest::test_load_plugin - fzsl.scann...
+FAILED test/test_scanner.py::SimpleScannerTest::test_scanner - FileNotFoundEr...
+2 failed, 13 passed in 1.30s
+===RUNNER===pytest
+===DONE===

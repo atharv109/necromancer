@@ -1,0 +1,19 @@
+.............................F............                               [100%]
+=================================== FAILURES ===================================
+_______________ TestTempProjectMixin.test_complete_glob_filename _______________
+self = <tests.test_temporary_project.TestTempProjectMixin testMethod=test_complete_glob_filename>
+    def test_complete_glob_filename(self):
+>       self.assert_glob_filename('*file.txt')
+tests/test_temporary_project.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_temporary_project.py:111: in assert_glob_filename
+    self.assertEqual(actual, expected)
+E   AssertionError: 'path/to/my/somefile.txt' != 'path/to/my/file.txt'
+E   - path/to/my/somefile.txt
+E   ?            ----
+E   + path/to/my/file.txt
+=========================== short test summary info ============================
+FAILED tests/test_temporary_project.py::TestTempProjectMixin::test_complete_glob_filename
+1 failed, 41 passed in 0.18s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,22 @@
+FF........                                                               [100%]
+=================================== FAILURES ===================================
+_________________________________ test_parser __________________________________
+    def test_parser():
+        srcdir = os.path.join(os.path.split(__file__)[0], 'parser')
+>       for name in os.listdir(srcdir):
+                    ^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/cson-0.8/test/parser'
+test/test_parser.py:5: FileNotFoundError
+_________________________________ test_writer __________________________________
+    def test_writer():
+        srcdir = os.path.join(os.path.split(__file__)[0], 'writer')
+>       for name in os.listdir(srcdir):
+                    ^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/cson-0.8/test/writer'
+test/test_writer.py:5: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test_parser.py::test_parser - FileNotFoundError: [Errno 2] No suc...
+FAILED test/test_writer.py::test_writer - FileNotFoundError: [Errno 2] No suc...
+2 failed, 8 passed in 0.03s
+===RUNNER===pytest
+===DONE===

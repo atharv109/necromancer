@@ -1,0 +1,35 @@
+................................sF.......                                [100%]
+=================================== FAILURES ===================================
+___________________ TestDocstringProcessor.test_with_indent ____________________
+self = <test_docrep.TestDocstringProcessor testMethod=test_with_indent>
+    def test_with_indent(self):
+        self.test_get_sections_indented()
+        with self.assertWarns(SyntaxWarning):
+            @self.ds.with_indent(16)
+            def test2():
+                """A test function with used docstring from another
+                Parameters
+                ----------
+                %(test.parameters)s
+                %(missing)s
+                Examples
+                --------
+                %(test.examples)s"""
+        ref = ("A test function with used docstring from another\n"
+               "\n"
+               "Parameters\n"
+               "----------\n" +
+               self.params_section + '\n%(missing)s\n\n' +
+               examples_header + '\n' + examples)
+        ref = '\n'.join(' ' * 16 + l if l.strip() and i else l
+                        for i, l in enumerate(ref.splitlines()))
+        s = '\n'.join(l.rstrip() for l in test2.__doc__.splitlines())
+>       self.assertEqual(s, ref)
+E       AssertionError: "A te[43 chars]r\n\nParameters\n----------\nparam: str\n     [427 chars]heck" != "A te[43 chars]r\n\n                Parameters\n             [539 chars]heck"
+E       Diff is 760 characters long. Set self.maxDiff to None to see it.
+tests/test_docrep.py:281: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_docrep.py::TestDocstringProcessor::test_with_indent - Asser...
+1 failed, 39 passed, 1 skipped in 0.06s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+    def test_extractors(self):
+        """Test public methods of all extractors"""
+        self.maxDiff = None
+        for extractor in self.extractors:
+            tests = extractor.get_tests()
+            # Skip if no tests
+            if not tests:
+                continue
+            for test in tests:
+                url = test.get("url", None)
+                # Check that there exists a URL key in the test
+                self.assertTrue(url is not None)
+>               soup = extractor._get_soup(url)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_extractors.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+komidl/extractors/extractor.py:58: in _get_soup
+    request.raise_for_status()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <Response [429]>
+    def raise_for_status(self) -> None:
+        """Raises :class:`HTTPError`, if one occurred."""
+        http_error_msg = ""
+        if isinstance(self.reason, bytes):
+            # We attempt to decode utf-8 first because some servers
+            # choose to localize their reason strings. If the string
+            # isn't utf-8, we fall back to iso-8859-1 for all other
+            # encodings. (See PR #3538)
+            try:
+                reason = self.reason.decode("utf-8")
+            except UnicodeDecodeError:
+                reason = self.reason.decode("iso-8859-1")
+        else:
+            reason = self.reason
+        if 400 <= self.status_code < 500:
+            http_error_msg = (
+                f"{self.status_code} Client Error: {reason} for url: {self.url}"
+            )
+        elif 500 <= self.status_code < 600:
+            http_error_msg = (
+                f"{self.status_code} Server Error: {reason} for url: {self.url}"
+            )
+        if http_error_msg:
+>           raise HTTPError(http_error_msg, response=self)
+E           requests.exceptions.HTTPError: 429 Client Error: Unknown Error for url: https://imgur.com/a/ZbNwy
+/tmp/.local/lib/python3.13/site-packages/requests/models.py:1167: HTTPError
+----------------------------- Captured stdout call -----------------------------
+uuuuuuuuuu
+=============================== warnings summary ===============================
+komidl/scraper.py:21
+  /work/src/KomiDL-0.7.1/komidl/scraper.py:21: DeprecationWarning: imghdr was removed in Python 3.13. Please be aware that you are currently NOT using standard 'imghdr', but instead a separately installed 'standard-imghdr'.
+    import imghdr
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SUBFAILED[Hentai2ReadEX testing https://hentai2read.com/im_yours_muririn/] tests/test_extractors.py::ExtractorTest::test_extractors
+SUBFAILED[Hentai2ReadEX testing https://hentai2read.com/asgirls/] tests/test_extractors.py::ExtractorTest::test_extractors
+FAILED tests/test_extractors.py::ExtractorTest::test_extractors - requests.ex...
+3 failed, 14 passed, 1 warning, 26 subtests passed in 1.94s
+===RUNNER===pytest
+===DONE===

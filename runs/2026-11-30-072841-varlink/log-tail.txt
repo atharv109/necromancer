@@ -1,0 +1,9 @@
+................                                                         [100%]
+=============================== warnings summary ===============================
+varlink/server.py:79
+  /work/src/varlink-31.0.0/varlink/server.py:79: SyntaxWarning: invalid escape sequence '\*'
+    :param interface_dir: the directory with the \*.varlink files for the interfaces
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 1 warning in 6.60s
+===RUNNER===pytest
+===DONE===

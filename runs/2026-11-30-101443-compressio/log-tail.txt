@@ -1,0 +1,60 @@
+tests/test_compression_func_default.py:5: in <module>
+    from visions import StandardSet
+/tmp/.local/lib/python3.13/site-packages/visions/__init__.py:3: in <module>
+    from visions import test, types, typesets, utils
+/tmp/.local/lib/python3.13/site-packages/visions/utils/__init__.py:3: in <module>
+    import visions.utils.images.image_utils
+/tmp/.local/lib/python3.13/site-packages/visions/utils/images/__init__.py:1: in <module>
+    from visions.utils.images import image_utils
+/tmp/.local/lib/python3.13/site-packages/visions/utils/images/image_utils.py:5: in <module>
+    import imagehash
+E   ModuleNotFoundError: No module named 'imagehash'
+____________ ERROR collecting tests/test_compression_func_sparse.py ____________
+ImportError while importing test module '/work/src/compressio-0.1.4/tests/test_compression_func_sparse.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_compression_func_sparse.py:6: in <module>
+    from visions import StandardSet
+/tmp/.local/lib/python3.13/site-packages/visions/__init__.py:3: in <module>
+    from visions import test, types, typesets, utils
+/tmp/.local/lib/python3.13/site-packages/visions/utils/__init__.py:3: in <module>
+    import visions.utils.images.image_utils
+/tmp/.local/lib/python3.13/site-packages/visions/utils/images/__init__.py:1: in <module>
+    from visions.utils.images import image_utils
+/tmp/.local/lib/python3.13/site-packages/visions/utils/images/image_utils.py:5: in <module>
+    import imagehash
+E   ModuleNotFoundError: No module named 'imagehash'
+_____________________ ERROR collecting tests/test_size.py ______________________
+ImportError while importing test module '/work/src/compressio-0.1.4/tests/test_size.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_size.py:2: in <module>
+    from compressio import storage_size, savings
+/tmp/.local/lib/python3.13/site-packages/compressio/__init__.py:1: in <module>
+    from compressio.compress import Compress
+/tmp/.local/lib/python3.13/site-packages/compressio/compress.py:4: in <module>
+    from visions import StandardSet, VisionsTypeset
+/tmp/.local/lib/python3.13/site-packages/visions/__init__.py:3: in <module>
+    from visions import test, types, typesets, utils
+/tmp/.local/lib/python3.13/site-packages/visions/utils/__init__.py:3: in <module>
+    import visions.utils.images.image_utils
+/tmp/.local/lib/python3.13/site-packages/visions/utils/images/__init__.py:1: in <module>
+    from visions.utils.images import image_utils
+/tmp/.local/lib/python3.13/site-packages/visions/utils/images/image_utils.py:5: in <module>
+    import imagehash
+E   ModuleNotFoundError: No module named 'imagehash'
+=========================== short test summary info ============================
+ERROR tests/test_compression_algorithms.py
+ERROR tests/test_compression_func_default.py
+ERROR tests/test_compression_func_sparse.py
+ERROR tests/test_size.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.72s
+===RUNNER===pytest
+===DONE===

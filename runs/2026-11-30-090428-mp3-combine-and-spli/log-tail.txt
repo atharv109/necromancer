@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/test_mp3_combine_and_split.py _____________
+ImportError while importing test module '/work/src/mp3-combine-and-split-0.0.7/tests/test_mp3_combine_and_split.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tmp/.local/lib/python3.13/site-packages/pydub/utils.py:14: in <module>
+    import audioop
+E   ModuleNotFoundError: No module named 'audioop'
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mp3_combine_and_split.py:10: in <module>
+    from mp3_combine_and_split import cli
+mp3_combine_and_split/cli.py:5: in <module>
+    from mp3_combine_and_split.lib import MP3CombineAndSplit
+mp3_combine_and_split/lib.py:10: in <module>
+    from pydub import AudioSegment
+/tmp/.local/lib/python3.13/site-packages/pydub/__init__.py:1: in <module>
+    from .audio_segment import AudioSegment
+/tmp/.local/lib/python3.13/site-packages/pydub/audio_segment.py:11: in <module>
+    from .utils import mediainfo_json, fsdecode
+/tmp/.local/lib/python3.13/site-packages/pydub/utils.py:16: in <module>
+    import pyaudioop as audioop
+E   ModuleNotFoundError: No module named 'pyaudioop'
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_mp3_combine_and_split.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.13s
+===RUNNER===pytest
+===DONE===

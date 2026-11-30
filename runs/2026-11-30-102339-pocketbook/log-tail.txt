@@ -1,0 +1,29 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting tests/commands/test_transfer.py _______________
+ImportError while importing test module '/work/src/pocketbook-0.3.2/tests/commands/test_transfer.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/commands/test_transfer.py:4: in <module>
+    from fetchai.ledger.api.token import TokenTxFactory
+/tmp/.local/lib/python3.13/site-packages/fetchai/ledger/api/__init__.py:28: in <module>
+    from fetchai.ledger.api import bootstrap
+/tmp/.local/lib/python3.13/site-packages/fetchai/ledger/api/bootstrap.py:19: in <module>
+    import requests
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:43: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:7: in <module>
+    from .connectionpool import HTTPConnectionPool, HTTPSConnectionPool, connection_from_url
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import IncompleteRead as httplib_IncompleteRead
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+=========================== short test summary info ============================
+ERROR tests/commands/test_transfer.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.50s
+===RUNNER===pytest
+===DONE===

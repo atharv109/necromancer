@@ -1,0 +1,60 @@
+        """
+        def func(**kwargs: int) -> t.Dict[str, int]:
+            return kwargs
+        cli.add(Command(func))
+        assert cli.run(["func"]) == {}
+        assert cli.run(["func", "--kwargs"]) == {}
+        assert cli.run("func --kwargs a 1 b 2".split()) == {"a": 1, "b": 2}
+        with pytest.raises(SystemExit):
+            cli.run(["func", "--kwargs", "invalid"])
+        _, err = capsys.readouterr()
+        assert "invalid value: 'invalid'" in err
+        with pytest.raises(SystemExit):
+            cli.run(["func", "--kwargs", "a", "1", "b"])
+        _, err = capsys.readouterr()
+        assert "invalid value: 'a 1 b'" in err
+        with pytest.raises(SystemExit):
+            cli.run(["func", "--kwargs", "x", "42.0"])
+        _, err = capsys.readouterr()
+        assert "invalid value: 'x 42.0'" in err
+>       assert "expected typing.Dict[str, int]" in err
+E       assert 'expected typing.Dict[str, int]' in "usage: test func [-h] [--kwargs [KWARGS ...]]\ntest func: error: argument kwargs: invalid value: 'x 42.0' (expected Dict)\n"
+tests/test_climux.py:198: AssertionError
+__________________________ test_convert_invalid_args ___________________________
+    def test_convert_invalid_args() -> None:
+        """convert should print proper error message for invalid *args."""
+        def func(*args: int) -> None:  # pylint: disable=unused-argument
+            """Does nothing."""
+        command = Command(func)
+        parsers = get_parsers(command)
+        result = convert(func, {"args": ["5.0"]}, parsers)
+        assert isinstance(result, CantConvert)
+        assert "invalid value" in result.args[0]
+        assert "args" in result.args[0]
+        assert "5.0" in result.args[0]
+>       assert "expected typing.Tuple[int, ...]" in result.args[0]
+E       assert 'expected typing.Tuple[int, ...]' in "argument args: invalid value: '5.0' (expected Tuple)"
+tests/test_convert.py:110: AssertionError
+_________________________ test_convert_invalid_kwargs __________________________
+    def test_convert_invalid_kwargs() -> None:
+        """convert should print proper error message for invalid **kwargs."""
+        def func(**kwargs: int) -> None:  # pylint: disable=unused-argument
+            """Does nothing."""
+        command = Command(func)
+        parsers = get_parsers(command)
+        result = convert(func, {"kwargs": ["a", "5.0"]}, parsers)
+        assert isinstance(result, CantConvert)
+        assert "invalid value" in result.args[0]
+        assert "kwargs" in result.args[0]
+        assert "a 5.0" in result.args[0]
+>       assert "expected typing.Dict[str, int]" in result.args[0]
+E       assert 'expected typing.Dict[str, int]' in "argument kwargs: invalid value: 'a 5.0' (expected Dict)"
+tests/test_convert.py:153: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_climux.py::test_command_unsupported_type - AssertionError: ...
+FAILED tests/test_climux.py::test__var_keyword_parameters - assert 'expected ...
+FAILED tests/test_convert.py::test_convert_invalid_args - assert 'expected ty...
+FAILED tests/test_convert.py::test_convert_invalid_kwargs - assert 'expected ...
+4 failed, 35 passed in 0.12s
+===RUNNER===pytest
+===DONE===

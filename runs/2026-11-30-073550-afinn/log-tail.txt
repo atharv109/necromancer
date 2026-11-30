@@ -1,0 +1,12 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/afinn-0.1/afinn/afinn.py:97: SyntaxWarning: invalid escape sequence '\w'
+  self._word_pattern = re.compile('\w+', flags=re.UNICODE)
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

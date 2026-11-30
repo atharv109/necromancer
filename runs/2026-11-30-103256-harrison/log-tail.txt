@@ -1,0 +1,14 @@
+......E                                                                  [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_stack_frame_info_works_when_module_can_not_be_identified _
+file /work/src/harrison-2.0.0/harrison/util/test_inspectlib.py, line 35
+  def test_stack_frame_info_works_when_module_can_not_be_identified(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/harrison-2.0.0/harrison/util/test_inspectlib.py:35
+=========================== short test summary info ============================
+ERROR harrison/util/test_inspectlib.py::test_stack_frame_info_works_when_module_can_not_be_identified
+6 passed, 1 error in 1.03s
+===RUNNER===pytest
+===DONE===

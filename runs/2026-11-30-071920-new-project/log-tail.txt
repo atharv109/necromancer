@@ -1,0 +1,13 @@
+F.....                                                                   [100%]
+=================================== FAILURES ===================================
+_____________________________ test_get_file_paths ______________________________
+    def test_get_file_paths():
+        actual = get_file_paths('./tests/example_tree')
+>       assert './tests/example_tree/test.txt' in actual
+E       AssertionError: assert './tests/example_tree/test.txt' in []
+tests/replace_test.py:7: AssertionError
+=========================== short test summary info ============================
+FAILED tests/replace_test.py::test_get_file_paths - AssertionError: assert '....
+1 failed, 5 passed in 0.04s
+===RUNNER===pytest
+===DONE===

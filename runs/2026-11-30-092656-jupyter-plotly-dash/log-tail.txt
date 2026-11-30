@@ -1,0 +1,60 @@
+____________________________ test_nbsrvext_loading _____________________________
+    def test_nbsrvext_loading():
+        'Test loading of nbsrvext module'
+>       from ..nbsrvext import wrapped_on_message
+jupyter_plotly_dash/tests/test_imports.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    '''
+    Server extension for jupyter-plotly-dash
+    '''
+    #
+    #    nbsrvext.py
+    #
+    #    (c) Gibbs Consulting, a division of 0802100 (BC) Ltd, 2018
+    #
+    #    This file is part of jupyter-plotly-dash.
+    #
+    #    Jupyter-plotly-dash is free software: you can redistribute it and/or modify
+    #    it under the terms of the GNU Affero General Public License as published by
+    #    the Free Software Foundation, either version 3 of the License, or
+    #    (at your option) any later version.
+    #
+    #    Jupyter-plotly-dash is distributed in the hope that it will be useful,
+    #    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    #    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    #    GNU Affero General Public License for more details.
+    #
+    #    You should have received a copy of the GNU Affero General Public License
+    #    along with jupyter-plotly-dash.  If not, see <https://www.gnu.org/licenses/>.
+    #
+>   from notebook.utils import url_path_join
+E   ModuleNotFoundError: No module named 'notebook.utils'
+jupyter_plotly_dash/nbsrvext.py:26: ModuleNotFoundError
+=============================== warnings summary ===============================
+jupyter_plotly_dash/tests/test_imports.py::test_nbsrvext_loading
+  /work/src/jupyter-plotly-dash-0.4.3/jupyter_plotly_dash/nbsrvext.py:298: SyntaxWarning: invalid escape sequence '\w'
+    '%(rep)sregister/(?P<da_id>\w+)' %{'rep':root_endpoint} ),
+jupyter_plotly_dash/tests/test_imports.py::test_nbsrvext_loading
+  /work/src/jupyter-plotly-dash-0.4.3/jupyter_plotly_dash/nbsrvext.py:304: SyntaxWarning: invalid escape sequence '\w'
+    '%(rep)sendpoints/(?P<da_id>\w+)/(?P<stem>.*)'%{'rep':root_endpoint} ),
+jupyter_plotly_dash/tests/test_imports.py::test_nbsrvext_loading
+  /work/src/jupyter-plotly-dash-0.4.3/jupyter_plotly_dash/nbsrvext.py:307: SyntaxWarning: invalid escape sequence '\w'
+    '%(rep)sendpoints/(?P<da_id>\w+)'%{'rep':root_endpoint} ),
+jupyter_plotly_dash/tests/test_imports.py::test_nbsrvext_loading
+  /work/src/jupyter-plotly-dash-0.4.3/jupyter_plotly_dash/nbsrvext.py:310: SyntaxWarning: invalid escape sequence '\w'
+    '/files%(rep)sendpoints/(?P<da_id>\w+)/(?P<stem>.*)'%{'rep':root_endpoint} ),
+jupyter_plotly_dash/tests/test_imports.py::test_nbsrvext_loading
+  /work/src/jupyter-plotly-dash-0.4.3/jupyter_plotly_dash/nbsrvext.py:313: SyntaxWarning: invalid escape sequence '\w'
+    '/files%(rep)sendpoints/(?P<da_id>\w+)'%{'rep':root_endpoint} ),
+jupyter_plotly_dash/tests/test_imports.py::test_nbsrvext_loading
+  /work/src/jupyter-plotly-dash-0.4.3/jupyter_plotly_dash/nbsrvext.py:316: SyntaxWarning: invalid escape sequence '\w'
+    '/api/contents%(rep)sendpoints/(?P<da_id>\w+)/(?P<stem>.*)'%{'rep':root_endpoint} ),
+jupyter_plotly_dash/tests/test_imports.py::test_nbsrvext_loading
+  /work/src/jupyter-plotly-dash-0.4.3/jupyter_plotly_dash/nbsrvext.py:319: SyntaxWarning: invalid escape sequence '\w'
+    '/api/contents%(rep)sendpoints/(?P<da_id>\w+)'%{'rep':root_endpoint} ),
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED jupyter_plotly_dash/tests/test_imports.py::test_nbsrvext_loading - Mod...
+1 failed, 4 passed, 7 warnings in 0.42s
+===RUNNER===pytest
+===DONE===

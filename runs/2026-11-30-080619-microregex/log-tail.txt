@@ -1,0 +1,60 @@
+>       dfa = online.construct()
+              ^^^^^^^^^^^^^^^^^^
+MicroRegEx/Automaton/Minimal/Brzozowski_test.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+MicroRegEx/Automaton/SubsetConstruct/Online.py:32: in construct
+    next_status_mapping.extend(next_status)
+MicroRegEx/Automaton/SubsetConstruct/Online.py:61: in extend
+    self[k] = set(v)
+    ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = {}, key = 'a'
+value = {<MicroRegEx.Automaton.Status.Status object at 0x7b2fa8dbd810>, <MicroRegEx.Automaton.Status.Status object at 0x7b2fa8....Automaton.Status.Status object at 0x7b2fa8dc3e50>, <MicroRegEx.Automaton.Status.Status object at 0x7b2fa8b90050>, ...}
+    def __setitem__(self, key, value):
+>       if isinstance(value, collections.Sequence) or isinstance(value, set):
+                             ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'collections' has no attribute 'Sequence'
+MicroRegEx/Automaton/SubsetConstruct/Online.py:50: AttributeError
+_________________________ TestOnline.test_simple_case __________________________
+self = <MicroRegEx.Automaton.SubsetConstruct.Online_test.TestOnline testMethod=test_simple_case>
+    def test_simple_case(self):
+        # construct nfa
+        pattern = "abc|bc|ad"  # "a(b|c)*" | ""
+        lexer = Lexer(pattern)
+        lexer.analyse()
+        parser = Parser(lexer)
+        postfix_expr = parser.parse()
+        nfa_stack = TokenToNFA(postfix_expr).translate()
+        if len(nfa_stack) != 1:
+            raise PatternSyntaxError
+        nfa = nfa_stack[0]
+        # nfa.plot()
+        online = Online(nfa)
+>       dfa = online.construct()
+              ^^^^^^^^^^^^^^^^^^
+MicroRegEx/Automaton/SubsetConstruct/Online_test.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+MicroRegEx/Automaton/SubsetConstruct/Online.py:32: in construct
+    next_status_mapping.extend(next_status)
+MicroRegEx/Automaton/SubsetConstruct/Online.py:61: in extend
+    self[k] = set(v)
+    ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = {}, key = 'a'
+value = {<MicroRegEx.Automaton.Status.Status object at 0x7b2fa8fcf140>, <MicroRegEx.Automaton.Status.Status object at 0x7b2fa8ba3850>}
+    def __setitem__(self, key, value):
+>       if isinstance(value, collections.Sequence) or isinstance(value, set):
+                             ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'collections' has no attribute 'Sequence'
+MicroRegEx/Automaton/SubsetConstruct/Online.py:50: AttributeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED MicroRegEx/Automaton/Minimal/Brzozowski_test.py::TestBrzozowski::test_simple_case
+FAILED MicroRegEx/Automaton/SubsetConstruct/Online_test.py::TestOnline::test_simple_case
+2 failed, 15 passed, 1 warning in 0.06s
+===RUNNER===pytest
+===DONE===

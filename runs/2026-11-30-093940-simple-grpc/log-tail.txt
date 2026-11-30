@@ -1,0 +1,44 @@
+..........F                                                              [100%]
+=================================== FAILURES ===================================
+________________________ MessageTest.test_message_works ________________________
+self = <Message_test.MessageTest testMethod=test_message_works>
+    def test_message_works(self):
+        self.assertTrue(TestMessage.fields is not None)
+        print((TestMessage.fields))
+        print((TestMessage.field_names))
+        msg = TestMessage()
+        print((msg.field_names))
+>       msg.testMessage = "name"
+        ^^^^^^^^^^^^^^^
+tests/Grpc_test/Message_test/Message_test.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simple/gRPC/Message/message.py:61: in __setattr__
+    field = self.field_name.get(name)
+            ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <Message_test.TestMessage object at 0x78d91b8c9160>, name = 'field_name'
+    def __getattr__(self, name):
+        print("getting")
+        if name in self.field_names:
+            return self.field_names[name]
+>       return self.__dict__[name]
+               ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'field_name'
+simple/gRPC/Message/message.py:72: KeyError
+----------------------------- Captured stdout call -----------------------------
+{1: <simple.gRPC.Fields.fields.String object at 0x78d91b8ca120>, 2: <simple.gRPC.Fields.fields.Integer object at 0x78d91b8ca270>}
+{'testMessage': <simple.gRPC.Fields.fields.String object at 0x78d91b8ca120>, 'testInteger': <simple.gRPC.Fields.fields.Integer object at 0x78d91b8ca270>}
+{}
+{'testMessage': <simple.gRPC.Fields.fields.String object at 0x78d91b8ca120>, 'testInteger': <simple.gRPC.Fields.fields.Integer object at 0x78d91b8ca270>}
+setting
+getting
+=============================== warnings summary ===============================
+tests/Grpc_test/Message_test/Message_test.py:6
+  /work/src/repo/tests/Grpc_test/Message_test/Message_test.py:6: PytestCollectionWarning: cannot collect test class 'TestMessage' because it has a __init__ constructor (from: tests/Grpc_test/Message_test/Message_test.py)
+    class TestMessage(Message):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/Grpc_test/Message_test/Message_test.py::MessageTest::test_message_works
+1 failed, 10 passed, 1 warning in 0.03s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,9 @@
+..................                                                       [100%]
+=============================== warnings summary ===============================
+flatlatex/tests/test_data_consistancy.py: 932 warnings
+  /work/src/flatlatex-0.15/flatlatex/tests/test_data_consistancy.py:116: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+    return x.s
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 932 warnings in 0.07s
+===RUNNER===pytest
+===DONE===

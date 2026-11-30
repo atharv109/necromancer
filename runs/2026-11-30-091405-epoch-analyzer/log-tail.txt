@@ -1,0 +1,24 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/epoch_analyzer-0.4/epoch_analyzer/date_time_bitpacked.py:89: SyntaxWarning: invalid escape sequence '\?'
+  return re.sub('([DMYsmh\?]{8})', r'\g<1> ', result).strip()
+E
+======================================================================
+ERROR: epoch_analyzer (unittest.loader._FailedTest.epoch_analyzer)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: epoch_analyzer
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/epoch_analyzer-0.4/epoch_analyzer/__init__.py", line 11, in <module>
+    from collections import Counter, OrderedDict, Iterable
+ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

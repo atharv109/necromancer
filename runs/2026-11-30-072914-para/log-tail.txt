@@ -1,0 +1,14 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+para/tests/test_map.py::test_map
+para/tests/test_map.py::test_map
+para/tests/test_map.py::test_map
+para/tests/test_map.py::test_output_queue_size
+para/tests/test_map.py::test_output_queue_size
+para/tests/test_map.py::test_output_queue_size
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=21) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 6 warnings in 0.16s
+===RUNNER===pytest
+===DONE===

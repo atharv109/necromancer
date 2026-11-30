@@ -1,0 +1,60 @@
+_____________________ ERROR collecting tests/test_model.py _____________________
+ImportError while importing test module '/work/src/mest-0.1.0a0/tests/test_model.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_model.py:5: in <module>
+    from tests.common import MyTestModel
+tests/common.py:4: in <module>
+    from mest.app import MestConfig
+mest/app/__init__.py:1: in <module>
+    from mest.app.mest_app import Mest
+mest/app/mest_app.py:6: in <module>
+    from flask import Flask
+/tmp/.local/lib/python3.13/site-packages/flask/__init__.py:14: in <module>
+    from jinja2 import escape
+/tmp/.local/lib/python3.13/site-packages/jinja2/__init__.py:12: in <module>
+    from .environment import Environment
+/tmp/.local/lib/python3.13/site-packages/jinja2/environment.py:25: in <module>
+    from .defaults import BLOCK_END_STRING
+/tmp/.local/lib/python3.13/site-packages/jinja2/defaults.py:3: in <module>
+    from .filters import FILTERS as DEFAULT_FILTERS  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/jinja2/filters.py:13: in <module>
+    from markupsafe import soft_unicode
+E   ImportError: cannot import name 'soft_unicode' from 'markupsafe' (/tmp/.local/lib/python3.13/site-packages/markupsafe/__init__.py)
+____________________ ERROR collecting tests/test_router.py _____________________
+ImportError while importing test module '/work/src/mest-0.1.0a0/tests/test_router.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_router.py:6: in <module>
+    from mest.app import Mest
+mest/app/__init__.py:1: in <module>
+    from mest.app.mest_app import Mest
+mest/app/mest_app.py:6: in <module>
+    from flask import Flask
+/tmp/.local/lib/python3.13/site-packages/flask/__init__.py:14: in <module>
+    from jinja2 import escape
+/tmp/.local/lib/python3.13/site-packages/jinja2/__init__.py:12: in <module>
+    from .environment import Environment
+/tmp/.local/lib/python3.13/site-packages/jinja2/environment.py:25: in <module>
+    from .defaults import BLOCK_END_STRING
+/tmp/.local/lib/python3.13/site-packages/jinja2/defaults.py:3: in <module>
+    from .filters import FILTERS as DEFAULT_FILTERS  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/jinja2/filters.py:13: in <module>
+    from markupsafe import soft_unicode
+E   ImportError: cannot import name 'soft_unicode' from 'markupsafe' (/tmp/.local/lib/python3.13/site-packages/markupsafe/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_app.py
+ERROR tests/test_model.py
+ERROR tests/test_router.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.24s
+===RUNNER===pytest
+===DONE===

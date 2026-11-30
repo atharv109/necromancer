@@ -1,0 +1,60 @@
+    @mock.patch.object(argparse.ArgumentParser, 'parse_args')
+    def test_argparse_parse_args_error(
+        mock_parse_args,
+        mock_log_and_exit,
+        mock_print_help,
+        custom_argument_parser,
+        error_type,
+        should_call_help):
+        expected_map = ARGPARSE_ERROR_MAP.get(error_type)
+>       mock_parse_args.side_effect = expected_map['exception'](
+            *expected_map['exception_args'],
+            **expected_map['exception_kwargs'])
+tests/test_argparse.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/argparse.py:759: in __init__
+    self.argument_name = _get_action_name(argument)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+argument = <Mock id='138581497011504'>
+    def _get_action_name(argument):
+        if argument is None:
+            return None
+        elif argument.option_strings:
+            return '/'.join(argument.option_strings)
+        elif argument.metavar not in (None, SUPPRESS):
+            metavar = argument.metavar
+            if not isinstance(metavar, tuple):
+                return metavar
+            if argument.nargs == ZERO_OR_MORE and len(metavar) == 2:
+                return '%s[, %s]' % metavar
+            elif argument.nargs == ONE_OR_MORE:
+                return '%s[, %s]' % metavar
+            else:
+                return ', '.join(metavar)
+        elif argument.dest not in (None, SUPPRESS):
+            return argument.dest
+        elif argument.choices:
+>           return '{%s}' % ','.join(map(str, argument.choices))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: 'Mock' object is not iterable
+/usr/local/lib/python3.13/argparse.py:746: TypeError
+=============================== warnings summary ===============================
+cosmocrat/helper_functions.py:44
+  /work/src/cosmocrat-cli-1.0.0/cosmocrat/helper_functions.py:44: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if return_code is not 0:
+cosmocrat/helper_functions.py:73
+  /work/src/cosmocrat-cli-1.0.0/cosmocrat/helper_functions.py:73: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if index is not -1:
+tests/test_argparse.py:106
+  /work/src/cosmocrat-cli-1.0.0/tests/test_argparse.py:106: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if error_type is 'command':
+cosmocrat/start.py:33
+  /work/src/cosmocrat-cli-1.0.0/cosmocrat/start.py:33: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if hasattr(arg_exc, 'argument') and getattr(arg_exc.argument, 'dest') is 'command':
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_argparse.py::test_argparse_parse_args_error[argument-False]
+=================== 1 failed, 63 passed, 4 warnings in 0.25s ===================
+===RUNNER===pytest
+===DONE===

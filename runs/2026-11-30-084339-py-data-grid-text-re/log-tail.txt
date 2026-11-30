@@ -1,0 +1,60 @@
+        :return: a :class:`_engine.Result` object.
+        """
+        distilled_parameters = _distill_params_20(parameters)
+        try:
+            meth = statement._execute_on_connection
+        except AttributeError as err:
+>           raise exc.ObjectNotExecutableError(statement) from err
+E           sqlalchemy.exc.ObjectNotExecutableError: Not an executable object: 'CREATE TABLE sales_by_day(\nsale_date date,\nunits_sold int,\ngross_sales double\n);'
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1492: ObjectNotExecutableError
+=============================== warnings summary ===============================
+tests/test_data_grid_text_reader_with_postgresql.py:24
+  /work/src/py-data-grid-text-reader-1.0.4/tests/test_data_grid_text_reader_with_postgresql.py:24: PytestWarning: cannot discover fixture 'db_connection_uri' because it is wrapped by @classmethod; place @pytest.fixture above @classmethod
+    @classmethod
+tests/test_data_grid_text_reader_with_snowflake.py:25
+  /work/src/py-data-grid-text-reader-1.0.4/tests/test_data_grid_text_reader_with_snowflake.py:25: PytestWarning: cannot discover fixture 'db_connection_uri' because it is wrapped by @classmethod; place @pytest.fixture above @classmethod
+    @classmethod
+tests/test_data_grid_text_reader_with_sqlite.py:25
+  /work/src/py-data-grid-text-reader-1.0.4/tests/test_data_grid_text_reader_with_sqlite.py:25: PytestWarning: fixture 'db_connection_uri' is wrapped by @staticmethod above @pytest.fixture; place @pytest.fixture above @staticmethod
+    @staticmethod
+tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_data_types_not_specified
+  /usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Module-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'db_connection' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_data_types_not_specified
+  /usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Module-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the '_DatabaseTestBase__before_and_after_all_tests' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_data_types_not_specified
+  /usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Module-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the '_before_and_after_all_tests' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_swhalen.py::test_without_data_grid_text_reader - sqlalchemy...
+FAILED tests/test_swhalen.py::test_using_data_grid_text_reader - sqlalchemy.e...
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_data_types_not_specified
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_row_delimiters_not_present
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_with_multiple_data_type_declarations
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_default_data_type_specified
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_data_does_not_match_declared_data_type
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_data_does_not_match_default_data_type
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_default_data_type_overridden
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_values_are_null_and_data_types_not_specified
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_values_are_null_and_data_types_are_specified
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_values_are_empty_and_data_types_are_specified
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_with_no_data_rows_and_data_types_not_specified
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_with_no_data_rows_and_data_types_specified
+ERROR tests/test_data_grid_text_reader_with_sqlite.py::TestDataGridTextReaderWithSQLite::test_save_as_table_when_data_types_specified
+2 failed, 27 passed, 27 skipped, 6 warnings, 13 errors in 0.56s
+===RUNNER===pytest
+===DONE===

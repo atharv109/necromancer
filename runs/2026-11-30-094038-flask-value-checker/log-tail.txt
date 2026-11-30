@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /work/src/flask-value-checker-1.1
+configfile: pytest.ini
+collecting ... collected 8 items
+tests/test_ValueChecker.py::test_simple_pass PASSED
+tests/test_ValueChecker.py::test_simple_fail PASSED
+tests/test_ValueChecker.py::test_optional_field PASSED
+tests/test_ValueChecker.py::test_string_length_limits PASSED
+tests/test_ValueChecker.py::test_string_accept PASSED
+tests/test_ValueChecker.py::test_int_limits PASSED
+tests/test_ValueChecker.py::test_bad_syntax PASSED
+tests/test_simple_flask.py::test_simple_flask PASSED
+============================== 8 passed in 0.11s ===============================
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        }
+      )
+tests/test_train.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+yann/train/supervised.py:176: in __init__
+    self.model = resolve.model(
+yann/config/registry.py:112: in __call__
+    return self.resolve(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <yann.config.registry.Resolver object at 0x795deb8f01f0>, x = None
+required = True, validate = <built-in function callable>, instance = True
+types = None, init = None, args = (), kwargs = {}
+    def resolve(
+        self,
+        x,
+        required=False,
+        validate=None,
+        instance=True,
+        types=None,
+        init=None,
+        args=None,
+        kwargs=None
+    ):
+      initial = x
+      if isinstance(x, str):
+        record = self.registry[x]
+        x = record.x
+        if record.init:
+          x = record.init(x, *(args or ()), **(kwargs or {}))
+      if instance and isinstance(x, type):
+        init = init or default.init
+        x = init(x, *(args or ()), **(kwargs or {}))
+      if not required and x is None:
+        return x
+      elif required and x is None:
+>       raise ResolutionError("Could not resolve to a value and was required")
+E       yann.config.registry.ResolutionError: Could not resolve to a value and was required
+yann/config/registry.py:96: ResolutionError
+=============================== warnings summary ===============================
+yann/contrib/pretrained.py:14
+  /work/src/yann-0.0.40/yann/contrib/pretrained.py:14: DeprecationWarning: The 'warn' function is deprecated, use 'warning' instead
+    logging.warn(
+tests/test_train.py:19
+  /work/src/yann-0.0.40/tests/test_train.py:19: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+tests/test_export.py::test_export_traced
+  /tmp/.local/lib/python3.13/site-packages/torch/jit/_trace.py:1006: FutureWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+tests/test_export.py::test_export_traced
+  /tmp/.local/lib/python3.13/site-packages/torch/jit/_trace.py:1145: FutureWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_export.py::test_export_traced - AssertionError: assert False
+FAILED tests/test_export.py::test_export_pickled - _pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+FAILED tests/test_train.py::test_train[cpu] - TypeError: too many positional ...
+FAILED tests/test_train.py::test_transforms - yann.config.registry.Resolution...
+4 failed, 17 passed, 1 skipped, 4 warnings in 10.80s
+===RUNNER===pytest
+===DONE===

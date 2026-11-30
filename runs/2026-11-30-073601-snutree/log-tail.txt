@@ -1,0 +1,60 @@
+ImportError while importing test module '/work/src/snutree-0.3.0/tests/test_writers_dot.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_writers_dot.py:2: in <module>
+    from snutree.schemas.basic import KeylessMember
+/tmp/.local/lib/python3.13/site-packages/pluginbase.py:438: in plugin_import
+    return self._system_import(import_name, globals, locals,
+snutree/schemas/basic.py:5: in <module>
+    from snutree.tree import Member
+/tmp/.local/lib/python3.13/site-packages/pluginbase.py:438: in plugin_import
+    return self._system_import(import_name, globals, locals,
+snutree/tree.py:5: in <module>
+    from networkx import DiGraph
+/tmp/.local/lib/python3.13/site-packages/pluginbase.py:438: in plugin_import
+    return self._system_import(import_name, globals, locals,
+/tmp/.local/lib/python3.13/site-packages/networkx/__init__.py:84: in <module>
+    import networkx.generators
+/tmp/.local/lib/python3.13/site-packages/pluginbase.py:438: in plugin_import
+    return self._system_import(import_name, globals, locals,
+/tmp/.local/lib/python3.13/site-packages/networkx/generators/__init__.py:5: in <module>
+    from networkx.generators.classic import *
+/tmp/.local/lib/python3.13/site-packages/pluginbase.py:438: in plugin_import
+    return self._system_import(import_name, globals, locals,
+/tmp/.local/lib/python3.13/site-packages/networkx/generators/classic.py:21: in <module>
+    from networkx.algorithms.bipartite.generators import complete_bipartite_graph
+/tmp/.local/lib/python3.13/site-packages/pluginbase.py:438: in plugin_import
+    return self._system_import(import_name, globals, locals,
+/tmp/.local/lib/python3.13/site-packages/networkx/algorithms/__init__.py:12: in <module>
+    from networkx.algorithms.dag import *
+/tmp/.local/lib/python3.13/site-packages/pluginbase.py:438: in plugin_import
+    return self._system_import(import_name, globals, locals,
+/tmp/.local/lib/python3.13/site-packages/networkx/algorithms/dag.py:2: in <module>
+    from fractions import gcd
+E   ImportError: cannot import name 'gcd' from 'fractions' (/usr/local/lib/python3.13/fractions.py)
+=============================== warnings summary ===============================
+snutree/__init__.py:1
+  /work/src/snutree-0.3.0/snutree/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import get_distribution, DistributionNotFound
+../../../usr/local/lib/python3.13/site-packages/_pytest/python.py:144
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_semester.py::test_sorting, argvalues type: permutations
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_combine_names.py
+ERROR tests/test_deep_update.py
+ERROR tests/test_examples.py
+ERROR tests/test_readers.py
+ERROR tests/test_sigmanu.py
+ERROR tests/test_tree.py
+ERROR tests/test_writers_dot.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 skipped, 2 warnings, 7 errors in 0.35s
+===RUNNER===pytest
+===DONE===

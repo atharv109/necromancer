@@ -1,0 +1,9 @@
+.........................                                                [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/cerberus/validator.py:1614
+  /tmp/.local/lib/python3.13/site-packages/cerberus/validator.py:1614: DeprecationWarning: Methods for type testing are deprecated, use TypeDefinition and the 'types_mapping'-property of a Validator-instance instead.
+    warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 1 warning in 0.27s
+===RUNNER===pytest
+===DONE===

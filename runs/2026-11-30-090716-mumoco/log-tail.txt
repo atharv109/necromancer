@@ -1,0 +1,37 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: mumoco (unittest.loader._FailedTest.mumoco)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: mumoco
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/mumoco-0.3.3/mumoco/__init__.py", line 7, in <module>
+    from .conanbuilder.configreader import ConfigReader
+  File "/work/src/mumoco-0.3.3/mumoco/conanbuilder/configreader.py", line 14, in <module>
+    @dataclass
+     ^^^^^^^^^
+  File "/usr/local/lib/python3.13/dataclasses.py", line 1354, in dataclass
+    return wrap(cls)
+  File "/usr/local/lib/python3.13/dataclasses.py", line 1344, in wrap
+    return _process_class(cls, init, repr, eq, order, unsafe_hash,
+                          frozen, match_args, kw_only, slots,
+                          weakref_slot)
+  File "/usr/local/lib/python3.13/dataclasses.py", line 1008, in _process_class
+    cls_fields.append(_get_field(cls, name, type, kw_only))
+                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dataclasses.py", line 860, in _get_field
+    raise ValueError(f'mutable default {type(f.default)} for field '
+                     f'{f.name} is not allowed: use default_factory')
+ValueError: mutable default <class 'mumoco.conanbuilder.signature.Signature'> for field signature is not allowed: use default_factory
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

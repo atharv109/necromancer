@@ -1,0 +1,22 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796029037.329519      31 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+I0000 00:00:1796029037.435628      31 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796029038.653662      31 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796029039.944037      67 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+I0000 00:00:1796029039.993507      67 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796029041.063715      67 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

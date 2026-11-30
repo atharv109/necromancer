@@ -1,0 +1,39 @@
+............F........................F..                                 [100%]
+=================================== FAILURES ===================================
+__________________________ test_get_code_by_filename ___________________________
+    def test_get_code_by_filename():
+>       check_bytecode("peer_to_peer_with_metadata")
+test/test_bytecode.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_bytecode.py:6: in check_bytecode
+    code = get_code_by_filename(f"transaction_scripts/{name}.mv")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+script_file = 'transaction_scripts/peer_to_peer_with_metadata.mv'
+    def get_code_by_filename(script_file):
+>       with open(script_file, 'rb') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'transaction_scripts/peer_to_peer_with_metadata.mv'
+libra/bytecode.py:29: FileNotFoundError
+_______________________________ test_status_code _______________________________
+    def test_status_code():
+        assert StatusCode.INVALID_SIGNATURE == 1
+        assert isinstance(StatusCode.INVALID_SIGNATURE, int)
+        assert StatusCode.UNKNOWN_STATUS == Uint64.max_value
+>       assert StatusCode.get_name(1) == "INVALID_SIGNATURE"
+E       AssertionError: assert '_use_args_' == 'INVALID_SIGNATURE'
+E         
+E         - INVALID_SIGNATURE
+E         + _use_args_
+test/test_vm_error.py:11: AssertionError
+=============================== warnings summary ===============================
+test/test_ledger_info.py::test_time
+  /work/src/libra-core-0.9.7/test/test_ledger_info.py:20: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    utcnow = datetime.utcnow().timestamp()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_bytecode.py::test_get_code_by_filename - FileNotFoundError: ...
+FAILED test/test_vm_error.py::test_status_code - AssertionError: assert '_use...
+2 failed, 38 passed, 1 warning in 0.16s
+===RUNNER===pytest
+===DONE===

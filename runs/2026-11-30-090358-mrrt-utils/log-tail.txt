@@ -1,0 +1,60 @@
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mrrt/utils/tests/test_masking.py:5: in <module>
+    from mrrt.utils import embed, masker, have_cupy, ArrayMasker
+mrrt/__init__.py:1: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+________________ ERROR collecting mrrt/utils/tests/test_misc.py ________________
+ImportError while importing test module '/work/src/mrrt.utils-0.2.2/mrrt/utils/tests/test_misc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mrrt/utils/tests/test_misc.py:7: in <module>
+    from mrrt import utils
+mrrt/__init__.py:1: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+______________ ERROR collecting mrrt/utils/tests/test_phantom.py _______________
+ImportError while importing test module '/work/src/mrrt.utils-0.2.2/mrrt/utils/tests/test_phantom.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mrrt/utils/tests/test_phantom.py:4: in <module>
+    from mrrt.utils import ImageGeometry, ellipse_im
+mrrt/__init__.py:1: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+____________ ERROR collecting mrrt/utils/tests/test_power_method.py ____________
+ImportError while importing test module '/work/src/mrrt.utils-0.2.2/mrrt/utils/tests/test_power_method.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mrrt/utils/tests/test_power_method.py:6: in <module>
+    from mrrt import utils
+mrrt/__init__.py:1: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR mrrt/utils/tests/test_cupy.py
+ERROR mrrt/utils/tests/test_fft.py
+ERROR mrrt/utils/tests/test_hist.py
+ERROR mrrt/utils/tests/test_masking.py
+ERROR mrrt/utils/tests/test_misc.py
+ERROR mrrt/utils/tests/test_phantom.py
+ERROR mrrt/utils/tests/test_power_method.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!!
+7 errors in 0.35s
+===RUNNER===pytest
+===DONE===
