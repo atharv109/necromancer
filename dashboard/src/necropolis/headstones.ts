@@ -45,18 +45,29 @@ function districtGraves(
   const total = tally.alive + tally.dead + tally.risen
   const order: number[] = Array.from({ length: total }, (_, i) => i)
   order.sort((a, b) => hash32(killer, a) - hash32(killer, b))
-  const stateOf = new Map<number, GraveState>()
-  let i = 0
-  for (const source of order) {
-    stateOf.set(source, i < tally.risen ? 'risen' : i < tally.risen + tally.alive ? 'alive' : 'dead')
-    i++
-  }
-  return order.map((source) => {
+  const place = (source: number) => {
     const r = radius * Math.sqrt((source + 0.5) / total)
     const angle = source * GOLDEN + (hash32(killer, source) - 0.5) * 0.7
+    return { x: center.x + Math.cos(angle) * r, z: center.y + Math.sin(angle) * r }
+  }
+  // the rising sits on the rim facing outward, so the shot inside the patch
+  // sees the glowing graves in front of it (counts per district are unchanged)
+  const outward = center.clone().normalize()
+  const project = (source: number) => {
+    const p = place(source)
+    return (p.x - center.x) * outward.x + (p.z - center.y) * outward.y
+  }
+  const rimOrder = [...order].sort((a, b) => project(b) - project(a))
+  const risenSet = new Set(rimOrder.slice(0, tally.risen))
+  const rest = order.filter((source) => !risenSet.has(source))
+  const stateOf = new Map<number, GraveState>()
+  risenSet.forEach((source) => stateOf.set(source, 'risen'))
+  rest.forEach((source, i) => stateOf.set(source, i < tally.alive ? 'alive' : 'dead'))
+  return order.map((source) => {
+    const { x, z } = place(source)
     return {
-      x: center.x + Math.cos(angle) * r,
-      z: center.y + Math.sin(angle) * r,
+      x,
+      z,
       state: stateOf.get(source) ?? 'dead',
       tilt: (hash32(killer, source + 61) - 0.5) * 0.16,
       spin: hash32(killer, source + 62) * Math.PI * 2,

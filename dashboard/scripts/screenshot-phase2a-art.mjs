@@ -77,19 +77,20 @@ try {
   await page.waitForTimeout(1800)
   await shot('curse')
 
-  // (d) versioneer crypt close-up (captured just below the anchor — the
-  // measured ScrollTrigger progress runs ≈0.016 deep-progress high)
-  await toProgress(0.72)
-  await page.waitForTimeout(1800)
-  await shot('crypt')
-
-  // (c) THE RISING, landed: chapter 5 starts at 470/1020 of the track, and its
-  // sticky panel holds the counter centred. Wait for the rise to finish
-  // (stagger 3.2 s + duration 1.15 s) and for the count-up to land.
+  // (c) THE RISING, landed: the rise starts at chapter 5 (RISE_TRIGGER) on wall
+  // time, so wait for it to finish (stagger 3.2 s + duration 1.15 s) and for the
+  // count-up to land, then move the camera to the rising shot inside the Garden.
   await toProgress(0.4608 + 0.004)
   await page.waitForFunction(() => (window.__necroRise?.t ?? 0) > 5.5, null, { timeout: 60000 })
   await page.waitForTimeout(3000)
+  await toProgress(0.655)
+  await page.waitForTimeout(1500)
   await shot('rising')
+
+  // (d) versioneer crypt hero (the crypt close-up pose)
+  await toProgress(0.735)
+  await page.waitForTimeout(1800)
+  await shot('crypt')
 
   // (e) explore — free eye-level camera in the rows (capture only)
   await page.goto(`${base}/?view=explore&measure=1`)

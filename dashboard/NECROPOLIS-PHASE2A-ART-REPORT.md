@@ -59,10 +59,10 @@ Captured on **hardware WebGL** (headed Chromium, `--use-angle=d3d11`, Intel Iris
 Chromium with GPU does not composite frames into `page.screenshot`, so these are real frames. The
 Phase A rule still stands: software-GL numbers are not GPU numbers, and no frame time is claimed here.
 
-- `necro-phase2a-art-hero.png`: camera {"progress":0,"cam":[0,1.8,164]}, visible signs []; counter "0"; story numbers "47", "0 → 730"
-- `necro-phase2a-art-curse.png`: camera {"progress":0.2114,"cam":[8.5,1.5,149.4]}, visible signs ["PEP 594 Catacombs","imp Vault"]; counter "0"; story numbers "47", "0 → 730"
-- `necro-phase2a-art-crypt.png`: camera {"progress":0.7351,"cam":[50,1.7,-62]}, visible signs []; counter "221"; story numbers "47", "0 → 730"; rise t 3.25 s, emissive 1.47
-- `necro-phase2a-art-rising.png`: camera {"progress":0.4701,"cam":[43.1,6.6,-112.4]}, visible signs []; counter "221"; story numbers "47", "0 → 730"; rise t 9.29 s, emissive 1.70
+- `necro-phase2a-art-hero.png`: camera {"progress":0,"cam":[0,1.3,164]}, visible signs []; counter "0"; story numbers "47", "0 → 730"
+- `necro-phase2a-art-curse.png`: camera {"progress":0.2114,"cam":[-65.8,1.2,81.9]}, visible signs ["imp Vault","third-party change Chapel"]; counter "0"; story numbers "47", "0 → 730"
+- `necro-phase2a-art-rising.png`: camera {"progress":0.6677,"cam":[-108.4,0.6,-34.2]}, visible signs []; counter "221"; story numbers "47", "0 → 730"; rise t 11.51 s, emissive 1.70
+- `necro-phase2a-art-crypt.png`: camera {"progress":0.7507,"cam":[60.1,1.2,-72.8]}, visible signs []; counter "221"; story numbers "47", "0 → 730"; rise t 15.82 s, emissive 1.70
 - `necro-phase2a-art-explore.png`: camera null, visible signs ["undeclared dependency Mausoleum","test-expectation drift Garden"]; counter "0"; story numbers "47", "0 → 730"
 
 ## Checks (run by the generator, fail on mismatch)
@@ -72,15 +72,11 @@ Phase A rule still stands: software-GL numbers are not GPU numbers, and no frame
 - pass: ezodf story on the rising frame equals featured.json (frame "0 → 730", import 0 → 730)
 - pass: district brought-back sum equals the counter total (districts 221, counter 221)
 - pass: world instances equal the import graves total (world 30173, import 30173)
-- pass: rising frame captured at a landed rise (t > 5.5 s) (t 9.29)
+- pass: rising frame captured at a landed rise (t > 5.5 s) (t 11.51)
 
-## Contrast (measured on the rising frame; AA = 4.5:1 body text, 3:1 large text)
+## Contrast
 
-- subtitle 'raised and proven by their own tests': 8.50:1 (needs 4.5:1) pass
-- story line 'one stale file raised N packages': 4.96:1 (needs 4.5:1) pass
-- eyebrow 'THE RISING': 4.73:1 (needs 4.5:1) pass
-- counter (large text): 4.38:1 (needs 3:1) pass
-- story heading 'The versioneer Crypt': 13.88:1 (needs 4.5:1) pass
+Not measured in this run.
 
 ## Judgment calls
 

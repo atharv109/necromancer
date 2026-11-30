@@ -50,29 +50,63 @@ const CAPACITY = { full: 24000, sampled: 6000 } as const
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 
+type Frame = { name: 'pine' | 'pine-crooked' | 'lightpost-single'; right: number; fwd: number; height: number }
+type Pose = {
+  at: number
+  pos: [number, number, number]
+  /** ground point the shot faces; only its x/z direction is used */
+  look: [number, number, number]
+  /** tan of the pitch: the shot is tilted up so the horizon sits near two-thirds height */
+  pitch?: number
+  /** foreground props at the frame edges, in the camera's right/forward axes */
+  frame?: Frame[]
+}
+
 /**
- * One composed shot per chapter, eye-level (≈1.6 m) except the ch5 crane.
- * `at` is the scroll progress the pose should be reached at; the rig walks
- * the spline between anchors, so the crane is mid-ch5 and the crypt
- * close-up lands on the ch5 story band.
+ * Composed shots, one per chapter stop, low (≈1.2 m) and inside the graves.
+ * Each shot stands in or beside a district patch so headstones fill the near
+ * and middle of the frame. `at` is the scroll progress the pose is reached at.
  */
-function poseList(): { at: number; pos: [number, number, number]; look: [number, number, number] }[] {
+function poseList(): Pose[] {
   return [
-    { at: 0,      pos: [0, 1.75, 164], look: [0, 2.6, 50] },   // the gate (hero)
-    { at: 0.12,   pos: [0, 1.65, 104], look: [0, 1.9, -10] },  // down the avenue
-    { at: 0.216,  pos: [10, 1.5, 150], look: [55, 0.9, 124] },  // inside the rows (curse chapter)
-    { at: 0.315,  pos: [80, 1.7, 118], look: [124, 1.1, 60] }, // deeper into the field
-    { at: 0.4,    pos: [58, 1.8, -71], look: [69, 2.3, -82] }, // into the crypt patch
-    { at: 0.58,   pos: [26, 14, -148], look: [0, 1.6, -102] }, // the crane (mid-ch5)
-    { at: 0.655,  pos: [84, 1.7, -70], look: [69, 2.0, -86] }, // the rising, east of the crypt patch
-    { at: 0.735,  pos: [50, 1.7, -62], look: [64, 2.3, -80] }, // the crypt close-up
-    { at: 1,      pos: [-155, 2.2, 10], look: [-178, 1.2, -55] }, // out in the west rows
+    { at: 0,     pos: [0, 1.3, 164],  look: [0, 0, 50] },                                    // the gate (hero)
+    { at: 0.12,  pos: [0, 1.2, 104],  look: [0, 0, -10], frame: [
+      { name: 'pine', right: 7.5, fwd: 4, height: 9 },
+      { name: 'pine-crooked', right: -8, fwd: 2, height: 8 },
+    ] },                                                                                     // down the avenue
+    { at: 0.216, pos: [-66.2, 1.2, 78.3], look: [-88.8, 0, 105], frame: [
+      { name: 'pine', right: 5.2, fwd: 5, height: 9 },
+      { name: 'lightpost-single', right: -4.5, fwd: 6, height: 3.2 },
+    ] },                                                                                     // inside the Mausoleum rows (curse)
+    { at: 0.315, pos: [0, 1.2, -96.5], look: [0, 0, -131.5], frame: [
+      { name: 'pine-crooked', right: -5, fwd: 4.5, height: 8.5 },
+    ] },                                                                                     // deeper: the Quarter
+    { at: 0.4,   pos: [62.9, 1.3, -62.9], look: [69.4, 0, -82.1], frame: [
+      { name: 'lightpost-single', right: 4.2, fwd: 3, height: 3.2 },
+      { name: 'lightpost-single', right: -4.2, fwd: 3, height: 3.2 },
+    ] },                                                                                     // approach to the crypt
+    { at: 0.58,  pos: [26, 14, -148],  look: [0, 0, -102], pitch: -0.25 },                  // the crane (mid-ch5)
+    { at: 0.655, pos: [-122.8, 1.2, -34.4], look: [-144.1, 0, -40.4], frame: [
+      { name: 'pine', right: 5, fwd: 4, height: 10 },
+      { name: 'pine-crooked', right: -6, fwd: 6, height: 9 },
+    ] },                                                                                     // the rising, inside the Garden
+    { at: 0.735, pos: [62.4, 1.2, -74.4], look: [69.4, 0, -82.1], frame: [
+      { name: 'lightpost-single', right: 4.8, fwd: 2.5, height: 3.2 },
+      { name: 'lightpost-single', right: -4.8, fwd: 2.5, height: 3.2 },
+    ] },                                                                                     // the crypt close-up
+    { at: 1,     pos: [-155, 1.2, 10], look: [-178, 0, -55] },                               // out in the west rows
   ]
 }
 
+const POSES = poseList()
+/** tan(9.8°): the default shot tilt; the horizon lands at two-thirds height */
+const PITCH = 0.173
+/** keep graves this far from the camera's path so the walker is never inside one */
+const PATH_CLEARANCE = 2.2
+
 function CameraRig() {
   const { camera } = useThree()
-  const poses = useMemo(() => poseList(), [])
+  const poses = POSES
   const posCurve = useMemo(
     () => new THREE.CatmullRomCurve3(poses.map((pose) => new THREE.Vector3(...pose.pos)), false, 'catmullrom', 0.4),
     [poses],
@@ -96,7 +130,12 @@ function CameraRig() {
     const local = clamp01((p - poses[i].at) / (span || 1))
     const t = (i + local) / n
     camera.position.copy(posCurve.getPoint(t))
-    camera.lookAt(lookCurve.getPoint(t))
+    const target = lookCurve.getPoint(t)
+    const reach = Math.hypot(target.x - camera.position.x, target.z - camera.position.z)
+    const pitchA = poses[i].pitch ?? PITCH
+    const pitchB = poses[i + 1].pitch ?? PITCH
+    const pitch = pitchA + (pitchB - pitchA) * local
+    camera.lookAt(target.x, camera.position.y + reach * pitch, target.z)
     window.__necroCam = {
       progress: +p.toFixed(4),
       cam: [+camera.position.x.toFixed(1), +camera.position.y.toFixed(1), +camera.position.z.toFixed(1)],
@@ -397,6 +436,37 @@ function Pines() {
   )
 }
 
+/**
+ * Foreground framing: trunks, lightposts and the like placed at the frame
+ * edges of each composed shot, in that shot's own right/forward axes so they
+ * stay at the same place in the frame as the camera moves through the shot.
+ */
+function Framing() {
+  const items = useMemo(() => POSES.flatMap((pose, pi) => (pose.frame ?? []).map((frame, fi) => {
+    const dx = pose.look[0] - pose.pos[0]
+    const dz = pose.look[2] - pose.pos[2]
+    const len = Math.hypot(dx, dz) || 1
+    const fx = dx / len
+    const fz = dz / len
+    const rx = -fz
+    const rz = fx
+    return {
+      key: `${pi}-${fi}`,
+      name: frame.name,
+      position: [pose.pos[0] + rx * frame.right + fx * frame.fwd, 0, pose.pos[2] + rz * frame.right + fz * frame.fwd] as [number, number, number],
+      height: frame.height,
+      rotationY: hash32('frame', pi * 10 + fi) * Math.PI * 2,
+    }
+  })), [])
+  return (
+    <>
+      {items.map((item) => (
+        <Prop key={item.key} name={item.name} position={item.position} rotationY={item.rotationY} height={item.height} />
+      ))}
+    </>
+  )
+}
+
 /** Ground: Poly Haven mud-leaves (CC0), tiled; receives the moonlight shadows. */
 function Ground() {
   const base = import.meta.env.BASE_URL
@@ -634,6 +704,7 @@ function Models({ data, caps, pools, risen, regions, cryptCenter }: {
       <EntranceGate />
       <Prop name="crypt-a" position={[cryptCenter.x, 0, cryptCenter.z]} rotationY={0.35} height={3.4} />
       <Pines />
+      <Framing />
       <Lightposts />
       <DistrictSigns regions={regions} />
     </>
@@ -653,6 +724,25 @@ export default function World({ data, caps }: { data: NecroData; caps: Caps }) {
   const stride = caps.mobile && data.total > CAPACITY.sampled ? Math.ceil(data.total / CAPACITY.sampled) : 1
   const regions = useMemo(() => buildRegions({ districts: data.districts, plain: data.plain }, stride), [data.districts, data.plain, stride])
   const cleared = useMemo(() => {
+    // push graves off the camera's path: displaced, never removed, so every
+    // package still stands in the world (the instance count is checked)
+    const path = new THREE.CatmullRomCurve3(POSES.map((pose) => new THREE.Vector3(...pose.pos)), false, 'catmullrom', 0.4).getPoints(400)
+    const clearSq = PATH_CLEARANCE * PATH_CLEARANCE
+    for (const region of regions) {
+      for (const grave of region.graves) {
+        let best = Infinity
+        let near = path[0]
+        for (const point of path) {
+          const d2 = (grave.x - point.x) ** 2 + (grave.z - point.z) ** 2
+          if (d2 < best) { best = d2; near = point }
+        }
+        if (best < clearSq && best > 1e-6) {
+          const d = Math.sqrt(best)
+          grave.x = near.x + ((grave.x - near.x) / d) * PATH_CLEARANCE
+          grave.z = near.z + ((grave.z - near.z) / d) * PATH_CLEARANCE
+        }
+      }
+    }
     // carve a clearing for the versioneer crypt hero prop
     const crypt = regions.find((region) => region.killer === 'configparser / versioneer.py')
     if (!crypt) return regions
