@@ -1,0 +1,66 @@
+frame hero: {"cam":{"progress":0,"cam":[0,1.8,164]},"visible":[],"rise":null}
+frame curse: {"cam":{"progress":0.2114,"cam":[8.5,1.5,149.4]},"visible":["PEP 594 Catacombs","imp Vault"],"rise":null}
+frame crypt: {"cam":{"progress":0.7351,"cam":[50,1.7,-62]},"visible":[],"rise":{"progress":0.7351,"emissive":1.48,"t":3.3}}
+frame rising: {"cam":{"progress":0.6572,"cam":[84.2,1.6,-69.1]},"visible":[],"rise":{"progress":0.6572,"emissive":1.7,"t":8.71}}
+frame explore: {"cam":null,"visible":["undeclared dependency Mausoleum","test-expectation drift Garden"],"rise":null}
+{
+  "stats": {
+    "instances": 27173,
+    "drawCalls": 1,
+    "pools": 15
+  },
+  "cam": null,
+  "onScreen": {
+    "instances": 27173,
+    "pools": 15,
+    "title": "Necromancer"
+  },
+  "signs": [
+    {
+      "label": "pkg_resources Quarter",
+      "x": 0,
+      "z": -123.6
+    },
+    {
+      "label": "distutils Ruins",
+      "x": 128.6,
+      "z": -35.9
+    },
+    {
+      "label": "collections ABCs Yard",
+      "x": 128.6,
+      "z": 35.9
+    },
+    {
+      "label": "PEP 594 Catacombs",
+      "x": 80.3,
+      "z": 95.1
+    },
+    {
+      "label": "imp Vault",
+      "x": 0,
+      "z": 118.5
+    },
+    {
+      "label": "undeclared dependency Mausoleum",
+      "x": -81.8,
+      "z": 96.9
+    },
+    {
+      "label": "third-party change Chapel",
+      "x": -129.8,
+      "z": 36.3
+    },
+    {
+      "label": "test-expectation drift Garden",
+      "x": -143.2,
+      "z": -40
+    },
+    {
+      "label": "toolchain Works",
+      "x": -82.8,
+      "z": -98
+    }
+  ]
+}
+Phase 2a art frames captured with zero console errors

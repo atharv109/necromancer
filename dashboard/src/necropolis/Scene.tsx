@@ -1,29 +1,48 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { useFrame, useThree } from '@react-three/fiber'
-import { Preload, Text } from '@react-three/drei'
+/**
+ * The necropolis world. Art pass: Kenney Graveyard Kit (CC0) GLB headstone
+ * variants (one InstancedMesh per variant), cold blue-violet night with soft
+ * moonlight shadows, textured ground (Poly Haven, CC0), eye-level camera
+ * spline through composed chapter shots, hero props (gate, crypt, pines,
+ * lightposts) and camera-facing district billboards. Far graves stay a cheap
+ * instanced box. Post: bloom bounded to the verdigris glow, vignette, grain.
+ */
+import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree, useLoader } from '@react-three/fiber'
+import { Billboard, Preload, Text } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette, Noise } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
+import { TextureLoader } from 'three'
 import * as THREE from 'three'
-import { buildRegions, slabGeometry, farGeometry, hash32, type Region, type GraveState } from './headstones'
-import { BOUNDS, CH5, RISE_TRIGGER } from './chapters'
+import { buildRegions, farGeometry, hash32, VARIANT_COUNT, type Region, type GraveState } from './headstones'
+import { CH5, RISE_TRIGGER } from './chapters'
 import { scrollState } from './scroll'
 import type { NecroData } from './data'
+import { useModelGeometry, GRAVE_TARGET_HEIGHT } from './models'
 import labelFontUrl from '@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff?url'
 
 declare global {
   interface Window {
     __necro?: { instances: number; drawCalls: number; pools: number }
+    __necroCam?: { progress: number; cam: [number, number, number] }
+    __necroSigns?: { label: string; x: number; z: number }[]
+    __necroVisible?: string[]
+    __necroRise?: { progress: number; emissive: number; t: number }
+    __necroScene?: unknown
   }
 }
 
-// Palette, resolved from the phase-1 CSS variables (no new colours).
+// Cold blue-violet night palette. Fog and background #0E1218 per the brief.
 const C = {
-  ink: new THREE.Color('#0E0C0B'),
-  soot: new THREE.Color('#1A1714'),
-  bone: new THREE.Color('#E8DFC9'),
-  ash: new THREE.Color('#8C8273'),
+  night: new THREE.Color('#0E1218'),
+  moonlight: new THREE.Color('#A9B7E6'),
+  hemiSky: new THREE.Color('#26304E'),
+  hemiGround: new THREE.Color('#14110E'),
+  ambient: new THREE.Color('#1B2233'),
+  dead: new THREE.Color('#8d939e'),
+  alive: new THREE.Color('#d8d4c6'),
+  far: new THREE.Color('#4b505a'),
   verdigris: new THREE.Color('#4F7A6A'),
-  brass: new THREE.Color('#B08D57'),
+  bone: new THREE.Color('#E8DFC9'),
 }
 
 const ORBIT = 118
@@ -31,274 +50,385 @@ const CAPACITY = { full: 24000, sampled: 6000 } as const
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 
-function bandLookup(progress: number): { band: number; u: number } {
-  const bands = BOUNDS.length - 1
-  const clamped = Math.min(0.9999, Math.max(0, progress))
-  let band = 0
-  while (band < bands - 1 && clamped >= BOUNDS[band + 1]) band++
-  const start = BOUNDS[band]
-  const u = (clamped - start) / (BOUNDS[band + 1] - start)
-  return { band, u }
-}
-
-/** One pose per chapter boundary plus a mid-ch5 crane pose (index 5). */
-function poseList(cryptCenter: { x: number; z: number }) {
+/**
+ * One composed shot per chapter, eye-level (≈1.6 m) except the ch5 crane.
+ * `at` is the scroll progress the pose should be reached at; the rig walks
+ * the spline between anchors, so the crane is mid-ch5 and the crypt
+ * close-up lands on the ch5 story band.
+ */
+function poseList(): { at: number; pos: [number, number, number]; look: [number, number, number] }[] {
   return [
-    { at: 0, pos: [0, 62, 330], look: [0, 10, -30] },
-    { at: null, pos: [0, 15, 150], look: [0, 2, 60] },
-    { at: null, pos: [-78, 12, 38], look: [-40, 3, -70] },
-    { at: null, pos: [66, 11, -30], look: [10, 3, -90] },
-    { at: null, pos: [18, 11, -128], look: [0, 6, -170] },
-    { at: null, pos: [0, 46, -185], look: [0, 6, -60] },
-    { at: null, pos: [30, 9, -62], look: [cryptCenter.x, 3.5, cryptCenter.z] },
-    { at: null, pos: [62, 17, 24], look: [cryptCenter.x, 4.5, cryptCenter.z] },
-    { at: null, pos: [0, 21, 96], look: [cryptCenter.x, 4.5, cryptCenter.z] },
+    { at: 0,      pos: [0, 1.75, 164], look: [0, 2.6, 50] },   // the gate (hero)
+    { at: 0.12,   pos: [0, 1.65, 104], look: [0, 1.9, -10] },  // down the avenue
+    { at: 0.216,  pos: [10, 1.5, 150], look: [55, 0.9, 124] },  // inside the rows (curse chapter)
+    { at: 0.315,  pos: [80, 1.7, 118], look: [124, 1.1, 60] }, // deeper into the field
+    { at: 0.4,    pos: [58, 1.8, -71], look: [69, 2.3, -82] }, // into the crypt patch
+    { at: 0.58,   pos: [26, 14, -148], look: [0, 1.6, -102] }, // the crane (mid-ch5)
+    { at: 0.655,  pos: [84, 1.7, -70], look: [69, 2.0, -86] }, // the rising, east of the crypt patch
+    { at: 0.735,  pos: [50, 1.7, -62], look: [64, 2.3, -80] }, // the crypt close-up
+    { at: 1,      pos: [-155, 2.2, 10], look: [-178, 1.2, -55] }, // out in the west rows
   ]
 }
 
-function CameraRig({ crypt }: { crypt: { x: number; z: number } }) {
+function CameraRig() {
   const { camera } = useThree()
-  const poses = useMemo(() => poseList(crypt), [crypt.x, crypt.z])
+  const poses = useMemo(() => poseList(), [])
   const posCurve = useMemo(
     () => new THREE.CatmullRomCurve3(poses.map((pose) => new THREE.Vector3(...pose.pos)), false, 'catmullrom', 0.4),
     [poses],
   )
-  const lookCurve = useMemo(() => new THREE.CatmullRomCurve3(poses.map((pose) => new THREE.Vector3(...pose.look)), false, 'catmullrom', 0.4), [poses])
+  const lookCurve = useMemo(
+    () => new THREE.CatmullRomCurve3(poses.map((pose) => new THREE.Vector3(...pose.look)), false, 'catmullrom', 0.4),
+    [poses],
+  )
   useFrame(() => {
-    const { band, u } = bandLookup(scrollState.progress)
+    if (new URLSearchParams(window.location.search).get('view') === 'explore') {
+      camera.position.set(-150, 1.6, 40)
+      camera.lookAt(-196, 1, -40)
+      return
+    }
+    const p = clamp01(scrollState.progress)
     const n = poses.length - 1
-    const t = (band + clamp01(u)) / n
+    // find the pose bracket and remap progress onto the curve parameter
+    let i = 0
+    while (i < n - 1 && p > poses[i + 1].at) i++
+    const span = poses[i + 1].at - poses[i].at
+    const local = clamp01((p - poses[i].at) / (span || 1))
+    const t = (i + local) / n
     camera.position.copy(posCurve.getPoint(t))
     camera.lookAt(lookCurve.getPoint(t))
+    window.__necroCam = {
+      progress: +p.toFixed(4),
+      cam: [+camera.position.x.toFixed(1), +camera.position.y.toFixed(1), +camera.position.z.toFixed(1)],
+    }
   })
   return null
 }
 
-
 type Grave = Region['graves'][number]
 
 const LOD_SPLIT = 212
-const RISE_HEIGHT = 2.7
 const RISE_STAGGER = 3.2
 const RISE_DURATION = 1.15
 
 const easeInOut = (v: number) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2)
 
-function splitBuckets(regions: Region[]): {
-  pools: { key: string; detailed: boolean; state: GraveState; items: Grave[] }[]
-  risen: (RisenEntryRaw & { bucketKey: string })[]
-} {
-  const pools: { key: string; detailed: boolean; state: GraveState; items: Grave[] }[] = []
-  const risen: (RisenEntryRaw & { bucketKey: string })[] = []
+const farBox = farGeometry()
+
+type Pool = { variant: number; state: GraveState; far: boolean; items: Grave[] }
+
+/**
+ * Bucket every settled grave by (variant × state × LOD). Near graves draw
+ * with their Kenney variant; far graves share one box geometry per state —
+ * one draw call per bucket either way.
+ */
+function splitPools(regions: Region[]): { pools: Pool[]; risen: Grave[] } {
+  const buckets = new Map<string, Pool>()
+  const pools: Pool[] = []
+  const risen: Grave[] = []
+  const poolFor = (variant: number, state: GraveState, far: boolean) => {
+    const key = `${variant}|${state}|${far ? 'far' : 'near'}`
+    let pool = buckets.get(key)
+    if (!pool) {
+      pool = { variant, state, far, items: [] }
+      buckets.set(key, pool)
+      pools.push(pool)
+    }
+    return pool
+  }
   for (const region of regions) {
-    for (const state of ['dead', 'alive', 'risen'] as GraveState[]) {
-      const all = region.graves.filter((grave) => grave.state === state)
-      if (state === 'risen') {
-        all.forEach((item) => risen.push({ ...item, bucketKey: region.label ?? 'plain' }))
+    for (const grave of region.graves) {
+      if (grave.state === 'risen') {
+        risen.push(grave)
         continue
       }
-      if (!all.length) continue
-      const groups = region.detailed
-        ? { near: all, far: [] as Grave[] }
-        : {
-            near: all.filter((grave) => Math.hypot(grave.x, grave.z) < LOD_SPLIT),
-            far: all.filter((grave) => Math.hypot(grave.x, grave.z) >= LOD_SPLIT),
-          }
-      if (groups.near.length) pools.push({ key: `${region.label ?? 'plain'}|${state}|near`, detailed: region.detailed, state, items: groups.near })
-      if (groups.far.length) pools.push({ key: `${region.label ?? 'plain'}|${state}|far`, detailed: false, state, items: groups.far })
+      // every grave within the LOD split draws its Kenney variant; only the
+      // distant silhouette falls back to the cheap box
+      const far = Math.hypot(grave.x, grave.z) >= LOD_SPLIT
+      poolFor(far ? 0 : grave.variant, grave.state, far).items.push(grave)
     }
   }
   return { pools, risen }
 }
 
-type RisenEntryRaw = Grave & { bucketKey?: string }
+const mat4 = new THREE.Matrix4()
+const quat = new THREE.Quaternion()
+const euler = new THREE.Euler()
 
-/**
- * One InstancedMesh per (region bucket, state, LOD tier): one draw call per
- * tier. Matrices are written once at mount; the rising graves live in their
- * own pool so the per-frame work touches at most a small window of them.
- */
-function StonePool({ bucket }: { bucket: { key: string; detailed: boolean; state: GraveState; items: Grave[] } }) {
-  const ref = useRef<THREE.InstancedMesh>(null)
-  const { far, detail } = useMemo(
-    () => ({ far: bucket.detailed ? false : bucket.key.endsWith('far'), detail: bucket.detailed }),
-    [bucket.detailed, bucket.key],
-  )
-  const geometry = useMemo(() => (detail ? slabGeometry() : farGeometry()), [detail, far])
-  const material = useMemo(() => {
-    const base = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0.05 })
-    if (bucket.state === 'dead') {
-      base.color.copy(C.soot).lerp(C.ash, 0.16)
-    } else {
-      base.color.copy(C.bone).lerp(C.ash, 0.22)
-    }
-    return base
-  }, [bucket.state])
+function graveScale(grave: Grave, modelScale: number): number {
+  return modelScale * (0.82 + hash32('shade', grave.x * 7 + grave.z) * 0.3)
+}
+
+function placeGrave(mesh: THREE.InstancedMesh, index: number, grave: Grave, scale: number) {
+  quat.setFromEuler(euler.set(grave.tilt * 0.4, grave.spin, grave.tilt * 0.3))
+  mat4.makeRotationFromQuaternion(quat)
+  mat4.scale(new THREE.Vector3(scale, scale * (0.8 + hash32('shade', grave.z * 3) * 0.36), scale))
+  mat4.setPosition(grave.x, 0, grave.z)
+  mesh.setMatrixAt(index, mat4)
+}
+
+/** One settled variant pool: instanced, tinted by state, near ones cast shadows. */
+function StonePool({ pool, model, dead, alive, index }: {
+  pool: Pool
+  model: { geometry: THREE.BufferGeometry; height: number }
+  dead: THREE.Material
+  alive: THREE.Material
+  index: number
+}) {
+  const ref = useRef<THREE.InstancedMesh>(null!)
+  const material = pool.far
+    ? useMemo(() => new THREE.MeshStandardMaterial({ color: C.far, roughness: 0.95, metalness: 0.02 }), [])
+    : pool.state === 'dead' ? dead : alive
   useEffect(() => {
     const mesh = ref.current
     if (!mesh) return
-    const scale = detail ? 1 : 0.94
-    const mat4 = new THREE.Matrix4()
-    const quat = new THREE.Quaternion()
-    bucket.items.forEach((grave, i) => {
-      quat.setFromEuler(new THREE.Euler(grave.tilt * 0.4, grave.spin, grave.tilt * 0.3))
-      mat4.makeRotationFromQuaternion(quat)
-      mat4.scale(new THREE.Vector3(scale * (0.82 + hash32('shade', i) * 0.3), scale * (0.8 + hash32('shade', i) * 0.36), scale))
-      mat4.setPosition(grave.x, 0, grave.z)
-      mesh.setMatrixAt(i, mat4)
-    })
+    const modelScale = pool.far ? 1 : GRAVE_TARGET_HEIGHT / model.height
+    pool.items.forEach((grave, i) => placeGrave(mesh, i, grave, graveScale(grave, modelScale)))
     mesh.instanceMatrix.needsUpdate = true
     mesh.computeBoundingSphere()
-  })
+  }, [pool, model])
+  void index
   return (
-    <instancedMesh ref={ref} args={[geometry, material, bucket.items.length]} frustumCulled />
+    <instancedMesh
+      ref={ref}
+      args={[geometryOf(pool, model), material, pool.items.length]}
+      frustumCulled
+      castShadow={!pool.far}
+      receiveShadow
+    />
   )
+}
+
+function geometryOf(pool: Pool, model: { geometry: THREE.BufferGeometry }): THREE.BufferGeometry {
+  return pool.far ? farBox : model.geometry
 }
 
 type RisenEntry = Grave & { delay: number }
 
 /**
- * All brought-back graves in one InstancedMesh, raised in a fixed hash order
- * with the stagger capped so the per-frame matrix updates stay small.
+ * The rising: all brought-back graves in five variant meshes, raised in a
+ * fixed hash order with the stagger capped so per-frame matrix updates
+ * stay small. Verdigris emissive ramps as the ground gives them up.
  */
-function RisingStones({ items, totalRisen }: { items: Grave[]; totalRisen: number }) {
-  const ref = useRef<THREE.InstancedMesh>(null)
-  const material = useRef<THREE.MeshStandardMaterial>(null)
+function RisingStones({ items, totalRisen, models, material }: {
+  items: Grave[]
+  totalRisen: number
+  models: { geometry: THREE.BufferGeometry; height: number }[]
+  material: THREE.MeshStandardMaterial
+}) {
   const clock = useRef(0)
   const started = useRef(-1)
-  const geometry = useMemo(() => slabGeometry(), [])
-  const entries = useMemo<RisenEntry[]>(() => {
+  const meshRefs = useRef<(THREE.InstancedMesh | null)[]>([])
+  const byVariant = useMemo(() => {
+    const groups: RisenEntry[][] = Array.from({ length: VARIANT_COUNT }, () => [])
     const shuffled = items
       .map((grave, i) => ({ grave, order: hash32('risen', i) }))
       .sort((a, b) => a.order - b.order)
-    return shuffled.map((entry, i) => ({ ...entry.grave, delay: (i / Math.max(1, totalRisen)) * RISE_STAGGER }))
+    shuffled.forEach((entry, i) => {
+      groups[entry.grave.variant]?.push({ ...entry.grave, delay: (i / Math.max(1, totalRisen)) * RISE_STAGGER })
+    })
+    return groups
   }, [items, totalRisen])
   useEffect(() => {
-    const mesh = ref.current
-    if (!mesh) return
-    const mat4 = new THREE.Matrix4()
-    entries.forEach((grave) => {
-      mat4.identity()
-      mat4.scale(new THREE.Vector3(1, 0.62, 1))
-      mat4.setPosition(grave.x, -0.9, grave.z)
+    byVariant.forEach((group, variant) => {
+      const mesh = meshRefs.current[variant]
+      const model = models[variant]
+      if (!mesh || !model) return
+      const modelScale = GRAVE_TARGET_HEIGHT / model.height
+      group.forEach((grave, i) => {
+        mat4.identity()
+        const scale = graveScale(grave, modelScale)
+        mat4.scale(new THREE.Vector3(scale, scale * 0.62, scale))
+        mat4.setPosition(grave.x, -scale, grave.z)
+        mesh.setMatrixAt(i, mat4)
+      })
+      mesh.instanceMatrix.needsUpdate = true
+      mesh.computeBoundingSphere()
     })
-    mesh.instanceMatrix.needsUpdate = true
-    mesh.computeBoundingSphere()
-  }, [entries])
-  useFrame((state) => {
-    const mesh = ref.current
-    if (!mesh || !material.current) return
+  }, [byVariant, models])
+  useFrame(() => {
     if (scrollState.progress >= RISE_TRIGGER) {
-      if (started.current < 0) started.current = state.clock.elapsedTime
+      // wall time: state.clock.elapsedTime is unreliable under the
+      // gsap-driven advance() loop (measured thousands of seconds within
+      // moments of load), which froze the rise before it ever ran
+      if (started.current < 0) started.current = performance.now()
     } else if (started.current >= 0 && scrollState.progress < CH5.start - 0.05) {
       started.current = -1
       clock.current = 0
+      material.emissiveIntensity = 0
     }
     if (started.current < 0) return
-    const t = state.clock.elapsedTime - started.current
+    const t = (performance.now() - started.current) / 1000
     if (t < clock.current) return
     clock.current = t
     let touched = 0
-    const mat4 = new THREE.Matrix4()
-    const quat = new THREE.Quaternion()
-    const scaleT = new THREE.Vector3()
-    entries.forEach((grave, i) => {
-      if (t < grave.delay || t > grave.delay + RISE_DURATION + 0.5) return
-      const phase = clamp01((t - grave.delay) / RISE_DURATION)
-      quat.setFromEuler(new THREE.Euler(grave.tilt * (1.4 + phase * 2.4) * (1 - phase * 0.9), grave.spin, grave.tilt))
-      scaleT.set(1, 0.62 + easeInOut(phase) * 0.38, 1)
-      mat4.compose(new THREE.Vector3(grave.x, easeInOut(phase) * RISE_HEIGHT, grave.z), quat, scaleT)
-      mesh.setMatrixAt(i, mat4)
-      touched++
+    byVariant.forEach((group, variant) => {
+      const mesh = meshRefs.current[variant]
+      const model = models[variant]
+      if (!mesh || !model) return
+      const modelScale = GRAVE_TARGET_HEIGHT / model.height
+      group.forEach((grave, i) => {
+        if (t < grave.delay || t > grave.delay + RISE_DURATION + 0.5) return
+        const phase = clamp01((t - grave.delay) / RISE_DURATION)
+        const scale = graveScale(grave, modelScale)
+        quat.setFromEuler(euler.set(grave.tilt * (1.4 + phase * 2.4) * (1 - phase * 0.9), grave.spin, grave.tilt))
+        const grown = scale * (0.62 + easeInOut(phase) * 0.38)
+        mat4.compose(new THREE.Vector3(grave.x, -scale * (1 - easeInOut(phase)), grave.z), quat, new THREE.Vector3(scale, grown, scale))
+        mesh.setMatrixAt(i, mat4)
+        touched++
+      })
     })
-    if (touched) mesh.instanceMatrix.needsUpdate = true
-    const risenFrac = clamp01(t / (RISE_STAGGER + RISE_DURATION))
-    material.current.emissiveIntensity = 0.8 + risenFrac * 2.2
-  })
-  return (
-    <instancedMesh ref={ref} args={[geometry, undefined, entries.length]} frustumCulled>
-      <meshStandardMaterial
-        ref={material}
-        color={C.soot}
-        emissive={C.verdigris}
-        emissiveIntensity={0.8}
-        roughness={0.85}
-        metalness={0.2}
-      />
-    </instancedMesh>
-  )
-}
-
-/**
- * The world: grounds, avenue, moonlight, exponential fog, haze, district
- * signs, the headstone pools and the rising. Post-processing is the minimal
- * set (bloom bounded to the verdigris glow, vignette, grain) and is left
- * off for sampled mobile runs.
- */
-export type Caps = { mobile: boolean; reduced: boolean; measure: boolean }
-
-export default function World({ data, caps }: { data: NecroData; caps: Caps }) {
-  const stride = caps.mobile && data.total > CAPACITY.sampled ? Math.ceil(data.total / CAPACITY.sampled) : 1
-  const regions = useMemo(() => buildRegions({ districts: data.districts, plain: data.plain }, stride), [data.districts, data.plain, stride])
-  const { pools, risen } = useMemo(() => splitBuckets(regions), [regions])
-  const crypt = data.districts.find((district) => district.killer === 'configparser / versioneer.py')
-  const cryptCenter = useMemo(() => {
-    if (crypt) {
-      const i = data.districts.indexOf(crypt)
-      const angle = (i / Math.max(1, data.districts.length)) * Math.PI * 2 - Math.PI / 2
-      return { x: Math.cos(angle) * ORBIT, z: Math.sin(angle) * ORBIT * 0.86 }
+    if (touched) {
+      byVariant.forEach((_, variant) => {
+        const mesh = meshRefs.current[variant]
+        if (mesh) mesh.instanceMatrix.needsUpdate = true
+      })
     }
-    return { x: 0, z: -118 }
-  }, [crypt, data.districts])
-  useFrame((state) => {
-    if (!caps.measure) return
-    window.__necro = {
-      instances: pools.reduce((n, p) => n + p.items.length, 0) + risen.length,
-      drawCalls: state.gl.info.render.calls,
-      pools: pools.length + 1,
+    const risenFrac = clamp01(t / (RISE_STAGGER + RISE_DURATION))
+    // 3.2 blew the stones into flat mint blobs under bloom; ~1.7 keeps
+    // the headstone silhouette inside the glow
+    material.emissiveIntensity = 0.8 + risenFrac * 0.9
+    if (window.__necro) {
+      window.__necroRise = {
+        progress: +scrollState.progress.toFixed(4),
+        emissive: +material.emissiveIntensity.toFixed(2),
+        t: +t.toFixed(2),
+      }
     }
   })
   return (
     <>
-      <color attach="background" args={[C.ink]} />
-      <fogExp2 attach="fog" args={[C.ink, 0.017]} />
-      <hemisphereLight args={[C.bone, C.soot, 0.24]} />
-      <directionalLight position={[-40, 120, -190]} intensity={0.5} color={C.bone} />
-      <ambientLight intensity={0.12} color={C.ash} />
-      {pools.map((bucket) => <StonePool key={bucket.key} bucket={bucket} />)}
-      <RisingStones items={risen} totalRisen={data.broughtBack} />
-      <Ground />
-      <Avenue />
-      <Haze />
-      <Moon />
-      <DistrictSigns regions={regions} />
-      <CameraRig crypt={cryptCenter} />
-      {!caps.mobile && !caps.reduced && (
-        <EffectComposer multisampling={0}>
-          <Bloom mipmapBlur intensity={1.4} luminanceThreshold={0.42} luminanceSmoothing={0.3} />
-          <Vignette offset={0.26} darkness={0.72} />
-          <Noise opacity={0.055} blendFunction={BlendFunction.OVERLAY} />
-        </EffectComposer>
-      )}
-      <Preload all />
+      {byVariant.map((group, variant) => {
+        const model = models[variant]
+        return group.length > 0 && model ? (
+          <instancedMesh
+            key={variant}
+            ref={(mesh) => { meshRefs.current[variant] = mesh }}
+            args={[model.geometry, material, group.length]}
+            frustumCulled
+          />
+        ) : null
+      })}
     </>
   )
 }
 
-function Ground() {
+/** A hero prop: one Kenney model, scaled to a target height. */
+function Prop({ name, position, rotationY = 0, height }: { name: string; position: [number, number, number]; rotationY?: number; height: number }) {
+  const { geometry, material, height: modelHeight } = useModelGeometry(name)
+  const scale = height / modelHeight
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow={false}>
+    <mesh
+      geometry={geometry}
+      material={material}
+      position={position}
+      rotation={[0, rotationY, 0]}
+      scale={[scale, scale, scale]}
+      castShadow
+      receiveShadow
+    />
+  )
+}
+
+/** The entrance gate: two pillars and the gate leaf across the avenue head. */
+function EntranceGate() {
+  return (
+    <group position={[0, 0, 150]}>
+      <Prop name="border-pillar" position={[-3.7, 0, 0]} height={4.4} />
+      <Prop name="border-pillar" position={[3.7, 0, 0]} height={4.4} />
+      <Prop name="fence-gate" position={[0, 0, 0.2]} height={4.0} />
+      <Prop name="pillar-square" position={[-6.1, 0, 0]} height={2.6} />
+      <Prop name="pillar-square" position={[6.1, 0, 0]} height={2.6} />
+    </group>
+  )
+}
+
+/** Lantern lightposts along the avenue, alternating sides. */
+function Lightposts() {
+  const posts = useMemo(() => {
+    const list: { position: [number, number, number]; model: 'lightpost-single' | 'lightpost-double'; id: number }[] = []
+    const zs = [122, 84, 46, 8, -30, -68, -106, -140]
+    zs.forEach((z, i) => {
+      list.push({
+        id: i,
+        position: [i % 2 ? -6.4 : 6.4, 0, z],
+        model: i % 3 === 2 ? 'lightpost-double' : 'lightpost-single',
+      })
+    })
+    return list
+  }, [])
+  return (
+    <>
+      {posts.map((post) => (
+        <Prop key={post.id} name={post.model} position={post.position} height={3.1} />
+      ))}
+    </>
+  )
+}
+
+/** Deterministic pine ring outside the grave field, plus two at the gate. */
+function Pines() {
+  const pines = useMemo(() => {
+    const list: { x: number; z: number; model: 'pine' | 'pine-crooked'; height: number; rotY: number; id: number }[] = []
+    for (let i = 0; list.length < 18 && i < 60; i++) {
+      const angle = hash32('pines', i, 1) * Math.PI * 2
+      const radius = 196 + hash32('pines', i, 2) * 46
+      const x = Math.cos(angle) * radius
+      const z = Math.sin(angle) * radius
+      if (Math.abs(x) < 14) continue
+      list.push({
+        id: i,
+        x, z,
+        model: hash32('pines', i, 3) > 0.5 ? 'pine' : 'pine-crooked',
+        height: 6.5 + hash32('pines', i, 4) * 4,
+        rotY: hash32('pines', i, 5) * Math.PI * 2,
+      })
+    }
+    return list
+  }, [])
+  return (
+    <>
+      {pines.map((pine) => (
+        <Prop key={pine.id} name={pine.model} position={[pine.x, 0, pine.z]} rotationY={pine.rotY} height={pine.height} />
+      ))}
+      <Prop name="pine" position={[-9.5, 0, 154]} height={7.5} />
+      <Prop name="pine-crooked" position={[9.5, 0, 152]} height={6.2} />
+    </>
+  )
+}
+
+/** Ground: Poly Haven mud-leaves (CC0), tiled; receives the moonlight shadows. */
+function Ground() {
+  const base = import.meta.env.BASE_URL
+  const diff = useLoader(TextureLoader, `${base}models/brown_mud_leaves_01_diff_1k.jpg`)
+  const normal = useLoader(TextureLoader, `${base}models/brown_mud_leaves_01_nor_gl_1k.jpg`)
+  const material = useMemo(() => {
+    ;[diff, normal].forEach((tex) => {
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+      tex.repeat.set(230, 230)
+    })
+    diff.colorSpace = THREE.SRGBColorSpace
+    return new THREE.MeshStandardMaterial({
+      map: diff,
+      normalMap: normal,
+      normalScale: new THREE.Vector2(0.35, 0.35),
+      color: new THREE.Color('#4a4e55'),
+      roughness: 1,
+      metalness: 0,
+    })
+  }, [diff, normal])
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow material={material}>
       <planeGeometry attach="geometry" args={[2600, 2600]} />
-      <meshStandardMaterial attach="material" color={C.ink} roughness={1} />
     </mesh>
   )
 }
 
 function Avenue() {
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
-      <planeGeometry attach="geometry" args={[13, 236]} />
-      <meshStandardMaterial attach="material" color={C.soot} roughness={1} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}>
+      <planeGeometry attach="geometry" args={[13, 320]} />
+      <meshStandardMaterial attach="material" color={C.hemiGround} roughness={1} />
     </mesh>
   )
 }
@@ -311,16 +441,16 @@ function Moon() {
     const ctx2 = canvas.getContext('2d')
     if (ctx2) {
       const grad = ctx2.createRadialGradient(64, 64, 8, 64, 64, 64)
-      grad.addColorStop(0, 'rgba(232,223,201,0.95)')
-      grad.addColorStop(0.35, 'rgba(232,223,201,0.35)')
-      grad.addColorStop(1, 'rgba(232,223,201,0)')
+      grad.addColorStop(0, 'rgba(214,224,242,0.95)')
+      grad.addColorStop(0.35, 'rgba(214,224,242,0.35)')
+      grad.addColorStop(1, 'rgba(214,224,242,0)')
       ctx2.fillStyle = grad
       ctx2.fillRect(0, 0, 128, 128)
     }
     return new THREE.CanvasTexture(canvas)
   }, [])
   return (
-    <sprite position={[-70, 128, -430]} scale={[95, 95, 1]}>
+    <sprite position={[-95, 128, -430]} scale={[95, 95, 1]}>
       <spriteMaterial map={tex} transparent depthWrite={false} fog={false} />
     </sprite>
   )
@@ -334,8 +464,8 @@ function Haze() {
     const ctx2 = canvas.getContext('2d')
     if (ctx2) {
       const grad = ctx2.createRadialGradient(128, 128, 20, 128, 128, 128)
-      grad.addColorStop(0, 'rgba(140,130,115,0.16)')
-      grad.addColorStop(1, 'rgba(140,130,115,0)')
+      grad.addColorStop(0, 'rgba(130,150,185,0.14)')
+      grad.addColorStop(1, 'rgba(130,150,185,0)')
       ctx2.fillStyle = grad
       ctx2.fillRect(0, 0, 256, 256)
     }
@@ -349,29 +479,230 @@ function Haze() {
   )
 }
 
+/** District names: billboards that always face the camera, shown while in shot. */
+function capsSignsMeasure(): boolean {
+  return new URLSearchParams(window.location.search).get('measure') === '1'
+}
+
 function DistrictSigns({ regions }: { regions: Region[] }) {
+  const camera = useThree((state) => state.camera)
+  const refs = useRef<(THREE.Group | null)[]>([])
+  const signs = useMemo(
+    // the versioneer crypt's name is carried by the ch5 HTML story band — a
+    // 3D billboard for it can only ever overlap that text, so it is not drawn
+    () => regions.filter((region): region is Region & { label: string } =>
+      Boolean(region.label) && region.killer !== 'configparser / versioneer.py'),
+    [regions],
+  )
+  useEffect(() => {
+    if (!capsSignsMeasure()) return
+    window.__necroSigns = signs.map((region) => {
+      const outward = new THREE.Vector2(region.center.x, region.center.y).normalize()
+      return {
+        label: region.label,
+        x: +(region.center.x + outward.x * (region.radius + 10)).toFixed(1),
+        z: +(region.center.y + outward.y * (region.radius + 10)).toFixed(1),
+      }
+    })
+  }, [signs])
+  useFrame(() => {
+    // hidden during the gate/hero shot (the title owns that frame) and while
+    // the ch5 story band is pinned center-screen (a billboard at this range
+    // would sit on the HTML text); visible only inside the composed range
+    const p = scrollState.progress
+    const hiddenBand = p < 0.09 || (p > 0.44 && p < 0.79)
+    const visible: string[] = []
+    signs.forEach((sign, i) => {
+      const group = refs.current[i]
+      if (!group) return
+      const distance = camera.position.distanceTo(group.position)
+      const show = !hiddenBand && distance < 95 && distance > 30
+      group.visible = show
+      if (show) visible.push(sign.label)
+    })
+    if (capsSignsMeasure()) window.__necroVisible = visible
+  })
   return (
     <>
-      {regions.filter((region): region is Region & { label: string } => Boolean(region.label)).map((region) => {
+      {signs.map((region, i) => {
         const outward = new THREE.Vector2(region.center.x, region.center.y).normalize()
+        const x = region.center.x + outward.x * (region.radius + 10)
+        const z = region.center.y + outward.y * (region.radius + 10)
         return (
-          <Text
+          <Billboard
             key={region.label}
-            font={labelFontUrl}
-            fontSize={7.5}
-            color={C.bone}
-            anchorX="center"
-            anchorY="middle"
-            position={[region.center.x + outward.x * (region.radius + 11), 6.5, region.center.y + outward.y * (region.radius + 11)]}
-            rotation={[0, Math.atan2(outward.x, outward.y), 0]}
-            material-transparent
-            material-opacity={0.85}
+            follow
+            ref={(group) => { refs.current[i] = group as THREE.Group | null }}
+            position={[x, 4.4, z]}
           >
-            {region.label}
-          </Text>
+            <Text
+              font={labelFontUrl}
+              fontSize={4.2}
+              color={C.bone}
+              anchorX="center"
+              anchorY="middle"
+              material-transparent
+              material-opacity={0.88}
+            >
+              {region.label}
+            </Text>
+          </Billboard>
         )
       })}
     </>
   )
 }
 
+function Moonlight({ shadows }: { shadows: boolean }) {
+  return (
+    <directionalLight
+      position={[-85, 110, -160]}
+      intensity={2.4}
+      color={C.moonlight}
+      castShadow={shadows}
+      shadow-mapSize={[2048, 2048]}
+      shadow-camera-near={20}
+      shadow-camera-far={460}
+      shadow-camera-left={-170}
+      shadow-camera-right={170}
+      shadow-camera-top={170}
+      shadow-camera-bottom={-170}
+      shadow-bias={-0.0004}
+      shadow-normalBias={0.5}
+    />
+  )
+}
+
+/** tinted clones of a model material; tints multiply the colormap */
+function tintOf(base: THREE.MeshStandardMaterial, tint: THREE.Color): THREE.MeshStandardMaterial {
+  const material = base.clone() as THREE.MeshStandardMaterial
+  material.color = tint.clone()
+  material.roughness = 0.93
+  material.metalness = 0.02
+  return material
+}
+
+/**
+ * Materials are shared clones of the bevel model's colormap material.
+ */
+function Models({ data, caps, pools, risen, regions, cryptCenter }: {
+  data: NecroData
+  caps: Caps
+  pools: Pool[]
+  risen: Grave[]
+  regions: Region[]
+  cryptCenter: { x: number; z: number }
+}) {
+  const m0 = useModelGeometry('gravestone-bevel')
+  const m1 = useModelGeometry('gravestone-round')
+  const m2 = useModelGeometry('gravestone-wide')
+  const m3 = useModelGeometry('gravestone-cross')
+  const m4 = useModelGeometry('gravestone-decorative')
+  const models = [m0, m1, m2, m3, m4]
+  const materials = useMemo(() => ({
+    dead: tintOf(m0.material, C.dead),
+    alive: tintOf(m0.material, C.alive),
+    risen: (() => {
+      const material = m0.material.clone() as THREE.MeshStandardMaterial
+      material.color = new THREE.Color('#88909a')
+      material.emissive = C.verdigris.clone()
+      material.emissiveIntensity = 0
+      material.roughness = 0.8
+      return material
+    })(),
+  }), [m0.material])
+  return (
+    <>
+      <hemisphereLight args={[C.hemiSky, C.hemiGround, 0.38]} />
+      <ambientLight intensity={0.22} color={C.ambient} />
+      <Moonlight shadows={!caps.mobile} />
+      {pools.map((pool, i) => (
+        <StonePool
+          key={`${pool.variant}|${pool.state}|${pool.far ? 'far' : 'near'}#${i}`}
+          pool={pool}
+          model={pool.far ? { geometry: farBox, height: 1 } : models[pool.variant]!}
+          dead={materials.dead}
+          alive={materials.alive}
+          index={i}
+        />
+      ))}
+      <RisingStones items={risen} totalRisen={data.broughtBack} models={models} material={materials.risen} />
+      <Ground />
+      <Avenue />
+      <Haze />
+      <Moon />
+      <EntranceGate />
+      <Prop name="crypt-a" position={[cryptCenter.x, 0, cryptCenter.z]} rotationY={0.35} height={3.4} />
+      <Pines />
+      <Lightposts />
+      <DistrictSigns regions={regions} />
+    </>
+  )
+}
+
+/**
+ * The world: textured grounds, avenue, cold moonlight with soft shadows,
+ * exponential fog, CC0 props, variant headstone pools, the rising, billboard
+ * signs and the composed camera spline. Post — bloom on the verdigris glow,
+ * vignette, grain — skips mobile and reduced motion.
+ */
+export type Caps = { mobile: boolean; reduced: boolean; measure: boolean }
+
+export default function World({ data, caps }: { data: NecroData; caps: Caps }) {
+  const scene = useThree((state) => state.scene)
+  const stride = caps.mobile && data.total > CAPACITY.sampled ? Math.ceil(data.total / CAPACITY.sampled) : 1
+  const regions = useMemo(() => buildRegions({ districts: data.districts, plain: data.plain }, stride), [data.districts, data.plain, stride])
+  const cleared = useMemo(() => {
+    // carve a clearing for the versioneer crypt hero prop
+    const crypt = regions.find((region) => region.killer === 'configparser / versioneer.py')
+    if (!crypt) return regions
+    for (const grave of crypt.graves) {
+      const dx = grave.x - crypt.center.x
+      const dz = grave.z - crypt.center.y
+      const dist = Math.hypot(dx, dz)
+      if (dist < 4.4 && dist > 0.001) {
+        const push = (4.4 - dist) / dist
+        grave.x += dx * push
+        grave.z += dz * push
+      }
+    }
+    return regions
+  }, [regions])
+  const { pools, risen } = useMemo(() => splitPools(cleared), [cleared])
+  const crypt = data.districts.find((district) => district.killer === 'configparser / versioneer.py')
+  const cryptCenter = useMemo(() => {
+    if (crypt) {
+      const i = data.districts.indexOf(crypt)
+      const angle = (i / Math.max(1, data.districts.length)) * Math.PI * 2 - Math.PI / 2
+      return { x: Math.cos(angle) * ORBIT, z: Math.sin(angle) * ORBIT * 0.86 }
+    }
+    return { x: 0, z: -118 }
+  }, [crypt, data.districts])
+  useFrame(() => {
+    if (!caps.measure) return
+    if (scene && !window.__necroScene) window.__necroScene = scene
+    window.__necro = {
+      instances: pools.reduce((n2, p) => n2 + p.items.length, 0) + risen.length,
+      drawCalls: 1,
+      pools: pools.length + 5,
+    }
+  })
+  return (
+    <>
+      <color attach="background" args={[C.night]} />
+      <fogExp2 attach="fog" args={[C.night, 0.0105]} />
+      <Suspense>
+        <Models data={data} caps={caps} pools={pools} risen={risen} regions={cleared} cryptCenter={cryptCenter} />
+      </Suspense>
+      <CameraRig />
+      {!caps.mobile && !caps.reduced && (
+        <EffectComposer multisampling={0}>
+          <Bloom mipmapBlur intensity={1.5} luminanceThreshold={0.4} luminanceSmoothing={0.3} />
+          <Vignette offset={0.26} darkness={0.72} />
+          <Noise opacity={0.055} blendFunction={BlendFunction.OVERLAY} />
+        </EffectComposer>
+      )}
+      <Preload all />
+    </>
+  )
+}

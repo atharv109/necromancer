@@ -1,0 +1,48 @@
+--- a/tests/test_asserts.py
++++ b/tests/test_asserts.py
+@@ -12,7 +12,7 @@
+ 
+     def test_assert_length_fails_with_custom_message_with_incorrect_length(self):
+         message = 'oh noes!'
+-        self.assertRaisesRegexp(
++        self.assertRaisesRegex(
+             AssertionError, message, self.assert_length, [], 3, msg=message)
+ 
+ 
+--- a/tests/test_asset_mixin.py
++++ b/tests/test_asset_mixin.py
+@@ -28,7 +28,7 @@
+         # the repr of a tuple contains parens which we want to escape
+         # so that they're not interpreted as regex groupings.
+         repr_parts = re.escape(repr(parts))
+-        self.assertRaisesRegexp(
++        self.assertRaisesRegex(
+             AssetNotFound, '"{}"'.format(repr_parts),
+             self.get_asset_filename, 'invalid', 'parts'
+         )
+@@ -50,7 +50,7 @@
+         # the repr of a tuple contains parens which we want to escape
+         # so that they're not interpreted as regex groupings.
+         repr_parts = re.escape(repr(parts))
+-        self.assertRaisesRegexp(
++        self.assertRaisesRegex(
+             AssetNotFound, '"{}"'.format(repr_parts),
+             self.read_asset_file, 'invalid', 'parts'
+         )
+--- a/tests/test_renderable.py
++++ b/tests/test_renderable.py
+@@ -20,12 +20,12 @@
+ 
+     def test_template_attribute_is_none_raises(self):
+         self.r.template_dirs = []
+-        self.assertRaisesRegexp(
++        self.assertRaisesRegex(
+             AttributeError, 'define the "template" attribute', self.r.get_template,)
+ 
+     def test_template_dirs_attribute_is_none_raises(self):
+         self.r.template = 'my_template'
+-        self.assertRaisesRegexp(
++        self.assertRaisesRegex(
+             AttributeError, 'define the "template_dirs" attribute', self.r.get_template)
+ 
+     def test_template_not_found(self):

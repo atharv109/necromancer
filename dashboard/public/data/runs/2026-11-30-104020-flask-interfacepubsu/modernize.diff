@@ -1,0 +1,46 @@
+--- a/tests/unit/test_publisher.py
++++ b/tests/unit/test_publisher.py
+@@ -40,14 +40,14 @@
+             ))
+         ]
+ 
+-        self.assertEquals(mock_settings.mock_calls, expected_settings_calls)
+-        self.assertEquals(mock_client.mock_calls, expected_client_calls)
++        self.assertEqual(mock_settings.mock_calls, expected_settings_calls)
++        self.assertEqual(mock_client.mock_calls, expected_client_calls)
+ 
+     @mock.patch('google.cloud.pubsub_v1.PublisherClient')
+     def test_default_client(self, mock_client):
+         Publisher()
+         expected = [mock.call()]
+-        self.assertEquals(mock_client.mock_calls, expected)
++        self.assertEqual(mock_client.mock_calls, expected)
+ 
+     @mock.patch('google.cloud.pubsub_v1.PublisherClient')
+     def test_topic_path(self, mock_client):
+@@ -61,7 +61,7 @@
+                 TOPIC_NAME
+             )
+         ]
+-        self.assertEquals(pub._Publisher__publisher.mock_calls, expected)
++        self.assertEqual(pub._Publisher__publisher.mock_calls, expected)
+ 
+     @mock.patch('google.cloud.pubsub_v1.PublisherClient')
+     def test_publish(self, mock_client):
+@@ -72,4 +72,4 @@
+         expected = [mock.call.publish(TOPIC_NAME, data=MOCK_DATA)]
+ 
+         pub._topic_path.assert_called_once()
+-        self.assertEquals(pub._Publisher__publisher.mock_calls, expected)
++        self.assertEqual(pub._Publisher__publisher.mock_calls, expected)
+--- a/tests/unit/test_pubsub.py
++++ b/tests/unit/test_pubsub.py
+@@ -20,7 +20,7 @@
+     def test_multiton_with_a_different_parameter(self, mock_pub):
+         first_client = PubSub('test')
+         second_client = PubSub('test2')
+-        self.assertNotEquals(first_client, second_client)
++        self.assertNotEqual(first_client, second_client)
+ 
+     def test_publish(self):
+         publisher = mock.MagicMock()

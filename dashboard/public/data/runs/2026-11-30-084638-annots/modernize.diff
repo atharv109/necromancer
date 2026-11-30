@@ -1,0 +1,15 @@
+--- a/tests/test_annot.py
++++ b/tests/test_annot.py
+@@ -29,10 +29,10 @@
+     def test__annotations_to_script(self):
+         init_string = _annotations_to_script(self.annotations, post_init=False)
+ 
+-        self.assertEquals(self.init_pattern, init_string)
++        self.assertEqual(self.init_pattern, init_string)
+ 
+     def test__annotation_to_script_with_additional_call(self):
+         self.init_pattern += '    self.__annots_post_init__()\n'
+         init_string = _annotations_to_script(self.annotations, post_init=True)
+ 
+-        self.assertEquals(self.init_pattern, init_string)
++        self.assertEqual(self.init_pattern, init_string)

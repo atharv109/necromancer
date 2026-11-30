@@ -432,11 +432,12 @@ const DISTRICT_LABEL = {
   'test-expectation drift': 'test-expectation drift Garden',
   'toolchain': 'toolchain Works',
 }
-// One headstone per package with a recorded run: an era row, or any funnel row
-// (revive, rerun, behavior-revive, or the pre-funnel revivals — ezodf and
-// phonetics carry only preFunnel rows). Without the wider set two revived
-// packages would be missing from the grounds while the rising counter says they rose.
-// Colour = run tier, with the era fallback for packages the engine never ran:
+// ONE GRAVE PER PACKAGE (art pass): each package contributes exactly one
+// headstone, positioned in the district of its latest verdict — rerun rows
+// supersede revive rows exactly as probe/funnel/report.py's latest_results()
+// overlays them (verified: 280 packages have both, 0 killer conflicts). The
+// population is every package with an era row or any funnel row; state comes
+// from the latest verdict tier, era fallback for the never-run packages:
 // worked in its era -> alive, otherwise it died before modernity. A broken
 // package's killer gives it a district; everything with no recorded killer
 // (the unknown killer, and the packages that never broke) goes to the plain field.

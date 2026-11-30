@@ -1,0 +1,363 @@
+--- a/energydram/tests/test_energy_ddr.py
++++ b/energydram/tests/test_energy_ddr.py
+@@ -78,42 +78,42 @@
+ 
+     def test_init_ddr(self):
+         ''' Initialize with for DDR. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyDDR: .*ddr.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyDDR: .*ddr.*'):
+             energydram.EnergyDDR(self.tck, self.timing, 1.2, self.idds,
+                                  self.chipcnt, ddr=1)
+ 
+     def test_init_ddr5(self):
+         ''' Initialize with for DDR5. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyDDR: .*ddr.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyDDR: .*ddr.*'):
+             energydram.EnergyDDR(self.tck, self.timing, 1.2, self.idds,
+                                  self.chipcnt, ddr=5)
+ 
+     def test_init_ddr2_invalid_vdd(self):
+         ''' Initialize with invalid vdd for DDR2. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyDDR: .*vdd.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyDDR: .*vdd.*'):
+             energydram.EnergyDDR(self.tck, self.timing, 1.2, self.idds,
+                                  self.chipcnt, ddr=2)
+ 
+     def test_init_ddr3_invalid_vdd(self):
+         ''' Initialize with invalid vdd for DDR3. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyDDR: .*vdd.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyDDR: .*vdd.*'):
+             energydram.EnergyDDR(self.tck, self.timing, 1.2, self.idds,
+                                  self.chipcnt)
+ 
+     def test_init_ddr4_invalid_vpp(self):
+         ''' Initialize with for DDR4. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyDDR: .*vdd.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyDDR: .*vdd.*'):
+             energydram.EnergyDDR(self.tck, self.timing, 1.5,
+                                  self.idds, self.chipcnt, ddr=4,
+                                  vpp=2.5, ipps=self.ipps)
+ 
+-        with self.assertRaisesRegexp(ValueError, 'EnergyDDR: .*vdd.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyDDR: .*vdd.*'):
+             energydram.EnergyDDR(self.tck, self.timing, 1.2,
+                                  self.idds, self.chipcnt, ddr=4)
+ 
+     def test_init_invalid_timing(self):
+         ''' Initialize with invalid idds. '''
+-        with self.assertRaisesRegexp(TypeError, 'EnergyDDR: .*timing.*'):
++        with self.assertRaisesRegex(TypeError, 'EnergyDDR: .*timing.*'):
+             energydram.EnergyDDR(self.tck, (1, 2), self.vdd, self.idds,
+                                  self.chipcnt)
+ 
+--- a/energydram/tests/test_energy_lpddr.py
++++ b/energydram/tests/test_energy_lpddr.py
+@@ -73,7 +73,7 @@
+ 
+     def test_init_lpddr(self):
+         ''' Initialize with for LPDDR. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyLPDDR: .*ddr.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyLPDDR: .*ddr.*'):
+             energydram.EnergyLPDDR(self.tck, self.timing, self.vdd1,
+                                    self.idds1, self.vdd2, self.idds2,
+                                    self.vddcaq, self.iddsin, self.chipcnt,
+@@ -90,7 +90,7 @@
+ 
+     def test_init_lpddr5(self):
+         ''' Initialize with for LPDDR5. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyLPDDR: .*ddr.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyLPDDR: .*ddr.*'):
+             energydram.EnergyLPDDR(self.tck, self.timing, self.vdd1,
+                                    self.idds1, self.vdd2, self.idds2,
+                                    self.vddcaq, self.iddsin, self.chipcnt,
+@@ -98,35 +98,35 @@
+ 
+     def test_init_lpddr23_invalid_vdd1(self):
+         ''' Initialize with invalid vdd1 for LPDDR2/3. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyLPDDR: .*vdd1.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyLPDDR: .*vdd1.*'):
+             energydram.EnergyLPDDR(self.tck, self.timing, 1.2,
+                                    self.idds1, self.vdd2, self.idds2,
+                                    self.vddcaq, self.iddsin, self.chipcnt)
+ 
+     def test_init_lpddr23_invalid_vdd2(self):
+         ''' Initialize with invalid vdd2 for LPDDR2/3. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyLPDDR: .*vdd2.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyLPDDR: .*vdd2.*'):
+             energydram.EnergyLPDDR(self.tck, self.timing, self.vdd1,
+                                    self.idds1, 1.8, self.idds2,
+                                    self.vddcaq, self.iddsin, self.chipcnt)
+ 
+     def test_init_lpddr23_invalid_vddcaq(self):  # pylint: disable=invalid-name
+         ''' Initialize with invalid vddcaq for LPDDR2/3. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyLPDDR: .*vddcaq.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyLPDDR: .*vddcaq.*'):
+             energydram.EnergyLPDDR(self.tck, self.timing, self.vdd1,
+                                    self.idds1, self.vdd2, self.idds2,
+                                    1.8, self.iddsin, self.chipcnt)
+ 
+     def test_init_lpddr23_invalid_timing(self):  # pylint: disable=invalid-name
+         ''' Initialize with invalid timing for LPDDR2/3. '''
+-        with self.assertRaisesRegexp(TypeError, 'EnergyLPDDR: .*timing.*'):
++        with self.assertRaisesRegex(TypeError, 'EnergyLPDDR: .*timing.*'):
+             energydram.EnergyLPDDR(self.tck, None, self.vdd1,
+                                    self.idds1, self.vdd2, self.idds2,
+                                    self.vddcaq, self.iddsin, self.chipcnt)
+ 
+     def test_init_lpddr4_invalid_vdd1(self):
+         ''' Initialize with invalid vdd1 for LPDDR4. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyLPDDR: .*vdd1.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyLPDDR: .*vdd1.*'):
+             energydram.EnergyLPDDR(self.tck, self.timing, 1.2,
+                                    self.idds1, self.vdd2_lp4, self.idds2,
+                                    self.vddcaq_lp4, self.iddsin, self.chipcnt,
+@@ -134,7 +134,7 @@
+ 
+     def test_init_lpddr4_invalid_vdd2(self):
+         ''' Initialize with invalid vdd2 for LPDDR4. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyLPDDR: .*vdd2.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyLPDDR: .*vdd2.*'):
+             energydram.EnergyLPDDR(self.tck, self.timing, self.vdd1_lp4,
+                                    self.idds1, 1.8, self.idds2,
+                                    self.vddcaq_lp4, self.iddsin, self.chipcnt,
+@@ -142,7 +142,7 @@
+ 
+     def test_init_lpddr4_invalid_vddcaq(self):  # pylint: disable=invalid-name
+         ''' Initialize with invalid vddcaq for LPDDR4. '''
+-        with self.assertRaisesRegexp(ValueError, 'EnergyLPDDR: .*vddcaq.*'):
++        with self.assertRaisesRegex(ValueError, 'EnergyLPDDR: .*vddcaq.*'):
+             energydram.EnergyLPDDR(self.tck, self.timing, self.vdd1_lp4,
+                                    self.idds1, self.vdd2_lp4, self.idds2,
+                                    1.8, self.iddsin, self.chipcnt,
+--- a/energydram/tests/test_termination.py
++++ b/energydram/tests/test_termination.py
+@@ -35,77 +35,77 @@
+ 
+     def test_init_zero_rz_dev(self):
+         ''' Assert rz_dev != 0. '''
+-        with self.assertRaisesRegexp(ValueError, 'TermResistance: .*rz_dev.*'):
++        with self.assertRaisesRegex(ValueError, 'TermResistance: .*rz_dev.*'):
+             energydram.TermResistance(rz_dev=0, rz_mc=34, rtt_nom=30,
+                                       rtt_wr=120, rtt_mc=75, rs=15)
+ 
+     def test_init_negative_rz_dev(self):
+         ''' Assert rz_dev > 0. '''
+-        with self.assertRaisesRegexp(ValueError, 'TermResistance: .*rz_dev.*'):
++        with self.assertRaisesRegex(ValueError, 'TermResistance: .*rz_dev.*'):
+             energydram.TermResistance(rz_dev=-10, rz_mc=34, rtt_nom=30,
+                                       rtt_wr=120, rtt_mc=75, rs=15)
+ 
+     def test_init_zero_rz_mc(self):
+         ''' Assert rz_mc != 0. '''
+-        with self.assertRaisesRegexp(ValueError, 'TermResistance: .*rz_mc.*'):
++        with self.assertRaisesRegex(ValueError, 'TermResistance: .*rz_mc.*'):
+             energydram.TermResistance(rz_dev=34, rz_mc=0, rtt_nom=30,
+                                       rtt_wr=120, rtt_mc=75, rs=15)
+ 
+     def test_init_negative_rz_mc(self):
+         ''' Assert rz_mc > 0. '''
+-        with self.assertRaisesRegexp(ValueError, 'TermResistance: .*rz_mc.*'):
++        with self.assertRaisesRegex(ValueError, 'TermResistance: .*rz_mc.*'):
+             energydram.TermResistance(rz_dev=34, rz_mc=-10, rtt_nom=30,
+                                       rtt_wr=120, rtt_mc=75, rs=15)
+ 
+     def test_init_zero_rtt_nom(self):
+         ''' Assert rtt_nom != 0. '''
+-        with self.assertRaisesRegexp(ValueError,
++        with self.assertRaisesRegex(ValueError,
+                                      'TermResistance: .*R_TT,nom.*'):
+             energydram.TermResistance(rz_dev=34, rz_mc=34, rtt_nom=0,
+                                       rtt_wr=120, rtt_mc=75, rs=15)
+ 
+     def test_init_negative_rtt_nom(self):
+         ''' Assert rtt_nom > 0. '''
+-        with self.assertRaisesRegexp(ValueError,
++        with self.assertRaisesRegex(ValueError,
+                                      'TermResistance: .*R_TT,nom.*'):
+             energydram.TermResistance(rz_dev=34, rz_mc=34, rtt_nom=-10,
+                                       rtt_wr=120, rtt_mc=75, rs=15)
+ 
+     def test_init_zero_rtt_wr(self):
+         ''' Assert rtt_wr != 0. '''
+-        with self.assertRaisesRegexp(ValueError,
++        with self.assertRaisesRegex(ValueError,
+                                      r'TermResistance: .*R_TT\(WR\).*'):
+             energydram.TermResistance(rz_dev=34, rz_mc=34, rtt_nom=30,
+                                       rtt_wr=0, rtt_mc=75, rs=15)
+ 
+     def test_init_negative_rtt_wr(self):
+         ''' Assert rtt_wr > 0. '''
+-        with self.assertRaisesRegexp(ValueError,
++        with self.assertRaisesRegex(ValueError,
+                                      r'TermResistance: .*R_TT\(WR\).*'):
+             energydram.TermResistance(rz_dev=34, rz_mc=34, rtt_nom=30,
+                                       rtt_wr=-10, rtt_mc=75, rs=15)
+ 
+     def test_init_zero_rtt_mc(self):
+         ''' Assert rtt_mc != 0. '''
+-        with self.assertRaisesRegexp(ValueError, 'TermResistance: .*rtt_mc.*'):
++        with self.assertRaisesRegex(ValueError, 'TermResistance: .*rtt_mc.*'):
+             energydram.TermResistance(rz_dev=34, rz_mc=34, rtt_nom=30,
+                                       rtt_wr=120, rtt_mc=0, rs=15)
+ 
+     def test_init_negative_rtt_mc(self):
+         ''' Assert rtt_mc > 0. '''
+-        with self.assertRaisesRegexp(ValueError, 'TermResistance: .*rtt_mc.*'):
++        with self.assertRaisesRegex(ValueError, 'TermResistance: .*rtt_mc.*'):
+             energydram.TermResistance(rz_dev=34, rz_mc=34, rtt_nom=30,
+                                       rtt_wr=120, rtt_mc=-10, rs=15)
+ 
+     def test_init_zero_rs(self):
+         ''' Assert rs != 0. '''
+-        with self.assertRaisesRegexp(ValueError, 'TermResistance: .*rs.*'):
++        with self.assertRaisesRegex(ValueError, 'TermResistance: .*rs.*'):
+             energydram.TermResistance(rz_dev=34, rz_mc=34, rtt_nom=30,
+                                       rtt_wr=120, rtt_mc=75, rs=0)
+ 
+     def test_init_negative_rs(self):
+         ''' Assert rs > 0. '''
+-        with self.assertRaisesRegexp(ValueError, 'TermResistance: .*rs.*'):
++        with self.assertRaisesRegex(ValueError, 'TermResistance: .*rs.*'):
+             energydram.TermResistance(rz_dev=34, rz_mc=34, rtt_nom=30,
+                                       rtt_wr=120, rtt_mc=75, rs=-10)
+ 
+@@ -148,31 +148,31 @@
+ 
+     def test_init_invalid_vdd(self):
+         ''' Initialize with invalid vdd. '''
+-        with self.assertRaisesRegexp(ValueError, 'Termination: .*vdd.*'):
++        with self.assertRaisesRegex(ValueError, 'Termination: .*vdd.*'):
+             energydram.Termination(-1.2, self.rankcnt, self.resistance)
+ 
+     def test_init_invalid_rankcnt(self):
+         ''' Initialize with invalid rankcnt. '''
+-        with self.assertRaisesRegexp(TypeError, 'Termination: .*rankcnt.*'):
++        with self.assertRaisesRegex(TypeError, 'Termination: .*rankcnt.*'):
+             energydram.Termination(self.vdd, 1.2, self.resistance)
+ 
+-        with self.assertRaisesRegexp(ValueError, 'Termination: .*rankcnt.*'):
++        with self.assertRaisesRegex(ValueError, 'Termination: .*rankcnt.*'):
+             energydram.Termination(self.vdd, 0, self.resistance)
+ 
+     def test_init_invalid_width(self):
+         ''' Initialize with invalid width. '''
+-        with self.assertRaisesRegexp(ValueError, 'Termination: .*width.*'):
++        with self.assertRaisesRegex(ValueError, 'Termination: .*width.*'):
+             energydram.Termination(self.vdd, self.rankcnt, self.resistance,
+                                    width=1)
+ 
+     def test_init_invalid_resistance(self):
+         ''' Initialize with invalid resistance. '''
+-        with self.assertRaisesRegexp(TypeError, 'Termination: .*resistance.*'):
++        with self.assertRaisesRegex(TypeError, 'Termination: .*resistance.*'):
+             energydram.Termination(self.vdd, self.rankcnt, None)
+ 
+     def test_init_invalid_level(self):
+         ''' Initialize with invalid level. '''
+-        with self.assertRaisesRegexp(ValueError, 'Termination: .*level.*'):
++        with self.assertRaisesRegex(ValueError, 'Termination: .*level.*'):
+             energydram.Termination(self.vdd, self.rankcnt, self.resistance,
+                                    level='inv')
+ 
+--- a/energydram/tests/test_voltage_domain.py
++++ b/energydram/tests/test_voltage_domain.py
+@@ -36,49 +36,49 @@
+ 
+     def test_init_2n_vs_2p(self):
+         ''' Assert IDD2N >= IDD2P. '''
+-        with self.assertRaisesRegexp(ValueError, 'IDDs: .*2N.*2P.*'):
++        with self.assertRaisesRegex(ValueError, 'IDDs: .*2N.*2P.*'):
+             energydram.IDDs(idd0=115, idd2p=25, idd2n=15, idd3p=45,
+                             idd3n=75, idd4r=220, idd4w=240, idd5=255)
+ 
+     def test_init_3n_vs_3p(self):
+         ''' Assert IDD3N >= IDD3P. '''
+-        with self.assertRaisesRegexp(ValueError, 'IDDs: .*3N.*3P.*'):
++        with self.assertRaisesRegex(ValueError, 'IDDs: .*3N.*3P.*'):
+             energydram.IDDs(idd0=115, idd2p=25, idd2n=65, idd3p=95,
+                             idd3n=75, idd4r=220, idd4w=240, idd5=255)
+ 
+     def test_init_3n_vs_2n(self):
+         ''' Assert IDD3N >= IDD2N. '''
+-        with self.assertRaisesRegexp(ValueError, 'IDDs: .*3N.*2N.*'):
++        with self.assertRaisesRegex(ValueError, 'IDDs: .*3N.*2N.*'):
+             energydram.IDDs(idd0=115, idd2p=25, idd2n=65, idd3p=45,
+                             idd3n=55, idd4r=220, idd4w=240, idd5=255)
+ 
+     def test_init_3p_vs_2p(self):
+         ''' Assert IDD3P >= IDD2P. '''
+-        with self.assertRaisesRegexp(ValueError, 'IDDs: .*3P.*2P.*'):
++        with self.assertRaisesRegex(ValueError, 'IDDs: .*3P.*2P.*'):
+             energydram.IDDs(idd0=115, idd2p=25, idd2n=65, idd3p=15,
+                             idd3n=75, idd4r=220, idd4w=240, idd5=255)
+ 
+     def test_init_0_vs_3n(self):
+         ''' Assert IDD0 >= IDD3N. '''
+-        with self.assertRaisesRegexp(ValueError, 'IDDs: .*0.*3N.*'):
++        with self.assertRaisesRegex(ValueError, 'IDDs: .*0.*3N.*'):
+             energydram.IDDs(idd0=15, idd2p=25, idd2n=65, idd3p=45,
+                             idd3n=75, idd4r=220, idd4w=240, idd5=255)
+ 
+     def test_init_4r_vs_3n(self):
+         ''' Assert IDD4R >= IDD3N. '''
+-        with self.assertRaisesRegexp(ValueError, 'IDDs: .*4R.*3N.*'):
++        with self.assertRaisesRegex(ValueError, 'IDDs: .*4R.*3N.*'):
+             energydram.IDDs(idd0=115, idd2p=25, idd2n=65, idd3p=45,
+                             idd3n=75, idd4r=70, idd4w=240, idd5=255)
+ 
+     def test_init_4w_vs_3n(self):
+         ''' Assert IDD4W >= IDD3N. '''
+-        with self.assertRaisesRegexp(ValueError, 'IDDs: .*4W.*3N.*'):
++        with self.assertRaisesRegex(ValueError, 'IDDs: .*4W.*3N.*'):
+             energydram.IDDs(idd0=115, idd2p=25, idd2n=65, idd3p=45,
+                             idd3n=75, idd4r=220, idd4w=70, idd5=255)
+ 
+     def test_init_5_vs_3n(self):
+         ''' Assert IDD5 >= IDD3N. '''
+-        with self.assertRaisesRegexp(ValueError, 'IDDs: .*5.*3N.*'):
++        with self.assertRaisesRegex(ValueError, 'IDDs: .*5.*3N.*'):
+             energydram.IDDs(idd0=115, idd2p=25, idd2n=65, idd3p=45,
+                             idd3n=75, idd4r=220, idd4w=240, idd5=70)
+ 
+@@ -111,34 +111,34 @@
+ 
+     def test_init_invalid_tck(self):
+         ''' Initialize with invalid tck. '''
+-        with self.assertRaisesRegexp(ValueError, 'VoltageDomain: .*tck.*'):
++        with self.assertRaisesRegex(ValueError, 'VoltageDomain: .*tck.*'):
+             energydram.VoltageDomain(-1, self.vdd, self.idds, self.chipcnt, 4)
+ 
+     def test_init_invalid_vdd(self):
+         ''' Initialize with invalid vdd. '''
+-        with self.assertRaisesRegexp(ValueError, 'VoltageDomain: .*vdd.*'):
++        with self.assertRaisesRegex(ValueError, 'VoltageDomain: .*vdd.*'):
+             energydram.VoltageDomain(self.tck, -1.2, self.idds, self.chipcnt, 4)
+ 
+     def test_init_invalid_idds(self):
+         ''' Initialize with invalid idds. '''
+-        with self.assertRaisesRegexp(TypeError, 'VoltageDomain: .*idds.*'):
++        with self.assertRaisesRegex(TypeError, 'VoltageDomain: .*idds.*'):
+             energydram.VoltageDomain(self.tck, self.vdd, None, self.chipcnt, 4)
+ 
+     def test_init_invalid_chipcnt(self):
+         ''' Initialize with invalid chipcnt. '''
+-        with self.assertRaisesRegexp(TypeError, 'VoltageDomain: .*chipcnt.*'):
++        with self.assertRaisesRegex(TypeError, 'VoltageDomain: .*chipcnt.*'):
+             energydram.VoltageDomain(self.tck, self.vdd, self.idds, None, 4)
+ 
+-        with self.assertRaisesRegexp(ValueError, 'VoltageDomain: .*chipcnt.*'):
++        with self.assertRaisesRegex(ValueError, 'VoltageDomain: .*chipcnt.*'):
+             energydram.VoltageDomain(self.tck, self.vdd, self.idds, 0, 4)
+ 
+     def test_init_invalid_burstcycles(self):
+         ''' Initialize with invalid burstcycles. '''
+-        with self.assertRaisesRegexp(TypeError, 'VoltageDomain: .*burstcycles.*'):
++        with self.assertRaisesRegex(TypeError, 'VoltageDomain: .*burstcycles.*'):
+             energydram.VoltageDomain(self.tck, self.vdd, self.idds,
+                                      self.chipcnt, 0.5)
+ 
+-        with self.assertRaisesRegexp(ValueError, 'VoltageDomain: .*burstcycles.*'):
++        with self.assertRaisesRegex(ValueError, 'VoltageDomain: .*burstcycles.*'):
+             energydram.VoltageDomain(self.tck, self.vdd, self.idds,
+                                      self.chipcnt, -1)
+ 

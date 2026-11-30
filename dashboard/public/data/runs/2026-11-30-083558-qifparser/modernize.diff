@@ -1,0 +1,39 @@
+--- a/qifparse/tests/test_create.py
++++ b/qifparse/tests/test_create.py
+@@ -25,14 +25,14 @@
+         acc = qif.Account(name='My Cc')
+         qif_obj.add_account(acc)
+         res = qif_obj.get_accounts(name='My Cc')
+-        self.failUnless(len(res))
++        self.assertTrue(len(res))
+ 
+     def testAddandGetCategories(self):
+         qif_obj = qif.Qif()
+         cat = qif.Category(name='my cat')
+         qif_obj.add_category(cat)
+         res = qif_obj.get_categories(name='my cat')
+-        self.failUnless(len(res))
++        self.assertTrue(len(res))
+ 
+ 
+ if __name__ == "__main__":
+--- a/qifparse/tests/test_parse.py
++++ b/qifparse/tests/test_parse.py
+@@ -19,7 +19,7 @@
+ #        out = open('out.qif', 'w')
+ #        out.write(str(qif))
+ #        out.close()
+-        self.assertEquals(data, str(qif))
++        self.assertEqual(data, str(qif))
+ 
+     def testParseTransactionsFile(self):
+         data = open(filename2).read()
+@@ -27,7 +27,7 @@
+ #        out = open('out.qif', 'w')
+ #        out.write(str(qif))
+ #        out.close()
+-        self.assertEquals(data, str(qif))
++        self.assertEqual(data, str(qif))
+ 
+ if __name__ == "__main__":
+     import unittest

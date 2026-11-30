@@ -4,7 +4,6 @@
  * own index, so the world is stable across builds and re-runs of the import.
  */
 import * as THREE from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { GraveTally, NecroDistrict } from './data'
 
 export type GraveState = 'alive' | 'dead' | 'risen'
@@ -14,9 +13,12 @@ export type Region = {
   killer: string | null
   center: THREE.Vector2
   radius: number
-  graves: { x: number; z: number; state: GraveState; tilt: number; spin: number }[]
+  graves: { x: number; z: number; state: GraveState; tilt: number; spin: number; variant: number }[]
   detailed: boolean
 }
+
+/** headstone model variants (one InstancedMesh per variant) */
+export const VARIANT_COUNT = 5
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5))
 const AREA_PER_GRAVE = 2.05
@@ -58,6 +60,7 @@ function districtGraves(
       state: stateOf.get(source) ?? 'dead',
       tilt: (hash32(killer, source + 61) - 0.5) * 0.16,
       spin: hash32(killer, source + 62) * Math.PI * 2,
+      variant: Math.floor(hash32(killer, source + 71) * VARIANT_COUNT) % VARIANT_COUNT,
     }
   })
 }
@@ -122,6 +125,7 @@ function plainGraves(
       state: stateOf.get(source) ?? 'dead',
       tilt: (hash32('plain', source, 90) - 0.5) * 0.2,
       spin: hash32('plain', source, 91) * Math.PI * 2,
+      variant: Math.floor(hash32('plain', source, 71) * VARIANT_COUNT) % VARIANT_COUNT,
     }
   })
   return { graves, radius: outer }
@@ -156,27 +160,10 @@ export function buildRegions(
 }
 
 /**
- * Headstone geometry: an arched slab on a stepped plinth. The far tier is a
- * plain box; both build once and feed InstancedMeshes (one draw per
- * bucket×state).
+ * Far-tier headstones: a plain box. Near graves use the Kenney CC0 GLB
+ * variants (see models.ts) — see Scene.tsx. Both feed InstancedMeshes
+ * (one draw per variant×state near, one per state far).
  */
-export function slabGeometry(): THREE.BufferGeometry {
-  const shape = new THREE.Shape()
-  shape.moveTo(-0.62, 0)
-  shape.lineTo(-0.62, 0.95)
-  shape.absarc(0, 0.95, 0.62, Math.PI, 0, true)
-  shape.lineTo(0.62, 0)
-  shape.closePath()
-  const slab = new THREE.ExtrudeGeometry(shape, { depth: 0.2, bevelEnabled: false, curveSegments: 8 })
-  slab.translate(0, 0, -0.1)
-  const plinth = new THREE.BoxGeometry(1.05, 0.18, 0.55)
-  plinth.translate(0, -0.09, 0)
-  // ExtrudeGeometry is non-indexed; the box must match or the merge refuses.
-  const merged = mergeGeometries([slab, plinth.toNonIndexed()])
-  if (!merged) throw new Error('headstone geometry merge failed')
-  return merged
-}
-
 export function farGeometry(): THREE.BufferGeometry {
-  return new THREE.BoxGeometry(0.95, 1.45, 0.3)
+  return new THREE.BoxGeometry(0.62, 1.05, 0.24)
 }

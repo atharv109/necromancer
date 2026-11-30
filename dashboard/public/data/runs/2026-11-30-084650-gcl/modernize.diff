@@ -1,0 +1,1300 @@
+--- a/test_astutil.py
++++ b/test_astutil.py
+@@ -11,8 +11,8 @@
+   def testScopeObjectHasLocation(self):
+     scope = readAndQueryScope('henk = 5', 1, 1)
+     assert isinstance(scope['henk'], gcl.ast.TupleMemberNode)
+-    self.assertEquals(1, scope['henk'].location.lineno)
+-    self.assertEquals(1, scope['henk'].location.col)
++    self.assertEqual(1, scope['henk'].location.lineno)
++    self.assertEqual(1, scope['henk'].location.col)
+ 
+   def testInherited(self):
+     source = """
+--- a/test_doc.py
++++ b/test_doc.py
+@@ -5,14 +5,14 @@
+ 
+ class TestDocGenerator(unittest.TestCase):
+   def test_codeblock_recognizer(self):
+-    self.assertEquals(['bliep', '', '.. code-block:: javascript', '', '    bloep'],
++    self.assertEqual(['bliep', '', '.. code-block:: javascript', '', '    bloep'],
+         list(doc.stylize_comment_block(['bliep', '    bloep'])))
+ 
+-    self.assertEquals(['bliep', '', '.. code-block:: javascript', '', '    bloep'],
++    self.assertEqual(['bliep', '', '.. code-block:: javascript', '', '    bloep'],
+         list(doc.stylize_comment_block(['bliep', '', '    bloep'])))
+ 
+-    self.assertEquals(['bliep', '', '.. code-block:: javascript', '', '    bloep', 'blap'],
++    self.assertEqual(['bliep', '', '.. code-block:: javascript', '', '    bloep', 'blap'],
+         list(doc.stylize_comment_block(['bliep', '', '    bloep', 'blap'])))
+ 
+-    self.assertEquals(['header', '', 'and two', 'lines'],
++    self.assertEqual(['header', '', 'and two', 'lines'],
+         list(doc.stylize_comment_block(['header', '', 'and two', 'lines'])))
+--- a/test_functions.py
++++ b/test_functions.py
+@@ -10,49 +10,49 @@
+     things = { foo = 'FOO'; bar = 'BAR' };
+     y = fmt('Hey {foo}, are you calling me a {bar}?', things)
+     """)
+-    self.assertEquals('Hey FOO, are you calling me a BAR?', x['y'])
++    self.assertEqual('Hey FOO, are you calling me a BAR?', x['y'])
+ 
+   def testLazyStringInterpolation(self):
+     x = gcl.loads("""
+     things = { foo = 'FOO'; boom; };
+     y = fmt('Hi {foo}', things)
+     """)
+-    self.assertEquals('Hi FOO', x['y'])
++    self.assertEqual('Hi FOO', x['y'])
+ 
+   def testSubInterpolation(self):
+     x = gcl.loads("""
+     things = { sub = { foo = 'FOO'; boom } };
+     y = fmt('Hi {sub.foo}', things)
+     """)
+-    self.assertEquals('Hi FOO', x['y'])
++    self.assertEqual('Hi FOO', x['y'])
+ 
+   def testImplicitScope(self):
+     x = gcl.loads("""
+     things = { foo = 'FOO'; boom };
+     y = fmt 'Hi {things.foo}'
+     """)
+-    self.assertEquals('Hi FOO', x['y'])
++    self.assertEqual('Hi FOO', x['y'])
+ 
+   def testJoin(self):
+     x = gcl.loads("""
+     things = join(['a', 'b', 'c']);
+     """)
+-    self.assertEquals('a b c', x['things'])
++    self.assertEqual('a b c', x['things'])
+ 
+   def testComposeAll(self):
+     x = gcl.loads('''
+     empty = compose_all([]);
+     combined = compose_all([{ a = 'a' }, { b = 'b' }]);
+     ''')
+-    self.assertEquals([], list(x['empty'].keys()))
+-    self.assertEquals(['a', 'b'], sorted(x['combined'].keys()))
++    self.assertEqual([], list(x['empty'].keys()))
++    self.assertEqual(['a', 'b'], sorted(x['combined'].keys()))
+ 
+   def testSorted(self):
+     x = gcl.loads('''
+       tup = { a = 1; b = 2; c = 3; d = 4 };
+       keys = sorted([k for k in tup ])
+     ''')
+-    self.assertEquals(['a', 'b', 'c', 'd'], x['keys'])
++    self.assertEqual(['a', 'b', 'c', 'd'], x['keys'])
+ 
+   def testSplit(self):
+     x = gcl.loads('''
+@@ -60,8 +60,8 @@
+       list2 = split("one/two/three", "/");
+     ''')
+ 
+-    self.assertEquals(['one', 'two', 'three'], x['list1'])
+-    self.assertEquals(['one', 'two', 'three'], x['list2'])
++    self.assertEqual(['one', 'two', 'three'], x['list1'])
++    self.assertEqual(['one', 'two', 'three'], x['list2'])
+ 
+   def testHasKey(self):
+     x = gcl.loads('''
+@@ -71,9 +71,9 @@
+     has_three = has(X, 'three');
+     ''')
+ 
+-    self.assertEquals(False, x['has_one'])
+-    self.assertEquals(True, x['has_two'])
+-    self.assertEquals(False, x['has_three'])
++    self.assertEqual(False, x['has_one'])
++    self.assertEqual(True, x['has_two'])
++    self.assertEqual(False, x['has_three'])
+ 
+   def testHasKeyCompound(self):
+     x = gcl.loads('''
+@@ -83,15 +83,15 @@
+     y_key = has(Y, 'key');
+     ''')
+ 
+-    self.assertEquals(False, x['x_key'])
+-    self.assertEquals(True, x['y_key'])
++    self.assertEqual(False, x['x_key'])
++    self.assertEqual(True, x['y_key'])
+ 
+   def testFlatten(self):
+     x = gcl.loads('''
+     list = flatten [[1], [2], [], [3, 4, 5], [[6]]];
+     ''')
+ 
+-    self.assertEquals([1, 2, 3, 4, 5, [6]], x['list'])
++    self.assertEqual([1, 2, 3, 4, 5, [6]], x['list'])
+ 
+   def testFlattenNotAccidentallyOnStrings(self):
+     x = gcl.loads('''
+@@ -99,7 +99,7 @@
+     ''')
+ 
+     with self.assertRaises(gcl.EvaluationError):
+-      print(x['list'])
++      print((x['list']))
+ 
+   def testFunctionErrorsAreTraced(self):
+     x = gcl.loads('''
+@@ -107,8 +107,8 @@
+     ''')
+ 
+     try:
+-      print(x['list'])
++      print((x['list']))
+       self.fail('Should have thrown')
+     except Exception as e:
+-      print(str(e))
++      print((str(e)))
+       self.assertTrue('flatten ["abc"]' in str(e))
+--- a/test_gcl.py
++++ b/test_gcl.py
+@@ -17,106 +17,106 @@
+ 
+ class TestBasics(unittest.TestCase):
+   def testInteger(self):
+-    self.assertEquals(3, parse('3'))
++    self.assertEqual(3, parse('3'))
+ 
+   def testNegativeInteger(self):
+-    self.assertEquals(-3, parse('-3'))
++    self.assertEqual(-3, parse('-3'))
+ 
+   def testFloat(self):
+-    self.assertEquals(3.14, parse('3.14'))
+-    self.assertEquals(0.14, parse('.14'))
++    self.assertEqual(3.14, parse('3.14'))
++    self.assertEqual(0.14, parse('.14'))
+ 
+   def testSingleQuotedString(self):
+-    self.assertEquals("foo", parse("'foo'"))
++    self.assertEqual("foo", parse("'foo'"))
+ 
+   def testDoubleQuotedString(self):
+-    self.assertEquals("foo", parse('"foo"'))
++    self.assertEqual("foo", parse('"foo"'))
+ 
+   def testEscapedString(self):
+-    self.assertEquals("Master \"Bob\" Foo", parse('"Master \\"Bob\\" Foo"'))
++    self.assertEqual("Master \"Bob\" Foo", parse('"Master \\"Bob\\" Foo"'))
+ 
+   def testStringWithNewlines(self):
+-    self.assertEquals("Beep\nBoop", parse('"Beep\\nBoop"'))
++    self.assertEqual("Beep\nBoop", parse('"Beep\\nBoop"'))
+ 
+   def testStringWithCR(self):
+-    self.assertEquals("Beep\rBoop", parse('"Beep\\rBoop"'))
++    self.assertEqual("Beep\rBoop", parse('"Beep\\rBoop"'))
+ 
+   def testStringWithTab(self):
+-    self.assertEquals("Beep\tBoop", parse('"Beep\\tBoop"'))
++    self.assertEqual("Beep\tBoop", parse('"Beep\\tBoop"'))
+ 
+   def testNull(self):
+-    self.assertEquals(None, parse('null'))
++    self.assertEqual(None, parse('null'))
+ 
+   def testBool(self):
+-    self.assertEquals(True, parse('true'))
+-    self.assertEquals(False, parse('false'))
++    self.assertEqual(True, parse('true'))
++    self.assertEqual(False, parse('false'))
+ 
+   def testComments(self):
+-    self.assertEquals(3, parse("""
++    self.assertEqual(3, parse("""
+       # comment
+       3
+       """))
+ 
+   def testSingleCharacterComment(self):
+-    self.assertEquals(3, parse("#\n3"))
++    self.assertEqual(3, parse("#\n3"))
+ 
+   def testLeaveTabsAlone(self):
+     obj = parse('{ x = "\t" }')
+-    self.assertEquals('\t', obj['x'])
++    self.assertEqual('\t', obj['x'])
+ 
+   def testComments2(self):
+-    self.assertEquals(3, parse("""
++    self.assertEqual(3, parse("""
+       3
+       # comment"""))
+ 
+   def testImplicitTupleBasic(self):
+-    self.assertEquals([('foo', 3)], parse('foo=3;', implicit_tuple=True).items())
++    self.assertEqual([('foo', 3)], list(parse('foo=3;', implicit_tuple=True).items()))
+ 
+   def testImplicitTupleEmpty(self):
+-    self.assertEquals([], parse('', implicit_tuple=True).items())
++    self.assertEqual([], list(parse('', implicit_tuple=True).items()))
+ 
+   def testIdentifierWithDash(self):
+     x = parse('hello-world', env={'hello-world': 1})
+-    self.assertEquals(1, x)
++    self.assertEqual(1, x)
+ 
+   def testIdentifierWithColon(self):
+     x = parse('hello:world', env={'hello:world': 1})
+-    self.assertEquals(1, x)
++    self.assertEqual(1, x)
+ 
+ 
+ class TestList(unittest.TestCase):
+   def testEmptyList(self):
+-    self.assertEquals([], parse('[]'))
++    self.assertEqual([], parse('[]'))
+ 
+   def testSingletonList(self):
+-    self.assertEquals([1], parse('[1]'))
++    self.assertEqual([1], parse('[1]'))
+ 
+   def testTrailingComma(self):
+-    self.assertEquals([1], parse('[1, ]'))
++    self.assertEqual([1], parse('[1, ]'))
+ 
+   def testPair(self):
+-    self.assertEquals([1, 2], parse('[1, 2]'))
++    self.assertEqual([1, 2], parse('[1, 2]'))
+ 
+   def testNestedList(self):
+-    self.assertEquals([1, [2]], parse('[1, [2]]'))
++    self.assertEqual([1, [2]], parse('[1, [2]]'))
+ 
+ 
+ class TestVariable(unittest.TestCase):
+   def testVariableWithEnv(self):
+-    self.assertEquals('bar', parse('foo', env={'foo': 'bar'}))
++    self.assertEqual('bar', parse('foo', env={'foo': 'bar'}))
+ 
+ 
+ class TestTuple(unittest.TestCase):
+   def testEmptyTuple(self):
+-    self.assertEquals([], parse('{}').items())
++    self.assertEqual([], list(parse('{}').items()))
+ 
+   def testBoundIdentifiers(self):
+-    self.assertEquals([('foo', 'bar')], parse('{ foo = "bar" }').items())
++    self.assertEqual([('foo', 'bar')], list(parse('{ foo = "bar" }').items()))
+ 
+   def testUnboundIdentifiers(self):
+     t = parse('{ foo; }')
+     try:
+-      print(t['foo'])
++      print((t['foo']))
+       self.fail('Should have thrown')
+     except exceptions.EvaluationError:
+       pass  # Expected
+@@ -124,22 +124,22 @@
+   def testIndirectUnbound(self):
+     t = parse('{ foo; bar = foo + 3; }')
+     try:
+-      print(t['bar'])
++      print((t['bar']))
+       self.fail('Should have thrown')
+     except exceptions.EvaluationError:
+       pass  # Expected
+ 
+   def testVariableInSameScope(self):
+     t = parse('{ foo = 3; bar = foo; }')
+-    self.assertEquals(3, t['bar'])
++    self.assertEqual(3, t['bar'])
+ 
+   def testVariableFromParentScope(self):
+     t = parse('{ foo = global; bar = foo; }', { 'global': 3 })
+-    self.assertEquals(3, t['bar'])
++    self.assertEqual(3, t['bar'])
+ 
+   def testShadowGlobalScope(self):
+     t = parse('{ foo = 3; bar = foo; }', { 'foo': 2 })
+-    self.assertEquals(3, t['bar'])
++    self.assertEqual(3, t['bar'])
+ 
+   def testDereferencing(self):
+     t = parse("""{
+@@ -148,11 +148,11 @@
+       };
+       one = obj.attr;
+     }""");
+-    self.assertEquals(1, t['one'])
++    self.assertEqual(1, t['one'])
+ 
+   def testDereferencingFromEnvironment(self):
+     x = parse('obj.attr', env={ 'obj': { 'attr' : 1 }})
+-    self.assertEquals(1, x)
++    self.assertEqual(1, x)
+ 
+   def testDoubleDeclarationIsError(self):
+     with self.assertRaises(gcl.ParseError):
+@@ -160,19 +160,19 @@
+ 
+   def testCanHaveColonAtTheEndWhenQuoting(self):
+     obj = parse_tuple('`what:` = 3')
+-    self.assertEquals('what:', list(obj.keys())[0])
++    self.assertEqual('what:', list(obj.keys())[0])
+ 
+   def testCanHaveSubtractionInAnIdentifier(self):
+     obj = parse_tuple('he110-1orld = 3')
+-    self.assertEquals(3, obj['he110-1orld'])
++    self.assertEqual(3, obj['he110-1orld'])
+ 
+   def testTupleHasValues(self):
+     obj = parse_tuple('x = { y = 1 }')
+-    print(obj.values())
++    print((list(obj.values())))
+ 
+   def testCompositeTupleHasValues(self):
+     obj = parse_tuple('x = { z = 2 } { y = 1 }')
+-    print(obj.values())
++    print((list(obj.values())))
+ 
+ 
+ class TestDocComments(unittest.TestCase):
+@@ -181,7 +181,7 @@
+       #. This is a doc comment
+       member = 'value';
+     ''')
+-    self.assertEquals(['This is a doc comment'], obj._ast_node.members[0].comment.lines)
++    self.assertEqual(['This is a doc comment'], obj._ast_node.members[0].comment.lines)
+ 
+   def testParseMultiLineDocComment(self):
+     obj = parse_tuple('''
+@@ -190,10 +190,10 @@
+       #. Containing multiple lines
+       member = 'value';
+     ''')
+-    self.assertEquals(['This is a doc comment', '', 'Containing multiple lines'], obj._ast_node.members[0].comment.lines)
+-
+-    self.assertEquals('This is a doc comment', obj._ast_node.members[0].comment.title())
+-    self.assertEquals(['Containing multiple lines'], obj._ast_node.members[0].comment.body_lines())
++    self.assertEqual(['This is a doc comment', '', 'Containing multiple lines'], obj._ast_node.members[0].comment.lines)
++
++    self.assertEqual('This is a doc comment', obj._ast_node.members[0].comment.title())
++    self.assertEqual(['Containing multiple lines'], obj._ast_node.members[0].comment.body_lines())
+ 
+   def testTextAndTags(self):
+     obj = parse_tuple('''
+@@ -201,16 +201,16 @@
+       #. @tag
+       member = 'value';
+     ''')
+-    self.assertEquals('', obj._ast_node.members[0].comment.tag('tag'))
+-    self.assertEquals(None, obj._ast_node.members[0].comment.tag('other_tag'))
++    self.assertEqual('', obj._ast_node.members[0].comment.tag('tag'))
++    self.assertEqual(None, obj._ast_node.members[0].comment.tag('other_tag'))
+ 
+   def testOnlyTag(self):
+     obj = parse_tuple('''
+       #. @tag
+       member = 'value';
+     ''')
+-    self.assertEquals('', obj._ast_node.members[0].comment.tag('tag'))
+-    self.assertEquals('', obj._ast_node.members[0].comment.title())
++    self.assertEqual('', obj._ast_node.members[0].comment.tag('tag'))
++    self.assertEqual('', obj._ast_node.members[0].comment.title())
+ 
+ 
+ class TestApplication(unittest.TestCase):
+@@ -223,26 +223,26 @@
+     self.env['mk_obj'] = lambda x: { 'attr': x }
+ 
+   def testFunctionApplication(self):
+-    self.assertEquals(3, parse('inc(2)', env=self.env))
++    self.assertEqual(3, parse('inc(2)', env=self.env))
+ 
+   def testFunctionApplicationMultiArgs(self):
+-    self.assertEquals(5, parse('add(2, 3)', env=self.env))
++    self.assertEqual(5, parse('add(2, 3)', env=self.env))
+ 
+   def testRepeatedFunctionCalls(self):
+-    self.assertEquals(3, parse('foo()()', env=self.env))
++    self.assertEqual(3, parse('foo()()', env=self.env))
+ 
+   def testNestedFunctionCalls(self):
+-    self.assertEquals(4, parse('inc(inc(2))', env=self.env))
++    self.assertEqual(4, parse('inc(inc(2))', env=self.env))
+ 
+   def testFunctionApplicationWithoutParens(self):
+-    self.assertEquals(3, parse('inc 2', env=self.env))
++    self.assertEqual(3, parse('inc 2', env=self.env))
+ 
+   def testChainedApplicationWithoutParens(self):
+-    self.assertEquals(5, parse('curry_add 2 3', env=self.env))
++    self.assertEqual(5, parse('curry_add 2 3', env=self.env))
+ 
+   def testTupleComposition(self):
+     t = parse('{ foo = 1 } { bar = 2 }')
+-    self.assertEquals([
++    self.assertEqual([
+       ('bar', 2),
+       ('foo', 1),
+       ], sorted(t.items()))
+@@ -258,7 +258,7 @@
+       mine = base { name = 'Johnny' }
+     }
+     """)
+-    self.assertEquals('hello Johnny', t['mine']['hello'])
++    self.assertEqual('hello Johnny', t['mine']['hello'])
+ 
+   def testIndirectTupleCompositionWithDefault(self):
+     t = parse("""
+@@ -271,7 +271,7 @@
+       mine = base { name = 'Johnny' }
+     }
+     """)
+-    self.assertEquals('hello Johnny', t['mine']['hello'])
++    self.assertEqual('hello Johnny', t['mine']['hello'])
+ 
+   def testBaseDerefenceInRightTuple(self):
+     # We also need this to EXTEND default tuples
+@@ -279,14 +279,14 @@
+     left = { a = 3 };
+     right = left { a = base.a + 1 }
+     """)
+-    self.assertEquals(4, x['right']['a'])
++    self.assertEqual(4, x['right']['a'])
+ 
+   def testBaseDereferenceInDoubleComposite(self):
+     x = parse("""
+     { one = 1 } { two = 2 } { too = base.two; wan = base.one }
+     """)
+-    self.assertEquals(1, x['wan'])
+-    self.assertEquals(2, x['too'])
++    self.assertEqual(1, x['wan'])
++    self.assertEqual(2, x['too'])
+ 
+   def testBaseWithReferencesToVoid(self):
+     x = parse_tuple("""
+@@ -300,7 +300,7 @@
+     };
+     three = one two;
+     """)
+-    self.assertEquals('something yay world', x['three']['foo']);
++    self.assertEqual('something yay world', x['three']['foo']);
+ 
+   def testBaseWithReferencesToValue(self):
+     x = parse_tuple("""
+@@ -314,13 +314,13 @@
+     };
+     three = one two;
+     """)
+-    self.assertEquals('something yay world', x['three']['foo']);
++    self.assertEqual('something yay world', x['three']['foo']);
+ 
+   def testDereferencingFromFunctionCall1(self):
+-    self.assertEquals(10, parse('mk_obj(10).attr', env=self.env))
++    self.assertEqual(10, parse('mk_obj(10).attr', env=self.env))
+ 
+   def testDereferencingFromFunctionCall2(self):
+-    self.assertEquals(10, parse('(mk_obj 10).attr', env=self.env))
++    self.assertEqual(10, parse('(mk_obj 10).attr', env=self.env))
+ 
+   def testTupleApplicationAndDerefPrecedence(self):
+     x = parse_tuple("""
+@@ -330,16 +330,16 @@
+ 
+     composed = lib.parent { y = 2; }
+     """)
+-    self.assertEquals(1, x['composed']['x'])
+-    self.assertEquals(2, x['composed']['y'])
++    self.assertEqual(1, x['composed']['x'])
++    self.assertEqual(2, x['composed']['y'])
+ 
+   def testTripleApplication(self):
+     t = parse("""
+     { x = 1 } { y = 2 } { z = 3 }
+     """)
+-    self.assertEquals(1, t['x'])
+-    self.assertEquals(2, t['y'])
+-    self.assertEquals(3, t['z'])
++    self.assertEqual(1, t['x'])
++    self.assertEqual(2, t['y'])
++    self.assertEqual(3, t['z'])
+ 
+   def testApplyingTupleToString(self):
+     # Applying the tuple to a string should index the tuple
+@@ -348,8 +348,8 @@
+     y = tuple 'x';
+     z = tuple('x')
+     """)
+-    self.assertEquals(3, x['y'])
+-    self.assertEquals(3, x['z'])
++    self.assertEqual(3, x['y'])
++    self.assertEqual(3, x['z'])
+ 
+   def testApplyingVariableToString(self):
+     x = parse_tuple("""
+@@ -357,7 +357,7 @@
+     var = 'x';
+     y = tuple var;
+     """)
+-    self.assertEquals(3, x['y'])
++    self.assertEqual(3, x['y'])
+ 
+   def applyIntegerToList(self):
+     x = parse_tuple("""
+@@ -365,8 +365,8 @@
+     y = list(0);
+     z = list 1;
+     """)
+-    self.assertEquals('a', x['y'])
+-    self.assertEquals('b', x['z'])
++    self.assertEqual('a', x['y'])
++    self.assertEqual('b', x['z'])
+ 
+   def testCompositionWithDict(self):
+     env = {}
+@@ -375,18 +375,18 @@
+       x = { a = 'a' };
+       y = x (fn 'b');
+     ''', env=gcl.Environment(env))
+-    self.assertEquals('b', x['y']['b'])
++    self.assertEqual('b', x['y']['b'])
+ 
+ 
+ class TestExpressions(unittest.TestCase):
+   def testAdd(self):
+-    self.assertEquals(5, parse('2 + 3'))
++    self.assertEqual(5, parse('2 + 3'))
+ 
+   def testAddStrings(self):
+-    self.assertEquals('foobar', parse('"foo" + "bar"'))
++    self.assertEqual('foobar', parse('"foo" + "bar"'))
+ 
+   def testMul(self):
+-    self.assertEquals(6, parse('2 * 3'))
++    self.assertEqual(6, parse('2 * 3'))
+ 
+   def testPrecedence(self):
+     self.assertEqual(10, parse('2 * 3 + 4'))
+@@ -395,20 +395,20 @@
+     self.assertEqual(False, parse('not true'))
+ 
+   def testLogicalOpsAndPrecedence(self):
+-    self.assertEquals(True, parse('0 < 5 and 2 <= 2'))
++    self.assertEqual(True, parse('0 < 5 and 2 <= 2'))
+ 
+   def testConditional(self):
+-    self.assertEquals(1, parse('if 0 < 5 then 1 else 2'))
+-    self.assertEquals(2, parse('if 5 < 0 then 1 else 2'))
++    self.assertEqual(1, parse('if 0 < 5 then 1 else 2'))
++    self.assertEqual(2, parse('if 5 < 0 then 1 else 2'))
+ 
+   def testListComprehension(self):
+-    self.assertEquals([2, 4], parse('[x * 2 for x in [1, 2]]'))
++    self.assertEqual([2, 4], parse('[x * 2 for x in [1, 2]]'))
+ 
+   def testListComprehensionWithIf(self):
+-    self.assertEquals([4], parse('[x * 2 for x in [1, 2] if x % 2 == 0]'))
++    self.assertEqual([4], parse('[x * 2 for x in [1, 2] if x % 2 == 0]'))
+ 
+   def testListComprehensionWithFunctionCall(self):
+-    self.assertEquals([2, 4, 6], parse('[double x for x in [1, 2] + [3]]', {
++    self.assertEqual([2, 4, 6], parse('[double x for x in [1, 2] + [3]]', {
+         'double': lambda x: x * 2
+       }))
+ 
+@@ -417,19 +417,19 @@
+       x = { a = 1; b = 2; c = 3 };
+       y = sum([x(k) for k in x ]);
+     }''')
+-    self.assertEquals(6, x['y'])
++    self.assertEqual(6, x['y'])
+ 
+   def testAndIsLazy(self):
+     x = gcl.loads('''
+     x = false and y;
+     ''')
+-    self.assertEquals(False, x['x'])
++    self.assertEqual(False, x['x'])
+ 
+   def testInOperatorPos(self):
+-    self.assertEquals(True, parse('"a" in ["a", "b"]'))
++    self.assertEqual(True, parse('"a" in ["a", "b"]'))
+ 
+   def testInOperatorNeg(self):
+-    self.assertEquals(False, parse('"c" in ["a", "b"]'))
++    self.assertEqual(False, parse('"c" in ["a", "b"]'))
+ 
+ 
+ class TestScoping(unittest.TestCase):
+@@ -440,7 +440,7 @@
+       z = x;
+     };
+     """)
+-    self.assertEquals(3, t['y']['z'])
++    self.assertEqual(3, t['y']['z'])
+ 
+   def testCompositedScopeNotAvailable(self):
+     # Why is this? Well, it makes sense if there's also an x in the outer
+@@ -469,7 +469,7 @@
+     # has an x)
+     # FIXME: To implement this: composition of tuples is not a single tuple,
+     # but a construct that behaves like a tuple but has 2 lookups.
+-    self.assertEquals(1, t['y']['z'])
++    self.assertEqual(1, t['y']['z'])
+ 
+   def testCompositedScopeAvailableIfDeclared(self):
+     t = parse_tuple("""
+@@ -481,7 +481,7 @@
+       z = x;
+     }
+     """)
+-    self.assertEquals(3, t['y']['z'])
++    self.assertEqual(3, t['y']['z'])
+ 
+   def testCompositedValueInSubExpression(self):
+     t = parse_tuple("""
+@@ -495,7 +495,7 @@
+       }
+     }
+     """)
+-    self.assertEquals(3, t['y']['sub']['z']);
++    self.assertEqual(3, t['y']['sub']['z']);
+ 
+   def testTwoLocalreferences(self):
+     t = parse_tuple("""
+@@ -508,8 +508,8 @@
+       z = x;
+     }
+     """)
+-    self.assertEquals(3, t['base']['w'])
+-    self.assertEquals(4, t['y']['z'])
++    self.assertEqual(3, t['base']['w'])
++    self.assertEqual(4, t['y']['z'])
+ 
+   def testLocalValueOverridesOuterOne(self):
+     t = parse_tuple("""
+@@ -519,7 +519,7 @@
+       z = x;
+     }
+     """)
+-    self.assertEquals(2, t['y']['z'])
++    self.assertEqual(2, t['y']['z'])
+ 
+   def testLocalValueOverridesOuterOne_EvenIfUnbound(self):
+     t = parse_tuple("""
+@@ -553,7 +553,7 @@
+     # also desirable, the answer is the right declaration of 'x'
+     # should override the left one, and the answer should be 2.
+ 
+-    self.assertEquals(2, t['z'])
++    self.assertEqual(2, t['z'])
+ 
+   def testInheriting(self):
+     # We need inheriting because we can't write
+@@ -564,8 +564,8 @@
+     y = 2;
+     z = { inherit x y; w = 1 }
+     """)
+-    self.assertEquals(1, t['z']['x'])
+-    self.assertEquals(2, t['z']['y'])
++    self.assertEqual(1, t['z']['x'])
++    self.assertEqual(2, t['z']['y'])
+ 
+   def testInheritingAndCompositingLeft(self):
+     x = parse_tuple("""
+@@ -578,7 +578,7 @@
+ 
+     composed = parent { };
+     """)
+-    self.assertEquals(1, x['composed']['child']['foo']);
++    self.assertEqual(1, x['composed']['child']['foo']);
+ 
+   def testInheritingAndCompositingRight(self):
+     x = parse_tuple("""
+@@ -591,7 +591,7 @@
+ 
+     composed = parent { inherit foo };
+     """)
+-    self.assertEquals(1, x['composed']['foo']);
++    self.assertEqual(1, x['composed']['foo']);
+ 
+   def testDoubleInheriting(self):
+     x = parse_tuple("""
+@@ -603,7 +603,7 @@
+     };
+     final = upper { foo = 3; sub; lower = sub };
+     """)
+-    self.assertEquals(3, x['final']['lower']['foo']);
++    self.assertEqual(3, x['final']['lower']['foo']);
+ 
+   def testDoubleScopeAndInheriting(self):
+     x = parse_tuple("""
+@@ -616,7 +616,7 @@
+       };
+       foo = first scope.second { }
+     """)
+-    self.assertEquals('something', x['foo']['copy'])
++    self.assertEqual('something', x['foo']['copy'])
+ 
+   def testScopeGoodError(self):
+     x = parse_tuple("""
+@@ -625,7 +625,7 @@
+     final = one two { };
+     """)
+     try:
+-      self.assertEquals(3, x['two']['moo'])
++      self.assertEqual(3, x['two']['moo'])
+     except exceptions.EvaluationError as e:
+       self.assertTrue('Unknown' in str(e))
+ 
+@@ -636,7 +636,7 @@
+     final = one two { sub; bla = sub.bar };
+     """)
+     try:
+-      self.assertEquals(3, x['final']['bla'])
++      self.assertEqual(3, x['final']['bla'])
+     except exceptions.EvaluationError as e:
+       self.assertTrue('Unbound' in str(e))
+ 
+@@ -646,7 +646,7 @@
+     y = { z = x.z };
+     """)
+     try:
+-      print(x['y']['z'])
++      print((x['y']['z']))
+       self.fail('Should have thrown')
+     except exceptions.EvaluationError as e:
+       pass
+@@ -655,7 +655,7 @@
+ class TestPrecedence(unittest.TestCase):
+   def testMinus(self):
+     x = gcl.reads('3 - 2', implicit_tuple=False)
+-    self.assertEquals(1, parse('3 - 2'))
++    self.assertEqual(1, parse('3 - 2'))
+ 
+   def testMinusWithVariable(self):
+     # This basically says: arithmetic binds stronger than juxtaposition
+@@ -663,46 +663,46 @@
+       x = 3;
+       y = x - 2;
+     ''')
+-    self.assertEquals(1, obj['y'])
++    self.assertEqual(1, obj['y'])
+ 
+   def testMinusWithMoreOperations(self):
+     obj = gcl.loads('''
+       x = -6;
+       y = x / -2;
+     ''')
+-    self.assertEquals(3, obj['y'])
++    self.assertEqual(3, obj['y'])
+ 
+   def testFunctionToNegativeNumber(self):
+     obj = gcl.loads('''
+     y = x(-2);
+     ''', env={'x': lambda x: x + 3})
+-    self.assertEquals(1, obj['y'])
++    self.assertEqual(1, obj['y'])
+ 
+   def testUnaryOperator(self):
+     obj = gcl.loads('''
+     y = -x;
+     ''', env={'x': -1})
+-    self.assertEquals(1, obj['y'])
++    self.assertEqual(1, obj['y'])
+ 
+   def testComparisonBindsWeakerThanJuxtaposition(self):
+     obj = gcl.loads('''
+     X = { a = 3 };
+     y = 1 < X 'a';
+     ''')
+-    self.assertEquals(True, obj['y'])
++    self.assertEqual(True, obj['y'])
+ 
+   def testLogicalBindsWeakerThanJuxtaposition(self):
+     obj = gcl.loads('''
+     X = { a = true };
+     y = true or X 'a';
+     ''')
+-    self.assertEquals(True, obj['y'])
++    self.assertEqual(True, obj['y'])
+ 
+ 
+ 
+ class TestStandardLibrary(unittest.TestCase):
+   def testPathJoin(self):
+-    self.assertEquals('a/b/c', parse("path_join('a', 'b', 'c')"))
++    self.assertEqual('a/b/c', parse("path_join('a', 'b', 'c')"))
+ 
+ 
+ class TestIncludes(unittest.TestCase):
+@@ -716,34 +716,34 @@
+ 
+   def testRelativeInclude(self):
+     t = self.parse('/home/me/file', 'inc = include "other_file"')
+-    self.assertEquals('/home/me/other_file', t['inc']['loaded_from'])
+-    self.assertEquals('yes', t['inc']['z'])
++    self.assertEqual('/home/me/other_file', t['inc']['loaded_from'])
++    self.assertEqual('yes', t['inc']['z'])
+ 
+   def testEnvPropagation(self):
+     t = self.parse('/home/me/file', 'thing = "no"; z = "no"; inc = include "other_file"')
+-    self.assertEquals('/home/me/other_file', t['inc']['loaded_from'])
+-    self.assertEquals('no', t['thing'])
+-    self.assertEquals('no', t['z'])
+-    self.assertEquals('yes', t['inc']['z'])
++    self.assertEqual('/home/me/other_file', t['inc']['loaded_from'])
++    self.assertEqual('no', t['thing'])
++    self.assertEqual('no', t['z'])
++    self.assertEqual('yes', t['inc']['z'])
+ 
+   def testRelativeIncludeUp(self):
+     t = self.parse('/home/me/file', 'inc = include "../other_file"')
+-    self.assertEquals('/home/other_file', t['inc']['loaded_from'])
++    self.assertEqual('/home/other_file', t['inc']['loaded_from'])
+ 
+   def testAbsoluteInclude(self):
+     t = self.parse('/home/me/file', 'inc = include "/other_file"')
+-    self.assertEquals('/other_file', t['inc']['loaded_from'])
++    self.assertEqual('/other_file', t['inc']['loaded_from'])
+ 
+   def testIncludeWithApplyPrecedence(self):
+     x = self.parse('/home/me/file', 'inc = include "other_file.gcl" { foo = 3 };')
+-    self.assertEquals(3, x['inc']['foo']);
++    self.assertEqual(3, x['inc']['foo']);
+ 
+ 
+ class TestErrorMessages(unittest.TestCase):
+   def testKeyExceptionContainsInfo(self):
+     x = parse('{ x = { boo = "bah" }}')
+     try:
+-      print(x['foo'])
++      print((x['foo']))
+       self.fail('Should have thrown')
+     except Exception as e:
+       self.assertTrue('boo' in str(e))
+@@ -751,7 +751,7 @@
+   def testKeyExceptionContainsInfoForCompositeTuple(self):
+     x = parse('{ x = { boo = "bah" } { bie = "bye" } }')
+     try:
+-      print(x['foo'])
++      print((x['foo']))
+       self.fail('Should have thrown')
+     except Exception as e:
+       self.assertTrue('boo' in str(e))
+@@ -759,7 +759,7 @@
+   def testKeyExceptionContainsInfoForBaseReferenceInCompositeTuple(self):
+     x = parse('{ x = { boo = "bah" } { foo = base.bye } }')
+     try:
+-      print(x['foo'])
++      print((x['foo']))
+       self.fail('Should have thrown')
+     except Exception as e:
+       self.assertTrue('boo' in str(e))
+@@ -767,10 +767,10 @@
+   def testNameOfVoidVariableIsMentioned(self):
+     x = parse('{ the_var; }')
+     try:
+-      print(x['the_var'])
++      print((x['the_var']))
+       self.fail('Should have thrown')
+     except Exception as e:
+-      print(str(e))
++      print((str(e)))
+       self.assertTrue('\'the_var\'' in str(e))
+ 
+   def testParseErrorIndicatesCorrectLocation(self):
+@@ -783,7 +783,7 @@
+       self.fail('Should have thrown')
+     except gcl.ParseError as e:
+       traceback.print_exc()
+-      print(e.sourcelocation.line)
++      print((e.sourcelocation.line))
+       self.assertTrue('woop' in e.sourcelocation.line)
+ 
+ 
+@@ -794,12 +794,12 @@
+     double = single + single;
+     """)
+ 
+-    self.assertEquals('toottoot', x.compose({ 'single': 'toot' })['double'])
++    self.assertEqual('toottoot', x.compose({ 'single': 'toot' })['double'])
+ 
+   def testDoubleComposeTupleWithDict(self):
+     x = parse_tuple("""
+     single;
+     double = single + single;
+     """)
+-    self.assertEquals('wootwoot',
++    self.assertEqual('wootwoot',
+                       x.compose({ 'single': 'toot' }).compose({'single': 'woot'})['double'])
+--- a/test_query.py
++++ b/test_query.py
+@@ -16,35 +16,35 @@
+ 
+   def testSimpleParse(self):
+     sel = query.GPath('x.y.z')
+-    self.assertEquals(3, sel.select(self.model).first())
++    self.assertEqual(3, sel.select(self.model).first())
+ 
+   def testSimpleParseDeep(self):
+     sel = query.GPath('x.y.z')
+     deep = sel.select(self.model).deep()
+-    self.assertEquals({'x': {'y': {'z': 3}}}, deep)
++    self.assertEqual({'x': {'y': {'z': 3}}}, deep)
+ 
+   def testStarParse(self):
+     sel = query.GPath('x.*.z')
+-    self.assertEquals(set([3, 4]), set(sel.select(self.model).values()))
++    self.assertEqual(set([3, 4]), set(sel.select(self.model).values()))
+ 
+   def testMultiParse(self):
+     sel = query.GPath('x.{y,q}.z')
+-    self.assertEquals([3, 4], list(sel.select(self.model).values()))
++    self.assertEqual([3, 4], list(sel.select(self.model).values()))
+ 
+   def testMultiSelectors(self):
+     sel = query.GPath(['x.y.z', 'x.q.z'])
+-    self.assertEquals([3, 4], list(sel.select(self.model).values()))
++    self.assertEqual([3, 4], list(sel.select(self.model).values()))
+ 
+   def testPathSelectors(self):
+     sel = query.GPath(['x.y.z', 'x.q.z'])
+-    self.assertEquals([
++    self.assertEqual([
+       (['x', 'y', 'z'], 3),
+       (['x', 'q', 'z'], 4),
+       ], sel.select(self.model).paths_values())
+ 
+   def testListSelectorsSub(self):
+     sel = query.GPath('obj_list.*.x')
+-    self.assertEquals([1, 2, 3], list(sel.select(self.model).values()))
++    self.assertEqual([1, 2, 3], list(sel.select(self.model).values()))
+ 
+   def testListSelectors(self):
+     sel = query.GPath('obj_list.*')
+@@ -54,12 +54,12 @@
+   def testListIndex(self):
+     sel = query.GPath('scalar_list.[1]')
+     result = sel.select(self.model).first()
+-    self.assertEquals(2, result)
++    self.assertEqual(2, result)
+ 
+   def testListIndexDeep(self):
+     sel = query.GPath('scalar_list.[1]')
+     result = sel.select(self.model).deep()
+-    self.assertEquals([2], result['scalar_list'])
++    self.assertEqual([2], result['scalar_list'])
+ 
+   def testMultipleQueriesWithStar(self):
+     """Check that if we have multiple selectors with * in it, we keep the indexes consistent."""
+@@ -77,7 +77,7 @@
+     """)
+     result = sel.select(model).deep()
+ 
+-    self.assertEquals([{"item2": 1},
++    self.assertEqual([{"item2": 1},
+                        {"item1": 5}],
+                       result["list"])
+ 
+@@ -110,25 +110,25 @@
+   def testFindObjectsNotInList(self):
+     finder = query.TupleFinder(query.HasKeyCondition('type'))
+     finder.find(self.obj)
+-    self.assertEquals(3, len(set(finder.unordered)))
++    self.assertEqual(3, len(set(finder.unordered)))
+ 
+   def testFindObjectsAlsoInList(self):
+     finder = query.TupleFinder(query.HasKeyCondition('type', search_lists=True))
+     finder.find(self.obj)
+-    self.assertEquals(5, len(set(finder.unordered)))
++    self.assertEqual(5, len(set(finder.unordered)))
+ 
+   def testFindInList(self):
+     finder = query.TupleFinder(query.InListCondition('in_list'));
+     finder.find(self.obj)
+-    self.assertEquals(3, len(set(finder.unordered)))
++    self.assertEqual(3, len(set(finder.unordered)))
+ 
+   def testOrderDependencies(self):
+     finder = query.TupleFinder(query.HasKeyCondition('type'))
+     finder.find(self.obj)
+     finder.order()
+-    self.assertEquals([], finder.unordered)
++    self.assertEqual([], finder.unordered)
+     self.assertFalse(finder.has_recursive_dependency())
+-    self.assertEquals(['thing', 'thing', 'boo'], [x.value['type'] for x in finder.ordered])
++    self.assertEqual(['thing', 'thing', 'boo'], [x.value['type'] for x in finder.ordered])
+ 
+   def testRecursiveDependencies(self):
+     self.obj = gcl.loads('''
+@@ -150,5 +150,5 @@
+     self.assertTrue(finder.has_recursive_dependency())
+ 
+     recursive_names = [n.key_name() for n in finder.find_recursive_dependency()]
+-    self.assertEquals(['thing1', 'thing2', 'thing1'], recursive_names)
++    self.assertEqual(['thing1', 'thing2', 'thing1'], recursive_names)
+ 
+--- a/test_schema.py
++++ b/test_schema.py
+@@ -82,7 +82,7 @@
+     s = schema.from_spec({'required': ['a']})
+     x = gcl.loads('a = 3')
+     s.validate(x)
+-    self.assertEquals([], x.tuple_schema.required_fields)
++    self.assertEqual([], x.tuple_schema.required_fields)
+ 
+ 
+ class TestSchemaEquality(unittest.TestCase):
+@@ -102,7 +102,7 @@
+ 
+   def collapsesTo(self, one, two, expected):
+     s = schema.AndSchema.make(one, two)
+-    self.assertEquals(expected, s)
++    self.assertEqual(expected, s)
+ 
+   def testCollapseAniesLeft(self):
+     self.collapsesTo(schema.AnySchema(), schema.ScalarSchema('int'),
+@@ -129,7 +129,7 @@
+       a : int;
+     """)
+ 
+-    self.assertEquals(schema.ScalarSchema('int'), x.tuple_schema.get_subschema('a'))
++    self.assertEqual(schema.ScalarSchema('int'), x.tuple_schema.get_subschema('a'))
+ 
+   def testTupleRequiredFields(self):
+     x = gcl.loads("""
+@@ -138,54 +138,54 @@
+       c : required = 1;
+     """)
+ 
+-    self.assertEquals(['a', 'c'], sorted(x.tuple_schema.required_fields))
++    self.assertEqual(['a', 'c'], sorted(x.tuple_schema.required_fields))
+ 
+   def testSchemaRefersToVariable(self):
+     x = gcl.loads("""
+       Xint = { x : int; };
+       y : Xint = { x = 'bla' };
+     """)
+-    self.assertEquals(schema.ScalarSchema('int'), x['y'].tuple_schema.get_subschema('x'))
++    self.assertEqual(schema.ScalarSchema('int'), x['y'].tuple_schema.get_subschema('x'))
+ 
+   def testSchemasCompose(self):
+     x = gcl.loads("""
+       Xint = { x : int; };
+       y = Xint { x = 'bla'; y : string };
+     """)
+-    self.assertEquals(schema.ScalarSchema('string'), x['y'].tuple_schema.get_subschema('y'))
+-    self.assertEquals(schema.ScalarSchema('int'), x['y'].tuple_schema.get_subschema('x'))
++    self.assertEqual(schema.ScalarSchema('string'), x['y'].tuple_schema.get_subschema('y'))
++    self.assertEqual(schema.ScalarSchema('int'), x['y'].tuple_schema.get_subschema('x'))
+ 
+   def testSchemasCompose3Times(self):
+     x = gcl.loads("""
+       y = { x : int } { y : string } { z : bool };
+     """)
+-    self.assertEquals(schema.ScalarSchema('string'), x['y'].tuple_schema.get_subschema('y'))
+-    self.assertEquals(schema.ScalarSchema('int'), x['y'].tuple_schema.get_subschema('x'))
+-    self.assertEquals(schema.ScalarSchema('bool'), x['y'].tuple_schema.get_subschema('z'))
++    self.assertEqual(schema.ScalarSchema('string'), x['y'].tuple_schema.get_subschema('y'))
++    self.assertEqual(schema.ScalarSchema('int'), x['y'].tuple_schema.get_subschema('x'))
++    self.assertEqual(schema.ScalarSchema('bool'), x['y'].tuple_schema.get_subschema('z'))
+ 
+   def testInheritSchemaWithOverriddenValue(self):
+     x = gcl.loads("""
+       y = { x : int } { x = 3 };
+     """)
+-    self.assertEquals(schema.ScalarSchema('int'), x['y'].tuple_schema.get_subschema('x'))
++    self.assertEqual(schema.ScalarSchema('int'), x['y'].tuple_schema.get_subschema('x'))
+ 
+   def testListSchema(self):
+     x = gcl.loads("""
+       y = { x : [int] }
+     """)
+-    self.assertEquals(schema.ListSchema(schema.ScalarSchema('int')), x['y'].tuple_schema.get_subschema('x'))
++    self.assertEqual(schema.ListSchema(schema.ScalarSchema('int')), x['y'].tuple_schema.get_subschema('x'))
+ 
+   def testAnyListSchema(self):
+     x = gcl.loads("""
+       y = { x : [] }
+     """)
+-    self.assertEquals(schema.ListSchema(schema.AnySchema()), x['y'].tuple_schema.get_subschema('x'))
++    self.assertEqual(schema.ListSchema(schema.AnySchema()), x['y'].tuple_schema.get_subschema('x'))
+ 
+   def testInheritSchemaWithOverriddenValueWhichIsAList(self):
+     x = gcl.loads("""
+       y = { x : [int] } { x = [3] };
+     """)
+-    self.assertEquals(schema.ListSchema(schema.ScalarSchema('int')), x['y'].tuple_schema.get_subschema('x'))
++    self.assertEqual(schema.ListSchema(schema.ScalarSchema('int')), x['y'].tuple_schema.get_subschema('x'))
+ 
+ 
+ class TestSchemaInGCL(unittest.TestCase):
+@@ -202,14 +202,14 @@
+       a : int = 'foo';
+     """)
+     with self.assertRaises(exceptions.SchemaError):
+-      print(x['a'])
++      print((x['a']))
+ 
+   def testListSchema(self):
+     x = gcl.loads("""
+       a : [int] = ['boo'];
+     """)
+     with self.assertRaises(exceptions.SchemaError):
+-      print(x['a'])
++      print((x['a']))
+ 
+   def testSchemaSurvivesComposition(self):
+     x = gcl.loads("""
+@@ -217,7 +217,7 @@
+         B = A { foo = 'hello' };
+         """)
+     with self.assertRaises(exceptions.SchemaError):
+-      print(x['B']['foo'])
++      print((x['B']['foo']))
+ 
+   def testRequiredFieldsInComposition(self):
+     x = gcl.loads("""
+@@ -225,9 +225,9 @@
+       ok_instance = SuperClass { x = 1 };
+       failing_instance = SuperClass { y = 1 };
+     """)
+-    print(x['ok_instance'])
+-    with self.assertRaises(exceptions.SchemaError):
+-      print(x['failing_instance'])
++    print((x['ok_instance']))
++    with self.assertRaises(exceptions.SchemaError):
++      print((x['failing_instance']))
+ 
+   def testClassesInTupleComposition(self):
+     x = gcl.loads("""
+@@ -262,7 +262,7 @@
+ 
+         y = scope.Y { xs = scope.X { id = 'hoi' }};
+     """)
+-    self.assertEquals('hoi', model['y']['xs']['id'])
++    self.assertEqual('hoi', model['y']['xs']['id'])
+ 
+   def testGetUnrelatedAttributeOfNonValidatingObject(self):
+     """Getting a value from a nonvalidating object should fail."""
+@@ -290,7 +290,7 @@
+       copy = obj.Class { X = 3 };
+     """)
+     with self.assertRaises(exceptions.EvaluationError):
+-      self.assertEquals(3, model['copy']['X'])
++      self.assertEqual(3, model['copy']['X'])
+ 
+   def testSchemaTypoExceptionIsDescriptive(self):
+     """Check that if you make a typo in a type name the error is helpful."""
+@@ -303,27 +303,27 @@
+   def testSpecifySchemaDeep(self):
+     obj = gcl.loads("x : { a : required } = { b = 'foo' };")
+     with self.assertRaises(exceptions.SchemaError):
+-      print(obj['x'])
++      print((obj['x']))
+ 
+   def testSpecifySchemaDeepInList(self):
+     obj = gcl.loads("x : [{ a : int }] = [{ a = 'foo' }];")
+     with self.assertRaises(exceptions.SchemaError):
+-      print(obj['x'][0]['a'])
++      print((obj['x'][0]['a']))
+ 
+   def testSchemaCanBeSetFromAbove(self):
+     obj = gcl.loads("x : { x : { a : int }} = { x = { a = 'hoi' }}")
+     with self.assertRaises(exceptions.SchemaError):
+-      print(obj['x']['x']['a'])
++      print((obj['x']['x']['a']))
+ 
+   def testSchemaCombinesFromAbove(self):
+     obj = gcl.loads("x : { x : { a : int }} = { x = { a = 3; b : required }}")
+     with self.assertRaises(exceptions.SchemaError):
+-      print(obj['x']['x']['a'])
++      print((obj['x']['x']['a']))
+ 
+   def testDontNeedToWriteSpace(self):
+     """It's annoying me to have to write a space for schema definitions."""
+     obj = gcl.loads('x: int = 3;')
+-    print(obj['x'])
++    print((obj['x']))
+ 
+   def testRecursiveSchemaReference(self):
+     obj = gcl.loads('''
+@@ -342,7 +342,7 @@
+       };
+     };
+     ''')
+-    self.assertEquals(3, obj['one_two_three']['next']['next']['value'])
++    self.assertEqual(3, obj['one_two_three']['next']['next']['value'])
+ 
+ 
+ class TestExportVisibilityThroughSchemas(unittest.TestCase):
+@@ -351,19 +351,19 @@
+   def testNoExportFieldFromTuple(self):
+     obj = gcl.loads("x : private = 3; y = 5")
+     x = util.to_python(obj)
+-    self.assertEquals({'y': 5}, x)
++    self.assertEqual({'y': 5}, x)
+ 
+   def testNoExportFieldFromCompositeTuple(self):
+     obj = gcl.loads("x = { x : private = 3 } { y = 5 }")
+     x = util.to_python(obj['x'])
+-    self.assertEquals({'y': 5}, x)
++    self.assertEqual({'y': 5}, x)
+ 
+   def testNoExportFieldFromCompositeTupleWithPrivateOverride(self):
+     obj = gcl.loads("x = { x = 3; y = 5 } { x : private }")
+     x = util.to_python(obj['x'])
+-    self.assertEquals({'y': 5}, x)
++    self.assertEqual({'y': 5}, x)
+ 
+   def testNoExportFieldFromTupleComposedWithDict(self):
+     obj = gcl.loads("x = { x : private = 3 } Y", env={'Y': {'y': 5}})
+     x = util.to_python(obj['x'])
+-    self.assertEquals({'y': 5}, x)
++    self.assertEqual({'y': 5}, x)
+--- a/test_util.py
++++ b/test_util.py
+@@ -23,7 +23,7 @@
+     included = include "test.json";
+     """)
+ 
+-    self.assertEquals('it works', x['included']['test'])
++    self.assertEqual('it works', x['included']['test'])
+ 
+   def testJSONWithSubstitutions(self):
+     self.set_json('{"test" : "it {verb}"}')
+@@ -34,7 +34,7 @@
+     }
+     """)
+ 
+-    self.assertEquals('it works', x['included']['test'])
++    self.assertEqual('it works', x['included']['test'])
+ 
+   def testJSONList(self):
+     self.set_json('["{foo}", "{foo}"]')
+@@ -45,7 +45,7 @@
+     }
+     """)
+ 
+-    self.assertEquals(['boo', 'boo'], list(x['included']))
++    self.assertEqual(['boo', 'boo'], list(x['included']))
+ 
+   def testJSONString(self):
+     self.set_json('"{foo}{foo}"')
+@@ -56,7 +56,7 @@
+     }
+     """)
+ 
+-    self.assertEquals('booboo', str(x['included']))
++    self.assertEqual('booboo', str(x['included']))
+ 
+   def testJSONNumber(self):
+     self.set_json('3')
+@@ -65,4 +65,4 @@
+     included = include "test.json";
+     """)
+ 
+-    self.assertEquals(3, x['included'])
++    self.assertEqual(3, x['included'])

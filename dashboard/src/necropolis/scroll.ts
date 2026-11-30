@@ -13,13 +13,22 @@ export const scrollState = { progress: 0 }
 export function startScroll(track: HTMLElement): () => void {
   gsap.registerPlugin(ScrollTrigger)
   const lenis = new Lenis({ autoRaf: false, smoothWheel: true })
-  lenis.on('scroll', ScrollTrigger.update)
-  gsap.ticker.lagSmoothing(0)
   const tick = (time: number) => {
     lenis.raf(time * 1000)
     advance(time * 1000)
   }
+  // capture scripts drive scroll through this handle (window.scrollTo is not
+  // adopted by Lenis's smooth-wheel loop); they also freeze the ticker around
+  // a screenshot so the composited surface is the settled frame
+  if (new URLSearchParams(window.location.search).get('measure') === '1') {
+    const win = window as unknown as { __necroLenis?: Lenis; __necroFreeze?: () => void; __necroResume?: () => void }
+    win.__necroLenis = lenis
+    win.__necroFreeze = () => gsap.ticker.remove(tick)
+    win.__necroResume = () => gsap.ticker.add(tick)
+  }
   gsap.ticker.add(tick)
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.lagSmoothing(0)
   const trigger = ScrollTrigger.create({
     trigger: track,
     start: 'top top',

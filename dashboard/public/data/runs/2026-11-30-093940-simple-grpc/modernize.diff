@@ -1,0 +1,55 @@
+--- a/tests/Grpc_test/Fields_test/FixedField_test.py
++++ b/tests/Grpc_test/Fields_test/FixedField_test.py
+@@ -7,30 +7,30 @@
+         b = b'\x02\x00\x00\x00'
+         f = Fixed(2)
+         f.unmarshall(b)
+-        self.assertEquals(1, f.data)
++        self.assertEqual(1, f.data)
+         
+         b = b'\x01\x00\x00\x00'
+         f.unmarshall(b)
+-        self.assertEquals(-1, f.data)
++        self.assertEqual(-1, f.data)
+ 
+         b = bytes([0x46, 0xaa, 0x25, 0x00])
+         f.unmarshall(b)
+-        self.assertEquals(1234211, f.data)
++        self.assertEqual(1234211, f.data)
+ 
+         ##Parses 64 bit correctly
+         b = b'\x02\x00\x00\x00\x00\x00\x00\x00'
+ 
+         f = Fixed(2, size=64)
+         f.unmarshall(b)
+-        self.assertEquals(1, f.data)
++        self.assertEqual(1, f.data)
+         
+         b = b'\x01\x00\x00\x00\x00\x00\x00\x00'
+         f.unmarshall(b)
+-        self.assertEquals(-1, f.data)
++        self.assertEqual(-1, f.data)
+ 
+         b = bytes([0x46, 0xaa, 0x25, 0x00, 0x00, 0x00, 0x00, 0x00])
+         f.unmarshall(b)
+-        self.assertEquals(1234211, f.data)
++        self.assertEqual(1234211, f.data)
+ 
+     def test_marshal(self):
+         f = Fixed(2)
+--- a/tests/Grpc_test/Message_test/Message_test.py
++++ b/tests/Grpc_test/Message_test/Message_test.py
+@@ -11,10 +11,10 @@
+ class MessageTest(unittest.TestCase):
+     def test_message_works(self):
+         self.assertTrue(TestMessage.fields is not None)
+-        print(TestMessage.fields)
+-        print(TestMessage.field_names)
++        print((TestMessage.fields))
++        print((TestMessage.field_names))
+         msg = TestMessage()
+-        print(msg.field_names)
++        print((msg.field_names))
+         msg.testMessage = "name"
+         self.assertEqual("name", msg.testMessage.data)
+         pass

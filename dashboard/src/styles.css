@@ -404,8 +404,8 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   transition: transform 1.35s var(--ease);
 }
 
-.necro-gate-panel.left { left: 0; box-shadow: 1px 0 0 var(--line); }
-.necro-gate-panel.right { right: 0; box-shadow: -1px 0 0 var(--line); }
+.necro-gate-panel.left { left: 0; }
+.necro-gate-panel.right { right: 0; }
 .necro-gate.open .necro-gate-panel.left { transform: translateX(-101%); }
 .necro-gate.open .necro-gate-panel.right { transform: translateX(101%); }
 
@@ -474,8 +474,6 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   margin: 0;
   text-shadow: 0 0 42px rgba(232, 223, 201, 0.16);
 }
-
-.necro-title .lt { display: inline-block; will-change: transform, opacity; }
 
 .necro-line {
   margin: 1.6rem 0 0;

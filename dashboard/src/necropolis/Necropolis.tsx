@@ -39,8 +39,6 @@ function detectCaps() {
   return { reduced, mobile: mobile && !reduced, webgl, measure }
 }
 
-const TITLE = 'Necromancer'.split('')
-
 const CH_LINE = 'Python upgrades buried thousands of packages. We raise them.'
 
 function RiseCounter({ value, animate }: { value: number | null; animate: boolean }) {
@@ -88,7 +86,6 @@ export default function Necropolis() {
   const [dataOk, setDataOk] = useState<boolean | null>(null)
   const [sceneReady, setSceneReady] = useState(false)
   const trackRef = useRef<HTMLDivElement>(null)
-  const titleRef = useRef<HTMLHeadingElement>(null)
   const opened = useRef(false)
 
   useEffect(() => {
@@ -132,10 +129,6 @@ export default function Necropolis() {
     if (phase !== 'opening' && phase !== 'open') return
     if (caps.reduced) return
     const stopTrack = trackRef.current ? startScroll(trackRef.current) : undefined
-    if (titleRef.current) {
-      const letters = titleRef.current.querySelectorAll('.lt')
-      gsap.from(letters, { yPercent: 118, opacity: 0, stagger: 0.045, duration: 1.1, ease: 'power3.out', delay: 0.35 })
-    }
     return () => {
       if (stopTrack) stopTrack()
     }
@@ -180,9 +173,11 @@ export default function Necropolis() {
           <Suspense fallback={null}>
             <Canvas
               frameloop="never"
-              camera={{ fov: 55, near: 0.5, far: 1500, position: [0, 62, 330] }}
-              dpr={[1, 1.75]}
+              camera={{ fov: 55, near: 0.5, far: 1500, position: [0, 1.75, 172] }}
+              // measure mode = verification captures: CSS-resolution surface
+              dpr={caps.measure ? 1 : [1, 1.75]}
               gl={{ antialias: true, powerPreference: 'high-performance' }}
+              shadows={caps.mobile ? false : 'soft'}
               onCreated={() => setSceneReady(true)}
               className="necro-canvas"
             >
@@ -208,9 +203,7 @@ export default function Necropolis() {
       {!posterMode && (
         <div className="necro-track" ref={trackRef}>
           <ChapterPanel id="ch1" vh={CHAPTER_VH.ch1}>
-            <h1 ref={titleRef} className="necro-title" aria-label="Necromancer">
-              {TITLE.map((letter, i) => <span key={i} className="lt" aria-hidden="true">{letter}</span>)}
-            </h1>
+            <h1 className="necro-title" aria-label="Necromancer">Necromancer</h1>
             <p className="necro-line">{CH_LINE}</p>
           </ChapterPanel>
           <ChapterPanel id="ch2" vh={CHAPTER_VH.ch2} />
