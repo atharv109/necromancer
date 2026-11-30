@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+      running bdist_wheel
+      running build
+      running build_py
+      creating build/lib.linux-x86_64-cpython-313/httptools
+      copying httptools/__init__.py -> build/lib.linux-x86_64-cpython-313/httptools
+      copying httptools/_version.py -> build/lib.linux-x86_64-cpython-313/httptools
+      creating build/lib.linux-x86_64-cpython-313/httptools/parser
+      copying httptools/parser/__init__.py -> build/lib.linux-x86_64-cpython-313/httptools/parser
+      copying httptools/parser/errors.py -> build/lib.linux-x86_64-cpython-313/httptools/parser
+      running egg_info
+      writing httptools.egg-info/PKG-INFO
+      writing dependency_links to httptools.egg-info/dependency_links.txt
+      writing requirements to httptools.egg-info/requires.txt
+      writing top-level names to httptools.egg-info/top_level.txt
+      reading manifest file 'httptools.egg-info/SOURCES.txt'
+      reading manifest template 'MANIFEST.in'
+      adding license file 'LICENSE'
+      writing manifest file 'httptools.egg-info/SOURCES.txt'
+      copying httptools/parser/parser.c -> build/lib.linux-x86_64-cpython-313/httptools/parser
+      running build_ext
+      building 'httptools.parser.parser' extension
+      gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -I/usr/local/include/python3.13 -I/tmp/pip-install-x_90dqlq/httptools_1802eacf79e1465a97f8e7716d0eedf3/vendor/http-parser -c httptools/parser/parser.c -o build/temp.linux-x86_64-cpython-313/httptools/parser/parser.o -O2
+      error: [Errno 2] No such file or directory: 'gcc'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for httptools
+  Building wheel for websockets (pyproject.toml): started
+  Building wheel for websockets (pyproject.toml): finished with status 'done'
+  Created wheel for websockets: filename=websockets-8.1-cp313-cp313-linux_x86_64.whl size=62829 sha256=57014e261d7b7e7997cc01f552e2907cece3d6879f03391a11eecfdda1b3af19
+  Stored in directory: /tmp/.cache/pip/wheels/cd/4e/f2/099e7d7f9922075a5accdc165706139aa87666160135075351
+Successfully built pantam colored python-multipart websockets
+Failed to build httptools
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> httptools

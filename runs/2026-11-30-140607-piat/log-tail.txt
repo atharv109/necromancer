@@ -1,0 +1,60 @@
+piat/servers/trap_server.py:3: in <module>
+    from pysnmp.carrier.asyncore.dgram import udp
+E   ModuleNotFoundError: No module named 'pysnmp.carrier.asyncore'
+_____________ ERROR collecting test/servers/test_syslog_server.py ______________
+ImportError while importing test module '/work/src/piat-0.0.15/test/servers/test_syslog_server.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/servers/test_syslog_server.py:2: in <module>
+    from piat.servers.syslog_server import _SyslogHandler, SyslogServer
+piat/servers/__init__.py:1: in <module>
+    from piat.servers.piat_server import PiatServer
+piat/servers/piat_server.py:9: in <module>
+    from piat.servers.trap_server import SnmpTrapServer
+piat/servers/trap_server.py:3: in <module>
+    from pysnmp.carrier.asyncore.dgram import udp
+E   ModuleNotFoundError: No module named 'pysnmp.carrier.asyncore'
+______________ ERROR collecting test/servers/test_trap_server.py _______________
+ImportError while importing test module '/work/src/piat-0.0.15/test/servers/test_trap_server.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/servers/test_trap_server.py:3: in <module>
+    from piat.servers.trap_server import TrapsHandler, SnmpTrapServer
+piat/servers/__init__.py:1: in <module>
+    from piat.servers.piat_server import PiatServer
+piat/servers/piat_server.py:9: in <module>
+    from piat.servers.trap_server import SnmpTrapServer
+piat/servers/trap_server.py:3: in <module>
+    from pysnmp.carrier.asyncore.dgram import udp
+E   ModuleNotFoundError: No module named 'pysnmp.carrier.asyncore'
+=============================== warnings summary ===============================
+test/parsers/syslog/test_message.py:39
+  /work/src/piat-0.0.15/test/parsers/syslog/test_message.py:39: SyntaxWarning: invalid escape sequence '\d'
+    'sig': '\d',
+piat/parsers/syslog/vendors_descriptors.py:29
+  /work/src/piat-0.0.15/piat/parsers/syslog/vendors_descriptors.py:29: SyntaxWarning: invalid escape sequence '\S'
+    'sig': '_\S+:\S+:',
+piat/parsers/syslog/vendors_descriptors.py:39
+  /work/src/piat-0.0.15/piat/parsers/syslog/vendors_descriptors.py:39: SyntaxWarning: invalid escape sequence '\w'
+    'sig': '.level=\w+',
+piat/parsers/syslog/vendors_descriptors.py:49
+  /work/src/piat-0.0.15/piat/parsers/syslog/vendors_descriptors.py:49: SyntaxWarning: invalid escape sequence '\w'
+    'sig': '\w+\[\w+\]:\s+\w+:\d+',
+piat/parsers/syslog/vendors_descriptors.py:68
+  /work/src/piat-0.0.15/piat/parsers/syslog/vendors_descriptors.py:68: SyntaxWarning: invalid escape sequence '\w'
+    'sig': '\w+:\s\w+',
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/servers/test_piat_server.py
+ERROR test/servers/test_syslog_server.py
+ERROR test/servers/test_trap_server.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+5 warnings, 3 errors in 0.24s
+===RUNNER===pytest
+===DONE===

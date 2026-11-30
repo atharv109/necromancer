@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/imax-b8-serial-0.0.1
+configfile: pyproject.toml
+collected 1 item
+tests/test_imax_b8_serial.py .                                           [100%]
+============================== 1 passed in 0.03s ===============================
+===RUNNER===pytest
+===DONE===

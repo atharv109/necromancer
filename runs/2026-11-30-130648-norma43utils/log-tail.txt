@@ -1,0 +1,32 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: norma43utils (unittest.loader._FailedTest.norma43utils)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: norma43utils
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/norma43utils-1.0.4/norma43utils/__init__.py", line 1, in <module>
+    from .services import Service, GoogleSpreadsheetService
+  File "/work/src/norma43utils-1.0.4/norma43utils/services/__init__.py", line 1, in <module>
+    from .google_spreadsheet_service import GoogleSpreadsheetService
+  File "/work/src/norma43utils-1.0.4/norma43utils/services/google_spreadsheet_service.py", line 8, in <module>
+    from googleapiclient.discovery import build
+  File "/tmp/.local/lib/python3.13/site-packages/googleapiclient/discovery.py", line 60, in <module>
+    from googleapiclient.http import build_http
+  File "/tmp/.local/lib/python3.13/site-packages/googleapiclient/http.py", line 67, in <module>
+    from googleapiclient.model import JsonModel
+  File "/tmp/.local/lib/python3.13/site-packages/googleapiclient/model.py", line 30, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

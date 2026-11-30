@@ -1,0 +1,36 @@
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+________________________________ test_df_base64 ________________________________
+>   ???
+pandas/_libs/tslibs/offsets.pyx:7998: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/tslibs/offsets.pyx:7859: in pandas._libs.tslibs.offsets._validate_to_offset_alias
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   ValueError: Invalid frequency: H. Did you mean h?
+pandas/_libs/tslibs/offsets.pyx:7809: ValueError
+During handling of the above exception, another exception occurred:
+    def test_df_base64():
+        from apihelpers4py.io import csv_base64_to_dataframe, dataframe_to_csv_base64
+        tz = timezone("Europe/Copenhagen")
+>       __t = pd.date_range("2021-01-01", "2021-01-05", freq="1H", tz=tz)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_apihelpers4py_io.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py:2727: in date_range
+    freq = to_offset(freq)
+           ^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/offsets.pyx:7903: in pandas._libs.tslibs.offsets.to_offset
+    ???
+pandas/_libs/tslibs/offsets.pyx:8048: in pandas._libs.tslibs.offsets.to_offset
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   ???
+E   ValueError: Invalid frequency: 1H. Failed to parse with error message: ValueError('Invalid frequency: H. Did you mean h?')
+pandas/_libs/tslibs/offsets.pyx:7809: ValueError
+=========================== short test summary info ============================
+FAILED test/test_apihelpers4py_io.py::test_df_base64 - ValueError: Invalid fr...
+1 failed, 3 passed in 0.52s
+===RUNNER===pytest
+===DONE===

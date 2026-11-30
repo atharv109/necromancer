@@ -1,0 +1,60 @@
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_django_utils/__init__.py:2: in <module>
+    from .openapi import ParameterDict, pydantic_openapi_params
+pydantic_django_utils/openapi.py:4: in <module>
+    from pydantic.fields import ModelField
+E   ImportError: cannot import name 'ModelField' from 'pydantic.fields' (/tmp/.local/lib/python3.13/site-packages/pydantic/fields.py)
+_________ ERROR collecting pydantic_django_utils/pydantic_querydict.py _________
+ImportError while importing test module '/work/src/pydantic-django-utils-0.0.1/pydantic_django_utils/pydantic_querydict.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_django_utils/__init__.py:2: in <module>
+    from .openapi import ParameterDict, pydantic_openapi_params
+pydantic_django_utils/openapi.py:4: in <module>
+    from pydantic.fields import ModelField
+E   ImportError: cannot import name 'ModelField' from 'pydantic.fields' (/tmp/.local/lib/python3.13/site-packages/pydantic/fields.py)
+______________ ERROR collecting tests/pydantic_querydict_test.py _______________
+ImportError while importing test module '/work/src/pydantic-django-utils-0.0.1/tests/pydantic_querydict_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/pydantic_querydict_test.py:8: in <module>
+    from pydantic_django_utils import QueryDictModel
+pydantic_django_utils/__init__.py:2: in <module>
+    from .openapi import ParameterDict, pydantic_openapi_params
+pydantic_django_utils/openapi.py:4: in <module>
+    from pydantic.fields import ModelField
+E   ImportError: cannot import name 'ModelField' from 'pydantic.fields' (/tmp/.local/lib/python3.13/site-packages/pydantic/fields.py)
+______________ ERROR collecting tests/pydantic_querydict_test.py _______________
+ImportError while importing test module '/work/src/pydantic-django-utils-0.0.1/tests/pydantic_querydict_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/pydantic_querydict_test.py:8: in <module>
+    from pydantic_django_utils import QueryDictModel
+pydantic_django_utils/__init__.py:2: in <module>
+    from .openapi import ParameterDict, pydantic_openapi_params
+pydantic_django_utils/openapi.py:4: in <module>
+    from pydantic.fields import ModelField
+E   ImportError: cannot import name 'ModelField' from 'pydantic.fields' (/tmp/.local/lib/python3.13/site-packages/pydantic/fields.py)
+=========================== short test summary info ============================
+ERROR pydantic_django_utils/__init__.py
+ERROR pydantic_django_utils/openapi.py
+ERROR pydantic_django_utils/pydantic_querydict.py
+ERROR tests/pydantic_querydict_test.py
+ERROR tests/pydantic_querydict_test.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+5 errors in 0.40s
+===RUNNER===pytest
+===DONE===

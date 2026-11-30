@@ -1,0 +1,60 @@
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 448, in _verify_hook
+INTERNALERROR>     raise PluginValidationError(
+INTERNALERROR>     ...<5 lines>...
+INTERNALERROR>     )
+INTERNALERROR> pluggy._manager.PluginValidationError: Plugin '133114136336704' for hook 'pytest_collect_file'
+INTERNALERROR> hookimpl definition: pytest_collect_file(path, parent)
+INTERNALERROR> Argument(s) {'path'} are declared in the hookimpl but can not be found in the hookspec
+_______________________ test_configured_duration_is_used _______________________
+pytester = <Pytester PosixPath('/tmp/pytest-of-unknown/pytest-0/test_configured_duration_is_used0')>
+    def test_configured_duration_is_used(pytester):
+        pytester.makepyfile(
+            """
+            import time
+            def test_execution():
+                time.sleep(0.1)
+            """
+        )
+        result = pytester.runpytest("--execution-timer", "--minimum-duration=100")
+>       assert result.ret == 0
+E       assert <ExitCode.INTERNAL_ERROR: 3> == 0
+E        +  where <ExitCode.INTERNAL_ERROR: 3> = <RunResult ret=3 len(stdout.lines)=0 len(stderr.lines)=31 duration=0.01s>.ret
+/work/src/pytest-execution-timer-0.1.0/tests/test_pytest_execution_timer.py:52: AssertionError
+----------------------------- Captured stderr call -----------------------------
+INTERNALERROR> Traceback (most recent call last):
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/main.py", line 329, in wrap_session
+INTERNALERROR>     config._do_configure()
+INTERNALERROR>     ~~~~~~~~~~~~~~~~~~~~^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py", line 1370, in _do_configure
+INTERNALERROR>     self.hook.pytest_configure.call_historic(kwargs=dict(config=self))
+INTERNALERROR>     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_caller.py", line 222, in call_historic
+INTERNALERROR>     res = self._hookexec(self.name, self._hookimpls.copy(), kwargs, False)
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 183, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 195, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_execution.py", line 147, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>   File "/work/src/pytest-execution-timer-0.1.0/pytest_execution_timer/plugin.py", line 110, in pytest_configure
+INTERNALERROR>     config.pluginmanager.register(PytestExecutionTimer())
+INTERNALERROR>     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py", line 604, in register
+INTERNALERROR>     plugin_name = super().register(plugin, name)
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 239, in register
+INTERNALERROR>     self._verify_hook(hook, hookimpl)
+INTERNALERROR>     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 448, in _verify_hook
+INTERNALERROR>     raise PluginValidationError(
+INTERNALERROR>     ...<5 lines>...
+INTERNALERROR>     )
+INTERNALERROR> pluggy._manager.PluginValidationError: Plugin '133114134745552' for hook 'pytest_collect_file'
+INTERNALERROR> hookimpl definition: pytest_collect_file(path, parent)
+INTERNALERROR> Argument(s) {'path'} are declared in the hookimpl but can not be found in the hookspec
+=========================== short test summary info ============================
+FAILED tests/test_pytest_execution_timer.py::test_omits_duration_when_enabled
+FAILED tests/test_pytest_execution_timer.py::test_configured_duration_is_used
+2 failed, 2 passed in 0.29s
+===RUNNER===pytest
+===DONE===

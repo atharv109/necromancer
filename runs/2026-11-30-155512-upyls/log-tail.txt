@@ -1,0 +1,9 @@
+..................................                                       [100%]
+=============================== warnings summary ===============================
+upyls/multi_ini_parser.py:139
+  /work/src/upyls-0.1.0/upyls/multi_ini_parser.py:139: SyntaxWarning: invalid escape sequence '\s'
+    empty_line_regex = re.compile("^\s*$")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+34 passed, 1 warning in 0.03s
+===RUNNER===pytest
+===DONE===

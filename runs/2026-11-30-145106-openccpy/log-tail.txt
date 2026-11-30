@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting test/test_opencc.py _____________________
+test/test_opencc.py:4: in <module>
+    from openccpy.opencc import *
+openccpy/__init__.py:5: in <module>
+    from .opencc_dict import *
+E   UnicodeEncodeError: 'utf-8' codec can't encode characters in position 90-91: surrogates not allowed
+__________________ ERROR collecting test/test_opencc_const.py __________________
+test/test_opencc_const.py:4: in <module>
+    from openccpy import opencc_const as const
+openccpy/__init__.py:5: in <module>
+    from .opencc_dict import *
+E   UnicodeEncodeError: 'utf-8' codec can't encode characters in position 90-91: surrogates not allowed
+__________________ ERROR collecting test/test_opencc_dict.py ___________________
+test/test_opencc_dict.py:4: in <module>
+    from openccpy.opencc_dict import *
+openccpy/__init__.py:5: in <module>
+    from .opencc_dict import *
+E   UnicodeEncodeError: 'utf-8' codec can't encode characters in position 90-91: surrogates not allowed
+=============================== warnings summary ===============================
+openccpy/opencc_dict.py:84
+  /work/src/openccpy-0.0.4.3/test/../openccpy/opencc_dict.py:84: SyntaxWarning: invalid escape sequence '\s'
+    regex = re.compile("\s+")
+openccpy/opencc_dict.py:84
+openccpy/opencc_dict.py:84
+  /work/src/openccpy-0.0.4.3/openccpy/opencc_dict.py:84: SyntaxWarning: invalid escape sequence '\s'
+    regex = re.compile("\s+")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_opencc.py - UnicodeEncodeError: 'utf-8' codec can't encode ch...
+ERROR test/test_opencc_const.py - UnicodeEncodeError: 'utf-8' codec can't enc...
+ERROR test/test_opencc_dict.py - UnicodeEncodeError: 'utf-8' codec can't enco...
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 warnings, 3 errors in 0.11s
+===RUNNER===pytest
+===DONE===

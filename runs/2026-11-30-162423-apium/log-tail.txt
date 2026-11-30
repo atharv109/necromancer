@@ -1,0 +1,60 @@
+        os.environ['DJANGO_SETTINGS_MODULE'] = 'django_test_project.settings'
+>       apium.frameworks.setup()
+tests/test_django.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apium/frameworks.py:33: in setup
+    _setup_django()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def _setup_django():
+        try:
+>           import django
+E           ModuleNotFoundError: No module named 'django'
+apium/frameworks.py:21: ModuleNotFoundError
+------------------------------ Captured log call -------------------------------
+ERROR    root:frameworks.py:26 Found DJANGO_SETTINGS_MODULE in environment, but couldn't import django: No module named 'django'
+______ test_framework_setup_without_extra_frameworks___happily_continues _______
+port_num = 13423, running_worker = None
+    def test_framework_setup_without_extra_frameworks___happily_continues(port_num, running_worker):
+        import apium.frameworks
+>       apium.frameworks.setup()
+tests/test_integration.py:340: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apium/frameworks.py:33: in setup
+    _setup_django()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def _setup_django():
+        try:
+>           import django
+E           ModuleNotFoundError: No module named 'django'
+apium/frameworks.py:21: ModuleNotFoundError
+------------------------------ Captured log call -------------------------------
+ERROR    root:frameworks.py:26 Found DJANGO_SETTINGS_MODULE in environment, but couldn't import django: No module named 'django'
+=============================== warnings summary ===============================
+tests/conftest.py:39
+  /work/src/apium-0.1.1/tests/conftest.py:39: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture(scope="session")
+tests/conftest.py:48
+  /work/src/apium-0.1.1/tests/conftest.py:48: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture(scope="session")
+tests/conftest.py:57
+  /work/src/apium-0.1.1/tests/conftest.py:57: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture(scope="session")
+tests/conftest.py:66
+  /work/src/apium-0.1.1/tests/conftest.py:66: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture(scope="session")
+tests/test_integration.py::test_basic_task_run___state_is_consistent
+tests/test_integration.py::test_basic_task_run___state_is_consistent
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=30) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_crypt.py::test_message_encryption___message_could_be_decrypted
+FAILED tests/test_django.py::test_basic_task_run___state_is_consistent - Modu...
+FAILED tests/test_integration.py::test_framework_setup_without_extra_frameworks___happily_continues
+3 failed, 39 passed, 6 warnings in 10.37s
+===RUNNER===pytest
+===DONE===

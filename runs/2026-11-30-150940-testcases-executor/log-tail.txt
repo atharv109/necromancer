@@ -1,0 +1,33 @@
+..............................................                           [100%]
+=============================== warnings summary ===============================
+testcases_executor/tc_groups.py:108
+  /work/src/testcases_executor-1.0.0/testcases_executor/tc_groups.py:108: PytestCollectionWarning: cannot collect test class 'TestCasesGroup' because it has a __init__ constructor (from: testcases_executor/tests/test_tc_groups.py)
+    class TestCasesGroup():
+testcases_executor/tc_groups.py:208
+  /work/src/testcases_executor-1.0.0/testcases_executor/tc_groups.py:208: PytestCollectionWarning: cannot collect test class 'TestCasesGroups' because it has a __init__ constructor (from: testcases_executor/tests/test_tc_groups.py)
+    class TestCasesGroups(list):
+testcases_executor/tc_parser.py:18
+  /work/src/testcases_executor-1.0.0/testcases_executor/tc_parser.py:18: PytestCollectionWarning: cannot collect test class 'TestCasesHelpFormatter' because it has a __init__ constructor (from: testcases_executor/tests/test_tc_parser.py)
+    class TestCasesHelpFormatter(HelpFormatter):
+testcases_executor/tc_parser.py:105
+  /work/src/testcases_executor-1.0.0/testcases_executor/tc_parser.py:105: PytestCollectionWarning: cannot collect test class 'TestCasesParser' because it has a __init__ constructor (from: testcases_executor/tests/test_tc_parser.py)
+    class TestCasesParser(ArgumentParser):
+testcases_executor/tc_reporter/html_report.py:25
+  /work/src/testcases_executor-1.0.0/testcases_executor/tc_reporter/html_report.py:25: PytestCollectionWarning: cannot collect test class 'TestCasesHtmlReport' because it has a __init__ constructor (from: testcases_executor/tests/test_tc_reporter/test_html_report.py)
+    class TestCasesHtmlReport():
+../../../usr/local/lib/python3.13/unittest/result.py:24
+  /usr/local/lib/python3.13/unittest/result.py:24: PytestCollectionWarning: cannot collect test class 'TestResult' because it has a __init__ constructor (from: testcases_executor/tests/test_tc_result.py)
+    class TestResult(object):
+testcases_executor/tc_result.py:23
+  /work/src/testcases_executor-1.0.0/testcases_executor/tc_result.py:23: PytestCollectionWarning: cannot collect test class 'TestCasesResult' because it has a __init__ constructor (from: testcases_executor/tests/test_tc_result.py)
+    class TestCasesResult(TestResult):
+testcases_executor/tc_runner.py:23
+  /work/src/testcases_executor-1.0.0/testcases_executor/tc_runner.py:23: PytestCollectionWarning: cannot collect test class 'TestCasesRunner' because it has a __init__ constructor (from: testcases_executor/tests/test_tc_runner.py)
+    class TestCasesRunner(TextTestRunner):
+testcases_executor/tc_result.py:23
+  /work/src/testcases_executor-1.0.0/testcases_executor/tc_result.py:23: PytestCollectionWarning: cannot collect test class 'TestCasesResult' because it has a __init__ constructor (from: testcases_executor/tests/test_tc_runner.py)
+    class TestCasesResult(TestResult):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+46 passed, 9 warnings in 0.24s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+mtprof/tests/test_mtprof.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mtprof/__init__.py:147: in run
+    return self.runctx(cmd, dict, dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mtprof/__init__.py:152: in runctx
+    self._main_profiler.runctx(cmd, globals, locals)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <cProfile.Profile object at 0x7e5e84bb5fd0>
+cmd = 'some_global_name(0.2, 4)'
+globals = {'__name__': '__main__', '__doc__': 'The pytest entry point.', '__package__': 'pytest', '__loader__': <_frozen_importlib_external.SourceFileLoader object at 0x7e5e862ed9d0>, ...}
+locals = {'__name__': '__main__', '__doc__': 'The pytest entry point.', '__package__': 'pytest', '__loader__': <_frozen_importlib_external.SourceFileLoader object at 0x7e5e862ed9d0>, ...}
+    def runctx(self, cmd, globals, locals):
+>       self.enable()
+E       ValueError: tool 2 is already in use
+/usr/local/lib/python3.13/cProfile.py:102: ValueError
+________________________ TestSingleThread.test_runcall _________________________
+self = <mtprof.tests.test_mtprof.TestSingleThread testMethod=test_runcall>
+    def test_runcall(self):
+        prof = self.profiler()
+>       prof.runcall(f, self.DURATION, ncalls=self.NCALLS)
+mtprof/tests/test_mtprof.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mtprof/__init__.py:160: in runcall
+    return self._main_profiler.runcall(func, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <cProfile.Profile object at 0x7e5e84bb55c0>
+func = <function f at 0x7e5e84d7e020>, args = (0.2,), kw = {'ncalls': 4}
+    def runcall(self, func, /, *args, **kw):
+>       self.enable()
+E       ValueError: tool 2 is already in use
+/usr/local/lib/python3.13/cProfile.py:111: ValueError
+_________________________ TestSingleThread.test_runctx _________________________
+self = <mtprof.tests.test_mtprof.TestSingleThread testMethod=test_runctx>
+    def test_runctx(self):
+        prof = self.profiler()
+>       prof.runctx("f(duration, ncalls)",
+                    dict(f=f),
+                    dict(duration=self.DURATION, ncalls=self.NCALLS))
+mtprof/tests/test_mtprof.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mtprof/__init__.py:152: in runctx
+    self._main_profiler.runctx(cmd, globals, locals)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <cProfile.Profile object at 0x7e5e84bb5da0>, cmd = 'f(duration, ncalls)'
+globals = {'f': <function f at 0x7e5e84d7e020>}
+locals = {'duration': 0.2, 'ncalls': 4}
+    def runctx(self, cmd, globals, locals):
+>       self.enable()
+E       ValueError: tool 2 is already in use
+/usr/local/lib/python3.13/cProfile.py:102: ValueError
+=========================== short test summary info ============================
+FAILED mtprof/tests/test_mtprof.py::TestSingleThread::test_pstats - ValueErro...
+FAILED mtprof/tests/test_mtprof.py::TestSingleThread::test_run - ValueError: ...
+FAILED mtprof/tests/test_mtprof.py::TestSingleThread::test_runcall - ValueErr...
+FAILED mtprof/tests/test_mtprof.py::TestSingleThread::test_runctx - ValueErro...
+4 failed, 4 passed in 3.27s
+===RUNNER===pytest
+===DONE===

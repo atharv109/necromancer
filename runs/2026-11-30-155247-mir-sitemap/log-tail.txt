@@ -1,0 +1,36 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_write_sitemap_urlset_full ________________________
+    def test_write_sitemap_urlset_full():
+        url1 = sitemap.URL(
+            loc='http://localhost/',
+            lastmod=datetime.date(2010, 1, 2),
+            changefreq='daily',
+            priority=0.5,
+        )
+        url2 = sitemap.URL('http://example.com/')
+        file = io.StringIO()
+        sitemap.write_urlset(file, [url1, url2])
+>       assert file.getvalue() == """\
+    <?xml version='1.0' encoding='UTF-8'?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"\
+     xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9\
+     http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">\
+    <url><loc>http://localhost/</loc><lastmod>2010-01-02</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>\
+    <url><loc>http://example.com/</loc></url>\
+    </urlset>"""
+E       AssertionError: assert '<?xml versio...url></urlset>' == '<?xml versio...url></urlset>'
+E         
+E         Skipping 404 identical trailing characters in diff, use -v to show
+E         - <?xml version='1.0' encoding='UTF-8'?>
+E         ?                               ^^^
+E         + <?xml version='1.0' encoding='utf-8'?>
+E         ?                               ^^^
+E           <ur
+tests/test_sitemap.py:17: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_sitemap.py::test_write_sitemap_urlset_full - AssertionError...
+1 failed in 0.03s
+===RUNNER===pytest
+===DONE===

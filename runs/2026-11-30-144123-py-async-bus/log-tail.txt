@@ -1,0 +1,54 @@
+.F..                                                                     [100%]/usr/local/lib/python3.13/site-packages/_pytest/unraisableexception.py:29: RuntimeWarning: coroutine 'mock_subscribe' was never awaited
+  gc.collect()
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+=================================== FAILURES ===================================
+____________________________ TestEventBus.test_emit ____________________________
+self = <tests.test_event_bus.TestEventBus testMethod=test_emit>
+    def test_emit(self):
+        bus = EventBus()
+        subscriber = create_autospec(mock_subscribe)
+        bus.add_event('event_test', subscriber)
+>       bus.emit('event_test', param='test_param')
+tests/test_event_bus.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+async_bus/event_bus.py:73: in emit
+    asyncio.run(self.__run_subscribers(subscribers, event_name, *args, **kwargs))
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+async_bus/event_bus.py:76: in __run_subscribers
+    await asyncio.wait(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fs = {<coroutine object mock_subscribe at 0x73a78fbd3140>}, timeout = None
+return_when = 'ALL_COMPLETED'
+    async def wait(fs, *, timeout=None, return_when=ALL_COMPLETED):
+        """Wait for the Futures or Tasks given by fs to complete.
+        The fs iterable must not be empty.
+        Returns two sets of Future: (done, pending).
+        Usage:
+            done, pending = await asyncio.wait(fs)
+        Note: This does not raise TimeoutError! Futures that aren't done
+        when the timeout occurs are returned in the second set.
+        """
+        if futures.isfuture(fs) or coroutines.iscoroutine(fs):
+            raise TypeError(f"expect a list of futures, not {type(fs).__name__}")
+        if not fs:
+            raise ValueError('Set of Tasks/Futures is empty.')
+        if return_when not in (FIRST_COMPLETED, FIRST_EXCEPTION, ALL_COMPLETED):
+            raise ValueError(f'Invalid return_when value: {return_when}')
+        fs = set(fs)
+        if any(coroutines.iscoroutine(f) for f in fs):
+>           raise TypeError("Passing coroutines is forbidden, use tasks explicitly.")
+E           TypeError: Passing coroutines is forbidden, use tasks explicitly.
+/usr/local/lib/python3.13/asyncio/tasks.py:457: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_event_bus.py::TestEventBus::test_emit - TypeError: Passing ...
+1 failed, 3 passed in 0.14s
+===RUNNER===pytest
+===DONE===

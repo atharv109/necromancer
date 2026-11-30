@@ -1,0 +1,50 @@
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/unit/test_dcop_serialization.py ____________
+ImportError while importing test module '/work/src/pydcop-0.1.1/tests/unit/test_dcop_serialization.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_dcop_serialization.py:37: in <module>
+    from pydcop.dcop.yamldcop import load_dcop, DcopInvalidFormatError
+pydcop/dcop/yamldcop.py:33: in <module>
+    from collections import Iterable as CollectionIterable
+E   ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+_________ ERROR collecting tests/unit/test_distribution_ilp_compref.py _________
+ImportError while importing test module '/work/src/pydcop-0.1.1/tests/unit/test_distribution_ilp_compref.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_distribution_ilp_compref.py:43: in <module>
+    from pydcop.distribution.ilp_compref import lp_model
+pydcop/distribution/ilp_compref.py:59: in <module>
+    from pulp.constants import LpBinary, LpMinimize, LpStatusOptimal
+E   ImportError: cannot import name 'LpStatusOptimal' from 'pulp.constants' (/tmp/.local/lib/python3.13/site-packages/pulp/constants.py)
+__________ ERROR collecting tests/unit/test_distribution_ilp_fgdp.py ___________
+ImportError while importing test module '/work/src/pydcop-0.1.1/tests/unit/test_distribution_ilp_fgdp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_distribution_ilp_fgdp.py:42: in <module>
+    from pydcop.distribution.ilp_fgdp import distribute, _build_alphaijk_binvars, \
+pydcop/distribution/ilp_fgdp.py:35: in <module>
+    from pulp import LpMinimize, LpVariable, LpProblem, LpBinary, lpSum, \
+E   ImportError: cannot import name 'LpStatusOptimal' from 'pulp' (/tmp/.local/lib/python3.13/site-packages/pulp/__init__.py)
+=============================== warnings summary ===============================
+pydcop/dcop/dcop.py:48
+  /work/src/pydcop-0.1.1/pydcop/dcop/dcop.py:48: SyntaxWarning: invalid escape sequence '\m'
+    A DCOP is traditionally represented as a tuple (V, D, C, A, \mu) where A
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/unit/test_dcop_serialization.py
+ERROR tests/unit/test_distribution_ilp_compref.py
+ERROR tests/unit/test_distribution_ilp_fgdp.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 3 errors in 0.83s
+===RUNNER===pytest
+===DONE===

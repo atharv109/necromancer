@@ -1,0 +1,25 @@
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+......................F                                                  [100%]
+=================================== FAILURES ===================================
+__________________________________ test_suite __________________________________
+    def test_suite():
+>       return unittest.findTestCases(sys.modules[__name__])
+               ^^^^^^^^^^^^^^^^^^^^^^
+k0dasm/tests/test_disassemble.py:2172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+name = 'findTestCases'
+    def __getattr__(name):
+        if name == 'IsolatedAsyncioTestCase':
+            global IsolatedAsyncioTestCase
+            from .async_case import IsolatedAsyncioTestCase
+            return IsolatedAsyncioTestCase
+>       raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+E       AttributeError: module 'unittest' has no attribute 'findTestCases'
+/usr/local/lib/python3.13/unittest/__init__.py:80: AttributeError
+=========================== short test summary info ============================
+FAILED k0dasm/tests/test_disassemble.py::test_suite - AttributeError: module ...
+1 failed, 238 passed in 0.53s
+===RUNNER===pytest
+===DONE===

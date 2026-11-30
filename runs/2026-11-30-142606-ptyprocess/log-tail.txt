@@ -1,0 +1,14 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_invalid_binary.py _________________
+tests/test_invalid_binary.py:73: in <module>
+    suite = unittest.makeSuite(InvalidBinaryChars,'test')
+            ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/unittest/__init__.py:80: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+E   AttributeError: module 'unittest' has no attribute 'makeSuite'
+=========================== short test summary info ============================
+ERROR tests/test_invalid_binary.py - AttributeError: module 'unittest' has no...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s
+===RUNNER===pytest
+===DONE===

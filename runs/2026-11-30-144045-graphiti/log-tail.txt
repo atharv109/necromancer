@@ -1,0 +1,60 @@
+Traceback (most recent call last):
+  File "/work/src/graphiti-0.1.13/graphiti/client.py", line 184, in _send_message
+    self.socket.sendall(message)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/work/src/graphiti-0.1.13/graphiti/client.py", line 138, in _send
+    self._send_message(self.pack_messages(messages))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/graphiti-0.1.13/graphiti/client.py", line 194, in _send_message
+    self._close_socket()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/work/src/graphiti-0.1.13/graphiti/client.py", line 200, in _close_socket
+    sock.shutdown(SHUT_RDWR)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+OSError: [Errno 107] Transport endpoint is not connected
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=5, family=2, type=1, proto=0, laddr=('127.0.0.1', 50490)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50502)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50514)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50520)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50532)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50538)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50540)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50544)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50556)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50558)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50570)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./work/src/graphiti-0.1.13/graphiti/client.py:151: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 50574)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...
+----------------------------------------------------------------------
+Ran 8 tests in 15.175s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

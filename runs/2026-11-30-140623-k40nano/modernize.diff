@@ -1,0 +1,11 @@
+--- a/test/test_laser_speeds.py
++++ b/test/test_laser_speeds.py
+@@ -3136,7 +3136,7 @@
+                 continue
+             else:
+                 if "V167" not in speed_code:
+-                    self.assertEquals(
++                    self.assertEqual(
+                         created_speedcode[9:12],
+                         speed_code[9:12])
+ 

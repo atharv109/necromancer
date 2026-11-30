@@ -1,0 +1,50 @@
+==================================== ERRORS ====================================
+_________ ERROR collecting tests/amdgpu_pptable/test_pptable_navi10.py _________
+ImportError while importing test module '/work/src/amdgpu-pptable-0.9.2/tests/amdgpu_pptable/test_pptable_navi10.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/amdgpu_pptable/test_pptable_navi10.py:1: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+__________ ERROR collecting tests/amdgpu_pptable/test_pptable_v1_0.py __________
+ImportError while importing test module '/work/src/amdgpu-pptable-0.9.2/tests/amdgpu_pptable/test_pptable_v1_0.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/amdgpu_pptable/test_pptable_v1_0.py:1: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_________ ERROR collecting tests/amdgpu_pptable/test_vega10_pptable.py _________
+ImportError while importing test module '/work/src/amdgpu-pptable-0.9.2/tests/amdgpu_pptable/test_vega10_pptable.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/amdgpu_pptable/test_vega10_pptable.py:1: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_________ ERROR collecting tests/amdgpu_pptable/test_version_detect.py _________
+ImportError while importing test module '/work/src/amdgpu-pptable-0.9.2/tests/amdgpu_pptable/test_version_detect.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/amdgpu_pptable/test_version_detect.py:1: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/amdgpu_pptable/test_pptable_navi10.py
+ERROR tests/amdgpu_pptable/test_pptable_v1_0.py
+ERROR tests/amdgpu_pptable/test_vega10_pptable.py
+ERROR tests/amdgpu_pptable/test_version_detect.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.10s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,11 @@
+--- a/tests/reflection/test_types.py
++++ b/tests/reflection/test_types.py
+@@ -189,7 +189,7 @@
+         assert not advanced_isinstance(GenericClass[str](), GenericClass[int])
+ 
+     def test_advanced_isinstance_to_generic_subclass(self):
+-        print(type(DerivedGenericClass[str, int]()).__bases__)
++        print((type(DerivedGenericClass[str, int]()).__bases__))
+         assert advanced_isinstance(DerivedGenericClass[str, int](), GenericClass[int])
+         # Python erases type information by default.
+         # TODO: Handle @generic_aware classes.

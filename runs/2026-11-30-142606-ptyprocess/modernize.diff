@@ -1,0 +1,51 @@
+--- a/tests/test_spawn.py
++++ b/tests/test_spawn.py
+@@ -9,10 +9,10 @@
+ 
+ class PtyTestCase(unittest.TestCase):
+     def setUp(self):
+-        self.cmd = u'echo $ENV_KEY; exit 0\n'
++        self.cmd = 'echo $ENV_KEY; exit 0\n'
+         self.env = os.environ.copy()
+-        self.env_key = u'ENV_KEY'
+-        self.env_value = u'env_value'
++        self.env_key = 'ENV_KEY'
++        self.env_value = 'env_value'
+         self.env[self.env_key] = self.env_value
+ 
+     def _canread(self, fd, timeout=1):
+@@ -46,7 +46,7 @@
+                        outp, self.env_value.encode('ascii'))
+ 
+     def test_spawn_sh_unicode(self):
+-        outp = u''
++        outp = ''
+         self._spawn_sh(PtyProcessUnicode, self.cmd,
+                        outp, self.env_value)
+ 
+@@ -61,8 +61,8 @@
+         """Test Call and response with echo ON/OFF."""
+         # given,
+         bc = PtyProcessUnicode.spawn(['bc'], echo=echo)
+-        given_input = u'2+2+2+2+2+2+2+2+2+2+2+2+2+2+2+2+2+2+2+2\n'
+-        expected_output = u'40'
++        given_input = '2+2+2+2+2+2+2+2+2+2+2+2+2+2+2+2+2+2+2+2\n'
++        expected_output = '40'
+ 
+         # gnu-bc will display a long FSF banner on startup,
+         # whereas bsd-bc (on FreeBSD, Solaris) display no
+@@ -70,11 +70,11 @@
+         # current prompt, read until the response of '2^16' is found.
+         time.sleep(1)
+ 
+-        bc.write(u'2^16\n')
+-        outp = u''
++        bc.write('2^16\n')
++        outp = ''
+         while self._canread(bc.fd):
+             outp += bc.read()
+-        assert u'65536' in outp
++        assert '65536' in outp
+ 
+         # exercise,
+         bc.write(given_input)

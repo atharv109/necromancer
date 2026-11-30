@@ -1,0 +1,12 @@
+Error while loading plugin "pytest11".
+/tmp/.local/lib/python3.13/site-packages/hypothesis/__init__.py:61: in <module>
+    run()
+/tmp/.local/lib/python3.13/site-packages/hypothesis/entry_points.py:61: in run
+    for entry in get_entry_points():  # pragma: no cover
+                 ^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/hypothesis/entry_points.py:32: in get_entry_points
+    yield from importlib_metadata.entry_points().get("hypothesis", [])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'EntryPoints' object has no attribute 'get'
+===RUNNER===pytest
+===DONE===

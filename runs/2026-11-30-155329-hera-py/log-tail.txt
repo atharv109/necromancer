@@ -1,0 +1,60 @@
+E           ...
+E         
+E         ...Full output truncated, use '-vv' to show
+test/test_parse_error.py:286: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_assembler.py::test_assemble_set_inc - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_binary_op - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_branch - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_labelled_branch - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_relative_branch - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_flag - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_shift - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_misc - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_custom_opcode - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_debug_op - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_data - SystemExit: 3
+FAILED test/test_assembler.py::test_assemble_data_with_big_stack - SystemExit: 3
+FAILED test/test_cmd.py::test_main_debug - SystemExit: 3
+FAILED test/test_debugger.py::test_handle_break_with_multiple_files - SystemE...
+FAILED test/test_debugger.py::test_handle_break_with_multiple_files_again - S...
+FAILED test/test_disassembler.py::test_disassemble_set_inc - SystemExit: 3
+FAILED test/test_disassembler.py::test_disassemble_binary_op - SystemExit: 3
+FAILED test/test_disassembler.py::test_disassemble_branch - SystemExit: 3
+FAILED test/test_disassembler.py::test_disassemble_relative_branch - SystemEx...
+FAILED test/test_disassembler.py::test_disassemble_flag - SystemExit: 3
+FAILED test/test_disassembler.py::test_disassemble_shift - SystemExit: 3
+FAILED test/test_disassembler.py::test_disassemble_misc - SystemExit: 3
+FAILED test/test_error.py::test_error_message_from_include - assert 'SET(R1, ...
+FAILED test/test_error.py::test_error_for_use_of_constant_before_include - as...
+FAILED test/test_error.py::test_include_before_data - assert '\nError: fil......
+FAILED test/test_error.py::test_mega_error - assert 'Error: file ... not exis...
+FAILED test/test_from_cs240.py::test_aslu_program - SystemExit: 3
+FAILED test/test_from_cs240.py::test_branches_program - SystemExit: 3
+FAILED test/test_from_cs240.py::test_fibonacci_program - SystemExit: 3
+FAILED test/test_from_cs240.py::test_flag_program - SystemExit: 3
+FAILED test/test_from_cs240.py::test_stein_program - SystemExit: 3
+FAILED test/test_from_cs240.py::test_factorial_program - SystemExit: 3
+FAILED test/test_from_cs240.py::test_extended_stein_program - SystemExit: 3
+FAILED test/test_from_cs240.py::test_call_and_return_program - SystemExit: 3
+FAILED test/test_from_cs240.py::test_array_program - SystemExit: 3
+FAILED test/test_from_cs350.py::test_div_and_print - SystemExit: 3
+FAILED test/test_from_cs350.py::test_merge_sort - SystemExit: 3
+FAILED test/test_from_cs350.py::test_lexical_scope_deep - SystemExit: 3
+FAILED test/test_from_cs350.py::test_array_madness - SystemExit: 3
+FAILED test/test_from_cs350.py::test_record_trees - SystemExit: 3
+FAILED test/test_from_cs350.py::test_stdlib_getchar_ord - SystemExit: 3
+FAILED test/test_from_cs350.py::test_stdlib_getchar - SystemExit: 3
+FAILED test/test_from_cs350.py::test_stdlib_getline - SystemExit: 3
+FAILED test/test_from_cs350.py::test_stdlib_reg_getchar_ord - SystemExit: 3
+FAILED test/test_from_cs350.py::test_stdlib_reg_getchar - SystemExit: 3
+FAILED test/test_from_cs350.py::test_stdlib_reg_getline - SystemExit: 3
+FAILED test/test_include.py::test_basic_include - SystemExit: 3
+FAILED test/test_include.py::test_multiple_includes - SystemExit: 3
+FAILED test/test_include.py::test_recursive_program - assert 'recursive inclu...
+FAILED test/test_include.py::test_mutually_recursive_programs - assert 'recur...
+FAILED test/test_include.py::test_use_of_ifdef_in_included_program - SystemEx...
+FAILED test/test_parse_error.py::test_parse_error_for_non_ASCII_byte_in_file
+52 failed, 841 passed, 2 skipped in 2.11s
+===RUNNER===pytest
+===DONE===

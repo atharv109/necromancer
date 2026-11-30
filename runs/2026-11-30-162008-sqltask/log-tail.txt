@@ -1,0 +1,60 @@
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <sqltask.base.engine.EngineContext object at 0x779b2c783ed0>
+name = 'source', url = 'sqlite://', engine_params = None, metadata_params = None
+    def __init__(self,
+                 name: str,
+                 url: str,
+                 engine_params: Optional[Dict[str, Any]] = None,
+                 metadata_params: Optional[Dict[str, Any]] = None,
+                 ):
+        self.name = name
+        self.engine_params = engine_params or {}
+        self.metadata_params = metadata_params or {}
+        self.engine = create_engine(url, **self.engine_params)
+        self.engine_spec = get_engine_spec(self.engine.name)
+        url_params = self.engine_spec.get_url_params(self.engine.url)
+        self.database, self.schema = url_params
+>       self.metadata = MetaData(
+            bind=self.engine,
+            schema=url_params.schema,
+            **self.metadata_params,
+        )
+E       TypeError: MetaData.__init__() got an unexpected keyword argument 'bind'
+sqltask/base/engine.py:25: TypeError
+__________________ TestEngineSpecs.test_validate_column_types __________________
+self = <tests.utils.test_engine_specs.TestEngineSpecs testMethod=test_validate_column_types>
+    def test_validate_column_types(self):
+        validate = BaseEngineSpec.validate_column_value
+        str10_column = Column("str10_col", String(10), nullable=False)
+        str_column = Column("str_col", String, nullable=False)
+        int_column = Column("int_col", Integer())
+        float_column = Column("float_col", Float(), nullable=False)
+        date_column = Column("float_col", Date(), nullable=False)
+        datetime_column = Column("float_col", DateTime(), nullable=False)
+        self.assertIsNone(validate(date(2019, 12, 31), date_column))
+        self.assertIsNone(validate(date(2019, 12, 31), datetime_column))
+        self.assertIsNone(validate("abc", str10_column))
+        self.assertIsNone(validate("1234567890", str10_column))
+        self.assertIsNone(validate("123456789012345", str_column))
+        self.assertIsNone(validate(Decimal("1234.567"), float_column))
+        self.assertIsNone(validate(1.1, float_column))
+        self.assertIsNone(validate(1, float_column))
+        self.assertIsNone(validate(1, int_column))
+        self.assertIsNone(validate(None, int_column))
+>       self.assertRaises(ValueError, validate, datetime.utcnow(), date_column)
+E       AssertionError: ValueError not raised by validate_column_value
+tests/utils/test_engine_specs.py:40: AssertionError
+=============================== warnings summary ===============================
+tests/utils/test_engine_specs.py::TestEngineSpecs::test_validate_column_types
+  /work/src/sqltask-0.6.4.3/tests/utils/test_engine_specs.py:40: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.assertRaises(ValueError, validate, datetime.utcnow(), date_column)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/base/test_table.py::TestBaseTableContext::test_add_all - TypeErr...
+FAILED tests/base/test_table.py::TestBaseTableContext::test_migration_add_and_remove_columns
+FAILED tests/utils/test_engine_specs.py::TestEngineSpecs::test_csv_export - T...
+FAILED tests/utils/test_engine_specs.py::TestEngineSpecs::test_validate_column_types
+4 failed, 5 passed, 1 warning in 0.25s
+===RUNNER===pytest
+===DONE===

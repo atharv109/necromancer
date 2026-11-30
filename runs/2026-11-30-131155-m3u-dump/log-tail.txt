@@ -1,0 +1,32 @@
+.......FF....                                                            [100%]
+=================================== FAILURES ===================================
+__________________________ test_get_search_path_files __________________________
+music_files = local('/tmp/pytest-of-unknown/pytest-0/music0')
+    def test_get_search_path_files(music_files):
+        search_path_files = M3uDump.get_search_path_files(str(music_files))
+>       assert 'tmp/music0' in search_path_files['dummy001.mp3'][0]
+E       AssertionError: assert 'tmp/music0' in '/tmp/pytest-of-unknown/pytest-0/music0'
+tests/test_m3u_dump.py:315: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     m3u_dump.m3u_dump:m3u_dump.py:44 scanning search_path(/tmp/pytest-of-unknown/pytest-0/music0)...
+______________________________ test_fix_playlist _______________________________
+playlist_current = local('/tmp/pytest-of-unknown/pytest-0/playlist5/playlist.m3u')
+music_files = local('/tmp/pytest-of-unknown/pytest-0/music0')
+    def test_fix_playlist(playlist_current, music_files):
+        playlist_path = str(playlist_current)
+        files = list(M3uDump.parse_playlist(playlist_path))
+        search_path_files = M3uDump.get_search_path_files(str(music_files))
+        p = M3uDump.fix_playlist(search_path_files, files)
+>       assert 'tmp/music0/dummy001.mp3' in p[2]
+E       AssertionError: assert 'tmp/music0/dummy001.mp3' in '/tmp/pytest-of-unknown/pytest-0/music0/dummy001.mp3'
+tests/test_m3u_dump.py:330: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     m3u_dump.m3u_dump:m3u_dump.py:30 playlist/tmp/pytest-of-unknown/pytest-0/playlist5/playlist.m3u reading....
+INFO     m3u_dump.m3u_dump:m3u_dump.py:44 scanning search_path(/tmp/pytest-of-unknown/pytest-0/music0)...
+WARNING  m3u_dump.m3u_dump:m3u_dump.py:79 skip dump, because music file of hello.mp3 was not found in search path.
+=========================== short test summary info ============================
+FAILED tests/test_m3u_dump.py::test_get_search_path_files - AssertionError: a...
+FAILED tests/test_m3u_dump.py::test_fix_playlist - AssertionError: assert 'tm...
+2 failed, 11 passed in 0.14s
+===RUNNER===pytest
+===DONE===

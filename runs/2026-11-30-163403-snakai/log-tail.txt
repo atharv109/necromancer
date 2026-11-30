@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+snakai/snake_state_machine.py:32
+  /work/src/snakai-1.1/snakai/snake_state_machine.py:32: SyntaxWarning: invalid escape sequence '\i'
+    so all the points should bound in: x \in [0, w), y \in [0, h)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.02s
+===RUNNER===pytest
+===DONE===

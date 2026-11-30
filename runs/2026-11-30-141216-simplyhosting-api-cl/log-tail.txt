@@ -1,0 +1,35 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting test/test_client.py _____________________
+ImportError while importing test module '/work/src/simplyhosting-api-client-0.2.0/test/test_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tmp/.local/lib/python3.13/site-packages/requests/packages/__init__.py:27: in <module>
+    from . import urllib3
+/tmp/.local/lib/python3.13/site-packages/requests/packages/urllib3/__init__.py:8: in <module>
+    from .connectionpool import (
+/tmp/.local/lib/python3.13/site-packages/requests/packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/requests/packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import (
+E   ModuleNotFoundError: No module named 'requests.packages.urllib3.packages.six.moves'
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_client.py:1: in <module>
+    from simplyhosting.client import Client
+simplyhosting/__init__.py:2: in <module>
+    from .client import Client
+simplyhosting/client.py:2: in <module>
+    import requests
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:60: in <module>
+    from .packages.urllib3.exceptions import DependencyWarning
+/tmp/.local/lib/python3.13/site-packages/requests/packages/__init__.py:29: in <module>
+    import urllib3
+E   ModuleNotFoundError: No module named 'urllib3'
+=========================== short test summary info ============================
+ERROR test/test_client.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.12s
+===RUNNER===pytest
+===DONE===

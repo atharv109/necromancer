@@ -1,0 +1,373 @@
+--- a/tests/test_appctx.py
++++ b/tests/test_appctx.py
+@@ -191,7 +191,7 @@
+                 pass
+         env = flask._request_ctx_stack.top.request.environ
+         assert env['werkzeug.request'] is not None
+-        return u''
++        return ''
+ 
+     res = client.get('/')
+     assert res.status_code == 200
+--- a/tests/test_basic.py
++++ b/tests/test_basic.py
+@@ -600,18 +600,18 @@
+ 
+     @app.route('/')
+     def index():
+-        flask.flash(u'Hello World')
+-        flask.flash(u'Hello World', 'error')
+-        flask.flash(flask.Markup(u'<em>Testing</em>'), 'warning')
++        flask.flash('Hello World')
++        flask.flash('Hello World', 'error')
++        flask.flash(flask.Markup('<em>Testing</em>'), 'warning')
+         return ''
+ 
+     @app.route('/test/')
+     def test():
+         messages = flask.get_flashed_messages()
+         assert list(messages) == [
+-            u'Hello World',
+-            u'Hello World',
+-            flask.Markup(u'<em>Testing</em>')
++            'Hello World',
++            'Hello World',
++            flask.Markup('<em>Testing</em>')
+         ]
+         return ''
+ 
+@@ -620,9 +620,9 @@
+         messages = flask.get_flashed_messages(with_categories=True)
+         assert len(messages) == 3
+         assert list(messages) == [
+-            ('message', u'Hello World'),
+-            ('error', u'Hello World'),
+-            ('warning', flask.Markup(u'<em>Testing</em>'))
++            ('message', 'Hello World'),
++            ('error', 'Hello World'),
++            ('warning', flask.Markup('<em>Testing</em>'))
+         ]
+         return ''
+ 
+@@ -630,7 +630,7 @@
+     def test_filter():
+         messages = flask.get_flashed_messages(
+             category_filter=['message'], with_categories=True)
+-        assert list(messages) == [('message', u'Hello World')]
++        assert list(messages) == [('message', 'Hello World')]
+         return ''
+ 
+     @app.route('/test_filters/')
+@@ -638,8 +638,8 @@
+         messages = flask.get_flashed_messages(
+             category_filter=['message', 'warning'], with_categories=True)
+         assert list(messages) == [
+-            ('message', u'Hello World'),
+-            ('warning', flask.Markup(u'<em>Testing</em>'))
++            ('message', 'Hello World'),
++            ('warning', flask.Markup('<em>Testing</em>'))
+         ]
+         return ''
+ 
+@@ -648,8 +648,8 @@
+         messages = flask.get_flashed_messages(
+             category_filter=['message', 'warning'])
+         assert len(messages) == 2
+-        assert messages[0] == u'Hello World'
+-        assert messages[1] == flask.Markup(u'<em>Testing</em>')
++        assert messages[0] == 'Hello World'
++        assert messages[1] == flask.Markup('<em>Testing</em>')
+         return ''
+ 
+     # Create new test client on each test to clean flashed messages.
+@@ -1117,11 +1117,11 @@
+ def test_response_types(app, client):
+     @app.route('/text')
+     def from_text():
+-        return u'Hällo Wörld'
++        return 'Hällo Wörld'
+ 
+     @app.route('/bytes')
+     def from_bytes():
+-        return u'Hällo Wörld'.encode('utf-8')
++        return 'Hällo Wörld'.encode('utf-8')
+ 
+     @app.route('/full_tuple')
+     def from_full_tuple():
+@@ -1156,8 +1156,8 @@
+     def from_wsgi():
+         return NotFound()
+ 
+-    assert client.get('/text').data == u'Hällo Wörld'.encode('utf-8')
+-    assert client.get('/bytes').data == u'Hällo Wörld'.encode('utf-8')
++    assert client.get('/text').data == 'Hällo Wörld'.encode('utf-8')
++    assert client.get('/bytes').data == 'Hällo Wörld'.encode('utf-8')
+ 
+     rv = client.get('/full_tuple')
+     assert rv.data == b'Meh'
+@@ -1617,11 +1617,11 @@
+ 
+ 
+ def test_nonascii_pathinfo(app, client):
+-    @app.route(u'/киртест')
++    @app.route('/киртест')
+     def index():
+         return 'Hello World!'
+ 
+-    rv = client.get(u'/киртест')
++    rv = client.get('/киртест')
+     assert rv.data == b'Hello World!'
+ 
+ 
+--- a/tests/test_blueprints.py
++++ b/tests/test_blueprints.py
+@@ -430,7 +430,7 @@
+         return s[::-1]
+ 
+     app.register_blueprint(bp, url_prefix='/py')
+-    assert 'my_reverse' in app.jinja_env.filters.keys()
++    assert 'my_reverse' in list(app.jinja_env.filters.keys())
+     assert app.jinja_env.filters['my_reverse'] == my_reverse
+     assert app.jinja_env.filters['my_reverse']('abcd') == 'dcba'
+ 
+@@ -443,7 +443,7 @@
+ 
+     bp.add_app_template_filter(my_reverse)
+     app.register_blueprint(bp, url_prefix='/py')
+-    assert 'my_reverse' in app.jinja_env.filters.keys()
++    assert 'my_reverse' in list(app.jinja_env.filters.keys())
+     assert app.jinja_env.filters['my_reverse'] == my_reverse
+     assert app.jinja_env.filters['my_reverse']('abcd') == 'dcba'
+ 
+@@ -456,7 +456,7 @@
+         return s[::-1]
+ 
+     app.register_blueprint(bp, url_prefix='/py')
+-    assert 'strrev' in app.jinja_env.filters.keys()
++    assert 'strrev' in list(app.jinja_env.filters.keys())
+     assert app.jinja_env.filters['strrev'] == my_reverse
+     assert app.jinja_env.filters['strrev']('abcd') == 'dcba'
+ 
+@@ -469,7 +469,7 @@
+ 
+     bp.add_app_template_filter(my_reverse, 'strrev')
+     app.register_blueprint(bp, url_prefix='/py')
+-    assert 'strrev' in app.jinja_env.filters.keys()
++    assert 'strrev' in list(app.jinja_env.filters.keys())
+     assert app.jinja_env.filters['strrev'] == my_reverse
+     assert app.jinja_env.filters['strrev']('abcd') == 'dcba'
+ 
+@@ -566,7 +566,7 @@
+         return isinstance(value, bool)
+ 
+     app.register_blueprint(bp, url_prefix='/py')
+-    assert 'is_boolean' in app.jinja_env.tests.keys()
++    assert 'is_boolean' in list(app.jinja_env.tests.keys())
+     assert app.jinja_env.tests['is_boolean'] == is_boolean
+     assert app.jinja_env.tests['is_boolean'](False)
+ 
+@@ -579,7 +579,7 @@
+ 
+     bp.add_app_template_test(is_boolean)
+     app.register_blueprint(bp, url_prefix='/py')
+-    assert 'is_boolean' in app.jinja_env.tests.keys()
++    assert 'is_boolean' in list(app.jinja_env.tests.keys())
+     assert app.jinja_env.tests['is_boolean'] == is_boolean
+     assert app.jinja_env.tests['is_boolean'](False)
+ 
+@@ -592,7 +592,7 @@
+         return isinstance(value, bool)
+ 
+     app.register_blueprint(bp, url_prefix='/py')
+-    assert 'boolean' in app.jinja_env.tests.keys()
++    assert 'boolean' in list(app.jinja_env.tests.keys())
+     assert app.jinja_env.tests['boolean'] == is_boolean
+     assert app.jinja_env.tests['boolean'](False)
+ 
+@@ -605,7 +605,7 @@
+ 
+     bp.add_app_template_test(is_boolean, 'boolean')
+     app.register_blueprint(bp, url_prefix='/py')
+-    assert 'boolean' in app.jinja_env.tests.keys()
++    assert 'boolean' in list(app.jinja_env.tests.keys())
+     assert app.jinja_env.tests['boolean'] == is_boolean
+     assert app.jinja_env.tests['boolean'](False)
+ 
+@@ -742,11 +742,11 @@
+         return 42
+ 
+     # Make sure the function is not in the jinja_env already
+-    assert 'get_answer' not in app.jinja_env.globals.keys()
++    assert 'get_answer' not in list(app.jinja_env.globals.keys())
+     app.register_blueprint(bp)
+ 
+     # Tests
+-    assert 'get_answer' in app.jinja_env.globals.keys()
++    assert 'get_answer' in list(app.jinja_env.globals.keys())
+     assert app.jinja_env.globals['get_answer'] is get_answer
+     assert app.jinja_env.globals['get_answer']() == 42
+ 
+--- a/tests/test_config.py
++++ b/tests/test_config.py
+@@ -195,7 +195,7 @@
+ @pytest.mark.parametrize('encoding', ['utf-8', 'iso-8859-15', 'latin-1'])
+ def test_from_pyfile_weird_encoding(tmpdir, encoding):
+     f = tmpdir.join('my_config.py')
+-    f.write_binary(textwrap.dedent(u'''
++    f.write_binary(textwrap.dedent('''
+     # -*- coding: {0} -*-
+     TEST_VALUE = "föö"
+     '''.format(encoding)).encode(encoding))
+@@ -204,4 +204,4 @@
+     value = app.config['TEST_VALUE']
+     if PY2:
+         value = value.decode(encoding)
+-    assert value == u'föö'
++    assert value == 'föö'
+--- a/tests/test_helpers.py
++++ b/tests/test_helpers.py
+@@ -61,7 +61,7 @@
+     @pytest.mark.parametrize('value', (
+         1, 't', True, False, None,
+         [], [1, 2, 3],
+-        {}, {'foo': u'🐍'},
++        {}, {'foo': '🐍'},
+     ))
+     @pytest.mark.parametrize('encoding', (
+         'utf-8', 'utf-8-sig',
+@@ -139,11 +139,11 @@
+         rv = client.post('/json', data='"foo"', content_type='application/x+json')
+         assert rv.data == b'foo'
+ 
+-    @pytest.mark.parametrize('test_value,expected', [(True, '"\\u2603"'), (False, u'"\u2603"')])
++    @pytest.mark.parametrize('test_value,expected', [(True, '"\\u2603"'), (False, '"\u2603"')])
+     def test_json_as_unicode(self, test_value, expected, app, app_ctx):
+ 
+         app.config['JSON_AS_ASCII'] = test_value
+-        rv = flask.json.dumps(u'\N{SNOWMAN}')
++        rv = flask.json.dumps('\N{SNOWMAN}')
+         assert rv == expected
+ 
+     def test_json_dump_to_file(self, app, app_ctx):
+@@ -257,7 +257,7 @@
+     def test_template_escaping(self, app, req_ctx):
+         render = flask.render_template_string
+         rv = flask.json.htmlsafe_dumps('</script>')
+-        assert rv == u'"\\u003c/script\\u003e"'
++        assert rv == '"\\u003c/script\\u003e"'
+         assert type(rv) == text_type
+         rv = render('{{ "</script>"|tojson }}')
+         assert rv == '"\\u003c/script\\u003e"'
+@@ -355,9 +355,9 @@
+         def index():
+             return flask.request.args['foo']
+ 
+-        rv = client.get(u'/?foo=정상처리'.encode('euc-kr'))
++        rv = client.get('/?foo=정상처리'.encode('euc-kr'))
+         assert rv.status_code == 200
+-        assert rv.data == u'정상처리'.encode('utf-8')
++        assert rv.data == '정상처리'.encode('utf-8')
+ 
+     if not has_encoding('euc-kr'):
+         test_modified_url_encoding = None
+@@ -639,7 +639,7 @@
+         rv.close()
+ 
+     def test_attachment_with_utf8_filename(self, app, req_ctx):
+-        rv = flask.send_file('static/index.html', as_attachment=True, attachment_filename=u'Ñandú／pingüino.txt')
++        rv = flask.send_file('static/index.html', as_attachment=True, attachment_filename='Ñandú／pingüino.txt')
+         content_disposition = set(rv.headers['Content-Disposition'].split('; '))
+         assert content_disposition == set((
+             'attachment',
+@@ -904,7 +904,7 @@
+ 
+         for args in failing:
+             with pytest.raises(NotFound):
+-                print(flask.safe_join(*args))
++                print((flask.safe_join(*args)))
+ 
+ class TestHelpers(object):
+ 
+--- a/tests/test_templating.py
++++ b/tests/test_templating.py
+@@ -123,7 +123,7 @@
+     def my_reverse(s):
+         return s[::-1]
+ 
+-    assert 'my_reverse' in app.jinja_env.filters.keys()
++    assert 'my_reverse' in list(app.jinja_env.filters.keys())
+     assert app.jinja_env.filters['my_reverse'] == my_reverse
+     assert app.jinja_env.filters['my_reverse']('abcd') == 'dcba'
+ 
+@@ -133,7 +133,7 @@
+         return s[::-1]
+ 
+     app.add_template_filter(my_reverse)
+-    assert 'my_reverse' in app.jinja_env.filters.keys()
++    assert 'my_reverse' in list(app.jinja_env.filters.keys())
+     assert app.jinja_env.filters['my_reverse'] == my_reverse
+     assert app.jinja_env.filters['my_reverse']('abcd') == 'dcba'
+ 
+@@ -143,7 +143,7 @@
+     def my_reverse(s):
+         return s[::-1]
+ 
+-    assert 'strrev' in app.jinja_env.filters.keys()
++    assert 'strrev' in list(app.jinja_env.filters.keys())
+     assert app.jinja_env.filters['strrev'] == my_reverse
+     assert app.jinja_env.filters['strrev']('abcd') == 'dcba'
+ 
+@@ -153,7 +153,7 @@
+         return s[::-1]
+ 
+     app.add_template_filter(my_reverse, 'strrev')
+-    assert 'strrev' in app.jinja_env.filters.keys()
++    assert 'strrev' in list(app.jinja_env.filters.keys())
+     assert app.jinja_env.filters['strrev'] == my_reverse
+     assert app.jinja_env.filters['strrev']('abcd') == 'dcba'
+ 
+@@ -217,7 +217,7 @@
+     def boolean(value):
+         return isinstance(value, bool)
+ 
+-    assert 'boolean' in app.jinja_env.tests.keys()
++    assert 'boolean' in list(app.jinja_env.tests.keys())
+     assert app.jinja_env.tests['boolean'] == boolean
+     assert app.jinja_env.tests['boolean'](False)
+ 
+@@ -227,7 +227,7 @@
+         return isinstance(value, bool)
+ 
+     app.add_template_test(boolean)
+-    assert 'boolean' in app.jinja_env.tests.keys()
++    assert 'boolean' in list(app.jinja_env.tests.keys())
+     assert app.jinja_env.tests['boolean'] == boolean
+     assert app.jinja_env.tests['boolean'](False)
+ 
+@@ -237,7 +237,7 @@
+     def is_boolean(value):
+         return isinstance(value, bool)
+ 
+-    assert 'boolean' in app.jinja_env.tests.keys()
++    assert 'boolean' in list(app.jinja_env.tests.keys())
+     assert app.jinja_env.tests['boolean'] == is_boolean
+     assert app.jinja_env.tests['boolean'](False)
+ 
+@@ -247,7 +247,7 @@
+         return isinstance(value, bool)
+ 
+     app.add_template_test(is_boolean, 'boolean')
+-    assert 'boolean' in app.jinja_env.tests.keys()
++    assert 'boolean' in list(app.jinja_env.tests.keys())
+     assert app.jinja_env.tests['boolean'] == is_boolean
+     assert app.jinja_env.tests['boolean'](False)
+ 
+@@ -311,7 +311,7 @@
+     def get_stuff():
+         return 42
+ 
+-    assert 'get_stuff' in app.jinja_env.globals.keys()
++    assert 'get_stuff' in list(app.jinja_env.globals.keys())
+     assert app.jinja_env.globals['get_stuff'] == get_stuff
+     assert app.jinja_env.globals['get_stuff'](), 42
+ 

@@ -1,0 +1,37 @@
+===INSTALLFAIL===
+          )
+        File "/tmp/pip-build-env-fb1soj19/normal/lib/python3.13/site-packages/setuptools_autover/git.py", line 97, in _run_git
+          return run.run(
+                 ~~~~~~~^
+              ('git',) + args,
+              ^^^^^^^^^^^^^^^^
+              cwd=self._path,
+              ^^^^^^^^^^^^^^^
+              **run_args
+              ^^^^^^^^^^
+          )
+          ^
+        File "/tmp/pip-build-env-fb1soj19/normal/lib/python3.13/site-packages/setuptools_autover/run.py", line 22, in run
+          process = subprocess.Popen(cmd, *args, **kwargs)
+        File "/usr/local/lib/python3.13/subprocess.py", line 1040, in __init__
+          self._execute_child(args, executable, preexec_fn, close_fds,
+          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              pass_fds, cwd, env,
+                              ^^^^^^^^^^^^^^^^^^^
+          ...<5 lines>...
+                              gid, gids, uid, umask,
+                              ^^^^^^^^^^^^^^^^^^^^^^
+                              start_new_session, process_group)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/subprocess.py", line 1992, in _execute_child
+          raise child_exception_type(errno_num, err_msg, err_filename)
+      FileNotFoundError: [Errno 2] No such file or directory: 'git'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+× Encountered error while generating package metadata.
+╰─> from file:///work/src/uth-1.1.1
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

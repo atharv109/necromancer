@@ -1,0 +1,60 @@
+                   ^^^^^^^^^^^^^^^^
+E           AttributeError: 'xml.etree.ElementTree.Element' object has no attribute 'getchildren'
+jwxml/siaf.py:62: AttributeError
+__________________ ERROR at setup of test_det2sci_reversible ___________________
+    @pytest.fixture
+    def nircam_a4():
+>       return SIAF(instr='NIRCam', basepath=TEST_DATA_ROOT)['NRCA4_FULL']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jwxml/tests/test_siaf.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+jwxml/siaf.py:482: in __init__
+    aperture = Aperture(entry, instrument=self.instrument)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[AttributeError("'Aperture' object has no attribute 'AperName'") raised in repr()] Aperture object at 0x72c2fb9520d0>
+xmlnode = <Element 'SiafEntry' at 0x72c2fb0b33d0>, instrument = 'NIRCam'
+    def __init__(self, xmlnode, instrument=None):
+        self.instrument = instrument
+        convfactors = {'RADIANS': 1, 'DEGREES': np.pi / 180, 'ARCSECS': np.pi / 180 / 60 / 60}
+        for node in iterchildren(xmlnode):
+            tag = node.tag.replace('{http://www.stsci.edu/SIAF}', '')
+>           if len(node.getchildren()) == 0:
+                   ^^^^^^^^^^^^^^^^
+E           AttributeError: 'xml.etree.ElementTree.Element' object has no attribute 'getchildren'
+jwxml/siaf.py:62: AttributeError
+__________________ ERROR at setup of test_tel2idl_reversible ___________________
+    @pytest.fixture
+    def nircam_a4():
+>       return SIAF(instr='NIRCam', basepath=TEST_DATA_ROOT)['NRCA4_FULL']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jwxml/tests/test_siaf.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+jwxml/siaf.py:482: in __init__
+    aperture = Aperture(entry, instrument=self.instrument)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[AttributeError("'Aperture' object has no attribute 'AperName'") raised in repr()] Aperture object at 0x72c2fb8f29e0>
+xmlnode = <Element 'SiafEntry' at 0x72c2fab23060>, instrument = 'NIRCam'
+    def __init__(self, xmlnode, instrument=None):
+        self.instrument = instrument
+        convfactors = {'RADIANS': 1, 'DEGREES': np.pi / 180, 'ARCSECS': np.pi / 180 / 60 / 60}
+        for node in iterchildren(xmlnode):
+            tag = node.tag.replace('{http://www.stsci.edu/SIAF}', '')
+>           if len(node.getchildren()) == 0:
+                   ^^^^^^^^^^^^^^^^
+E           AttributeError: 'xml.etree.ElementTree.Element' object has no attribute 'getchildren'
+jwxml/siaf.py:62: AttributeError
+=============================== warnings summary ===============================
+jwxml/__init__.py:24
+  /work/src/jwxml-0.3.2/jwxml/__init__.py:24: DeprecationWarning: jwxml is deprecated and its use should be phased out. See pysiaf and/or webbpsf instead.
+    warnings.warn("jwxml is deprecated and its use should be phased out. See pysiaf and/or webbpsf instead.", DeprecationWarning)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR jwxml/tests/test_siaf.py::test_transform_in_to_out - AttributeError: 'x...
+ERROR jwxml/tests/test_siaf.py::test_transform_out_to_in - AttributeError: 'x...
+ERROR jwxml/tests/test_siaf.py::test_det2sci_reversible - AttributeError: 'xm...
+ERROR jwxml/tests/test_siaf.py::test_tel2idl_reversible - AttributeError: 'xm...
+1 xfailed, 1 warning, 4 errors in 0.80s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,36 @@
+===INSTALLFAIL===
+              File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 175, in prepare_metadata_for_build_wheel
+                return hook(metadata_directory, config_settings)
+              File "/tmp/pip-build-env-3xvveljf/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 380, in prepare_metadata_for_build_wheel
+                self.run_setup()
+                ~~~~~~~~~~~~~~^^
+              File "/tmp/pip-build-env-3xvveljf/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+                super().run_setup(setup_script=setup_script)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              File "/tmp/pip-build-env-3xvveljf/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+                exec(code, locals())  # noqa: S102 # exec is intentional here
+                ~~~~^^^^^^^^^^^^^^^^
+              File "<string>", line 394, in <module>
+              File "<string>", line 373, in setup_package
+              File "/tmp/pip-install-hz27gba6/numpy_fab9490587db478cac16e39a3eb587a2/numpy/distutils/__init__.py", line 8, in <module>
+                from . import ccompiler
+              File "/tmp/pip-install-hz27gba6/numpy_fab9490587db478cac16e39a3eb587a2/numpy/distutils/ccompiler.py", line 17, in <module>
+                from numpy.distutils import log
+              File "/tmp/pip-install-hz27gba6/numpy_fab9490587db478cac16e39a3eb587a2/numpy/distutils/log.py", line 13, in <module>
+                from numpy.distutils.misc_util import (red_text, default_text, cyan_text,
+                        green_text, is_sequence, is_string)
+              File "/tmp/pip-install-hz27gba6/numpy_fab9490587db478cac16e39a3eb587a2/numpy/distutils/misc_util.py", line 15, in <module>
+                from distutils.msvccompiler import get_build_architecture
+            ModuleNotFoundError: No module named 'distutils.msvccompiler'
+            [end of output]
+        note: This error originates from a subprocess, and is likely not a problem with pip.
+      error: metadata-generation-failed
+      × Encountered error while generating package metadata.
+      ╰─> numpy
+      note: This is an issue with the package mentioned above, not pip.
+      hint: See above for details.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'pandas' when installing build dependencies for pandas

@@ -1,0 +1,9 @@
+..........................................................               [100%]
+=============================== warnings summary ===============================
+greendns/handler_greendns.py:7
+  /work/src/greendns-0.9.14/greendns/handler_greendns.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import resource_filename
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+58 passed, 1 warning in 24.75s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,18 @@
+....................................................F............        [100%]
+=================================== FAILURES ===================================
+_________________________ TestParse.test_parse_ni_uri __________________________
+self = <tests.test_parse.TestParse testMethod=test_parse_ni_uri>
+    def test_parse_ni_uri(self):
+>       self.assertEqual("ni:///sha-256;f4OxZX_x_FO5LcGBSKHWXfwtSx-j1ncoSt3SABJtkGk",
+             parse.parse_arcp("arcp://ni,sha-256;f4OxZX_x_FO5LcGBSKHWXfwtSx-j1ncoSt3SABJtkGk/")
+                .ni_uri())
+E       AssertionError: 'ni:///sha-256;f4OxZX_x_FO5LcGBSKHWXfwtSx-j1ncoSt3SABJtkGk' != 'ni:sha-256;f4OxZX_x_FO5LcGBSKHWXfwtSx-j1ncoSt3SABJtkGk'
+E       - ni:///sha-256;f4OxZX_x_FO5LcGBSKHWXfwtSx-j1ncoSt3SABJtkGk
+E       ?    ---
+E       + ni:sha-256;f4OxZX_x_FO5LcGBSKHWXfwtSx-j1ncoSt3SABJtkGk
+tests/test_parse.py:169: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_parse.py::TestParse::test_parse_ni_uri - AssertionError: 'n...
+1 failed, 64 passed in 0.07s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,11 @@
+--- a/tests/test_shared.py
++++ b/tests/test_shared.py
+@@ -46,7 +46,7 @@
+                 nd_a[...] = 0
+ 
+     def test_not_writeable_2(self):
+-        with self.assertRaisesRegexp(ValueError,
++        with self.assertRaisesRegex(ValueError,
+                                      "assignment destination is read-only"):
+             with shared.as_ndarray(self.a, writeable=False) as nd_a:
+                 nd_a[...] = 0

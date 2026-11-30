@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [24 lines of output]
+      /tmp/pip-build-env-z7cilcku/overlay/lib/python3.13/site-packages/pdm/pep517/_vendor/cerberus/errors.py:157: SyntaxWarning: invalid escape sequence '\*'
+        Dictionary with errors of an \*of-rule mapped to the index of the definition it
+      /tmp/pip-build-env-z7cilcku/overlay/lib/python3.13/site-packages/pdm/pep517/_vendor/cerberus/errors.py:185: SyntaxWarning: invalid escape sequence '\*'
+        ``True`` for validation errors against different schemas with \*of-rules.
+      Traceback (most recent call last):
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+          ~~~~^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File "/tmp/pip-build-env-z7cilcku/overlay/lib/python3.13/site-packages/pdm/pep517/api.py", line 26, in get_requires_for_build_wheel
+          if builder.meta.config.run_setuptools:
+             ^^^^^^^^^^^^
+        File "/tmp/pip-build-env-z7cilcku/overlay/lib/python3.13/site-packages/pdm/pep517/base.py", line 154, in meta
+          self._meta.validate(True)
+          ~~~~~~~~~~~~~~~~~~~^^^^^^
+        File "/tmp/pip-build-env-z7cilcku/overlay/lib/python3.13/site-packages/pdm/pep517/metadata.py", line 58, in validate
+          return validate_pep621(self.data, raising)
+        File "/tmp/pip-build-env-z7cilcku/overlay/lib/python3.13/site-packages/pdm/pep517/validator.py", line 85, in validate_pep621
+          raise PEP621ValidationError(validator.errors)
+      pdm.pep517.exceptions.PEP621ValidationError: {'dev-dependencies': ['unknown field']}
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/tinkertown-technician-0.2.1' when getting requirements to build wheel

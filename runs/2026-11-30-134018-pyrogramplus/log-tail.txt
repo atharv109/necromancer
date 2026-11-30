@@ -1,0 +1,60 @@
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_________________________________ test_no_text _________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+pyrogram/sync.py:31
+  /work/src/PyrogramPlus-1.2.22/pyrogram/sync.py:31: DeprecationWarning: There is no current event loop
+    main_loop = asyncio.get_event_loop()
+tests/filters/test_command.py:27
+  /work/src/PyrogramPlus-1.2.22/tests/filters/test_command.py:27: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/filters/test_command.py:35
+  /work/src/PyrogramPlus-1.2.22/tests/filters/test_command.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/filters/test_command.py:49
+  /work/src/PyrogramPlus-1.2.22/tests/filters/test_command.py:49: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/filters/test_command.py:66
+  /work/src/PyrogramPlus-1.2.22/tests/filters/test_command.py:66: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/filters/test_command.py:77
+  /work/src/PyrogramPlus-1.2.22/tests/filters/test_command.py:77: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/filters/test_command.py:88
+  /work/src/PyrogramPlus-1.2.22/tests/filters/test_command.py:88: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/filters/test_command.py:102
+  /work/src/PyrogramPlus-1.2.22/tests/filters/test_command.py:102: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/filters/test_command.py:135
+  /work/src/PyrogramPlus-1.2.22/tests/filters/test_command.py:135: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/filters/test_command.py:143
+  /work/src/PyrogramPlus-1.2.22/tests/filters/test_command.py:143: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/filters/test_command.py::test_single - Failed: async def functio...
+FAILED tests/filters/test_command.py::test_multiple - Failed: async def funct...
+FAILED tests/filters/test_command.py::test_prefixes - Failed: async def funct...
+FAILED tests/filters/test_command.py::test_case_sensitive - Failed: async def...
+FAILED tests/filters/test_command.py::test_case_insensitive - Failed: async d...
+FAILED tests/filters/test_command.py::test_with_mention - Failed: async def f...
+FAILED tests/filters/test_command.py::test_with_args - Failed: async def func...
+FAILED tests/filters/test_command.py::test_caption - Failed: async def functi...
+FAILED tests/filters/test_command.py::test_no_text - Failed: async def functi...
+9 failed, 14 passed, 10 warnings in 1.44s
+===RUNNER===pytest
+===DONE===

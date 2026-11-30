@@ -1,0 +1,22 @@
+...F.....ss...F........                                                  [100%]
+=================================== FAILURES ===================================
+_______________________________ test_valid_tests _______________________________
+    def test_valid_tests():
+        valid_dir = "toml-test/tests/valid/"
+>       for f in os.listdir(valid_dir):
+                 ^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'toml-test/tests/valid/'
+tests/test_api.py:49: FileNotFoundError
+______________________________ test_invalid_tests ______________________________
+    def test_invalid_tests():
+        invalid_dir = "toml-test/tests/invalid/"
+>       for f in os.listdir(invalid_dir):
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'toml-test/tests/invalid/'
+tests/test_api.py:165: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_api.py::test_valid_tests - FileNotFoundError: [Errno 2] No ...
+FAILED tests/test_api.py::test_invalid_tests - FileNotFoundError: [Errno 2] N...
+2 failed, 19 passed, 2 skipped in 0.06s
+===RUNNER===pytest
+===DONE===

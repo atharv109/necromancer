@@ -1,0 +1,60 @@
+self = <tests.test_main.TestCli testMethod=test_run>
+    def test_run(self):
+>       with patch(
+            "mesa.visualization.ModularVisualization.ModularServer"
+        ) as ModularServer:
+tests/test_main.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/unittest/mock.py:1487: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pkgutil.py:513: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+name = 'mesa', import_ = <function _gcd_import at 0x7352244d44a0>
+>   ???
+E   ModuleNotFoundError: No module named 'mesa'
+<frozen importlib._bootstrap>:1333: ModuleNotFoundError
+________________ ScaffoldTest.test_scaffold_creates_project_dir ________________
+self = <tests.test_scaffold.ScaffoldTest testMethod=test_scaffold_creates_project_dir>
+    def test_scaffold_creates_project_dir(self):
+        with self.runner.isolated_filesystem():
+            assert not os.path.isdir("example_project")
+            self.runner.invoke(cli, ["startproject", "--no-input"])
+>           assert os.path.isdir("example_project")
+E           AssertionError: assert False
+E            +  where False = <function isdir at 0x73522431ac00>('example_project')
+E            +    where <function isdir at 0x73522431ac00> = <module 'posixpath' (frozen)>.isdir
+E            +      where <module 'posixpath' (frozen)> = os.path
+tests/test_scaffold.py:21: AssertionError
+=============================== warnings summary ===============================
+tests/test_batchrunner.py: 6 warnings
+tests/test_batchrunnerMP.py: 7 warnings
+  /work/src/Mesa-Adapted-0.8.7.3/mesa_adapted/batchrunner.py:267: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    ordered.sort_values(by="Run", inplace=True)
+tests/test_batchrunnerMP.py: 130 warnings
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=26) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+tests/test_scaffold.py::ScaffoldTest::test_scaffold_creates_project_dir
+  /work/src/Mesa-Adapted-0.8.7.3/tests/test_scaffold.py:18: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with self.runner.isolated_filesystem():
+tests/test_space.py::TestSingleGrid::test_empty_cells
+  /work/src/Mesa-Adapted-0.8.7.3/mesa_adapted/space.py:380: DeprecationWarning: `find_empty` is being phased out since it uses the global `random` instead of the model-level random-number generator. Consider replacing it with having a model or agent object explicitly pick one of the grid's list of empty cells.
+    warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_examples.py::TestExamples::test_examples - FileNotFoundErro...
+FAILED tests/test_main.py::TestCli::test_run - ModuleNotFoundError: No module...
+FAILED tests/test_scaffold.py::ScaffoldTest::test_scaffold_creates_project_dir
+3 failed, 102 passed, 145 warnings in 3.57s
+===RUNNER===pytest
+===DONE===

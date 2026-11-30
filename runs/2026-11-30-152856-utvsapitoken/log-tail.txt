@@ -1,0 +1,42 @@
+EEEE                                                                     [100%]
+==================================== ERRORS ====================================
+_____________ ERROR at setup of TestClient.test_fake_token_number ______________
+cls = <class 'test_client.TestClient'>
+    @classmethod
+    def setup_class(cls):
+>       p = pytest.config.getoption('--port')
+            ^^^^^^^^^^^^^
+E       AttributeError: module 'pytest' has no attribute 'config'. Did you mean: 'Config'?
+utvsapitoken/tests/test_client.py:15: AttributeError
+_________ ERROR at setup of TestClient.test_fake_token_number_teacher __________
+cls = <class 'test_client.TestClient'>
+    @classmethod
+    def setup_class(cls):
+>       p = pytest.config.getoption('--port')
+            ^^^^^^^^^^^^^
+E       AttributeError: module 'pytest' has no attribute 'config'. Did you mean: 'Config'?
+utvsapitoken/tests/test_client.py:15: AttributeError
+_______________ ERROR at setup of TestClient.test_fake_token_god _______________
+cls = <class 'test_client.TestClient'>
+    @classmethod
+    def setup_class(cls):
+>       p = pytest.config.getoption('--port')
+            ^^^^^^^^^^^^^
+E       AttributeError: module 'pytest' has no attribute 'config'. Did you mean: 'Config'?
+utvsapitoken/tests/test_client.py:15: AttributeError
+_______________ ERROR at setup of TestClient.test_fake_token_bad _______________
+cls = <class 'test_client.TestClient'>
+    @classmethod
+    def setup_class(cls):
+>       p = pytest.config.getoption('--port')
+            ^^^^^^^^^^^^^
+E       AttributeError: module 'pytest' has no attribute 'config'. Did you mean: 'Config'?
+utvsapitoken/tests/test_client.py:15: AttributeError
+=========================== short test summary info ============================
+ERROR utvsapitoken/tests/test_client.py::TestClient::test_fake_token_number
+ERROR utvsapitoken/tests/test_client.py::TestClient::test_fake_token_number_teacher
+ERROR utvsapitoken/tests/test_client.py::TestClient::test_fake_token_god - At...
+ERROR utvsapitoken/tests/test_client.py::TestClient::test_fake_token_bad - At...
+4 errors in 0.11s
+===RUNNER===pytest
+===DONE===

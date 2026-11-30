@@ -1,0 +1,9 @@
+........................                                                 [100%]
+=============================== warnings summary ===============================
+tests/test_parse.py:178
+  /work/src/usfm_utils-1.0.6/tests/test_parse.py:178: SyntaxWarning: invalid escape sequence '\{'
+    document = self.parse(r"\p hello", "\{} world".format(flag))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+24 passed, 1 warning in 0.23s
+===RUNNER===pytest
+===DONE===

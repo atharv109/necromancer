@@ -1,0 +1,9 @@
+...............................................                          [100%]
+=============================== warnings summary ===============================
+lollylib/tests/test_lolly_wiz.py: 11 warnings
+  /work/src/lollylib-0.1.0/lollylib/lolly_wiz.py:172: PendingDeprecationWarning: Function 'semver.compare' is deprecated. Deprecated since version 3.0.0.  Still under investigation, see #258. Use the respective 'semver.Version.compare' instead.
+    compare_result = semver.compare(self.VERSION, file_ver)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+47 passed, 11 warnings in 0.14s
+===RUNNER===pytest
+===DONE===

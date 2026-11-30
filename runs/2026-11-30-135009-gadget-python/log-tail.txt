@@ -1,0 +1,10 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+tests/test_gadget.py:69
+  /work/src/gadget-python-0.2.1/tests/test_gadget.py:69: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 0.04s
+===RUNNER===pytest
+===DONE===

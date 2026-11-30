@@ -1,0 +1,60 @@
+test/test_oauth_helpers.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+file_name = 'signing_key.txt'
+    def load_fixture_txt(file_name):
+>       with open(os.path.join(FIXTURES_DIR, file_name)) as fp:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/brittle_wit_core-0.0.4/test/fixtures/signing_key.txt'
+test/test_oauth_helpers.py:119: FileNotFoundError
+______________________ test_generate_signing_key_no_token ______________________
+    def test_generate_signing_key_no_token():
+        consumer_secret = "kAcSOqF21Fu85e7zjz7ZN2U4ZRhfV3WpwPAoE3Z7kBw"
+        k = _generate_signing_key(consumer_secret)
+>       expected = load_fixture_txt("signing_key_no_oauth.txt")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_oauth_helpers.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+file_name = 'signing_key_no_oauth.txt'
+    def load_fixture_txt(file_name):
+>       with open(os.path.join(FIXTURES_DIR, file_name)) as fp:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/brittle_wit_core-0.0.4/test/fixtures/signing_key_no_oauth.txt'
+test/test_oauth_helpers.py:119: FileNotFoundError
+___________________________ test_generate_signature ____________________________
+    def test_generate_signature():
+>       signing_key = load_fixture_txt("signing_key.txt")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_oauth_helpers.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+file_name = 'signing_key.txt'
+    def load_fixture_txt(file_name):
+>       with open(os.path.join(FIXTURES_DIR, file_name)) as fp:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/brittle_wit_core-0.0.4/test/fixtures/signing_key.txt'
+test/test_oauth_helpers.py:119: FileNotFoundError
+__________________________ test_generate_req_headers ___________________________
+    def test_generate_req_headers():
+>       oauth_params = load_fixture_json("oauth_params.json")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_oauth_helpers.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+file_name = 'oauth_params.json'
+    def load_fixture_json(file_name):
+>       with open(os.path.join(FIXTURES_DIR, file_name)) as fp:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/brittle_wit_core-0.0.4/test/fixtures/oauth_params.json'
+test/test_oauth_helpers.py:124: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test_oauth_helpers.py::test_generate_header_string - FileNotFound...
+FAILED test/test_oauth_helpers.py::test_generate_param_string - FileNotFoundE...
+FAILED test/test_oauth_helpers.py::test_generate_sig_base_string - FileNotFou...
+FAILED test/test_oauth_helpers.py::test_generate_signing_key_basic - FileNotF...
+FAILED test/test_oauth_helpers.py::test_generate_signing_key_no_token - FileN...
+FAILED test/test_oauth_helpers.py::test_generate_signature - FileNotFoundErro...
+FAILED test/test_oauth_helpers.py::test_generate_req_headers - FileNotFoundEr...
+ERROR test/test_error_types.py::TestTwitterError::test_accessors
+ERROR test/test_error_types.py::TestTwitterError::test_human_readable
+ERROR test/test_error_types.py::TestTwitterError::test_on_retryable_code
+7 failed, 44 passed, 3 errors in 0.10s
+===RUNNER===pytest
+===DONE===

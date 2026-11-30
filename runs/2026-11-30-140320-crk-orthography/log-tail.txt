@@ -1,0 +1,9 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+crk_orthography.py:480
+  /work/src/crk_orthography-0.20181108.1/crk_orthography.py:480: SyntaxWarning: invalid escape sequence '\<'
+    ``syllabics2sro`` will convert any instances of \<U+202F NARROW NO BREAK
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 0.02s
+===RUNNER===pytest
+===DONE===

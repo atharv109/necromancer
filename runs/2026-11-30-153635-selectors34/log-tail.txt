@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_selectors34.py __________________
+ImportError while importing test module '/work/src/selectors34-1.2/tests/test_selectors34.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_selectors34.py:24: in <module>
+    import selectors34 as selectors
+selectors34.py:11: in <module>
+    from collections import namedtuple, Mapping
+E   ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_selectors34.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.19s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,12 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+pycolombianizer/pycolombianizer.py:39
+  /work/src/pycolombianizer-0.2.0/pycolombianizer/pycolombianizer.py:39: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    ini_slang=slang if position is 0 else "",
+pycolombianizer/pycolombianizer.py:41
+  /work/src/pycolombianizer-0.2.0/pycolombianizer/pycolombianizer.py:41: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    end_slang=slang if position is 1 else ""
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 2 warnings in 0.02s
+===RUNNER===pytest
+===DONE===

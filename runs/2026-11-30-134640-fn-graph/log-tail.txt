@@ -1,0 +1,60 @@
+                    arg_names.add(arg_name)
+            if arg_names:
+                body = " + ".join(arg_names)
+            else:
+                body = str(randint(0, 100))
+            exec(
+                dedent(
+                    f"""
+                def {fn_name}({', '.join(sorted(arg_names))}):
+                    return {body}
+                """
+                )
+            )
+>           functions.append(locals()[fn_name])
+                             ^^^^^^^^^^^^^^^^^
+E           KeyError: 'function_1'
+fn_graph/tests/utils.py:67: KeyError
+______________________________ test_random_graphs ______________________________
+    def test_random_graphs():
+        for i in range(10):
+>           root = generate_random_graph()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+fn_graph/tests/test_cache_methods.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+graph_size = 42
+    def generate_random_graph(graph_size=42):
+        functions = []
+        def function_0():
+            return 42
+        functions.append(function_0)
+        for i in range(1, graph_size):
+            fn_name = f"function_{i}"
+            num_args = randint(0, min(5, i - 1))
+            arg_names = set()
+            while len(arg_names) < num_args:
+                arg_name = f"function_{randint(0, i-1)}"
+                if arg_name not in arg_names:
+                    arg_names.add(arg_name)
+            if arg_names:
+                body = " + ".join(arg_names)
+            else:
+                body = str(randint(0, 100))
+            exec(
+                dedent(
+                    f"""
+                def {fn_name}({', '.join(sorted(arg_names))}):
+                    return {body}
+                """
+                )
+            )
+>           functions.append(locals()[fn_name])
+                             ^^^^^^^^^^^^^^^^^
+E           KeyError: 'function_1'
+fn_graph/tests/utils.py:67: KeyError
+=========================== short test summary info ============================
+FAILED fn_graph/tests/test_cache_methods.py::test_same_graphs - KeyError: 'fu...
+FAILED fn_graph/tests/test_cache_methods.py::test_random_graphs - KeyError: '...
+2 failed, 14 passed in 0.50s
+===RUNNER===pytest
+===DONE===

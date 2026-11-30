@@ -1,0 +1,9 @@
+..............                                                           [100%]
+=============================== warnings summary ===============================
+pyfat/tests/test_fatigue.py::test_data_fit
+  /work/src/PyFAT-0.0.2/pyfat/tests/test_fatigue.py:68: DeprecationWarning: support for supplying keyword arguments to pathlib.PurePath is deprecated and scheduled for removal in Python 3.14
+    HL_file = Path(cwd,"inputs","HL_Data_ex.csv",header=1)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 1 warning in 3.74s
+===RUNNER===pytest
+===DONE===

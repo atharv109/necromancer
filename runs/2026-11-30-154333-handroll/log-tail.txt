@@ -1,0 +1,60 @@
+handroll/tests/testcase.py:5: in <module>
+    from handroll.tests.factory import Factory
+handroll/tests/factory.py:9: in <module>
+    from handroll.extensions.blog import BlogPost
+handroll/extensions/blog.py:11: in <module>
+    from werkzeug.contrib.atom import AtomFeed, FeedEntry
+E   ModuleNotFoundError: No module named 'werkzeug.contrib'
+__________ ERROR collecting handroll/tests/test_sitemap_extension.py ___________
+ImportError while importing test module '/work/src/handroll-3.1/handroll/tests/test_sitemap_extension.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+handroll/tests/__init__.py:5: in <module>
+    from handroll.tests.testcase import TestCase  # NOQA
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+handroll/tests/testcase.py:5: in <module>
+    from handroll.tests.factory import Factory
+handroll/tests/factory.py:9: in <module>
+    from handroll.extensions.blog import BlogPost
+handroll/extensions/blog.py:11: in <module>
+    from werkzeug.contrib.atom import AtomFeed, FeedEntry
+E   ModuleNotFoundError: No module named 'werkzeug.contrib'
+_______________ ERROR collecting handroll/tests/test_template.py _______________
+ImportError while importing test module '/work/src/handroll-3.1/handroll/tests/test_template.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+handroll/tests/__init__.py:5: in <module>
+    from handroll.tests.testcase import TestCase  # NOQA
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+handroll/tests/testcase.py:5: in <module>
+    from handroll.tests.factory import Factory
+handroll/tests/factory.py:9: in <module>
+    from handroll.extensions.blog import BlogPost
+handroll/extensions/blog.py:11: in <module>
+    from werkzeug.contrib.atom import AtomFeed, FeedEntry
+E   ModuleNotFoundError: No module named 'werkzeug.contrib'
+=========================== short test summary info ============================
+ERROR handroll/tests/test_blog_extension.py
+ERROR handroll/tests/test_commands.py
+ERROR handroll/tests/test_composers.py
+ERROR handroll/tests/test_configuration.py
+ERROR handroll/tests/test_director.py
+ERROR handroll/tests/test_entry.py
+ERROR handroll/tests/test_extensions.py
+ERROR handroll/tests/test_handlers.py
+ERROR handroll/tests/test_resolver.py
+ERROR handroll/tests/test_scaffolder.py
+ERROR handroll/tests/test_server.py
+ERROR handroll/tests/test_site.py
+ERROR handroll/tests/test_sitemap_extension.py
+ERROR handroll/tests/test_template.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 14 errors during collection !!!!!!!!!!!!!!!!!!!
+14 errors in 0.25s
+===RUNNER===pytest
+===DONE===

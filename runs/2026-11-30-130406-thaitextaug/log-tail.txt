@@ -1,0 +1,39 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: thaitextaug.lm (unittest.loader._FailedTest.thaitextaug.lm)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: thaitextaug.lm
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/thaitextaug-0.0.4/thaitextaug/lm/__init__.py", line 12, in <module>
+    from thaitextaug.lm.wangchanberta import Thai2transformersAug
+  File "/work/src/thaitextaug-0.0.4/thaitextaug/lm/wangchanberta.py", line 2, in <module>
+    from datasets import load_dataset
+ModuleNotFoundError: No module named 'datasets'
+======================================================================
+ERROR: thaitextaug.word2vec (unittest.loader._FailedTest.thaitextaug.word2vec)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: thaitextaug.word2vec
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/thaitextaug-0.0.4/thaitextaug/word2vec/__init__.py", line 14, in <module>
+    from thaitextaug.word2vec.thai2fit import Thai2fitAug
+  File "/work/src/thaitextaug-0.0.4/thaitextaug/word2vec/thai2fit.py", line 4, in <module>
+    from pythainlp.tokenize import THAI2FIT_TOKENIZER
+ImportError: cannot import name 'THAI2FIT_TOKENIZER' from 'pythainlp.tokenize' (/tmp/.local/lib/python3.13/site-packages/pythainlp/tokenize/__init__.py)
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

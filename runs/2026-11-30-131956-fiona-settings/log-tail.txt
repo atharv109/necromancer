@@ -1,0 +1,9 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+test/test_settings.py:90
+  /work/src/fiona_settings-0.1.0/test/test_settings.py:90: SyntaxWarning: invalid escape sequence '\('
+    assert exc.match("operand for __iadd__ must be a 2-tuple of \(column_name, column_type\)")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 0.02s
+===RUNNER===pytest
+===DONE===

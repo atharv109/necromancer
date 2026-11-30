@@ -1,0 +1,60 @@
+        formula = 'median'
+        iterations = 50
+        seed = 100
+        model = indices.compute_trustworthiness(matrix, labels, positives, projection_type=projection,
+                                                center_formula=formula, iterations=iterations, seed=seed)
+        # psi-p
+        self.assertEqual(1.2428266254044471e-40, model['psi_p']['value'])
+        self.assertEqual(0.817396238671282, model['psi_p']['max'])
+        self.assertEqual(0.017227740338773223, model['psi_p']['min'])
+        self.assertEqual(0.22880354422930693, model['psi_p']['std'])
+        self.assertEqual(0.0196078431372549, model['psi_p']['p_value'])
+        # psi-roc
+        self.assertEqual(0.8739845884072535, model['psi_roc']['value'])
+        self.assertEqual(0.5754732669816965, model['psi_roc']['max'])
+        self.assertEqual(0.504562187438256, model['psi_roc']['min'])
+        self.assertEqual(0.018282702477521843, model['psi_roc']['std'])
+        self.assertEqual(0.0196078431372549, model['psi_roc']['p_value'])
+        # psi-pr
+>       self.assertEqual(0.7829196344855981, model['psi_pr']['value'])
+E       AssertionError: 0.7829196344855981 != np.float64(0.7829196344855982)
+tests/test_psis.py:37: AssertionError
+________ TestTrustworthinessComputation.test_lda_based_trustworthiness _________
+self = <tests.test_psis.TestTrustworthinessComputation testMethod=test_lda_based_trustworthiness>
+    def test_lda_based_trustworthiness(self):
+        matrix, labels, positives = sample_data._swiss_roll_sample_data()
+        projection = 'lda'
+        iterations = 50
+        seed = 100
+        model = indices.compute_trustworthiness(matrix, labels, positives, projection_type=projection,
+                                                iterations=iterations, seed=seed)
+        # psi-p
+        self.assertEqual(1.009261421351576e-40, model['psi_p']['value'])
+        self.assertEqual(0.6521271550825026, model['psi_p']['max'])
+        self.assertEqual(0.010606992074642272, model['psi_p']['min'])
+        self.assertEqual(0.1627033162824601, model['psi_p']['std'])
+        self.assertEqual(0.0196078431372549, model['psi_p']['p_value'])
+        # psi-roc
+        self.assertEqual(0.9176549415996585, model['psi_roc']['value'])
+        self.assertEqual(0.5816329751950958, model['psi_roc']['max'])
+        self.assertEqual(0.513258579532901, model['psi_roc']['min'])
+        self.assertEqual(0.015973959781501835, model['psi_roc']['std'])
+        self.assertEqual(0.0196078431372549, model['psi_roc']['p_value'])
+        # psi-pr
+>       self.assertEqual(0.818340188219321, model['psi_pr']['value'])
+E       AssertionError: 0.818340188219321 != np.float64(0.8183401882193206)
+tests/test_psis.py:74: AssertionError
+=============================== warnings summary ===============================
+tests/test_psis.py::TestIndicesComputation::test_centroid_based_mixed_separation
+tests/test_psis.py::TestIndicesComputation::test_multiclass_mean_centered_separation
+tests/test_psis.py::TestIndicesComputation::test_multiclass_mode_centered_separation
+tests/test_psis.py::TestIndicesComputation::test_no_separation
+  /work/src/psis-0.3.0/psis/indices.py:358: SyntaxWarning: invalid projection type: centroid will be used by default
+    warnings.warn('invalid projection type: centroid will be used by default', SyntaxWarning)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_psis.py::TestTrustworthinessComputation::test_centroid_based_trustworthiness
+FAILED tests/test_psis.py::TestTrustworthinessComputation::test_lda_based_trustworthiness
+2 failed, 15 passed, 4 warnings in 3.74s
+===RUNNER===pytest
+===DONE===

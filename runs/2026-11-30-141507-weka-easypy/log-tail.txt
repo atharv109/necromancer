@@ -1,0 +1,20 @@
+ImportError while loading conftest '/work/src/weka-easypy-0.4.0/tests/conftest.py'.
+tests/conftest.py:9: in <module>
+    from easypy import logging as easypy_logging
+easypy/logging.py:130: in <module>
+    class ThreadControl(logging.Filter):
+easypy/logging.py:149: in ThreadControl
+    CONTEXT = ThreadContexts(counters='silenced')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+easypy/threadtree.py:387: in __init__
+    self._counters = set(ilistify(counters or []))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+easypy/collections.py:846: in ilistify
+    if not iterable(obj):
+           ^^^^^^^^^^^^^
+easypy/collections.py:834: in iterable
+    return isinstance(obj, collections.Iterable) and not isinstance(obj, (str, bytes, dict))
+                           ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'collections' has no attribute 'Iterable'
+===RUNNER===pytest
+===DONE===

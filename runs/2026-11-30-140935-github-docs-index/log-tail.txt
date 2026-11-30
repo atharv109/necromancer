@@ -1,0 +1,35 @@
+==================================== ERRORS ====================================
+___________ ERROR collecting github_docs_index/tests/test_runner.py ____________
+ImportError while importing test module '/work/src/github-docs-index-0.1.2/github_docs_index/tests/test_runner.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+github_docs_index/tests/test_runner.py:45: in <module>
+    from github_docs_index.runner import (
+github_docs_index/runner.py:43: in <module>
+    from github_docs_index.config import Config
+github_docs_index/config.py:43: in <module>
+    from github_docs_index.github_instance import GithubInstance
+github_docs_index/github_instance.py:40: in <module>
+    from github3 import login, enterprise_login
+/tmp/.local/lib/python3.13/site-packages/github3/__init__.py:24: in <module>
+    from .api import (
+/tmp/.local/lib/python3.13/site-packages/github3/api.py:13: in <module>
+    from .github import GitHub, GitHubEnterprise
+/tmp/.local/lib/python3.13/site-packages/github3/github.py:10: in <module>
+    from . import apps
+/tmp/.local/lib/python3.13/site-packages/github3/apps.py:10: in <module>
+    from . import models
+/tmp/.local/lib/python3.13/site-packages/github3/models.py:13: in <module>
+    from . import session
+/tmp/.local/lib/python3.13/site-packages/github3/session.py:3: in <module>
+    from collections import Callable
+E   ImportError: cannot import name 'Callable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR github_docs_index/tests/test_runner.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.32s
+===RUNNER===pytest
+===DONE===

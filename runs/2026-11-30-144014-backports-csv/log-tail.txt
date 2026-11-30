@@ -1,0 +1,10 @@
+........................................................................ [ 72%]
+...........................                                              [100%]
+=============================== warnings summary ===============================
+tests.py::TestArrayWrites::test_char_write
+  /work/src/backports.csv-1.0.7/tests.py:790: DeprecationWarning: The 'u' type code is deprecated and will be removed in Python 3.16
+    a = array.array(str('u'), text_type(string.ascii_letters))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+99 passed, 1 warning in 0.31s
+===RUNNER===pytest
+===DONE===

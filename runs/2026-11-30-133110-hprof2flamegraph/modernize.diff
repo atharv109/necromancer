@@ -1,0 +1,140 @@
+--- a/tests/test_hpl.py
++++ b/tests/test_hpl.py
+@@ -126,7 +126,7 @@
+ 
+     def test_should_fail_on_missing_method(self):
+         if "assertRaisesRegexp" in dir(self):
+-            self.assertRaisesRegexp(
++            self.assertRaisesRegex(
+                 KeyError, "1671214212",
+                 self.run_example_with, hpl_file="example-first-method-removed.hpl"
+             )
+--- a/tests/test_hprof.py
++++ b/tests/test_hprof.py
+@@ -85,13 +85,13 @@
+         for ref in refs:
+             content = get_file_content(ref)
+             stacks = get_stacks(content)
+-            self.assertEquals(refs[ref]['traceCount'], len(stacks))
++            self.assertEqual(refs[ref]['traceCount'], len(stacks))
+ 
+     def test_get_counts(self):
+         for ref in refs:
+             content = get_file_content(ref)
+             counts = get_counts(content)
+-            self.assertEquals(refs[ref]['traceCount'], len(counts))
++            self.assertEqual(refs[ref]['traceCount'], len(counts))
+ 
+     def test_same_key(self):
+         for ref in refs:
+@@ -105,7 +105,7 @@
+             for id in counts:
+                 ids.add(id)
+ 
+-            self.assertEquals(len(stacks), len(ids))
++            self.assertEqual(len(stacks), len(ids))
+ 
+     def test_is_tracing(self):
+         filename = os.path.join(REF_DIR, 'cpu=times,depth=100,lineno=n,thread=n.hprof.txt')
+@@ -121,7 +121,7 @@
+         filename = os.path.join(REF_DIR, 'cpu=times,depth=100,lineno=n,thread=n.hprof.txt')
+         content = get_file_content(filename)
+         counts = get_counts(content)
+-        self.assertEquals(0, len(counts))
++        self.assertEqual(0, len(counts))
+ 
+     def test_can_read_utf8(self):
+         filename = os.path.join(REF_DIR, 'with_non_ascii_identifier.hprof.txt')
+@@ -133,19 +133,19 @@
+ 
+     def test_remove_unknown_lineno(self):
+         line = 'java.lang.reflect.Constructor.newInstance(Constructor.java:Unknown line)'
+-        self.assertEquals(
++        self.assertEqual(
+             'java.lang.reflect.Constructor.newInstance',
+             remove_unknown_lineno(line))
+ 
+     def test_keep_lineno(self):
+         line = 'java.net.URLClassLoader$1.run(URLClassLoader.java:355)'
+-        self.assertEquals(
++        self.assertEqual(
+             'java.net.URLClassLoader$1.run:355',
+             remove_unknown_lineno(line, discard_lineno=False))
+ 
+     def test_discard_lineno(self):
+         line = 'java.net.URLClassLoader$1.run(URLClassLoader.java:355)'
+-        self.assertEquals(
++        self.assertEqual(
+             'java.net.URLClassLoader$1.run',
+             remove_unknown_lineno(line, discard_lineno=True))
+ 
+@@ -157,9 +157,9 @@
+             ''
+         ])
+         stacks = get_stacks(stack, discard_thread=False)
+-        self.assertEquals(1, len(stacks))
+-        self.assertEquals(3, len(stacks['301000']))
+-        self.assertEquals("Thread 200001", stacks['301000'][2])
++        self.assertEqual(1, len(stacks))
++        self.assertEqual(3, len(stacks['301000']))
++        self.assertEqual("Thread 200001", stacks['301000'][2])
+ 
+     def test_keep_thread_without_thread_info(self):
+         stack = "\n".join([
+@@ -169,8 +169,8 @@
+             ''
+         ])
+         stacks = get_stacks(stack, discard_thread=False)
+-        self.assertEquals(1, len(stacks))
+-        self.assertEquals(2, len(stacks['301000']))
++        self.assertEqual(1, len(stacks))
++        self.assertEqual(2, len(stacks['301000']))
+ 
+     def test_discard_thread(self):
+         stack = '\n'.join([
+@@ -180,8 +180,8 @@
+             ''
+         ])
+         stacks = get_stacks(stack, discard_thread=True)
+-        self.assertEquals(1, len(stacks))
+-        self.assertEquals(2, len(stacks['301000']))
++        self.assertEqual(1, len(stacks))
++        self.assertEqual(2, len(stacks['301000']))
+ 
+     def test_abbreviate_package(self):
+         self.assertEqual('f.b.Class.method', abbreviate_package("foo.bar.Class.method"))
+@@ -194,9 +194,9 @@
+             ''
+         ])
+         stacks = get_stacks(stack, discard_thread=False, shorten_pkgs=True)
+-        self.assertEquals("j.l.ClassLoader.defineClass1", stacks['301000'][0])
+-        self.assertEquals("j.l.ClassLoader.defineClass:791", stacks['301000'][1])
+-        self.assertEquals("Thread 200001", stacks['301000'][2])
++        self.assertEqual("j.l.ClassLoader.defineClass1", stacks['301000'][0])
++        self.assertEqual("j.l.ClassLoader.defineClass:791", stacks['301000'][1])
++        self.assertEqual("Thread 200001", stacks['301000'][2])
+ 
+ 
+ class TestCount(unittest.TestCase):
+@@ -210,9 +210,9 @@
+             'CPU SAMPLES END',
+         ])
+         counts = get_counts(count)
+-        self.assertEquals(2, len(counts))
+-        self.assertEquals('17', counts['300993'])
+-        self.assertEquals('11', counts['301004'])
++        self.assertEqual(2, len(counts))
++        self.assertEqual('17', counts['300993'])
++        self.assertEqual('11', counts['301004'])
+ 
+ 
+ class TestEndToEnd(unittest.TestCase):
+@@ -223,7 +223,7 @@
+         content = capturer.getvalue()
+ 
+         lines = [line for line in content.split('\n') if line]
+-        self.assertEquals(890, len(lines))
++        self.assertEqual(890, len(lines))
+         ref = ';'.join([
+             'java.security.SecureClassLoader.defineClass:142',
+             'java.lang.ClassLoader.defineClass:791',

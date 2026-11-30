@@ -1,0 +1,27 @@
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+topas2numpy/binned.py:107
+  /work/src/topas2numpy-0.2.0/topas2numpy/binned.py:107: SyntaxWarning: invalid escape sequence '\d'
+    re_float = '[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?'
+topas2numpy/binned.py:108
+  /work/src/topas2numpy-0.2.0/topas2numpy/binned.py:108: SyntaxWarning: invalid escape sequence '\d'
+    re_uint = '\d+'
+topas2numpy/binned.py:138
+  /work/src/topas2numpy-0.2.0/topas2numpy/binned.py:138: SyntaxWarning: invalid escape sequence '\('
+    re_score_unit = '# (?P<quant>.+) \( (?P<unit>.+) \) : (?P<stats>.+)'
+topas2numpy/ntuple.py:10
+  /work/src/topas2numpy-0.2.0/topas2numpy/ntuple.py:10: SyntaxWarning: invalid escape sequence '\d'
+    re_uint = '\d+'
+topas2numpy/ntuple.py:11
+  /work/src/topas2numpy-0.2.0/topas2numpy/ntuple.py:11: SyntaxWarning: invalid escape sequence '\S'
+    re_str = '[\S+ \t]+'
+topas2numpy/ntuple.py:65
+  /work/src/topas2numpy-0.2.0/topas2numpy/ntuple.py:65: SyntaxWarning: invalid escape sequence '\s'
+    re_ascii = '^\s?{u}\s?: (?P<name>{s})'
+topas2numpy/ntuple.py:69
+  /work/src/topas2numpy-0.2.0/topas2numpy/ntuple.py:69: SyntaxWarning: invalid escape sequence '\s'
+    re_binary_old = '^\s?(?P<startbyte>{u})\s?-\s?(?P<endbyte>{u})\s?: (?P<name>{s})'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+21 passed, 7 warnings in 0.29s
+===RUNNER===pytest
+===DONE===

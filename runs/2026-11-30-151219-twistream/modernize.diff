@@ -1,0 +1,11 @@
+--- a/tests/cli/test_cli.py
++++ b/tests/cli/test_cli.py
+@@ -48,7 +48,7 @@
+ 
+     # Check all the sections have been created
+     assert [
+-        s in config.keys() for s in ["twitter", "backend", "backend_params"]
++        s in list(config.keys()) for s in ["twitter", "backend", "backend_params"]
+     ], "Sections in the configuration file are not correct"
+ 
+     # Check that the contents of the sections correspond to the user input

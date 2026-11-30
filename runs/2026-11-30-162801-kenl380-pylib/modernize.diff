@@ -1,0 +1,71 @@
+--- a/tests/context.py
++++ b/tests/context.py
+@@ -4,9 +4,9 @@
+ import os
+ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../kenl380')))
+ 
+-print("PyLib Package {} unittest".format(__file__))
++print(("PyLib Package {} unittest".format(__file__)))
+ print("PYTHONPATH=")
+ for item in sys.path:
+-    print('  {}'.format(item))
++    print(('  {}'.format(item)))
+ 
+ import pylib
+--- a/tests/test_advanced.py
++++ b/tests/test_advanced.py
+@@ -70,9 +70,9 @@
+ 
+         cwd = os.getcwd()
+         pylib.pushd()
+-        self.assertEquals(cwd,os.getcwd())
++        self.assertEqual(cwd,os.getcwd())
+         pylib.popd()
+-        self.assertEquals(cwd,os.getcwd())
++        self.assertEqual(cwd,os.getcwd())
+ 
+         logging.info('Calling pushd() with invalid directory...')
+         with self.assertRaises(OSError):
+@@ -99,7 +99,7 @@
+ 
+             logging.info('Okay, now, popping the stack: cwd is {}'.format(os.getcwd()))
+             while dirs:
+-                self.assertEquals(os.getcwd(), dirs.pop())
++                self.assertEqual(os.getcwd(), dirs.pop())
+                 self.assertTrue(pylib.popd())
+                 logging.info('Popped to: {}'.format(os.getcwd()))
+ 
+@@ -107,11 +107,11 @@
+         logging.info('Pushing back to root again: cwd is {}'.format(os.getcwd()))
+         cwd0 = os.getcwd()
+         stack_it_up(True)
+-        self.assertNotEquals(cwd0,os.getcwd())
++        self.assertNotEqual(cwd0,os.getcwd())
+         logging.info('Popping all at once: cwd is {}'.format(os.getcwd()))
+         pylib.popd(True)
+         logging.info('Now back to start: cwd is {}'.format(os.getcwd()))
+-        self.assertEquals(cwd0,os.getcwd())        
++        self.assertEqual(cwd0,os.getcwd())        
+         logging.info('Pop on empty stack: cwd is {}'.format(os.getcwd()))
+         with self.assertRaises(ValueError):
+             pylib.popd()
+--- a/tests/test_basic.py
++++ b/tests/test_basic.py
+@@ -65,12 +65,12 @@
+ 
+         for me in [me0, me1]:
+             logging.info("me?: [{}][{}][{}]".format(me.whoami(), me.whereami(), me.alias()))
+-            self.assertEquals(me.whoami(), who)
+-            self.assertEquals(me.whereami(), where)
+-            self.assertEquals(me.pyVersionStr(), pvs)
++            self.assertEqual(me.whoami(), who)
++            self.assertEqual(me.whereami(), where)
++            self.assertEqual(me.pyVersionStr(), pvs)
+ 
+-        self.assertEquals(me0.alias(), def_alias)
+-        self.assertEquals(me1.alias(), ALIAS)
++        self.assertEqual(me0.alias(), def_alias)
++        self.assertEqual(me1.alias(), ALIAS)
+ 
+         logging.info("pyVersionStr0: [{}]".format(me0.pyVersionStr()))
+         logging.info("pyVersionStr1: [{}]".format(me1.pyVersionStr()))

@@ -1,0 +1,9 @@
+===INSTALLFAIL===
+Processing ./src/awscli_mfa_token_manager-1.0.1
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Some build dependencies for file:///work/src/awscli_mfa_token_manager-1.0.1 conflict with the backend dependencies: setuptools==84.2.1 is incompatible with setuptools==50.3.0.

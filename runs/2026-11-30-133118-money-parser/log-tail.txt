@@ -1,0 +1,19 @@
+........................................................................ [ 58%]
+...................................................                      [100%]
+=============================== warnings summary ===============================
+money_parser/__init__.py:9
+  /work/src/money-parser-0.0.1/money_parser/__init__.py:9: SyntaxWarning: invalid escape sequence '\d'
+    _CLEANED_PRICE_RE = re.compile('[+-]?(?:\d{1,3}[.,]?)+')
+money_parser/__init__.py:10
+  /work/src/money-parser-0.0.1/money_parser/__init__.py:10: SyntaxWarning: invalid escape sequence '\d'
+    _FRACTIONAL_PRICE_RE = re.compile('^([\d.,]+)[.,](\d{1,2})$')
+money_parser/__init__.py:57
+  /work/src/money-parser-0.0.1/money_parser/__init__.py:57: SyntaxWarning: invalid escape sequence '\s'
+    price = re.sub('\s', '', raw_price)
+money_parser/__init__.py:89
+  /work/src/money-parser-0.0.1/money_parser/__init__.py:89: SyntaxWarning: invalid escape sequence '\D'
+    integer = re.sub('\D', '', integer)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+123 passed, 4 warnings in 0.06s
+===RUNNER===pytest
+===DONE===

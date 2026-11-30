@@ -1,0 +1,23 @@
+==================================== ERRORS ====================================
+_______ ERROR collecting tests/unit_tests/api/test_prepared_endpoints.py _______
+ImportError while importing test module '/work/src/slackly-1.0.7/tests/unit_tests/api/test_prepared_endpoints.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit_tests/api/test_prepared_endpoints.py:2: in <module>
+    from slackly.api.endpoints._base import BaseAPIEndpoint, BaseAPIDispatch, SlackAPICall
+/tmp/.local/lib/python3.13/site-packages/slackly/__init__.py:4: in <module>
+    from .client import (
+/tmp/.local/lib/python3.13/site-packages/slackly/client/__init__.py:2: in <module>
+    from .api_client import SlackClient
+/tmp/.local/lib/python3.13/site-packages/slackly/client/api_client.py:2: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/unit_tests/api/test_prepared_endpoints.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.11s
+===RUNNER===pytest
+===DONE===

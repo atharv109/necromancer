@@ -1,0 +1,31 @@
+F.........F.....                                                         [100%]
+=================================== FAILURES ===================================
+______________ TestAnalyzerIsFunctions.test_extract_function_name ______________
+self = <test_syntax.TestAnalyzerIsFunctions testMethod=test_extract_function_name>
+    def test_extract_function_name(self):
+        results = syntax_analyzer.find_exceptions_recursively(self.ast)
+        results = syntax_analyzer.retrieve_code(results, self.content)
+        tokens = syntax_analyzer.tokenizer(results[0]["def"])
+        name = syntax_analyzer.extract_function_name(tokens)
+>       self.assertEqual(name, "fiz")
+E       AssertionError: '' != 'fiz'
+E       + fiz
+wardoff/tests/analyzers/test_syntax.py:45: AssertionError
+_____________ TestWardoffTokenizer.test_tokenizer_against_raw_code _____________
+self = <test_tokenizer.TestWardoffTokenizer testMethod=test_tokenizer_against_raw_code>
+    def test_tokenizer_against_raw_code(self):
+        # using in the given code help us to use common expected code between
+        # the raw test and the tests against file
+        results = "\n".join(
+            map(repr, tokenizer.tokenizer("def boom(name='yo', age=1):"))
+        )
+>       self.assertEqual(self.expected, results)
+E       AssertionError: 'TokenInfo(type=62 (ENCODING), string=\'utf-8\', start=(0,[1461 chars]'\')' != 'TokenInfo(type=65 (ENCODING), string=\'utf-8\', start=(0,[1488 chars]'\')'
+E       Diff is 2662 characters long. Set self.maxDiff to None to see it.
+wardoff/tests/test_tokenizer.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED wardoff/tests/analyzers/test_syntax.py::TestAnalyzerIsFunctions::test_extract_function_name
+FAILED wardoff/tests/test_tokenizer.py::TestWardoffTokenizer::test_tokenizer_against_raw_code
+2 failed, 14 passed in 16.56s
+===RUNNER===pytest
+===DONE===

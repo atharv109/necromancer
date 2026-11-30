@@ -1,0 +1,42 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting thunderpush/tests/test_cli.py ________________
+ImportError while importing test module '/work/src/thunderpush-1.0.1/thunderpush/tests/test_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+thunderpush/tests/test_cli.py:2: in <module>
+    from thunderpush.runner import parse_args
+thunderpush/runner.py:2: in <module>
+    from thunderpush.handler import ThunderSocketHandler
+thunderpush/handler.py:2: in <module>
+    from sockjs.tornado import SockJSConnection
+/tmp/.local/lib/python3.13/site-packages/sockjs/tornado/__init__.py:3: in <module>
+    from .router import SockJSRouter
+/tmp/.local/lib/python3.13/site-packages/sockjs/tornado/router.py:11: in <module>
+    from sockjs.tornado import transports, session, sessioncontainer, static, stats, proto
+/tmp/.local/lib/python3.13/site-packages/sockjs/tornado/transports/__init__.py:7: in <module>
+    from .websocket import WebSocketTransport
+/tmp/.local/lib/python3.13/site-packages/sockjs/tornado/transports/websocket.py:11: in <module>
+    from sockjs.tornado import proto, websocket
+/tmp/.local/lib/python3.13/site-packages/sockjs/tornado/websocket.py:1: in <module>
+    from tornado import websocket, escape
+/tmp/.local/lib/python3.13/site-packages/tornado/websocket.py:37: in <module>
+    from tornado.iostream import StreamClosedError
+/tmp/.local/lib/python3.13/site-packages/tornado/iostream.py:40: in <module>
+    from tornado.netutil import ssl_wrap_socket, ssl_match_hostname, SSLCertificateError
+/tmp/.local/lib/python3.13/site-packages/tornado/netutil.py:36: in <module>
+    import backports.ssl_match_hostname
+E   ModuleNotFoundError: No module named 'backports'
+=============================== warnings summary ===============================
+thunderpush/messenger.py:23
+  /work/src/thunderpush-1.0.1/thunderpush/messenger.py:23: SyntaxWarning: invalid escape sequence '\-'
+    return not re.match("^[a-zA-Z0-9_\-\=\@\,\.\;]{1,64}$", name) is None
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR thunderpush/tests/test_cli.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.16s
+===RUNNER===pytest
+===DONE===

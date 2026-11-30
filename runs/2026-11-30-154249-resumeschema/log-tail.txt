@@ -1,0 +1,26 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+..F...
+======================================================================
+FAIL: test_iter_errors_invalid_resume (resumeschema.test.TestResumeSchema.test_iter_errors_invalid_resume)
+When checking an invalid resume for errors
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/resumeschema-1.0.0/resumeschema/test/__init__.py", line 67, in test_iter_errors_invalid_resume
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        errors[0].message, 'Additional properties are not allowed (u\'first_name\', u\'last_name\' were unexpected)'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: "Addi[17 chars] are not allowed ('last_name', 'first_name' were unexpected)" != "Addi[17 chars] are not allowed (u'first_name', u'last_name' were unexpected)"
+- Additional properties are not allowed ('last_name', 'first_name' were unexpected)
+?                                        ^^^^^^^^^^^^^
++ Additional properties are not allowed (u'first_name', u'last_name' were unexpected)
+?                                        ^            ++++++++++++++
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+FAILED (failures=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

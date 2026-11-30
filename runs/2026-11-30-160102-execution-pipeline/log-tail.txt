@@ -1,0 +1,53 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting pipeline/tests/test_helpers.py ________________
+pipeline/tests/test_helpers.py:6: in <module>
+    @execution_pipeline()
+     ^^^^^^^^^^^^^^^^^^^^
+pipeline/pipeline.py:33: in __init__
+    super(ExecutionPipeLine, self).__init__(
+E   TypeError: ErrorHandler.validate() takes 2 positional arguments but 3 were given
+___________ ERROR collecting pipeline/tests/test_pipeline_basics.py ____________
+pipeline/tests/test_pipeline_basics.py:4: in <module>
+    from pipeline.tests.helpers import base_helpers as helpers
+pipeline/tests/helpers/base_helpers.py:57: in <module>
+    class A:
+pipeline/tests/helpers/base_helpers.py:59: in A
+    @execution_pipeline(pre=[do_thing_before])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pipeline/pipeline.py:33: in __init__
+    super(ExecutionPipeLine, self).__init__(
+E   TypeError: CallableOrListOfCallables.validate() takes 2 positional arguments but 3 were given
+____________ ERROR collecting pipeline/tests/test_special_cases.py _____________
+pipeline/tests/test_special_cases.py:4: in <module>
+    from pipeline.tests.helpers import base_helpers as helpers
+pipeline/tests/helpers/base_helpers.py:57: in <module>
+    class A:
+pipeline/tests/helpers/base_helpers.py:59: in A
+    @execution_pipeline(pre=[do_thing_before])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pipeline/pipeline.py:33: in __init__
+    super(ExecutionPipeLine, self).__init__(
+E   TypeError: CallableOrListOfCallables.validate() takes 2 positional arguments but 3 were given
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1081
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1081
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1081
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1081
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1081
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1081
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1081
+../../../tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1081
+  /tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1081: PydanticDeprecatedSince20: `__get_validators__` is deprecated and will be removed, use `__get_pydantic_core_schema__` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    warnings.warn(
+pipeline/tests/test_pipeline_validation.py:3
+  /work/src/execution-pipeline-0.5.0/pipeline/tests/test_pipeline_validation.py:3: PydanticDeprecatedSince20: `pydantic.error_wrappers:ValidationError` has been moved to `pydantic:ValidationError`. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    from pydantic.error_wrappers import ValidationError
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR pipeline/tests/test_helpers.py - TypeError: ErrorHandler.validate() tak...
+ERROR pipeline/tests/test_pipeline_basics.py - TypeError: CallableOrListOfCal...
+ERROR pipeline/tests/test_special_cases.py - TypeError: CallableOrListOfCalla...
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+9 warnings, 3 errors in 0.18s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/pymip-0.2.0/tests/conftest.py'.
+tests/conftest.py:7: in <module>
+    from pymip.api import (ConfigMixin, OldConfigMixin, OldSampleInfoMixin,
+pymip/__init__.py:12: in <module>
+    from pkg_resources import get_distribution
+E   ModuleNotFoundError: No module named 'pkg_resources'
+===RUNNER===pytest
+===DONE===

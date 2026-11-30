@@ -1,0 +1,12 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_asyncCaller.py::TestSyncCaller::test_send_3
+  /work/src/API_callers-0.2.1/API_callers/callers.py:56: DeprecationWarning: There is no current event loop
+    coros = asyncio.gather(self._get_coros())
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 2 warnings in 1.37s
+===RUNNER===pytest
+===DONE===

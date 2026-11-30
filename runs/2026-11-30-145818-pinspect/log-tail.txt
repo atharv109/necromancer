@@ -1,0 +1,35 @@
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________ TestTraverse.test_to_string __________________________
+self = <test_traverse.TestTraverse testMethod=test_to_string>
+    def test_to_string(self):
+        graph = pinspect.find(self.world, key='spell', verbose=False, visualize=False)
+        matches = list(to_string(graph, source=id(self.world), prefix=self.world.__class__.__name__))
+        expected_matches = [
+            "MagicWorld.wizards[0].hidden_spells[0] -> 'Spell'",
+            "MagicWorld.wizards[0].cast_spell() -> 'Spell'",
+        ]
+>       self.assertEqual(matches, expected_matches)
+E       AssertionError: Lists differ: ["Mag[14 chars]s[0].cast_spell() -> 'Spell'", "MagicWorld.wiz[32 chars]ll'"] != ["Mag[14 chars]s[0].hidden_spells[0] -> 'Spell'", "MagicWorld[32 chars]ll'"]
+E       
+E       First differing element 0:
+E       "MagicWorld.wizards[0].cast_spell() -> 'Spell'"
+E       "MagicWorld.wizards[0].hidden_spells[0] -> 'Spell'"
+E       
+E       - ["MagicWorld.wizards[0].cast_spell() -> 'Spell'",
+E       -  "MagicWorld.wizards[0].hidden_spells[0] -> 'Spell'"]
+E       ? ^                                                   ^
+E       
+E       + ["MagicWorld.wizards[0].hidden_spells[0] -> 'Spell'",
+E       ? ^                                                   ^
+E       
+E       +  "MagicWorld.wizards[0].cast_spell() -> 'Spell'"]
+pinspect/tests/test_traverse.py:49: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Inspecting 'MagicWorld':   0%|          | 0/31 [00:00<?, ?it/s]
+Inspecting 'MagicWorld': 100%|██████████| 31/31 [00:00<00:00, 104688.75it/s]
+=========================== short test summary info ============================
+FAILED pinspect/tests/test_traverse.py::TestTraverse::test_to_string - Assert...
+1 failed, 3 passed in 0.22s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+yamldir = '/work/src/ilexconf-0.9.6/ilexconf/tests/resources/yaml'
+    def test_read_example(yamldir):
+        from ilexconf.adapters.yaml import from_yaml, to_yaml
+>       config = from_yaml(os.path.join(yamldir, "simple.yaml"))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ilexconf/tests/adapters/test_yaml.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+args = ('/work/src/ilexconf-0.9.6/ilexconf/tests/resources/yaml/simple.yaml',)
+kwargs = {}
+    def from_yaml(*args, **kwargs):
+>       raise NotImplementedError(
+            "ruamel.yaml or PyYaml must be installed in order to use YAML adapter"
+        )
+E       NotImplementedError: ruamel.yaml or PyYaml must be installed in order to use YAML adapter
+ilexconf/adapters/yaml.py:34: NotImplementedError
+______________________________ test_write_example ______________________________
+yamldir = '/work/src/ilexconf-0.9.6/ilexconf/tests/resources/yaml'
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_write_example1')
+    def test_write_example(yamldir, tmp_path):
+        from ilexconf.adapters.yaml import from_yaml, to_yaml
+>       config = from_yaml(os.path.join(yamldir, "simple.yaml"))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ilexconf/tests/adapters/test_yaml.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+args = ('/work/src/ilexconf-0.9.6/ilexconf/tests/resources/yaml/simple.yaml',)
+kwargs = {}
+    def from_yaml(*args, **kwargs):
+>       raise NotImplementedError(
+            "ruamel.yaml or PyYaml must be installed in order to use YAML adapter"
+        )
+E       NotImplementedError: ruamel.yaml or PyYaml must be installed in order to use YAML adapter
+ilexconf/adapters/yaml.py:34: NotImplementedError
+_________________________________ test_pyyaml __________________________________
+yamldir = '/work/src/ilexconf-0.9.6/ilexconf/tests/resources/yaml'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79850a0a62c0>
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_pyyaml0')
+    def test_pyyaml(yamldir, monkeypatch, tmp_path):
+        monkeypatch.setenv("_pytest_yaml_test_pyyaml", "true")
+        import importlib
+        importlib.reload(ilexconf.adapters.yaml)
+>       config = ilexconf.adapters.yaml.from_yaml(
+            os.path.join(yamldir, "simple.yaml")
+        )
+ilexconf/tests/adapters/test_yaml.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+args = ('/work/src/ilexconf-0.9.6/ilexconf/tests/resources/yaml/simple.yaml',)
+kwargs = {}
+    def from_yaml(*args, **kwargs):
+>       raise NotImplementedError(
+            "ruamel.yaml or PyYaml must be installed in order to use YAML adapter"
+        )
+E       NotImplementedError: ruamel.yaml or PyYaml must be installed in order to use YAML adapter
+ilexconf/adapters/yaml.py:34: NotImplementedError
+=========================== short test summary info ============================
+FAILED ilexconf/tests/adapters/test_yaml.py::test_read_example - NotImplement...
+FAILED ilexconf/tests/adapters/test_yaml.py::test_write_example - NotImplemen...
+FAILED ilexconf/tests/adapters/test_yaml.py::test_pyyaml - NotImplementedErro...
+3 failed, 42 passed in 0.13s
+===RUNNER===pytest
+===DONE===

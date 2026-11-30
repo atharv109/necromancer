@@ -1,0 +1,9 @@
+......................                                                   [100%]
+=============================== warnings summary ===============================
+sqldiff/comp/syntax_analysis.py:13
+  /work/src/sqldiff-0.0.4/sqldiff/comp/syntax_analysis.py:13: SyntaxWarning: invalid escape sequence '\w'
+    pattern = re.compile('^(\w+\.\w+|\w+)$')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 1 warning in 0.04s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,11 @@
+--- a/tests/test_utils.py
++++ b/tests/test_utils.py
+@@ -45,7 +45,7 @@
+                     "hello": np.array([1.1, 0.2, 3.3], dtype=np.float32),
+                     "<unk>": np.array([-1.1, -0.2, -3.3], dtype=np.float32),
+                 }
+-                self.assertCountEqual(embedding_weights_map.keys(), expected_embedding_weights_map.keys())
++                self.assertCountEqual(list(embedding_weights_map.keys()), list(expected_embedding_weights_map.keys()))
+                 np.testing.assert_array_equal(embedding_weights_map["hello"], expected_embedding_weights_map["hello"])
+                 np.testing.assert_array_equal(embedding_weights_map["<unk>"], expected_embedding_weights_map["<unk>"])
+                 mock_tqdm().__iter__.assert_not_called()

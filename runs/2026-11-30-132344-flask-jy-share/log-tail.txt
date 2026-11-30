@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting test_flask_share.py _____________________
+ImportError while importing test module '/work/src/Flask-Jy-Share-0.1.0/test_flask_share.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_flask_share.py:17: in <module>
+    from flask_share import Share
+flask_share/__init__.py:10: in <module>
+    from flask import (
+E   ImportError: cannot import name 'Markup' from 'flask' (/tmp/.local/lib/python3.13/site-packages/flask/__init__.py)
+=========================== short test summary info ============================
+ERROR test_flask_share.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.15s
+===RUNNER===pytest
+===DONE===

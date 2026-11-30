@@ -1,0 +1,60 @@
+        mock_im_cropped = Mock()
+        mock_im.crop.return_value = mock_im_cropped
+        mock_Image.new.return_value = mock_im
+        txt_filename = '/home/foo/.cache/gif-for-cli/0.0.0/abcdef/nocolor/0001.txt'
+        cell_char = STORED_CELL_CHAR
+        frame = '\n'.join([u'#' * self.cols] * self.actual_rows)
+        mock_open.return_value = io.StringIO(frame)
+>       export_txt_frame(txt_filename, cell_char, self.rows, self.cols)
+tests/test_export.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+txt_filename = '/home/foo/.cache/gif-for-cli/0.0.0/abcdef/nocolor/0001.txt'
+cell_char = '#', rows = 40, cols = 160, options = {}
+    def export_txt_frame(txt_filename, cell_char, rows, cols, **options):
+        # PNG is used because JPG looked a little desaturated.
+        img_filename = '{}.png'.format(txt_filename)
+        font = ImageFont.truetype(
+            os.path.join(third_party.__path__[0], 'Roboto_Mono/RobotoMono-Regular.ttf'),
+            size=24,
+        )
+>       em_size = font.getsize('M')
+                  ^^^^^^^^^^^^
+E       AttributeError: 'FreeTypeFont' object has no attribute 'getsize'
+gif_for_cli/export.py:40: AttributeError
+______________________ TestExportTxtFrame.test_truecolor _______________________
+self = <tests.test_export.TestExportTxtFrame testMethod=test_truecolor>
+mock_open = <MagicMock name='open' id='129404915144352'>
+mock_Image = <MagicMock name='Image' id='129404915144688'>
+    def test_truecolor(self, mock_open, mock_Image):
+        mock_im = Mock()
+        mock_im_cropped = Mock()
+        mock_im.crop.return_value = mock_im_cropped
+        mock_Image.new.return_value = mock_im
+        txt_filename = '/home/foo/.cache/gif-for-cli/0.0.0/abcdef/truecolor/0001.txt'
+        cell_char = '$'
+        frame = '\n'.join([u'\u001b[38;2;255;255;255m#' * self.cols] * self.actual_rows)
+        mock_open.return_value = io.StringIO(frame)
+>       export_txt_frame(txt_filename, cell_char, self.rows, self.cols)
+tests/test_export.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+txt_filename = '/home/foo/.cache/gif-for-cli/0.0.0/abcdef/truecolor/0001.txt'
+cell_char = '$', rows = 40, cols = 160, options = {}
+    def export_txt_frame(txt_filename, cell_char, rows, cols, **options):
+        # PNG is used because JPG looked a little desaturated.
+        img_filename = '{}.png'.format(txt_filename)
+        font = ImageFont.truetype(
+            os.path.join(third_party.__path__[0], 'Roboto_Mono/RobotoMono-Regular.ttf'),
+            size=24,
+        )
+>       em_size = font.getsize('M')
+                  ^^^^^^^^^^^^
+E       AttributeError: 'FreeTypeFont' object has no attribute 'getsize'
+gif_for_cli/export.py:40: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_export.py::TestExportTxtFrame::test_256 - AttributeError: '...
+FAILED tests/test_export.py::TestExportTxtFrame::test_256fgbg - AttributeErro...
+FAILED tests/test_export.py::TestExportTxtFrame::test_nocolor - AttributeErro...
+FAILED tests/test_export.py::TestExportTxtFrame::test_truecolor - AttributeEr...
+4 failed, 44 passed in 0.29s
+===RUNNER===pytest
+===DONE===

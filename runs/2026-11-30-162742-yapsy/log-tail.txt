@@ -1,0 +1,60 @@
+__________________ ERROR collecting test/test_SimplePlugin.py __________________
+ImportError while importing test module '/work/src/Yapsy-1.12.2/test/test_SimplePlugin.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+yapsy/PluginManager.py:132: in <module>
+    import importlib.abc.Loader as imp
+E   ModuleNotFoundError: No module named 'importlib.abc.Loader'; 'importlib.abc' is not a package
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_SimplePlugin.py:7: in <module>
+    from yapsy.PluginManager import PluginManager
+yapsy/PluginManager.py:134: in <module>
+    import imp
+E   ModuleNotFoundError: No module named 'imp'
+___________________ ERROR collecting test/test_Singleton.py ____________________
+ImportError while importing test module '/work/src/Yapsy-1.12.2/test/test_Singleton.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+yapsy/PluginManager.py:132: in <module>
+    import importlib.abc.Loader as imp
+E   ModuleNotFoundError: No module named 'importlib.abc.Loader'; 'importlib.abc' is not a package
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_Singleton.py:8: in <module>
+    from yapsy.ConfigurablePluginManager import ConfigurablePluginManager
+yapsy/ConfigurablePluginManager.py:18: in <module>
+    from yapsy.PluginManager import PLUGIN_NAME_FORBIDEN_STRING
+yapsy/PluginManager.py:134: in <module>
+    import imp
+E   ModuleNotFoundError: No module named 'imp'
+________________ ERROR collecting test/test_VersionedPlugin.py _________________
+ImportError while importing test module '/work/src/Yapsy-1.12.2/test/test_VersionedPlugin.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_VersionedPlugin.py:9: in <module>
+    from yapsy.VersionedPluginManager import VersionedPluginManager
+yapsy/VersionedPluginManager.py:15: in <module>
+    from distutils.version import StrictVersion
+E   ModuleNotFoundError: No module named 'distutils'
+=========================== short test summary info ============================
+ERROR test/test_All.py
+ERROR test/test_ConfigPlugin.py
+ERROR test/test_ErrorInPlugin.py
+ERROR test/test_PluginFileLocator.py
+ERROR test/test_PluginInfo.py
+ERROR test/test_SimpleMultiprocessPlugin.py
+ERROR test/test_SimplePlugin.py
+ERROR test/test_Singleton.py
+ERROR test/test_VersionedPlugin.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 9 errors during collection !!!!!!!!!!!!!!!!!!!!
+9 errors in 0.21s
+===RUNNER===pytest
+===DONE===

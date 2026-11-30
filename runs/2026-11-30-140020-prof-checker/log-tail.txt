@@ -1,0 +1,40 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________________ test_output_predict ______________________________
+    def test_output_predict():
+        test_strings = ["Hello World!", "Fuck U"]
+>       assert(output_results(test_strings, [("test.py", 1), ("test.py", 2)], None) == -1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_prof_checker.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+prof_checker.py:36: in output_results
+    from profanity_check import predict  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/profanity_check/__init__.py:1: in <module>
+    from .profanity_check import predict, predict_prob
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+/tmp/.local/lib/python3.13/site-packages/profanity_check/profanity_check.py:1: ModuleNotFoundError
+___________________________ test_output_probability ____________________________
+    def test_output_probability():
+        test_strings = ["Hello World!", "Fuck U"]
+>       assert(output_results(test_strings, [("test.py", 1), ("test.py", 2)], 0.5) == -1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_prof_checker.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+prof_checker.py:41: in output_results
+    from profanity_check import predict_prob  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/profanity_check/__init__.py:1: in <module>
+    from .profanity_check import predict, predict_prob
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+>   import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+/tmp/.local/lib/python3.13/site-packages/profanity_check/profanity_check.py:1: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_prof_checker.py::test_output_predict - ModuleNotFoundError:...
+FAILED tests/test_prof_checker.py::test_output_probability - ModuleNotFoundEr...
+2 failed in 0.03s
+===RUNNER===pytest
+===DONE===

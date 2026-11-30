@@ -1,0 +1,60 @@
+                rrset = arg
+                name = rrset.name
+                # rrsets are also rdatasets, but they don't print the
+                # same and can't be stored in nodes, so convert.
+                rdataset = rrset.to_rdataset()
+            else:
+                raise TypeError(
+                    f"{method} requires a name or RRset as the first argument"
+                )
+            assert rdataset is not None  # for type checkers
+            if rdataset.rdclass != self.manager.get_class():
+                raise ValueError(f"{method} has objects of wrong RdataClass")
+            if rdataset.rdtype == dns.rdatatype.SOA:
+                _, _, origin = self._origin_information()
+                if name != origin:
+>                   raise ValueError(f"{method} has non-origin SOA")
+E                   ValueError: add() has non-origin SOA
+/tmp/.local/lib/python3.13/site-packages/dns/transaction.py:451: ValueError
+----------------------------- Captured stdout call -----------------------------
+# Checking zone: example.
+# Loader: file from: dns_sprockets_lib/tests/data/rfc4035_example. elapsed=0.007877 secs
+# Zone appears to be DNSSEC type: NSEC
+# Extra defines: []
+# Running tests: ['soa_unique']
+TEST soa_unique(ZONE(example. IN)) => OK
+# END RESULT: 0 ERRORS in 1 tests
+# Checking zone: example.
+# Loader: file from: dns_sprockets_lib/tests/data/rfc5155_example. elapsed=0.007973 secs
+# Zone appears to be DNSSEC type: NSEC3
+# Extra defines: []
+# Running tests: ['soa_unique']
+TEST soa_unique(ZONE(example. IN)) => OK
+# END RESULT: 0 ERRORS in 1 tests
+# Checking zone: 001.cst.net.
+# Loader: file from: dns_sprockets_lib/tests/data/001.cst.net. elapsed=0.003434 secs
+# Zone appears to be DNSSEC type: NSEC3
+# Extra defines: []
+# Running tests: ['soa_unique']
+TEST soa_unique(ZONE(001.cst.net. IN)) => OK
+# END RESULT: 0 ERRORS in 1 tests
+# Checking zone: 001.cst.net.
+# Loader: file from: dns_sprockets_lib/tests/data/001.cst.net._no_soa elapsed=0.003280 secs
+# Zone appears to be DNSSEC type: NSEC3
+# Extra defines: []
+# Running tests: ['soa_unique']
+TEST soa_unique(ZONE(001.cst.net. IN)) => FAIL: No SOA in the zone
+# END RESULT: 1 ERRORS in 1 tests
+=========================== short test summary info ============================
+FAILED dns_sprockets_lib/tests/test_dnssec_nsecx.py::test_hash_nsec3_name - A...
+FAILED dns_sprockets_lib/validators/tests/test_nsec3_chain.py::test_nsec_chain
+FAILED dns_sprockets_lib/validators/tests/test_nsec3_missing.py::test_nsec3_missing
+FAILED dns_sprockets_lib/validators/tests/test_nsec3_orphan.py::test_nsec3_orphan
+FAILED dns_sprockets_lib/validators/tests/test_nsecx_ttls_match.py::test_nsecx_ttls_match
+FAILED dns_sprockets_lib/validators/tests/test_rrsig_missing.py::test_rrsig_missing
+FAILED dns_sprockets_lib/validators/tests/test_rrsig_orphan.py::test_rrsig_orphan
+FAILED dns_sprockets_lib/validators/tests/test_soa_origin.py::test_soa_origin
+FAILED dns_sprockets_lib/validators/tests/test_soa_unique.py::test_soa_unique
+9 failed, 42 passed in 0.79s
+===RUNNER===pytest
+===DONE===

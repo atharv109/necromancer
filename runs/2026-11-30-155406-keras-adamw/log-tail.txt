@@ -1,0 +1,30 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796054076.256386      31 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+I0000 00:00:1796054076.363258      31 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796054077.947581      31 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+E
+======================================================================
+ERROR: keras_adamw (unittest.loader._FailedTest.keras_adamw)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: keras_adamw
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/keras-adamw-1.38/keras_adamw/__init__.py", line 24, in <module>
+    from .optimizers import AdamW, NadamW, SGDW
+  File "/work/src/keras-adamw-1.38/keras_adamw/optimizers.py", line 3, in <module>
+    from keras.legacy import interfaces
+ImportError: cannot import name 'interfaces' from 'keras.legacy' (/tmp/.local/lib/python3.13/site-packages/keras/legacy/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

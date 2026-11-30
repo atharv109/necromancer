@@ -1,0 +1,60 @@
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/ObservableSet/construction_test.py:3: in <module>
+    from reactive.ObservableSet import ObservableSet
+reactive/ObservableSet.py:3: in <module>
+    from reactive.shared.AbstractObservableCollection import AbstractObservableCollection
+reactive/shared/AbstractObservableCollection.py:6: in <module>
+    from rx import Observable, Observer
+E   ImportError: cannot import name 'Observer' from 'rx' (/tmp/.local/lib/python3.13/site-packages/rx/__init__.py)
+_____________ ERROR collecting test/ObservableSet/mutation_test.py _____________
+ImportError while importing test module '/work/src/observable-collections-0.1.2/test/ObservableSet/mutation_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/ObservableSet/mutation_test.py:3: in <module>
+    from reactive.ObservableSet import ObservableSet
+reactive/ObservableSet.py:3: in <module>
+    from reactive.shared.AbstractObservableCollection import AbstractObservableCollection
+reactive/shared/AbstractObservableCollection.py:6: in <module>
+    from rx import Observable, Observer
+E   ImportError: cannot import name 'Observer' from 'rx' (/tmp/.local/lib/python3.13/site-packages/rx/__init__.py)
+_________ ERROR collecting test/ObservableSet/rx_notification_test.py __________
+ImportError while importing test module '/work/src/observable-collections-0.1.2/test/ObservableSet/rx_notification_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/ObservableSet/rx_notification_test.py:7: in <module>
+    from reactive.ObservableSet import ObservableSet
+reactive/ObservableSet.py:3: in <module>
+    from reactive.shared.AbstractObservableCollection import AbstractObservableCollection
+reactive/shared/AbstractObservableCollection.py:6: in <module>
+    from rx import Observable, Observer
+E   ImportError: cannot import name 'Observer' from 'rx' (/tmp/.local/lib/python3.13/site-packages/rx/__init__.py)
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/rx/internal/constants.py:4
+  /tmp/.local/lib/python3.13/site-packages/rx/internal/constants.py:4: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    UTC_ZERO = datetime.utcfromtimestamp(0)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/ObservableDict/construction_test.py
+ERROR test/ObservableDict/mutation_test.py
+ERROR test/ObservableDict/rx_notification_test.py
+ERROR test/ObservableList/concurrent_modification_test.py
+ERROR test/ObservableList/construction_test.py
+ERROR test/ObservableList/mutation_test.py
+ERROR test/ObservableList/rx_notification_test.py
+ERROR test/ObservableSet/construction_test.py
+ERROR test/ObservableSet/mutation_test.py
+ERROR test/ObservableSet/rx_notification_test.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 10 errors during collection !!!!!!!!!!!!!!!!!!!
+1 warning, 10 errors in 0.23s
+===RUNNER===pytest
+===DONE===

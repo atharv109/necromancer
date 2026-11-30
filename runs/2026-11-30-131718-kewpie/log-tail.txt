@@ -1,0 +1,60 @@
+tests/test_core.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'kewpie.core.KwPicker'>, docs = ['I am a cat.', 'I am a dog.']
+savedir = '/tmp/tmp_12869a7', tokenizer = None
+    @classmethod
+    def build(cls, docs: List[str], savedir: str = None, tokenizer: Callable = None):
+>       vectorizer = TfidfVectorizer(
+                docs,
+                tokenizer=tokenizer
+                )
+E       TypeError: TfidfVectorizer.__init__() takes 1 positional argument but 2 positional arguments (and 1 keyword-only argument) were given
+kewpie/core.py:32: TypeError
+__________________________ KwPickerLoadCase.test_load __________________________
+self = <tests.test_core.KwPickerLoadCase testMethod=test_load>
+    def setUp(self):
+        self.tempdir = tempfile.mkdtemp()
+>       KwPicker.build(
+                docs,
+                savedir=self.tempdir,
+                tokenizer=None
+                )
+tests/test_core.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'kewpie.core.KwPicker'>, docs = ['I am a cat.', 'I am a dog.']
+savedir = '/tmp/tmp6vufxt8q', tokenizer = None
+    @classmethod
+    def build(cls, docs: List[str], savedir: str = None, tokenizer: Callable = None):
+>       vectorizer = TfidfVectorizer(
+                docs,
+                tokenizer=tokenizer
+                )
+E       TypeError: TfidfVectorizer.__init__() takes 1 positional argument but 2 positional arguments (and 1 keyword-only argument) were given
+kewpie/core.py:32: TypeError
+________________________ KwPickerCase.test_get_keyword _________________________
+self = <tests.test_core.KwPickerCase testMethod=test_get_keyword>
+    def setUp(self):
+>       self.picker = KwPicker.build(
+                docs,
+                savedir=None,
+                tokenizer=None
+                )
+tests/test_core.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'kewpie.core.KwPicker'>, docs = ['I am a cat.', 'I am a dog.']
+savedir = None, tokenizer = None
+    @classmethod
+    def build(cls, docs: List[str], savedir: str = None, tokenizer: Callable = None):
+>       vectorizer = TfidfVectorizer(
+                docs,
+                tokenizer=tokenizer
+                )
+E       TypeError: TfidfVectorizer.__init__() takes 1 positional argument but 2 positional arguments (and 1 keyword-only argument) were given
+kewpie/core.py:32: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_core.py::KwPickerBuildCase::test_build - TypeError: TfidfVe...
+FAILED tests/test_core.py::KwPickerLoadCase::test_load - TypeError: TfidfVect...
+FAILED tests/test_core.py::KwPickerCase::test_get_keyword - TypeError: TfidfV...
+3 failed in 1.23s
+===RUNNER===pytest
+===DONE===

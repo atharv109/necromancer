@@ -1,0 +1,50 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: setUpClass (tests.tests.TestPeertubeFinder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/.local/lib/python3.13/site-packages/django/utils/connection.py", line 73, in __iter__
+    return iter(self.settings)
+                ^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/django/utils/connection.py", line 45, in settings
+    self._settings = self.configure_settings(self._settings)
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/django/db/utils.py", line 151, in configure_settings
+    databases = super().configure_settings(databases)
+  File "/tmp/.local/lib/python3.13/site-packages/django/utils/connection.py", line 50, in configure_settings
+    settings = getattr(django_settings, self.settings_name)
+  File "/tmp/.local/lib/python3.13/site-packages/django/conf/__init__.py", line 122, in __getattr__
+    self._setup(name)
+    ~~~~~~~~~~~^^^^^^
+  File "/tmp/.local/lib/python3.13/site-packages/django/conf/__init__.py", line 102, in _setup
+    raise ImproperlyConfigured(
+    ...<4 lines>...
+    )
+django.core.exceptions.ImproperlyConfigured: Requested setting DATABASES, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+----------------------------------------------------------------------
+Ran 0 tests in 0.001s
+FAILED (errors=1)
+/tmp/.local/lib/python3.13/site-packages/django/db/backends/utils.py:98: RuntimeWarning: Accessing the database during app initialization is discouraged. To fix this warning, avoid executing queries in AppConfig.ready() or when your app modules are imported.
+  warnings.warn(self.APPS_NOT_READY_WARNING_MSG, category=RuntimeWarning)
+..E
+======================================================================
+ERROR: test_endpoint_return_value (tests.tests.TestPeertubeFinder.test_endpoint_return_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1432, in patched
+    return func(*newargs, **newkeywargs)
+  File "/work/src/wagtailembedpeertube-0.2.0/tests/tests.py", line 46, in test_endpoint_return_value
+    endpoint_url = urlopen.call_args[0][0].full_url
+                   ~~~~~~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable
+----------------------------------------------------------------------
+Ran 3 tests in 0.566s
+FAILED (errors=1)
+===PTN==*test*.py
+===RUNNER===unittest
+===DONE===

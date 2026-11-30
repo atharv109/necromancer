@@ -1,0 +1,60 @@
+    File "/work/src/content-io-1.2.5/cio/api.py", line 32, in get
+      pipeline.send('get', node)
+      ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    File "/work/src/content-io-1.2.5/cio/pipeline/handler.py", line 58, in send
+      pipe_response = request_handler(request)
+    File "/work/src/content-io-1.2.5/cio/pipeline/pipes/storage.py", line 15, in get_request
+      stored_nodes = storage.get_many(request.keys())
+    File "/work/src/content-io-1.2.5/cio/backends/__init__.py", line 186, in get_many
+      return self.backend.get_many(uris)
+             ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+    File "/work/src/content-io-1.2.5/cio/backends/base.py", line 226, in get_many
+      node = self.get(uri)
+    File "/work/src/content-io-1.2.5/cio/backends/base.py", line 214, in get
+      node = self._get(uri)
+    File "/work/src/content-io-1.2.5/cio/backends/sqlite/backend.py", line 137, in _get
+      result = self._call_select(query, **params)
+    File "/work/src/content-io-1.2.5/cio/backends/sqlite/backend.py", line 59, in _call_select
+      return self._call('SELECT', query, **params)
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/content-io-1.2.5/cio/backends/sqlite/backend.py", line 50, in _call
+      with self._connection as con:
+           ^^^^^^^^^^^^^^^^
+  sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 139912792564608 and this is thread id 139912763692736.
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+tests/test_app.py::AppTest::test_settings
+  /work/src/content-io-1.2.5/cio/conf/__init__.py:87: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    logger.warn('Failed to notify callback about new settings; %s', e)
+tests/test_app.py::AppTest::test_settings
+  /usr/local/lib/python3.13/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-3 (assert_local_thread_settings)
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/content-io-1.2.5/tests/test_app.py", line 29, in assert_local_thread_settings
+      settings.configure(local=True, STORAGE={'PIPE': {'HAM': 'spam'}})
+      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/content-io-1.2.5/cio/conf/__init__.py", line 76, in configure
+      self._local.set(**conf or settings)
+      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+    File "/work/src/content-io-1.2.5/cio/conf/__init__.py", line 40, in set
+      deepupdate(base_value, value)
+      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+    File "/work/src/content-io-1.2.5/cio/conf/__init__.py", line 29, in deepupdate
+      for key, value in original.iteritems():
+                        ^^^^^^^^^^^^^^^^^^
+  AttributeError: 'dict' object has no attribute 'iteritems'
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_plugins.py::PluginTest::test_markdown - ModuleNotFoundError...
+1 failed, 43 passed, 52 warnings in 0.15s
+===RUNNER===pytest
+===DONE===

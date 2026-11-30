@@ -1,0 +1,60 @@
+    def test_main(self):
+        p = os.path.join('test', 'derived', 'main.cfg')
+        ip = [os.path.join('test', 'base')]
+        config = self.load(p, include_path=ip)
+        self.assertRaises(ConfigError, config.get, 'nosuch')
+        log_conf = config.get('logging')
+        self.assertEqual(len(log_conf), 6)
+>       d = log_conf.as_dict()
+            ^^^^^^^^^^^^^^^^^^
+test_config.py:1354: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+config/__init__.py:780: in as_dict
+    return self._data.as_dict()
+           ^^^^^^^^^^^^^^^^^^^^
+config/__init__.py:233: in as_dict
+    v = v.as_dict()
+        ^^^^^^^^^^^
+config/__init__.py:233: in as_dict
+    v = v.as_dict()
+        ^^^^^^^^^^^
+config/__init__.py:231: in as_dict
+    v = self[k]
+        ^^^^^^^
+config/__init__.py:198: in __getitem__
+    result = config._evaluated(data[key])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/__init__.py:751: in _evaluated
+    return self._evaluator.evaluate(v)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/__init__.py:342: in evaluate
+    result = self.config.convert_string(node.value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/__init__.py:736: in convert_string
+    result = self._string_converter(s, self)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/__init__.py:660: in _default_convert_string
+    result = _resolve_dotted_object(s)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+config/__init__.py:600: in _resolve_dotted_object
+    result = _walk_dotted_path(result, parts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+result = <module 'pytest.__main__' from '/usr/local/lib/python3.13/site-packages/pytest/__main__.py'>
+dotted_path = ['LOGFILE']
+    def _walk_dotted_path(result, dotted_path):
+        if isinstance(dotted_path, basestring):
+            parts = dotted_path.split('.')
+        else:
+            parts = dotted_path
+        for p in parts:
+>           result = getattr(result, p)
+                     ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module '__main__' has no attribute 'LOGFILE'
+config/__init__.py:583: AttributeError
+=========================== short test summary info ============================
+FAILED test_config.py::ConfigTestCase::test_cache - AttributeError: module '_...
+FAILED test_config.py::ConfigTestCase::test_main - AttributeError: module '__...
+2 failed, 60 passed in 0.31s
+===RUNNER===pytest
+===DONE===

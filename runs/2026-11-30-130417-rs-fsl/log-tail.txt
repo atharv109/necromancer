@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+rs_fsl/rs_fsl.py:7
+  /work/src/repo/rs_fsl/rs_fsl.py:7: DeprecationWarning: rs_fsl is deprecated. Use pymeasure instead.
+    warn("rs_fsl is deprecated. Use pymeasure instead.", DeprecationWarning)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.48s
+===RUNNER===pytest
+===DONE===

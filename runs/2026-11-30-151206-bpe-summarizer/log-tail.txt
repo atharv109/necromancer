@@ -1,0 +1,33 @@
+===INSTALLFAIL===
+      creating build/lib.linux-x86_64-cpython-313/tokenizers/implementations
+      copying tokenizers/implementations/sentencepiece_bpe.py -> build/lib.linux-x86_64-cpython-313/tokenizers/implementations
+      copying tokenizers/implementations/char_level_bpe.py -> build/lib.linux-x86_64-cpython-313/tokenizers/implementations
+      copying tokenizers/implementations/__init__.py -> build/lib.linux-x86_64-cpython-313/tokenizers/implementations
+      copying tokenizers/implementations/byte_level_bpe.py -> build/lib.linux-x86_64-cpython-313/tokenizers/implementations
+      copying tokenizers/implementations/bert_wordpiece.py -> build/lib.linux-x86_64-cpython-313/tokenizers/implementations
+      copying tokenizers/implementations/base_tokenizer.py -> build/lib.linux-x86_64-cpython-313/tokenizers/implementations
+      copying tokenizers/__init__.pyi -> build/lib.linux-x86_64-cpython-313/tokenizers
+      copying tokenizers/models/__init__.pyi -> build/lib.linux-x86_64-cpython-313/tokenizers/models
+      copying tokenizers/decoders/__init__.pyi -> build/lib.linux-x86_64-cpython-313/tokenizers/decoders
+      copying tokenizers/normalizers/__init__.pyi -> build/lib.linux-x86_64-cpython-313/tokenizers/normalizers
+      copying tokenizers/pre_tokenizers/__init__.pyi -> build/lib.linux-x86_64-cpython-313/tokenizers/pre_tokenizers
+      copying tokenizers/processors/__init__.pyi -> build/lib.linux-x86_64-cpython-313/tokenizers/processors
+      copying tokenizers/trainers/__init__.pyi -> build/lib.linux-x86_64-cpython-313/tokenizers/trainers
+      running build_ext
+      running build_rust
+      error: can't find Rust compiler
+      If you are using an outdated pip version, it is possible a prebuilt wheel is available for this package but pip is not able to install from it. Installing from the wheel would avoid the need for a Rust compiler.
+      To update pip, run:
+          pip install --upgrade pip
+      and then retry package installation.
+      If you did intend to build this package from source, try installing a Rust compiler from your system package manager and ensure it is on the PATH during installation. Alternatively, rustup (available at https://rustup.rs) is the recommended way to download and update the Rust compiler toolchain.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for tokenizers
+Successfully built bpe-summarizer
+Failed to build tokenizers
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> tokenizers

@@ -1,0 +1,11 @@
+--- a/filecache/test/test_filecache.py
++++ b/filecache/test/test_filecache.py
+@@ -32,7 +32,7 @@
+         # NOTE: test that path still exists because chained tests sometimes don't
+         #       immediately erase things.
+         if fname.endswith(shelve_suffixes) and os.path.exists(fpath):
+-            print("erasing {}".format(fpath))
++            print(("erasing {}".format(fpath)))
+             os.remove(fpath)
+ 
+ 

@@ -1,0 +1,31 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_async_get_web.py _________________
+ImportError while importing test module '/work/src/async_get_web-0.0.1/tests/test_async_get_web.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_async_get_web.py:8: in <module>
+    from async_get_web import *
+async_get_web/__init__.py:7: in <module>
+    from .async_get_web import *
+async_get_web/async_get_web.py:11: in <module>
+    from requests_html import AsyncHTMLSession as Session
+/tmp/.local/lib/python3.13/site-packages/requests_html.py:14: in <module>
+    from lxml.html.clean import Cleaner
+/tmp/.local/lib/python3.13/site-packages/lxml/html/clean.py:18: in <module>
+    raise ImportError(
+E   ImportError: lxml.html.clean module is now a separate project lxml_html_clean.
+E   Install lxml[html-clean] or lxml_html_clean directly.
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_async_get_web.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.40s
+===RUNNER===pytest
+===DONE===

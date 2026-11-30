@@ -1,0 +1,60 @@
+    @pytest.fixture(scope="session")
+    def pg_bin_dir():
+>       d = find_postgres_bin_dir()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_database.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+version = None
+    def find_postgres_bin_dir(version=None):
+        """
+        Try to locate the postges base directory using some heuristics.
+        :param version: Version string, number or Version object to
+                             prioritize. If that version can't be found
+        :return: Path to bin dir if successful, otherwise None
+        """
+        if isinstance(version, (bstr, ustr)):
+            version = Version.from_str(version)
+        elif isinstance(version, int):
+            version = Version(version)
+        dirs_by_version = defaultdict(list)
+        for d, v in iter_postgres_bin_dirs():
+            dirs_by_version[v].append(d)
+        if not dirs_by_version:
+>           raise RuntimeError("Unable to find any postgres installation")
+E           RuntimeError: Unable to find any postgres installation
+tempdb/discover.py:36: RuntimeError
+=================================== FAILURES ===================================
+________________________ test_find_non_existant_version ________________________
+    def test_find_non_existant_version():
+        # Nobody will have version 1 installed, right?
+>       assert find_postgres_bin_dir("1") is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_discover.py:6: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+version = Version(major=1, minor=None, micro=None)
+    def find_postgres_bin_dir(version=None):
+        """
+        Try to locate the postges base directory using some heuristics.
+        :param version: Version string, number or Version object to
+                             prioritize. If that version can't be found
+        :return: Path to bin dir if successful, otherwise None
+        """
+        if isinstance(version, (bstr, ustr)):
+            version = Version.from_str(version)
+        elif isinstance(version, int):
+            version = Version(version)
+        dirs_by_version = defaultdict(list)
+        for d, v in iter_postgres_bin_dirs():
+            dirs_by_version[v].append(d)
+        if not dirs_by_version:
+>           raise RuntimeError("Unable to find any postgres installation")
+E           RuntimeError: Unable to find any postgres installation
+tempdb/discover.py:36: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/test_discover.py::test_find_non_existant_version - RuntimeError:...
+ERROR tests/test_database.py::test_create_database - RuntimeError: Unable to ...
+ERROR tests/test_database.py::test_get_database - RuntimeError: Unable to fin...
+ERROR tests/test_database.py::test_create_tables - RuntimeError: Unable to fi...
+1 failed, 20 passed, 3 errors in 0.07s
+===RUNNER===pytest
+===DONE===

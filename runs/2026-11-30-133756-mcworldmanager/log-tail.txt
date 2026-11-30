@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+          ~~~~^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File "/tmp/pip-build-env-3rgd1x71/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-3rgd1x71/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-3rgd1x71/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-3rgd1x71/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 12, in <module>
+        File "/tmp/pip-install-6j7isq47/anyconfig_4b4e7c6d09a54d40a006767252ebb8c2/anyconfig/__init__.py", line 20, in <module>
+          from .api import (
+          ...<4 lines>...
+          )
+        File "/tmp/pip-install-6j7isq47/anyconfig_4b4e7c6d09a54d40a006767252ebb8c2/anyconfig/api.py", line 77, in <module>
+          import anyconfig.backends
+        File "/tmp/pip-install-6j7isq47/anyconfig_4b4e7c6d09a54d40a006767252ebb8c2/anyconfig/backends.py", line 16, in <module>
+          import anyconfig.ioinfo
+        File "/tmp/pip-install-6j7isq47/anyconfig_4b4e7c6d09a54d40a006767252ebb8c2/anyconfig/ioinfo.py", line 16, in <module>
+          import anyconfig.utils
+        File "/tmp/pip-install-6j7isq47/anyconfig_4b4e7c6d09a54d40a006767252ebb8c2/anyconfig/utils.py", line 385, in <module>
+          _LIST_LIKE_TYPES = (collections.Iterable, collections.Sequence)
+                              ^^^^^^^^^^^^^^^^^^^^
+      AttributeError: module 'collections' has no attribute 'Iterable'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'anyconfig' when getting requirements to build wheel

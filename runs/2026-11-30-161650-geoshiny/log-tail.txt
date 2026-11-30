@@ -1,0 +1,26 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: geoshiny (unittest.loader._FailedTest.geoshiny)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: geoshiny
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/geoshiny-0.0.3/geoshiny/__init__.py", line 11, in <module>
+    from geoshiny.draw_helpers import (
+    ...<2 lines>...
+    )
+  File "/work/src/geoshiny-0.0.3/geoshiny/draw_helpers.py", line 14, in <module>
+    from shapely.geometry import mapping, asShape
+ImportError: cannot import name 'asShape' from 'shapely.geometry' (/tmp/.local/lib/python3.13/site-packages/shapely/geometry/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

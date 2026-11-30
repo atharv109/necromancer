@@ -1,0 +1,35 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: flask_vises.database (unittest.loader._FailedTest.flask_vises.database)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: flask_vises.database
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/Flask-Vises-2.1.4/flask_vises/database/__init__.py", line 5, in <module>
+    from flask_migrate import Migrate
+ModuleNotFoundError: No module named 'flask_migrate'
+======================================================================
+ERROR: flask_vises.testing (unittest.loader._FailedTest.flask_vises.testing)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: flask_vises.testing
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/Flask-Vises-2.1.4/flask_vises/testing.py", line 5, in <module>
+    import flask_testing
+ModuleNotFoundError: No module named 'flask_testing'
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

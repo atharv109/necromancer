@@ -1,0 +1,37 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: adopy (unittest.loader._FailedTest.adopy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: adopy
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/adopy-0.4.1/adopy/__init__.py", line 12, in <module>
+    from adopy import base, functions, tasks
+  File "/work/src/adopy-0.4.1/adopy/base/__init__.py", line 20, in <module>
+    from ._task import Task
+  File "/work/src/adopy-0.4.1/adopy/base/_task.py", line 5, in <module>
+    from adopy.functions import extract_vars_from_data
+  File "/work/src/adopy-0.4.1/adopy/functions/__init__.py", line 9, in <module>
+    from ._grid import *
+  File "/work/src/adopy-0.4.1/adopy/functions/_grid.py", line 6, in <module>
+    from adopy.types import array_like, vector_like
+  File "/work/src/adopy-0.4.1/adopy/types.py", line 20, in <module>
+    np.int
+  File "/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py", line 760, in __getattr__
+    raise AttributeError(__former_attrs__[attr], name=None)
+AttributeError: module 'numpy' has no attribute 'int'.
+`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+The aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:
+    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

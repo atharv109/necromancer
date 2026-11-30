@@ -1,0 +1,11 @@
+--- a/tests/test_typed_struct.py
++++ b/tests/test_typed_struct.py
+@@ -372,7 +372,7 @@
+ 
+     def format_object(obj):
+         def gen():
+-            for k, v in obj.items():
++            for k, v in list(obj.items()):
+                 field = getattr(type(obj), k)
+                 formatted = field.meta.format % (v,)
+                 yield '%s=%s' % (k, formatted)

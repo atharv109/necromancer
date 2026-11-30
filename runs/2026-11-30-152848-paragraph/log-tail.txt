@@ -1,0 +1,60 @@
+        super().__init__(_ispytest=True)
+        msg = "exceptions must be derived from Warning, not %s"
+        if isinstance(expected_warning, tuple):
+            for exc in expected_warning:
+                if not issubclass(exc, Warning):
+                    raise TypeError(msg % type(exc))
+            expected_warning_tup = expected_warning
+        elif isinstance(expected_warning, type) and issubclass(
+            expected_warning, Warning
+        ):
+            expected_warning_tup = (expected_warning,)
+        else:
+>           raise TypeError(msg % type(expected_warning))
+E           TypeError: exceptions must be derived from Warning, not <class 'NoneType'>
+/usr/local/lib/python3.13/site-packages/_pytest/recwarn.py:287: TypeError
+_________ TestOpClass.test_invocation_warns_not_on_invariable_argument _________
+    @staticmethod
+    def test_invocation_warns_not_on_invariable_argument():
+        operation = mock_op("op")
+>       with pytest.warns(None) as record:
+             ^^^^^^^^^^^^^^^^^^
+paragraph/tests/test_types.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = WarningsChecker(record=True), expected_warning = None, match_expr = None
+_ispytest = True
+    def __init__(
+        self,
+        expected_warning: type[Warning] | tuple[type[Warning], ...] = Warning,
+        match_expr: str | re.Pattern[str] | None = None,
+        *,
+        _ispytest: bool = False,
+    ) -> None:
+        check_ispytest(_ispytest)
+        super().__init__(_ispytest=True)
+        msg = "exceptions must be derived from Warning, not %s"
+        if isinstance(expected_warning, tuple):
+            for exc in expected_warning:
+                if not issubclass(exc, Warning):
+                    raise TypeError(msg % type(exc))
+            expected_warning_tup = expected_warning
+        elif isinstance(expected_warning, type) and issubclass(
+            expected_warning, Warning
+        ):
+            expected_warning_tup = (expected_warning,)
+        else:
+>           raise TypeError(msg % type(expected_warning))
+E           TypeError: exceptions must be derived from Warning, not <class 'NoneType'>
+/usr/local/lib/python3.13/site-packages/_pytest/recwarn.py:287: TypeError
+=============================== warnings summary ===============================
+paragraph/tests/test_session.py: 27 warnings
+paragraph/tests/test_types.py: 2 warnings
+  /work/src/paragraph-1.2.1/paragraph/types.py:195: DeprecationWarning: Direct invocation of an Op instance with arguments of type Variable is deprecated and scheduled for removal in version 2.0.Use Op.op() instead.
+    warnings.warn("Direct invocation of an Op instance with arguments of type Variable is deprecated and scheduled for removal in version 2.0."
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED paragraph/tests/test_session.py::TestEvaluate::test_no_deprecation_if_evaluating_with_complete_arguments
+FAILED paragraph/tests/test_types.py::TestOpClass::test_invocation_warns_not_on_invariable_argument
+2 failed, 29 passed, 29 warnings in 0.19s
+===RUNNER===pytest
+===DONE===

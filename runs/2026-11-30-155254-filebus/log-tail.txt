@@ -1,0 +1,60 @@
+             ~~~~^^
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 541, in main
+    new_argv = filebus_bash_impl(argv[1:])
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 532, in filebus_bash_impl
+    raise FileNotFoundError("filebus.bash" + " " + repr(search_paths))
+FileNotFoundError: filebus.bash ['/usr/local/libexec/filebus/filebus.bash']
+--------------------------- Captured stderr teardown ---------------------------
+Traceback (most recent call last):
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 549, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 541, in main
+    new_argv = filebus_bash_impl(argv[1:])
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 532, in filebus_bash_impl
+    raise FileNotFoundError("filebus.bash" + " " + repr(search_paths))
+FileNotFoundError: filebus.bash ['/usr/local/libexec/filebus/filebus.bash']
+__________________ FileBusBashTest.test_filebus_blocking_read __________________
+self = <test_filebus.FileBusBashTest testMethod=test_filebus_blocking_read>
+    def test_filebus_blocking_read(self):
+>       asyncio_run(self._test_async(force_blocking_read=True))
+test/test_filebus.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+test/test_filebus.py:108: in _test_async
+    self.assertEqual(result, input_string)
+E   AssertionError: b'' != b'hello world\n'
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 549, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 541, in main
+    new_argv = filebus_bash_impl(argv[1:])
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 532, in filebus_bash_impl
+    raise FileNotFoundError("filebus.bash" + " " + repr(search_paths))
+FileNotFoundError: filebus.bash ['/usr/local/libexec/filebus/filebus.bash']
+--------------------------- Captured stderr teardown ---------------------------
+Traceback (most recent call last):
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 549, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 541, in main
+    new_argv = filebus_bash_impl(argv[1:])
+  File "/tmp/.local/lib/python3.13/site-packages/filebus/__init__.py", line 532, in filebus_bash_impl
+    raise FileNotFoundError("filebus.bash" + " " + repr(search_paths))
+FileNotFoundError: filebus.bash ['/usr/local/libexec/filebus/filebus.bash']
+=========================== short test summary info ============================
+FAILED test/test_filebus.py::FileBusBashTest::test_filebus - AssertionError: ...
+FAILED test/test_filebus.py::FileBusBashTest::test_filebus_blocking_read - As...
+2 failed, 2 passed in 1.53s
+===RUNNER===pytest
+===DONE===

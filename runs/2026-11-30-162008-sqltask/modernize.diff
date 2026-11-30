@@ -1,0 +1,10 @@
+--- a/tests/base/test_table.py
++++ b/tests/base/test_table.py
+@@ -30,6 +30,6 @@
+         )
+         for idx, input_row in enumerate(row_source):
+             output_row = table_context.output_rows[idx]
+-            self.assertIn("birthdate", output_row.keys())
++            self.assertIn("birthdate", list(output_row.keys()))
+             name = func(input_row["customer_name"])
+             self.assertEqual(name, output_row["customer_name"])

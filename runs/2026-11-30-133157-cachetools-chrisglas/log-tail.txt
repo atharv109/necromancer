@@ -1,0 +1,60 @@
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_function.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_function.py:18
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_function.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_function.py:48
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_function.py:48: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_function.py:82
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_function.py:82: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_method.py:46
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_method.py:46: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_method.py:60
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_method.py:60: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_method.py:73
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_method.py:73: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_method.py:87
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_method.py:87: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_method.py:100
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_method.py:100: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_method.py:111
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_method.py:111: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_method.py:122
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_method.py:122: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_method.py:154
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_method.py:154: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_method.py:165
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_method.py:165: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_aio_method.py:176
+  /work/src/cachetools-chrisglass-4.2.4.1/tests/test_aio_method.py:176: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_aio_function.py::test_no_cache - Failed: async def function...
+FAILED tests/test_aio_function.py::test_decorator - Failed: async def functio...
+FAILED tests/test_aio_function.py::test_decorator_typed - Failed: async def f...
+FAILED tests/test_aio_function.py::test_decorator_lock - Failed: async def fu...
+FAILED tests/test_aio_method.py::test_dict - Failed: async def functions are ...
+FAILED tests/test_aio_method.py::test_typed_dict - Failed: async def function...
+FAILED tests/test_aio_method.py::test_lru - Failed: async def functions are n...
+FAILED tests/test_aio_method.py::test_typed_lru - Failed: async def functions...
+FAILED tests/test_aio_method.py::test_nospace - Failed: async def functions a...
+FAILED tests/test_aio_method.py::test_nocache - Failed: async def functions a...
+FAILED tests/test_aio_method.py::test_weakref - Failed: async def functions a...
+FAILED tests/test_aio_method.py::test_locked_dict - Failed: async def functio...
+FAILED tests/test_aio_method.py::test_locked_nocache - Failed: async def func...
+FAILED tests/test_aio_method.py::test_locked_nospace - Failed: async def func...
+14 failed, 179 passed, 14 warnings in 0.23s
+===RUNNER===pytest
+===DONE===

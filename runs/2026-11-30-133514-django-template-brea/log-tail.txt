@@ -1,0 +1,60 @@
+            TEMPLATES=[{"BACKEND": "django.template.backends.django.DjangoTemplates"}],
+        )
+        django.setup()
+        # Set breakpoint hook to a function that verifies that the template variables have
+        # been added to locals() as expected.
+        sys.breakpointhook = verify_parent_locals
+        # Build and render template.  We include a context key called "context" to ensure
+        # that this special value is handled correctly.
+        template_string = """
+        {% load breakpoint %}
+        {{ context.0 }}
+        {% for item in items %}
+        {% breakpoint %}
+        {% endfor %}
+        {{ context.1 }}
+        """
+        template = Template(template_string)
+        context = Context({"items": ["XXX"], "context": ["Hello", "World"]})
+>       rendered = template.render(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+test_breakpoint.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/django/template/base.py:174: in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/template/base.py:166: in _render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/template/base.py:1107: in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/template/base.py:1068: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/template/defaulttags.py:249: in render
+    nodelist.append(node.render_annotated(context))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/template/base.py:1068: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/django/template/library.py:343: in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django_template_breakpoint/templatetags/breakpoint.py:21: in breakpoint
+    _breakpoint(context)
+django_template_breakpoint/templatetags/breakpoint.py:41: in _breakpoint
+    builtins.breakpoint()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def verify_parent_locals():
+        frame = inspect.currentframe()
+        f_locals = frame.f_back.f_locals
+>       assert f_locals["context"] == ["Hello", "World"]
+               ^^^^^^^^^^^^^^^^^^^
+E       KeyError: "local variable ''context'' is not defined"
+test_breakpoint.py:44: KeyError
+=========================== short test summary info ============================
+FAILED test_breakpoint.py::test_breakpoint - KeyError: "local variable ''cont...
+1 failed in 0.25s
+===RUNNER===pytest
+===DONE===

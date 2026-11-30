@@ -1,0 +1,32 @@
+F...........................                                             [100%]
+=================================== FAILURES ===================================
+________________________________ test_dirs_only ________________________________
+    def test_dirs_only():
+        os.chdir(DIRNAME)
+        print("DIRNAME:", DIRNAME)
+        with io.open('directories.tmp', 'w', encoding='ascii') as fp:
+            directories2yaml('nested', fp)
+        out = io.open('directories.tmp', encoding='ascii').read()
+        print("OUT:\n", out)
+        option1 = out == textwrap.dedent(u"""\
+            nested:
+              level2a: {}
+              level2b: {}
+            """)
+        option2 = out == textwrap.dedent(u"""\
+            nested:
+              level2b: {}
+              level2a: {}
+            """)
+>       assert option1 or option2
+E       assert (False or False)
+/work/src/yamldirs-1.1.16/tests/test_dirs_only.py:32: AssertionError
+----------------------------- Captured stdout call -----------------------------
+DIRNAME: /work/src/yamldirs-1.1.16/tests
+OUT:
+ {}
+=========================== short test summary info ============================
+FAILED tests/test_dirs_only.py::test_dirs_only - assert (False or False)
+1 failed, 27 passed in 0.10s
+===RUNNER===pytest
+===DONE===

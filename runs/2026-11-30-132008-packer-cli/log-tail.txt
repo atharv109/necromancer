@@ -1,0 +1,60 @@
+        """
+        Tests that a stream can be parsed for data
+        """
+        data = {'key': 'value'}
+        io_stream = self._prepare_stream(data)
+>       formatter = packer.formatters.YAMLFormatter(io_stream)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/small/formatters/test_yaml_formatter.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/packer/formatters/yaml_formatter.py:22: in __init__
+    super().__init__(data_stream)
+/tmp/.local/lib/python3.13/site-packages/packer/formatters/base.py:37: in __init__
+    self.data = self.parse(data_stream)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/packer/formatters/yaml_formatter.py:34: in parse
+    return yaml.load(data_stream)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/yaml/__init__.py:72: in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/yaml/constructor.py:37: in get_single_data
+    return self.construct_document(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/yaml/constructor.py:46: in construct_document
+    for dummy in generator:
+                 ^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/yaml/constructor.py:398: in construct_yaml_map
+    value = self.construct_mapping(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/yaml/constructor.py:204: in construct_mapping
+    return super().construct_mapping(node, deep=deep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <yaml.loader.Loader object at 0x715246273250>
+node = MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value'))])
+deep = False
+    def construct_mapping(self, node, deep=False):
+        if not isinstance(node, MappingNode):
+            raise ConstructorError(None, None,
+                    "expected a mapping node, but found %s" % node.id,
+                    node.start_mark)
+        mapping = {}
+        for key_node, value_node in node.value:
+            key = self.construct_object(key_node, deep=deep)
+>           if not isinstance(key, collections.Hashable):
+                                   ^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'collections' has no attribute 'Hashable'
+/tmp/.local/lib/python3.13/site-packages/yaml/constructor.py:126: AttributeError
+=========================== short test summary info ============================
+FAILED tests/small/cli/test_yaml_formatter.py::TestYamlCommand::test_minimize
+FAILED tests/small/cli/test_yaml_formatter.py::TestYamlCommand::test_pretty
+FAILED tests/small/cli/test_yaml_formatter.py::TestYamlCommand::test_source_file
+FAILED tests/small/cli/test_yaml_formatter.py::TestYamlCommand::test_source_stdin
+FAILED tests/small/cli/test_yaml_formatter.py::TestYamlCommand::test_validate
+FAILED tests/small/formatters/test_yaml_formatter.py::TestYAMLFormatter::test_format_compact
+FAILED tests/small/formatters/test_yaml_formatter.py::TestYAMLFormatter::test_format_pretty
+FAILED tests/small/formatters/test_yaml_formatter.py::TestYAMLFormatter::test_parse
+8 failed, 20 passed in 0.22s
+===RUNNER===pytest
+===DONE===

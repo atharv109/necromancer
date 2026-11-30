@@ -1,0 +1,60 @@
+tests/test_lookup_default.py:58: AssertionError
+_____________________ test_default_lookup_lookup_provider ______________________
+cleanup = None
+    def test_default_lookup_lookup_provider(cleanup):
+        Lookup._DEFAULT_ENTRY_POINT_GROUP = 'lookups.test_default_lookup_lookup_provider'
+        dflt = Lookup.get_default()
+        assert dflt
+>       assert isinstance(dflt, SingletonLookup)
+E       assert False
+E        +  where False = isinstance(<lookups.proxy_lookup.ProxyLookup object at 0x789a42603890>, SingletonLookup)
+tests/test_lookup_default.py:74: AssertionError
+_________________________ test_default_lookup_provider _________________________
+cleanup = None
+    def test_default_lookup_provider(cleanup):
+        Lookup._DEFAULT_ENTRY_POINT_GROUP = 'lookups.test_default_lookup_provider'
+        dflt = Lookup.get_default()
+        assert dflt
+>       assert isinstance(dflt, DelegatedLookup)
+E       assert False
+E        +  where False = isinstance(<lookups.proxy_lookup.ProxyLookup object at 0x789a426039d0>, DelegatedLookup)
+tests/test_lookup_default.py:99: AssertionError
+____________________________ test_default_no_lookup ____________________________
+cleanup = None
+    def test_default_no_lookup(cleanup):
+        Lookup._DEFAULT_ENTRY_POINT_GROUP = 'lookups.test_default_no_lookup'
+        dflt = Lookup.get_default()
+        assert dflt
+        assert isinstance(dflt, ProxyLookup)
+        all_instances = dflt.lookup_all(object)
+>       assert all_instances
+E       assert ()
+tests/test_lookup_default.py:118: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/python.py:144
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_imports.py::test_imports, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_entry_point.py::test_lookup[object-expected_classes0] - Ass...
+FAILED tests/test_entry_point.py::test_lookup[TestParentObject-expected_classes1]
+FAILED tests/test_entry_point.py::test_lookup[TestChildObject-TestChildObject]
+FAILED tests/test_entry_point.py::test_lookup[TestOtherObject-TestOtherObject]
+FAILED tests/test_entry_point.py::test_lookup_item[object-expected_classes0]
+FAILED tests/test_entry_point.py::test_lookup_item[TestParentObject-expected_classes1]
+FAILED tests/test_entry_point.py::test_lookup_item[TestChildObject-TestChildObject]
+FAILED tests/test_entry_point.py::test_lookup_item[TestOtherObject-TestOtherObject]
+FAILED tests/test_entry_point.py::test_lookup_result[object-expected_classes0]
+FAILED tests/test_entry_point.py::test_lookup_result[TestParentObject-expected_classes1]
+FAILED tests/test_entry_point.py::test_lookup_result[TestChildObject-TestChildObject]
+FAILED tests/test_entry_point.py::test_lookup_result[TestOtherObject-TestOtherObject]
+FAILED tests/test_lookup_default.py::test_default_lookup - assert False
+FAILED tests/test_lookup_default.py::test_default_lookup_lookup_provider - as...
+FAILED tests/test_lookup_default.py::test_default_lookup_provider - assert False
+FAILED tests/test_lookup_default.py::test_default_no_lookup - assert ()
+16 failed, 501 passed, 79 xfailed, 12 xpassed, 1 warning in 4.95s
+===RUNNER===pytest
+===DONE===

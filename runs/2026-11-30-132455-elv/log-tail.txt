@@ -1,0 +1,13 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+tests/elv_test.py: 10 warnings
+  /work/src/elv-1.0.14/elv/elv.py:310: DeprecationWarning: The default date adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cur.execute("INSERT INTO transactions values(?,?,?,?,?,?)",
+tests/elv_test.py::TestElv::test_sqlite3
+tests/elv_test.py::TestElv::test_sqlite3
+  /work/src/elv-1.0.14/tests/elv_test.py:69: DeprecationWarning: The default date converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    first, last = res.fetchone()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 12 warnings in 0.02s
+===RUNNER===pytest
+===DONE===

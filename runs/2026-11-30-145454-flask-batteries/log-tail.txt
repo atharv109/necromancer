@@ -1,0 +1,27 @@
+==================================== ERRORS ====================================
+__ ERROR collecting src/flask_batteries/template/test/helpers/test_webpack.py __
+ImportError while importing test module '/work/src/flask-batteries-0.0.0/src/flask_batteries/template/test/helpers/test_webpack.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+src/flask_batteries/template/test/helpers/test_webpack.py:1: in <module>
+    from ..fixtures import client, app
+src/flask_batteries/template/test/fixtures.py:2: in <module>
+    from src import create_app
+E   ImportError: cannot import name 'create_app' from 'src' (unknown location)
+___ ERROR collecting src/flask_batteries/template/test/routes/test_index.py ____
+ImportError while importing test module '/work/src/flask-batteries-0.0.0/src/flask_batteries/template/test/routes/test_index.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+src/flask_batteries/template/test/routes/test_index.py:1: in <module>
+    from ..fixtures import client, app
+src/flask_batteries/template/test/fixtures.py:2: in <module>
+    from src import create_app
+E   ImportError: cannot import name 'create_app' from 'src' (unknown location)
+=========================== short test summary info ============================
+ERROR src/flask_batteries/template/test/helpers/test_webpack.py
+ERROR src/flask_batteries/template/test/routes/test_index.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.08s
+===PYTEST_FLAGS===--import-mode=importlib
+===RUNNER===pytest
+===DONE===

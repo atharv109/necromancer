@@ -1,0 +1,33 @@
+................                                                               [100%]
+=================================== FAILURES ===================================
+________ PickleCoderTests.test_encode (val={}, enc=b'\x80\x03}q\x00.') _________
+self = <tests.test_coders.PickleCoderTests testMethod=test_encode>
+    def test_encode(self):
+        for val, enc in PICKLE_TEST_CASES:
+            with self.subTest(val=val, enc=enc):
+>               self.assertEqual(enc, PickleCoder().encode(val))
+E               AssertionError: b'\x80\x03}q\x00.' != b'\x80\x04}\x94.'
+tests/test_coders.py:180: AssertionError
+________ PickleCoderTests.test_encode (val=[], enc=b'\x80\x03]q\x00.') _________
+self = <tests.test_coders.PickleCoderTests testMethod=test_encode>
+    def test_encode(self):
+        for val, enc in PICKLE_TEST_CASES:
+            with self.subTest(val=val, enc=enc):
+>               self.assertEqual(enc, PickleCoder().encode(val))
+E               AssertionError: b'\x80\x03]q\x00.' != b'\x80\x04]\x94.'
+tests/test_coders.py:180: AssertionError
+_ PickleCoderTests.test_encode (val={'key': 'value'}, enc=b'\x80\x03}q\x00X\x03\x00\x00\x00keyq\x01X\x05\x00\x00\x00valueq\x02s.') _
+self = <tests.test_coders.PickleCoderTests testMethod=test_encode>
+    def test_encode(self):
+        for val, enc in PICKLE_TEST_CASES:
+            with self.subTest(val=val, enc=enc):
+>               self.assertEqual(enc, PickleCoder().encode(val))
+E               AssertionError: b'\x80\x03}q\x00X\x03\x00\x00\x00keyq\x01X\x05\x00[16 chars]02s.' != b'\x80\x04\x95\x12\x00\x00\x00\x00\x00\x00\x00}\x9[31 chars]94s.'
+tests/test_coders.py:180: AssertionError
+=========================== short test summary info ============================
+SUBFAILED(val={}, enc=b'\x80\x03}q\x00.') tests/test_coders.py::PickleCoderTests::test_encode
+SUBFAILED(val=[], enc=b'\x80\x03]q\x00.') tests/test_coders.py::PickleCoderTests::test_encode
+SUBFAILED(val={'key': 'value'}, enc=b'\x80\x03}q\x00X\x03\x00\x00\x00keyq\x01X\x05\x00\x00\x00valueq\x02s.') tests/test_coders.py::PickleCoderTests::test_encode
+3 failed, 16 passed, 63 subtests passed in 0.05s
+===RUNNER===pytest
+===DONE===

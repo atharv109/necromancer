@@ -1,0 +1,16 @@
+===INSTALLFAIL===
+Processing ./src/vztest-project-pkg-ivanz98-0.7.17
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [1 lines of output]
+      Sorry, but vztest-project-pkg-ivanz98 0.7.17 requires Python of one of the following versions: 2.7, 3.3-3.8. You have version 3.13.18
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/vztest-project-pkg-ivanz98-0.7.17' when getting requirements to build wheel

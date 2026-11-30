@@ -1,0 +1,60 @@
+self = <test.test_writer.TestWriter testMethod=test_test_unprintable>
+    def do_test_expected(self):
+        """
+        Execute a test by calling a tested_function on test_src data.
+        """
+        self.maxDiff = None
+        # We currently don't throw any exceptions in Writer, so this
+        # this is always false
+        if 'error' in test_src:
+            self.assertRaises(test_src['error'], yamlish.dumps,
+                              test_src['in'], options)
+        else:
+            logging.debug("out:\n%s", textwrap.dedent(test_src['out']))
+>           want = yaml.load(textwrap.dedent(test_src['out']))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+test/__init__.py:72: TypeError
+_____________________ TestWriter.test_test_unprintable_key _____________________
+self = <test.test_writer.TestWriter testMethod=test_test_unprintable_key>
+    def do_test_expected(self):
+        """
+        Execute a test by calling a tested_function on test_src data.
+        """
+        self.maxDiff = None
+        # We currently don't throw any exceptions in Writer, so this
+        # this is always false
+        if 'error' in test_src:
+            self.assertRaises(test_src['error'], yamlish.dumps,
+                              test_src['in'], options)
+        else:
+            logging.debug("out:\n%s", textwrap.dedent(test_src['out']))
+>           want = yaml.load(textwrap.dedent(test_src['out']))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+test/__init__.py:72: TypeError
+=============================== warnings summary ===============================
+test/test_reader.py:320
+  /work/src/yamlish-0.18.1/test/test_reader.py:320: SyntaxWarning: invalid escape sequence '\@'
+    "- '\@ABCDEFGHIJKLMNO'",
+test/test_reader.py:339
+  /work/src/yamlish-0.18.1/test/test_reader.py:339: SyntaxWarning: invalid escape sequence '\@'
+    "\@ABCDEFGHIJKLMNO",
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_output.py::TestOuptut::test_string_output - TypeError: load(...
+FAILED test/test_writer.py::TestWriter::test_test_array_two_elements_none - T...
+FAILED test/test_writer.py::TestWriter::test_test_complex - TypeError: load()...
+FAILED test/test_writer.py::TestWriter::test_test_empty_key - TypeError: load...
+FAILED test/test_writer.py::TestWriter::test_test_empty_value - TypeError: lo...
+FAILED test/test_writer.py::TestWriter::test_test_nested_array - TypeError: l...
+FAILED test/test_writer.py::TestWriter::test_test_nested_hash - TypeError: lo...
+FAILED test/test_writer.py::TestWriter::test_test_simple_array - TypeError: l...
+FAILED test/test_writer.py::TestWriter::test_test_simple_hash - TypeError: lo...
+FAILED test/test_writer.py::TestWriter::test_test_simple_scalar - TypeError: ...
+FAILED test/test_writer.py::TestWriter::test_test_undef - TypeError: load() m...
+FAILED test/test_writer.py::TestWriter::test_test_unprintable - TypeError: lo...
+FAILED test/test_writer.py::TestWriter::test_test_unprintable_key - TypeError...
+13 failed, 41 passed, 2 warnings in 0.10s
+===RUNNER===pytest
+===DONE===

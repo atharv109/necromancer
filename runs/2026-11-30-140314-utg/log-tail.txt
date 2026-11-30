@@ -1,0 +1,10 @@
+........................................................................ [ 77%]
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+utg/templates.py:12
+  /work/src/UTG-0.3.2/utg/templates.py:12: SyntaxWarning: invalid escape sequence '\['
+    _VARIABLE_REGEX = re.compile('\[[^\]]+\]', re.UNICODE)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+93 passed, 1 warning in 0.23s
+===RUNNER===pytest
+===DONE===

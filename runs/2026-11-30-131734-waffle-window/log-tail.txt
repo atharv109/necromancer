@@ -1,0 +1,13 @@
+===INSTALLFAIL===
+Processing ./src/waffle-window-0.1.0.dev0
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Requested waffle-window==0.1.0.dev0 from file:///work/src/waffle-window-0.1.0.dev0 has invalid metadata: Expected matching RIGHT_PARENTHESIS for LEFT_PARENTHESIS, after version specifier
+    django (>=2.2,<3.0 || >=3.0,<4.0)
+           ~~~~~~~~~~~~^

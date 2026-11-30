@@ -1,0 +1,60 @@
+tests/test_advanced.py::PyLibPathTests::test_pushd_and_popd 
+-------------------------------- live log call ---------------------------------
+INFO     root:test_advanced.py:66 Testing pushd and popd
+INFO     root:test_advanced.py:67 Calling pushd() with invalid parameters...
+INFO     root:test_advanced.py:77 Calling pushd() with invalid directory...
+INFO     root:test_advanced.py:81 Calling pushd() with invalid directory but asking for T/F...
+INFO     root:test_advanced.py:84 Calling popd() on empty stack
+INFO     root:test_advanced.py:92 Pushing to: /work/src/repo
+INFO     root:test_advanced.py:92 Pushing to: /work/src
+INFO     root:test_advanced.py:92 Pushing to: /work
+INFO     root:test_advanced.py:100 Okay, now, popping the stack: cwd is /work
+INFO     root:test_advanced.py:104 Popped to: /work/src
+INFO     root:test_advanced.py:104 Popped to: /work/src/repo
+INFO     root:test_advanced.py:104 Popped to: /work/src/repo
+INFO     root:test_advanced.py:107 Pushing back to root again: cwd is /work/src/repo
+INFO     root:test_advanced.py:92 Pushing to: /work/src/repo
+INFO     root:test_advanced.py:92 Pushing to: /work/src
+INFO     root:test_advanced.py:92 Pushing to: /work
+INFO     root:test_advanced.py:111 Popping all at once: cwd is /work
+INFO     root:test_advanced.py:113 Now back to start: cwd is /work/src/repo
+INFO     root:test_advanced.py:115 Pop on empty stack: cwd is /work/src/repo
+PASSED                                                                   [ 60%]
+tests/test_basic.py::PyLibContextTests::test_context 
+-------------------------------- live log call ---------------------------------
+INFO     root:test_basic.py:53 testing context class
+INFO     root:test_basic.py:60 expectations: [/work/src/repo/tests/test_basic.py][/work/src/repo/tests][test_basic]
+INFO     root:test_basic.py:67 me?: [/work/src/repo/tests/test_basic.py][/work/src/repo/tests][test_basic]
+INFO     root:test_basic.py:67 me?: [/work/src/repo/tests/test_basic.py][/work/src/repo/tests][__alias__]
+INFO     root:test_basic.py:75 pyVersionStr0: [Python Interpreter Version: 3.13.18]
+INFO     root:test_basic.py:76 pyVersionStr1: [Python Interpreter Version: 3.13.18]
+INFO     root:test_basic.py:77 vExpectations: [Python Interpreter Version: 3.13.18]
+PASSED                                                                   [ 80%]
+tests/test_basic.py::PyLibContextTests::test_globals 
+-------------------------------- live log call ---------------------------------
+INFO     root:test_basic.py:42 testing globals from pylib
+INFO     root:test_basic.py:44 user: []
+INFO     root:test_basic.py:45 computer: [20e790755c18]
+INFO     root:test_basic.py:46 tempdir: [/temp]
+FAILED                                                                   [100%]
+=================================== FAILURES ===================================
+________________________ PyLibContextTests.test_globals ________________________
+self = <tests.test_basic.PyLibContextTests testMethod=test_globals>
+    def test_globals(self):
+        logging.info("testing globals from pylib")
+        logging.info("user: [{}]".format(pylib.USER))
+        logging.info("computer: [{}]".format(pylib.COMPUTER))
+        logging.info("tempdir: [{}]".format(pylib.TEMPDIR))
+>       self.assertTrue(pylib.USER)
+E       AssertionError: '' is not true
+tests/test_basic.py:48: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     root:test_basic.py:42 testing globals from pylib
+INFO     root:test_basic.py:44 user: []
+INFO     root:test_basic.py:45 computer: [20e790755c18]
+INFO     root:test_basic.py:46 tempdir: [/temp]
+=========================== short test summary info ============================
+FAILED tests/test_basic.py::PyLibContextTests::test_globals - AssertionError:...
+========================= 1 failed, 4 passed in 0.03s ==========================
+===RUNNER===pytest
+===DONE===

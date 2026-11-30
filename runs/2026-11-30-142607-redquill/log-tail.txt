@@ -1,0 +1,14 @@
+..............x                                                          [100%]
+=============================== warnings summary ===============================
+redquill/test/test_redquill.py::test_initialize_logger[None-None-20]
+redquill/test/test_redquill.py::test_initialize_logger[None-log_file.log-20]
+redquill/test/test_redquill.py::test_initialize_logger[None-log_file.log-TEST]
+  /work/src/redquill-0.0.1/redquill/core/redquill.py:258: UserWarning: log_dir is None, no log file will be generated.
+    warnings.warn("log_dir is None, no log file will be generated.")
+redquill/test/test_redquill.py::test_initialize_logger[None-None-20]
+  /work/src/redquill-0.0.1/redquill/core/redquill.py:261: UserWarning: Log name is not specified, setting to default log name: log.log.
+    warnings.warn(f"Log name is not specified, setting to default "
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 1 xfailed, 4 warnings in 0.47s
+===RUNNER===pytest
+===DONE===

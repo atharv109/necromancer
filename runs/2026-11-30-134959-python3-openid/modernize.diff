@@ -1,0 +1,153 @@
+--- a/openid/test/__init__.py
++++ b/openid/test/__init__.py
+@@ -14,7 +14,7 @@
+         d = os.path.dirname(sys.argv[0])
+     parent = os.path.normpath(os.path.join(d, '..'))
+     if parent not in sys.path:
+-        print("adding {} to sys.path".format(parent))
++        print(("adding {} to sys.path".format(parent)))
+         sys.path.insert(0, parent)
+ 
+ 
+--- a/openid/test/kvform.py
++++ b/openid/test/kvform.py
+@@ -136,7 +136,7 @@
+     ([], '', 0),
+ 
+     # Make sure that we handle non-ascii characters (also wider than 8 bits)
+-    ([('\u03bbx', 'x')], b'\xce\xbbx:x\n', 0),
++    ([('\\u03bbx', 'x')], b'\xce\xbbx:x\n', 0),
+ 
+     # If it's a UTF-8 str, make sure that it's equivalent to the same
+     # string, decoded.
+--- a/openid/test/test_accept.py
++++ b/openid/test/test_accept.py
+@@ -110,7 +110,7 @@
+         try:
+             available = parseAvailable(avail_data)
+         except:
+-            print('On line', lno)
++            print(('On line', lno))
+             raise
+ 
+         lno, exp_data = data['expected']
+@@ -118,7 +118,7 @@
+         try:
+             expected = parseExpected(exp_data)
+         except:
+-            print('On line', lno)
++            print(('On line', lno))
+             raise
+ 
+         descr = 'MatchAcceptTest for lines %r' % (lnos, )
+--- a/openid/test/test_ax.py
++++ b/openid/test/test_ax.py
+@@ -238,7 +238,7 @@
+         attr = ax.AttrInfo(type_uri='type://of.transportation')
+         self.msg.add(attr)
+         ax_args = self.msg.getExtensionArgs()
+-        for k, v in ax_args.items():
++        for k, v in list(ax_args.items()):
+             if v == attr.type_uri and k.startswith('type.'):
+                 alias = k[5:]
+                 break
+--- a/openid/test/test_codecutil.py
++++ b/openid/test/test_codecutil.py
+@@ -9,7 +9,7 @@
+                          b"foo")
+ 
+     def test_encoding(self):
+-        s = 'l\xa1m\U00101010n'
++        s = 'l\xa1m\\U00101010n'
+         expected = b'l%C2%A1m%F4%81%80%90n'
+         self.assertEqual(
+             s.encode('ascii', errors='oid_percent_escape'), expected)
+--- a/openid/test/test_discover.py
++++ b/openid/test/test_discover.py
+@@ -829,7 +829,7 @@
+             auth_request = client.begin("http://www.google.com")
+             result = auth_request.redirectURL('http://localhost/',
+                                               'http://localhost/callback')
+-            self.assertEquals(result, None)
++            self.assertEqual(result, None)
+ 
+ 
+ def pyUnitTests():
+--- a/openid/test/test_examples.py
++++ b/openid/test/test_examples.py
+@@ -30,7 +30,7 @@
+     #  * better unittest.TestCase integration.
+     #     - handle logs on setup and teardown.
+     #     - treat TwillAssertionError as failed test assertion, make twill
+-    #       assertions more consistant with TestCase.failUnless idioms.
++    #       assertions more consistant with TestCase.assertTrue idioms.
+     #     - better error reporting on failed assertions.
+     #     - The amount of functions passed back and forth between TestInfo
+     #       and TestCase is currently pretty silly.
+--- a/openid/test/test_fetchers.py
++++ b/openid/test/test_fetchers.py
+@@ -25,7 +25,7 @@
+     del got_headers['date']
+     del got_headers['server']
+ 
+-    for k, v in expected.headers.items():
++    for k, v in list(expected.headers.items()):
+         assert got_headers[k] == v, (k, v, got_headers[k], extra)
+ 
+ 
+--- a/openid/test/test_message.py
++++ b/openid/test/test_message.py
+@@ -697,7 +697,7 @@
+         m = message.Message.fromOpenIDArgs(openid_args)
+ 
+         self.assertTrue(('http://openid.net/extensions/sreg/1.1',
+-                         'sreg') in m.namespaces.items())
++                         'sreg') in list(m.namespaces.items()))
+         missing = []
+         if isinstance(openid_args['signed'], bytes):
+             oid_args_signed = openid_args['signed'].decode("utf-8")
+@@ -846,13 +846,13 @@
+         form = input_tree.getroot()
+ 
+         # Check required form attributes
+-        for k, v in self.required_form_attrs.items():
++        for k, v in list(self.required_form_attrs.items()):
+             assert form.attrib[k] == v, \
+                    "Expected '%s' for required form attribute '%s', got '%s'" % \
+                    (v, k, form.attrib[k])
+ 
+         # Check extra form attributes
+-        for k, v in form_tag_attrs.items():
++        for k, v in list(form_tag_attrs.items()):
+ 
+             # Skip attributes that already passed the required
+             # attribute check, since they should be ignored by the
+@@ -871,7 +871,7 @@
+ 
+         # For each post arg, make sure there is a hidden with that
+         # value.  Make sure there are no other hiddens.
+-        for name, value in message_.toPostArgs().items():
++        for name, value in list(message_.toPostArgs().items()):
+             for e in hiddens:
+                 if e.attrib['name'] == name:
+                     # value will be bytes
+@@ -1061,7 +1061,7 @@
+             self.assertTrue(nsm.isDefined(uripat % (n - 1)))
+             nsm.add(uripat % n)
+ 
+-        for (uri, alias) in nsm.items():
++        for (uri, alias) in list(nsm.items()):
+             self.assertTrue(uri[22:] == alias[3:])
+ 
+         i = 0
+--- a/openid/test/test_xri.py
++++ b/openid/test/test_xri.py
+@@ -46,7 +46,7 @@
+     else:
+ 
+         def test_iri_to_url(self):
+-            s = 'l\xa1m\U00101010n'
++            s = 'l\xa1m\\U00101010n'
+             expected = 'l%C2%A1m%F4%81%80%90n'
+             self.assertEqual(xri.iriToURI(s), expected)
+ 

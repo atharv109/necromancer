@@ -1,0 +1,24 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_model.py _____________________
+tests/test_model.py:30: in <module>
+    TEST_SENTENCE = np.array([[1, 2]], dtype=np.int)
+                                             ^^^^^^
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:760: in __getattr__
+    raise AttributeError(__former_attrs__[attr], name=None)
+E   AttributeError: module 'numpy' has no attribute 'int'.
+E   `np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+E   The aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:
+E       https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+------------------------------- Captured stderr --------------------------------
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796045096.433672      32 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+I0000 00:00:1796045096.545706      32 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796045098.091416      32 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+=========================== short test summary info ============================
+ERROR tests/test_model.py - AttributeError: module 'numpy' has no attribute '...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 3.77s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+/tmp/.local/lib/python3.13/site-packages/botocore/args.py:577: in _resolve_endpoint
+    return endpoint_bridge.resolve(
+/tmp/.local/lib/python3.13/site-packages/botocore/client.py:681: in resolve
+    resolved = self.endpoint_resolver.construct_endpoint(
+/tmp/.local/lib/python3.13/site-packages/botocore/regions.py:237: in construct_endpoint
+    result = self._endpoint_for_partition(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <botocore.regions.EndpointResolver object at 0x7fc7ff6438c0>
+partition = OrderedDict({'defaults': OrderedDict({'hostname': '{service}.{region}.{dnsSuffix}', 'protocols': ['https'], 'signature...: OrderedDict({'variants': [OrderedDict({'hostname': 'xray-fips.us-west-2.amazonaws.com', 'tags': ['fips']})]})})})})})
+service_name = 'sqs', region_name = None, use_dualstack_endpoint = None
+use_fips_endpoint = None, force_partition = False
+    def _endpoint_for_partition(
+        self,
+        partition,
+        service_name,
+        region_name,
+        use_dualstack_endpoint,
+        use_fips_endpoint,
+        force_partition=False,
+    ):
+        partition_name = partition["partition"]
+        if (
+            use_dualstack_endpoint
+            and partition_name in self._UNSUPPORTED_DUALSTACK_PARTITIONS
+        ):
+            error_msg = (
+                "Dualstack endpoints are currently not supported"
+                f" for {partition_name} partition"
+            )
+            raise EndpointVariantError(tags=['dualstack'], error_msg=error_msg)
+        # Get the service from the partition, or an empty template.
+        service_data = partition['services'].get(
+            service_name, DEFAULT_SERVICE_DATA
+        )
+        # Use the partition endpoint if no region is supplied.
+        if region_name is None:
+            if 'partitionEndpoint' in service_data:
+                region_name = service_data['partitionEndpoint']
+            else:
+>               raise NoRegionError()
+E               botocore.exceptions.NoRegionError: You must specify a region.
+/tmp/.local/lib/python3.13/site-packages/botocore/regions.py:285: NoRegionError
+=============================== warnings summary ===============================
+tests/test_sqs_provider.py:21
+  /work/src/simple_worker-0.2.21/tests/test_sqs_provider.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+tests/test_sqs_provider.py:40
+  /work/src/simple_worker-0.2.21/tests/test_sqs_provider.py:40: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+tests/test_sqs_provider.py:61
+  /work/src/simple_worker-0.2.21/tests/test_sqs_provider.py:61: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_sqs_provider.py::test_add_and_reserve - botocore.exceptions....
+ERROR tests/test_sqs_provider.py::test_queue_not_found_error - botocore.excep...
+ERROR tests/test_sqs_provider.py::test_ack - botocore.exceptions.NoRegionErro...
+19 passed, 2 skipped, 3 warnings, 3 errors in 3.26s
+===RUNNER===pytest
+===DONE===

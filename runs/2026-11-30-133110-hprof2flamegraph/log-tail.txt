@@ -1,0 +1,60 @@
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_hprof.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+filename = '/work/src/hprof2flamegraph-0.0.6/tests/ref/hprof/with_non_ascii_identifier.hprof.txt'
+    def get_file_content(filename):
+        """ Return the content of filename as a single string"""
+>       with open(filename, encoding='utf-8') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/hprof2flamegraph-0.0.6/tests/ref/hprof/with_non_ascii_identifier.hprof.txt'
+stackcollapse_hprof.py:59: FileNotFoundError
+______ TestEndToEnd.test_do_not_crash_when_reading_non_ascii_identifiers _______
+self = <tests.test_hprof.TestEndToEnd testMethod=test_do_not_crash_when_reading_non_ascii_identifiers>
+    def test_do_not_crash_when_reading_non_ascii_identifiers(self):
+        capturer = StringIO()
+>       main(argv=[os.path.join(REF_DIR, 'with_non_ascii_identifier.hprof.txt')], out=capturer)
+tests/test_hprof.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+stackcollapse_hprof.py:184: in main
+    content  = get_file_content(filename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+filename = '/work/src/hprof2flamegraph-0.0.6/tests/ref/hprof/with_non_ascii_identifier.hprof.txt'
+    def get_file_content(filename):
+        """ Return the content of filename as a single string"""
+>       with open(filename, encoding='utf-8') as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/hprof2flamegraph-0.0.6/tests/ref/hprof/with_non_ascii_identifier.hprof.txt'
+stackcollapse_hprof.py:59: FileNotFoundError
+=============================== warnings summary ===============================
+tests/test_hpl.py:66
+  /work/src/hprof2flamegraph-0.0.6/tests/test_hpl.py:66: SyntaxWarning: invalid escape sequence '\d'
+    self.assertTrue(re.match('.* \d+$', line), line)
+tests/test_hpl.py:78
+  /work/src/hprof2flamegraph-0.0.6/tests/test_hpl.py:78: SyntaxWarning: invalid escape sequence '\d'
+    self.assertTrue(re.match('^Thread \d+.*', line), line)
+tests/test_hpl.py:84
+  /work/src/hprof2flamegraph-0.0.6/tests/test_hpl.py:84: SyntaxWarning: invalid escape sequence '\d'
+    self.assertFalse(re.match('^Thread \d+.*', line), line)
+tests/test_hpl.py:93
+  /work/src/hprof2flamegraph-0.0.6/tests/test_hpl.py:93: SyntaxWarning: invalid escape sequence '\d'
+    self.assertFalse(re.match('.*:-?\d+$', frame), frame)
+tests/test_hpl.py:104
+  /work/src/hprof2flamegraph-0.0.6/tests/test_hpl.py:104: SyntaxWarning: invalid escape sequence '\d'
+    if re.match('.*:\d+$', frame):
+tests/test_hpl.py:117
+  /work/src/hprof2flamegraph-0.0.6/tests/test_hpl.py:117: SyntaxWarning: invalid escape sequence '\d'
+    self.assertFalse(re.match('.*:-\d+$', frame), frame)
+tests/test_hpl.py:125
+  /work/src/hprof2flamegraph-0.0.6/tests/test_hpl.py:125: SyntaxWarning: invalid escape sequence '\d'
+    self.assertFalse(re.match('.*:-?\d+$', frame), frame)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_hpl.py::AcceptanceTest::test_lineno_are_positives - FileNot...
+FAILED tests/test_hpl.py::AcceptanceTest::test_most_frames_are_full_frame_which_contains_lineno
+FAILED tests/test_hpl.py::AcceptanceTest::test_should_not_contains_lineno - F...
+FAILED tests/test_hprof.py::TestParsing::test_can_read_utf8 - FileNotFoundErr...
+FAILED tests/test_hprof.py::TestEndToEnd::test_do_not_crash_when_reading_non_ascii_identifiers
+5 failed, 26 passed, 7 warnings in 0.79s
+===RUNNER===pytest
+===DONE===

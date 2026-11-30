@@ -1,0 +1,60 @@
+tests/test_cases.py: 37 warnings
+  /work/src/flake8-SQL-0.4.1/flake8_sql/linter.py:176: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+    logical_lines = query.s.splitlines()
+tests/test_cases.py: 36 warnings
+  /work/src/flake8-SQL-0.4.1/flake8_sql/linter.py:50: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+    parser = Parser(node.s, initial_offset)
+tests/test_cases.py: 32 warnings
+  /work/src/flake8-SQL-0.4.1/flake8_sql/linter.py:118: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+    if len(query.s.splitlines()) == 1:  # Single line queries are exempt
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+  /work/src/flake8-SQL-0.4.1/flake8_sql/linter.py:211: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    merged_node = ast.Str(s='', lineno=lineno, col_offset=node.col_offset)
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+  /usr/local/lib/python3.13/ast.py:602: DeprecationWarning: Constant.__init__ got an unexpected keyword argument 's'. Support for arbitrary keyword arguments is deprecated and will be removed in Python 3.15.
+    return Constant(*args, **kwargs)
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+  /usr/local/lib/python3.13/ast.py:602: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+    return Constant(*args, **kwargs)
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+  /usr/local/lib/python3.13/ast.py:602: DeprecationWarning: Constant.__init__ missing 1 required positional argument: 'value'. This will become an error in Python 3.15.
+    return Constant(*args, **kwargs)
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+  /work/src/flake8-SQL-0.4.1/flake8_sql/linter.py:213: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    if isinstance(child, ast.Str):
+tests/test_cases.py: 15 warnings
+  /work/src/flake8-SQL-0.4.1/flake8_sql/linter.py:214: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+    merged_node.s += child.s
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+tests/test_cases.py::test_styles[tree8-lines8-expected8]
+  /work/src/flake8-SQL-0.4.1/flake8_sql/linter.py:216: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+    merged_node.s += 'formatted_value'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cases.py::test_styles[tree0-lines0-expected0] - AttributeEr...
+FAILED tests/test_cases.py::test_styles[tree2-lines2-expected2] - AttributeEr...
+FAILED tests/test_cases.py::test_styles[tree6-lines6-expected6] - AttributeEr...
+FAILED tests/test_cases.py::test_styles[tree7-lines7-expected7] - AttributeEr...
+FAILED tests/test_cases.py::test_styles[tree8-lines8-expected8] - TypeError: ...
+5 failed, 4 passed, 345 warnings in 0.09s
+===RUNNER===pytest
+===DONE===

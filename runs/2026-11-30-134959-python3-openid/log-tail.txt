@@ -1,0 +1,60 @@
+/usr/local/lib/python3.13/site-packages/_pytest/unittest.py:90: in newinstance
+    return self.obj("runTest")
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: _TestCase.__init__() missing 3 required positional arguments: 'testname', 'expected', and 'case'
+_________________ ERROR collecting openid/test/test_urinorm.py _________________
+/usr/local/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/runner.py:406: in collect
+    return list(collector.collect())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/unittest.py:108: in collect
+    holder=self.newinstance(), node=self
+           ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/unittest.py:90: in newinstance
+    return self.obj("runTest")
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: UrinormTest.__init__() missing 2 required positional arguments: 'case' and 'expected'
+_____________ ERROR collecting openid/test/test_yadis_discover.py ______________
+/usr/local/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/runner.py:406: in collect
+    return list(collector.collect())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/unittest.py:108: in collect
+    holder=self.newinstance(), node=self
+           ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/_pytest/unittest.py:90: in newinstance
+    return self.obj("runTest")
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: _TestCase.__init__() missing 3 required positional arguments: 'id_name', 'result_name', and 'success'
+=============================== warnings summary ===============================
+openid/oidutil.py:105
+  /work/src/python3-openid-3.2.0/openid/oidutil.py:105: DeprecationWarning: defusedxml.cElementTree is deprecated, import from defusedxml.ElementTree instead.
+    ElementTree = __import__(mod_name, None, None, ['unused'])
+openid/test/test_consumer.py:93
+  /work/src/python3-openid-3.2.0/openid/test/test_consumer.py:93: PytestCollectionWarning: cannot collect test class 'TestFetcher' because it has a __init__ constructor (from: openid/test/test_consumer.py)
+    class TestFetcher(object):
+openid/test/test_yadis_discover.py:45
+  /work/src/python3-openid-3.2.0/openid/test/test_yadis_discover.py:45: PytestCollectionWarning: cannot collect test class 'TestFetcher' because it has a __init__ constructor (from: openid/test/test_yadis_discover.py)
+    class TestFetcher(object):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR openid/test/test_accept.py::MatchAcceptTest - TypeError: MatchAcceptTes...
+ERROR openid/test/test_association.py::DiffieHellmanSessionTest - TypeError: ...
+ERROR openid/test/test_discover.py::TestDiscoveryFailure - AttributeError: 's...
+ERROR openid/test/test_discover.py::TestFetchException - TypeError: TestCase....
+ERROR openid/test/test_discover.py::TestPreferredNamespace - TypeError: TestP...
+ERROR openid/test/test_htmldiscover.py::BadLinksTestCase - TypeError: TestCas...
+ERROR openid/test/test_nonce.py::BadSplitTest - TypeError: TestCase.__init__(...
+ERROR openid/test/test_nonce.py::CheckTimestampTest - TypeError: CheckTimesta...
+ERROR openid/test/test_openidyadis.py::OpenIDYadisTest - TypeError: OpenIDYad...
+ERROR openid/test/test_parsehtml.py::_TestCase - TypeError: _TestCase.__init_...
+ERROR openid/test/test_urinorm.py::UrinormTest - TypeError: UrinormTest.__ini...
+ERROR openid/test/test_yadis_discover.py::_TestCase - TypeError: _TestCase.__...
+!!!!!!!!!!!!!!!!!!! Interrupted: 12 errors during collection !!!!!!!!!!!!!!!!!!!
+3 warnings, 12 errors in 0.43s
+===RUNNER===pytest
+===DONE===

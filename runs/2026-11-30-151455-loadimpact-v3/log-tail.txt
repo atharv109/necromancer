@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+          ~~~~^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File "/tmp/pip-build-env-vcpe39is/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-vcpe39is/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-vcpe39is/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-vcpe39is/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 21, in <module>
+        File "/work/src/loadimpact-v3-0.1.4/ez_setup.py", line 132, in use_setuptools
+          return _do_download(version, download_base, to_dir, download_delay)
+        File "/work/src/loadimpact-v3-0.1.4/ez_setup.py", line 111, in _do_download
+          _build_egg(egg, tarball, to_dir)
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+        File "/work/src/loadimpact-v3-0.1.4/ez_setup.py", line 84, in _build_egg
+          _extractall(tar)
+          ~~~~~~~~~~~^^^^^
+        File "/work/src/loadimpact-v3-0.1.4/ez_setup.py", line 318, in _extractall
+          self.chown(tarinfo, dirpath)
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+      TypeError: TarFile.chown() missing 1 required positional argument: 'numeric_owner'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/loadimpact-v3-0.1.4' when getting requirements to build wheel

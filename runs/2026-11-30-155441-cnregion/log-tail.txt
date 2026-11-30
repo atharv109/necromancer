@@ -1,0 +1,13 @@
+.....................F                                                   [100%]
+=================================== FAILURES ===================================
+__________________________ test_get_deprecated_region __________________________
+    def test_get_deprecated_region():
+>       with open(os.path.join(os.path.dirname(__file__), 'region_codes.txt')) as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/cnregion-0.1.0/test/region_codes.txt'
+test/test_cnregion.py:135: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test_cnregion.py::test_get_deprecated_region - FileNotFoundError:...
+1 failed, 21 passed in 0.49s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,16 @@
+.....F.......                                                            [100%]
+=================================== FAILURES ===================================
+______________________________ TestOps.test_chain ______________________________
+self = <tests.test_stream.TestOps object at 0x7ffa9097c9d0>
+    def test_chain(self):
+        xs = Stream(1)
+        ys = Stream(2)
+>       assert xs.chain(ys).to(list) == [1, 2]
+               ^^^^^^^^
+E       AttributeError: 'Stream' object has no attribute 'chain'
+tests/test_stream.py:28: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_stream.py::TestOps::test_chain - AttributeError: 'Stream' o...
+1 failed, 12 passed in 0.03s
+===RUNNER===pytest
+===DONE===

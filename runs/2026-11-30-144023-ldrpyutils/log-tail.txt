@@ -1,0 +1,60 @@
+    def test_multi():
+       filepath = pkg_resources.resource_filename("ldrpyutils", 'test/data/multi-register.xlsx')
+       user = 'testuser'
+       passwd = 'testpass'
+       isMulti = True
+       emitFile = False
+       registry_url = 'http://example.org/register'
+       updateOnlineRegisters = False
+       verbose = True
+       registry_auth_url = registry_url + "/system/security/apilogin"
+       #expect fail
+>      resultFlag = ldrpyutils.core.load_multi_register_file(filepath, user, passwd, emitFile=emitFile,
+                       registry_auth_url=registry_auth_url,
+                       updateOnlineRegisters=updateOnlineRegisters,
+                       verbose=verbose
+                    )
+ldrpyutils/test/test_ldrpyutils.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ldrpyutils/core.py:96: in load_multi_register_file
+    (g, status) = build_graph_and_post(reginfo_obj, regitems_obj, user=user, passwd=passwd, mode='multi',
+ldrpyutils/core.py:275: in build_graph_and_post
+    subreg_graph = get_subregister_graph(sub_reg_id, reglabel, regdescription, prefix_idx, nsMgr)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+regid = 'testreg1', reglabel = 'the label for register info'
+regdescription = 'the description '
+prefix_idx = {'brick': Namespace('https://brickschema.org/schema/Brick#'), 'csvw': Namespace('http://www.w3.org/ns/csvw#'), 'dc': Namespace('http://purl.org/dc/elements/1.1/'), 'dcat': Namespace('http://www.w3.org/ns/dcat#'), ...}
+nsMgr = <rdflib.namespace.NamespaceManager object at 0x700d3738a190>
+    def get_subregister_graph(regid, reglabel, regdescription, prefix_idx, nsMgr):
+>       DCT = prefix_idx['dct']
+              ^^^^^^^^^^^^^^^^^
+E       KeyError: 'dct'
+ldrpyutils/core.py:313: KeyError
+----------------------------- Captured stdout call -----------------------------
+['registerinfo', 'testreg1', 'testreg2', 'testreg3']
+reg id: testreg1
+reg id: testreg2
+reg id: testreg3
+{'testreg1': {'label': 'the label for register info', 'description': 'the description ', 'registry_location': 'http://registry.it.csiro.au/sandbox/csiro/test-bba/testreg1'}, 'testreg2': {'label': 'another register', 'description': 'description for another register', 'registry_location': 'http://registry.it.csiro.au/sandbox/csiro/test-bba/testreg2'}, 'testreg3': {'label': 'another register', 'description': 'description for another register', 'registry_location': 'http://registry.it.csiro.au/sandbox/csiro/test-bba/testreg3'}}
+{'testreg1': [{'id': 1, 'label': 'a', 'description': 'aa', 'notation': 'aaa', 'note': 'aaaa', 'definition': 'aaaaaa'}, {'id': 2, 'label': 'b', 'description': 'bb', 'notation': 'bbb', 'note': 'bbbb', 'definition': 'bbbbbb'}, {'id': 3, 'label': 'c', 'description': 'cc', 'notation': 'ccc', 'note': 'cccc', 'definition': 'cccccc'}], 'testreg2': [{'id': 1, 'label': 'a', 'description': 'aa', 'notation': 'aaa', 'note': 'aaaa', 'definition': 'aaaaaa'}, {'id': 2, 'label': 'b', 'description': 'bb', 'notation': 'bbb', 'note': 'bbbb', 'definition': 'bbbbbb'}, {'id': 3, 'label': 'c', 'description': 'cc', 'notation': 'ccc', 'note': 'cccc', 'definition': 'cccccc'}], 'testreg3': [{'id': 1, 'label': 'a', 'description': 'aa', 'notation': 'aaa', 'note': 'aaaa', 'definition': 'aaaaaa'}, {'id': 2, 'label': 'b', 'description': 'bb', 'notation': 'bbb', 'note': 'bbbb', 'definition': 'bbbbbb'}, {'id': 3, 'label': 'c', 'description': 'cc', 'notation': 'ccc', 'note': 'cccc', 'definition': 'ccccccd'}, {'id': 4, 'label': 4, 'description': '4th item', 'notation': 4, 'note': 'test 4', 'definition': 'l'}]}
+Prefix file...
+/work/src/repo/ldrpyutils/core.py
+/work/src/repo/ldrpyutils/data/prefixes.ttl
+=============================== warnings summary ===============================
+ldrpyutils/core.py:14
+  /work/src/repo/ldrpyutils/core.py:14: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+ldrpyutils/test/test_ldrpyutils.py::test_single
+  /work/src/repo/ldrpyutils/core.py:31: DeprecationWarning: Call to deprecated function get_sheet_names (Use wb.sheetnames).
+    print(wb.get_sheet_names())
+ldrpyutils/test/test_ldrpyutils.py::test_multi
+  /work/src/repo/ldrpyutils/core.py:71: DeprecationWarning: Call to deprecated function get_sheet_names (Use wb.sheetnames).
+    print(wb.get_sheet_names())
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ldrpyutils/test/test_ldrpyutils.py::test_single - KeyError: 'dct'
+FAILED ldrpyutils/test/test_ldrpyutils.py::test_multi - KeyError: 'dct'
+2 failed, 3 warnings in 0.27s
+===RUNNER===pytest
+===DONE===

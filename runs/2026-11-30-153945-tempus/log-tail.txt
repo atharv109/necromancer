@@ -1,0 +1,9 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+tempus/commands/__init__.py:6
+  /work/src/tempus-1.1.0/tempus/commands/__init__.py:6: SyntaxWarning: invalid escape sequence '\.'
+    files = list(filter(lambda x: match('[a-z]+\.py', x), listdir(path)))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 1 warning in 0.04s
+===RUNNER===pytest
+===DONE===

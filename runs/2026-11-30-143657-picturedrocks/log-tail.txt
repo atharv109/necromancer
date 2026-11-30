@@ -1,0 +1,60 @@
+    from . import performance
+picturedrocks/performance.py:20: in <module>
+    from scanpy.preprocessing import normalize_per_cell, log1p
+E   ImportError: cannot import name 'normalize_per_cell' from 'scanpy.preprocessing' (/tmp/.local/lib/python3.13/site-packages/scanpy/preprocessing/__init__.py)
+______________________ ERROR collecting tests/test_fs.py _______________________
+ImportError while importing test module '/work/src/picturedrocks-1.0.2/tests/test_fs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_fs.py:3: in <module>
+    import picturedrocks as pr
+picturedrocks/__init__.py:10: in <module>
+    from . import performance
+picturedrocks/performance.py:20: in <module>
+    from scanpy.preprocessing import normalize_per_cell, log1p
+E   ImportError: cannot import name 'normalize_per_cell' from 'scanpy.preprocessing' (/tmp/.local/lib/python3.13/site-packages/scanpy/preprocessing/__init__.py)
+_____________________ ERROR collecting tests/test_read.py ______________________
+ImportError while importing test module '/work/src/picturedrocks-1.0.2/tests/test_read.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_read.py:3: in <module>
+    import picturedrocks as pr
+picturedrocks/__init__.py:10: in <module>
+    from . import performance
+picturedrocks/performance.py:20: in <module>
+    from scanpy.preprocessing import normalize_per_cell, log1p
+E   ImportError: cannot import name 'normalize_per_cell' from 'scanpy.preprocessing' (/tmp/.local/lib/python3.13/site-packages/scanpy/preprocessing/__init__.py)
+______________________ ERROR collecting tests/test_ui.py _______________________
+ImportError while importing test module '/work/src/picturedrocks-1.0.2/tests/test_ui.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ui.py:2: in <module>
+    import picturedrocks as pr
+picturedrocks/__init__.py:10: in <module>
+    from . import performance
+picturedrocks/performance.py:20: in <module>
+    from scanpy.preprocessing import normalize_per_cell, log1p
+E   ImportError: cannot import name 'normalize_per_cell' from 'scanpy.preprocessing' (/tmp/.local/lib/python3.13/site-packages/scanpy/preprocessing/__init__.py)
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: testpath
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_entropy.py
+ERROR tests/test_fs.py
+ERROR tests/test_read.py
+ERROR tests/test_ui.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 4 errors in 28.48s
+===RUNNER===pytest
+===DONE===

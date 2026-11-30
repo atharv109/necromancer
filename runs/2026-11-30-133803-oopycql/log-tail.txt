@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/oopycql-1.1.5a2
+configfile: setup.cfg
+collected 0 items
+============================ no tests ran in 0.01s =============================
+===RUNNER===pytest
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:10: SyntaxWarning: invalid escape sequence '\p'
+  "([^\p{Sc}\p{Sm}\p{So}\p{Sk}\p{C}\p{Z}\p{P}\p{M}]"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:11: SyntaxWarning: invalid escape sequence '\p'
+  "[^\p{Sm}\p{So}\p{Sk}\p{C}\p{Z}\p{Pd}\p{Pe}\p{Pf}"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:12: SyntaxWarning: invalid escape sequence '\p'
+  "\p{Pi}\p{Po}\p{Ps}\p{M}]*)"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:16: SyntaxWarning: invalid escape sequence '\$'
+  "\$"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:17: SyntaxWarning: invalid escape sequence '\p'
+  "([^\p{Sc}\p{Sm}\p{So}\p{Sk}\p{C}\p{Z}\p{P}\p{M}]"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:18: SyntaxWarning: invalid escape sequence '\p'
+  "[^\p{Sm}\p{So}\p{Sk}\p{C}\p{Z}\p{Pd}\p{Pe}\p{Pf}"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:19: SyntaxWarning: invalid escape sequence '\p'
+  "\p{Pi}\p{Po}\p{Ps}\p{M}]*)"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:23: SyntaxWarning: invalid escape sequence '\p'
+  "([^\p{Sc}\p{Zl}\p{Zp}}]"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:24: SyntaxWarning: invalid escape sequence '\p'
+  "[^\p{Zl}\p{Zp}]*)"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:28: SyntaxWarning: invalid escape sequence '\$'
+  "\$`"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:29: SyntaxWarning: invalid escape sequence '\p'
+  "([^\p{Sc}\p{Zl}\p{Zp}}]"
+/work/src/oopycql-1.1.5a2/oopycql/cypher.py:30: SyntaxWarning: invalid escape sequence '\p'
+  "[^\p{Zl}\p{Zp}]*)"
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

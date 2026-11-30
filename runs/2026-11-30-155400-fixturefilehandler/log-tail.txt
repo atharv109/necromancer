@@ -1,0 +1,60 @@
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/fixturefilehandler-1.4.0/tests/testresources/test.txt.dist'
+/usr/local/lib/python3.13/shutil.py:260: FileNotFoundError
+=================================== FAILURES ===================================
+_______________ TestAdvancedConfigHandlerUnittest.test_advanced ________________
+yourproduct/unittest_context_advanced.py:20: in setUp
+    ResourceFileDeployer.setup(self.file_path)
+fixturefilehandler/fixture_file_handler.py:105: in setup
+    FixtureFileHandler.deploy_resource(file_path)
+fixturefilehandler/fixture_file_handler.py:43: in deploy_resource
+    shutil.copy(str(file_path.resource), str(file_path.target))
+/usr/local/lib/python3.13/shutil.py:428: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src = '/work/src/fixturefilehandler-1.4.0/yourproduct/testresources/test_advanced.txt'
+dst = '/work/src/fixturefilehandler-1.4.0/yourproduct/test.txt'
+follow_symlinks = True
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+        """
+        sys.audit("shutil.copyfile", src, dst)
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/fixturefilehandler-1.4.0/yourproduct/testresources/test_advanced.txt'
+/usr/local/lib/python3.13/shutil.py:260: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/testscenarios/test_config_handler_unittest.py::TestAdvancedConfigHandlerUnittest::test_advanced
+ERROR tests/testscenarios/test_config_handler_pytest.py::TestConfigHandlerPytest::test
+ERROR tests/testscenarios/test_config_handler_pytest.py::TestConfigHandlerPytestBeforeAfter::test_case_when_target_exist
+ERROR tests/testscenarios/test_config_handler_pytest.py::TestConfigHandlerPytestBeforeAfter::test_case_when_target_not_exist
+ERROR tests/testscenarios/test_config_handler_pytest.py::TestAdvancedConfigHandlerPytest::test_advanced
+ERROR tests/testscenarios/test_config_handler_unittest.py::TestConfigHandlerUnittestBeforeAfter::test_case_when_target_exist
+1 failed, 51 passed, 5 errors in 0.23s
+===RUNNER===pytest
+===DONE===

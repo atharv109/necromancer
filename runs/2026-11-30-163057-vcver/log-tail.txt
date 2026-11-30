@@ -1,0 +1,60 @@
+vcver/tests/test_full.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+path = '/work/src/vcver-0.2.12', is_release = False
+version_format = '{main_version}.dev{commit_count}+{branch}.{scm_change_id}'
+release_version_format = '{main_version}', version_file = 'VERSION'
+release_branch_regex = None, scm_type = None
+    def get_version(
+        path=os.curdir,
+        is_release=False,
+        version_format=FORMAT,
+        release_version_format=RELEASE_FORMAT,
+        version_file="VERSION",
+        release_branch_regex=None,
+        scm_type=None,
+    ):
+        """
+        return the version.
+        """
+        path = os.path.abspath(path)
+        version_file_path = os.path.join(path, version_file)
+        scm = _get_scm(scm_type, path)
+        if not scm:
+            existing_version = _read_version_file(version_file_path)
+            if existing_version:
+                return existing_version
+            if scm_type is None:
+                msg = "unable to detect scm type."
+            else:
+                msg = "scm type {0} not found, or is not a valid repo.".format(
+                    scm_type
+                )
+>           raise VersionerError(msg)
+E           vcver.exception.VersionerError: unable to detect scm type.
+vcver/version.py:43: VersionerError
+__________________ test_child_directory_detected_as_git_repo ___________________
+    def test_child_directory_detected_as_git_repo():
+        """
+        """
+>       assert _get_scm(None, os.path.join(os.curdir, "vcver")) is not None
+E       AssertionError: assert None is not None
+E        +  where None = _get_scm(None, './vcver')
+E        +    where './vcver' = <function join at 0x735c8dc636a0>('.', 'vcver')
+E        +      where <function join at 0x735c8dc636a0> = <module 'posixpath' (frozen)>.join
+E        +        where <module 'posixpath' (frozen)> = os.path
+E        +      and   '.' = os.curdir
+vcver/tests/test_full.py:60: AssertionError
+=============================== warnings summary ===============================
+vcver/tests/scm/test_git.py:6
+  /work/src/vcver-0.2.12/vcver/tests/scm/test_git.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.linux - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.linux
+vcver/tests/scm/test_git.py:23
+  /work/src/vcver-0.2.12/vcver/tests/scm/test_git.py:23: PytestUnknownMarkWarning: Unknown pytest.mark.win32 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.win32
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED vcver/tests/test_full.py::test_happy_case - vcver.exception.VersionerE...
+FAILED vcver/tests/test_full.py::test_child_directory_detected_as_git_repo - ...
+2 failed, 27 passed, 5 skipped, 2 warnings in 0.08s
+===RUNNER===pytest
+===DONE===

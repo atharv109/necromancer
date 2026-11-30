@@ -1,0 +1,24 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: rotate_backups (unittest.loader._FailedTest.rotate_backups)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: rotate_backups
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/rotate-backups-8.1/rotate_backups/__init__.py", line 26, in <module>
+    from executor import ExternalCommandFailed
+  File "/tmp/.local/lib/python3.13/site-packages/executor/__init__.py", line 47, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

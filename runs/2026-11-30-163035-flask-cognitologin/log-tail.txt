@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/test_flask_cognitologin.py _______________
+ImportError while importing test module '/work/src/flask_cognitologin-0.1.5/tests/test_flask_cognitologin.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_flask_cognitologin.py:1: in <module>
+    from flask_cognitologin.cognitologin import CognitoLogin
+flask_cognitologin/__init__.py:2: in <module>
+    from .cognitologin import CognitoLogin
+flask_cognitologin/cognitologin.py:2: in <module>
+    from flask import session, request, current_app, _app_ctx_stack
+E   ImportError: cannot import name '_app_ctx_stack' from 'flask' (/tmp/.local/lib/python3.13/site-packages/flask/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_flask_cognitologin.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s
+===RUNNER===pytest
+===DONE===

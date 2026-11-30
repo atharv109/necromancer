@@ -1,0 +1,13 @@
+..................F.........                                             [100%]
+=================================== FAILURES ===================================
+________________________ TestIsNumberLike.test_array_0D ________________________
+self = <tests.test_helpers.TestIsNumberLike testMethod=test_array_0D>
+    def test_array_0D(self):
+>       self.assertTrue(sh.is_number_like(np.array([1])))
+E       AssertionError: False is not true
+tests/test_helpers.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_helpers.py::TestIsNumberLike::test_array_0D - AssertionErro...
+1 failed, 27 passed in 0.94s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+E       assert ModuleNotFoundError("No module named 'sklearn.metrics.scorer'") == None
+scikit_ext/tests/test_scorers.py:31: AssertionError
+_______________________________ test_time_scorer _______________________________
+    def test_time_scorer():
+        # load sample data
+        data = load_iris()
+        X = data.data
+        y = data.target
+        # initialize model
+        acc_scorer = make_scorer(accuracy_score)
+>       latency_score = TimeScorer(
+                        ^^^^^^^^^^
+            None, 1, {"unit": False, "n_iter": 25, "scoring": acc_scorer, "tradeoff": 0.01})
+E       NameError: name 'TimeScorer' is not defined
+scikit_ext/tests/test_scorers.py:41: NameError
+_______________________________ test_mem_scorer ________________________________
+    def test_mem_scorer():
+        # load sample data
+        data = load_iris()
+        X = data.data
+        y = data.target
+        # initialize model
+        acc_scorer = make_scorer(accuracy_score)
+>       memory_score = MemoryScorer(
+                       ^^^^^^^^^^^^
+            None, 1, {"scoring": acc_scorer, "tradeoff": 100})
+E       NameError: name 'MemoryScorer' is not defined
+scikit_ext/tests/test_scorers.py:61: NameError
+_____________________________ test_combined_scorer _____________________________
+    def test_combined_scorer():
+        # load sample data
+        data = load_iris()
+        X = data.data
+        y = data.target
+        # initialize model
+        acc_scorer = make_scorer(accuracy_score)
+>       latency_score = TimeScorer(
+                        ^^^^^^^^^^
+            None, 1, {"unit": False, "n_iter": 25, "scoring": acc_scorer, "tradeoff": 0.01})
+E       NameError: name 'TimeScorer' is not defined
+scikit_ext/tests/test_scorers.py:81: NameError
+=========================== short test summary info ============================
+FAILED scikit_ext/tests/test_estimators.py::test_top_import - assert ImportEr...
+FAILED scikit_ext/tests/test_estimators.py::test_module_import - assert Impor...
+FAILED scikit_ext/tests/test_estimators.py::test_iter_random - NameError: nam...
+FAILED scikit_ext/tests/test_estimators.py::test_multi_gs - TypeError: Logist...
+FAILED scikit_ext/tests/test_estimators.py::test_oe - NameError: name 'Optimi...
+FAILED scikit_ext/tests/test_estimators.py::test_ovr_adj - NameError: name 'O...
+FAILED scikit_ext/tests/test_estimators.py::test_pruned - NameError: name 'Pr...
+FAILED scikit_ext/tests/test_estimators.py::test_zoom - NameError: name 'Zoom...
+FAILED scikit_ext/tests/test_init.py::test_star - assert ImportError("cannot ...
+FAILED scikit_ext/tests/test_init.py::test_module - assert ImportError("canno...
+FAILED scikit_ext/tests/test_scorers.py::test_top_import - assert ModuleNotFo...
+FAILED scikit_ext/tests/test_scorers.py::test_module_import - assert ModuleNo...
+FAILED scikit_ext/tests/test_scorers.py::test_time_scorer - NameError: name '...
+FAILED scikit_ext/tests/test_scorers.py::test_mem_scorer - NameError: name 'M...
+FAILED scikit_ext/tests/test_scorers.py::test_combined_scorer - NameError: na...
+15 failed, 1 passed in 1.69s
+===RUNNER===pytest
+===DONE===

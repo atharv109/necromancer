@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/fidding-flask-1.1.dev0/tests/conftest.py'.
+tests/conftest.py:19: in <module>
+    import flask
+flask/__init__.py:19: in <module>
+    from jinja2 import Markup, escape
+E   ImportError: cannot import name 'Markup' from 'jinja2' (/tmp/.local/lib/python3.13/site-packages/jinja2/__init__.py)
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,45 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting test/test_contextual_filter.py ________________
+ImportError while importing test module '/work/src/contextfun-0.7.0/test/test_contextual_filter.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_contextual_filter.py:2: in <module>
+    from contextfun import contextual_filter
+contextfun/__init__.py:2: in <module>
+    from pkg_resources import get_distribution, DistributionNotFound
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_________________ ERROR collecting test/test_contextual_map.py _________________
+ImportError while importing test module '/work/src/contextfun-0.7.0/test/test_contextual_map.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_contextual_map.py:2: in <module>
+    from contextfun import contextual_map
+contextfun/__init__.py:2: in <module>
+    from pkg_resources import get_distribution, DistributionNotFound
+E   ModuleNotFoundError: No module named 'pkg_resources'
+__________________ ERROR collecting test/test_performance.py ___________________
+ImportError while importing test module '/work/src/contextfun-0.7.0/test/test_performance.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_performance.py:1: in <module>
+    from contextfun import contextual_filter, contextual_map
+contextfun/__init__.py:2: in <module>
+    from pkg_resources import get_distribution, DistributionNotFound
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR test/test_contextual_filter.py
+ERROR test/test_contextual_map.py
+ERROR test/test_performance.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.08s
+===RUNNER===pytest
+===DONE===

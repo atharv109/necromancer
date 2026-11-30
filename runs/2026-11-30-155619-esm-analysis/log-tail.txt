@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ TestEsm_analysis.test_command_line_interface _________________
+self = <tests.test_esm_analysis.TestEsm_analysis testMethod=test_command_line_interface>
+    def test_command_line_interface(self):
+        """Test the CLI."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_esm_analysis.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_esm_analysis.py::TestEsm_analysis::test_command_line_interface
+1 failed in 0.54s
+===RUNNER===pytest
+===DONE===

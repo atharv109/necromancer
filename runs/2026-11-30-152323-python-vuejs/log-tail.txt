@@ -1,0 +1,38 @@
+.....F........F                                                          [100%]
+=================================== FAILURES ===================================
+_____________________ TestMainCli.test_main_cli_interface ______________________
+self = <tests.test_pyvue_cli.TestMainCli testMethod=test_main_cli_interface>
+    def test_main_cli_interface(self):
+        result = self.runner.invoke(cli.cli)
+>       self.assertEqual(0, result.exit_code)
+E       AssertionError: 0 != 2
+tests/test_pyvue_cli.py:19: AssertionError
+_______________________ TestVueJsCli.test_start_vue_app ________________________
+self = <tests.test_vue_cli.TestVueJsCli testMethod=test_start_vue_app>
+mock_startproject = <MagicMock name='startproject' id='139100334480352'>
+    @patch('python_vuejs.vuejs.VueJsBuilder.startproject')
+    def test_start_vue_app(self, mock_startproject):
+        result = self.runner.invoke(cli.cli, ['startvueapp', 'myapp'])
+>       self.assertEqual(-1, result.exit_code)
+E       AssertionError: -1 != 1
+tests/test_vue_cli.py:55: AssertionError
+=============================== warnings summary ===============================
+tests/test_django_cli.py::TestDjangoCli::test_djangofy
+  /work/src/python_vuejs-1.0.9/tests/test_django_cli.py:62: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with self.runner.isolated_filesystem():
+tests/test_django_cli.py::TestDjangoCli::test_djangofy_already_executed
+  /work/src/python_vuejs-1.0.9/tests/test_django_cli.py:113: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with self.runner.isolated_filesystem():
+tests/test_django_cli.py::TestDjangoCli::test_djbuild
+  /work/src/python_vuejs-1.0.9/tests/test_django_cli.py:26: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with self.runner.isolated_filesystem():
+tests/test_django_cli.py::TestDjangoCli::test_djstartvueapp_django_ok
+  /work/src/python_vuejs-1.0.9/tests/test_django_cli.py:123: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with self.runner.isolated_filesystem():
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_pyvue_cli.py::TestMainCli::test_main_cli_interface - Assert...
+FAILED tests/test_vue_cli.py::TestVueJsCli::test_start_vue_app - AssertionErr...
+2 failed, 13 passed, 4 warnings in 0.14s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+E   ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+__________ ERROR collecting src/smallvectors/tests/test_vector_2d.py ___________
+ImportError while importing test module '/work/src/smallvectors-0.7.0/src/smallvectors/tests/test_vector_2d.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/smallvectors/__init__.py:2: in <module>
+    from .utils import simeq
+src/smallvectors/utils.py:3: in <module>
+    from generic import promote
+/tmp/.local/lib/python3.13/site-packages/generic/__init__.py:21: in <module>
+    from .core import *
+/tmp/.local/lib/python3.13/site-packages/generic/core.py:9: in <module>
+    from collections import MutableMapping, Mapping
+E   ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+__________ ERROR collecting src/smallvectors/tests/test_vector_3d.py ___________
+ImportError while importing test module '/work/src/smallvectors-0.7.0/src/smallvectors/tests/test_vector_3d.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/smallvectors/__init__.py:2: in <module>
+    from .utils import simeq
+src/smallvectors/utils.py:3: in <module>
+    from generic import promote
+/tmp/.local/lib/python3.13/site-packages/generic/__init__.py:21: in <module>
+    from .core import *
+/tmp/.local/lib/python3.13/site-packages/generic/core.py:9: in <module>
+    from collections import MutableMapping, Mapping
+E   ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+__________ ERROR collecting src/smallvectors/tests/test_vector_4d.py ___________
+ImportError while importing test module '/work/src/smallvectors-0.7.0/src/smallvectors/tests/test_vector_4d.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/smallvectors/__init__.py:2: in <module>
+    from .utils import simeq
+src/smallvectors/utils.py:3: in <module>
+    from generic import promote
+/tmp/.local/lib/python3.13/site-packages/generic/__init__.py:21: in <module>
+    from .core import *
+/tmp/.local/lib/python3.13/site-packages/generic/core.py:9: in <module>
+    from collections import MutableMapping, Mapping
+E   ImportError: cannot import name 'MutableMapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR src/smallvectors/tests/test_direction.py
+ERROR src/smallvectors/tests/test_matrix_2x2.py
+ERROR src/smallvectors/tests/test_point.py
+ERROR src/smallvectors/tests/test_vector_2d.py
+ERROR src/smallvectors/tests/test_vector_3d.py
+ERROR src/smallvectors/tests/test_vector_4d.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+6 errors in 0.13s
+===RUNNER===pytest
+===DONE===
