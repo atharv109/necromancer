@@ -1,0 +1,193 @@
+{
+  "frames": [
+    {
+      "name": "hero",
+      "cam": {
+        "progress": 0,
+        "cam": [
+          0,
+          1.8,
+          164
+        ]
+      },
+      "visible": [],
+      "rise": null,
+      "counter": "0",
+      "storyNumbers": [
+        "47",
+        "0 \u2192 730"
+      ]
+    },
+    {
+      "name": "curse",
+      "cam": {
+        "progress": 0.2114,
+        "cam": [
+          8.5,
+          1.5,
+          149.4
+        ]
+      },
+      "visible": [
+        "PEP 594 Catacombs",
+        "imp Vault"
+      ],
+      "rise": null,
+      "counter": "0",
+      "storyNumbers": [
+        "47",
+        "0 \u2192 730"
+      ]
+    },
+    {
+      "name": "crypt",
+      "cam": {
+        "progress": 0.7351,
+        "cam": [
+          50,
+          1.7,
+          -62
+        ]
+      },
+      "visible": [],
+      "rise": {
+        "progress": 0.7351,
+        "emissive": 1.47,
+        "t": 3.25
+      },
+      "counter": "221",
+      "storyNumbers": [
+        "47",
+        "0 \u2192 730"
+      ]
+    },
+    {
+      "name": "rising",
+      "cam": {
+        "progress": 0.4701,
+        "cam": [
+          43.1,
+          6.6,
+          -112.4
+        ]
+      },
+      "visible": [],
+      "rise": {
+        "progress": 0.4701,
+        "emissive": 1.7,
+        "t": 9.29
+      },
+      "counter": "221",
+      "storyNumbers": [
+        "47",
+        "0 \u2192 730"
+      ]
+    },
+    {
+      "name": "explore",
+      "cam": null,
+      "visible": [
+        "undeclared dependency Mausoleum",
+        "test-expectation drift Garden"
+      ],
+      "rise": null,
+      "counter": "0",
+      "storyNumbers": [
+        "47",
+        "0 \u2192 730"
+      ]
+    }
+  ],
+  "stats": {
+    "stats": {
+      "instances": 30173,
+      "drawCalls": 1,
+      "pools": 15
+    },
+    "cam": null,
+    "onScreen": {
+      "instances": 30173,
+      "pools": 15,
+      "title": "Necromancer"
+    },
+    "signs": [
+      {
+        "label": "pkg_resources Quarter",
+        "x": 0,
+        "z": -124.2
+      },
+      {
+        "label": "distutils Ruins",
+        "x": 128.6,
+        "z": -35.9
+      },
+      {
+        "label": "collections ABCs Yard",
+        "x": 129,
+        "z": 36
+      },
+      {
+        "label": "PEP 594 Catacombs",
+        "x": 80.3,
+        "z": 95.1
+      },
+      {
+        "label": "imp Vault",
+        "x": 0,
+        "z": 118.5
+      },
+      {
+        "label": "undeclared dependency Mausoleum",
+        "x": -82.3,
+        "z": 97.4
+      },
+      {
+        "label": "third-party change Chapel",
+        "x": -130.3,
+        "z": 36.4
+      },
+      {
+        "label": "test-expectation drift Garden",
+        "x": -144.1,
+        "z": -40.3
+      },
+      {
+        "label": "toolchain Works",
+        "x": -83.1,
+        "z": -98.4
+      }
+    ]
+  },
+  "contrast": [
+    {
+      "label": "subtitle 'raised and proven by their own tests'",
+      "ratio": 8.5,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "story line 'one stale file raised N packages'",
+      "ratio": 4.96,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "eyebrow 'THE RISING'",
+      "ratio": 4.73,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "counter (large text)",
+      "ratio": 4.38,
+      "threshold": 3.0,
+      "pass": true
+    },
+    {
+      "label": "story heading 'The versioneer Crypt'",
+      "ratio": 13.88,
+      "threshold": 4.5,
+      "pass": true
+    }
+  ]
+}

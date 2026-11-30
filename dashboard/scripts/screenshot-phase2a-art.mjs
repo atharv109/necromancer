@@ -6,7 +6,7 @@
  * Lenis's smooth-wheel loop). Reads window.__necro / __necroCam. Software GL
  * is NOT a real GPU number. Run after: npm run build
  */
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
@@ -40,9 +40,14 @@ try {
       cam: window.__necroCam ?? null,
       visible: window.__necroVisible ?? null,
       rise: window.__necroRise ?? null,
+      // on-screen copy, read from the DOM so the report can check it against the import
+      counter: document.querySelector('.necro-counter')?.textContent ?? null,
+      storyNumbers: [...document.querySelectorAll('.necro-story-line strong')].map((el) => el.textContent),
     }))
+    frames.push({ name, ...state })
     console.log(`frame ${name}: ${JSON.stringify(state)}`)
   }
+  const frames = []
   /** scroll so scrollState.progress === fraction, through Lenis (immediate). */
   const toProgress = async (fraction) => {
     await page.evaluate(() => window.__necroResume?.())
@@ -78,10 +83,12 @@ try {
   await page.waitForTimeout(1800)
   await shot('crypt')
 
-  // (c) rising with graves glowing — east of the crypt patch, after the last
-  // stone lands (the rise started when progress crossed RISE_TRIGGER above)
-  await toProgress(0.645)
-  await page.waitForTimeout(2600)
+  // (c) THE RISING, landed: chapter 5 starts at 470/1020 of the track, and its
+  // sticky panel holds the counter centred. Wait for the rise to finish
+  // (stagger 3.2 s + duration 1.15 s) and for the count-up to land.
+  await toProgress(0.4608 + 0.004)
+  await page.waitForFunction(() => (window.__necroRise?.t ?? 0) > 5.5, null, { timeout: 60000 })
+  await page.waitForTimeout(3000)
   await shot('rising')
 
   // (e) explore — free eye-level camera in the rows (capture only)
@@ -107,6 +114,7 @@ try {
   }))
   console.log(JSON.stringify(stats, null, 2))
   if (errors.length) throw new Error(`console errors:\n${errors.join('\n')}`)
+  writeFileSync(path.join(outDir, 'necro-phase2a-art-manifest.json'), JSON.stringify({ frames, stats }, null, 2))
   console.log('Phase 2a art frames captured with zero console errors')
 } finally {
   await browser?.close()

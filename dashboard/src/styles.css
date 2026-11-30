@@ -463,6 +463,18 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   pointer-events: none;
 }
 
+/* Soft ink scrim behind overlay copy so text stays AA over lit graves and fog */
+.necro-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 52% 46% at 50% 50%, rgba(14, 12, 11, 0.92) 0%, rgba(14, 12, 11, 0.74) 60%, rgba(14, 12, 11, 0) 100%);
+  pointer-events: none;
+}
+
+.necro-panel > * { position: relative; z-index: 1; }
+
 .necro-panel a { pointer-events: auto; }
 
 .necro-title {
@@ -505,7 +517,7 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .necro-sub {
   margin: 0.6rem 0 0;
   font-family: var(--body-font);
-  color: var(--ash);
+  color: var(--bone); /* ash measured 2.98:1 over the lit fog; bone passes AA */
   font-style: italic;
 }
 
