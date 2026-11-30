@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /work/src/cresbot-0.0.1
+configfile: tox.ini
+collecting ... collected 10 items
+tests/runescape/test_runedate.py::test_repr_epoch PASSED                 [ 10%]
+tests/runescape/test_runedate.py::test_str_epoch PASSED                  [ 20%]
+tests/runescape/test_runedate.py::test_from_datetime_epoch PASSED        [ 30%]
+tests/runescape/test_runedate.py::test_to_datetime_epoch PASSED          [ 40%]
+tests/runescape/test_runedate.py::test_to_iso8601_epoch PASSED           [ 50%]
+tests/runescape/test_runedate.py::test_eq_datetime_epoch PASSED          [ 60%]
+tests/runescape/test_runedate.py::test_lt_datetime_epoch PASSED          [ 70%]
+tests/runescape/test_runedate.py::test_le_datetime_epoch PASSED          [ 80%]
+tests/runescape/test_runedate.py::test_gt_datetime_epoch PASSED          [ 90%]
+tests/runescape/test_runedate.py::test_ge_datetime_epoch PASSED          [100%]
+============================== 10 passed in 0.09s ==============================
+===RUNNER===pytest
+===DONE===

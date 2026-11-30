@@ -1,0 +1,10 @@
+........................................................................ [ 92%]
+......                                                                   [100%]
+=============================== warnings summary ===============================
+fincura/model/document_file_create.py:191
+  /work/src/fincura-api-client-1.0.2/fincura/model/document_file_create.py:191: SyntaxWarning: invalid escape sequence '\&'
+    statements ([DocumentFileCreateStatements]):  By default, any document submitted to Fincura will be scanned for Income Statement and Balance Sheet information.  The engine can also be pointed at Tax Returns by setting a statement object with a &#x60;form_type&#x60; and &#x60;tax_year&#x60;. Supported tax form types: &#x60;1065&#x60;, &#x60;1040&#x60;, &#x60;1120&#x60;, &#x60;1120S&#x60;  &#x60;&#x60;&#x60; {     \&quot;borrower_uuid\&quot;: \&quot;6e...845ab1d\&quot;,     \&quot;media_type\&quot;: \&quot;application/pdf\&quot;,     \&quot;statements\&quot;: [         {           \&quot;form_type\&quot;: \&quot;1065\&quot;           \&quot;tax_year\&quot;: 2019         }       ] } &#x60;&#x60;&#x60;       . [optional]  # noqa: E501
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+78 passed, 1 warning in 0.26s
+===RUNNER===pytest
+===DONE===

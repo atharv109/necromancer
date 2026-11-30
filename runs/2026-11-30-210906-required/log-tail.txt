@@ -1,0 +1,7 @@
+ImportError while loading conftest '/work/src/required-0.4.0/tests/conftest.py'.
+tests/conftest.py:7: in <module>
+    class DummyCollector(pytest.collect.File):
+                         ^^^^^^^^^^^^^^
+E   AttributeError: module 'pytest' has no attribute 'collect'. Did you mean: 'Collector'?
+===RUNNER===pytest
+===DONE===

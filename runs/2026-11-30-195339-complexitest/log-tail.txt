@@ -1,0 +1,25 @@
+.....F............                                                       [100%]
+=================================== FAILURES ===================================
+_____________________ EstimatorTestCase.test_log_function ______________________
+self = <test_estimator.EstimatorTestCase testMethod=test_log_function>
+    def test_log_function(self):
+        def add_log(l, start=0):
+            if start == len(l) - 1:
+                return 0
+            return l[start] + add_log(l, (start + len(l)) // 2)
+        list_cache = []
+        def gen(n):
+            if n > len(list_cache):
+                list_cache.extend(np.random.randint(1000, size=n-len(list_cache)).tolist())
+            return list_cache[:n],
+        complexity = estimator.estimate_complexity(add_log, gen)
+>       self.assertEqual(complexity, estimator.LOG)
+E       AssertionError: 'linear' != 'logarithmic'
+E       - linear
+E       + logarithmic
+test/test_estimator.py:31: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_estimator.py::EstimatorTestCase::test_log_function - Asserti...
+1 failed, 17 passed in 2.05s
+===RUNNER===pytest
+===DONE===

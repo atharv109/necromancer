@@ -1,0 +1,60 @@
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(metafunc.fixturenames, test_data)
+../../../usr/local/lib/python3.13/site-packages/_pytest/python.py:144
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_record.py::TestCompare::test_noteq, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+tests/_test_record_base.py:31
+  /work/src/ndeflib-0.3.3/tests/_test_record_base.py:31: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_signature.py::TestSignatureRecord::test_compare_noteq, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(metafunc.fixturenames, test_data)
+tests/_test_record_base.py:31
+  /work/src/ndeflib-0.3.3/tests/_test_record_base.py:31: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_smartposter.py::TestActionRecord::test_compare_noteq, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(metafunc.fixturenames, test_data)
+tests/_test_record_base.py:31
+  /work/src/ndeflib-0.3.3/tests/_test_record_base.py:31: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_smartposter.py::TestSizeRecord::test_compare_noteq, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(metafunc.fixturenames, test_data)
+tests/_test_record_base.py:31
+  /work/src/ndeflib-0.3.3/tests/_test_record_base.py:31: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_smartposter.py::TestTypeRecord::test_compare_noteq, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(metafunc.fixturenames, test_data)
+tests/_test_record_base.py:31
+  /work/src/ndeflib-0.3.3/tests/_test_record_base.py:31: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_smartposter.py::TestSmartposterRecord::test_compare_noteq, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(metafunc.fixturenames, test_data)
+tests/_test_record_base.py:31
+  /work/src/ndeflib-0.3.3/tests/_test_record_base.py:31: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_text.py::TestTextRecord::test_compare_noteq, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(metafunc.fixturenames, test_data)
+tests/_test_record_base.py:31
+  /work/src/ndeflib-0.3.3/tests/_test_record_base.py:31: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_uri.py::TestUriRecord::test_compare_noteq, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(metafunc.fixturenames, test_data)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_record.py::TestValueToAscii
+ERROR tests/test_record.py::TestValueToLatin
+ERROR tests/test_record.py::TestValueToUnicode
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+17 warnings, 3 errors in 0.74s
+===RUNNER===pytest
+===DONE===

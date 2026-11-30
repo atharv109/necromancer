@@ -1,0 +1,60 @@
+        # check if message wrapping works
+        @pass_k_of_n(1, 1, 'fnord')
+        def test_mock(msg=None):
+            if msg:
+                assert False, msg
+            assert False
+        # custom message only
+        try:
+>           test_mock()
+mosquito/tests/test_utils.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mosquito/tests/utils.py:63: in method_wrapper
+    raise error
+mosquito/tests/utils.py:52: in method_wrapper
+    test_method(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+msg = None
+    @pass_k_of_n(1, 1, 'fnord')
+    def test_mock(msg=None):
+        if msg:
+            assert False, msg
+>       assert False
+E       assert False -- fnord
+mosquito/tests/test_utils.py:55: AssertionError
+During handling of the above exception, another exception occurred:
+self = <mosquito.tests.test_utils.TestFunctions testMethod=test_k_of_n>
+    def test_k_of_n(self):
+        # check logical correctness
+        for k, n in [(2, 3), (2, 4), (3, 5)]:
+            for i in range(2**n):
+                # integer to bit tuple (big endian)
+                ibit = tuple((i >> j) & 1 for j in range(n))
+                states = iter(ibit)
+                @pass_k_of_n(k, n)
+                def test_mock():
+                    assert next(states)
+                if sum(ibit) >= k:
+                    test_mock()
+                else:
+                    with self.assertRaises(AssertionError):
+                        test_mock()
+        # check if message wrapping works
+        @pass_k_of_n(1, 1, 'fnord')
+        def test_mock(msg=None):
+            if msg:
+                assert False, msg
+            assert False
+        # custom message only
+        try:
+            test_mock()
+            self.fail()
+        except AssertionError as error:
+>           self.assertNotIn('--', str(error))
+E           AssertionError: '--' unexpectedly found in 'assert False -- fnord'
+mosquito/tests/test_utils.py:63: AssertionError
+=========================== short test summary info ============================
+FAILED mosquito/tests/test_utils.py::TestFunctions::test_k_of_n - AssertionEr...
+1 failed, 43 passed in 1.28s
+===RUNNER===pytest
+===DONE===

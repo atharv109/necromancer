@@ -1,0 +1,16 @@
+ImportError while loading conftest '/work/src/RSSscpi-0.1.0.dev1/tests/conftest.py'.
+tests/conftest.py:14: in <module>
+    from RSSscpi import ZVA, ZNB
+/tmp/.local/lib/python3.13/site-packages/RSSscpi/__init__.py:3: in <module>
+    from .ZNB import ZNB
+/tmp/.local/lib/python3.13/site-packages/RSSscpi/ZNB.py:8: in <module>
+    from .gen import ZNB_gen
+/tmp/.local/lib/python3.13/site-packages/RSSscpi/gen/__init__.py:3: in <module>
+    from .ZNB_gen import ZNB_gen
+/tmp/.local/lib/python3.13/site-packages/RSSscpi/gen/ZNB_gen.py:4: in <module>
+    from RSSscpi.Instrument import Instrument
+/tmp/.local/lib/python3.13/site-packages/RSSscpi/Instrument.py:11: in <module>
+    import visa
+E   ModuleNotFoundError: No module named 'visa'
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,24 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting test/test_space.py ______________________
+ImportError while importing test module '/work/src/semspaces-0.1.5/test/test_space.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_space.py:3: in <module>
+    from semspaces.space import SemanticSpace
+semspaces/space.py:15: in <module>
+    from . import space_io
+semspaces/space_io.py:15: in <module>
+    import fs.zipfs
+/tmp/.local/lib/python3.13/site-packages/fs/__init__.py:4: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR test/test_space.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.68s
+===RUNNER===pytest
+===DONE===

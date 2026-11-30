@@ -1,0 +1,29 @@
+...........ssssss..........................F                             [100%]
+=================================== FAILURES ===================================
+_____________________________ TestFile.test_proxy ______________________________
+self = <tabtools.tests.test_files.TestFile object at 0x7fc4c5f98a50>
+    def test_proxy(self):
+>       with open('tabtools/tests/files/sample1.tsv') as fd:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tabtools/tests/files/sample1.tsv'
+tabtools/tests/test_files.py:6: FileNotFoundError
+=============================== warnings summary ===============================
+tabtools/tests/test_awk.py: 11 warnings
+  /usr/local/lib/python3.13/ast.py:422: DeprecationWarning: visit_Num is deprecated; add visit_Constant
+    return visitor(node)
+tabtools/tests/test_awk.py: 11 warnings
+  /work/src/tabtools-0.6.0/tabtools/awk.py:412: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead
+    return [Expression(node.n)]
+tabtools/tests/test_awk.py::TestAWKNodeTransformer::test_transform_strftime
+  /usr/local/lib/python3.13/ast.py:422: DeprecationWarning: visit_Str is deprecated; add visit_Constant
+    return visitor(node)
+tabtools/tests/test_awk.py::TestAWKNodeTransformer::test_transform_strftime
+tabtools/tests/test_awk.py::TestAWKNodeTransformer::test_transform_strftime
+  /work/src/tabtools-0.6.0/tabtools/awk.py:471: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+    return [Expression("\"{}\"".format(node.s), title=node.s)]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tabtools/tests/test_files.py::TestFile::test_proxy - FileNotFoundError...
+1 failed, 37 passed, 6 skipped, 25 warnings in 0.11s
+===RUNNER===pytest
+===DONE===

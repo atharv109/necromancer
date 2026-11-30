@@ -1,0 +1,60 @@
+tests/test_latexipy.py:172: AttributeError
+___________________ TestSaveFigure.test_warns_if_no_figures ____________________
+self = <tests.test_latexipy.TestSaveFigure object at 0x76a249039590>
+    def test_warns_if_no_figures(self):
+        with patch('pathlib.Path.mkdir'), \
+                patch('matplotlib.pyplot.savefig'):
+            with pytest.warns(UserWarning):
+>               self.f()
+                ^^^^^^
+E               AttributeError: 'TestSaveFigure' object has no attribute 'f'
+tests/test_latexipy.py:185: AttributeError
+During handling of the above exception, another exception occurred:
+self = <tests.test_latexipy.TestSaveFigure object at 0x76a249039590>
+    def test_warns_if_no_figures(self):
+        with patch('pathlib.Path.mkdir'), \
+                patch('matplotlib.pyplot.savefig'):
+>           with pytest.warns(UserWarning):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E            Emitted warnings: [].
+tests/test_latexipy.py:184: Failed
+____________________ TestSaveFigure.test_saves_if_all_good _____________________
+self = <tests.test_latexipy.TestSaveFigure object at 0x76a248c41370>
+    def test_saves_if_all_good(self):
+        with patch('matplotlib.pyplot.tight_layout'), \
+                patch('pathlib.Path.mkdir'), \
+                patch('matplotlib.pyplot.savefig') as mock_savefig:
+>           self.f()
+            ^^^^^^
+E           AttributeError: 'TestSaveFigure' object has no attribute 'f'
+tests/test_latexipy.py:191: AttributeError
+______________ TestSaveFigure.test_saves_if_from_context_manager _______________
+self = <tests.test_latexipy.TestSaveFigure object at 0x76a29d3d5d50>
+    def test_saves_if_from_context_manager(self):
+        with patch('matplotlib.pyplot.tight_layout'), \
+                patch('pathlib.Path.mkdir'), \
+                patch('matplotlib.pyplot.savefig') as mock_savefig:
+>           self.f(from_context_manager=True)
+            ^^^^^^
+E           AttributeError: 'TestSaveFigure' object has no attribute 'f'
+tests/test_latexipy.py:198: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_latexipy.py::TestLatexify::test_raises_error_on_bad_backend
+FAILED tests/test_latexipy.py::TestTempParams::test_params_dict - AssertionEr...
+FAILED tests/test_latexipy.py::TestFigureSize::test_defaults - AttributeError...
+FAILED tests/test_latexipy.py::TestFigureSize::test_ratio_no_height - Attribu...
+FAILED tests/test_latexipy.py::TestFigureSize::test_ratio_height - AttributeE...
+FAILED tests/test_latexipy.py::TestFigureSize::test_height_no_ratio - Attribu...
+FAILED tests/test_latexipy.py::TestFigureSize::test_height_too_high - Attribu...
+FAILED tests/test_latexipy.py::TestFigureSize::test_columns - AttributeError:...
+FAILED tests/test_latexipy.py::TestSaveFigure::test_raises_error_if_directory_does_not_exist
+FAILED tests/test_latexipy.py::TestSaveFigure::test_raises_error_if_directory_is_file
+FAILED tests/test_latexipy.py::TestSaveFigure::test_raises_error_if_no_permission_directory_does_not_exist
+FAILED tests/test_latexipy.py::TestSaveFigure::test_raises_error_if_no_permission_directory_exists
+FAILED tests/test_latexipy.py::TestSaveFigure::test_warns_if_no_figures - Fai...
+FAILED tests/test_latexipy.py::TestSaveFigure::test_saves_if_all_good - Attri...
+FAILED tests/test_latexipy.py::TestSaveFigure::test_saves_if_from_context_manager
+15 failed, 12 passed in 0.86s
+===RUNNER===pytest
+===DONE===

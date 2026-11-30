@@ -1,0 +1,60 @@
+                 readonly: bool=True, everythingtext: bool=False) -> None:
+        if root_package and root_path is not None:
+            raise ValueError("specify only one root argument")
+        if not readonly and not root_path:
+            raise ValueError("Read-write vfs requires root_path argument")
+        self.readonly = readonly
+        self.everythingtext = everythingtext
+        self.use_pkgutil = True
+        self.root = ""
+        if root_path:
+            self.root = os.path.abspath(os.path.normpath(str(root_path)))
+            self.use_pkgutil = False
+            if not os.path.isdir(self.root):
+                raise VfsError("root path doesn't exist: ", self.root)
+            if not os.access(self.root, os.R_OK):
+                raise VfsError("no read access: ", self.root)
+        else:
+            try:
+                test = pkgutil.get_data(root_package or "", "@dummy@")
+            except IOError:
+                test = b"okay"
+            except ImportError:
+                test = None
+            if test is None:
+>               raise VfsError("root package cannot be accessed")
+E               tale.vfs.VfsError: root package cannot be accessed
+tale/vfs.py:113: VfsError
+=============================== warnings summary ===============================
+tale/vfs.py:151: 1 warning
+tests/test_stories.py: 96 warnings
+  /work/src/tale-4.7/tale/vfs.py:151: DeprecationWarning: 'pkgutil.get_loader' is deprecated and slated for removal in Python 3.14; use importlib.util.find_spec() instead
+    loader = pkgutil.get_loader(self.root)
+tests/test_player.py::TestMudAccounts::test_ban
+tests/test_player.py::TestMudAccounts::test_dbcreate
+tests/test_player.py::TestMudAccounts::test_storydata
+  /work/src/tale-4.7/tale/accounts.py:244: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    result = conn.execute("INSERT INTO Account('name', 'email', 'pw_hash', 'pw_salt', 'created', 'banned') VALUES (?,?,?,?,?,?)",
+tests/test_player.py::TestMudAccounts::test_ban
+tests/test_player.py::TestMudAccounts::test_ban
+tests/test_player.py::TestMudAccounts::test_ban
+tests/test_player.py::TestMudAccounts::test_dbcreate
+tests/test_player.py::TestMudAccounts::test_storydata
+tests/test_player.py::TestMudAccounts::test_storydata
+  /work/src/tale-4.7/tale/accounts.py:138: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    acc = conn.execute("SELECT * FROM Account WHERE id=?", (account_id,)).fetchone()
+tests/test_stories.py::TestBuiltinDemoStory::test_story
+tests/test_stories.py::TestBuiltinDemoStory::test_story_verify
+  /work/src/tale-4.7/tale/story.py:143: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    tale_version = distutils.version.LooseVersion(tale_version_str)
+tests/test_stories.py::TestBuiltinDemoStory::test_story
+tests/test_stories.py::TestBuiltinDemoStory::test_story_verify
+  /work/src/tale-4.7/tale/story.py:144: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    tale_version_required = distutils.version.LooseVersion(self.config.requires_tale)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_util.py::TestVfs::test_vfs_contents - tale.vfs.VfsError: ro...
+FAILED tests/test_util.py::TestVfs::test_vfs_load_and_names - tale.vfs.VfsErr...
+2 failed, 265 passed, 110 warnings in 1.29s
+===RUNNER===pytest
+===DONE===

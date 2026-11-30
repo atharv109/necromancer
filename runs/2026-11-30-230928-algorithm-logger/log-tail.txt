@@ -1,0 +1,60 @@
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+algorithm_logger/__init__.py:1: in <module>
+    from .base import *
+algorithm_logger/base.py:1: in <module>
+    from syn.base import Base, Attr
+/tmp/.local/lib/python3.13/site-packages/syn/base/__init__.py:1: in <module>
+    from .b import *
+/tmp/.local/lib/python3.13/site-packages/syn/base/b/__init__.py:1: in <module>
+    from .meta import *
+/tmp/.local/lib/python3.13/site-packages/syn/base/b/meta.py:4: in <module>
+    from syn.base.a import Base
+/tmp/.local/lib/python3.13/site-packages/syn/base/a/__init__.py:1: in <module>
+    from .meta import *
+/tmp/.local/lib/python3.13/site-packages/syn/base/a/meta.py:2: in <module>
+    from syn.type.a import Type, This
+/tmp/.local/lib/python3.13/site-packages/syn/type/__init__.py:1: in <module>
+    from .a import *
+/tmp/.local/lib/python3.13/site-packages/syn/type/a/__init__.py:1: in <module>
+    from .type import *
+/tmp/.local/lib/python3.13/site-packages/syn/type/a/type.py:3: in <module>
+    from collections import Iterable
+E   ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+_____________________ ERROR collecting tests/test_base.py ______________________
+ImportError while importing test module '/work/src/algorithm-logger-0.0.1/tests/test_base.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_base.py:1: in <module>
+    from algorithm_logger import Base
+algorithm_logger/__init__.py:1: in <module>
+    from .base import *
+algorithm_logger/base.py:1: in <module>
+    from syn.base import Base, Attr
+/tmp/.local/lib/python3.13/site-packages/syn/base/__init__.py:1: in <module>
+    from .b import *
+/tmp/.local/lib/python3.13/site-packages/syn/base/b/__init__.py:1: in <module>
+    from .meta import *
+/tmp/.local/lib/python3.13/site-packages/syn/base/b/meta.py:4: in <module>
+    from syn.base.a import Base
+/tmp/.local/lib/python3.13/site-packages/syn/base/a/__init__.py:1: in <module>
+    from .meta import *
+/tmp/.local/lib/python3.13/site-packages/syn/base/a/meta.py:2: in <module>
+    from syn.type.a import Type, This
+/tmp/.local/lib/python3.13/site-packages/syn/type/__init__.py:1: in <module>
+    from .a import *
+/tmp/.local/lib/python3.13/site-packages/syn/type/a/__init__.py:1: in <module>
+    from .type import *
+/tmp/.local/lib/python3.13/site-packages/syn/type/a/type.py:3: in <module>
+    from collections import Iterable
+E   ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR algorithm_logger/tests/test_base.py
+ERROR tests/test_base.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.10s
+===RUNNER===pytest
+===DONE===

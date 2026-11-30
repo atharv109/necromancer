@@ -1,0 +1,60 @@
+                    stmt='[value + 2 for value in DATASET]',
+                    label='add'
+                ),
+                Kernel(
+                    stmt='[value * 2 for value in DATASET]',
+                    label='multiply'
+                )
+            ],
+            xlabel='dataset sizes',
+            title='test'
+        )
+>       bm.run(disable_tqdm=True)
+test/test_benchmark.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+perfbench/bench.py:164: in run
+    self._figure = self._create_figure(benchmark_results=results)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+perfbench/bench.py:359: in _create_figure
+    fig = plotly.graph_objs.FigureWidget(subplots)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[AttributeError("'FigureWidget' object has no attribute '_data'") raised in repr()] FigureWidget object at 0x755dd866b680>
+args = (Figure({
+    'data': [],
+    'layout': {'template': '...',
+               'xaxis': {'anchor': 'y', 'domain': [0.0, 1.0]},
+               'yaxis': {'anchor': 'x', 'domain': [0.0, 1.0]}}
+}),)
+kwargs = {}
+    def __init__(self, *args, **kwargs):
+>       raise ImportError("Please install anywidget to use the FigureWidget class")
+E       ImportError: Please install anywidget to use the FigureWidget class
+/tmp/.local/lib/python3.13/site-packages/plotly/missing_anywidget.py:13: ImportError
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/cerberus/validator.py:1614
+../../../tmp/.local/lib/python3.13/site-packages/cerberus/validator.py:1614
+../../../tmp/.local/lib/python3.13/site-packages/cerberus/validator.py:1614
+../../../tmp/.local/lib/python3.13/site-packages/cerberus/validator.py:1614
+../../../tmp/.local/lib/python3.13/site-packages/cerberus/validator.py:1614
+  /tmp/.local/lib/python3.13/site-packages/cerberus/validator.py:1614: DeprecationWarning: Methods for type testing are deprecated, use TypeDefinition and the 'types_mapping'-property of a Validator-instance instead.
+    warn(
+test/test_benchmark.py::TestBenchmark::test_dataset_factories
+  /tmp/.local/lib/python3.13/site-packages/plotly/tools.py:445: DeprecationWarning: plotly.tools.make_subplots is deprecated, please use plotly.subplots.make_subplots instead
+    warnings.warn(
+test/test_benchmark.py::TestBenchmark::test_results_are_not_ready
+  /work/src/perfbench-5.0.0/perfbench/bench.py:432: UserWarning: `orca` is not installed, this function can not be used.
+    warnings.warn('`orca` is not installed, this function can not be used.')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_benchmark.py::TestBenchmark::test_dataset_factories - Import...
+FAILED test/test_benchmark.py::TestBenchmark::test_extra_args - ImportError: ...
+FAILED test/test_benchmark.py::TestBenchmark::test_layout_sizes - ImportError...
+FAILED test/test_benchmark.py::TestBenchmark::test_plot - ImportError: Please...
+FAILED test/test_benchmark.py::TestBenchmark::test_plot_by_statistics - Impor...
+FAILED test/test_benchmark.py::TestBenchmark::test_results_are_not_ready - As...
+FAILED test/test_benchmark.py::TestBenchmark::test_save_as_html - ImportError...
+FAILED test/test_benchmark.py::TestBenchmark::test_save_as_png - ImportError:...
+8 failed, 6 passed, 7 warnings in 73.43s (0:01:13)
+===RUNNER===pytest
+===DONE===

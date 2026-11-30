@@ -1,0 +1,27 @@
+.........................F.............................................. [ 92%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+______________________ CommandTests.test_commands_succeed ______________________
+self = <sudokutools.tests.test_shell.CommandTests testMethod=test_commands_succeed>
+    def test_commands_succeed(self):
+        """The shell executes valid commands without error."""
+        def print_overwrite(*args, **kwargs):
+            pass
+        def error_overwrite(*args, **kwargs):
+            error_overwrite.called = True
+        shell = Shell()
+        shell._print = print_overwrite
+        shell.error = error_overwrite
+        for command in SHELL_COMMANDS_SUCCEED:
+            error_overwrite.called = False
+            shell.execute_line(command)
+>           self.assertEqual(error_overwrite.called, False, command)
+E           AssertionError: True != False : help
+sudokutools/tests/test_shell.py:106: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[H[J
+=========================== short test summary info ============================
+FAILED sudokutools/tests/test_shell.py::CommandTests::test_commands_succeed
+1 failed, 77 passed in 14.44s
+===RUNNER===pytest
+===DONE===

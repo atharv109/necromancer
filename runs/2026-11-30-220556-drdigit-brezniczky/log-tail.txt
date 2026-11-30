@@ -1,0 +1,49 @@
+.............                                                            [100%]
+=============================== warnings summary ===============================
+tests/test_digit_correlations.py:6
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_correlations.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.correlations - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.correlations
+tests/test_digit_correlations.py:12
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_correlations.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.correlations - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.correlations
+tests/test_digit_correlations.py:18
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_correlations.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.correlations - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.correlations
+tests/test_digit_entropy.py:10
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_entropy.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.entropy - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.entropy
+tests/test_digit_entropy.py:22
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_entropy.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.entropy - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.entropy
+tests/test_digit_entropy.py:29
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_entropy.py:29: PytestUnknownMarkWarning: Unknown pytest.mark.entropy - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.entropy
+tests/test_digit_entropy.py:35
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_entropy.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.entropy - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.entropy
+tests/test_digit_filtering.py:8
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_filtering.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.digit_filtering - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.digit_filtering
+tests/test_digit_filtering.py:33
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_filtering.py:33: PytestUnknownMarkWarning: Unknown pytest.mark.digit_filtering - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.digit_filtering
+tests/test_digit_filtering.py:43
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_filtering.py:43: PytestUnknownMarkWarning: Unknown pytest.mark.digit_filtering - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.digit_filtering
+tests/test_digit_filtering.py:112
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_filtering.py:112: PytestUnknownMarkWarning: Unknown pytest.mark.digit_filtering - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.digit_filtering
+tests/test_twin_digits.py:5
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_twin_digits.py:5: PytestUnknownMarkWarning: Unknown pytest.mark.twins - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.twins
+tests/test_twin_digits.py:15
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_twin_digits.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.twins - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.twins
+tests/test_digit_correlations.py::test_get_col_mean_prob
+  /work/src/drdigit-brezniczky-0.0.17/tests/test_digit_correlations.py:26: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    df.set_index(["row"], inplace=True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 14 warnings in 3.30s
+===RUNNER===pytest
+===DONE===

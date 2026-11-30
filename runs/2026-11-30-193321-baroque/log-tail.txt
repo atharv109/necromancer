@@ -1,0 +1,60 @@
+baroque/__init__.py:3: in <module>
+    from .baroque import Baroque
+baroque/baroque.py:2: in <module>
+    from .datastructures import registries, counters
+baroque/datastructures/registries.py:2: in <module>
+    from . import bags
+baroque/datastructures/bags.py:2: in <module>
+    from baroque.entities.reactor import Reactor
+baroque/entities/reactor.py:1: in <module>
+    from baroque.utils import timestamp as ts
+baroque/utils/timestamp.py:1: in <module>
+    import pytz
+/tmp/.local/lib/python3.13/site-packages/pytz/__init__.py:32: in <module>
+    from pytz.lazy import LazyDict, LazyList, LazySet
+/tmp/.local/lib/python3.13/site-packages/pytz/lazy.py:5: in <module>
+    from collections import Mapping as DictMixin
+E   ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+________________ ERROR collecting tests/utils/test_timestamp.py ________________
+ImportError while importing test module '/work/src/baroque-0.0.3/tests/utils/test_timestamp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tmp/.local/lib/python3.13/site-packages/pytz/lazy.py:3: in <module>
+    from UserDict import DictMixin
+E   ModuleNotFoundError: No module named 'UserDict'
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/utils/test_timestamp.py:2: in <module>
+    from baroque.utils import timestamp
+baroque/utils/timestamp.py:1: in <module>
+    import pytz
+/tmp/.local/lib/python3.13/site-packages/pytz/__init__.py:32: in <module>
+    from pytz.lazy import LazyDict, LazyList, LazySet
+/tmp/.local/lib/python3.13/site-packages/pytz/lazy.py:5: in <module>
+    from collections import Mapping as DictMixin
+E   ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/datastructures/test_eventcounter.py
+ERROR tests/datastructures/test_eventtypesbag.py
+ERROR tests/datastructures/test_eventtypesregistry.py
+ERROR tests/datastructures/test_reactorsbag.py
+ERROR tests/datastructures/test_reactorsregistry.py
+ERROR tests/datastructures/test_topicsregistry.py
+ERROR tests/defaults/test_events.py
+ERROR tests/defaults/test_eventtypes.py
+ERROR tests/entities/test_event.py
+ERROR tests/entities/test_eventtype.py
+ERROR tests/entities/test_reactor.py
+ERROR tests/entities/test_topic.py
+ERROR tests/persistence/test_dictbackend.py
+ERROR tests/test_baroque.py
+ERROR tests/test_configuration.py
+ERROR tests/utils/test_configreader.py
+ERROR tests/utils/test_importer.py
+ERROR tests/utils/test_timestamp.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 18 errors during collection !!!!!!!!!!!!!!!!!!!
+18 errors in 0.57s
+===RUNNER===pytest
+===DONE===

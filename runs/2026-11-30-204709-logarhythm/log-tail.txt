@@ -1,0 +1,36 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+logarhythm/__init__.py:14
+  /work/src/logarhythm-1.0.5/logarhythm/__init__.py:14: SyntaxWarning: invalid escape sequence '\_'
+    The recommended convention for naming and organizing loggers in the logging HOWTO documentation is to use \_\_name\_\_
+logarhythm/logarhythm.py:243
+  /work/src/logarhythm-1.0.5/logarhythm/logarhythm.py:243: SyntaxWarning: invalid escape sequence '\_'
+    Returns a Logger as defined in the logging module but default name is \_\_name\_\_ instead of root
+logarhythm/logarhythm.py:259
+  /work/src/logarhythm-1.0.5/logarhythm/logarhythm.py:259: SyntaxWarning: invalid escape sequence '\_'
+    Logs a message on the default logger (default = logger for \_\_name\_\_)
+logarhythm/logarhythm.py:282
+  /work/src/logarhythm-1.0.5/logarhythm/logarhythm.py:282: SyntaxWarning: invalid escape sequence '\_'
+    Logs a message on the default logger (default = logger for \_\_name\_\_)
+logarhythm/logarhythm.py:323
+  /work/src/logarhythm-1.0.5/logarhythm/logarhythm.py:323: SyntaxWarning: invalid escape sequence '\_'
+    Logs a message on the default logger (default = logger for \_\_name\_\_)
+logarhythm/logarhythm.py:344
+  /work/src/logarhythm-1.0.5/logarhythm/logarhythm.py:344: SyntaxWarning: invalid escape sequence '\_'
+    Logs a message on the default logger (default = logger for \_\_name\_\_)
+logarhythm/logarhythm.py:365
+  /work/src/logarhythm-1.0.5/logarhythm/logarhythm.py:365: SyntaxWarning: invalid escape sequence '\_'
+    Logs a message on the default logger (default = logger for \_\_name\_\_)
+logarhythm/logarhythm.py:395
+  /work/src/logarhythm-1.0.5/logarhythm/logarhythm.py:395: SyntaxWarning: invalid escape sequence '\_'
+    Logs a message on the default logger (default = logger for \_\_name\_\_)
+logarhythm/logarhythm.py:235
+  /work/src/logarhythm-1.0.5/logarhythm/logarhythm.py:235: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if name is None or name is '.':
+logarhythm/logarhythm.py:245
+  /work/src/logarhythm-1.0.5/logarhythm/logarhythm.py:245: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if name is None or name is '.':
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 10 warnings in 5.09s
+===RUNNER===pytest
+===DONE===

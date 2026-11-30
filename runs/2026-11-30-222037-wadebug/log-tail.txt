@@ -1,0 +1,18 @@
+........................................................................ [ 93%]
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+wadebug/wa_actions/implementations/check_mysql_version.py:15
+  /work/src/wadebug-0.1.5/wadebug/wa_actions/implementations/check_mysql_version.py:15: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    MIN_MYSQL_VERSION = LooseVersion("5.7")
+wadebug/wa_actions/implementations/check_mysql_version.py:16
+  /work/src/wadebug-0.1.5/wadebug/wa_actions/implementations/check_mysql_version.py:16: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    MAX_MYSQL_VERSION = LooseVersion("8")
+wadebug/tests/test_cli.py::TestCli::test_cli_should_not_throw_by_default
+  /tmp/.local/lib/python3.13/site-packages/outdated/utils.py:14: OutdatedCheckFailedWarning: Failed to check for latest version of package.
+  Set the environment variable OUTDATED_RAISE_EXCEPTION=1 for a full traceback.
+  Set the environment variable OUTDATED_IGNORE=1 to disable these warnings.
+    return warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+77 passed, 3 warnings in 0.45s
+===RUNNER===pytest
+===DONE===

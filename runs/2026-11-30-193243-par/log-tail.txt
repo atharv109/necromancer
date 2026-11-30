@@ -1,0 +1,15 @@
+..........................................                               [100%]
+=============================== warnings summary ===============================
+test/test_md.py:123
+  /work/src/par-1.3.4/test/test_md.py:123: SyntaxWarning: invalid escape sequence '\_'
+    ... a\_ --
+par/md.py:233
+  /work/src/par-1.3.4/par/md.py:233: SyntaxWarning: invalid escape sequence '\('
+    def refer_image_title(): return [literal, literal1, '\(.*?\)']
+par/md.py:638
+  /work/src/par-1.3.4/par/md.py:638: SyntaxWarning: invalid escape sequence '\>'
+    tag.append('\></input> ')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+42 passed, 3 warnings in 0.04s
+===RUNNER===pytest
+===DONE===

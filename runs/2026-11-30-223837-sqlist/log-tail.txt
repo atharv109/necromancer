@@ -1,0 +1,37 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: sqlist (unittest.loader._FailedTest.sqlist)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: sqlist
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/sqlist-0.2.2/sqlist/__init__.py", line 9, in <module>
+    from collections import Iterable
+ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+======================================================================
+ERROR: tests.test (unittest.loader._FailedTest.tests.test)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/sqlist-0.2.2/tests/test.py", line 8, in <module>
+    import sqlist
+  File "/work/src/sqlist-0.2.2/sqlist/__init__.py", line 9, in <module>
+    from collections import Iterable
+ImportError: cannot import name 'Iterable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,60 @@
+realtimeaggregator/logs/log_templates_pb2.py:35: in <module>
+    _descriptor.FieldDescriptor(
+/tmp/.local/lib/python3.13/site-packages/google/protobuf/descriptor.py:679: in __new__
+    _message.Message._CheckCalledFromGeneratedFile()
+E   TypeError: Descriptors cannot be created directly.
+E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
+E   If you cannot immediately regenerate your protos, some other possible workarounds are:
+E    1. Downgrade the protobuf package to 3.20.x or lower.
+E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+E   
+E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+__________ ERROR collecting realtimeaggregator/tests/test_download.py __________
+realtimeaggregator/tests/test_download.py:4: in <module>
+    from .. import tasks
+realtimeaggregator/tasks/__init__.py:3: in <module>
+    from . import download
+realtimeaggregator/tasks/download.py:5: in <module>
+    from . import task
+realtimeaggregator/tasks/task.py:8: in <module>
+    from ..logs import log_templates_pb2
+realtimeaggregator/logs/log_templates_pb2.py:35: in <module>
+    _descriptor.FieldDescriptor(
+/tmp/.local/lib/python3.13/site-packages/google/protobuf/descriptor.py:679: in __new__
+    _message.Message._CheckCalledFromGeneratedFile()
+E   TypeError: Descriptors cannot be created directly.
+E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
+E   If you cannot immediately regenerate your protos, some other possible workarounds are:
+E    1. Downgrade the protobuf package to 3.20.x or lower.
+E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+E   
+E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+___________ ERROR collecting realtimeaggregator/tests/test_filter.py ___________
+realtimeaggregator/tests/test_filter.py:5: in <module>
+    from .. import tasks
+realtimeaggregator/tasks/__init__.py:3: in <module>
+    from . import download
+realtimeaggregator/tasks/download.py:5: in <module>
+    from . import task
+realtimeaggregator/tasks/task.py:8: in <module>
+    from ..logs import log_templates_pb2
+realtimeaggregator/logs/log_templates_pb2.py:35: in <module>
+    _descriptor.FieldDescriptor(
+/tmp/.local/lib/python3.13/site-packages/google/protobuf/descriptor.py:679: in __new__
+    _message.Message._CheckCalledFromGeneratedFile()
+E   TypeError: Descriptors cannot be created directly.
+E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
+E   If you cannot immediately regenerate your protos, some other possible workarounds are:
+E    1. Downgrade the protobuf package to 3.20.x or lower.
+E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+E   
+E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+=========================== short test summary info ============================
+ERROR realtimeaggregator/tests/test_archive.py - TypeError: Descriptors canno...
+ERROR realtimeaggregator/tests/test_compress.py - TypeError: Descriptors cann...
+ERROR realtimeaggregator/tests/test_download.py - TypeError: Descriptors cann...
+ERROR realtimeaggregator/tests/test_filter.py - TypeError: Descriptors cannot...
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.26s
+===RUNNER===pytest
+===DONE===

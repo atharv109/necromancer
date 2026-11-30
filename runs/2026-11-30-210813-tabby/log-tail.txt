@@ -1,0 +1,21 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/Tabby-0.4.0/tabby/fields.py:30: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if value is '':
+/work/src/Tabby-0.4.0/tabby/fields.py:34: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if value is '':
+/work/src/Tabby-0.4.0/tabby/fields.py:52: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if value is '':
+/work/src/Tabby-0.4.0/tabby/fields.py:69: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if value is '':
+/work/src/Tabby-0.4.0/tabby/fields.py:73: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if value is '':
+/work/src/Tabby-0.4.0/tabby/fields.py:89: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if value is '':
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.009s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

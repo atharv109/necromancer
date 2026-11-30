@@ -1,0 +1,60 @@
+__________ ERROR collecting tests/test_codon_harmony_util_logging.py ___________
+ImportError while importing test module '/work/src/codon_harmony-1.0.0/tests/test_codon_harmony_util_logging.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_codon_harmony_util_logging.py:8: in <module>
+    from codon_harmony.util import logging
+codon_harmony/__init__.py:4: in <module>
+    from .codon_harmony import main as runner
+codon_harmony/codon_harmony.py:9: in <module>
+    from Bio.Alphabet import IUPAC
+/tmp/.local/lib/python3.13/site-packages/Bio/Alphabet/__init__.py:20: in <module>
+    raise ImportError(
+E   ImportError: Bio.Alphabet has been removed from Biopython. In many cases, the alphabet can simply be ignored and removed from scripts. In a few cases, you may need to specify the ``molecule_type`` as an annotation on a SeqRecord for your script to work correctly. Please see https://biopython.org/wiki/Alphabet for more information.
+____________ ERROR collecting tests/test_codon_harmony_util_seq.py _____________
+ImportError while importing test module '/work/src/codon_harmony-1.0.0/tests/test_codon_harmony_util_seq.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_codon_harmony_util_seq.py:8: in <module>
+    import codon_harmony.util
+codon_harmony/__init__.py:4: in <module>
+    from .codon_harmony import main as runner
+codon_harmony/codon_harmony.py:9: in <module>
+    from Bio.Alphabet import IUPAC
+/tmp/.local/lib/python3.13/site-packages/Bio/Alphabet/__init__.py:20: in <module>
+    raise ImportError(
+E   ImportError: Bio.Alphabet has been removed from Biopython. In many cases, the alphabet can simply be ignored and removed from scripts. In a few cases, you may need to specify the ``molecule_type`` as an annotation on a SeqRecord for your script to work correctly. Please see https://biopython.org/wiki/Alphabet for more information.
+__________ ERROR collecting tests/test_codon_harmony_util_seq_opt.py ___________
+ImportError while importing test module '/work/src/codon_harmony-1.0.0/tests/test_codon_harmony_util_seq_opt.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_codon_harmony_util_seq_opt.py:8: in <module>
+    from codon_harmony.util import seq_opt
+codon_harmony/__init__.py:4: in <module>
+    from .codon_harmony import main as runner
+codon_harmony/codon_harmony.py:9: in <module>
+    from Bio.Alphabet import IUPAC
+/tmp/.local/lib/python3.13/site-packages/Bio/Alphabet/__init__.py:20: in <module>
+    raise ImportError(
+E   ImportError: Bio.Alphabet has been removed from Biopython. In many cases, the alphabet can simply be ignored and removed from scripts. In a few cases, you may need to specify the ``molecule_type`` as an annotation on a SeqRecord for your script to work correctly. Please see https://biopython.org/wiki/Alphabet for more information.
+=========================== short test summary info ============================
+ERROR tests/test_codon_harmony.py
+ERROR tests/test_codon_harmony_data.py
+ERROR tests/test_codon_harmony_util_codon_table_downloader.py
+ERROR tests/test_codon_harmony_util_codon_use.py
+ERROR tests/test_codon_harmony_util_logging.py
+ERROR tests/test_codon_harmony_util_seq.py
+ERROR tests/test_codon_harmony_util_seq_opt.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!!
+7 errors in 0.57s
+===RUNNER===pytest
+===DONE===

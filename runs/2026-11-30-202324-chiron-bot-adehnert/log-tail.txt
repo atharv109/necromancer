@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+chiron_bot/test_engine.py:10
+  /work/src/chiron-bot-adehnert-0.9.1/chiron_bot/test_engine.py:10: PytestCollectionWarning: cannot collect test class 'TestMessage' because it has a __init__ constructor (from: chiron_bot/test_engine.py)
+    class TestMessage(engine.Message):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.09s
+===RUNNER===pytest
+===DONE===

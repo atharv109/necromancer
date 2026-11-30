@@ -1,0 +1,60 @@
+    class TestCase01(TestCase):
+testauto_test/runner_test.py:15
+  /work/src/test-auto-1.0.2/testauto_test/runner_test.py:15: PytestCollectionWarning: cannot collect test class 'TestCase02' because it has a __init__ constructor (from: testauto_test/runner_test.py)
+    class TestCase02(TestCase):
+testauto_test/runner_test.py:21
+  /work/src/test-auto-1.0.2/testauto_test/runner_test.py:21: PytestCollectionWarning: cannot collect test class 'TestCase03' because it has a __init__ constructor (from: testauto_test/runner_test.py)
+    class TestCase03(TestCase):
+testauto_test/runner_test.py:29
+  /work/src/test-auto-1.0.2/testauto_test/runner_test.py:29: PytestCollectionWarning: cannot collect test class 'TestCase04' because it has a __init__ constructor (from: testauto_test/runner_test.py)
+    class TestCase04(TestCase):
+testauto_test/runner_test.py:37
+  /work/src/test-auto-1.0.2/testauto_test/runner_test.py:37: PytestCollectionWarning: cannot collect test class 'TestCase05' because it has a __init__ constructor (from: testauto_test/runner_test.py)
+    class TestCase05(TestCase):
+testauto/case.py:6
+  /work/src/test-auto-1.0.2/testauto/case.py:6: PytestCollectionWarning: cannot collect test class 'TestCasePriority' because it has a __init__ constructor (from: testauto_test/task_test.py)
+    class TestCasePriority(Enum):
+testauto/task.py:51
+  /work/src/test-auto-1.0.2/testauto/task.py:51: PytestCollectionWarning: cannot collect test class 'TestCasePriorityShouldBe' because it has a __init__ constructor (from: testauto_test/task_test.py)
+    class TestCasePriorityShouldBe(TestCaseFilter):
+testauto_test/task_test.py:7
+  /work/src/test-auto-1.0.2/testauto_test/task_test.py:7: PytestCollectionWarning: cannot collect test class 'TestCase01' because it has a __init__ constructor (from: testauto_test/task_test.py)
+    class TestCase01(TestCase):
+testauto_test/task_test.py:16
+  /work/src/test-auto-1.0.2/testauto_test/task_test.py:16: PytestCollectionWarning: cannot collect test class 'TestCase02' because it has a __init__ constructor (from: testauto_test/task_test.py)
+    class TestCase02(TestCase):
+testauto_test/task_test.py:25
+  /work/src/test-auto-1.0.2/testauto_test/task_test.py:25: PytestCollectionWarning: cannot collect test class 'TestCase03' because it has a __init__ constructor (from: testauto_test/task_test.py)
+    class TestCase03(TestCase):
+testauto_test/task_test.py:34
+  /work/src/test-auto-1.0.2/testauto_test/task_test.py:34: PytestCollectionWarning: cannot collect test class 'TestCase04' because it has a __init__ constructor (from: testauto_test/task_test.py)
+    class TestCase04(TestCase):
+testauto_test/core_test.py::test_task_func_01
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but testauto_test/core_test.py::test_task_func_01 returned <class 'testauto.task.DefaultTestTask'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+testauto_test/core_test.py::test_recorder_func
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but testauto_test/core_test.py::test_recorder_func returned <class 'testauto.recorder.DefaultTestRecorder'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+testauto_test/core_test.py::test_runner_func
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but testauto_test/core_test.py::test_runner_func returned <class 'testauto.runner.DefaultTestRunner'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+testauto_test/core_test.py::test_task_func_02
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but testauto_test/core_test.py::test_task_func_02 returned <class 'testauto.task.DefaultTestTask'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+testauto_test/core_test.py::test_task_func_03
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but testauto_test/core_test.py::test_task_func_03 returned <class 'testauto.task.DefaultTestTask'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 29 warnings in 0.04s
+===RUNNER===pytest
+===DONE===

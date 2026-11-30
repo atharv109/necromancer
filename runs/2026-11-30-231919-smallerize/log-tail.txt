@@ -1,0 +1,60 @@
+tests/test_smallerize.py:277: AssertionError
+______________ TestMinimizer.test_get_arm_probability_biased_coin ______________
+self = <tests.test_smallerize.TestMinimizer object at 0x72574ddc09d0>
+get_simple_minimizer = <function get_simple_minimizer.<locals>._create_minimizer at 0x72574df65120>
+    def test_get_arm_probability_biased_coin(self, get_simple_minimizer):
+        # These examples from the Han 2009 article introducing the
+        #   method
+        bcm_arms = [
+            Arm('AC', allocation_ratio=1),
+            Arm('PL', allocation_ratio=2),
+            Arm('DI', allocation_ratio=3)
+        ]
+        minimizer_bcm = get_simple_minimizer(
+            arms=bcm_arms,
+            probability_method='biased_coin'
+        )
+        ac_preferred = minimizer_bcm.get_arm_probability(
+            imbalances={'AC': 1, 'PL': 2, 'DI': 2}
+        )
+>       assert pytest.approx(ac_preferred['AC'], 0.7)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: approx() is not supported in a boolean context.
+E       Did you mean: `assert a == approx(b)`?
+tests/test_smallerize.py:463: AssertionError
+----------------------------- Captured stdout call -----------------------------
+preferred_p argument was not provided. Using default value of 0.6666666666666666
+______________________ TestMinimizer.test_ps1975_examples ______________________
+self = <tests.test_smallerize.TestMinimizer object at 0x72574e0ce620>
+example_table_one = <smallerize.smallerize.Minimizer object at 0x72574dec77f0>
+    def test_ps1975_examples(self, example_table_one):
+        """
+        Test calculation of imbalance as reported in section 3.4
+        of PS1975
+        """
+        minimizer = example_table_one
+        # New example participant as in PS1975
+        new_participant = {'Factor1': 'level1', 'Factor2': 'level2',
+                           'Factor3': 'level2'}
+        imbalance_scores = minimizer.get_new_total_imbalances(new_participant)
+        assert imbalance_scores['Arm1'] == 6
+        assert imbalance_scores['Arm2'] == 10
+        assert imbalance_scores['Arm3'] == 5
+        arm_probs = minimizer.get_arm_probability(imbalance_scores)
+>       assert pytest.approx(arm_probs['Arm3'], 2 / 3)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: approx() is not supported in a boolean context.
+E       Did you mean: `assert a == approx(b)`?
+tests/test_smallerize.py:626: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_smallerize.py::TestMinimizer::test_d_imbalance_methods - As...
+FAILED tests/test_smallerize.py::TestMinimizer::test_get_arm_probability_biased_coin
+FAILED tests/test_smallerize.py::TestMinimizer::test_ps1975_examples - Assert...
+3 failed, 44 passed, 1 warning in 0.13s
+===RUNNER===pytest
+===DONE===

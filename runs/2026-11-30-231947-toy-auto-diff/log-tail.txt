@@ -1,0 +1,60 @@
+__________________________ TestOpReshape.test_forward __________________________
+self = <tests.op.test_op_reshape.TestOpReshape testMethod=test_forward>
+    def test_forward(self):
+        val = np.arange(6)
+        wr = OpVariable(val).reshape(shape=(1, 2, 3))
+>       actual = wr.forward()
+                 ^^^^^^^^^^^^
+tests/op/test_op_reshape.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+auto_diff/op/operation.py:53: in forward
+    output = self._forward(feed_dict)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <auto_diff.op.op_reshape.OpReshape object at 0x72e39676cc30>
+feed_dict = {}
+    def _forward(self, feed_dict: Mapping[Union[str, OpPlaceholder], np.ndarray]) -> np.ndarray:
+        """Reshape the tensor."""
+>       return np.reshape(self.inputs[0].forward(feed_dict), newshape=self.shape)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: reshape() got an unexpected keyword argument 'newshape'
+auto_diff/op/op_reshape.py:24: TypeError
+______________________ TestSpConstSubTree.test_constants _______________________
+self = <tests.simple.test_sp_const_sub_tree.TestSpConstSubTree testMethod=test_constants>
+    def test_constants(self):
+>       x = OpConstant(np.arange(12)).reshape((3, 4)).transpose().simplify()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/simple/test_sp_const_sub_tree.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+auto_diff/op/operation.py:105: in simplify
+    return simplify(self)
+           ^^^^^^^^^^^^^^
+auto_diff/simple/simplify.py:12: in simplify
+    op = sim(op)
+         ^^^^^^^
+auto_diff/simple/sp_const_sub_tree.py:5: in sp_const_sub_tree
+    op.inputs = [sp_const_sub_tree(x) for x in op.inputs]
+                 ^^^^^^^^^^^^^^^^^^^^
+auto_diff/simple/sp_const_sub_tree.py:7: in sp_const_sub_tree
+    return OpConstant(op.forward())
+                      ^^^^^^^^^^^^
+auto_diff/op/operation.py:53: in forward
+    output = self._forward(feed_dict)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <auto_diff.op.op_reshape.OpReshape object at 0x72e396727d10>
+feed_dict = {}
+    def _forward(self, feed_dict: Mapping[Union[str, OpPlaceholder], np.ndarray]) -> np.ndarray:
+        """Reshape the tensor."""
+>       return np.reshape(self.inputs[0].forward(feed_dict), newshape=self.shape)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: reshape() got an unexpected keyword argument 'newshape'
+auto_diff/op/op_reshape.py:24: TypeError
+=========================== short test summary info ============================
+FAILED tests/op/test_op_flatten.py::TestOpFlatten::test_backward - TypeError:...
+FAILED tests/op/test_op_reshape.py::TestOpReshape::test_backward - TypeError:...
+FAILED tests/op/test_op_reshape.py::TestOpReshape::test_forward - TypeError: ...
+FAILED tests/simple/test_sp_const_sub_tree.py::TestSpConstSubTree::test_constants
+4 failed, 39 passed in 0.44s
+===RUNNER===pytest
+===DONE===

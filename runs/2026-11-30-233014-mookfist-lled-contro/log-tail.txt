@@ -1,0 +1,20 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+mookfist_lled_controller/bridge.py:23
+mookfist_lled_controller/bridge.py:23
+  /work/src/mookfist-lled-controller-0.1.5/mookfist_lled_controller/bridge.py:23: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if version is 4 or version is 5:
+mookfist_lled_controller/bridge.py:25
+  /work/src/mookfist-lled-controller-0.1.5/mookfist_lled_controller/bridge.py:25: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    elif version is 6:
+mookfist_lled_controller/bridge.py:60
+mookfist_lled_controller/bridge.py:60
+  /work/src/mookfist-lled-controller-0.1.5/mookfist_lled_controller/bridge.py:60: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if version is 4 or version is 5:
+mookfist_lled_controller/bridge.py:62
+  /work/src/mookfist-lled-controller-0.1.5/mookfist_lled_controller/bridge.py:62: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    elif version is  6:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 6 warnings in 0.02s
+===RUNNER===pytest
+===DONE===

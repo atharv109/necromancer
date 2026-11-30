@@ -1,0 +1,14 @@
+.....E                                                                   [100%]
+==================================== ERRORS ====================================
+____________________ ERROR at setup of test_benchmark_docid ____________________
+file /work/src/os-docid-0.5.7/tests/test_docid.py, line 59
+  def test_benchmark_docid(benchmark):
+E       fixture 'benchmark' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/os-docid-0.5.7/tests/test_docid.py:59
+=========================== short test summary info ============================
+ERROR tests/test_docid.py::test_benchmark_docid
+5 passed, 1 error in 0.11s
+===RUNNER===pytest
+===DONE===

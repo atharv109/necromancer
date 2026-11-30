@@ -1,0 +1,60 @@
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/jubatus_test/common/test_types.py:1: in <module>
+    from jubatus.common import *
+jubatus/__init__.py:3: in <module>
+    from jubatus.anomaly.client import Anomaly
+jubatus/anomaly/client.py:5: in <module>
+    import msgpackrpc
+/tmp/.local/lib/python3.13/site-packages/msgpackrpc/__init__.py:5: in <module>
+    from msgpackrpc.client import Client
+/tmp/.local/lib/python3.13/site-packages/msgpackrpc/client.py:2: in <module>
+    from msgpackrpc import session
+/tmp/.local/lib/python3.13/site-packages/msgpackrpc/session.py:4: in <module>
+    from msgpackrpc.transport import tcp
+/tmp/.local/lib/python3.13/site-packages/msgpackrpc/transport/tcp.py:2: in <module>
+    from tornado import tcpserver
+/tmp/.local/lib/python3.13/site-packages/tornado/tcpserver.py:27: in <module>
+    from tornado.iostream import IOStream, SSLIOStream
+/tmp/.local/lib/python3.13/site-packages/tornado/iostream.py:40: in <module>
+    from tornado.netutil import ssl_wrap_socket, ssl_match_hostname, SSLCertificateError, _client_ssl_defaults, _server_ssl_defaults
+/tmp/.local/lib/python3.13/site-packages/tornado/netutil.py:56: in <module>
+    import backports.ssl_match_hostname
+E   ModuleNotFoundError: No module named 'backports'
+_______________ ERROR collecting test/jubatus_test/test_util.py ________________
+ImportError while importing test module '/work/src/jubatus-1.1.0/test/jubatus_test/test_util.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/jubatus_test/test_util.py:7: in <module>
+    import msgpackrpc
+/tmp/.local/lib/python3.13/site-packages/msgpackrpc/__init__.py:5: in <module>
+    from msgpackrpc.client import Client
+/tmp/.local/lib/python3.13/site-packages/msgpackrpc/client.py:2: in <module>
+    from msgpackrpc import session
+/tmp/.local/lib/python3.13/site-packages/msgpackrpc/session.py:4: in <module>
+    from msgpackrpc.transport import tcp
+/tmp/.local/lib/python3.13/site-packages/msgpackrpc/transport/tcp.py:2: in <module>
+    from tornado import tcpserver
+/tmp/.local/lib/python3.13/site-packages/tornado/tcpserver.py:27: in <module>
+    from tornado.iostream import IOStream, SSLIOStream
+/tmp/.local/lib/python3.13/site-packages/tornado/iostream.py:40: in <module>
+    from tornado.netutil import ssl_wrap_socket, ssl_match_hostname, SSLCertificateError, _client_ssl_defaults, _server_ssl_defaults
+/tmp/.local/lib/python3.13/site-packages/tornado/netutil.py:56: in <module>
+    import backports.ssl_match_hostname
+E   ModuleNotFoundError: No module named 'backports'
+=========================== short test summary info ============================
+ERROR test/jubatus_test/common/test_client.py
+ERROR test/jubatus_test/common/test_datum.py
+ERROR test/jubatus_test/common/test_message_string_generator.py
+ERROR test/jubatus_test/common/test_types.py
+ERROR test/jubatus_test/test_util.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+5 errors in 0.30s
+===RUNNER===pytest
+===DONE===

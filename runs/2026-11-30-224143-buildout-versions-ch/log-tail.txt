@@ -1,0 +1,60 @@
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/buildout-versions-checker-1.10.0/bvc/tests.py", line 551, in test_write_indentation_zero
+    self.assertEquals(
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'VersionsConfigParserTestCase' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+======================================================================
+ERROR: test_write_low_indentation (bvc.tests.VersionsConfigParserTestCase.test_write_low_indentation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/buildout-versions-checker-1.10.0/bvc/tests.py", line 575, in test_write_low_indentation
+    self.assertEquals(
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'VersionsConfigParserTestCase' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+======================================================================
+ERROR: test_write_section (bvc.tests.VersionsConfigParserTestCase.test_write_section)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/buildout-versions-checker-1.10.0/bvc/tests.py", line 378, in test_write_section
+    self.assertEquals(
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'VersionsConfigParserTestCase' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+======================================================================
+ERROR: test_write_section_alpha_sorting (bvc.tests.VersionsConfigParserTestCase.test_write_section_alpha_sorting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/buildout-versions-checker-1.10.0/bvc/tests.py", line 414, in test_write_section_alpha_sorting
+    self.assertEquals(
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'VersionsConfigParserTestCase' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+======================================================================
+ERROR: test_write_section_ascii_sorting (bvc.tests.VersionsConfigParserTestCase.test_write_section_ascii_sorting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/buildout-versions-checker-1.10.0/bvc/tests.py", line 396, in test_write_section_ascii_sorting
+    self.assertEquals(
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'VersionsConfigParserTestCase' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+======================================================================
+ERROR: test_write_section_length_sorting (bvc.tests.VersionsConfigParserTestCase.test_write_section_length_sorting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/buildout-versions-checker-1.10.0/bvc/tests.py", line 433, in test_write_section_length_sorting
+    self.assertEquals(
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'VersionsConfigParserTestCase' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+======================================================================
+ERROR: test_write_section_low_indentation (bvc.tests.VersionsConfigParserTestCase.test_write_section_low_indentation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/buildout-versions-checker-1.10.0/bvc/tests.py", line 452, in test_write_section_low_indentation
+    self.assertEquals(
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'VersionsConfigParserTestCase' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?
+----------------------------------------------------------------------
+Ran 58 tests in 0.051s
+FAILED (errors=55)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

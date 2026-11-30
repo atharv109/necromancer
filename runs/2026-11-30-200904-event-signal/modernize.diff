@@ -1,0 +1,11 @@
+--- a/tests/test_basics.py
++++ b/tests/test_basics.py
+@@ -40,7 +40,7 @@
+     assert test['print_signal'] == (2, 2)  # No Change
+     assert test['another_signal'] == (3, 2)
+ 
+-    print(my_function.get_signal('my_signal'))
++    print((my_function.get_signal('my_signal')))
+     # print = [<function ...another_signal at 0x056076F0>]
+ 
+     my_function.block('my_signal')

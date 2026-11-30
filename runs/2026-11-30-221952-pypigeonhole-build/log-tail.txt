@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File "/tmp/pip-build-env-_b1u9e1u/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-_b1u9e1u/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-_b1u9e1u/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-_b1u9e1u/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 9, in <module>
+        File "/work/src/pypigeonhole-build-0.5.0/src/pypigeonhole_build/app_setup.py", line 4, in <module>
+          from pypigeonhole_build.dependency import Dependency, INSTALL, DEV, PIP
+        File "/work/src/pypigeonhole-build-0.5.0/src/pypigeonhole_build/dependency.py", line 19, in <module>
+          @dataclass
+           ^^^^^^^^^
+        File "/usr/local/lib/python3.13/dataclasses.py", line 1354, in dataclass
+          return wrap(cls)
+        File "/usr/local/lib/python3.13/dataclasses.py", line 1344, in wrap
+          return _process_class(cls, init, repr, eq, order, unsafe_hash,
+                                frozen, match_args, kw_only, slots,
+                                weakref_slot)
+        File "/usr/local/lib/python3.13/dataclasses.py", line 1008, in _process_class
+          cls_fields.append(_get_field(cls, name, type, kw_only))
+                            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/dataclasses.py", line 860, in _get_field
+          raise ValueError(f'mutable default {type(f.default)} for field '
+                           f'{f.name} is not allowed: use default_factory')
+      ValueError: mutable default <class 'pypigeonhole_build.dependency.Installer'> for field installer is not allowed: use default_factory
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/pypigeonhole-build-0.5.0' when getting requirements to build wheel

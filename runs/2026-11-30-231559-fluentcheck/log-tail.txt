@@ -1,0 +1,60 @@
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+check_obj = <fluentcheck.classes.check.Check object at 0x7fe031908410>
+    def is_yaml(check_obj):
+        check_obj.is_string()
+        try:
+            yaml.load(check_obj._val)
+        except Exception:
+>           raise CheckError('{} is not valid YAML'.format(check_obj._val))
+E           fluentcheck.exceptions.CheckError: hello is not valid YAML
+fluentcheck/assertions_check/strings.py:260: CheckError
+________________ TestIsStringsAssertions.test_is_not_yaml_fail _________________
+self = <fluentcheck.tests.tests_is.test_strings_is.TestIsStringsAssertions testMethod=test_is_not_yaml_fail>
+    def test_is_not_yaml_fail(self):
+        obj = """
+     ---
+      doe: "a deer, a female deer"
+      calling-birds:
+        - louie
+        - fred
+     """.strip()
+>       with self.assertRaises(CheckError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: CheckError not raised
+fluentcheck/tests/tests_is/test_strings_is.py:277: AssertionError
+__________________ TestIsStringsAssertions.test_is_yaml_pass ___________________
+check_obj = <fluentcheck.classes.check.Check object at 0x7fe0317f87d0>
+    def is_yaml(check_obj):
+        check_obj.is_string()
+        try:
+>           yaml.load(check_obj._val)
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+fluentcheck/assertions_check/strings.py:258: TypeError
+During handling of the above exception, another exception occurred:
+self = <fluentcheck.tests.tests_is.test_strings_is.TestIsStringsAssertions testMethod=test_is_yaml_pass>
+    def test_is_yaml_pass(self):
+        obj = "Hello world"
+>       self.assertIsInstance(Is(obj).yaml, Is)
+                              ^^^^^^^^^^^^
+fluentcheck/tests/tests_is/test_strings_is.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fluentcheck/assertions_is/strings.py:112: in yaml
+    self.check.is_yaml()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+check_obj = <fluentcheck.classes.check.Check object at 0x7fe0317f87d0>
+    def is_yaml(check_obj):
+        check_obj.is_string()
+        try:
+            yaml.load(check_obj._val)
+        except Exception:
+>           raise CheckError('{} is not valid YAML'.format(check_obj._val))
+E           fluentcheck.exceptions.CheckError: Hello world is not valid YAML
+fluentcheck/assertions_check/strings.py:260: CheckError
+=========================== short test summary info ============================
+FAILED fluentcheck/tests/tests_check/test_strings.py::TestStringsAssertions::test_is_not_yaml
+FAILED fluentcheck/tests/tests_check/test_strings.py::TestStringsAssertions::test_is_yaml
+FAILED fluentcheck/tests/tests_is/test_strings_is.py::TestIsStringsAssertions::test_is_not_yaml_fail
+FAILED fluentcheck/tests/tests_is/test_strings_is.py::TestIsStringsAssertions::test_is_yaml_pass
+4 failed, 265 passed in 0.39s
+===RUNNER===pytest
+===DONE===

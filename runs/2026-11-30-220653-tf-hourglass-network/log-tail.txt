@@ -1,0 +1,17 @@
+===INSTALLFAIL===
+Processing ./src/tf-hourglass-networks-0.0.1
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting tensorflow>=2.5.0 (from tf-hourglass-networks==0.0.1)
+  Downloading tensorflow-2.22.0-cp313-cp313-manylinux_2_27_x86_64.whl.metadata (4.5 kB)
+INFO: pip is looking at multiple versions of tf-hourglass-networks to determine which version is compatible with other requirements. This could take a while.
+ERROR: Could not find a version that satisfies the requirement tensorflow-addons (from tf-hourglass-networks) (from versions: none)
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: No matching distribution found for tensorflow-addons

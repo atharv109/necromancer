@@ -1,0 +1,60 @@
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+panci/tests/test_travis2tox.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+panci/travis2tox.py:23: in travis2tox
+    config = TravisConfig(in_file)
+             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <panci.travisconfig.TravisConfig object at 0x75ca88bbfce0>
+in_file = <_io.StringIO object at 0x75ca889bd000>
+    def __init__(self, in_file=None):
+        """Create an object from a file object or filename referencing a
+        ``.travis.yml`` file."""
+        if in_file:
+            if not hasattr(in_file, 'read'):
+                in_file = open(in_file, 'r')
+>           self.__dict__ = yaml.load(in_file)
+                            ^^^^^^^^^^^^^^^^^^
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+panci/travisconfig.py:26: TypeError
+_____________________ TravisToToxCommandsTests.test_script _____________________
+self = <panci.tests.test_travis2tox.TravisToToxCommandsTests testMethod=test_script>
+        def test_script(self):
+            travis = '''
+    language: python
+    python:
+      - 2.7
+    script:
+      - echo 1
+      - echo 2
+            '''
+>           tox_config = travis2tox(six.StringIO(travis))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+panci/tests/test_travis2tox.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+panci/travis2tox.py:23: in travis2tox
+    config = TravisConfig(in_file)
+             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <panci.travisconfig.TravisConfig object at 0x75ca88ba7410>
+in_file = <_io.StringIO object at 0x75ca889bd540>
+    def __init__(self, in_file=None):
+        """Create an object from a file object or filename referencing a
+        ``.travis.yml`` file."""
+        if in_file:
+            if not hasattr(in_file, 'read'):
+                in_file = open(in_file, 'r')
+>           self.__dict__ = yaml.load(in_file)
+                            ^^^^^^^^^^^^^^^^^^
+E           TypeError: load() missing 1 required positional argument: 'Loader'
+panci/travisconfig.py:26: TypeError
+=========================== short test summary info ============================
+FAILED panci/tests/test_travis2tox.py::TravisToToxCommandsTests::test_after_install
+FAILED panci/tests/test_travis2tox.py::TravisToToxCommandsTests::test_after_script
+FAILED panci/tests/test_travis2tox.py::TravisToToxCommandsTests::test_before_install
+FAILED panci/tests/test_travis2tox.py::TravisToToxCommandsTests::test_before_script
+FAILED panci/tests/test_travis2tox.py::TravisToToxCommandsTests::test_install
+FAILED panci/tests/test_travis2tox.py::TravisToToxCommandsTests::test_script
+6 failed, 32 passed in 0.08s
+===RUNNER===pytest
+===DONE===

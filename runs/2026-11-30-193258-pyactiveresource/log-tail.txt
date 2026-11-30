@@ -1,0 +1,60 @@
+             <ad-revenue type="decimal">1.5</ad-revenue>
+             <optimum-viewing-angle type="float">135</optimum-viewing-angle>
+             <resident type="symbol">yes</resident>
+           </topic>'''
+        expected_topic_dict = {
+            'title': 'The First Topic',
+            'author_name': 'David',
+            'id': 1,
+            'approved': True,
+            'replies_count': 0,
+            'replies_close_in': 2592000000,
+            'written_on': datetime.date(2003, 7, 16),
+>           'viewed_at': util.date_parse('2003-07-16T9:28Z'),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'content': {':message': 'Have a nice day',
+                        1: 'should be an integer',
+                        'array': [{'should-have-dashes': True,
+                                   'should_have_underscores': True}]},
+            'author_email_address': 'david@loudthinking.com',
+            'parent_id': None,
+            'ad_revenue': decimal.Decimal('1.5'),
+            'optimum_viewing_angle': 135.0,
+            'resident': 'yes'}
+E       TypeError: 'NoneType' object is not callable
+test/util_test.py:53: TypeError
+___________________ UtilTest.test_xml_to_dict_xsd_like_types ___________________
+self = <test.util_test.UtilTest testMethod=test_xml_to_dict_xsd_like_types>
+    def test_xml_to_dict_xsd_like_types(self):
+        bacon_xml = '''<bacon>
+            <weight type="double">0.5</weight>
+            <price type="decimal">12.50</price>
+            <chunky type="boolean"> 1 </chunky>
+            <expires-at type="dateTime">2007-12-25T12:34:56+0000</expires-at>
+            <notes type="string"></notes>
+            <illustration type="base64Binary">YmFiZS5wbmc=</illustration>
+            </bacon>'''
+        expected_bacon_dict = {
+            'weight': 0.5,
+            'chunky': True,
+            'price': decimal.Decimal('12.50'),
+>           'expires_at': util.date_parse('2007-12-25T12:34:56Z'),
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'notes': '',
+            'illustration': b'babe.png'}
+E       TypeError: 'NoneType' object is not callable
+test/util_test.py:220: TypeError
+=============================== warnings summary ===============================
+test/util_test.py::UtilTest::test_xml_to_dict_multiple_records_with_different_types
+test/util_test.py::UtilTest::test_xml_to_dict_multiple_records_with_different_types
+  /work/src/repo/pyactiveresource/util.py:396: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    return datetime.datetime.utcfromtimestamp(timestamp)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/util_test.py::UtilTest::test_xml_to_dict_multiple_records - TypeE...
+FAILED test/util_test.py::UtilTest::test_xml_to_dict_parses_datetime_timezones
+FAILED test/util_test.py::UtilTest::test_xml_to_dict_single_record - TypeErro...
+FAILED test/util_test.py::UtilTest::test_xml_to_dict_xsd_like_types - TypeErr...
+4 failed, 184 passed, 2 warnings in 0.25s
+===RUNNER===pytest
+===DONE===

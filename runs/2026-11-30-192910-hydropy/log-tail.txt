@@ -1,0 +1,60 @@
+            else:
+>               baseflow[i] = recession_time*baseflow[i-1]/(2.-recession_time) + \
+                ^^^^^^^^^^^
+                                secterm.values[i]
+E               ValueError: setting an array element with a sequence.
+hydropy/baseflow.py:34: ValueError
+_________ TestBaseflow.test_baseflow_get_bf_ihacres_returns_dataframe __________
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+The above exception was the direct cause of the following exception:
+self = <tests.test_baseflow.TestBaseflow testMethod=test_baseflow_get_bf_ihacres_returns_dataframe>
+    def test_baseflow_get_bf_ihacres_returns_dataframe(self):
+>       actual = hp.get_baseflow_ihacres(discharge, 0.5, 0.5, 0.0001)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_baseflow.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+flowserie =                Qtest
+2010-01-01  0.506851
+2010-01-02  1.414449
+2010-01-03 -2.361151
+2010-01-04 -1.255967
+2010-01-05  0...6  1.239606
+2010-04-07 -0.815196
+2010-04-08  1.618076
+2010-04-09 -0.375453
+2010-04-10 -0.176245
+[100 rows x 1 columns]
+recession_time = 0.5, baseflow_index = 0.5, alfa = 0.0001
+    def get_baseflow_ihacres(flowserie, recession_time, baseflow_index, alfa):
+        """
+        Parameters
+        ----------
+        flowserie :  pd.TimeSeries
+            River discharge flowserie
+        recession_time : float [0-1]
+            recession constant
+        Notes
+        ------
+        $$Q_b(i) = \frac{k}{1+C}Q_b(i-1) + \frac{C}{1+C}[Q(i)+\alpha Q(i-1)]$$
+        $\alpha$ < 0.
+        """
+        parC = baseflow_index
+        secterm = parC/(1 + parC)
+        baseflow = np.empty(flowserie.shape[0])
+        for i, timestep in enumerate(baseflow):
+            if i == 0:
+                baseflow[i] = 0.0
+            else:
+>               baseflow[i] = recession_time * baseflow[i-1]/(1 + parC) + \
+                ^^^^^^^^^^^
+                                secterm * (flowserie.values[i] +
+                                           alfa * flowserie.values[i-1])
+E               ValueError: setting an array element with a sequence.
+hydropy/baseflow.py:97: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_baseflow.py::TestBaseflow::test_baseflow_get_bf_boughton_returns_dataframe
+FAILED tests/test_baseflow.py::TestBaseflow::test_baseflow_get_bf_chapman_returns_dataframe
+FAILED tests/test_baseflow.py::TestBaseflow::test_baseflow_get_bf_ihacres_returns_dataframe
+3 failed, 7 passed, 2 skipped in 2.18s
+===RUNNER===pytest
+===DONE===

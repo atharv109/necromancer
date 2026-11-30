@@ -1,0 +1,60 @@
+  /work/src/pyclarity_lims-0.4.8/integration_tests/test_entities.py:155: PytestCollectionWarning: cannot collect test class 'TestProtocolStep' because it has a __init__ constructor (from: integration_tests/test_entities.py)
+    class TestProtocolStep(TestEntity):
+integration_tests/test_entities.py:162
+  /work/src/pyclarity_lims-0.4.8/integration_tests/test_entities.py:162: PytestCollectionWarning: cannot collect test class 'TestQueue' because it has a __init__ constructor (from: integration_tests/test_entities.py)
+    class TestQueue(TestEntity):
+tests/test_descriptors.py::TestStringDictionaryDescriptor::test__get__
+tests/test_descriptors.py::TestStringDictionaryDescriptor::test__set__
+tests/test_descriptors.py::TestSubTagDictionary::test___getitem__
+tests/test_descriptors.py::TestSubTagDictionary::test___setitem__
+tests/test_descriptors.py::TestSubTagDictionary::test___setitem__from_empty
+  /work/src/pyclarity_lims-0.4.8/pyclarity_lims/descriptors.py:362: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if root_node:
+tests/test_descriptors.py::TestPlacementDictionary::test___setitem__
+  /work/src/pyclarity_lims-0.4.8/pyclarity_lims/descriptors.py:336: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if elem1:
+tests/test_descriptors.py::TestQueuedArtifactList::test_parse
+tests/test_descriptors.py::TestQueuedArtifactList::test_parse_multipage
+tests/test_descriptors.py::TestQueuedArtifactList::test_parse_multipage
+tests/test_descriptors.py::TestQueuedArtifactList::test_parse_multipage
+tests/test_descriptors.py::TestQueuedArtifactList::test_set
+  /work/src/pyclarity_lims-0.4.8/pyclarity_lims/descriptors.py:808: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    while root:
+tests/test_descriptors.py::TestQueuedArtifactList::test_parse
+tests/test_descriptors.py::TestQueuedArtifactList::test_parse
+tests/test_descriptors.py::TestQueuedArtifactList::test_parse
+tests/test_descriptors.py::TestQueuedArtifactList::test_parse_multipage
+tests/test_descriptors.py::TestQueuedArtifactList::test_parse_multipage
+tests/test_descriptors.py::TestQueuedArtifactList::test_parse_multipage
+tests/test_descriptors.py::TestQueuedArtifactList::test_set
+tests/test_descriptors.py::TestQueuedArtifactList::test_set
+tests/test_descriptors.py::TestQueuedArtifactList::test_set
+  /work/src/pyclarity_lims-0.4.8/pyclarity_lims/descriptors.py:778: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if loc:
+tests/test_entities.py: 10 warnings
+  /work/src/pyclarity_lims-0.4.8/pyclarity_lims/descriptors.py:735: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if loc:
+tests/test_lims.py::TestLims::test_get_instances
+tests/test_lims.py::TestLims::test_get_instances
+tests/test_lims.py::TestLims::test_get_instances
+tests/test_lims.py::TestLims::test_get_instances
+tests/test_lims.py::TestLims::test_get_instances
+tests/test_lims.py::TestLims::test_get_instances
+tests/test_lims.py::TestLims::test_get_instances
+tests/test_lims.py::TestLims::test_get_instances
+  /work/src/pyclarity_lims-0.4.8/pyclarity_lims/lims.py:593: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    while root:  # Loop over all requested pages.
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_descriptors.py::TestStringDictionaryDescriptor::test__get__
+FAILED tests/test_descriptors.py::TestStringDictionaryDescriptor::test__set__
+FAILED tests/test_descriptors.py::TestSubTagDictionary::test___getitem__ - At...
+FAILED tests/test_descriptors.py::TestSubTagDictionary::test___setitem__ - At...
+FAILED tests/test_descriptors.py::TestSubTagDictionary::test___setitem__from_empty
+FAILED tests/test_entities.py::TestStepActions::test_escalation - AttributeEr...
+FAILED tests/test_lims.py::TestLims::test_create_batch - AttributeError: 'xml...
+FAILED tests/test_lims.py::TestLims::test_get_batch - AttributeError: 'xml.et...
+ERROR integration_tests/test_entities.py::test_all_entities
+8 failed, 92 passed, 56 warnings, 1 error in 0.51s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,11 @@
+--- a/tests/test_serializers.py
++++ b/tests/test_serializers.py
+@@ -335,7 +335,7 @@
+         # note: 'label' and 'description' is a minimal set of description
+         #       entries expected in each field
+         'label' in field_description and 'details' in field_description
+-        for field_description in description.values()
++        for field_description in list(description.values())
+     ])
+ 
+ 

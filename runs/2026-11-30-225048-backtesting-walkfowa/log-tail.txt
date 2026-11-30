@@ -1,0 +1,48 @@
+......................F.............................                     [100%]
+=================================== FAILURES ===================================
+____________________ test_dataclass_plot_ohlc[data_input0] _____________________
+data_input = {'date': ['2021-04-01', '2021-04-02', '2021-04-03'], 'open': [5.5, 6, 5.75], 'high': [5.8, 7, 6.75], 'low': [4.5, 5, 4.75], ...}
+    @pytest.mark.parametrize(
+        'data_input',
+        [data_sample_indicators_2]
+    )
+    def test_dataclass_plot_ohlc(data_input):
+        data = MockDataClass(data_input)
+>       data.plot_bokeh_ohlc()
+backtesting_walkfoward/tests/test_data_class.py:230: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backtesting_walkfoward/tests/test_data_class.py:17: in plot_bokeh_ohlc
+    raise e
+backtesting_walkfoward/tests/test_data_class.py:15: in plot_bokeh_ohlc
+    self.p, self.pv = bk.bokeh_df(self.dataframe, title)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backtesting_walkfoward/bokeh_plot.py:67: in bokeh_df
+    p = figure(plot_width=1500, plot_height=400, tools=TOOLS, title=title, x_axis_location="above")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/bokeh/plotting/_figure.py:226: in __init__
+    self._raise_attribute_error_with_matches(name, set(names) | set(opts.properties()))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = figure(id='p1027', ...), name = 'plot_width'
+properties = {'above', 'active_drag', 'active_inspect', 'active_multi', 'active_scroll', 'active_tap', ...}
+    def _raise_attribute_error_with_matches(self, name: str, properties: Iterable[str]) -> NoReturn:
+        if not settings.perform_error_diagnostics():
+            raise AttributeError(f"unexpected attribute {name!r} to {self.__class__.__name__}")
+        matches, text = difflib.get_close_matches(name.lower(), properties), "similar"
+        if not matches:
+            matches, text = sorted(properties), "possible"
+        from ..util.strings import nice_join
+>       raise AttributeError(f"unexpected attribute {name!r} to {self.__class__.__name__}, {text} attributes are {nice_join(matches)}")
+E       AttributeError: unexpected attribute 'plot_width' to figure, similar attributes are outer_width, width or min_width
+/tmp/.local/lib/python3.13/site-packages/bokeh/core/has_props.py:438: AttributeError
+=============================== warnings summary ===============================
+backtesting_walkfoward/tests/test_backtesting.py: 10 warnings
+backtesting_walkfoward/tests/test_data_class.py: 16 warnings
+  /work/src/backtesting_walkfoward-0.2/backtesting_walkfoward/data_class.py:75: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    data_input.dropna(inplace=True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backtesting_walkfoward/tests/test_data_class.py::test_dataclass_plot_ohlc[data_input0]
+1 failed, 51 passed, 26 warnings in 2.65s
+===RUNNER===pytest
+===DONE===

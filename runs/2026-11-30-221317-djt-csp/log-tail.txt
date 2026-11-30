@@ -1,0 +1,9 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+tests_djt_csp/test_parse_csp.py::TestCSPParser::test_cspparser_6
+  /usr/local/lib/python3.13/unittest/case.py:707: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method TestCSPParser.test_cspparser_6 of <tests_djt_csp.test_parse_csp.TestCSPParser testMethod=test_cspparser_6>>)
+    return self.run(*args, **kwds)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 1 warning in 0.22s
+===RUNNER===pytest
+===DONE===

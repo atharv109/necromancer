@@ -1,0 +1,20 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/statbasket-1.0.0/statbasket/statmethods.py:154: SyntaxWarning: invalid escape sequence '\s'
+  mean = \\frac{\sum_{i=1}^{n}x}{n}
+/work/src/statbasket-1.0.0/statbasket/statmethods.py:397: SyntaxWarning: invalid escape sequence '\s'
+  skewness = \\frac{(1/n)\sum_{i=1}^{n}(x_{i} - mean)^{3}}{stdev^3}
+/work/src/statbasket-1.0.0/statbasket/statmethods.py:420: SyntaxWarning: invalid escape sequence '\s'
+  s^2 = \\frac{\sum_{i=1}^{n}(x_{i} - mean)^{2}}{n - 1}
+/work/src/statbasket-1.0.0/statbasket/statmethods.py:442: SyntaxWarning: invalid escape sequence '\s'
+  s = \sqrt{s^2}
+/work/src/statbasket-1.0.0/statbasket/statmethods.py:453: SyntaxWarning: invalid escape sequence '\s'
+  SE = s/\sqrt{n}
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

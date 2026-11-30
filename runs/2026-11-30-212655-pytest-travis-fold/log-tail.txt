@@ -1,0 +1,6 @@
+Error while loading plugin "pytest11".
+pytest_travis_fold.py:16: in <module>
+    from py.builtin import _basestring
+E   ModuleNotFoundError: No module named 'py.builtin'; 'py' is not a package
+===RUNNER===pytest
+===DONE===

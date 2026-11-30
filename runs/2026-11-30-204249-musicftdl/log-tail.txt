@@ -1,0 +1,23 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_musicftdl.py ___________________
+tests/test_musicftdl.py:10: in <module>
+    from musicftdl import cli, musicftdl
+musicftdl/cli.py:7: in <module>
+    from musicftdl.models import DownloadArgs
+musicftdl/models.py:22: in <module>
+    class Consts(BaseModel):
+/tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_model_construction.py:217: in __new__
+    set_model_fields(cls, config_wrapper=config_wrapper, ns_resolver=ns_resolver, namespace_info=namespace_info)
+/tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_model_construction.py:543: in set_model_fields
+    fields, pydantic_extra_info, class_vars, private_attributes = collect_model_fields(
+/tmp/.local/lib/python3.13/site-packages/pydantic/_internal/_fields.py:365: in collect_model_fields
+    raise PydanticUserError(
+E   pydantic.errors.PydanticUserError: A non-annotated attribute was detected: `proxies = {'http': 'http://183.129.244.16:33238', 'https': 'https://183.129.244.16:33238'}`. All model fields require a type annotation; if `proxies` is not meant to be a field, you may be able to resolve this error by annotating it as a `ClassVar` or updating `model_config['ignored_types']`.
+E   
+E   For further information visit https://errors.pydantic.dev/2.14/u/model-field-missing-annotation
+=========================== short test summary info ============================
+ERROR tests/test_musicftdl.py - pydantic.errors.PydanticUserError: A non-anno...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.17s
+===RUNNER===pytest
+===DONE===

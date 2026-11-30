@@ -2,7 +2,7 @@
 
 Packages with no test files that install on python:3.8-slim with era dependencies and whose public top-level modules all import.
 
-Checked 930 of 70474 no-test packages; 513 are candidates.
+Checked 930 of 77745 no-test packages; 513 are candidates.
 
 | name | version | release date | public modules |
 |---|---|---|---|

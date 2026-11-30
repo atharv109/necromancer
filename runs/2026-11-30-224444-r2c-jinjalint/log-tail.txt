@@ -1,0 +1,60 @@
+    result = self(stream, index)
+             ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:80: in __call__
+    return self.wrapped_fn(stream, index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:275: in seq_parser
+    result = parser(stream, index).aggregate(result)
+             ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:80: in __call__
+    return self.wrapped_fn(stream, index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:150: in times_parser
+    result = self(stream, index).aggregate(result)
+             ^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:80: in __call__
+    return self.wrapped_fn(stream, index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:246: in alt_parser
+    result = parser(stream, index).aggregate(result)
+             ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:80: in __call__
+    return self.wrapped_fn(stream, index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:246: in alt_parser
+    result = parser(stream, index).aggregate(result)
+             ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:80: in __call__
+    return self.wrapped_fn(stream, index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:246: in alt_parser
+    result = parser(stream, index).aggregate(result)
+             ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:80: in __call__
+    return self.wrapped_fn(stream, index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:246: in alt_parser
+    result = parser(stream, index).aggregate(result)
+             ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:80: in __call__
+    return self.wrapped_fn(stream, index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:106: in bound_parser
+    next_parser = bind_fn(result.value)
+                  ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/parsy/__init__.py:117: in <lambda>
+    return self.bind(lambda res: success(combine_fn(*res)))
+                                         ^^^^^^^^^^^^^^^^
+jinjalint/parse.py:167: in _combine_jinja_element
+    parts = list(flatten(content[0]))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinjalint/util.py:9: in flatten
+    if (isinstance(el, collections.Iterable)
+                       ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'collections' has no attribute 'Iterable'
+=========================== short test summary info ============================
+ERROR jinjalint/lint_test.py - AttributeError: module 'collections' has no at...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.15s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+      expect(obj.add_to_list).args(var('value2'))
+      expect(obj.add_to_list).args(var('value3')).at_least_once()
+      obj.add_to_list('v1')
+      obj.add_to_list('v2')
+      obj.add_to_list('v3')
+      obj.add_to_list('v3')
+      self.assertRaises(UnexpectedCall, obj.add_to_list, 'v3a')
+>     assert_equals('v1', var('value1').value)
+      ^^^^^^^^^^^^^
+E     NameError: name 'assert_equals' is not defined
+tests/sample_test.py:284: NameError
+_____ SampleBaseTest.tests_expects_bound_method_any_order_with_fixed_maxes _____
+self = <tests.sample_test.SampleBaseTest testMethod=tests_expects_bound_method_any_order_with_fixed_maxes>
+    def tests_expects_bound_method_any_order_with_fixed_maxes(self):
+      obj = SampleBase()
+      expect(obj.bound_method).args(1).returns(2).any_order()
+      expect(obj.bound_method).args(3).returns(4).any_order()
+>     assert_equals(4, obj.bound_method(3))
+      ^^^^^^^^^^^^^
+E     NameError: name 'assert_equals' is not defined
+tests/sample_test.py:100: NameError
+________ SampleBaseTest.tests_expects_bound_method_any_order_with_mins _________
+self = <tests.sample_test.SampleBaseTest testMethod=tests_expects_bound_method_any_order_with_mins>
+    def tests_expects_bound_method_any_order_with_mins(self):
+      obj = SampleBase()
+      expect(obj.bound_method).args(1).returns(2).any_order().at_least_once()
+      expect(obj.bound_method).args(3).returns(4).any_order().at_least_once()
+>     assert_equals(4, obj.bound_method(3))
+      ^^^^^^^^^^^^^
+E     NameError: name 'assert_equals' is not defined
+tests/sample_test.py:108: NameError
+=========================== short test summary info ============================
+FAILED tests/functional_test.py::FunctionalTest::test_iterative_expectations
+FAILED tests/functional_test.py::FunctionalTest::test_properties_using_attr_name_on_an_instance_only
+FAILED tests/functional_test.py::FunctionalTest::test_properties_using_obj_ref_on_a_class_and_using_get_first
+FAILED tests/functional_test.py::FunctionalTest::test_properties_using_obj_ref_on_a_class_and_using_set_first
+FAILED tests/sample_test.py::SampleBaseTest::test_almost_equals_comparator - ...
+FAILED tests/sample_test.py::SampleBaseTest::test_expect_unbound_method_acts_as_any_instance
+FAILED tests/sample_test.py::SampleBaseTest::test_expects_any_order_without_count_modifiers
+FAILED tests/sample_test.py::SampleBaseTest::test_expects_bound_method_at_least_as_last_expectation
+FAILED tests/sample_test.py::SampleBaseTest::test_expects_bound_method_at_least_with_other_expectation_and_anyorder
+FAILED tests/sample_test.py::SampleBaseTest::test_expects_bound_method_at_least_with_other_expectation_and_no_anyorder
+FAILED tests/sample_test.py::SampleBaseTest::test_expects_bound_method_at_most
+FAILED tests/sample_test.py::SampleBaseTest::test_expects_bound_method_can_be_used_for_iterative_testing
+FAILED tests/sample_test.py::SampleBaseTest::test_expects_bound_method_returns
+FAILED tests/sample_test.py::SampleBaseTest::test_expects_class_method - Name...
+FAILED tests/sample_test.py::SampleBaseTest::test_expects_on_builtin_function
+FAILED tests/sample_test.py::SampleBaseTest::test_expects_property - NameErro...
+FAILED tests/sample_test.py::SampleBaseTest::test_function_comparator - NameE...
+FAILED tests/sample_test.py::SampleBaseTest::test_ignore_arg - NameError: nam...
+FAILED tests/sample_test.py::SampleBaseTest::test_in_comparator - NameError: ...
+FAILED tests/sample_test.py::SampleBaseTest::test_is_comparator - NameError: ...
+FAILED tests/sample_test.py::SampleBaseTest::test_regex_comparator - NameErro...
+FAILED tests/sample_test.py::SampleBaseTest::test_spy - NameError: name 'asse...
+FAILED tests/sample_test.py::SampleBaseTest::test_var_comparator - NameError:...
+FAILED tests/sample_test.py::SampleBaseTest::tests_expects_bound_method_any_order_with_fixed_maxes
+FAILED tests/sample_test.py::SampleBaseTest::tests_expects_bound_method_any_order_with_mins
+25 failed, 167 passed, 5 skipped in 0.27s
+===RUNNER===pytest
+===DONE===

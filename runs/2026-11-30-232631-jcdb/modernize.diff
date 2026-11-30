@@ -1,0 +1,68 @@
+--- a/jcdb/tests/core/inheritance.py
++++ b/jcdb/tests/core/inheritance.py
+@@ -30,11 +30,11 @@
+     def test_encode_basic(self):
+ 
+         i = Inheritant()
+-        self.assertEquals(i.encode(), '{"_type": "Inheritant"}')
++        self.assertEqual(i.encode(), '{"_type": "Inheritant"}')
+ 
+     ## --- decoding --- ##
+ 
+     def test_decode_basic(self):
+ 
+         i = Inheritant()
+-        self.assertEquals(i, Inheritant.decode(i.encode()))
++        self.assertEqual(i, Inheritant.decode(i.encode()))
+--- a/jcdb/tests/core/object.py
++++ b/jcdb/tests/core/object.py
+@@ -26,14 +26,14 @@
+     def test_encode_basic(self):
+ 
+         o = Object()
+-        self.assertEquals(o.encode(), '{"_type": "Object"}')
++        self.assertEqual(o.encode(), '{"_type": "Object"}')
+ 
+     def test_encode_attr(self):
+ 
+         o = Object()
+         o.attr_1 = 1
+         o.attr_2 = "hi"
+-        self.assertEquals(
++        self.assertEqual(
+             o.encode(), '{"_type": "Object", "attr_1": 1, "attr_2": "hi"}'
+         )
+ 
+@@ -42,7 +42,7 @@
+         o = Object()
+         o.attr_1 = 1
+         o.attr_2 = Object()
+-        self.assertEquals(
++        self.assertEqual(
+             o.encode(),
+             '{"_type": "Object", "attr_1": 1, "attr_2": {"_type": "Object"}}',
+         )
+@@ -52,7 +52,7 @@
+     def test_decode_basic(self):
+ 
+         o = Object()
+-        self.assertEquals(o, Object.decode(o.encode()))
++        self.assertEqual(o, Object.decode(o.encode()))
+ 
+     def test_decode_attr(self):
+ 
+@@ -60,7 +60,7 @@
+         o.a = "a"
+         o.num = 45959
+         o.x = {"lll": "3", "ll": 2, "l": 1}
+-        self.assertEquals(o, Object.decode(o.encode()))
++        self.assertEqual(o, Object.decode(o.encode()))
+ 
+     def test_decode_attr_obj(self):
+ 
+@@ -70,4 +70,4 @@
+         o.obj = Object()
+         o.obj.a = "a"
+         o.obj.obj = Object()
+-        self.assertEquals(o, Object.decode(o.encode()))
++        self.assertEqual(o, Object.decode(o.encode()))

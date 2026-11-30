@@ -1,0 +1,11 @@
+--- a/tests/test_target.py
++++ b/tests/test_target.py
+@@ -16,7 +16,7 @@
+         }
+         enhanced_map = target_mock.\
+             _enchance_profile_map(profile_params_map)
+-        for key in enhanced_map.keys():
++        for key in list(enhanced_map.keys()):
+             assert key.startswith('profile.')
+ 
+ 

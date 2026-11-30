@@ -1,0 +1,60 @@
+        argvtxt = __file__.split('/')[-1]
+        x, y, n = 1234, 'new_name', 'pi'
+        argvtxt += f' --x={x} --y {y} --n {n}'
+        sys.argv = argvtxt.split()
+        kwargs = struct(**dict(x=123, y='xyzabcc', z=False, n=None))
+        parsed_args = wildArgs(**kwargs)
+>       wArgsChk()
+wArgs/tests/test_wild.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+wArgs/tools.py:210: in chk_wArgs
+    these_args, unknown_args = thisparser.parse_known_args()
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/argparse.py:1936: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/argparse.py:1967: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.13/argparse.py:2686: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = ArgumentParser(prog='f3', usage=None, description=None, formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=False)
+status = 2
+message = 'f3: error: the following arguments are required: --test_int, --test_str\n'
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+/usr/local/lib/python3.13/argparse.py:2673: SystemExit
+----------------------------- Captured stdout call -----------------------------
+f1
+f2
+f3
+----------------------------- Captured stderr call -----------------------------
+usage: f3 --test_int TEST_INT --test_str TEST_STR [--test_float FLOAT]
+          [--test_none PYTHON_CODE]
+f3: error: the following arguments are required: --test_int, --test_str
+=========================== short test summary info ============================
+FAILED wArgs/tests/test_call.py::test_kwargs_passes - argparse.ArgumentError:...
+FAILED wArgs/tests/test_call.py::test_bool_kwargs_passes - argparse.ArgumentE...
+FAILED wArgs/tests/test_call.py::test_bool_kwargs_equalsexits - argparse.Argu...
+FAILED wArgs/tests/test_call.py::test_missing_required_args_fails - argparse....
+FAILED wArgs/tests/test_call.py::test_locally_passed_required_args_passes - a...
+FAILED wArgs/tests/test_class.py::test_defaults_passes - argparse.ArgumentErr...
+FAILED wArgs/tests/test_class.py::test_correct_const_inputs_spaces_passes - a...
+FAILED wArgs/tests/test_class.py::test_correct_const_inputs_equals_passes - a...
+FAILED wArgs/tests/test_class.py::test_correct_iter_inputs_spaces_passes - ar...
+FAILED wArgs/tests/test_class.py::test_correct_iter_inputs_equals_exits - arg...
+FAILED wArgs/tests/test_class.py::test_incorrect_iter_inputs_spaces_exits - a...
+FAILED wArgs/tests/test_class.py::test_int_float_incorrect_const_inputs_spaces_exits
+FAILED wArgs/tests/test_class.py::test_help_exits - argparse.ArgumentError: a...
+FAILED wArgs/tests/test_class.py::test_inheritance_defaults_passes - argparse...
+FAILED wArgs/tests/test_class.py::test_argv_passed_required_args_passes - arg...
+FAILED wArgs/tests/test_class.py::test_locally_passed_required_args_passes - ...
+FAILED wArgs/tests/test_class.py::test_inheritance_argv_passed_required_args_passes
+FAILED wArgs/tests/test_class.py::test_inheritance_locally_passed_required_args_passes
+FAILED wArgs/tests/test_wild.py::test_default_wild_kwargs_passes - SystemExit: 2
+19 failed, 8 passed in 0.70s
+===RUNNER===pytest
+===DONE===

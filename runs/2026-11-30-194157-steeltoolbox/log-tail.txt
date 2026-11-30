@@ -1,0 +1,60 @@
+            import numpy.strings as strings
+            return strings
+        if attr in __future_scalars__:
+            # And future warnings for those that will change, but also give
+            # the AttributeError
+            warnings.warn(
+                f"In the future `np.{attr}` will be defined as the "
+                "corresponding NumPy scalar.", FutureWarning, stacklevel=2)
+        if attr in __former_attrs__:
+            raise AttributeError(__former_attrs__[attr], name=None)
+        if attr in __expired_attributes__:
+            raise AttributeError(
+                f"`np.{attr}` was removed in the NumPy 2.0 release. "
+                f"{__expired_attributes__[attr]}",
+                name=None
+            )
+>       raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E       AttributeError: module 'numpy' has no attribute 'row_stack'
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:769: AttributeError
+=============================== warnings summary ===============================
+steel_toolbox/steel_design.py:954
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/steel_design.py:954: SyntaxWarning: invalid escape sequence '\p'
+    .. math:: N_{cr, tor} = {GJ + {\pi^2EI_w\over{L^2}}\over{r^2}}
+steel_toolbox/steel_design.py:281
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/steel_design.py:281: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if nominal is 'S355':
+steel_toolbox/steel_design.py:296
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/steel_design.py:296: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if nominal is 'S650':
+steel_toolbox/steel_design.py:651
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/steel_design.py:651: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if fab_quality is 'fcA':
+steel_toolbox/steel_design.py:653
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/steel_design.py:653: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    elif fab_quality is 'fcB':
+steel_toolbox/steel_design.py:655
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/steel_design.py:655: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    elif fab_quality is 'fcC':
+steel_toolbox/steel_design.py:670
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/steel_design.py:670: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if category is 'long':
+steel_toolbox/steel_design.py:830
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/steel_design.py:830: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if fab_class is 'fcA':
+steel_toolbox/steel_design.py:832
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/steel_design.py:832: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    elif fab_class is 'fcB':
+steel_toolbox/polygonal.py:621
+steel_toolbox/polygonal.py:621
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/polygonal.py:621: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if key[:2].isdigit() and (key[2] is 'F') or (key[2] is 'C'):
+steel_toolbox/analytic_geometry.py:9
+  /work/src/steeltoolbox-0.3.0/steel_toolbox/analytic_geometry.py:9: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
+    from scipy import odr
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_steel_toolbox.py::TestSteelToolbox::test_RealSpecimen - Att...
+1 failed, 2 passed, 12 warnings in 1.58s
+===RUNNER===pytest
+===DONE===

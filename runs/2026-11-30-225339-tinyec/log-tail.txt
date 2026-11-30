@@ -1,0 +1,21 @@
+.................                                                        [100%]
+=============================== warnings summary ===============================
+test/test_ec.py::TestCurve::test_when_specific_a_and_b_are_used_then_curve_is_singular
+  /work/src/tinyec-0.4.0/tinyec/ec.py:124: UserWarning: Point (1, 2) is not on curve ""undefined" => y^2 = x^3 + 0x + 0 (mod 23)"
+    warnings.warn("Point (%d, %d) is not on curve \"%s\"" % (self.x, self.y, self.curve))
+test/test_ec.py::TestCurve::test_when_specific_a_and_b_are_used_then_curve_is_singular
+  /work/src/tinyec-0.4.0/tinyec/ec.py:124: UserWarning: Point (1, 2) is not on curve ""undefined" => y^2 = x^3 + -3x + 2 (mod 23)"
+    warnings.warn("Point (%d, %d) is not on curve \"%s\"" % (self.x, self.y, self.curve))
+test/test_ec.py::TestCurve::test_when_specific_a_and_b_are_used_then_curve_is_singular
+  /work/src/tinyec-0.4.0/tinyec/ec.py:124: UserWarning: Point (1, 2) is not on curve ""undefined" => y^2 = x^3 + -3x + 1 (mod 23)"
+    warnings.warn("Point (%d, %d) is not on curve \"%s\"" % (self.x, self.y, self.curve))
+test/test_ec.py::TestCurve::test_when_specific_a_and_b_are_used_then_curve_is_singular
+  /work/src/tinyec-0.4.0/tinyec/ec.py:124: UserWarning: Point (1, 2) is not on curve ""undefined" => y^2 = x^3 + 2x + 2 (mod 23)"
+    warnings.warn("Point (%d, %d) is not on curve \"%s\"" % (self.x, self.y, self.curve))
+test/test_ec.py: 10 warnings
+  /work/src/tinyec-0.4.0/tinyec/ec.py:124: UserWarning: Point (1, 2) is not on curve ""undefined" => y^2 = x^3 + 2x + 3 (mod 97)"
+    warnings.warn("Point (%d, %d) is not on curve \"%s\"" % (self.x, self.y, self.curve))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+17 passed, 14 warnings in 0.37s
+===RUNNER===pytest
+===DONE===

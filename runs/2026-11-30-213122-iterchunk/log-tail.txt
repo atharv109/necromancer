@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+____________ ERROR collecting src/iterchunk/tests/chuncking_test.py ____________
+ImportError while importing test module '/work/src/iterchunk-0.0.2.dev0/src/iterchunk/tests/chuncking_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/iterchunk/tests/chuncking_test.py:4: in <module>
+    from iterchunk import chunk, chunk_with_index
+/tmp/.local/lib/python3.13/site-packages/iterchunk/__init__.py:3: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR src/iterchunk/tests/chuncking_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.07s
+===RUNNER===pytest
+===DONE===

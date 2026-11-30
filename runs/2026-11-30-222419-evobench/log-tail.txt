@@ -1,0 +1,60 @@
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/evobench-0.5.2/evobench/discrete/isg/data/IsingSpinGlass_pm_16_0.txt'
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+_____________________________ test_random_solution _____________________________
+isg = <evobench.discrete.isg.isg.IsingSpinGlass object at 0x76fde5c39160>
+    def test_random_solution(isg: IsingSpinGlass):
+>       solution = isg.random_solutions(1)[0]
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+evobench/discrete/isg/test/test_isg.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+evobench/discrete/discrete.py:48: in random_solutions
+    size=(population_size, self.genome_size)
+                           ^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/lazy/lazy.py:39: in __get__
+    inst.__dict__[name] = value = self.__func(inst)
+                                  ^^^^^^^^^^^^^^^^^
+evobench/discrete/isg/isg.py:69: in genome_size
+    return self.config.genome_size
+           ^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/lazy/lazy.py:39: in __get__
+    inst.__dict__[name] = value = self.__func(inst)
+                                  ^^^^^^^^^^^^^^^^^
+evobench/discrete/isg/isg.py:54: in config
+    return load(path)
+           ^^^^^^^^^^
+evobench/discrete/isg/parser.py:11: in load
+    with path.open() as file:
+         ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = PosixPath('/work/src/evobench-0.5.2/evobench/discrete/isg/data/IsingSpinGlass_pm_16_0.txt')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/evobench-0.5.2/evobench/discrete/isg/data/IsingSpinGlass_pm_16_0.txt'
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+=============================== warnings summary ===============================
+evobench/test/test_compound.py: 1 warning
+evobench/test/test_separable.py: 33 warnings
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=27) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED evobench/discrete/isg/test/test_isg.py::test_config - FileNotFoundErro...
+FAILED evobench/discrete/isg/test/test_isg.py::test_as_dict - FileNotFoundErr...
+FAILED evobench/discrete/isg/test/test_isg.py::test_best_solution - FileNotFo...
+FAILED evobench/discrete/isg/test/test_isg.py::test_dsm - FileNotFoundError: ...
+FAILED evobench/discrete/isg/test/test_isg.py::test_lower_bound - FileNotFoun...
+FAILED evobench/discrete/isg/test/test_isg.py::test_upper_bound - FileNotFoun...
+FAILED evobench/discrete/isg/test/test_isg.py::test_bound_range - FileNotFoun...
+FAILED evobench/discrete/isg/test/test_isg.py::test_random_solution - FileNot...
+8 failed, 56 passed, 34 warnings in 4.18s
+===RUNNER===pytest
+===DONE===

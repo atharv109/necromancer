@@ -1,0 +1,60 @@
+>           step = self.model.step(x0=float(self.single_x0), dt=1.0)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: only 0-dimensional arrays can be converted to Python scalars
+tests/test_processes.py:114: TypeError
+____ TestCoxIngersollRossProcess.test_single_initial_value_step_float_dtype ____
+self = <tests.test_processes.TestCoxIngersollRossProcess testMethod=test_single_initial_value_step_float_dtype>
+    def test_single_initial_value_step_float_dtype(self):
+        """Ensure we can pass single initial values as a float"""
+        if self.model.dim == 1:  # can only run this for models with a single parameter
+>           step = self.model.step(x0=float(self.single_x0), dt=1.0)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: only 0-dimensional arrays can be converted to Python scalars
+tests/test_processes.py:114: TypeError
+____ TestGeometricBrownianMotion.test_single_initial_value_step_float_dtype ____
+self = <tests.test_processes.TestGeometricBrownianMotion testMethod=test_single_initial_value_step_float_dtype>
+    def test_single_initial_value_step_float_dtype(self):
+        """Ensure we can pass single initial values as a float"""
+        if self.model.dim == 1:  # can only run this for models with a single parameter
+>           step = self.model.step(x0=float(self.single_x0), dt=1.0)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: only 0-dimensional arrays can be converted to Python scalars
+tests/test_processes.py:114: TypeError
+_________ TestHoLeeProcess.test_single_initial_value_step_float_dtype __________
+self = <tests.test_processes.TestHoLeeProcess testMethod=test_single_initial_value_step_float_dtype>
+    def test_single_initial_value_step_float_dtype(self):
+        """Ensure we can pass single initial values as a float"""
+        if self.model.dim == 1:  # can only run this for models with a single parameter
+>           step = self.model.step(x0=float(self.single_x0), dt=1.0)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: only 0-dimensional arrays can be converted to Python scalars
+tests/test_processes.py:114: TypeError
+___ TestOrnsteinUhlenbeckProcess.test_single_initial_value_step_float_dtype ____
+self = <tests.test_processes.TestOrnsteinUhlenbeckProcess testMethod=test_single_initial_value_step_float_dtype>
+    def test_single_initial_value_step_float_dtype(self):
+        """Ensure we can pass single initial values as a float"""
+        if self.model.dim == 1:  # can only run this for models with a single parameter
+>           step = self.model.step(x0=float(self.single_x0), dt=1.0)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: only 0-dimensional arrays can be converted to Python scalars
+tests/test_processes.py:114: TypeError
+_________ TestWienerProcess.test_single_initial_value_step_float_dtype _________
+self = <tests.test_processes.TestWienerProcess testMethod=test_single_initial_value_step_float_dtype>
+    def test_single_initial_value_step_float_dtype(self):
+        """Ensure we can pass single initial values as a float"""
+        if self.model.dim == 1:  # can only run this for models with a single parameter
+>           step = self.model.step(x0=float(self.single_x0), dt=1.0)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: only 0-dimensional arrays can be converted to Python scalars
+tests/test_processes.py:114: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_processes.py::TestBlackDermanToyProcess::test_single_initial_value_step_float_dtype
+FAILED tests/test_processes.py::TestBlackKarasinskiProcess::test_single_initial_value_step_float_dtype
+FAILED tests/test_processes.py::TestCoxIngersollRossProcess::test_single_initial_value_step_float_dtype
+FAILED tests/test_processes.py::TestGeometricBrownianMotion::test_single_initial_value_step_float_dtype
+FAILED tests/test_processes.py::TestHoLeeProcess::test_single_initial_value_step_float_dtype
+FAILED tests/test_processes.py::TestOrnsteinUhlenbeckProcess::test_single_initial_value_step_float_dtype
+FAILED tests/test_processes.py::TestWienerProcess::test_single_initial_value_step_float_dtype
+7 failed, 210 passed in 1.77s
+===RUNNER===pytest
+===DONE===

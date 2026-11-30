@@ -1,0 +1,176 @@
+--- a/gt_push_sdk/google/protobuf/internal/descriptor_test.py
++++ b/gt_push_sdk/google/protobuf/internal/descriptor_test.py
+@@ -578,9 +578,9 @@
+       def CheckItems(seq, iterator):
+         self.assertEqual(next(iterator), seq[0])
+         self.assertEqual(list(iterator), seq[1:])
+-      CheckItems(list(mapping.keys()), iter(mapping.keys()))
+-      CheckItems(list(mapping.values()), iter(mapping.values()))
+-      CheckItems(list(mapping.items()), iter(mapping.items()))
++      CheckItems(list(mapping.keys()), iter(list(mapping.keys())))
++      CheckItems(list(mapping.values()), iter(list(mapping.values())))
++      CheckItems(list(mapping.items()), iter(list(mapping.items())))
+     excepted_dict[key] = 'change value'
+     self.assertNotEqual(mapping, excepted_dict)
+     del excepted_dict[key]
+--- a/gt_push_sdk/google/protobuf/internal/json_format_test.py
++++ b/gt_push_sdk/google/protobuf/internal/json_format_test.py
+@@ -265,7 +265,7 @@
+         '"&\\n<\\\"\\r>\\b\\t\\f\\\\\\u0001/\\u2028\\u2029"\n}')
+     parsed_message = json_format_proto3_pb2.TestMessage()
+     self.CheckParseBack(message, parsed_message)
+-    text = '{"int32Value": "\u0031"}'
++    text = '{"int32Value": "\\u0031"}'
+     json_format.Parse(text, message)
+     self.assertEqual(message.int32_value, 1)
+ 
+--- a/gt_push_sdk/google/protobuf/internal/message_test.py
++++ b/gt_push_sdk/google/protobuf/internal/message_test.py
+@@ -630,9 +630,9 @@
+ 
+   def testRepeatedFieldsAreSequences(self, message_module):
+     m = message_module.TestAllTypes()
+-    self.assertIsInstance(m.repeated_int32, collections.MutableSequence)
++    self.assertIsInstance(m.repeated_int32, collections.abc.MutableSequence)
+     self.assertIsInstance(m.repeated_nested_message,
+-                          collections.MutableSequence)
++                          collections.abc.MutableSequence)
+ 
+   def testRepeatedFieldsNotHashable(self, message_module):
+     m = message_module.TestAllTypes()
+@@ -1556,7 +1556,7 @@
+   def testStringUnicodeConversionInMap(self):
+     msg = map_unittest_pb2.TestMap()
+ 
+-    unicode_obj = '\u1234'
++    unicode_obj = '\\u1234'
+     bytes_obj = unicode_obj.encode('utf8')
+ 
+     msg.map_string_string[bytes_obj] = bytes_obj
+@@ -1871,9 +1871,9 @@
+         self.assertEqual(next(iterator), seq[0])
+         self.assertEqual(list(iterator), seq[1:])
+ 
+-      CheckItems(list(map_int32.items()), iter(map_int32.items()))
+-      CheckItems(list(map_int32.keys()), iter(map_int32.keys()))
+-      CheckItems(list(map_int32.values()), iter(map_int32.values()))
++      CheckItems(list(map_int32.items()), iter(list(map_int32.items())))
++      CheckItems(list(map_int32.keys()), iter(list(map_int32.keys())))
++      CheckItems(list(map_int32.values()), iter(list(map_int32.values())))
+ 
+       self.assertEqual(6, map_int32.get(3))
+       self.assertEqual(None, map_int32.get(999))
+@@ -2038,11 +2038,11 @@
+ 
+   def testMapsAreMapping(self):
+     msg = map_unittest_pb2.TestMap()
+-    self.assertIsInstance(msg.map_int32_int32, collections.Mapping)
+-    self.assertIsInstance(msg.map_int32_int32, collections.MutableMapping)
+-    self.assertIsInstance(msg.map_int32_foreign_message, collections.Mapping)
++    self.assertIsInstance(msg.map_int32_int32, collections.abc.Mapping)
++    self.assertIsInstance(msg.map_int32_int32, collections.abc.MutableMapping)
++    self.assertIsInstance(msg.map_int32_foreign_message, collections.abc.Mapping)
+     self.assertIsInstance(msg.map_int32_foreign_message,
+-                          collections.MutableMapping)
++                          collections.abc.MutableMapping)
+ 
+   def testMapsCompare(self):
+     msg = map_unittest_pb2.TestMap()
+--- a/gt_push_sdk/google/protobuf/internal/reflection_test.py
++++ b/gt_push_sdk/google/protobuf/internal/reflection_test.py
+@@ -573,7 +573,7 @@
+                      proto.default_import_enum)
+ 
+     proto = unittest_pb2.TestExtremeDefaultValues()
+-    self.assertEqual('\u1234', proto.utf8_string)
++    self.assertEqual('\\u1234', proto.utf8_string)
+ 
+   def testHasFieldWithUnknownFieldName(self):
+     proto = unittest_pb2.TestAllTypes()
+--- a/gt_push_sdk/google/protobuf/internal/text_format_test.py
++++ b/gt_push_sdk/google/protobuf/internal/text_format_test.py
+@@ -111,7 +111,7 @@
+     message.repeated_double.append(1.23e22)
+     message.repeated_double.append(1.23e-18)
+     message.repeated_string.append('\000\001\a\b\f\n\r\t\v\\\'"')
+-    message.repeated_string.append('\u00fc\ua71f')
++    message.repeated_string.append('\\u00fc\\ua71f')
+     self.CompareToGoldenText(
+         self.RemoveRedundantZeros(text_format.MessageToString(message)),
+         'repeated_int64: -9223372036854775808\n'
+@@ -129,7 +129,7 @@
+       pass
+ 
+     message = message_module.TestAllTypes()
+-    message.repeated_string.append(UnicodeSub('\u00fc\ua71f'))
++    message.repeated_string.append(UnicodeSub('\\u00fc\\ua71f'))
+     self.CompareToGoldenText(
+         text_format.MessageToString(message),
+         'repeated_string: "\\303\\274\\352\\234\\237"\n')
+@@ -169,7 +169,7 @@
+     message.repeated_double.append(1.23e22)
+     message.repeated_double.append(1.23e-18)
+     message.repeated_string.append('\000\001\a\b\f\n\r\t\v\\\'"')
+-    message.repeated_string.append('\u00fc\ua71f')
++    message.repeated_string.append('\\u00fc\\ua71f')
+     self.CompareToGoldenText(
+         self.RemoveRedundantZeros(text_format.MessageToString(
+             message, as_one_line=True)),
+@@ -190,7 +190,7 @@
+     message.repeated_double.append(1.23e22)
+     message.repeated_double.append(1.23e-18)
+     message.repeated_string.append('\000\001\a\b\f\n\r\t\v\\\'"')
+-    message.repeated_string.append('\u00fc\ua71f')
++    message.repeated_string.append('\\u00fc\\ua71f')
+ 
+     # Test as_utf8 = False.
+     wire_text = text_format.MessageToString(message,
+@@ -213,7 +213,7 @@
+ 
+   def testPrintRawUtf8String(self, message_module):
+     message = message_module.TestAllTypes()
+-    message.repeated_string.append('\u00fc\ua71f')
++    message.repeated_string.append('\\u00fc\\ua71f')
+     text = text_format.MessageToString(message, as_utf8=True)
+     self.CompareToGoldenText(text, 'repeated_string: "\303\274\352\234\237"\n')
+     parsed_message = message_module.TestAllTypes()
+@@ -349,8 +349,8 @@
+     self.assertEqual(1.23e-18, message.repeated_double[2])
+     self.assertEqual('\000\001\a\b\f\n\r\t\v\\\'"', message.repeated_string[0])
+     self.assertEqual('foocorgegrault', message.repeated_string[1])
+-    self.assertEqual('\u00fc\ua71f', message.repeated_string[2])
+-    self.assertEqual('\u00fc', message.repeated_string[3])
++    self.assertEqual('\\u00fc\\ua71f', message.repeated_string[2])
++    self.assertEqual('\\u00fc', message.repeated_string[3])
+ 
+   def testParseTrailingCommas(self, message_module):
+     message = message_module.TestAllTypes()
+--- a/gt_push_sdk/google/protobuf/internal/well_known_types_test.py
++++ b/gt_push_sdk/google/protobuf/internal/well_known_types_test.py
+@@ -684,7 +684,7 @@
+ 
+   def testStruct(self):
+     struct = struct_pb2.Struct()
+-    self.assertIsInstance(struct, collections.Mapping)
++    self.assertIsInstance(struct, collections.abc.Mapping)
+     self.assertEqual(0, len(struct))
+     struct_class = struct.__class__
+ 
+@@ -693,7 +693,7 @@
+     struct['key3'] = True
+     struct.get_or_create_struct('key4')['subkey'] = 11.0
+     struct_list = struct.get_or_create_list('key5')
+-    self.assertIsInstance(struct_list, collections.Sequence)
++    self.assertIsInstance(struct_list, collections.abc.Sequence)
+     struct_list.extend([6, 'seven', True, False, None])
+     struct_list.add_struct()['subkey2'] = 9
+     struct['key6'] = {'subkey': {}}
+@@ -854,7 +854,7 @@
+     msg_descriptor = msg.DESCRIPTOR
+     all_types = unittest_pb2.TestAllTypes()
+     all_descriptor = all_types.DESCRIPTOR
+-    all_types.repeated_string.append('\u00fc\ua71f')
++    all_types.repeated_string.append('\\u00fc\\ua71f')
+     # Packs to Any.
+     msg.value.Pack(all_types)
+     self.assertEqual(msg.value.type_url,

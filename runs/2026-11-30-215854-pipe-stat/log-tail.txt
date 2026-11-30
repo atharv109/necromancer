@@ -1,0 +1,50 @@
+........FF.                                                              [100%]
+=================================== FAILURES ===================================
+_____________________________ TestConfig.test_load _____________________________
+self = <test.test_all.TestConfig testMethod=test_load>
+    def test_load(self) -> None:
+>       c = Config(Path("./res/test_config"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/work/src/pipe_stat-0.0.6/test/test_all.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/work/src/pipe_stat-0.0.6/pipe_stat.py:268: in __init__
+    self.config: Dict[str, Any] = self.load_file()
+                                  ^^^^^^^^^^^^^^^^
+/work/src/pipe_stat-0.0.6/pipe_stat.py:309: in load_file
+    content: str = self._read(self.file_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+file = PosixPath('res/test_config')
+    @staticmethod
+    def _read(file: Path) -> str:
+>       with open(file, "r") as fd:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'res/test_config'
+/work/src/pipe_stat-0.0.6/pipe_stat.py:318: FileNotFoundError
+________________ TestConfig.test_valid_json_but_invalid_config _________________
+self = <test.test_all.TestConfig testMethod=test_valid_json_but_invalid_config>
+    def test_valid_json_but_invalid_config(self) -> None:
+        """If the loaded json does not match the expected layout a ValueError should be raised"""
+        with self.assertRaises(ValueError):
+>           Config(file_path=Path("./res/invalid_config"))
+/work/src/pipe_stat-0.0.6/test/test_all.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/work/src/pipe_stat-0.0.6/pipe_stat.py:268: in __init__
+    self.config: Dict[str, Any] = self.load_file()
+                                  ^^^^^^^^^^^^^^^^
+/work/src/pipe_stat-0.0.6/pipe_stat.py:309: in load_file
+    content: str = self._read(self.file_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    @staticmethod
+    def _read(file: Path) -> str:
+>       with open(file, "r") as fd:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'res/invalid_config'
+/work/src/pipe_stat-0.0.6/pipe_stat.py:318: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test/test_all.py::TestConfig::test_load - FileNotFoundError: [Errno 2]...
+FAILED test/test_all.py::TestConfig::test_valid_json_but_invalid_config - Fil...
+2 failed, 9 passed in 0.25s
+===RUNNER===pytest
+===DONE===

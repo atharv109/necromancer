@@ -1,0 +1,19 @@
+ImportError while loading conftest '/work/src/instatools-0.1.8/tests/conftest.py'.
+tests/conftest.py:6: in <module>
+    import instatools.cache
+instatools/__init__.py:4: in <module>
+    from .instagram import Instagram
+instatools/instagram/__init__.py:1: in <module>
+    from .instagram import Instagram
+instatools/instagram/instagram.py:8: in <module>
+    from ..session import _make_logger, Session
+instatools/session.py:9: in <module>
+    from ratelimiter import RateLimiter
+/tmp/.local/lib/python3.13/site-packages/ratelimiter.py:36: in <module>
+    class RateLimiter(object):
+/tmp/.local/lib/python3.13/site-packages/ratelimiter.py:127: in RateLimiter
+    __aexit__ = asyncio.coroutine(__exit__)
+                ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+===RUNNER===pytest
+===DONE===

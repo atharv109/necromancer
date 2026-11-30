@@ -1,0 +1,31 @@
+--- a/src/anodict/test_dict_to_class.py
++++ b/src/anodict/test_dict_to_class.py
+@@ -18,8 +18,8 @@
+             "name": "bob",
+             "age": 23
+         }, Person)
+-        self.assertEquals(o.name, "bob")
+-        self.assertEquals(o.age, 23)
++        self.assertEqual(o.name, "bob")
++        self.assertEqual(o.age, 23)
+ 
+     def test_ignore_unannotated(self):
+         o = anodict.dict_to_class({
+@@ -27,13 +27,13 @@
+             "age": 23,
+             "height": 165
+         }, Person, ignore_unannotated=True)
+-        self.assertEquals(o.name, "bob")
+-        self.assertEquals(o.age, 23)
++        self.assertEqual(o.name, "bob")
++        self.assertEqual(o.age, 23)
+         self.assertFalse(hasattr(o, 'height'))
+ 
+     def test_nullify(self):
+         o = anodict.dict_to_class({
+             "name": "bob",
+         }, Person, nullify_missing=True)
+-        self.assertEquals(o.name, "bob")
+-        self.assertEquals(o.age, None)
++        self.assertEqual(o.name, "bob")
++        self.assertEqual(o.age, None)

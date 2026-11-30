@@ -1,0 +1,27 @@
+............FFF......................                                    [100%]
+=================================== FAILURES ===================================
+_________________________________ test_bind_qt _________________________________
+    def test_bind_qt():
+        from event_signal import signaler, bind_qt, unbind_qt
+>       from qtpy import QtWidgets
+E       ModuleNotFoundError: No module named 'qtpy'
+tests/test_qt_binder.py:9: ModuleNotFoundError
+________________________ test_bind_qt_get_widget_value _________________________
+    def test_bind_qt_get_widget_value():
+        from event_signal import signaler, bind_qt, unbind_qt, qt_binder
+>       from qtpy import QtWidgets
+E       ModuleNotFoundError: No module named 'qtpy'
+tests/test_qt_binder.py:104: ModuleNotFoundError
+________________________ test_qt_override_block_signals ________________________
+    def test_qt_override_block_signals():
+        import threading, time
+>       from qtpy import QtWidgets
+E       ModuleNotFoundError: No module named 'qtpy'
+tests/test_qt_binder.py:213: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_qt_binder.py::test_bind_qt - ModuleNotFoundError: No module...
+FAILED tests/test_qt_binder.py::test_bind_qt_get_widget_value - ModuleNotFoun...
+FAILED tests/test_qt_binder.py::test_qt_override_block_signals - ModuleNotFou...
+3 failed, 34 passed in 0.06s
+===RUNNER===pytest
+===DONE===

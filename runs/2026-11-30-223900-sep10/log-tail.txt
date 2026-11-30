@@ -1,0 +1,60 @@
+lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_module
+lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_module_and_metadata_version
+lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_package_name
+lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_package_name_and_metadata_version
+  /work/src/sep10-0.0.3/lib/python3.9/site-packages/pkginfo/installed.py:54: UserWarning: No PKG-INFO found for package: pkginfo
+    warnings.warn('No PKG-INFO found for package: %s' % self.package_name)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_bdist.py::BDistTests::test_ctor_w_egg
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_bdist.py::BDistTests::test_ctor_w_egg_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_develop.py::DevelopTests::test_ctor_w_path
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_installed.py::InstalledTests::test_ctor_w_egg_info_as_file
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_installed.py::InstalledTests::test_ctor_w_name
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_installed.py::InstalledTests::test_ctor_w_name_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_installed.py::InstalledTests::test_ctor_w_package
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_installed.py::InstalledTests::test_ctor_w_package_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_installed.py::InstalledTests::test_namespaced_pkg_installed_via_pth
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_installed.py::InstalledTests::test_namespaced_pkg_installed_via_setuptools
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::SDistTests::test_ctor_w_bztar
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::SDistTests::test_ctor_w_bztar_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::SDistTests::test_ctor_w_gztar
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::SDistTests::test_ctor_w_gztar_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::SDistTests::test_ctor_w_zip
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::SDistTests::test_ctor_w_zip_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenDirectoryTests::test_ctor_w_bztar
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenDirectoryTests::test_ctor_w_bztar_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenDirectoryTests::test_ctor_w_gztar
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenDirectoryTests::test_ctor_w_gztar_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenDirectoryTests::test_ctor_w_zip
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenDirectoryTests::test_ctor_w_zip_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenFileSDistTests::test_ctor_w_bztar
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenFileSDistTests::test_ctor_w_bztar_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenFileSDistTests::test_ctor_w_gztar
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenFileSDistTests::test_ctor_w_gztar_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenFileSDistTests::test_ctor_w_zip
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_sdist.py::UnpackedSDistGivenFileSDistTests::test_ctor_w_zip_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_bztar
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_bztar_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_directory
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_directory_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_directory_no_EGG_INFO
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_egg
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_egg_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_gztar
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_gztar_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_module
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_module_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_package_name
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_package_name_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_wheel
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_wheel_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_zip
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_utils.py::Test_get_metadata::test_w_zip_and_metadata_version
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_wheel.py::WheelTests::test_ctor_w_installed_wheel
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_wheel.py::WheelTests::test_ctor_w_valid_installed_wheel
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_wheel.py::WheelTests::test_ctor_w_valid_wheel
+FAILED lib/python3.9/site-packages/pkginfo/tests/test_wheel.py::WheelTests::test_ctor_w_valid_wheel_and_metadata_version
+49 failed, 251 passed, 9 warnings in 1.05s
+===RUNNER===pytest
+===DONE===

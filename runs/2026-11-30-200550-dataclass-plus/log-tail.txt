@@ -1,0 +1,60 @@
+    def wrap(cls):
+        setattr(cls, "to_dict", BaseValidator.to_dict)
+        if frozen:
+            try:
+                original_post_init = cls.__post_init__
+            except AttributeError:
+                original_post_init = BaseValidator.__original_post_init__
+            setattr(cls, "__post_init__", BaseValidator.__post_init__)
+            setattr(cls, "__original_post_init__", original_post_init)
+        else:
+            setattr(cls, "__setattr__", BaseValidator.__setattr__)
+>       return _process_class(cls, init, repr, eq, order, unsafe_hash, frozen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _process_class() missing 4 required positional arguments: 'match_args', 'kw_only', 'slots', and 'weakref_slot'
+dataclass_plus/__init__.py:36: TypeError
+=========================== short test summary info ============================
+FAILED test/test_dataclass_plus.py::test_int_validation - TypeError: _process...
+FAILED test/test_dataclass_plus.py::test_str_validation - TypeError: _process...
+FAILED test/test_dataclass_plus.py::test_list_validation - TypeError: _proces...
+FAILED test/test_dataclass_plus.py::test_dict_validation - TypeError: _proces...
+FAILED test/test_dataclass_plus.py::test_typing_list_string_validator - TypeE...
+FAILED test/test_dataclass_plus.py::test_typing_list_int_wrong_type_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_list_int_wrong_type_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_list_in_list_int_wrong_type_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_list_in_list_str_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_list_in_any_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_list_in_any_str_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_list_in_any_wrong_validator
+FAILED test/test_dataclass_plus.py::test_typing_dict_string_validator - TypeE...
+FAILED test/test_dataclass_plus.py::test_typing_dict_wrong_type_validator - T...
+FAILED test/test_dataclass_plus.py::test_nested_typing_dict_list_type_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_dict_wrong_int_type_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_dict_any_list_type_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_dict_anystr_list_type_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_dict_anystr_wrong_type_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_dict_wrong_str_type_validator
+FAILED test/test_dataclass_plus.py::test_nested_typing_dict_wrong_dict_type_validator
+FAILED test/test_dataclass_plus.py::test_typing_tuple_str_validator - TypeErr...
+FAILED test/test_dataclass_plus.py::test_typing_tuple_str_wrong_type_validator
+FAILED test/test_dataclass_plus.py::test_typing_tuple_int_validator - TypeErr...
+FAILED test/test_dataclass_plus.py::test_typing_tuple_int_wrong_type_validator
+FAILED test/test_dataclass_plus.py::test_typing_tuple_wrong_type_validator - ...
+FAILED test/test_dataclass_plus.py::test_typing_tuple_int_str_validator - Typ...
+FAILED test/test_dataclass_plus.py::test_typing_tuple_int_str_wrong_type_validator
+FAILED test/test_dataclass_plus.py::test_typing_tuple_any_str_type_validator
+FAILED test/test_dataclass_plus.py::test_typing_tuple_anystr_str_type_validator
+FAILED test/test_dataclass_plus.py::test_typing_tuple_anystr_str_wrong_type_validator
+FAILED test/test_dataclass_plus.py::test_typing_tuple_int_typing_list_validator
+FAILED test/test_dataclass_plus.py::test_typing_tuple_int_typing_list_wrong_type_validator
+FAILED test/test_dataclass_plus.py::test_typing_any_type_validator - TypeErro...
+FAILED test/test_dataclass_plus.py::test_typing_any_str_byte_type_validator
+FAILED test/test_dataclass_plus.py::test_typing_any_str_str_type_validator - ...
+FAILED test/test_dataclass_plus.py::test_typing_any_str_int_type_validator - ...
+FAILED test/test_dataclass_plus.py::test_to_dict - TypeError: _process_class(...
+FAILED test/test_dataclass_plus.py::test_default_post_init_control - TypeErro...
+FAILED test/test_dataclass_plus.py::test_frozen_true_control - TypeError: _pr...
+FAILED test/test_dataclass_plus.py::test_frozen_true_validation_control - Typ...
+41 failed in 0.29s
+===RUNNER===pytest
+===DONE===

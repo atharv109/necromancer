@@ -1,0 +1,20 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/unit/test_crc.py ____________________
+tests/unit/test_crc.py:5: in <module>
+    from pampio.utils import calc_crc
+pampio/__init__.py:2: in <module>
+    from pampio.ampioip import AmpioIPClient
+pampio/ampioip.py:6: in <module>
+    from pampio.base import AmpioClient
+pampio/base.py:9: in <module>
+    class AmpioClient(asyncio.Protocol):
+pampio/base.py:77: in AmpioClient
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+=========================== short test summary info ============================
+ERROR tests/unit/test_crc.py - AttributeError: module 'asyncio' has no attrib...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.16s
+===RUNNER===pytest
+===DONE===

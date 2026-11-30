@@ -1,0 +1,60 @@
+                else:
+                    return self.cached_result[0]
+            # We have a previous but differently parametrized fixture instance
+            # so we need to tear it down before creating a new one.
+            self.finish(request)
+            assert self.cached_result is None
+        # Add finalizer to requested fixtures we saved previously.
+        # We make sure to do this after checking for cached value to avoid
+        # adding our finalizer multiple times. (#12135)
+        finalizer = functools.partial(self.finish, request=request)
+        for parent_fixture in requested_fixtures_that_should_finalize_us:
+            parent_fixture.addfinalizer(finalizer)
+        # Register the pytest_fixture_post_finalizer as the first finalizer,
+        # which is executed last.
+>       assert not self._finalizers
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+/usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1290: AssertionError
+=============================== warnings summary ===============================
+test/test_conn.py:17
+  /work/src/sqlblock-0.6.6/test/test_conn.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_conn.py:31
+  /work/src/sqlblock-0.6.6/test/test_conn.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_conn.py:46
+  /work/src/sqlblock-0.6.6/test/test_conn.py:46: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_conn.py:62
+  /work/src/sqlblock-0.6.6/test/test_conn.py:62: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_conn.py:99
+  /work/src/sqlblock-0.6.6/test/test_conn.py:99: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_conn.py:131
+  /work/src/sqlblock-0.6.6/test/test_conn.py:131: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_conn.py:173
+  /work/src/sqlblock-0.6.6/test/test_conn.py:173: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_conn.py:200
+  /work/src/sqlblock-0.6.6/test/test_conn.py:200: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_conn.py:219
+  /work/src/sqlblock-0.6.6/test/test_conn.py:219: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_conn.py::test_simple_1 - Failed: 'test_simple_1' requested an...
+ERROR test/test_conn.py::test_simple_2 - AssertionError
+ERROR test/test_conn.py::test_context_1 - AssertionError
+ERROR test/test_conn.py::test_context_2 - AssertionError
+ERROR test/test_conn.py::test_sql_command - AssertionError
+ERROR test/test_conn.py::test_transaction - AssertionError
+ERROR test/test_conn.py::test_async_task - AssertionError
+ERROR test/test_conn.py::test_dirty_read - AssertionError
+ERROR test/test_conn.py::test_sql_fragments - AssertionError
+3 passed, 9 warnings, 9 errors in 0.74s
+===RUNNER===pytest
+===DONE===

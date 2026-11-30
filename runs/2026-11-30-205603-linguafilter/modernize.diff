@@ -1,0 +1,96 @@
+--- a/linguafilter/test_gloss.py
++++ b/linguafilter/test_gloss.py
+@@ -57,13 +57,13 @@
+         doc = common.MockDoc('html')
+ 
+         span = pf.Span(classes=['gloss'])
+-        with self.assertRaisesRegexp(Exception, 'invalid gloss syntax'):
++        with self.assertRaisesRegex(Exception, 'invalid gloss syntax'):
+             gloss.parse(span, doc)
+ 
+         span = pf.Span(pf.Str('a'), pf.Str('b'), classes=['gloss'])
+-        with self.assertRaisesRegexp(Exception, 'invalid gloss syntax'):
++        with self.assertRaisesRegex(Exception, 'invalid gloss syntax'):
+             gloss.parse(span, doc)
+ 
+         span = pf.Span(pf.Str('a'), pf.Str('b'), pf.Str('c'), pf.Str('d'), classes=['gloss'])
+-        with self.assertRaisesRegexp(Exception, 'invalid gloss syntax'):
++        with self.assertRaisesRegex(Exception, 'invalid gloss syntax'):
+             gloss.parse(span, doc)
+--- a/linguafilter/test_ipa.py
++++ b/linguafilter/test_ipa.py
+@@ -97,27 +97,27 @@
+         self.assertEqual(ipa.process_chars(seq), expected)
+ 
+     def test_mod_char_first(self):
+-        with self.assertRaisesRegexp(Exception, 'modifier characters must appear after a base character'):
++        with self.assertRaisesRegex(Exception, 'modifier characters must appear after a base character'):
+             ipa.process_chars(['\''])
+-        with self.assertRaisesRegexp(Exception, 'modifier characters must appear after a base character'):
++        with self.assertRaisesRegex(Exception, 'modifier characters must appear after a base character'):
+             ipa.process_chars(['='])
+-        with self.assertRaisesRegexp(Exception, 'modifier characters must appear after a base character'):
++        with self.assertRaisesRegex(Exception, 'modifier characters must appear after a base character'):
+             ipa.process_chars(['`'])
+-        with self.assertRaisesRegexp(Exception, 'modifier characters must appear after a base character'):
++        with self.assertRaisesRegex(Exception, 'modifier characters must appear after a base character'):
+             ipa.process_chars(['~'])
+ 
+     def test_underscores_in_wrong_positions(self):
+-        with self.assertRaisesRegexp(Exception, 'underscore characters must appear after a base character'):
++        with self.assertRaisesRegex(Exception, 'underscore characters must appear after a base character'):
+             ipa.process_chars(['_'])
+-        with self.assertRaisesRegexp(Exception, 'underscore characters must appear after a base character'):
++        with self.assertRaisesRegex(Exception, 'underscore characters must appear after a base character'):
+             ipa.process_chars(['_', '_'])
+-        with self.assertRaisesRegexp(Exception, 'two underscore characters cannot appear next to each other'):
++        with self.assertRaisesRegex(Exception, 'two underscore characters cannot appear next to each other'):
+             ipa.process_chars(['a', '_', '_'])
+-        with self.assertRaisesRegexp(Exception, 'dangling modifier character'):
++        with self.assertRaisesRegex(Exception, 'dangling modifier character'):
+             ipa.process_chars(['a', '_'])
+-        with self.assertRaisesRegexp(Exception, 'two underscore characters cannot appear next to each other'):
++        with self.assertRaisesRegex(Exception, 'two underscore characters cannot appear next to each other'):
+             ipa.process_chars(['a', '_', '_', 'a'])
+-        with self.assertRaisesRegexp(Exception, 'underscore characters must appear after a base character'):
++        with self.assertRaisesRegex(Exception, 'underscore characters must appear after a base character'):
+             ipa.process_chars(['_', '_', 'a'])
+ 
+ class TestRemoveMods(unittest.TestCase):
+--- a/linguafilter/test_lexicon.py
++++ b/linguafilter/test_lexicon.py
+@@ -11,7 +11,7 @@
+         self.assertEqual(config, {'file': 'file.csv', 'delimiter': ',', 'quote': '"', 'merge_root': False})
+ 
+     def test_no_file(self):
+-        with self.assertRaisesRegexp(Exception, 'filename required'):
++        with self.assertRaisesRegex(Exception, 'filename required'):
+             lexicon.get_config({})
+ 
+     def test_tab_delim(self):
+@@ -82,5 +82,5 @@
+         filename = os.path.join('linguafilter', 'test_lexicon.csv')
+         attributes = {'file': filename, 'merge_root': 'foo'}
+         div = pf.Div(pf.Para(pf.Str('{field1}')), pf.Para(pf.Str('{field2}')), attributes=attributes, classes=['lexicon'])
+-        with self.assertRaisesRegexp(Exception, 'if merge_root is specified, there can be only one node under the lexicon div'):
++        with self.assertRaisesRegex(Exception, 'if merge_root is specified, there can be only one node under the lexicon div'):
+             lexicon.parse(div, doc)
+--- a/linguafilter/test_phonrule.py
++++ b/linguafilter/test_phonrule.py
+@@ -45,13 +45,13 @@
+         doc = common.MockDoc('html')
+ 
+         span = pf.Span(classes=['phonrule'])
+-        with self.assertRaisesRegexp(Exception, 'invalid phonrule syntax'):
++        with self.assertRaisesRegex(Exception, 'invalid phonrule syntax'):
+             phonrule.parse(span, doc)
+ 
+         span = pf.Span(pf.Str('a'), pf.Str('b'), classes=['phonrule'])
+-        with self.assertRaisesRegexp(Exception, 'invalid phonrule syntax'):
++        with self.assertRaisesRegex(Exception, 'invalid phonrule syntax'):
+             phonrule.parse(span, doc)
+ 
+         span = pf.Span(pf.Str('a'), pf.Str('b'), pf.Str('c'), pf.Str('d'), pf.Str('e'), classes=['phonrule'])
+-        with self.assertRaisesRegexp(Exception, 'invalid phonrule syntax'):
++        with self.assertRaisesRegex(Exception, 'invalid phonrule syntax'):
+             phonrule.parse(span, doc)

@@ -1,0 +1,60 @@
+            return ma
+        elif attr == "ctypeslib":
+            import numpy.ctypeslib as ctypeslib
+            return ctypeslib
+        elif attr == "exceptions":
+            import numpy.exceptions as exceptions
+            return exceptions
+        elif attr == "testing":
+            import numpy.testing as testing
+            return testing
+        elif attr == "matlib":
+            import numpy.matlib as matlib
+            return matlib
+        elif attr == "f2py":
+            import numpy.f2py as f2py
+            return f2py
+        elif attr == "typing":
+            import numpy.typing as typing
+            return typing
+        elif attr == "rec":
+            import numpy.rec as rec
+            return rec
+        elif attr == "char":
+            import numpy.char as char
+            return char
+        elif attr == "core":
+            import numpy.core as core
+            return core
+        elif attr == "strings":
+            import numpy.strings as strings
+            return strings
+        if attr in __future_scalars__:
+            # And future warnings for those that will change, but also give
+            # the AttributeError
+            warnings.warn(
+                f"In the future `np.{attr}` will be defined as the "
+                "corresponding NumPy scalar.", FutureWarning, stacklevel=2)
+        if attr in __former_attrs__:
+>           raise AttributeError(__former_attrs__[attr], name=None)
+E           AttributeError: module 'numpy' has no attribute 'float'.
+E           `np.float` was a deprecated alias for the builtin `float`. To avoid this error in existing code, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+E           The aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:
+E               https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:760: AttributeError
+=============================== warnings summary ===============================
+axitom/tests/test_real_projections.py:4
+  /work/src/axitom-0.1.3/axitom/tests/test_real_projections.py:4: DeprecationWarning: Please import `median_filter` from the `scipy.ndimage` namespace; the `scipy.ndimage.filters` namespace is deprecated and will be removed in SciPy 2.0.0.
+    from scipy.ndimage.filters import median_filter
+axitom/tests/test_real_projections.py::Test_CompareToExternalSoftware::test_compare_to_external_software
+  /work/src/axitom-0.1.3/axitom/utilities.py:210: DeprecationWarning: Starting with ImageIO v3 the behavior of this function will switch to that of iio.v3.imread. To keep the current behavior (and make this warning disappear) use `import imageio.v2 as imageio` or call `imageio.v2.imread` directly.
+    image = imread(file_path).astype(np.float64)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED axitom/tests/test_axis_sym_projection.py::TestAxis_sym_projection::test_axis_sym_projection
+FAILED axitom/tests/test_real_projections.py::Test_CompareToExternalSoftware::test_compare_to_external_software
+FAILED axitom/tests/test_simulated_projections.py::Test_SimulatedProjections::test_reconstruction_of_gradient_barrel
+FAILED axitom/tests/test_simulated_projections.py::Test_SimulatedProjections::test_reconstruction_of_massive_barrel
+4 failed, 5 passed, 2 warnings in 16.06s
+===RUNNER===pytest
+===DONE===

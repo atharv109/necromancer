@@ -1,0 +1,51 @@
+Fxx................                                                      [100%]
+=================================== FAILURES ===================================
+_________________________ TestLoad_data.test_load_data _________________________
+self = <tests.test_load_data.TestLoad_data testMethod=test_load_data>
+    def test_load_data(self):
+>       db = load_data(paths) # type: gffutils.FeatureDB
+             ^^^^^^^^^^^^^^^^
+tests/test_load_data.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+feature_merge/__init__.py:369: in load_data
+    update(db, path, merge_strategy=merge_strategy)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <gffutils.interface.FeatureDB object at 0x718b41091940>
+data = <gffutils.iterators._FileIterator object at 0x718b41586fd0>
+kwargs = {'merge_strategy': 'create_unique', 'id_spec': 'ID'}
+    def update(self, data, **kwargs):
+        """
+        Ripped this out of FeatureDB.update() to deal with a bug.
+        Update database with features in `data`.
+        If the file is empty, return rather than throw exception.
+        data : str, iterable, FeatureDB instance
+            If FeatureDB, all data will be used. If string, assume it's
+            a filename of a GFF or GTF file.  Otherwise, assume it's an
+            iterable of Feature objects.  The classes in gffutils.iterators may
+            be helpful in this case.
+        """
+        from gffutils import create
+        from gffutils import iterators
+        # Handle all sorts of input
+        data = iterators.DataIterator(data)
+        if self.dialect['fmt'] == 'gtf':
+            if 'id_spec' not in kwargs:
+                kwargs['id_spec'] = {'gene': 'gene_id', 'transcript': 'transcript_id'}
+            db = create._GTFDBCreator(
+                data=data, dbfn=self.dbfn, dialect=self.dialect, **kwargs)
+        elif self.dialect['fmt'] == 'gff3':
+            if 'id_spec' not in kwargs:
+                kwargs['id_spec'] = 'ID'
+            db = create._GFFDBCreator(
+                data=data, dbfn=self.dbfn, dialect=self.dialect, **kwargs)
+        else:
+            raise ValueError
+>       peek, data._iter = iterators.peek(data._iter, 1)
+                           ^^^^^^^^^^^^^^
+E       AttributeError: module 'gffutils.iterators' has no attribute 'peek'
+feature_merge/__init__.py:206: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_load_data.py::TestLoad_data::test_load_data - AttributeErro...
+1 failed, 16 passed, 2 xfailed in 0.13s
+===RUNNER===pytest
+===DONE===

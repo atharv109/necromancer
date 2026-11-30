@@ -1,0 +1,60 @@
+self = <Range: None>, obj = [0], stream = <_io.BytesIO object at 0x79de99e6ba60>
+context = Container(nmethod=1)(methods=[0])(version=5)
+path = 'building -> methods'
+    def _build(self, obj, stream, context, path):
+        min = self.min(context) if callable(self.min) else self.min
+        max = self.max(context) if callable(self.max) else self.max
+        if not 0 <= min <= max <= sys.maxsize:
+            raise RangeError("unsane min %s and max %s" % (min, max))
+>       if not isinstance(obj, collections.Sequence):
+                               ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'collections' has no attribute 'Sequence'
+/tmp/.local/lib/python3.13/site-packages/construct/core.py:1000: AttributeError
+___________________ TestWriter.test_greeting_request_socks5 ____________________
+self = <socks5.tests.test_writer.TestWriter testMethod=test_greeting_request_socks5>
+    def test_greeting_request_socks5(self):
+        event = GreetingRequest([AUTH_TYPE["NO_AUTH"]])
+>       data = write_greeting_request(event)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socks5/tests/test_writer.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+socks5/_writer.py:20: in write_greeting_request
+    return GreetingRequest.build(event_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/construct/core.py:203: in build
+    self.build_stream(obj, stream, context, **kw)
+/tmp/.local/lib/python3.13/site-packages/construct/core.py:215: in build_stream
+    self._build(obj, stream, context, "building")
+/tmp/.local/lib/python3.13/site-packages/construct/core.py:874: in _build
+    buildret = sc._build(subobj, stream, context, path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/construct/core.py:299: in _build
+    return self.subcon._build(obj, stream, context, path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/construct/core.py:1555: in _build
+    case._build(obj, stream, context, path)
+/tmp/.local/lib/python3.13/site-packages/construct/core.py:874: in _build
+    buildret = sc._build(subobj, stream, context, path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/construct/core.py:2704: in _build
+    return self.subcon._build(obj, stream, context, path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <Range: None>, obj = [0], stream = <_io.BytesIO object at 0x79de99c97150>
+context = Container(nmethod=1)(methods=[0])(version=5)
+path = 'building -> methods'
+    def _build(self, obj, stream, context, path):
+        min = self.min(context) if callable(self.min) else self.min
+        max = self.max(context) if callable(self.max) else self.max
+        if not 0 <= min <= max <= sys.maxsize:
+            raise RangeError("unsane min %s and max %s" % (min, max))
+>       if not isinstance(obj, collections.Sequence):
+                               ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'collections' has no attribute 'Sequence'
+/tmp/.local/lib/python3.13/site-packages/construct/core.py:1000: AttributeError
+=========================== short test summary info ============================
+FAILED socks5/tests/test_connection.py::TestClientConnection::test_send_in_greeting_request
+FAILED socks5/tests/test_writer.py::TestWriter::test_greeting_request_socks5
+2 failed, 130 passed in 0.21s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,23 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/slackdown-0.0.3/slackdown/__init__.py:14: SyntaxWarning: invalid escape sequence '\-'
+  '\-': 'dash',
+/work/src/slackdown-0.0.3/slackdown/__init__.py:16: SyntaxWarning: invalid escape sequence '\d'
+  '\d*\.': 'numbered',
+/work/src/slackdown-0.0.3/slackdown/__init__.py:82: SyntaxWarning: invalid escape sequence '\s'
+  list_regex = u'(?:^|\n){}\s?(.*)'.format(slack_tag)
+/work/src/slackdown-0.0.3/slackdown/__init__.py:87: SyntaxWarning: invalid escape sequence '\s'
+  txt = re.sub(u'(^|\n)(?:&gt;){3}\s?(.*)$', r'\g<1><blockquote>\g<2></blockquote>', txt, flags=re.DOTALL)
+/work/src/slackdown-0.0.3/slackdown/__init__.py:88: SyntaxWarning: invalid escape sequence '\s'
+  txt = re.sub(u'(?:^|\n)&gt;\s?(.*)\n?', r'<blockquote>\g<1></blockquote>', txt)
+/work/src/slackdown-0.0.3/slackdown/tests.py:110: SyntaxWarning: invalid escape sequence '\*'
+  txt = slackdown.render('The \*unbolded\* text should not be *bold*.')
+/work/src/slackdown-0.0.3/slackdown/tests.py:111: SyntaxWarning: invalid escape sequence '\*'
+  self.assertEqual(txt, '<p>The \*unbolded\* text should not be <b>bold</b>.</p>')
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.003s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

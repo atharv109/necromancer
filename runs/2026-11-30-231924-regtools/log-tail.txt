@@ -1,0 +1,60 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_lag_create.py ___________________
+ImportError while importing test module '/work/src/regtools-0.1.4/tests/test_lag_create.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_lag_create.py:1: in <module>
+    from regtools.lag.create import varname_to_lagged_varname
+regtools/__init__.py:6: in <module>
+    from regtools.iter import (
+regtools/iter.py:6: in <module>
+    from regtools.order import _set_regressor_order
+regtools/order.py:1: in <module>
+    from regtools.differenced import _is_diff_reg_str
+regtools/differenced.py:5: in <module>
+    from .reg import reg
+regtools/reg.py:5: in <module>
+    from regtools.dataprep import _create_reg_df_y_x_and_dummies, _estimate_handling_robust_and_cluster
+regtools/dataprep.py:9: in <module>
+    from regtools.cluster import estimate_model_handling_cluster
+regtools/cluster/__init__.py:6: in <module>
+    from regtools.ext_statsmodels import update_statsmodel_result_with_new_cov_matrix
+regtools/ext_statsmodels.py:10: in <module>
+    from statsmodels.iolib.summary2 import (
+E   ImportError: cannot import name 'lrange' from 'statsmodels.iolib.summary2' (/tmp/.local/lib/python3.13/site-packages/statsmodels/iolib/summary2.py)
+______________________ ERROR collecting tests/test_reg.py ______________________
+ImportError while importing test module '/work/src/regtools-0.1.4/tests/test_reg.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_reg.py:1: in <module>
+    import regtools
+regtools/__init__.py:6: in <module>
+    from regtools.iter import (
+regtools/iter.py:6: in <module>
+    from regtools.order import _set_regressor_order
+regtools/order.py:1: in <module>
+    from regtools.differenced import _is_diff_reg_str
+regtools/differenced.py:5: in <module>
+    from .reg import reg
+regtools/reg.py:5: in <module>
+    from regtools.dataprep import _create_reg_df_y_x_and_dummies, _estimate_handling_robust_and_cluster
+regtools/dataprep.py:9: in <module>
+    from regtools.cluster import estimate_model_handling_cluster
+regtools/cluster/__init__.py:6: in <module>
+    from regtools.ext_statsmodels import update_statsmodel_result_with_new_cov_matrix
+regtools/ext_statsmodels.py:10: in <module>
+    from statsmodels.iolib.summary2 import (
+E   ImportError: cannot import name 'lrange' from 'statsmodels.iolib.summary2' (/tmp/.local/lib/python3.13/site-packages/statsmodels/iolib/summary2.py)
+=========================== short test summary info ============================
+ERROR tests/test_lag_create.py
+ERROR tests/test_reg.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 2.34s
+===RUNNER===pytest
+===DONE===

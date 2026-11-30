@@ -1,0 +1,14 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_data.py ______________________
+tests/test_data.py:11: in <module>
+    ds = from_root(
+twaml/data.py:746: in from_root
+    raw_w = t.array(weight_name)
+            ^^^^^^^
+E   AttributeError: 'Model_TTree_v20' object has no attribute 'array'. Did you mean: 'arrays'?
+=========================== short test summary info ============================
+ERROR tests/test_data.py - AttributeError: 'Model_TTree_v20' object has no at...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.12s
+===RUNNER===pytest
+===DONE===

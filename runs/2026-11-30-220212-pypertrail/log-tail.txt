@@ -1,0 +1,60 @@
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_pypertrail.py:60: AssertionError
+_______________________ TestPypertrail.test_main_output ________________________
+self = <tests.test_pypertrail.TestPypertrail testMethod=test_main_output>
+    def test_main_output(self):
+        runner = CliRunner()
+        r = runner.invoke(cli.main)
+>       assert r.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_pypertrail.py:30: AssertionError
+__________________ TestPypertrail.test_saved_searches_output ___________________
+self = <tests.test_pypertrail.TestPypertrail testMethod=test_saved_searches_output>
+    def test_saved_searches_output(self):
+        runner = CliRunner()
+        r = runner.invoke(cli.saved_searches)
+>       assert r.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_pypertrail.py:69: AssertionError
+______________________ TestPypertrail.test_search_output _______________________
+self = <tests.test_pypertrail.TestPypertrail testMethod=test_search_output>
+    def test_search_output(self):
+        runner = CliRunner()
+        r = runner.invoke(cli.search)
+>       assert r.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_pypertrail.py:79: AssertionError
+______________________ TestPypertrail.test_systems_output ______________________
+self = <tests.test_pypertrail.TestPypertrail testMethod=test_systems_output>
+    def test_systems_output(self):
+        runner = CliRunner()
+        r = runner.invoke(cli.systems)
+>       assert r.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_pypertrail.py:99: AssertionError
+_______________________ TestPypertrail.test_users_output _______________________
+self = <tests.test_pypertrail.TestPypertrail testMethod=test_users_output>
+    def test_users_output(self):
+        runner = CliRunner()
+        r = runner.invoke(cli.users)
+>       assert r.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_pypertrail.py:111: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pypertrail.py::TestPypertrail::test_accounts_output - asser...
+FAILED tests/test_pypertrail.py::TestPypertrail::test_archives_output - asser...
+FAILED tests/test_pypertrail.py::TestPypertrail::test_groups_output - assert ...
+FAILED tests/test_pypertrail.py::TestPypertrail::test_main_output - assert 2 ...
+FAILED tests/test_pypertrail.py::TestPypertrail::test_saved_searches_output
+FAILED tests/test_pypertrail.py::TestPypertrail::test_search_output - assert ...
+FAILED tests/test_pypertrail.py::TestPypertrail::test_systems_output - assert...
+FAILED tests/test_pypertrail.py::TestPypertrail::test_users_output - assert 2...
+8 failed, 1 passed in 0.15s
+===RUNNER===pytest
+===DONE===

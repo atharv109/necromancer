@@ -1,0 +1,11 @@
+--- a/tests/logutils.py
++++ b/tests/logutils.py
+@@ -58,7 +58,7 @@
+             ext).exists():
+                 ii += 1
+         logname = prefix + suffix + '_' + date + '_' + str(ii) + ext
+-        print('USING LOGFILE: ' + logname)
++        print(('USING LOGFILE: ' + logname))
+         
+         # Make a log handler
+         loghandler = logging.FileHandler(logname)

@@ -1,0 +1,36 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+tests/test_render.py::test_menu_design[menu_design_data0]
+  /usr/local/lib/python3.13/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-1 (_wrap_start)
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/local/lib/python3.13/threading.py", line 995, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/.local/lib/python3.13/site-packages/consolemenu/console_menu.py", line 169, in _wrap_start
+      self._main_loop()
+      ~~~~~~~~~~~~~~~^^
+    File "/tmp/.local/lib/python3.13/site-packages/consolemenu/console_menu.py", line 224, in _main_loop
+      self.screen.clear()
+      ~~~~~~~~~~~~~~~~~^^
+    File "/tmp/.local/lib/python3.13/site-packages/consolemenu/screen.py", line 42, in clear
+      print(subprocess.check_output('clear').decode())
+            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+    File "/usr/local/lib/python3.13/subprocess.py", line 473, in check_output
+      return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 **kwargs).stdout
+                 ^^^^^^^^^
+    File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+      raise CalledProcessError(retcode, process.args,
+                               output=stdout, stderr=stderr)
+  subprocess.CalledProcessError: Command 'clear' returned non-zero exit status 1.
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 0.05s
+===RUNNER===pytest
+===DONE===

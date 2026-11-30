@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting warcat/version_test.py ____________________
+ImportError while importing test module '/work/src/Warcat-2.2.5/warcat/version_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warcat/version_test.py:1: in <module>
+    import distutils.version
+E   ModuleNotFoundError: No module named 'distutils'
+=========================== short test summary info ============================
+ERROR warcat/version_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.11s
+===RUNNER===pytest
+===DONE===

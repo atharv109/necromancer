@@ -1,0 +1,60 @@
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_functionality/test_schulze_stv.py:16: in <module>
+    from py3votecore.schulze_stv import SchulzeSTV
+py3votecore/schulze_stv.py:18: in <module>
+    from .schulze_helper import SchulzeHelper
+py3votecore/schulze_helper.py:16: in <module>
+    from pygraph.algorithms.accessibility import accessibility, mutual_accessibility
+/tmp/.local/lib/python3.13/site-packages/pygraph/algorithms/__init__.py:31: in <module>
+    __import__('pkg_resources').declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________ ERROR collecting test_performance/test_schulze_pr.py _____________
+ImportError while importing test module '/work/src/python3-vote-core-20170329.0/test_performance/test_schulze_pr.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_performance/test_schulze_pr.py:16: in <module>
+    from py3votecore.schulze_pr import SchulzePR
+py3votecore/schulze_pr.py:18: in <module>
+    from .schulze_helper import SchulzeHelper
+py3votecore/schulze_helper.py:16: in <module>
+    from pygraph.algorithms.accessibility import accessibility, mutual_accessibility
+/tmp/.local/lib/python3.13/site-packages/pygraph/algorithms/__init__.py:31: in <module>
+    __import__('pkg_resources').declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+____________ ERROR collecting test_performance/test_schulze_stv.py _____________
+ImportError while importing test module '/work/src/python3-vote-core-20170329.0/test_performance/test_schulze_stv.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_performance/test_schulze_stv.py:16: in <module>
+    from py3votecore.schulze_stv import SchulzeSTV
+py3votecore/schulze_stv.py:18: in <module>
+    from .schulze_helper import SchulzeHelper
+py3votecore/schulze_helper.py:16: in <module>
+    from pygraph.algorithms.accessibility import accessibility, mutual_accessibility
+/tmp/.local/lib/python3.13/site-packages/pygraph/algorithms/__init__.py:31: in <module>
+    __import__('pkg_resources').declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR test_functionality/test_condorcet.py
+ERROR test_functionality/test_ranked_pairs.py
+ERROR test_functionality/test_schulze_by_graph.py
+ERROR test_functionality/test_schulze_method.py
+ERROR test_functionality/test_schulze_npr.py
+ERROR test_functionality/test_schulze_pr.py
+ERROR test_functionality/test_schulze_stv.py
+ERROR test_performance/test_schulze_pr.py
+ERROR test_performance/test_schulze_stv.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 9 errors during collection !!!!!!!!!!!!!!!!!!!!
+9 errors in 0.18s
+===RUNNER===pytest
+===DONE===

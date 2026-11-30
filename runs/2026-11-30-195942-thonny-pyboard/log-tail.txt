@@ -1,0 +1,22 @@
+==================================== ERRORS ====================================
+______ ERROR collecting thonnycontrib/pyboard/api_stubs/lcd160cr_test.py _______
+ImportError while importing test module '/work/src/thonny-pyboard-0.2b1/thonnycontrib/pyboard/api_stubs/lcd160cr_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+thonnycontrib/pyboard/__init__.py:1: in <module>
+    from thonny.plugins.micropython import MicroPythonProxy, MicroPythonConfigPage,\
+/tmp/.local/lib/python3.13/site-packages/thonny/plugins/micropython/__init__.py:5: in <module>
+    from thonny.plugins.micropython.mp_front import (
+/tmp/.local/lib/python3.13/site-packages/thonny/plugins/micropython/mp_front.py:7: in <module>
+    from tkinter import messagebox, ttk
+/usr/local/lib/python3.13/tkinter/__init__.py:38: in <module>
+    import _tkinter # If this fails your Python may not be configured for Tk
+    ^^^^^^^^^^^^^^^
+E   ImportError: libtk8.6.so: cannot open shared object file: No such file or directory
+=========================== short test summary info ============================
+ERROR thonnycontrib/pyboard/api_stubs/lcd160cr_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.16s
+===PYTEST_FLAGS===--import-mode=importlib
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,17 @@
+........................................................................ [ 34%]
+........................................................................ [ 68%]
+.................................................................        [100%]
+=============================== warnings summary ===============================
+tests/syntax/test_behavior.py:70
+  /work/src/repo/tests/syntax/test_behavior.py:70: PytestCollectionWarning: cannot collect test class 'TestBehaviorMeta' because it has a __init__ constructor (from: tests/syntax/test_behavior.py)
+    class TestBehaviorMeta(type):
+tests/syntax/test_reference.py:25
+  /work/src/repo/tests/syntax/test_reference.py:25: PytestCollectionWarning: cannot collect test class 'TestReferenceMeta' because it has a __init__ constructor (from: tests/syntax/test_reference.py)
+    class TestReferenceMeta(type):
+tests/syntax/test_structure.py:26
+  /work/src/repo/tests/syntax/test_structure.py:26: PytestCollectionWarning: cannot collect test class 'TestStructureMeta' because it has a __init__ constructor (from: tests/syntax/test_structure.py)
+    class TestStructureMeta(type):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+209 passed, 3 warnings in 0.18s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,11 @@
+--- a/tests/test_data.py
++++ b/tests/test_data.py
+@@ -149,7 +149,7 @@
+ 
+     ds2.to_pytables("outfile1.h5")
+     ds2pt = from_pytables("outfile1.h5", "ds2", weight_name="phi_lep2")
+-    print(ds2pt.auxweights)
++    print((ds2pt.auxweights))
+     np.testing.assert_array_almost_equal(
+         ds2pt.auxweights["weight_nominal"].to_numpy(), nw2
+     )

@@ -1,0 +1,12 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+vanitynumber/helper.py:12
+  /work/src/vanitynumber-0.5/vanitynumber/helper.py:12: SyntaxWarning: invalid escape sequence '\+'
+    PHONE_NUMBER_REGEX["US"] = '(\+?1?)-?([0-9]{3})-?([0-9]{3})-?([0-9]{4})$'
+vanitynumber/helper.py:17
+  /work/src/vanitynumber-0.5/vanitynumber/helper.py:17: SyntaxWarning: invalid escape sequence '\+'
+    VANITY_PHONE_NUMBER_REGEX["US"] = '(\+?1?)-?([0-9]{3})-?([a-zA-Z0-9]{7,8})$'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 2 warnings in 0.13s
+===RUNNER===pytest
+===DONE===

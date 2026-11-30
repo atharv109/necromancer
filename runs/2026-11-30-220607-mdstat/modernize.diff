@@ -1,0 +1,187 @@
+--- a/mdstat/tests/test_group_lines.py
++++ b/mdstat/tests/test_group_lines.py
+@@ -13,16 +13,16 @@
+         lines = []
+         expected = []
+         groups = group_lines(lines)
+-        self.assertEquals(groups, expected)
++        self.assertEqual(groups, expected)
+ 
+     def test_one(self):
+         lines = ["foo", "bar"]
+         expected = [["foo", "bar"]]
+         groups = group_lines(lines)
+-        self.assertEquals(groups, expected)
++        self.assertEqual(groups, expected)
+ 
+     def test_many(self):
+         lines = ["foo bar", "", "qux", "baz"]
+         expected = [["foo bar"], ["qux", "baz"]]
+         groups = group_lines(lines)
+-        self.assertEquals(groups, expected)
++        self.assertEqual(groups, expected)
+--- a/mdstat/tests/test_parse_device_bitmap.py
++++ b/mdstat/tests/test_parse_device_bitmap.py
+@@ -24,7 +24,7 @@
+             "file": None,
+         }
+         result = parse_device_bitmap(line)
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+ 
+     def test_with_file(self):
+         line = "      bitmap: 17/30 pages [68KB], 65536KB chunk, file: a_file"
+@@ -36,4 +36,4 @@
+             "file": "a_file",
+         }
+         result = parse_device_bitmap(line)
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+--- a/mdstat/tests/test_parse_device_header.py
++++ b/mdstat/tests/test_parse_device_header.py
+@@ -47,7 +47,7 @@
+             }
+         )
+         output = parse_device_header(line)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+ 
+     def test_no_disks(self):
+         line = "md1 : active raid5 super 1.2 level 5, 512k chunk, algorithm 2 [4/0] [____]"
+@@ -62,4 +62,4 @@
+             }
+         )
+         output = parse_device_header(line)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+--- a/mdstat/tests/test_parse_device_resync.py
++++ b/mdstat/tests/test_parse_device_resync.py
+@@ -31,7 +31,7 @@
+             "speed": "33440K/sec",
+         }
+         result = parse_device_resync_progress(line)
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+ 
+     def test_simple_standby(self):
+         line = (
+@@ -46,4 +46,4 @@
+             "speed": None,
+         }
+         result = parse_device_resync_standby(line)
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+--- a/mdstat/tests/test_parse_device_status.py
++++ b/mdstat/tests/test_parse_device_status.py
+@@ -22,7 +22,7 @@
+             "non_degraded_disks": 4,
+             "synced": [False, True, True, True, True, False],
+         }
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+ 
+     def test_device_status_raid10(self):
+         tokens = "512K chunks 2 near-copies [4/4] [UUUU]".split()
+@@ -36,7 +36,7 @@
+             "synced": [True, True, True, True],
+         }
+         result = parse_device_status_raid10(tokens)
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+ 
+     def test_device_status_raid5(self):
+         tokens = "level 5, 128k chunk, algorithm 2 [4/3] [UUU_]".split()
+@@ -49,7 +49,7 @@
+             "synced": [True, True, True, False],
+         }
+         result = parse_device_status_raid5(tokens)
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+ 
+     def test_device_status_bad_prefix(self):
+         line = "something else"
+@@ -63,4 +63,4 @@
+             "blocks": 34359475200,
+         }
+         result = parse_device_status(line, None)
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+--- a/mdstat/tests/test_parse_disks.py
++++ b/mdstat/tests/test_parse_disks.py
+@@ -22,7 +22,7 @@
+             }
+         )
+         output = parse_device_disk(value)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+ 
+     def test_one_flag(self):
+         value = "sda[0](S)"
+@@ -37,7 +37,7 @@
+             }
+         )
+         output = parse_device_disk(value)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+ 
+     def test_many_flags(self):
+         value = "sda[0](S)(F)(W)"
+@@ -52,7 +52,7 @@
+             }
+         )
+         output = parse_device_disk(value)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+ 
+     def test_parse_disks(self):
+         tokens = [
+@@ -84,4 +84,4 @@
+             },
+         }
+         output = parse_device_disks(tokens)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+--- a/mdstat/tests/test_parse_personalities.py
++++ b/mdstat/tests/test_parse_personalities.py
+@@ -18,16 +18,16 @@
+         line = "Personalities : "
+         expected = []
+         output = parse_personalities(line)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+ 
+     def test_one(self):
+         line = "Personalities : [raid0]"
+         expected = ["raid0"]
+         output = parse_personalities(line)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+ 
+     def test_many(self):
+         line = "Personalities : [raid0] [raid1] [raid5] [raid10]"
+         expected = ["raid0", "raid1", "raid5", "raid10"]
+         output = parse_personalities(line)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+--- a/mdstat/tests/test_parse_unused_devices.py
++++ b/mdstat/tests/test_parse_unused_devices.py
+@@ -18,16 +18,16 @@
+         line = "unused devices: <none>"
+         expected = []
+         output = parse_unused_devices(line)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+ 
+     def test_one(self):
+         line = "unused devices: sda"
+         expected = ["sda"]
+         output = parse_unused_devices(line)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)
+ 
+     def test_many(self):
+         line = "unused devices: sdb sdd sdg"
+         expected = ["sdb", "sdd", "sdg"]
+         output = parse_unused_devices(line)
+-        self.assertEquals(output, expected)
++        self.assertEqual(output, expected)

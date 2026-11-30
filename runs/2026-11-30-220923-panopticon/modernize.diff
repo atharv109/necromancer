@@ -1,0 +1,165 @@
+--- a/tests/test_async_probe.py
++++ b/tests/test_async_probe.py
+@@ -35,9 +35,9 @@
+             )
+             coroutine_traces = [x for x in json_trace if x["name"] == name]
+ 
+-            self.assertEquals(len(coroutine_traces), 8)
+-            self.assertEquals(coroutine_traces[0]["args"]["alpha"], repr(2))
+-            self.assertEquals(
++            self.assertEqual(len(coroutine_traces), 8)
++            self.assertEqual(coroutine_traces[0]["args"]["alpha"], repr(2))
++            self.assertEqual(
+                 coroutine_traces[-1]["args"][FunctionTracer._RETURN_KEY],
+                 repr(4),
+             )
+@@ -61,7 +61,7 @@
+ 
+             json_trace = parse_json_trace(output.getvalue())
+             name = "... nose2.<module> ..."
+-            self.assertEquals(
++            self.assertEqual(
+                 sum(1 for x in json_trace if x["name"] == name), 4
+             )
+ 
+@@ -83,12 +83,12 @@
+             name = "TestAsyncProbe.test_probe_async_generator.<locals>.agen"
+ 
+             agen_traces = [x for x in json_trace if x["name"] == name]
+-            self.assertEquals(len(agen_traces), 12)
+-            self.assertEquals(agen_traces[0]["args"]["x"], repr(2))
+-            self.assertEquals(
++            self.assertEqual(len(agen_traces), 12)
++            self.assertEqual(agen_traces[0]["args"]["x"], repr(2))
++            self.assertEqual(
+                 agen_traces[5]["args"][FunctionTracer._RETURN_KEY], repr(2),
+             )
+-            self.assertEquals(
++            self.assertEqual(
+                 agen_traces[9]["args"][FunctionTracer._RETURN_KEY], repr(4),
+             )
+ 
+@@ -114,6 +114,6 @@
+ 
+             json_trace = parse_json_trace(output.getvalue())
+             name = "... nose2.<module> ..."
+-            self.assertEquals(
++            self.assertEqual(
+                 sum(1 for x in json_trace if x["name"] == name), 6
+             )
+--- a/tests/test_init.py
++++ b/tests/test_init.py
+@@ -21,9 +21,9 @@
+ 
+         tests = {"name": "<built-in function print>", "cat": "c function"}
+ 
+-        for key, expected in tests.items():
++        for key, expected in list(tests.items()):
+             for i in [1, 2]:
+-                self.assertEquals(trace_json[i][key], expected)
++                self.assertEqual(trace_json[i][key], expected)
+ 
+-        self.assertEquals(trace_json[1]["ph"], "B")
+-        self.assertEquals(trace_json[2]["ph"], "E")
++        self.assertEqual(trace_json[1]["ph"], "B")
++        self.assertEqual(trace_json[2]["ph"], "E")
+--- a/tests/test_post.py
++++ b/tests/test_post.py
+@@ -37,14 +37,14 @@
+         ]
+ 
+         flattened = record(_flatten_events(trace))
+-        self.assertEquals(trace[0]["ts"], 0)
+-        self.assertEquals(trace[1]["ts"], _CELL_WIDTH - _CELL_PADDING)
++        self.assertEqual(trace[0]["ts"], 0)
++        self.assertEqual(trace[1]["ts"], _CELL_WIDTH - _CELL_PADDING)
+ 
+     def test_flatten_single_stack(self):
+         flattened = record(_flatten_events(_sample_trace))
+ 
+         for event in flattened:
+-            self.assertEquals(
++            self.assertEqual(
+                 event["ts"],
+                 0 if event["ph"] == "B" else _CELL_WIDTH - _CELL_PADDING,
+             )
+@@ -58,7 +58,7 @@
+         flattened = record(_flatten_events(multi_thread_trace))
+ 
+         for event in flattened:
+-            self.assertEquals(
++            self.assertEqual(
+                 event["ts"],
+                 0 if event["ph"] == "B" else _CELL_WIDTH - _CELL_PADDING,
+             )
+@@ -74,12 +74,12 @@
+         flattened = record(_flatten_events(consecutive_stacks))
+ 
+         for event in flattened[: len(_sample_trace)]:
+-            self.assertEquals(
++            self.assertEqual(
+                 event["ts"],
+                 0 if event["ph"] == "B" else _CELL_WIDTH - _CELL_PADDING,
+             )
+         for event in flattened[len(_sample_trace) :]:
+-            self.assertEquals(
++            self.assertEqual(
+                 event["ts"],
+                 _CELL_WIDTH
+                 if event["ph"] == "B"
+--- a/tests/test_probe.py
++++ b/tests/test_probe.py
+@@ -26,11 +26,11 @@
+         self.assertTrue(events & 1 == 0)
+ 
+         for i in range(events // 2):
+-            self.assertEquals(
++            self.assertEqual(
+                 json_trace[i]["name"], json_trace[events - i - 1]["name"]
+             )
+-            self.assertEquals(json_trace[i]["ph"], "B")
+-            self.assertEquals(json_trace[events - i - 1]["ph"], "E")
++            self.assertEqual(json_trace[i]["ph"], "B")
++            self.assertEqual(json_trace[events - i - 1]["ph"], "E")
+ 
+     def test_args_and_return(self):
+         output = io.StringIO()
+@@ -47,10 +47,10 @@
+             x for x in json_trace if not x["name"].startswith("...")
+         ]
+ 
+-        self.assertEquals(probe_events[0]["args"]["x"], "2")
+-        self.assertEquals(probe_events[0]["args"]["y"], "3")
+-        self.assertEquals(probe_events[0]["args"]["_z"], "'quirk'")
+-        self.assertEquals(
++        self.assertEqual(probe_events[0]["args"]["x"], "2")
++        self.assertEqual(probe_events[0]["args"]["y"], "3")
++        self.assertEqual(probe_events[0]["args"]["_z"], "'quirk'")
++        self.assertEqual(
+             probe_events[1]["args"][FunctionTracer._RETURN_KEY], "6"
+         )
+ 
+@@ -130,7 +130,7 @@
+             """This is a docstring"""
+             ...
+ 
+-        self.assertEquals(test_fn.__doc__, "This is a docstring")
++        self.assertEqual(test_fn.__doc__, "This is a docstring")
+ 
+     def test_generator(self):
+         output = io.StringIO()
+--- a/tests/test_tracer.py
++++ b/tests/test_tracer.py
+@@ -19,10 +19,10 @@
+ 
+         json_trace = parse_json_trace(str(record(ft.get_trace())))
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             json_trace["traceEvents"][1]["args"]["x"], "2",
+         )
+-        self.assertEquals(
++        self.assertEqual(
+             json_trace["traceEvents"][2]["args"][FunctionTracer._RETURN_KEY],
+             "4",
+         )

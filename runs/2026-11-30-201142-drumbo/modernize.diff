@@ -1,0 +1,28 @@
+--- a/tests/test_song.py
++++ b/tests/test_song.py
+@@ -12,15 +12,15 @@
+     def test_init(self):
+         title = 'test'
+         s = Song(title)
+-        self.assertEquals(s.bpm, 120)
+-        self.assertEquals(s.title, title)
++        self.assertEqual(s.bpm, 120)
++        self.assertEqual(s.title, title)
+ 
+     def test_add(self):
+         s = Song('test2')
+-        self.assertEquals(s.drums, [])
++        self.assertEqual(s.drums, [])
+         k = Kick('|X|_|_|_|X|_|_|_|')
+         s.add(k)
+-        self.assertEquals(len(s.drums), 1)
++        self.assertEqual(len(s.drums), 1)
+ 
+     def test_play(self):
+         song = Song('breaks')
+@@ -51,4 +51,4 @@
+         finally:
+             sys.stdout = stdout_org
+         pattern = '|Kick|_|HiHat|_|Kick+Snare|_|HiHat|_|\n'
+-        self.assertEquals(str(mock_stdout), pattern)
++        self.assertEqual(str(mock_stdout), pattern)

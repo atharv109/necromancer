@@ -1,0 +1,27 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_condition.py ___________________
+ImportError while importing test module '/work/src/webanalyzer-2019.8.22/tests/test_condition.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_condition.py:3: in <module>
+    from webanalyzer import Condition
+webanalyzer/__init__.py:8: in <module>
+    from . import condition, webanalyzer
+webanalyzer/webanalyzer.py:7: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:8: in <module>
+    from .connectionpool import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import (
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+=========================== short test summary info ============================
+ERROR tests/test_condition.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s
+===RUNNER===pytest
+===DONE===

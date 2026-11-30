@@ -1,0 +1,33 @@
+F..................................................                      [100%]
+=================================== FAILURES ===================================
+___________________________________ test_all ___________________________________
+pathlist = None, stop_on_failure = False, local = False
+    def test_all(pathlist=None, stop_on_failure=False, local=False):
+        total_count_run = 0
+        total_count_passed = 0
+        total_count_failed = 0
+        current_path = os.path.dirname(os.path.realpath(__file__))
+        sys.path.append(current_path)
+        # add current directory path if local is true
+        if local:
+        	local_path = os.path.join(current_path, '..', '..', '..')
+        	if sys.path[1] != local_path:
+        		print(('Adding local path: ', local_path))
+        		sys.path.insert(1, local_path)
+        	else:
+                print(('Using local path: ', local_path))
+        print(('pySunSpec version: {}\nTest device path: {}\n'.format(sunspec.version, os.path.join(current_path, 'devices'))))
+        for m in test_modules:
+            module = __import__(m)
+>           (count_run, count_passed, count_failed) = module.test_all(pathlist, stop_on_failure)
+                                                      ^^^^^^^^^^^^^^^
+E           AttributeError: module 'test_device' has no attribute 'test_all'
+sunspec/core/test/test_all.py:58: AttributeError
+----------------------------- Captured stdout call -----------------------------
+pySunSpec version: 2.0.0
+Test device path: /work/src/pysunspec-2.1.1/sunspec/core/test/devices
+=========================== short test summary info ============================
+FAILED sunspec/core/test/test_all.py::test_all - AttributeError: module 'test...
+1 failed, 50 passed in 0.16s
+===RUNNER===pytest
+===DONE===

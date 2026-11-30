@@ -1,0 +1,26 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: pyintan (unittest.loader._FailedTest.pyintan)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pyintan
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pyintan-0.3.0/pyintan/__init__.py", line 1, in <module>
+    from .core import File
+  File "/work/src/pyintan-0.3.0/pyintan/core.py", line 21, in <module>
+    from .intan import read_rhd, read_rhs
+  File "/work/src/pyintan-0.3.0/pyintan/intan.py", line 2, in <module>
+    from distutils.version import LooseVersion as V
+ModuleNotFoundError: No module named 'distutils'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

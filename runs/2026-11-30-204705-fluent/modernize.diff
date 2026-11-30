@@ -1,0 +1,28 @@
+--- a/tests/syntax/test_serializer.py
++++ b/tests/syntax/test_serializer.py
+@@ -19,10 +19,10 @@
+     def test_invalid_resource(self):
+         serializer = FluentSerializer()
+ 
+-        with self.assertRaisesRegexp(Exception, 'Unknown resource type'):
++        with self.assertRaisesRegex(Exception, 'Unknown resource type'):
+             serializer.serialize(None)
+ 
+-        with self.assertRaisesRegexp(Exception, 'Unknown resource type'):
++        with self.assertRaisesRegex(Exception, 'Unknown resource type'):
+             serializer.serialize(object())
+ 
+     def test_simple_message(self):
+@@ -466,10 +466,10 @@
+     def test_invalid_expression(self):
+         serializer = FluentSerializer()
+ 
+-        with self.assertRaisesRegexp(Exception, 'Unknown expression type'):
++        with self.assertRaisesRegex(Exception, 'Unknown expression type'):
+             serializer.serialize_expression(None)
+ 
+-        with self.assertRaisesRegexp(Exception, 'Unknown expression type'):
++        with self.assertRaisesRegex(Exception, 'Unknown expression type'):
+             serializer.serialize_expression(object())
+ 
+     def test_string_expression(self):

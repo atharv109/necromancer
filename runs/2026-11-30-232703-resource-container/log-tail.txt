@@ -1,0 +1,60 @@
+        """
+        if os.access(file, os.R_OK):
+            with codecs.open(file, 'r', encoding='utf-8') as stream:
+                try:
+>                   return yaml.load(stream)
+                           ^^^^^^^^^^^^^^^^^
+E                   TypeError: load() missing 1 required positional argument: 'Loader'
+resource_container/ResourceContainer.py:29: TypeError
+___________ TestResourceContainer.test_writing_and_removing_toc_file ___________
+self = <tests.container_test.TestResourceContainer testMethod=test_writing_and_removing_toc_file>
+    def test_writing_and_removing_toc_file(self):
+        directory = os.path.join(DATA_DIR, 'temp', 'toc-rc', 'en-obs')
+>       make_rc(directory, False)
+tests/container_test.py:300: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/container_test.py:76: in make_rc
+    rc = factory.create(dir, manifest)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+resource_container/factory.py:115: in create
+    rc = load(path)
+         ^^^^^^^^^^
+resource_container/factory.py:19: in load
+    rc = RC(path)
+         ^^^^^^^^
+resource_container/ResourceContainer.py:15: in __init__
+    self.manifest = self.__read_yaml_file(manifest_file)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <resource_container.ResourceContainer.RC object at 0x7ae9bbe9ef70>
+file = '/work/src/resource_container-1.1/tests/data/temp/toc-rc/en-obs/manifest.yaml'
+    def __read_yaml_file(self, file):
+        """
+        Attemts to load a yaml file. If the file is missing or cannot be read None is returned
+        :param file: the yaml file to be loaded
+        :return: the yaml object or None
+        """
+        if os.access(file, os.R_OK):
+            with codecs.open(file, 'r', encoding='utf-8') as stream:
+                try:
+>                   return yaml.load(stream)
+                           ^^^^^^^^^^^^^^^^^
+E                   TypeError: load() missing 1 required positional argument: 'Loader'
+resource_container/ResourceContainer.py:29: TypeError
+=========================== short test summary info ============================
+FAILED tests/container_test.py::TestResourceContainer::test_create_resource_container
+FAILED tests/container_test.py::TestResourceContainer::test_creating_a_rc - T...
+FAILED tests/container_test.py::TestResourceContainer::test_load_a_multi_book_rc
+FAILED tests/container_test.py::TestResourceContainer::test_load_a_single_book_rc
+FAILED tests/container_test.py::TestResourceContainer::test_not_opening_a_rc_that_is_too_old
+FAILED tests/container_test.py::TestResourceContainer::test_not_opening_rc_that_is_too_new
+FAILED tests/container_test.py::TestResourceContainer::test_open_project - Ex...
+FAILED tests/container_test.py::TestResourceContainer::test_project_ids_property
+FAILED tests/container_test.py::TestResourceContainer::test_thowing_an_error_when_not_specifying_project_in_multi_project_rc
+FAILED tests/container_test.py::TestResourceContainer::test_updating_a_rc - T...
+FAILED tests/container_test.py::TestResourceContainer::test_write_and_remove_chunk
+FAILED tests/container_test.py::TestResourceContainer::test_writing_and_removing_config_file
+FAILED tests/container_test.py::TestResourceContainer::test_writing_and_removing_toc_file
+13 failed, 2 passed in 0.18s
+===RUNNER===pytest
+===DONE===

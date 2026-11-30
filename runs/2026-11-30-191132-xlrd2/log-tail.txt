@@ -1,0 +1,60 @@
+                            res.kind = oREL
+                    else:
+                        pass
+                    spush(res)
+                    if blah: print("tList post", stack, file=bk.logfile)
+                elif opcode == 0x11: # tRange
+                    if blah: print("tRange pre", stack, file=bk.logfile)
+                    assert len(stack) >= 2
+                    bop = stack.pop()
+                    aop = stack.pop()
+                    sym = ':'
+                    rank = 80 ########## check #######
+                    otext = ''.join([
+                        '('[:aop.rank < rank],
+                        aop.text,
+                        ')'[:aop.rank < rank],
+                        sym,
+                        '('[:bop.rank < rank],
+                        bop.text,
+                        ')'[:bop.rank < rank],
+                    ])
+                    res = Operand(oREF, None, rank, otext)
+                    if bop.kind == oERR or aop.kind == oERR:
+                        res = oERR
+                    elif bop.kind == oREF == aop.kind:
+                        pass
+                    else:
+                        pass
+                    spush(res)
+                    if blah: print("tRange post", stack, file=bk.logfile)
+                elif 0x12 <= opcode <= 0x14: # tUplus, tUminus, tPercent
+                    do_unaryop(opcode, oNUM, stack)
+                elif opcode == 0x15: # tParen
+                    # source cosmetics
+                    pass
+                elif opcode == 0x16: # tMissArg
+                    spush(Operand(oMSNG, None, LEAF_RANK, ''))
+                elif opcode == 0x17: # tStr
+                    if bv <= 70:
+                        strg, newpos = unpack_string_update_pos(
+                                            data, pos+1, bk.encoding, lenlen=1)
+                    else:
+                        strg, newpos = unpack_unicode_update_pos(
+                                            data, pos+1, lenlen=1)
+                    sz = newpos - pos
+                    if blah: print("   sz=%d strg=%r" % (sz, strg), file=bk.logfile)
+                    text = '"' + strg.replace('"', '""') + '"'
+                    spush(Operand(oSTRG, None, LEAF_RANK, text))
+                elif opcode == 0x18: # tExtended
+                    # new with BIFF 8
+                    assert bv >= 80
+                    # not in OOo docs, don't even know how to determine its length
+>                   raise FormulaError("tExtended token not implemented")
+E                   xlrd2.formula.FormulaError: tExtended token not implemented
+xlrd2/formula.py:2104: FormulaError
+=========================== short test summary info ============================
+FAILED tests/test_open_workbook.py::TestOpen::test_names_demo - xlrd2.formula...
+1 failed, 91 passed in 0.71s
+===RUNNER===pytest
+===DONE===

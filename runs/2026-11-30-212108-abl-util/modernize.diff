@@ -1,0 +1,58 @@
+--- a/test/test_dispatch.py
++++ b/test/test_dispatch.py
+@@ -10,7 +10,7 @@
+ 
+     def test_first(self):
+         empty_event = self.events.no_registered_event
+-        self.assert_(isinstance(empty_event, Event))
++        self.assertTrue(isinstance(empty_event, Event))
+ 
+ 
+     def test_register(self):
+--- a/test/test_memoization.py
++++ b/test/test_memoization.py
+@@ -51,7 +51,7 @@
+             COUNTER += 1
+             raise TypeError
+ 
+-        self.failUnlessRaises(TypeError, test)
++        self.assertRaises(TypeError, test)
+         # we are only called *once*
+         assert COUNTER == 1
+ 
+@@ -64,7 +64,7 @@
+             COUNTER += 1
+             raise KeyError
+ 
+-        self.failUnlessRaises(KeyError, test)
++        self.assertRaises(KeyError, test)
+         # we are only called *once*
+         assert COUNTER == 1
+ 
+--- a/test/test_misc.py
++++ b/test/test_misc.py
+@@ -39,20 +39,20 @@
+ class TestUnicodify(TestCase):
+ 
+     def test_unicode_unity(self):
+-        utest = u"Hülle"
++        utest = "Hülle"
+         assert unicodify(utest) is utest
+ 
+     def test_utf8_to_unicode(self):
+         teststring = b'H\xc3\xbclle'
+-        self.assertEqual(unicodify(teststring), u"Hülle")
++        self.assertEqual(unicodify(teststring), "Hülle")
+ 
+     def test_latin1_to_unicode(self):
+         teststring = b'H\xfclle'
+-        self.assertEqual(unicodify(teststring), u"Hülle")
++        self.assertEqual(unicodify(teststring), "Hülle")
+ 
+     def test_ignore_errors(self):
+         teststring = b'H\xc3\xbclle'
+-        self.assertEqual(unicodify(teststring, codecs=()), u"Hlle")
++        self.assertEqual(unicodify(teststring, codecs=()), "Hlle")
+ 
+ 
+ class FixpointTests(TestCase):

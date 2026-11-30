@@ -1,0 +1,32 @@
+.........................                                                [100%]
+=============================== warnings summary ===============================
+versionner/utils.py:11
+  /work/src/versionner-1.5.3/versionner/utils.py:11: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    python_version = LooseVersion(platform.python_version())
+versionner/utils.py:12
+  /work/src/versionner-1.5.3/versionner/utils.py:12: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    minimal_version = LooseVersion('3.3.0')
+test/test_default.py: 3 warnings
+test/test_init.py: 3 warnings
+test/test_set.py: 20 warnings
+test/test_up.py: 20 warnings
+test/test_version_compare.py: 10 warnings
+  /work/src/versionner-1.5.3/versionner/version.py:72: DeprecationWarning: Function 'semver.parse' is deprecated. Deprecated since version 2.10.0.  This function will be removed in semver 3. Use the respective 'semver.Version.parse' instead.
+    version = semver.parse(version)
+test/test_default.py: 5 warnings
+test/test_init.py: 4 warnings
+test/test_set.py: 50 warnings
+test/test_up.py: 40 warnings
+test/test_version_compare.py: 28 warnings
+  /work/src/versionner-1.5.3/versionner/version.py:151: DeprecationWarning: Function 'semver.format_version' is deprecated. Deprecated since version 2.10.0.  This function will be removed in semver 3. Use 'str(versionobject)' instead.
+    return semver.format_version(self.major, self.minor, self.patch, self.prerelease or None, self.build or None)
+test/test_set.py: 17 warnings
+  /work/src/versionner-1.5.3/versionner/version.py:139: DeprecationWarning: Function 'semver.parse' is deprecated. Deprecated since version 2.10.0.  This function will be removed in semver 3. Use the respective 'semver.Version.parse' instead.
+    semver.parse(str(version))
+test/test_version_compare.py: 18 warnings
+  /work/src/versionner-1.5.3/versionner/version.py:176: PendingDeprecationWarning: Function 'semver.compare' is deprecated. Deprecated since version 3.0.0.  Still under investigation, see #258. Use the respective 'semver.Version.compare' instead.
+    return semver.compare(v1, v2)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 220 warnings in 0.19s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,32 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: hbcvt (unittest.loader._FailedTest.hbcvt)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: hbcvt
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/hbcvt-1.0.2/hbcvt/__init__.py", line 1, in <module>
+    from . import h2b
+  File "/work/src/hbcvt-1.0.2/hbcvt/h2b.py", line 1, in <module>
+    import hgtk
+  File "/tmp/.local/lib/python3.13/site-packages/hgtk/__init__.py", line 6, in <module>
+    from . import text
+  File "/tmp/.local/lib/python3.13/site-packages/hgtk/text.py", line 7, in <module>
+    from . import checker
+  File "/tmp/.local/lib/python3.13/site-packages/hgtk/checker.py", line 6, in <module>
+    from . import letter as lt
+  File "/tmp/.local/lib/python3.13/site-packages/hgtk/letter.py", line 9, in <module>
+    from six import unichr
+ModuleNotFoundError: No module named 'six'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

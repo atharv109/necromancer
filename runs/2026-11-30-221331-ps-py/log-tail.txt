@@ -1,0 +1,60 @@
+___________________________ TestMergeSuite.test_pipe ___________________________
+self = <tests.test_contrib.TestMergeSuite testMethod=test_pipe>
+    def test_pipe(self):
+        """
+        """
+        sub1 = Subject('TestMergeSuite_test_pipe_1', initial_value='val1')
+        sub2 = Subject('TestMergeSuite_test_pipe_2', initial_value='val2')
+        merge = Merge(sub1, sub2)
+        t_val1 = []
+        def on_success(value):
+            nonlocal t_val1
+            t_val1.append(value)
+        def on_success_pipe1(value):
+            return "%s:%s:123" % (value, 'what')
+        def on_success_pipe2(value):
+            return "%s:%s" % (value, 'why')
+        self.assertListEqual(t_val1, [])
+        merge.pipe(
+            psmap(onSuccess=on_success_pipe1),
+            psmap(onSuccess=on_success_pipe2),
+        ).subscribe(onSuccess=on_success)
+        sub1.next('new_val1')
+        sleep(NEXT_WAIT)
+        sub2.next('new_val2')
+        sleep(NEXT_WAIT)
+>       self.assertListEqual(
+            t_val1,
+            [
+                'val1:what:123:why',
+                'val2:what:123:why',
+                'new_val1:what:123:why',
+                'new_val2:what:123:why',
+            ]
+        )
+E       AssertionError: Lists differ: ['val2:what:123:why', 'val1:what:123:why', 'ne[41 chars]why'] != ['val1:what:123:why', 'val2:what:123:why', 'ne[41 chars]why']
+E       
+E       First differing element 0:
+E       'val2:what:123:why'
+E       'val1:what:123:why'
+E       
+E       - ['val2:what:123:why',
+E       ?      ^
+E       
+E       + ['val1:what:123:why',
+E       ?      ^
+E       
+E       -  'val1:what:123:why',
+E       ?      ^
+E       
+E       +  'val2:what:123:why',
+E       ?      ^
+E       
+E          'new_val1:what:123:why',
+E          'new_val2:what:123:why']
+tests/test_contrib.py:138: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_contrib.py::TestMergeSuite::test_pipe - AssertionError: Lis...
+1 failed, 50 passed in 24.12s
+===RUNNER===pytest
+===DONE===

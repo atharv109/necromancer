@@ -1,0 +1,15 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+pyriskadjust/models/common.py:154
+  /work/src/pyriskadjust-0.9.6/pyriskadjust/models/common.py:154: SyntaxWarning: invalid escape sequence '\S'
+    \S*                     # any chars
+pyriskadjust/models/common.py:165
+  /work/src/pyriskadjust-0.9.6/pyriskadjust/models/common.py:165: SyntaxWarning: invalid escape sequence '\S'
+    \S*                     # any
+pyriskadjust/models/common.py:175
+  /work/src/pyriskadjust-0.9.6/pyriskadjust/models/common.py:175: SyntaxWarning: invalid escape sequence '\_'
+    \_hcc
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 3 warnings in 0.09s
+===RUNNER===pytest
+===DONE===

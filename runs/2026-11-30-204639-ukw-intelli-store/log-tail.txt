@@ -1,0 +1,60 @@
+----------------------------- Captured stdout call -----------------------------
+IMD Cols: ['Laufende Nr. der Materialdokumentation', 'Lfd.Nr', 'Angelegt am', 'Erfass.zeit', 'Verabreichungsdatum', 'Verabreichungszeit', 'Geändert am', 'Uhrzeit', 'Status Materialdokumentation', 'Materialnummer', 'Materialtext', 'Name 1', 'Materialmenge', 'Mengeneinheit', 'Materialpreis', 'Währung', 'Anford. OE fachlich', 'Lfd. Nr. Leistung']
+Dropped 0 rows at 'documentation_status'
+MAT Cols:  ['Auftragsnummer', 'U-beginn Datum', 'U-Ende Datum', 'U-Dauer', 'Fachgebiet', 'Leistung_DGVS', 'Untersucher', 'Untersucher 2']
+Dropped 0 rows at 'intervention_type'
+{'imd_init': 5, 'mat_init': 4, 'imd_after_processing': 4, 'mat_after_processing': 4}
+=============================== warnings summary ===============================
+tests/test_ukw_intelli_store.py::test_init
+tests/test_ukw_intelli_store.py::test_dgvs_keys
+  /tmp/.local/lib/python3.13/site-packages/ukw_intelli_store/endomaterial.py:125: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    self.imd.drop(
+tests/test_ukw_intelli_store.py::test_init
+tests/test_ukw_intelli_store.py::test_dgvs_keys
+  /tmp/.local/lib/python3.13/site-packages/ukw_intelli_store/endomaterial.py:130: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    self.imd.rename(columns=rename_imd_cols, inplace=True)
+tests/test_ukw_intelli_store.py: 14 warnings
+  /tmp/.local/lib/python3.13/site-packages/ukw_intelli_store/endomaterial.py:317: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    df.drop(df[select].index, axis=0, inplace=True)
+tests/test_ukw_intelli_store.py::test_init
+tests/test_ukw_intelli_store.py::test_dgvs_keys
+  /tmp/.local/lib/python3.13/site-packages/ukw_intelli_store/endomaterial.py:142: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    self.imd.dropna(axis=0, how="any", inplace=True)
+tests/test_ukw_intelli_store.py::test_init
+tests/test_ukw_intelli_store.py::test_dgvs_keys
+  /tmp/.local/lib/python3.13/site-packages/ukw_intelli_store/endomaterial.py:160: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    self.mat.drop(
+tests/test_ukw_intelli_store.py::test_init
+tests/test_ukw_intelli_store.py::test_dgvs_keys
+  /tmp/.local/lib/python3.13/site-packages/ukw_intelli_store/endomaterial.py:166: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    self.mat.rename(columns=rename_mat_cols, inplace=True)
+tests/test_ukw_intelli_store.py::test_init
+tests/test_ukw_intelli_store.py::test_dgvs_keys
+  /tmp/.local/lib/python3.13/site-packages/ukw_intelli_store/endomaterial.py:177: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    self.mat.set_index("ID", inplace=True)
+tests/test_ukw_intelli_store.py::test_init
+tests/test_ukw_intelli_store.py::test_dgvs_keys
+  /tmp/.local/lib/python3.13/site-packages/ukw_intelli_store/endomaterial.py:178: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment.
+  Such chained assignment never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+  Try using '.loc[row_indexer, col_indexer] = value' instead, to perform the assignment in a single step.
+  See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#chained-assignment
+    self.mat[self.mat["duration"] < 0]["duration"] = np.nan
+tests/test_ukw_intelli_store.py::test_init
+tests/test_ukw_intelli_store.py::test_dgvs_keys
+  /tmp/.local/lib/python3.13/site-packages/ukw_intelli_store/endomaterial.py:181: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    self.mat.dropna(axis=0, how="any", inplace=True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ukw_intelli_store.py::test_init - TypeError: Invalid value ...
+FAILED tests/test_ukw_intelli_store.py::test_dgvs_keys - TypeError: Invalid v...
+2 failed, 1 passed, 30 warnings in 0.94s
+===RUNNER===pytest
+===DONE===

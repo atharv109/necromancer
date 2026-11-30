@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/integration/test_ini_config.py _____________
+ImportError while importing test module '/work/src/repo/tests/integration/test_ini_config.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_ini_config.py:6: in <module>
+    from kore import config_factory
+/tmp/.local/lib/python3.13/site-packages/kore/__init__.py:6: in <module>
+    from kore.plugins.iterators import PluginIterator
+/tmp/.local/lib/python3.13/site-packages/kore/plugins/iterators.py:2: in <module>
+    from pkg_resources import iter_entry_points
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/integration/test_ini_config.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.07s
+===RUNNER===pytest
+===DONE===

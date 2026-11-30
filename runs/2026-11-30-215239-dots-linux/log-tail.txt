@@ -1,0 +1,9 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+dots/tui.py:25
+  /work/src/dots-linux-0.0.1/dots/tui.py:25: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if answer is '':
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 0.01s
+===RUNNER===pytest
+===DONE===

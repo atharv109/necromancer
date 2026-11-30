@@ -1,0 +1,28 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/gpuctl-0.3.6/gpuctl/gpu_dev.py:125: SyntaxWarning: invalid escape sequence '\['
+  group = re.findall('\[(.*?)\]', desc)
+/work/src/gpuctl-0.3.6/gpuctl/gpu_dev.py:7: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml as nv
+E
+======================================================================
+ERROR: gpuctl (unittest.loader._FailedTest.gpuctl)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: gpuctl
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/gpuctl-0.3.6/gpuctl/__init__.py", line 26, in <module>
+    from . gpu_nv import *
+  File "/work/src/gpuctl-0.3.6/gpuctl/gpu_nv.py", line 4, in <module>
+    from pynvml.nvml import NVML_ERROR_INVALID_ARGUMENT
+ModuleNotFoundError: No module named 'pynvml.nvml'; 'pynvml' is not a package
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

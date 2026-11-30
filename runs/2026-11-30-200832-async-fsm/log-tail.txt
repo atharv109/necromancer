@@ -1,0 +1,60 @@
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+__________________________ test_channels_instrumented __________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+____________________ test_channels_instrumented_with_queue _____________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_async_fsm.py:40
+  /work/src/async_fsm-0.1.0/tests/test_async_fsm.py:40: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_async_fsm.py:48
+  /work/src/async_fsm-0.1.0/tests/test_async_fsm.py:48: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_async_fsm.py:55
+  /work/src/async_fsm-0.1.0/tests/test_async_fsm.py:55: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_async_fsm.py:64
+  /work/src/async_fsm-0.1.0/tests/test_async_fsm.py:64: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_async_fsm.py:77
+  /work/src/async_fsm-0.1.0/tests/test_async_fsm.py:77: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_async_fsm.py:87
+  /work/src/async_fsm-0.1.0/tests/test_async_fsm.py:87: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_async_fsm.py:97
+  /work/src/async_fsm-0.1.0/tests/test_async_fsm.py:97: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_async_fsm.py:111
+  /work/src/async_fsm-0.1.0/tests/test_async_fsm.py:111: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_async_fsm.py::test_no_inbox - Failed: async def functions a...
+FAILED tests/test_async_fsm.py::test_shutdown - Failed: async def functions a...
+FAILED tests/test_async_fsm.py::test_change_state - Failed: async def functio...
+FAILED tests/test_async_fsm.py::test_change_state_instrumented - Failed: asyn...
+FAILED tests/test_async_fsm.py::test_channels - Failed: async def functions a...
+FAILED tests/test_async_fsm.py::test_channels_with_queue - Failed: async def ...
+FAILED tests/test_async_fsm.py::test_channels_instrumented - Failed: async de...
+FAILED tests/test_async_fsm.py::test_channels_instrumented_with_queue - Faile...
+8 failed, 9 warnings in 0.10s
+===RUNNER===pytest
+===DONE===

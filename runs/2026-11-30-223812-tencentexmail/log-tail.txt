@@ -1,0 +1,9 @@
+.........................                                                [100%]
+=============================== warnings summary ===============================
+tencent_exmail/ContactManagement/DepartmentMangement.py:27
+  /work/src/TencentExmail-0.1.2/tencent_exmail/ContactManagement/DepartmentMangement.py:27: SyntaxWarning: invalid escape sequence '\:'
+    :param depart_name: 部门名称。长度限制为1~64个字节，字符不能包括\:*?"<>｜ (必须) (创建, 更新, 查找)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 1 warning in 19.10s
+===RUNNER===pytest
+===DONE===

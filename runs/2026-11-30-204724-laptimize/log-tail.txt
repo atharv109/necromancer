@@ -1,0 +1,12 @@
+==================================== ERRORS ====================================
+______________ ERROR collecting laptimize/test/test_lap_model.py _______________
+laptimize/test/test_lap_model.py:19: in <module>
+    lp_variables['x1'] = pulp.LpVariable.dict('l_%s', variable_names, lowBound=0, upBound=1)
+                         ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'LpVariable' has no attribute 'dict'
+=========================== short test summary info ============================
+ERROR laptimize/test/test_lap_model.py - AttributeError: type object 'LpVaria...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.73s
+===RUNNER===pytest
+===DONE===

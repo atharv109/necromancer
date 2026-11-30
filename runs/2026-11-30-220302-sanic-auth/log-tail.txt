@@ -1,0 +1,60 @@
+        """
+        if not isinstance(app, cls):
+            raise SanicException("Registered app must be an instance of Sanic")
+        name = app.name
+        if name in cls._app_registry and not cls.test_mode:
+>           raise SanicException(f'Sanic app name "{name}" already in use.')
+E           sanic.exceptions.SanicException: Sanic app name "test_app" already in use.
+/tmp/.local/lib/python3.13/site-packages/sanic/app.py:2138: SanicException
+=================================== FAILURES ===================================
+__________________________________ test_login __________________________________
+app = Sanic(name="test_app")
+    def test_login(app):
+        auth = Auth(app)
+        @app.post('/login')
+        async def login(request):
+            name = request.form.get('name')
+            password = request.form.get('password')
+            if name == 'demo' and password == '1234':
+                auth.login_user(request, User(id=1, name=name))
+                return response.text('okay')
+            return response.text('failed')
+        @app.route('/user')
+        async def user(request):
+            user = auth.current_user(request)
+            if user is not None:
+                return response.text(user.name)
+            return response.text('')
+        payload = {}
+>       req, resp = app.test_client.post('/login', data=payload)
+                    ^^^^^^^^^^^^^^^
+tests/test_auth.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = Sanic(name="test_app")
+    @property
+    def test_client(self) -> SanicTestClient:  # type: ignore # noqa
+        """A testing client that uses httpx and a live running server to reach into the application to execute handlers.
+        This property is available if the `sanic-testing` package is installed.
+        See [Test Clients](/en/plugins/sanic-testing/clients#wsgi-client-sanictestclient) for details.
+        Returns:
+            SanicTestClient: A testing client from the `sanic-testing` package.
+        """  # noqa: E501
+        if self._test_client:
+            return self._test_client
+        elif self._test_manager:
+            return self._test_manager.test_client
+>       from sanic_testing.testing import SanicTestClient  # type: ignore
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ModuleNotFoundError: No module named 'sanic_testing'
+/tmp/.local/lib/python3.13/site-packages/sanic/app.py:1503: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_auth.py::test_login - ModuleNotFoundError: No module named ...
+ERROR tests/test_auth.py::test_logout - sanic.exceptions.SanicException: Sani...
+ERROR tests/test_auth.py::test_login_required - sanic.exceptions.SanicExcepti...
+ERROR tests/test_auth.py::test_user_keyword - sanic.exceptions.SanicException...
+ERROR tests/test_auth.py::test_decorators - sanic.exceptions.SanicException: ...
+ERROR tests/test_auth.py::test_async_user_loader - sanic.exceptions.SanicExce...
+ERROR tests/test_auth.py::test_setup_once - sanic.exceptions.SanicException: ...
+1 failed, 6 errors in 0.19s
+===RUNNER===pytest
+===DONE===

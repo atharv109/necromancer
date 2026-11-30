@@ -1,0 +1,116 @@
+--- a/zero_one_based_conversion/tests/test_coordinate.py
++++ b/zero_one_based_conversion/tests/test_coordinate.py
+@@ -75,79 +75,79 @@
+                           'AG', '-')
+ 
+     def test_to_zero_based(self):
+-        self.assertEquals(self.valid_one_based_snv.to_zero_based(),
++        self.assertEqual(self.valid_one_based_snv.to_zero_based(),
+                           '\t'.join(['7', '140534447',
+                                      '140534448', 'A', 'T']))
+-        self.assertEquals(self.valid_zero_based_snv.to_zero_based(),
++        self.assertEqual(self.valid_zero_based_snv.to_zero_based(),
+                           '\t'.join(['7', '140534447',
+                                      '140534448', 'A', 'T']))
+-        self.assertEquals(self.valid_one_based_sub.to_zero_based(), '\t'.join(
++        self.assertEqual(self.valid_one_based_sub.to_zero_based(), '\t'.join(
+             ['7', '140534447', '140534450', 'AGG', 'CAT']))
+-        self.assertEquals(self.valid_zero_based_sub.to_zero_based(), '\t'.join(
++        self.assertEqual(self.valid_zero_based_sub.to_zero_based(), '\t'.join(
+             ['7', '140534447', '140534450', 'AGG', 'CAT']))
+-        self.assertEquals(self.valid_one_based_insertion.to_zero_based(),
++        self.assertEqual(self.valid_one_based_insertion.to_zero_based(),
+                           '\t'.join(
+                               ['7', '140534447', '140534447', '-', 'TTA']))
+-        self.assertEquals(self.valid_zero_based_insertion.to_zero_based(),
++        self.assertEqual(self.valid_zero_based_insertion.to_zero_based(),
+                           '\t'.join(
+                               ['7', '140534447', '140534447', '-', 'TTA']))
+-        self.assertEquals(self.valid_one_based_deletion.to_zero_based(),
++        self.assertEqual(self.valid_one_based_deletion.to_zero_based(),
+                           '\t'.join(['7', '140534447', '140534448', 'A', '-']))
+-        self.assertEquals(self.valid_zero_based_deletion.to_zero_based(),
++        self.assertEqual(self.valid_zero_based_deletion.to_zero_based(),
+                           '\t'.join(['7', '140534447', '140534448', 'A', '-']))
+-        self.assertEquals(self.valid_one_based_multideletion.to_zero_based(),
++        self.assertEqual(self.valid_one_based_multideletion.to_zero_based(),
+                           '\t'.join(
+                               ['7', '140534447', '140534450', 'AGG', '-']))
+-        self.assertEquals(self.valid_zero_based_multideletion.to_zero_based(),
++        self.assertEqual(self.valid_zero_based_multideletion.to_zero_based(),
+                           '\t'.join(
+                               ['7', '140534447', '140534450', 'AGG', '-']))
+ 
+     def test_to_one_based(self):
+-        self.assertEquals(self.valid_one_based_snv.to_one_based(),
++        self.assertEqual(self.valid_one_based_snv.to_one_based(),
+                           '\t'.join(['7', '140534448',
+                                      '140534448', 'A', 'T']))
+-        self.assertEquals(self.valid_zero_based_snv.to_one_based(),
++        self.assertEqual(self.valid_zero_based_snv.to_one_based(),
+                           '\t'.join(['7', '140534448',
+                                      '140534448', 'A', 'T']))
+-        self.assertEquals(self.valid_one_based_sub.to_one_based(), '\t'.join(
++        self.assertEqual(self.valid_one_based_sub.to_one_based(), '\t'.join(
+             ['7', '140534448', '140534450', 'AGG', 'CAT']))
+-        self.assertEquals(self.valid_zero_based_sub.to_one_based(), '\t'.join(
++        self.assertEqual(self.valid_zero_based_sub.to_one_based(), '\t'.join(
+             ['7', '140534448', '140534450', 'AGG', 'CAT']))
+-        self.assertEquals(self.valid_one_based_insertion.to_one_based(),
++        self.assertEqual(self.valid_one_based_insertion.to_one_based(),
+                           '\t'.join(
+                               ['7', '140534447', '140534448', '-', 'TTA']))
+-        self.assertEquals(self.valid_zero_based_insertion.to_one_based(),
++        self.assertEqual(self.valid_zero_based_insertion.to_one_based(),
+                           '\t'.join(
+                               ['7', '140534447', '140534448', '-', 'TTA']))
+-        self.assertEquals(self.valid_one_based_deletion.to_one_based(),
++        self.assertEqual(self.valid_one_based_deletion.to_one_based(),
+                           '\t'.join(['7', '140534448', '140534448', 'A', '-']))
+-        self.assertEquals(self.valid_zero_based_deletion.to_one_based(),
++        self.assertEqual(self.valid_zero_based_deletion.to_one_based(),
+                           '\t'.join(['7', '140534448', '140534448', 'A', '-']))
+-        self.assertEquals(self.valid_one_based_multideletion.to_one_based(),
++        self.assertEqual(self.valid_one_based_multideletion.to_one_based(),
+                           '\t'.join(
+                               ['7', '140534448', '140534450', 'AGG', '-']))
+-        self.assertEquals(self.valid_zero_based_multideletion.to_one_based(),
++        self.assertEqual(self.valid_zero_based_multideletion.to_one_based(),
+                           '\t'.join(
+                               ['7', '140534448', '140534450', 'AGG', '-']))
+ 
+     def _assert_valid_coordinate_match(self, coordinate, chrom, start, stop,
+                                        ref, var,
+                                        coordinate_system, mutation_type):
+-        self.assertEquals(coordinate.chromosome, chrom)
+-        self.assertEquals(coordinate.start, start)
+-        self.assertEquals(coordinate.stop, stop)
+-        self.assertEquals(coordinate.ref, ref)
+-        self.assertEquals(coordinate.var, var)
+-        self.assertEquals(coordinate.coordinate_system, coordinate_system)
+-        self.assertEquals(coordinate.mutation_type, mutation_type)
++        self.assertEqual(coordinate.chromosome, chrom)
++        self.assertEqual(coordinate.start, start)
++        self.assertEqual(coordinate.stop, stop)
++        self.assertEqual(coordinate.ref, ref)
++        self.assertEqual(coordinate.var, var)
++        self.assertEqual(coordinate.coordinate_system, coordinate_system)
++        self.assertEqual(coordinate.mutation_type, mutation_type)
+ 
+     def _assert_invalid_coordinate_match(self, coordinate, chrom, start, stop,
+                                          ref, var,
+                                          coordinate_system, mutation_type):
+-        self.assertEquals(coordinate.chromosome, chrom)
+-        self.assertEquals(coordinate.start, start)
+-        self.assertEquals(coordinate.stop, stop)
+-        self.assertEquals(coordinate.ref, ref)
+-        self.assertEquals(coordinate.var, var)
+-        self.assertEquals(coordinate.coordinate_system, coordinate_system)
+-        self.assertEquals(coordinate.mutation_type, mutation_type)
++        self.assertEqual(coordinate.chromosome, chrom)
++        self.assertEqual(coordinate.start, start)
++        self.assertEqual(coordinate.stop, stop)
++        self.assertEqual(coordinate.ref, ref)
++        self.assertEqual(coordinate.var, var)
++        self.assertEqual(coordinate.coordinate_system, coordinate_system)
++        self.assertEqual(coordinate.mutation_type, mutation_type)

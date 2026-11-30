@@ -1,0 +1,60 @@
+/tmp/.local/lib/python3.13/site-packages/rasterio/__init__.py:25: in <module>
+    from rasterio._base import DatasetBase
+E   ImportError: libexpat.so.1: cannot open shared object file: No such file or directory
+_____________________ ERROR collecting tests/test_enum.py ______________________
+ImportError while importing test module '/work/src/s1-enumerator-0.1.0/tests/test_enum.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_enum.py:6: in <module>
+    from s1_enumerator import distill_all_pairs, enumerate_ifgs
+s1_enumerator/__init__.py:1: in <module>
+    from .cmr import duplicate_gunw_found
+s1_enumerator/cmr.py:6: in <module>
+    from .formatter import format_results_for_sent1
+s1_enumerator/formatter.py:5: in <module>
+    from rasterio.crs import CRS
+/tmp/.local/lib/python3.13/site-packages/rasterio/__init__.py:25: in <module>
+    from rasterio._base import DatasetBase
+E   ImportError: libexpat.so.1: cannot open shared object file: No such file or directory
+______________________ ERROR collecting tests/test_gis.py ______________________
+ImportError while importing test module '/work/src/s1-enumerator-0.1.0/tests/test_gis.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_gis.py:3: in <module>
+    from rasterio.crs import CRS
+/tmp/.local/lib/python3.13/site-packages/rasterio/__init__.py:25: in <module>
+    from rasterio._base import DatasetBase
+E   ImportError: libexpat.so.1: cannot open shared object file: No such file or directory
+_____________________ ERROR collecting tests/test_stack.py _____________________
+ImportError while importing test module '/work/src/s1-enumerator-0.1.0/tests/test_stack.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_stack.py:6: in <module>
+    from s1_enumerator import get_s1_coverage_tiles
+s1_enumerator/__init__.py:1: in <module>
+    from .cmr import duplicate_gunw_found
+s1_enumerator/cmr.py:6: in <module>
+    from .formatter import format_results_for_sent1
+s1_enumerator/formatter.py:5: in <module>
+    from rasterio.crs import CRS
+/tmp/.local/lib/python3.13/site-packages/rasterio/__init__.py:25: in <module>
+    from rasterio._base import DatasetBase
+E   ImportError: libexpat.so.1: cannot open shared object file: No such file or directory
+=========================== short test summary info ============================
+ERROR tests/test_cmr.py
+ERROR tests/test_enum.py
+ERROR tests/test_gis.py
+ERROR tests/test_stack.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.77s
+===RUNNER===pytest
+===DONE===

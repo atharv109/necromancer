@@ -1,0 +1,27 @@
+..F....................                                                  [100%]
+=================================== FAILURES ===================================
+_______________________ Testiexec.test_streaming_command _______________________
+self = <kitir._libs.tests.test_exec_utils.Testiexec testMethod=test_streaming_command>
+    def test_streaming_command(self):
+        """a test to see that the output from a command is streamed in ~real-time"""
+        out_lines_with_timestamp = []
+        def alt_out(contents):
+            out_lines_with_timestamp.append({'timestamp': time.time(), 'contents': contents})
+        # build a command that will take some time, and will stream during its process
+        if running_on_windows:
+            cmd = 'ping -n 10 localhost'
+        else:
+            cmd = 'ping -c 10 localhost'
+        ret = exec_utils.iexec(cmd, alt_out=alt_out, to_console=False)
+>       self.assertTrue(ret.good)
+E       AssertionError: False is not true
+kitir/_libs/tests/test_exec_utils.py:102: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-30 19:49:56 fa16ed984481 kitir.utils.exec  INFO: exec: ping -c 10 localhost
+------------------------------ Captured log call -------------------------------
+INFO     kitir.utils.exec:exec_utils.py:317 exec: ping -c 10 localhost
+=========================== short test summary info ============================
+FAILED kitir/_libs/tests/test_exec_utils.py::Testiexec::test_streaming_command
+1 failed, 22 passed in 71.66s (0:01:11)
+===RUNNER===pytest
+===DONE===

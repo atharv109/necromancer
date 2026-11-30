@@ -1,0 +1,11 @@
+--- a/genipe/tests/test_db.py
++++ b/genipe/tests/test_db.py
+@@ -487,7 +487,7 @@
+         # Comparing the results
+         self.assertEqual(set(expected_time.keys()), set(observed_time.keys()))
+ 
+-        for task_name in expected_time.keys():
++        for task_name in list(expected_time.keys()):
+             t_delta = abs(expected_time[task_name] - observed_time[task_name])
+             self.assertTrue(t_delta >= 0 and t_delta <= 1)
+ 

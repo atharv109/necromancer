@@ -1,0 +1,18 @@
+--- a/tests/changelogs/test_parse_and_render.py
++++ b/tests/changelogs/test_parse_and_render.py
+@@ -79,13 +79,13 @@
+ }
+ 
+ 
+-@pytest.mark.parametrize("path,expectation", EXPECTATIONS.items())
++@pytest.mark.parametrize("path,expectation", list(EXPECTATIONS.items()))
+ def test_parses_example_changelog_correctly(path: str, expectation: Changelog):
+     changelog = load_from_file(f"tests/changelogs/{path}")
+     assert changelog == expectation
+ 
+ 
+-@pytest.mark.parametrize("path", EXPECTATIONS.keys())
++@pytest.mark.parametrize("path", list(EXPECTATIONS.keys()))
+ def test_rendered_matches_parsed(path: str):
+     with open(f"tests/changelogs/{path}", "r") as file:
+         contents = file.read()

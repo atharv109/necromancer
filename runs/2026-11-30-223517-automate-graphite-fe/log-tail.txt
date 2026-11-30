@@ -1,0 +1,40 @@
+no tests ran in 0.03s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: graphite_feeder (unittest.loader._FailedTest.graphite_feeder)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: graphite_feeder
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/automate-graphite-feeder-0.9.1/graphite_feeder/__init__.py", line 1, in <module>
+    from graphite_feeder import conf, handler
+  File "/work/src/automate-graphite-feeder-0.9.1/graphite_feeder/handler/__init__.py", line 2, in <module>
+    from graphite_feeder.handler import appliance
+  File "/work/src/automate-graphite-feeder-0.9.1/graphite_feeder/handler/appliance/__init__.py", line 1, in <module>
+    from graphite_feeder.handler.appliance import handler
+  File "/work/src/automate-graphite-feeder-0.9.1/graphite_feeder/handler/appliance/handler.py", line 5, in <module>
+    from graphite_feeder.handler.event.registry import mapper
+  File "/work/src/automate-graphite-feeder-0.9.1/graphite_feeder/handler/event/__init__.py", line 3, in <module>
+    from graphite_feeder.handler.event import enum
+  File "/work/src/automate-graphite-feeder-0.9.1/graphite_feeder/handler/event/enum/__init__.py", line 2, in <module>
+    import home
+  File "/tmp/.local/lib/python3.13/site-packages/home/__init__.py", line 7, in <module>
+    from home import event
+  File "/tmp/.local/lib/python3.13/site-packages/home/event/__init__.py", line 31, in <module>
+    Event = TypeVar(
+        int,
+    ...<27 lines>...
+        "home.appliance.sound.player.event.fade_out.playlist.Event",
+    )
+TypeError: typevar() argument 'name' must be str, not type
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

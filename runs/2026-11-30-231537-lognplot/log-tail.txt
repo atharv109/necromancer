@@ -1,0 +1,14 @@
+.....E...............                                                    [100%]
+==================================== ERRORS ====================================
+_______________________ ERROR at setup of test_fill_rate _______________________
+file /work/src/lognplot-0.1.1/test/test_btree.py, line 25
+  def test_fill_rate(benchmark):
+E       fixture 'benchmark' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/lognplot-0.1.1/test/test_btree.py:25
+=========================== short test summary info ============================
+ERROR test/test_btree.py::test_fill_rate
+20 passed, 1 error in 0.08s
+===RUNNER===pytest
+===DONE===

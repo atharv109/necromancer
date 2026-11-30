@@ -1,0 +1,60 @@
+    def test_chain_manager_with_failing_coro(self):
+        coro = sim_chain_manager_usage_with_blowup(self.loop)
+>       result = self.drive_coro(coro)
+                 ^^^^^^^^^^^^^^^^^^^^^
+tests/test_lockchain.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/__init__.py:76: in drive_coro
+    return self.loop.run_until_complete(coro)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+loop = <_UnixSelectorEventLoop running=False closed=True debug=False>
+    async def sim_chain_manager_usage_with_blowup(loop):
+        n = 5
+        mgr = ChainManager()
+        tasks = []
+        for i in range(n):
+            # The first linked coro waits the longest....
+            # The second waits second longest..
+            if i == 3:
+                busy_work = blow_up()
+            else:
+>               busy_work = asyncio.sleep((n - 1) * 0.02, loop=loop)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               TypeError: sleep() got an unexpected keyword argument 'loop'
+tests/__init__.py:51: TypeError
+_____________________ TestChainManager.test_is_line_empty ______________________
+self = <tests.test_lockchain.TestChainManager testMethod=test_is_line_empty>
+    def test_is_line_empty(self):
+        mgr = ChainManager()
+        self.assertTrue(mgr.is_chain_empty('main_line'))
+        self.assertTrue(mgr.is_chain_empty('second_line'))
+>       mgr.chain_on('main_line')
+tests/test_lockchain.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lockchain/__init__.py:152: in chain_on
+    return chain.link(loop)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <lockchain.LockChain object at 0x7376c4e61bd0>, loop = None
+    def link(self, loop=None):
+        """
+        Create a new link and return it for use in a `with` statment.
+        :param loop: loop kto create lock in (defaults to current loop)
+        """
+>       antecedent = self._consequent or asyncio.Lock(loop=loop)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Lock.__init__() got an unexpected keyword argument 'loop'
+lockchain/__init__.py:98: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_lockchain.py::TestLockChain::test_manual_chaining - TypeErr...
+FAILED tests/test_lockchain.py::TestChainManager::test_all_lines_empty - Type...
+FAILED tests/test_lockchain.py::TestChainManager::test_basic - TypeError: sle...
+FAILED tests/test_lockchain.py::TestChainManager::test_chain_manager_with_failing_coro
+FAILED tests/test_lockchain.py::TestChainManager::test_is_line_empty - TypeEr...
+5 failed in 0.17s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,47 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_metric.py _____________________
+ImportError while importing test module '/work/src/riccipy-0.3.1/tests/test_metric.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_metric.py:1: in <module>
+    from riccipy.metric import *
+riccipy/__init__.py:8: in <module>
+    from .metric import Metric, SpacetimeMetric, load_metric
+riccipy/metric.py:3: in <module>
+    from sympy import Array, Pow, Rational, S, Symbol, ones, sympify, tensorproduct, zeros
+E   ModuleNotFoundError: No module named 'sympy'
+____________________ ERROR collecting tests/test_partial.py ____________________
+ImportError while importing test module '/work/src/riccipy-0.3.1/tests/test_partial.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_partial.py:1: in <module>
+    from sympy import diag, sin, symbols, tensorproduct
+E   ModuleNotFoundError: No module named 'sympy'
+____________________ ERROR collecting tests/test_tensor.py _____________________
+ImportError while importing test module '/work/src/riccipy-0.3.1/tests/test_tensor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tensor.py:1: in <module>
+    from riccipy.metric import *
+riccipy/__init__.py:8: in <module>
+    from .metric import Metric, SpacetimeMetric, load_metric
+riccipy/metric.py:3: in <module>
+    from sympy import Array, Pow, Rational, S, Symbol, ones, sympify, tensorproduct, zeros
+E   ModuleNotFoundError: No module named 'sympy'
+=========================== short test summary info ============================
+ERROR tests/test_metric.py
+ERROR tests/test_partial.py
+ERROR tests/test_tensor.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.09s
+===RUNNER===pytest
+===DONE===

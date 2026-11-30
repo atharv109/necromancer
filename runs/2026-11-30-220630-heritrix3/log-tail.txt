@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_main ___________________________________
+tests/test_heritrix3.py:11: in test_main
+    assert result.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+=========================== short test summary info ============================
+FAILED tests/test_heritrix3.py::test_main - assert 2 == 0
+1 failed in 0.11s
+===RUNNER===pytest
+===DONE===

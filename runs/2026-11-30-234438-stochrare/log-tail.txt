@@ -1,0 +1,45 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: stochrare (unittest.loader._FailedTest.stochrare)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: stochrare
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/stochrare-0.0.1/stochrare/__init__.py", line 7, in <module>
+    from . import dynamics, edpy, fokkerplanck, firstpassage, timeseries, rare, io, utils
+  File "/work/src/stochrare-0.0.1/stochrare/dynamics/__init__.py", line 19, in <module>
+    from . import diffusion, diffusion1d
+  File "/work/src/stochrare-0.0.1/stochrare/dynamics/diffusion1d.py", line 35, in <module>
+    from scipy.misc import derivative
+ImportError: cannot import name 'derivative' from 'scipy.misc' (/tmp/.local/lib/python3.13/site-packages/scipy/misc/__init__.py)
+======================================================================
+ERROR: tests (unittest.loader._FailedTest.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/stochrare-0.0.1/tests.py", line 9, in <module>
+    import stochrare.dynamics.diffusion as diffusion
+  File "/work/src/stochrare-0.0.1/stochrare/__init__.py", line 7, in <module>
+    from . import dynamics, edpy, fokkerplanck, firstpassage, timeseries, rare, io, utils
+  File "/work/src/stochrare-0.0.1/stochrare/dynamics/__init__.py", line 19, in <module>
+    from . import diffusion, diffusion1d
+  File "/work/src/stochrare-0.0.1/stochrare/dynamics/diffusion1d.py", line 35, in <module>
+    from scipy.misc import derivative
+ImportError: cannot import name 'derivative' from 'scipy.misc' (/tmp/.local/lib/python3.13/site-packages/scipy/misc/__init__.py)
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

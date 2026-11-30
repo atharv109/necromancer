@@ -1,0 +1,60 @@
+>       if time != []:
+           ^^^^^^^^^^
+E       ValueError: operands could not be broadcast together with shapes (10,) (0,)
+timeseriesql/timeseries.py:44: ValueError
+=========================== short test summary info ============================
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_aggregation_functions - ...
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_basic_filter - NotImplem...
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_basic_query - NotImpleme...
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_basic_query_with_label
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_binary_operations - NotI...
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_complex_case - NotImplem...
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_for_loop_filter_variables
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_group_by - NotImplemente...
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_multiple_binary_operations
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_multiple_generators - No...
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_query_for_iterator - Not...
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_query_with_string_variable_for_metric
+FAILED timeseriesql/tests/ast_test.py::TestAST::test_query_with_varname_in_filter
+FAILED timeseriesql/tests/csv_backend_test.py::TestCSVBackend::test_load_csv
+FAILED timeseriesql/tests/csv_backend_test.py::TestCSVBackend::test_load_csv_filter_headers
+FAILED timeseriesql/tests/csv_backend_test.py::TestCSVBackend::test_load_csv_ignore_headers
+FAILED timeseriesql/tests/csv_backend_test.py::TestCSVBackend::test_load_csv_reader
+FAILED timeseriesql/tests/csv_backend_test.py::TestCSVBackend::test_load_csv_string_date
+FAILED timeseriesql/tests/csv_backend_test.py::TestCSVBackend::test_load_csv_string_date_v2
+FAILED timeseriesql/tests/csv_backend_test.py::TestCSVBackend::test_load_csv_with_empty_columns
+FAILED timeseriesql/tests/csv_backend_test.py::TestCSVBackend::test_skip_bottom_row
+FAILED timeseriesql/tests/query_test.py::TestQuery::test_gather_period - Type...
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_add_scalar
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_add_stream_full
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_add_unequal_series
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_combine_two_series_with_add
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_fill - Val...
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_group_reduce
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_group_reduce_non_ufunc
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_index_by_datetime
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_index_by_label
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_init_array
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_invalid_attribute
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_invalid_index
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_label_reduction
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_label_reduction_2_groups
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_label_wrap
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_merge_default_values
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_merge_labels_ufunc
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_merge_success
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_merge_time_index
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_multiply_methods
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_nan_processing
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_panda_conversion
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_pca_calc
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_reduce_add_internal
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_resample
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_rolling_window
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_ts_differencing
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_ufunc_attached
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_ufunc_with_multiple_passes
+FAILED timeseriesql/tests/timeseries_test.py::TestTimeSeries::test_weighted_rolling_window
+52 failed, 6 passed in 1.00s
+===RUNNER===pytest
+===DONE===

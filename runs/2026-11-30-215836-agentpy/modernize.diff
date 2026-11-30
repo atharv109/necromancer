@@ -1,0 +1,11 @@
+--- a/tests/test_space.py
++++ b/tests/test_space.py
+@@ -61,7 +61,7 @@
+     # Position reference
+     assert list(space.positions[a1]) == [0, 0]
+     assert list(space.positions[a2]) == [1, 2]
+-    assert [list(x) for x in space.positions.values()] == [[0, 0], [1, 2]]
++    assert [list(x) for x in list(space.positions.values())] == [[0, 0], [1, 2]]
+ 
+     # Get agents
+     assert len(space.select((1, 1), 0.9)) == 0

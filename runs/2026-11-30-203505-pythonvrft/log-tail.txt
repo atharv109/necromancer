@@ -1,0 +1,60 @@
+    return _sub_module_deprecation(sub_package="signal", module="ltisys",
+/tmp/.local/lib/python3.13/site-packages/scipy/_lib/deprecation.py:45: in _sub_module_deprecation
+    raise AttributeError(
+E   AttributeError: `scipy.signal.ltisys` has no attribute `TransferFunctionDiscrete`; furthermore, `scipy.signal.ltisys` is deprecated and will be removed in SciPy 2.0.0.
+___________________ ERROR collecting test/test_reference.py ____________________
+test/test_reference.py:21: in <module>
+    from vrft.vrft_algo import *
+vrft/__init__.py:18: in <module>
+    from .extended_tf import *
+vrft/extended_tf.py:33: in <module>
+    class ExtendedTF(scipysig.ltisys.TransferFunctionDiscrete):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/scipy/signal/ltisys.py:23: in __getattr__
+    return _sub_module_deprecation(sub_package="signal", module="ltisys",
+/tmp/.local/lib/python3.13/site-packages/scipy/_lib/deprecation.py:45: in _sub_module_deprecation
+    raise AttributeError(
+E   AttributeError: `scipy.signal.ltisys` has no attribute `TransferFunctionDiscrete`; furthermore, `scipy.signal.ltisys` is deprecated and will be removed in SciPy 2.0.0.
+_____________________ ERROR collecting test/test_utils.py ______________________
+test/test_utils.py:22: in <module>
+    from vrft.extended_tf import ExtendedTF
+vrft/__init__.py:18: in <module>
+    from .extended_tf import *
+vrft/extended_tf.py:33: in <module>
+    class ExtendedTF(scipysig.ltisys.TransferFunctionDiscrete):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/scipy/signal/ltisys.py:23: in __getattr__
+    return _sub_module_deprecation(sub_package="signal", module="ltisys",
+/tmp/.local/lib/python3.13/site-packages/scipy/_lib/deprecation.py:45: in _sub_module_deprecation
+    raise AttributeError(
+E   AttributeError: `scipy.signal.ltisys` has no attribute `TransferFunctionDiscrete`; furthermore, `scipy.signal.ltisys` is deprecated and will be removed in SciPy 2.0.0.
+______________________ ERROR collecting test/test_vrft.py ______________________
+test/test_vrft.py:22: in <module>
+    from vrft.vrft_algo import *
+vrft/__init__.py:18: in <module>
+    from .extended_tf import *
+vrft/extended_tf.py:33: in <module>
+    class ExtendedTF(scipysig.ltisys.TransferFunctionDiscrete):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/scipy/signal/ltisys.py:23: in __getattr__
+    return _sub_module_deprecation(sub_package="signal", module="ltisys",
+/tmp/.local/lib/python3.13/site-packages/scipy/_lib/deprecation.py:45: in _sub_module_deprecation
+    raise AttributeError(
+E   AttributeError: `scipy.signal.ltisys` has no attribute `TransferFunctionDiscrete`; furthermore, `scipy.signal.ltisys` is deprecated and will be removed in SciPy 2.0.0.
+=============================== warnings summary ===============================
+vrft/extended_tf.py:28
+vrft/extended_tf.py:28
+vrft/extended_tf.py:28
+vrft/extended_tf.py:28
+  /work/src/pythonvrft-0.0.5/vrft/extended_tf.py:28: DeprecationWarning: Please import `TransferFunction` from the `scipy.signal` namespace; the `scipy.signal.ltisys` namespace is deprecated and will be removed in SciPy 2.0.0.
+    from scipy.signal.ltisys import TransferFunction as TransFun
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_iddata.py - AttributeError: `scipy.signal.ltisys` has no attr...
+ERROR test/test_reference.py - AttributeError: `scipy.signal.ltisys` has no a...
+ERROR test/test_utils.py - AttributeError: `scipy.signal.ltisys` has no attri...
+ERROR test/test_vrft.py - AttributeError: `scipy.signal.ltisys` has no attrib...
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 warnings, 4 errors in 1.36s
+===RUNNER===pytest
+===DONE===

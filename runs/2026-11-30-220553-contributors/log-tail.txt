@@ -1,0 +1,31 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_contributors.py __________________
+ImportError while importing test module '/work/src/contributors-0.3.0/tests/test_contributors.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_contributors.py:16: in <module>
+    from contributors import contributors
+contributors/contributors.py:21: in <module>
+    from github3 import GitHub
+/tmp/.local/lib/python3.13/site-packages/github3/__init__.py:18: in <module>
+    from .api import (
+/tmp/.local/lib/python3.13/site-packages/github3/api.py:11: in <module>
+    from .github import GitHub, GitHubEnterprise
+/tmp/.local/lib/python3.13/site-packages/github3/github.py:13: in <module>
+    from .auths import Authorization
+/tmp/.local/lib/python3.13/site-packages/github3/auths.py:12: in <module>
+    from .models import GitHubCore
+/tmp/.local/lib/python3.13/site-packages/github3/models.py:19: in <module>
+    from .session import GitHubSession
+/tmp/.local/lib/python3.13/site-packages/github3/session.py:4: in <module>
+    from collections import Callable
+E   ImportError: cannot import name 'Callable' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_contributors.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.17s
+===RUNNER===pytest
+===DONE===

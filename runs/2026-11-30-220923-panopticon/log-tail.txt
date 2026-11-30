@@ -1,0 +1,60 @@
+        @probe(trace)
+        async def inner():
+            yield 1337
+        async for x in outer():
+            print(x)
+        json_trace = parse_json_trace(output.getvalue())
+        name = "... nose2.<module> ..."
+>       self.assertEqual(
+            sum(1 for x in json_trace if x["name"] == name), 6
+        )
+E       AssertionError: 0 != 6
+tests/test_async_probe.py:117: AssertionError
+----------------------------- Captured stdout call -----------------------------
+None
+__________________________ TestInit.test_simple_trace __________________________
+self = <tests.test_init.TestInit testMethod=test_simple_trace>
+    def test_simple_trace(self):
+        with tempfile.NamedTemporaryFile(mode="w+") as outfile:
+            with record_trace(outfile.name):
+                print("Hello")
+            trace_contents = record(outfile.read())
+        # Add trailing ] to make it valid json
+        trace_json = parse_json_trace(trace_contents)
+        tests = {"name": "<built-in function print>", "cat": "c function"}
+        for key, expected in list(tests.items()):
+            for i in [1, 2]:
+>               self.assertEqual(trace_json[i][key], expected)
+E               AssertionError: '<frozen codecs>.IncrementalDecoder.reset' != '<built-in function print>'
+E               - <frozen codecs>.IncrementalDecoder.reset
+E               + <built-in function print>
+tests/test_init.py:26: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Hello
+_______________________ TestProbe.test_nested_generator ________________________
+self = <tests.test_probe.TestProbe testMethod=test_nested_generator>
+    def test_nested_generator(self):
+        output = io.StringIO()
+        trace = record(StreamingTrace(output))
+        @probe(trace)
+        def outer_gen():
+            for y in inner_gen():
+                yield y * y
+        @probe(trace)
+        def inner_gen():
+            for x in range(5):
+                yield x
+        _results = list(outer_gen())
+        json_trace = parse_json_trace(output.getvalue())
+        name = "... nose2.<module> ..."
+>       self.assertEqual(sum(1 for x in json_trace if x["name"] == name), 14)
+E       AssertionError: 0 != 14
+tests/test_probe.py:177: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_async_probe.py::TestAsyncProbe::test_nested_async_functions
+FAILED tests/test_async_probe.py::TestAsyncProbe::test_nested_async_generator
+FAILED tests/test_init.py::TestInit::test_simple_trace - AssertionError: '<fr...
+FAILED tests/test_probe.py::TestProbe::test_nested_generator - AssertionError...
+4 failed, 19 passed in 0.35s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'access_token'
+tests/test_api.py:58: KeyError
+____________________________ test_Auth_access_token ____________________________
+    def test_Auth_access_token():
+        auth = pyep.Auth(TEST_CLIENT_ID, TEST_CLIENT_SECRET)
+>       access_token = auth.access_token
+                       ^^^^^^^^^^^^^^^^^
+tests/test_auth.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <pyepicollect.auth.Auth object at 0x7a6f5e1ccd70>
+    @property
+    def access_token(self):
+        """ This property will always return the access token """
+        if self.has_expired():
+            self.update()
+>       return self.token['access_token']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'access_token'
+pyepicollect/auth.py:73: KeyError
+_______________________________ test_Auth_update _______________________________
+    def test_Auth_update():
+        auth = pyep.Auth(TEST_CLIENT_ID, TEST_CLIENT_SECRET)
+        auth.update()
+        request_time = auth.request_time
+        from datetime import timedelta
+        delta = timedelta(1)  # 1 day
+        auth.request_time = request_time - delta
+>       access_token = auth.access_token
+                       ^^^^^^^^^^^^^^^^^
+tests/test_auth.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pyepicollect/auth.py:70: in access_token
+    if self.has_expired():
+       ^^^^^^^^^^^^^^^^^^
+pyepicollect/auth.py:61: in has_expired
+    expires_in = self.expires_in
+                 ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <pyepicollect.auth.Auth object at 0x7a6f5dd43610>
+    @property
+    def expires_in(self):
+        """ Get seconds for the token to expire """
+        if not self._initialized:
+            return None
+        now = datetime.now()
+        delta = now - self.request_time
+        ellapsed = delta.total_seconds()
+>       expires = self.token['expires_in'] - ellapsed
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'expires_in'
+pyepicollect/auth.py:52: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_api.py::test_get_media - KeyError: 'access_token'
+FAILED tests/test_api.py::test_get_media_simple - KeyError: 'access_token'
+FAILED tests/test_auth.py::test_Auth_access_token - KeyError: 'access_token'
+FAILED tests/test_auth.py::test_Auth_update - KeyError: 'expires_in'
+4 failed, 4 passed in 3.57s
+===RUNNER===pytest
+===DONE===

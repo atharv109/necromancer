@@ -1,0 +1,60 @@
+            'compute_pairwise': True,
+            'n_bootstrap': 10,
+            'epsilon_bt': 1e-9,
+            'pval_threshold': 0.05,
+            'aggregations': ['BT']
+        }
+        df = pd.DataFrame.from_dict({
+            'A': [1, 2, 1],
+            'B': [0, 1, 2],
+            'C': [0.5, 0, 0]
+        })
+        pf_eval = pf.Pairformance(df, config=config)
+>       _ = pf_eval.eval()
+            ^^^^^^^^^^^^^^
+tests/test_pf.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pairformance/core.py:190: in eval
+    self._bootstrap_pairwise_eval(self.df)
+pairformance/core.py:141: in _bootstrap_pairwise_eval
+    Pairformance._statistical_testing(df[system_a], df[system_b], bt_median_of_differences)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+system_a_scores = 0    1
+1    2
+2    1
+Name: A, dtype: int64
+system_b_scores = 0    0
+1    1
+2    2
+Name: B, dtype: int64
+median_of_differences = 0     True
+1     True
+2    False
+dtype: bool
+    @staticmethod
+    def _statistical_testing(system_a_scores, system_b_scores, median_of_differences=None):
+        """
+        Computes statistical tests related to mean, median, and BT (if median_of_differences is not None).
+        In particular, it computes the paired t-test, the Mood's median test, and the sign test.
+        :param system_a_scores: list of scores
+        :param system_b_scores: list of scores
+        :param median_of_differences: list of differences
+        :return: (p_value_t_test, p_value_mood_test, p_value_sign_test)
+        """
+        # Statistical testing related to mean
+        _, p_value_t_test = stats.ttest_rel(system_a_scores, system_b_scores)
+        # Statistical testing related to median
+        _, p_value_mood_test, _, _ = stats.median_test(system_a_scores, system_b_scores)
+        # Statistical testing related to BT scores
+        if median_of_differences is not None:
+>           p_value_sign_test = stats.binom_test(np.sum(median_of_differences),
+                                ^^^^^^^^^^^^^^^^
+                                       n=len(median_of_differences),
+                                       p=0.5)
+E           AttributeError: module 'scipy.stats' has no attribute 'binom_test'. Did you mean: 'binomtest'?
+pairformance/core.py:393: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_pf.py::TestPairformance::test_config_override_0 - Attribute...
+1 failed, 23 passed in 1.19s
+===RUNNER===pytest
+===DONE===

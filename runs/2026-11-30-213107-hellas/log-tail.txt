@@ -1,0 +1,11 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/Hellas-1.0.16/Hellas/Pella.py:44: SyntaxWarning: 'str' object is not callable; perhaps you missed a comma?
+  raise ErrorFileTooBig("File is too big ({.2f} MBytes)" (len_mb))
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

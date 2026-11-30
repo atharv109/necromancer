@@ -1,0 +1,60 @@
+E    +  and   datetime.datetime(2286, 11, 20, 12, 46, 39) = <class 'datetime.datetime'>(2286, 11, 20, 12, 46, 39)
+__________________________________ test_nltk ___________________________________
+tests/test_tokenizers.py:55: in test_nltk
+    abstract_test_tokenizer(nltk_tok, tests)
+tests/test_tokenizers.py:41: in abstract_test_tokenizer
+    assert tok(i) == o
+           ^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pyconversations/tokenizers/base.py:14: in __call__
+    return self.tokenize(s)
+           ^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pyconversations/tokenizers/nltk.py:29: in tokenize
+    return nltk.word_tokenize(s)
+           ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/nltk/tokenize/__init__.py:166: in word_tokenize
+    sentences = [text] if preserve_line else sent_tokenize(text, language)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/nltk/tokenize/__init__.py:143: in sent_tokenize
+    tokenizer = _get_punkt_tokenizer(language)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/nltk/tokenize/__init__.py:105: in _get_punkt_tokenizer
+    return PunktTokenizer(language)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/nltk/tokenize/punkt.py:1812: in __init__
+    self.load_lang(lang)
+/tmp/.local/lib/python3.13/site-packages/nltk/tokenize/punkt.py:1821: in load_lang
+    lang_dir = find(f"tokenizers/punkt_tab/{lang}/")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/nltk/data.py:1636: in find
+    raise exc
+E   LookupError: 
+E   **********************************************************************
+E     Resource 'punkt_tab' not found.
+E     Please use the NLTK Downloader to obtain the resource:
+E   
+E     >>> import nltk
+E     >>> nltk.download('punkt_tab')
+E   
+E     For more information see: https://www.nltk.org/data.html
+E   
+E     Attempted to load 'tokenizers/punkt_tab/english/'
+E   
+E     Searched in:
+E       - '/tmp/nltk_data'
+E       - '/usr/local/nltk_data'
+E       - '/usr/local/share/nltk_data'
+E       - '/usr/local/lib/nltk_data'
+E       - '/usr/share/nltk_data'
+E       - '/usr/local/share/nltk_data'
+E       - '/usr/lib/nltk_data'
+E       - '/usr/local/lib/nltk_data'
+E   **********************************************************************
+=========================== short test summary info ============================
+FAILED tests/message/test_chan.py::test_post_datetime_parsing - AssertionErro...
+FAILED tests/message/test_chan.py::test_read_raw_post - AssertionError: asser...
+FAILED tests/message/test_reddit.py::test_post_datetime_parsing - AssertionEr...
+FAILED tests/message/test_reddit.py::test_read_raw_post - AssertionError: ass...
+FAILED tests/test_tokenizers.py::test_nltk - LookupError: 
+5 failed, 97 passed in 4.21s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,35 @@
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+____________________________ test_parser_with_path _____________________________
+self = <confparser.parser.ConfParser object at 0x7b04d9d87a50>
+path = './config.yml'
+    def load_from_path(self, path: str) -> None:
+        try:
+>           with open(path, 'r') as f:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: './config.yml'
+confparser/parser.py:60: FileNotFoundError
+During handling of the above exception, another exception occurred:
+    def test_parser_with_path():
+>       config = ConfParser(path='./config.yml').to_obj()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_parser.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+confparser/parser.py:51: in __init__
+    self.load_from_path(path=path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <confparser.parser.ConfParser object at 0x7b04d9d87a50>
+path = './config.yml'
+    def load_from_path(self, path: str) -> None:
+        try:
+            with open(path, 'r') as f:
+                self.config = load(stream=f, Loader=Loader)
+        except IOError:
+>           raise ConfParserException(msg='Read file error')
+E           confparser.parser.ConfParserException: Read file error
+confparser/parser.py:63: ConfParserException
+=========================== short test summary info ============================
+FAILED tests/test_parser.py::test_parser_with_path - confparser.parser.ConfPa...
+1 failed, 5 passed in 0.05s
+===RUNNER===pytest
+===DONE===

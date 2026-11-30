@@ -1,0 +1,25 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_treasureguarder.py ________________
+ImportError while importing test module '/work/src/treasure-guarder-0.0.3/tests/test_treasureguarder.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_treasureguarder.py:7: in <module>
+    from treasureguarder.__main__ import main
+treasureguarder/__main__.py:8: in <module>
+    from .treasureguarder import TreasureGuarder
+treasureguarder/treasureguarder.py:9: in <module>
+    from attrdict import AttrDict
+/tmp/.local/lib/python3.13/site-packages/attrdict/__init__.py:5: in <module>
+    from attrdict.mapping import AttrMap
+/tmp/.local/lib/python3.13/site-packages/attrdict/mapping.py:4: in <module>
+    from collections import Mapping
+E   ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_treasureguarder.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s
+===RUNNER===pytest
+===DONE===

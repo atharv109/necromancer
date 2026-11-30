@@ -1,0 +1,55 @@
+F.............                                                           [100%]
+=================================== FAILURES ===================================
+___________________________ IpdbUsageTests.testMain ____________________________
+self = <manual_test.IpdbUsageTests testMethod=testMain>
+    def testMain(self):
+>       main()
+manual_test.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+manual_test.py:14: in main
+    import ipdbx; ipdbx.set_trace()
+                  ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/bdb.py:118: in trace_dispatch
+    return self.dispatch_opcode(frame, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/bdb.py:222: in dispatch_opcode
+    self.user_opcode(frame)
+/usr/local/lib/python3.13/pdb.py:466: in user_line
+    self.interaction(frame, None)
+/tmp/.local/lib/python3.13/site-packages/IPython/core/debugger.py:578: in interaction
+    OldPdb.interaction(self, frame, tb_or_exc)
+/usr/local/lib/python3.13/pdb.py:643: in interaction
+    self._cmdloop()
+/tmp/.local/lib/python3.13/site-packages/IPython/core/debugger.py:557: in _cmdloop
+    self.cmdloop()
+/usr/local/lib/python3.13/cmd.py:134: in cmdloop
+    line = input(self.prompt)
+           ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <_pytest.capture.DontReadFromInput object at 0x7cc9f0b52270>, size = -1
+    def read(self, size: int = -1) -> str:
+>       raise OSError(
+            "pytest: reading from stdin while output is captured!  Consider using `-s`."
+        )
+E       OSError: pytest: reading from stdin while output is captured!  Consider using `-s`.
+/usr/local/lib/python3.13/site-packages/_pytest/capture.py:229: OSError
+----------------------------- Captured stdout call -----------------------------
+ipdbx _exec_prebreak(None)
+ipdbx get_prebreak_from_config(): NO prebreak from  /work/src/ipdbx-1.0.4/setup.cfg
+> [32m/work/src/ipdbx-1.0.4/manual_test.py[39m([92m14[39m)[36mmain[39m[34m()[39m
+[32m      9[39m     print([33m"MANUAL: arg=%s"[39m % arg)
+[32m     10[39m 
+[32m     11[39m 
+[32m     12[39m [38;5;28;01mdef[39;00m main():
+[32m     13[39m     [38;5;28;01mfor[39;00m abc [38;5;28;01min[39;00m range([32m10[39m):
+[32m---> 14[39m         [38;5;28;01mimport[39;00m ipdbx; ipdbx.set_trace()
+[32m     15[39m         output(abc)
+[32m     16[39m 
+[32m     17[39m 
+[32m     18[39m [38;5;66;03m# code to test with nose[39;00m
+ipdb> 
+=========================== short test summary info ============================
+FAILED manual_test.py::IpdbUsageTests::testMain - OSError: pytest: reading fr...
+1 failed, 13 passed in 0.36s
+===RUNNER===pytest
+===DONE===

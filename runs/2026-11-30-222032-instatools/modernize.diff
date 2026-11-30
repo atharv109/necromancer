@@ -1,0 +1,31 @@
+--- a/tests/test_api_access.py
++++ b/tests/test_api_access.py
+@@ -124,22 +124,22 @@
+ class TestHubActions:
+ 
+     def test_explore(self):
+-        print(api.hub.explore)
++        print((api.hub.explore))
+ 
+     def test_inbox(self):
+-        print(api.hub.inbox)
++        print((api.hub.inbox))
+ 
+     def test_share_inbox(self):
+-        print(api.hub.share_inbox)
++        print((api.hub.share_inbox))
+ 
+     def test_recent_activity(self):
+-        print(api.hub.activity)
++        print((api.hub.activity))
+ 
+     def test_recent_following_activity(self):
+-        print(api.hub.following_activity)
++        print((api.hub.following_activity))
+ 
+     def test_megaphone(self):
+-        print(api.hub.megaphone)
++        print((api.hub.megaphone))
+ 
+ 
+ @pytest.mark.slow

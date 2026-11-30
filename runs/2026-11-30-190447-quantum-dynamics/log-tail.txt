@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+_____________ ERROR collecting quantum_dynamics/tests/test_tise.py _____________
+ImportError while importing test module '/work/src/quantum_dynamics-0.1.dev14/quantum_dynamics/tests/test_tise.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+quantum_dynamics/tests/test_tise.py:3: in <module>
+    from ..tise import get_initial_state
+quantum_dynamics/tise.py:10: in <module>
+    from scipy.integrate import simps
+E   ImportError: cannot import name 'simps' from 'scipy.integrate' (/tmp/.local/lib/python3.13/site-packages/scipy/integrate/__init__.py)
+=========================== short test summary info ============================
+ERROR quantum_dynamics/tests/test_tise.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.94s
+===RUNNER===pytest
+===DONE===

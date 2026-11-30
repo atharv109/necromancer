@@ -1,0 +1,60 @@
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pearllib/test_parser.py:3: in <module>
+    from pearllib.parser import parse_args
+/tmp/.local/lib/python3.13/site-packages/pearllib/parser.py:4: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+______________ ERROR collecting tests/test_pearllib/test_pearl.py ______________
+ImportError while importing test module '/work/src/pearlcli-2.1.1/tests/test_pearllib/test_pearl.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pearllib/test_pearl.py:6: in <module>
+    from pearllib.pearl import pearl
+/tmp/.local/lib/python3.13/site-packages/pearllib/pearl.py:3: in <module>
+    import pearllib.package as pack
+/tmp/.local/lib/python3.13/site-packages/pearllib/package.py:7: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________ ERROR collecting tests/test_pearllib/test_system.py ______________
+ImportError while importing test module '/work/src/pearlcli-2.1.1/tests/test_pearllib/test_system.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pearllib/test_system.py:5: in <module>
+    from pearllib.system import init_pearl, remove_pearl
+/tmp/.local/lib/python3.13/site-packages/pearllib/system.py:5: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+______________ ERROR collecting tests/test_pearllib/test_utils.py ______________
+ImportError while importing test module '/work/src/pearlcli-2.1.1/tests/test_pearllib/test_utils.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pearllib/test_utils.py:8: in <module>
+    from pearllib.utils import verify_bash_dep, verify_git_dep, check_and_copy, ask, apply, unapply, run_bash, \
+/tmp/.local/lib/python3.13/site-packages/pearllib/utils.py:8: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_pearllib/test_builtins.py
+ERROR tests/test_pearllib/test_package.py
+ERROR tests/test_pearllib/test_parser.py
+ERROR tests/test_pearllib/test_pearl.py
+ERROR tests/test_pearllib/test_system.py
+ERROR tests/test_pearllib/test_utils.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 6 errors in 0.29s
+===RUNNER===pytest
+===DONE===

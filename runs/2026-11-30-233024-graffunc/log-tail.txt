@@ -1,0 +1,56 @@
+==================================== ERRORS ====================================
+______________ ERROR collecting graffunc/test/test_conv_graph.py _______________
+ImportError while importing test module '/work/src/graffunc-0.2.2/graffunc/test/test_conv_graph.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+graffunc/__init__.py:3: in <module>
+    from graffunc.graffunc import graffunc
+graffunc/graffunc.py:9: in <module>
+    from . import solving
+graffunc/solving.py:8: in <module>
+    import networkx as nx
+E   ModuleNotFoundError: No module named 'networkx'
+_______________ ERROR collecting graffunc/test/test_graffunc.py ________________
+ImportError while importing test module '/work/src/graffunc-0.2.2/graffunc/test/test_graffunc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+graffunc/__init__.py:3: in <module>
+    from graffunc.graffunc import graffunc
+graffunc/graffunc.py:9: in <module>
+    from . import solving
+graffunc/solving.py:8: in <module>
+    import networkx as nx
+E   ModuleNotFoundError: No module named 'networkx'
+________________ ERROR collecting graffunc/test/test_solving.py ________________
+ImportError while importing test module '/work/src/graffunc-0.2.2/graffunc/test/test_solving.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+graffunc/__init__.py:3: in <module>
+    from graffunc.graffunc import graffunc
+graffunc/graffunc.py:9: in <module>
+    from . import solving
+graffunc/solving.py:8: in <module>
+    import networkx as nx
+E   ModuleNotFoundError: No module named 'networkx'
+=============================== warnings summary ===============================
+graffunc/commons.py:6
+  /work/src/graffunc-0.2.2/graffunc/commons.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources  # packaging facilies
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR graffunc/test/test_conv_graph.py
+ERROR graffunc/test/test_graffunc.py
+ERROR graffunc/test/test_solving.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 3 errors in 0.15s
+===RUNNER===pytest
+===DONE===

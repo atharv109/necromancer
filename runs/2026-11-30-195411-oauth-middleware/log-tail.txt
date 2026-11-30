@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_zalando.py ____________________
+ImportError while importing test module '/work/src/oauth_middleware-0.3.3/tests/test_zalando.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_zalando.py:7: in <module>
+    from flask_oauthlib.client import OAuthResponse
+/tmp/.local/lib/python3.13/site-packages/flask_oauthlib/client.py:18: in <module>
+    from werkzeug.urls import url_quote, url_decode, url_encode
+E   ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/tmp/.local/lib/python3.13/site-packages/werkzeug/urls.py)
+=========================== short test summary info ============================
+ERROR tests/test_zalando.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.22s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+self = <linguafilter.test_lexicon.TestParse testMethod=test_merge_root_single_line>
+    def test_merge_root_single_line(self):
+        doc = common.MockDoc('html')
+        filename = os.path.join('linguafilter', 'test_lexicon.csv')
+        attributes = {'file': filename, 'merge_root': 'foo'}
+        div = pf.Div(pf.Para(pf.Str('{field1}, {field2}, and {field3}')), attributes=attributes, classes=['lexicon'])
+>       lexicon.parse(div, doc)
+linguafilter/test_lexicon.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+elem = Div(Para(); classes=['lexicon'], attributes={'file': 'linguafilter/test_lexicon.csv', 'merge_root': 'foo'})
+doc = <linguafilter.test_common.MockDoc object at 0x700bceb44f30>
+    def parse(elem, doc):
+        if isinstance(elem, pf.Div) and 'lexicon' in elem.classes:
+            config = get_config(elem.attributes)
+            if config['merge_root']:
+                if len(elem.content) != 1:
+                    raise Exception('if merge_root is specified, there can be only one node under the lexicon div')
+                content = elem.content[0].content
+                elem.content[0].content = []
+            else:
+                content = elem.content
+                elem.content = []
+>           with io.open(config['file'], newline='') as f:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: 'linguafilter/test_lexicon.csv'
+linguafilter/lexicon.py:38: FileNotFoundError
+__________________________ TestParse.test_single_line __________________________
+self = <linguafilter.test_lexicon.TestParse testMethod=test_single_line>
+    def test_single_line(self):
+        doc = common.MockDoc('html')
+        filename = os.path.join('linguafilter', 'test_lexicon.csv')
+        attributes = {'file': filename}
+        div = pf.Div(pf.Para(pf.Str('{field1}, {field2}, and {field3}')), attributes=attributes, classes=['lexicon'])
+>       lexicon.parse(div, doc)
+linguafilter/test_lexicon.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+elem = Div(; classes=['lexicon'], attributes={'file': 'linguafilter/test_lexicon.csv'})
+doc = <linguafilter.test_common.MockDoc object at 0x700bceb90390>
+    def parse(elem, doc):
+        if isinstance(elem, pf.Div) and 'lexicon' in elem.classes:
+            config = get_config(elem.attributes)
+            if config['merge_root']:
+                if len(elem.content) != 1:
+                    raise Exception('if merge_root is specified, there can be only one node under the lexicon div')
+                content = elem.content[0].content
+                elem.content[0].content = []
+            else:
+                content = elem.content
+                elem.content = []
+>           with io.open(config['file'], newline='') as f:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: 'linguafilter/test_lexicon.csv'
+linguafilter/lexicon.py:38: FileNotFoundError
+=========================== short test summary info ============================
+FAILED linguafilter/test_lexicon.py::TestParse::test_empty - FileNotFoundErro...
+FAILED linguafilter/test_lexicon.py::TestParse::test_merge_root_single_line
+FAILED linguafilter/test_lexicon.py::TestParse::test_single_line - FileNotFou...
+3 failed, 74 passed in 0.09s
+===RUNNER===pytest
+===DONE===

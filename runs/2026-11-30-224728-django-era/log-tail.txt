@@ -1,0 +1,23 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting era/tests/test_functools.py _________________
+ImportError while importing test module '/work/src/django-era-1.5.2/era/tests/test_functools.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+era/__init__.py:1: in <module>
+    from .utils.functools import just, call, swap, unpack_args, throw, unidec, \
+era/utils/__init__.py:1: in <module>
+    from .functools import unidec
+era/utils/functools.py:5: in <module>
+    from django.utils.functional import curry
+/tmp/.local/lib/python3.13/site-packages/django/utils/functional.py:9: in <module>
+    from django.utils.six.moves import copyreg
+E   ModuleNotFoundError: No module named 'django.utils.six.moves'
+=========================== short test summary info ============================
+ERROR era/tests/test_functools.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s
+===RUNNER===pytest
+===DONE===

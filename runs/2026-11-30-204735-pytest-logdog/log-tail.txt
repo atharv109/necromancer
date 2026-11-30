@@ -1,0 +1,8 @@
+Error while loading plugin "pytest11".
+pytest_logdog/__init__.py:1: in <module>
+    from pkg_resources import get_distribution, DistributionNotFound
+/tmp/.local/lib/python3.13/site-packages/pkg_resources/__init__.py:98: in <module>
+    warnings.warn(
+E   UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+===RUNNER===pytest
+===DONE===

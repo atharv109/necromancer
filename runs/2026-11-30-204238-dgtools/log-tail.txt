@@ -1,0 +1,16 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/dgtools-1.0.4/dgtools/makefile_rw.py:204: SyntaxWarning: invalid escape sequence '\!'
+  a_file = pyparsing.Regex("[^ \!\$\`\&\*\(\)\+\:\\n]+")
+/work/src/dgtools-1.0.4/dgtools/makefile_rw.py:224: SyntaxWarning: invalid escape sequence '\$'
+  pyparsing.Regex("[0-9]+|\$\$[a-zA-Z_0-9]+")("length") +
+/work/src/dgtools-1.0.4/dgtools/makefile_rw.py:226: SyntaxWarning: invalid escape sequence '\$'
+  pyparsing.Regex("[0-9]+|\$\$[a-zA-Z_0-9]+")("offset"))))
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

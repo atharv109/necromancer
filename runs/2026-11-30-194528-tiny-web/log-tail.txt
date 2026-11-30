@@ -1,0 +1,14 @@
+ImportError while loading conftest '/work/src/tiny_web-0.0.4/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from tiny_web.api import Api
+tiny_web/api.py:7: in <module>
+    from webob import Request
+/tmp/.local/lib/python3.13/site-packages/webob/__init__.py:1: in <module>
+    from webob.datetime_utils import (  # noqa: F401
+/tmp/.local/lib/python3.13/site-packages/webob/datetime_utils.py:18: in <module>
+    from webob.compat import (
+/tmp/.local/lib/python3.13/site-packages/webob/compat.py:5: in <module>
+    from cgi import parse_header
+E   ModuleNotFoundError: No module named 'cgi'
+===RUNNER===pytest
+===DONE===

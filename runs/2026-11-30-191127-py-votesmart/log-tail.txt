@@ -1,0 +1,60 @@
+tests/test_methods/test_utils.py:2: in <module>
+    from votesmart.methods import utils as uts
+votesmart/__init__.py:1: in <module>
+    from .api import VoteSmartAPI
+votesmart/api.py:3: in <module>
+    import requests
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:43: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:8: in <module>
+    from .connectionpool import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import (
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+______________ ERROR collecting tests/test_methods/test_votes.py _______________
+ImportError while importing test module '/work/src/py-votesmart-0.4.4/tests/test_methods/test_votes.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_methods/test_votes.py:2: in <module>
+    from votesmart.methods.votes import *
+votesmart/__init__.py:1: in <module>
+    from .api import VoteSmartAPI
+votesmart/api.py:3: in <module>
+    import requests
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:43: in <module>
+    import urllib3
+/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py:8: in <module>
+    from .connectionpool import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py:11: in <module>
+    from .exceptions import (
+/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py:2: in <module>
+    from .packages.six.moves.http_client import (
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+=========================== short test summary info ============================
+ERROR tests/test_methods/test_address.py
+ERROR tests/test_methods/test_base.py
+ERROR tests/test_methods/test_candidatebio.py
+ERROR tests/test_methods/test_candidates.py
+ERROR tests/test_methods/test_committee.py
+ERROR tests/test_methods/test_containers.py
+ERROR tests/test_methods/test_district.py
+ERROR tests/test_methods/test_elections.py
+ERROR tests/test_methods/test_leadership.py
+ERROR tests/test_methods/test_local.py
+ERROR tests/test_methods/test_measure.py
+ERROR tests/test_methods/test_npat.py
+ERROR tests/test_methods/test_office.py
+ERROR tests/test_methods/test_officials.py
+ERROR tests/test_methods/test_ratings.py
+ERROR tests/test_methods/test_states.py
+ERROR tests/test_methods/test_utils.py
+ERROR tests/test_methods/test_votes.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 18 errors during collection !!!!!!!!!!!!!!!!!!!
+18 errors in 0.34s
+===RUNNER===pytest
+===DONE===

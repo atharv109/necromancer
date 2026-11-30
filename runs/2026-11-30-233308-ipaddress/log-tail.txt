@@ -1,0 +1,13 @@
+.................................................................................................................................... [ 68%]
+............................................................             [100%]
+=============================== warnings summary ===============================
+test_ipaddress.py: 16 warnings
+  /work/src/ipaddress-1.0.23/ipaddress.py:1516: DeprecationWarning: NotImplemented should not be used in a boolean context
+    if not address_equal or address_equal is NotImplemented:
+test_ipaddress.py: 19 warnings
+  /work/src/ipaddress-1.0.23/ipaddress.py:2209: DeprecationWarning: NotImplemented should not be used in a boolean context
+    if not address_equal or address_equal is NotImplemented:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+192 passed, 35 warnings, 84 subtests passed in 0.17s
+===RUNNER===pytest
+===DONE===

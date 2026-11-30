@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/filters_iso_test.py ___________________
+ImportError while importing test module '/work/src/filters-iso-1.0.3/test/filters_iso_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/filters_iso_test.py:11: in <module>
+    import filters as f
+/tmp/.local/lib/python3.13/site-packages/filters/__init__.py:12: in <module>
+    from pkg_resources import require
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR test/filters_iso_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s
+===RUNNER===pytest
+===DONE===
