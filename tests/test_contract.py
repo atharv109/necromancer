@@ -246,7 +246,6 @@ def test_test_dependency_event_requires_its_fields():
 def test_events_with_runner_field_validate():
     """Additive runner field (pytest|unittest) accepted on baseline + tests_run."""
     import json
-    from tests.test_contract import EVENT_VALIDATOR  # reuse module-level validator
     base = {"ts": "2026-11-25T10:00:00.000Z", "run_id": "runner-smoke",
             "seq": 0, "pkg": "pkg", "type": "tests_run"}
     EVENT_VALIDATOR.validate(dict(base, runner="pytest", collected=1, passed=1,
