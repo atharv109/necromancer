@@ -63,7 +63,7 @@
   --fraktur: "UnifrakturMaguntia", Georgia, serif;
   --body-font: "EB Garamond", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
-  --fs-hero: clamp(3.2rem, 1rem + 7.2vw, 8.2rem);
+  --fs-hero: clamp(3rem, 1rem + 4.6vw, 5.4rem);
   --fs-act: clamp(2.5rem, 1.2rem + 4.2vw, 4.9rem);
   --fs-xl: clamp(1.9rem, 1.4rem + 1.7vw, 3.1rem);
   --fs-l: clamp(1.5rem, 1.32rem + 0.8vw, 2rem);
@@ -120,6 +120,8 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .brand { font-family: var(--fraktur); font-size: 2rem; color: var(--bone) !important; margin-right: auto; letter-spacing: .01em; }
 .brand:hover { color: var(--brass) !important; }
 .ledger { padding-block: var(--sp-5); overflow-wrap: anywhere; }
+.ledger-title { font-family: var(--fraktur); font-weight: 400; font-size: clamp(2.4rem, 1rem + 2.6vw, 4rem); line-height: 1.1; }
+.pkg-version { font-size: .72em; margin-left: .45rem; }
 .main-foot { border-top: 1px solid var(--line); padding: var(--sp-4) var(--safe) var(--sp-5); display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); color: var(--ash); max-width: 1920px; margin-inline: auto; margin-top: var(--sp-6); }
 
 /*═════════════ acts ═════════════*/
@@ -131,9 +133,9 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .act-header p { color: var(--ash); font-style: italic; }
 
 /*═════════════ hero ═════════════*/
-.necro-hero { display: grid; grid-template-columns: minmax(320px, .8fr) minmax(0, 1.2fr); align-items: center; gap: var(--sp-6); padding-block: var(--sp-5); }
+.necro-hero { display: grid; grid-template-columns: minmax(420px, 1.25fr) minmax(0, .75fr); align-items: center; gap: var(--sp-6); padding-block: var(--sp-5); }
 .necro-hero h1 { font-family: var(--fraktur); font-weight: 400; font-size: var(--fs-hero); line-height: 1.04; margin: 0; }
-.necro-hero h1 .risen { display: block; color: var(--life-text); font-size: 1.35em; line-height: .9; }
+.necro-hero h1 .risen { display: inline; color: var(--life-text); font-size: 1.12em; }
 .necro-hero .hero-copy p { color: var(--ash); max-width: 34ch; margin-top: var(--sp-3); }
 .primary-link { display: inline-block; margin-top: var(--sp-3); padding: var(--sp-2) var(--sp-3); color: var(--brass); border: 1px solid var(--brass); text-decoration: none; }
 .primary-link:hover { background: var(--brass); color: var(--ink); }

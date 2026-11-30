@@ -50,7 +50,7 @@ export function DeathCertificate({
         </div>
       </div>
       <dl>
-        <div className="res-line"><dt>Package</dt><dd>{name}{version ? ` v${version}` : ''}</dd></div>
+        <div className="res-line"><dt>Package</dt><dd>{name}{version && <span className="pkg-version mono"> v{version}</span>}</dd></div>
         <div className="res-line"><dt>Last known alive</dt><dd>
           {eraVersion
             ? <span>Python 3.8, <span className="mono">v{eraVersion}</span>{eraYear ? `, ${eraYear}` : ' — release year not recorded'}</span>

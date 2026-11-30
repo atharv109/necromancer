@@ -292,7 +292,8 @@ const stages = [
   ['Broke on 3.13', broke, 'revive.jsonl + rerun.jsonl + pre-funnel events', 'run_id, status', 'latest_results overlays reruns; funnel_rows counts run IDs with status other than already_works'],
   ['Brought back', Object.values(broughtBack).reduce((sum, count) => sum + count, 0), 'revive.jsonl + rerun.jsonl + runs events', 'run_id, tier', 'Brought back by tier counts latest results with a run ID and a BROUGHT_BACK tier'],
 ].map(([label, count, source, field, definition]) => ({ label, count, source, field, definition }))
-write('index.json', { stages, broughtBack, alive, verdicts, ran })
+const funnelCommit = execFileSync('git', ['rev-parse', ref], { encoding: 'utf8' }).trim()
+write('index.json', { stages, broughtBack, alive, verdicts, ran, funnelRef: ref, funnelCommit })
 
 const repo = 'https://github.com/atharv109/necromancer'
 const tree = (path) => lines(show(path, 'main')).slice(1)

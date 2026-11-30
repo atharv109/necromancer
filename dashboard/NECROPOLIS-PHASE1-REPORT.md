@@ -108,6 +108,40 @@ Reconciles exactly: 1,755 not saved + 161 brought back = 1,916.
   - `/kiro`: 14 specs · 227 tasks from `kiro.json`; r001–r005 render findings counts (4/3/4/3/3 findings), not 0/N; r008 superseded by The Modernizing Quill (t001).
   - `/` acts: Act I tallies = per-killer saved counts (table above); Act II bars = same; Act V seals revived 105 / tests-modernized 42 / restored-to-era 14 and the death seal **1,551** = failed 1,382 + blocked 168 + partial 1 (`index.json.verdicts`); refusal list above.
 
+## Post-review fixes and verifications (lead round, 2026-11-29)
+
+- **Hero headline** resized/wrapped to exactly three lines at 1920×1080 ("Python 3.13 buried / thousands of packages. / We dug up 161.") — no orphan "of"; the headstone figure now sits fully inside the 60px safe margin at 1920×1080 (verified on `necro-phase1-home.png`).
+- **Headline faces**: inner-page titles and package names (`.ledger-title`) now render in the Fraktur headline face per the brief; the version chip became a small mono suffix (`ezodf v0.3.2`) because Fraktur's narrow space was visually swallowing the gap. Recorded-data wording untouched ("not recorded" still shows for ezodf's era fields).
+- **Lighthouse re-run** after the fixes (desktop, `/`): performance 99, accessibility 96, best-practices 100, SEO 91 — unchanged.
+- **Screenshots recaptured** after every change; zero console errors end to end.
+
+### (A) The Crypt's 35 vs the reference count of 23 — no number patched
+
+The import computes **35 rows in `versioneer.json`** under its recorded criteria: a package is counted when a run event `rule_applied` carries `rule_id = MR-2026-012-configparser` **and** touches a file named `versioneer.py`, **and** the package's final recorded funnel verdict has a brought-back tier (revived / revived (tests modernized) / restored to era). Full-run scan this session: 75 such events over 63 distinct packages; **28 packages were excluded** (final verdict tier is not brought-back — e.g. aircopy, asreview-visualization, dataq-di-245, diag-eff, knotr, libconfig, mantichora …; full list in the import summary `versioneer.excluded`).
+
+**The delta vs the reference (23) is neither rerun supersession nor a rule/tier mismatch** — under final-run-wins every one of the 35 rows keeps a brought-back tier (checked per package: `rerun ?? revive ?? preFunnel` status). The delta is **run-corpus freshness, verified by run-id chronology**: grouped by the run id that carries each verdict, the counts accumulate 2 + 5 + 1 + 1 + 1 + 2 + 3 + 1 + 1 + **6 = 23** through the runs timestamped up to `2026-11-29-16`, and the remaining **12 extras all come from the later `2026-11-29-19` through `-23` runs** — which arrived after the reference was computed. So the reference's 23 is exactly the subset of the import's 35 whose verdict runs are on or before the 16:00 batch:
+
+| the reference's 23 (runs ≤ `2026-11-29-16`) | the 12 extras (runs `2026-11-29-19` → `-23`) |
+|---|---|
+| jinjalint, qt-epics, jupyterhub-share-link, keyedlist, pyhomogeneity, pySCM, weilan, Boiler-Plate, ndjsonTosvg, dataq-instruments, atdict, chronqc, gmtmodernize, pymodeler, yail, kisters.water.hydraulic-network.models, rixs, aggnf, idptools-pipit, pdutil, pysagereader, stringtopy, unitree | dataq-di-2008, deprecation-factory, ktpl, marmot-agents, gglsbl, interpol, morejson, ambush, doorbell, mock-pyserial, tqdl, dataq-di-usb |
+
+Every one of the 35 shows `before 0 → after ≥ 1` tests in its own run record (e.g. marmot-agents 0→36, morejson 0→27, jinjalint 0→20). Rule/tier check: only 2 of the 35 needed an additional spell (deprecation-factory also r010; jinjalint also r005) — both were already in the pre-16:00 subset, so they do not contribute to the delta.
+
+If the lead wants The Crypt to match the reference exactly, the honest mechanism is to pin a cutoff run id (or the 23-subset) **in the import** — a data-layer change, deliberately not done under "do not patch the number".
+
+### (B) Funnel commit the import reads
+
+The import reads `origin/funnel-vultr` blobs via `git show`. This session:
+- **funnel commit: `973fc67968823a8e7227989fbb77ddf26ae18ba6`** (`git rev-parse origin/funnel-vultr`)
+- The import now records provenance in the data itself: `index.json` carries `funnelRef: "origin/funnel-vultr"` and `funnelCommit` — so any future build names exactly what it read.
+
+### (C) Verification list, recorded with artifacts
+
+- **Two import runs, hash of the output tree each**: run 1 → `13c63bc7910e9a66`, run 2 → `13c63bc7910e9a66` (SHA-256 over the sorted filename + per-file-content-hash stream of all 5,286 `public/data` files; 43,983,654 bytes). Identical.
+- **Contrast ratios for every text/background pair**: table above (bone/ink 14.71 · bone/soot 13.45 · `--life-text`/ink 7.93 · `--life-text`/soot 7.26 · brass/ink 6.31 · ash/ink 5.16 · ash/soot 4.72 · bone/oxblood 7.75 · verdigris/ink 4.02 (not small text) · oxblood/ink 1.74 (never text)).
+- **Lighthouse on `/`**: performance **99**, accessibility **96** (best-practices 100, SEO 91) — re-run after the post-review fixes.
+- **Numbers checked per screenshot** (list below under "Numbers cross-checked"), re-verified against the recaptured screenshots.
+
 ## Gaps / honest limits
 
 - **Map layout is Phase 2** — not built (per brief).
