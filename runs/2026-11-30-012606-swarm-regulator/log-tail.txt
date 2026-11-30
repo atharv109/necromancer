@@ -1,0 +1,28 @@
+==================================== ERRORS ====================================
+______________ ERROR collecting swarm_regulator/consumer_test.py _______________
+Direct construction of _pytest.python.Function has been deprecated, please use _pytest.python.Function.from_parent.
+See https://docs.pytest.org/en/stable/deprecations.html#node-construction-changed-to-node-from-parent for more details.
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/pytest_asyncio/plugin.py:204
+  /tmp/.local/lib/python3.13/site-packages/pytest_asyncio/plugin.py:204: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture
+../../../tmp/.local/lib/python3.13/site-packages/pytest_asyncio/plugin.py:35
+  /tmp/.local/lib/python3.13/site-packages/pytest_asyncio/plugin.py:35: PytestRemovedIn10Warning: The hookimpl pytest_pycollect_makeitem uses old-style configuration options (marks or attributes).
+  Please use the pytest.hookimpl(tryfirst=True) decorator instead
+   to configure the hooks.
+   See https://docs.pytest.org/en/latest/deprecations.html#configuring-hook-specs-impls-using-markers
+    @pytest.mark.tryfirst
+../../../tmp/.local/lib/python3.13/site-packages/pytest_asyncio/plugin.py:141
+  /tmp/.local/lib/python3.13/site-packages/pytest_asyncio/plugin.py:141: PytestRemovedIn10Warning: The hookimpl pytest_pyfunc_call uses old-style configuration options (marks or attributes).
+  Please use the pytest.hookimpl(tryfirst=True) decorator instead
+   to configure the hooks.
+   See https://docs.pytest.org/en/latest/deprecations.html#configuring-hook-specs-impls-using-markers
+    @pytest.mark.tryfirst
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR swarm_regulator/consumer_test.py - Failed: Direct construction of _pyte...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+3 warnings, 1 error in 0.20s
+===RUNNER===pytest
+===DONE===

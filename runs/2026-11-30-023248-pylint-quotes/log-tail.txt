@@ -1,0 +1,25 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: pylint_quotes (unittest.loader._FailedTest.pylint_quotes)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pylint_quotes
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/pylint-quotes-0.2.3/pylint_quotes/__init__.py", line 5, in <module>
+    from pylint_quotes import checker, plugin  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/pylint-quotes-0.2.3/pylint_quotes/checker.py", line 8, in <module>
+    from pylint.interfaces import IAstroidChecker, ITokenChecker
+ImportError: cannot import name 'IAstroidChecker' from 'pylint.interfaces' (/tmp/.local/lib/python3.13/site-packages/pylint/interfaces.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

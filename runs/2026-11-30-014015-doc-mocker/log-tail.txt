@@ -1,0 +1,60 @@
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <PIL.ImageFont.FreeTypeFont object at 0x7925fa8338c0>
+font = '/work/src/doc-mocker-0.0.1/doc_mocker/fonts/files/arial.ttf', size = 28
+index = 0, encoding = '', layout_engine = <Layout.BASIC: 0>
+    def __init__(
+        self,
+        font: StrOrBytesPath | BinaryIO,
+        size: float = 10,
+        index: int = 0,
+        encoding: str = "",
+        layout_engine: Layout | None = None,
+    ) -> None:
+        # FIXME: use service provider instead
+        if isinstance(core, DeferredError):
+            raise core.ex
+        if size <= 0:
+            msg = f"font size must be greater than 0, not {size}"
+            raise ValueError(msg)
+        self.path = font
+        self.size = size
+        self.index = index
+        self.encoding = encoding
+        if layout_engine not in (Layout.BASIC, Layout.RAQM):
+            layout_engine = Layout.BASIC
+            if core.HAVE_RAQM:
+                layout_engine = Layout.RAQM
+        elif layout_engine == Layout.RAQM and not core.HAVE_RAQM:
+            warnings.warn(
+                "Raqm layout was requested, but Raqm is not available. "
+                "Falling back to basic layout."
+            )
+            layout_engine = Layout.BASIC
+        self.layout_engine = layout_engine
+        def load_from_bytes(f: IO[bytes]) -> None:
+            self.font_bytes = f.read()
+            self.font = core.getfont(
+                "", size, index, encoding, self.font_bytes, layout_engine
+            )
+        if is_path(font):
+            font = os.fspath(font)
+            if sys.platform == "win32":
+                font_bytes_path = font if isinstance(font, bytes) else font.encode()
+                try:
+                    font_bytes_path.decode("ascii")
+                except UnicodeDecodeError:
+                    # FreeType cannot load fonts with non-ASCII characters on Windows
+                    # So load it into memory first
+                    with open(font, "rb") as f:
+                        load_from_bytes(f)
+                    return
+>           self.font = core.getfont(
+                font, size, index, encoding, layout_engine=layout_engine
+            )
+E           OSError: cannot open resource
+/tmp/.local/lib/python3.13/site-packages/PIL/ImageFont.py:302: OSError
+=========================== short test summary info ============================
+FAILED doc_mocker/tests/test_page.py::PageTestCase::test_write - OSError: can...
+1 failed, 4 passed in 0.15s
+===RUNNER===pytest
+===DONE===

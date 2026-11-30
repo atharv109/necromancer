@@ -1,0 +1,17 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ TestYield_curve_dynamics.test_command_line_interface _____________
+self = <tests.test_yield_curve_dynamics.TestYield_curve_dynamics testMethod=test_command_line_interface>
+    def test_command_line_interface(self):
+        """Test the CLI."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_yield_curve_dynamics.py:29: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_yield_curve_dynamics.py::TestYield_curve_dynamics::test_command_line_interface
+1 failed, 1 passed in 0.84s
+===RUNNER===pytest
+===DONE===

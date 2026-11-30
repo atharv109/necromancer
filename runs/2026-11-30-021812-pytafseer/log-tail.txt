@@ -1,0 +1,27 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_tafseer.py:5
+  /work/src/pytafseer-0.1.1/tests/test_tafseer.py:5: PytestUnknownMarkWarning: Unknown pytest.mark.vcr - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.vcr()
+tests/test_tafseer.py:13
+  /work/src/pytafseer-0.1.1/tests/test_tafseer.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.vcr - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.vcr()
+tests/test_tafseer.py:20
+  /work/src/pytafseer-0.1.1/tests/test_tafseer.py:20: PytestUnknownMarkWarning: Unknown pytest.mark.vcr - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.vcr()
+tests/test_tafseer.py:29
+  /work/src/pytafseer-0.1.1/tests/test_tafseer.py:29: PytestUnknownMarkWarning: Unknown pytest.mark.vcr - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.vcr()
+tests/test_tafseer.py:38
+  /work/src/pytafseer-0.1.1/tests/test_tafseer.py:38: PytestUnknownMarkWarning: Unknown pytest.mark.vcr - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.vcr()
+tests/test_tafseer.py:45
+  /work/src/pytafseer-0.1.1/tests/test_tafseer.py:45: PytestUnknownMarkWarning: Unknown pytest.mark.vcr - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.vcr()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 7 warnings in 2.52s
+===RUNNER===pytest
+===DONE===

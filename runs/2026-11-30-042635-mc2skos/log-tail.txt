@@ -1,0 +1,60 @@
+_________________ ERROR collecting test/test_process_record.py _________________
+ImportError while importing test module '/work/src/mc2skos-0.12.0/test/test_process_record.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_process_record.py:6: in <module>
+    from mc2skos.mc2skos import process_record, ClassificationRecord, Constants, InvalidRecordError
+mc2skos/mc2skos.py:19: in <module>
+    import rdflib_jsonld.serializer as json_ld
+E   ModuleNotFoundError: No module named 'rdflib_jsonld.serializer'
+____________________ ERROR collecting test/test_skosify.py _____________________
+ImportError while importing test module '/work/src/mc2skos-0.12.0/test/test_skosify.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_skosify.py:7: in <module>
+    from mc2skos.mc2skos import process_records
+mc2skos/mc2skos.py:19: in <module>
+    import rdflib_jsonld.serializer as json_ld
+E   ModuleNotFoundError: No module named 'rdflib_jsonld.serializer'
+___________________ ERROR collecting test/test_stringify.py ____________________
+ImportError while importing test module '/work/src/mc2skos-0.12.0/test/test_stringify.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_stringify.py:5: in <module>
+    from mc2skos.mc2skos import Element
+mc2skos/mc2skos.py:19: in <module>
+    import rdflib_jsonld.serializer as json_ld
+E   ModuleNotFoundError: No module named 'rdflib_jsonld.serializer'
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/rdflib_jsonld/__init__.py:9
+  /tmp/.local/lib/python3.13/site-packages/rdflib_jsonld/__init__.py:9: DeprecationWarning: The rdflib-jsonld package has been integrated into rdflib as of rdflib==6.0.1.  Please remove rdflib-jsonld from your project's dependencies.
+    warnings.warn(
+test/test_process_examples.py:22
+  /work/src/mc2skos-0.12.0/test/test_process_examples.py:22: SyntaxWarning: invalid escape sequence '\.'
+    pattern = '^(examples/%s)\.xml$' % (pattern)
+test/test_process_examples.py:50
+  /work/src/mc2skos-0.12.0/test/test_process_examples.py:50: SyntaxWarning: invalid escape sequence '\d'
+    examples('ddc(?P<edition>\d{2})(?P<lang>[a-z]+)-'
+test/test_process_examples.py:51
+  /work/src/mc2skos-0.12.0/test/test_process_examples.py:51: SyntaxWarning: invalid escape sequence '\d'
+    '(?P<notation>((?P<table>\d+)--)?[\d.]+-?[\d.]*)'))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_153.py
+ERROR test/test_process_examples.py
+ERROR test/test_process_record.py
+ERROR test/test_skosify.py
+ERROR test/test_stringify.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 warnings, 5 errors in 0.21s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,15 @@
+.....s........s.....s..................s................................ [ 59%]
+...............................................F.                        [100%]
+=================================== FAILURES ===================================
+_______________________ DetailedTestSuite.test_something _______________________
+self = <tests.test_detailed.DetailedTestSuite testMethod=test_something>
+    def test_something(self):
+>       self.assertIsNone(sample.hmm())
+                          ^^^^^^^^^^
+E       AttributeError: module 'sample_package' has no attribute 'hmm'
+tests/test_detailed.py:12: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_detailed.py::DetailedTestSuite::test_something - AttributeE...
+1 failed, 116 passed, 4 skipped in 0.51s
+===RUNNER===pytest
+===DONE===

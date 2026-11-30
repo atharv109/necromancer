@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/xi_test.py _______________________
+ImportError while importing test module '/work/src/xicor-1.0.1/tests/xi_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/xi_test.py:5: in <module>
+    from xicor.xicor import Xi
+xicor/__init__.py:1: in <module>
+    from pkg_resources import get_distribution, DistributionNotFound
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/xi_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.33s
+===RUNNER===pytest
+===DONE===

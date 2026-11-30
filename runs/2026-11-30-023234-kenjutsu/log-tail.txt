@@ -1,0 +1,60 @@
+        if (new_slice is Ellipsis) or (new_slice == tuple()):
+            new_slice = slice(None)
+        elif isinstance(a_slice, numbers.Integral):
+            new_slice = index_to_slice(a_slice)
+>       elif isinstance(a_slice, collections.Sequence):
+                                 ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'collections' has no attribute 'Sequence'
+kenjutsu/format.py:76: AttributeError
+=============================== warnings summary ===============================
+kenjutsu/core.py:4
+  /work/src/kenjutsu-0.5.1/kenjutsu/core.py:4: SyntaxWarning: invalid escape sequence '\ '
+    The module ``core`` provides support for working with ``slice``\ s.
+kenjutsu/kenjutsu.py:17
+  /work/src/kenjutsu-0.5.1/kenjutsu/kenjutsu.py:17: DeprecationWarning: Please use `kenjutsu.core` instead.
+    warnings.warn(
+tests/test_blocks.py::TestBlocks::test_num_blocks
+  /work/src/kenjutsu-0.5.1/kenjutsu/blocks.py:87: RuntimeWarning: Blocks will not evenly divide the array. The following dimensions will be unevenly divided: 1.
+    warnings.warn(
+tests/test_blocks.py::TestBlocks::test_num_blocks
+  /work/src/kenjutsu-0.5.1/kenjutsu/blocks.py:87: RuntimeWarning: Blocks will not evenly divide the array. The following dimensions will be unevenly divided: 0.
+    warnings.warn(
+tests/test_blocks.py::TestBlocks::test_split_blocks
+tests/test_kenjutsu.py::TestKenjutsu::test_split_blocks
+  /work/src/kenjutsu-0.5.1/kenjutsu/blocks.py:179: FutureWarning: `index` will default to `True` in the next minor release.
+    warnings.warn(
+tests/test_kenjutsu.py::TestKenjutsu::test_len_slice
+  /work/src/kenjutsu-0.5.1/kenjutsu/kenjutsu.py:136: DeprecationWarning: Please use `kenjutsu.core.len_slice` instead.
+    warnings.warn(
+tests/test_kenjutsu.py::TestKenjutsu::test_len_slices
+  /work/src/kenjutsu-0.5.1/kenjutsu/kenjutsu.py:177: DeprecationWarning: Please use `kenjutsu.core.len_slices` instead.
+    warnings.warn(
+tests/test_kenjutsu.py::TestKenjutsu::test_reformat_slice
+  /work/src/kenjutsu-0.5.1/kenjutsu/kenjutsu.py:51: DeprecationWarning: Please use `kenjutsu.core.reformat_slice` instead.
+    warnings.warn(
+tests/test_kenjutsu.py::TestKenjutsu::test_reformat_slices
+tests/test_kenjutsu.py::TestKenjutsu::test_reformat_slices
+tests/test_kenjutsu.py::TestKenjutsu::test_reformat_slices
+  /work/src/kenjutsu-0.5.1/kenjutsu/kenjutsu.py:92: DeprecationWarning: Please use `kenjutsu.core.reformat_slices` instead.
+    warnings.warn(
+tests/test_kenjutsu.py::TestKenjutsu::test_split_blocks
+tests/test_kenjutsu.py::TestKenjutsu::test_split_blocks
+tests/test_kenjutsu.py::TestKenjutsu::test_split_blocks
+  /work/src/kenjutsu-0.5.1/kenjutsu/kenjutsu.py:243: DeprecationWarning: Please use `kenjutsu.core.split_blocks` instead.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_blocks.py::TestBlocks::test_split_blocks - AttributeError: ...
+FAILED tests/test_format.py::TestFormat::test_reformat_slice - AttributeError...
+FAILED tests/test_format.py::TestFormat::test_reformat_slices - AttributeErro...
+FAILED tests/test_format.py::TestFormat::test_split_indices - AttributeError:...
+FAILED tests/test_kenjutsu.py::TestKenjutsu::test_len_slice - AttributeError:...
+FAILED tests/test_kenjutsu.py::TestKenjutsu::test_len_slices - AttributeError...
+FAILED tests/test_kenjutsu.py::TestKenjutsu::test_reformat_slice - AttributeE...
+FAILED tests/test_kenjutsu.py::TestKenjutsu::test_reformat_slices - Attribute...
+FAILED tests/test_kenjutsu.py::TestKenjutsu::test_split_blocks - AttributeErr...
+FAILED tests/test_measure.py::TestMeasure::test_len_slice - AttributeError: m...
+FAILED tests/test_measure.py::TestMeasure::test_len_slices - AttributeError: ...
+11 failed, 2 passed, 15 warnings in 0.18s
+===RUNNER===pytest
+===DONE===

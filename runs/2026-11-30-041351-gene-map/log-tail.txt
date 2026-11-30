@@ -1,0 +1,37 @@
+===INSTALLFAIL===
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 4, in <module>
+        File "/tmp/pip-build-env-0ejq3ups/overlay/lib/python3.13/site-packages/setuptools/__init__.py", line 117, in setup
+          return distutils.core.setup(**attrs)  # type: ignore[return-value]
+                 ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/tmp/pip-build-env-0ejq3ups/overlay/lib/python3.13/site-packages/setuptools/_distutils/core.py", line 130, in setup
+          _setup_distribution = dist = klass(attrs)
+                                       ~~~~~^^^^^^^
+        File "/tmp/pip-build-env-0ejq3ups/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 321, in __init__
+          _Distribution.__init__(self, dist_attrs)
+          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-0ejq3ups/overlay/lib/python3.13/site-packages/setuptools/_distutils/dist.py", line 338, in __init__
+          self.finalize_options()
+          ~~~~~~~~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-0ejq3ups/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 790, in finalize_options
+          ep(self)
+          ~~^^^^^^
+        File "/tmp/pip-build-env-0ejq3ups/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 810, in _finalize_setup_keywords
+          ep.load()(self, ep.name, value)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-0ejq3ups/normal/lib/python3.13/site-packages/setuptools_markdown.py", line 38, in long_description_markdown_filename
+          frame = _get_code_object()
+        File "/tmp/pip-build-env-0ejq3ups/normal/lib/python3.13/site-packages/setuptools_markdown.py", line 58, in _get_code_object
+          code = frame.f_back.f_code
+                 ^^^^^^^^^^^^^^^^^^^
+      AttributeError: 'NoneType' object has no attribute 'f_code'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+× Encountered error while generating package metadata.
+╰─> from file:///work/src/gene_map-0.4.4
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

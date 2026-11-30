@@ -1,0 +1,21 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: test_should_send_logs_to_socket (vox_logstash.tests.LoggingTest.test_should_send_logs_to_socket)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1432, in patched
+    return func(*newargs, **newkeywargs)
+  File "/work/src/vox-logstash-0.1.1/vox_logstash/tests.py", line 10, in test_should_send_logs_to_socket
+    from vox_logstash.log_formatters import LogstashFormatter
+  File "/work/src/vox-logstash-0.1.1/vox_logstash/log_formatters.py", line 10, in <module>
+    if importlib.find_loader('django.conf'):
+       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'importlib' has no attribute 'find_loader'
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

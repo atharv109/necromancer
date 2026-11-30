@@ -1,0 +1,33 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+footballdataorg/service.py:20
+  /work/src/footballdataorg-0.1.6/footballdataorg/service.py:20: SyntaxWarning: invalid escape sequence '\d'
+    're': re.compile('^[1-9][\d]*$')
+footballdataorg/service.py:28
+  /work/src/footballdataorg-0.1.6/footballdataorg/service.py:28: SyntaxWarning: invalid escape sequence '\d'
+    're': re.compile('^(p|n)[1-9][\d]?$')
+footballdataorg/service.py:31
+  /work/src/footballdataorg-0.1.6/footballdataorg/service.py:31: SyntaxWarning: invalid escape sequence '\d'
+    're': re.compile('^[1-9][\d]*$')
+footballdataorg/service.py:38
+  /work/src/footballdataorg-0.1.6/footballdataorg/service.py:38: SyntaxWarning: invalid escape sequence '\d'
+    're': re.compile('^\d{4}$'),
+footballdataorg/service.py:50
+  /work/src/footballdataorg-0.1.6/footballdataorg/service.py:50: SyntaxWarning: invalid escape sequence '\d'
+    're': re.compile('^\d+$')
+footballdataorg/service.py:54
+  /work/src/footballdataorg-0.1.6/footballdataorg/service.py:54: SyntaxWarning: invalid escape sequence '\d'
+    're': re.compile('^(p|n)[1-9][\d]?$')
+footballdataorg/service.py:58
+  /work/src/footballdataorg-0.1.6/footballdataorg/service.py:58: SyntaxWarning: invalid escape sequence '\w'
+    're': re.compile('^[\w\d]{2,4}(,[\w\d]{2,4})*$')
+footballdataorg/service.py:70
+  /work/src/footballdataorg-0.1.6/footballdataorg/service.py:70: SyntaxWarning: invalid escape sequence '\d'
+    're': re.compile('^\d{4}$')
+footballdataorg/service.py:73
+  /work/src/footballdataorg-0.1.6/footballdataorg/service.py:73: SyntaxWarning: invalid escape sequence '\d'
+    're': re.compile('^(p|n)[1-9][\d]?$')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 9 warnings in 0.06s
+===RUNNER===pytest
+===DONE===

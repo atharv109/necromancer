@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_ansible_import.py _________________
+ImportError while importing test module '/work/src/repo/tests/test_ansible_import.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ansible_import.py:1: in <module>
+    from . import utils
+tests/utils.py:6: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/test_ansible_import.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.28s
+===RUNNER===pytest
+===DONE===

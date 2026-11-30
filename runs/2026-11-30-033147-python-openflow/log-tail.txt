@@ -1,0 +1,34 @@
+.......................................................s....s...s...s... [ 16%]
+s.s.s.s.s.s.s.s.s.s.s.x.F..F.ss.ss.ss...s...s...s...s...s...s...s...s.s. [ 32%]
+..s...s...s...s.....s.....s...s...s...s...s...s...s...s...s...s...s...s. [ 48%]
+..s...s...s...s....s....s...ss...s.............s...s.s.s.s.s...s...s...s [ 65%]
+...s...s...s....s...s...s...s...s...s...s........s...s........s......... [ 81%]
+.......s.ss....s....s...s...s...s...s...s...s...s...s...s.....s.....s [ 97%]
+...s...s...s                                                             [100%]
+=================================== FAILURES ===================================
+____________________________ TestHeader.test_unpack ____________________________
+self = <unit.v0x01.test_common.test_header.TestHeader testMethod=test_unpack>
+    def test_unpack(self):
+        """[Common/Header] - unpacking Hello."""
+        filename = os.path.join(os.path.dirname(os.path.realpath('__file__')),
+                                'raw/v0x01/ofpt_hello.dat')
+>       f = open(filename, 'rb')
+            ^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/python-openflow-2021.1/raw/v0x01/ofpt_hello.dat'
+tests/unit/v0x01/test_common/test_header.py:38: FileNotFoundError
+___________________________ TestPhyPort.test_unpack ____________________________
+self = <unit.v0x01.test_common.test_phy_port.TestPhyPort testMethod=test_unpack>
+    def test_unpack(self):
+        """[Common/PhyPort] - unpacking."""
+        filename = os.path.join(os.path.dirname(os.path.realpath('__file__')),
+                                'raw/v0x01/ofpt_port_status.dat')
+>       f = open(filename, 'rb')
+            ^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/python-openflow-2021.1/raw/v0x01/ofpt_port_status.dat'
+tests/unit/v0x01/test_common/test_phy_port.py:39: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/unit/v0x01/test_common/test_header.py::TestHeader::test_unpack
+FAILED tests/unit/v0x01/test_common/test_phy_port.py::TestPhyPort::test_unpack
+2 failed, 341 passed, 97 skipped, 1 xfailed, 3 subtests passed in 0.67s
+===RUNNER===pytest
+===DONE===

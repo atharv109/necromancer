@@ -1,0 +1,34 @@
+.......EF..                                                              [100%]
+==================================== ERRORS ====================================
+______________________ ERROR at setup of test_github_api _______________________
+file /work/src/dbtestpackage01-0.2/dbtestpackage01/test/test_spam/test_github_api.py, line 20
+  def test_github_api(avatar_url):
+file /work/src/dbtestpackage01-0.2/dbtestpackage01/test/test_spam/test_github_api.py, line 8
+  @pytest.fixture
+  def avatar_url(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: avatar_url, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, conexao, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sessao, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/dbtestpackage01-0.2/dbtestpackage01/test/test_spam/test_github_api.py:8
+=================================== FAILURES ===================================
+____________________________ test_github_integrado _____________________________
+    def test_github_integrado():
+>       url = github_api.buscar_avatar('boybluepiano')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+dbtestpackage01/test/test_spam/test_github_api.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+usuario = 'boybluepiano'
+    def buscar_avatar(usuario):
+        """Pega a url do avatar de usuário na API do Github"""
+        url = f'https://api.github.com/users/{usuario}'
+        resp = requests.get(url)
+>       return resp.json()['avatar_url']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'avatar_url'
+dbtestpackage01/github_api.py:8: KeyError
+=========================== short test summary info ============================
+FAILED dbtestpackage01/test/test_spam/test_github_api.py::test_github_integrado
+ERROR dbtestpackage01/test/test_spam/test_github_api.py::test_github_api
+1 failed, 9 passed, 1 error in 0.32s
+===RUNNER===pytest
+===DONE===

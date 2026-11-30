@@ -1,0 +1,27 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_dq_client.py ___________________
+ImportError while importing test module '/work/src/dq-client-0.5.0/tests/test_dq_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_dq_client.py:14: in <module>
+    from dq import DQClient
+dq/__init__.py:3: in <module>
+    from .client import DQClient
+dq/client.py:8: in <module>
+    from .request_client import RequestClient
+dq/request_client.py:3: in <module>
+    import requests
+/tmp/.local/lib/python3.13/site-packages/requests/__init__.py:63: in <module>
+    from . import utils
+/tmp/.local/lib/python3.13/site-packages/requests/utils.py:11: in <module>
+    import cgi
+E   ModuleNotFoundError: No module named 'cgi'
+=========================== short test summary info ============================
+ERROR tests/test_dq_client.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.10s
+===RUNNER===pytest
+===DONE===

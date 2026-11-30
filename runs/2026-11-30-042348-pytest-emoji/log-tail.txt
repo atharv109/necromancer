@@ -1,0 +1,60 @@
+E           and: 'E         + emoji'
+E           and: ''
+E           and: 'test_emoji_enabled_custom_verbose.py:7: AssertionError'
+E           and: '=============================== warnings summary ==============================='
+E           and: 'test_emoji_enabled_custom_verbose.py:25'
+E           and: '  /tmp/pytest-of-unknown/pytest-0/test_emoji_enabled_custom_verbose0/test_emoji_enabled_custom_verbose.py:25: PytestUnknownMarkWarning: Unknown pytest.mark.hello - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html'
+E           and: '    @pytest.mark.hello'
+E           and: ''
+E           and: '-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html'
+E           and: '=========================== short test summary info ============================'
+E           and: 'FAILED 😿  test_emoji_enabled_custom_verbose.py::test_failed - AssertionError...'
+E           and: 'ERROR 💩  test_emoji_enabled_custom_verbose.py::test_error - RuntimeError'
+E           and: '= 1 failed, 1 passed, 1 skipped, 1 xfailed, 1 xpassed, 1 warning, 1 error in 0.02s ='
+E       remains unmatched: '*::test_skipped SKIPPED 🙈 '
+/work/src/pytest-emoji-0.2.0/tests/test_emoji.py:63: Failed
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/pytest-of-unknown/pytest-0/test_emoji_enabled_custom_verbose0
+plugins: emoji-0.2.0
+collecting ... collected 6 items
+test_emoji_enabled_custom_verbose.py::test_passed PASSED 🍪 
+test_emoji_enabled_custom_verbose.py::test_failed FAILED 😿 
+test_emoji_enabled_custom_verbose.py::test_xfailed XFAIL 🤓 
+test_emoji_enabled_custom_verbose.py::test_xpassed XPASS 😜 
+test_emoji_enabled_custom_verbose.py::test_skipped SKIPPED 🙈  (don'...)
+test_emoji_enabled_custom_verbose.py::test_error ERROR 💩 
+==================================== ERRORS ====================================
+_________________________ ERROR at setup of test_error _________________________
+    @pytest.fixture
+    def name():
+>       raise RuntimeError
+E       RuntimeError
+test_emoji_enabled_custom_verbose.py:23: RuntimeError
+=================================== FAILURES ===================================
+_________________________________ test_failed __________________________________
+    def test_failed():
+>       assert "emoji" == "hello world"
+E       AssertionError: assert 'emoji' == 'hello world'
+E         
+E         - hello world
+E         + emoji
+test_emoji_enabled_custom_verbose.py:7: AssertionError
+=============================== warnings summary ===============================
+test_emoji_enabled_custom_verbose.py:25
+  /tmp/pytest-of-unknown/pytest-0/test_emoji_enabled_custom_verbose0/test_emoji_enabled_custom_verbose.py:25: PytestUnknownMarkWarning: Unknown pytest.mark.hello - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.hello
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED 😿  test_emoji_enabled_custom_verbose.py::test_failed - AssertionError...
+ERROR 💩  test_emoji_enabled_custom_verbose.py::test_error - RuntimeError
+= 1 failed, 1 passed, 1 skipped, 1 xfailed, 1 xpassed, 1 warning, 1 error in 0.02s =
+=========================== short test summary info ============================
+FAILED tests/test_emoji.py::test_emoji_disabled_by_default_verbose - Failed: ...
+FAILED tests/test_emoji.py::test_emoji_enabled_verbose - Failed: nomatch: '*:...
+FAILED tests/test_emoji.py::test_emoji_enabled_custom_verbose - Failed: nomat...
+3 failed, 3 passed in 0.25s
+===RUNNER===pytest
+===DONE===

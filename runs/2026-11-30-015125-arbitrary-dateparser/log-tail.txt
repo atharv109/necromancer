@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+          )
+          ^
+        File "/tmp/pip-build-env-k5snlih8/overlay/lib/python3.13/site-packages/poetry/core/masonry/api.py", line 58, in build_wheel
+          return WheelBuilder.make_in(
+                 ~~~~~~~~~~~~~~~~~~~~^
+              poetry,
+              ^^^^^^^
+          ...<2 lines>...
+              config_settings=config_settings,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          )
+          ^
+        File "/tmp/pip-build-env-k5snlih8/overlay/lib/python3.13/site-packages/poetry/core/masonry/builders/wheel.py", line 95, in make_in
+          wb.build(target_dir=directory)
+          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-k5snlih8/overlay/lib/python3.13/site-packages/poetry/core/masonry/builders/wheel.py", line 134, in build
+          self._build(zip_file)
+          ~~~~~~~~~~~^^^^^^^^^^
+        File "/tmp/pip-build-env-k5snlih8/overlay/lib/python3.13/site-packages/poetry/core/masonry/builders/wheel.py", line 183, in _build
+          self._run_build_script(self._package.build_script)
+          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-k5snlih8/overlay/lib/python3.13/site-packages/poetry/core/masonry/builders/wheel.py", line 304, in _run_build_script
+          subprocess.check_call([self.executable.as_posix(), build_script])
+          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/subprocess.py", line 420, in check_call
+          raise CalledProcessError(retcode, cmd)
+      subprocess.CalledProcessError: Command '['/usr/local/bin/python3.13', 'build.py']' returned non-zero exit status 1.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for pendulum
+Successfully built arbitrary-dateparser
+Failed to build pendulum
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> pendulum

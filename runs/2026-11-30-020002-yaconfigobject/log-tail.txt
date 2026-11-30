@@ -1,0 +1,9 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+yaconfigobject.py:39
+  /work/src/yaconfigobject-1.2.3/yaconfigobject.py:39: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import get_distribution, DistributionNotFound
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 1 warning in 0.10s
+===RUNNER===pytest
+===DONE===

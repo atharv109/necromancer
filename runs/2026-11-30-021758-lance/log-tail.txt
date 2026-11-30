@@ -1,0 +1,25 @@
+......................................F..........                        [100%]
+=================================== FAILURES ===================================
+__________________ TestSchemaReader.test_schema_single_class ___________________
+self = <lance.generators.java.test.test_schema_reader.TestSchemaReader testMethod=test_schema_single_class>
+    def test_schema_single_class(self):
+>       engage(file="meta.json")
+lance/generators/java/test/test_schema_reader.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+file = 'meta.json', data = None
+    def engage(file=None, data=None):
+        """
+        :param file: The mapping file which will be used to generate the classes
+        :param data: The mapping data as dict or json payload to do the same thing
+        :return: Does not return anything, generates the class files
+        """
+        if file:
+>           with open(file, 'r') as f:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: 'meta.json'
+lance/generators/java/schema_reader.py:17: FileNotFoundError
+=========================== short test summary info ============================
+FAILED lance/generators/java/test/test_schema_reader.py::TestSchemaReader::test_schema_single_class
+1 failed, 48 passed in 0.07s
+===RUNNER===pytest
+===DONE===

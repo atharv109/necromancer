@@ -1,0 +1,6 @@
+Error while loading plugin "pytest11".
+pytest_exact_fixtures/__init__.py:7: in <module>
+    from _pytest.fixtures import (
+E   ImportError: cannot import name 'scopes' from '_pytest.fixtures' (/usr/local/lib/python3.13/site-packages/_pytest/fixtures.py). Did you mean: 'scope'?
+===RUNNER===pytest
+===DONE===

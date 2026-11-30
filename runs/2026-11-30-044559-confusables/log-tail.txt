@@ -1,0 +1,9 @@
+..................                                                       [100%]
+=============================== warnings summary ===============================
+confusables/__init__.py:46
+  /work/src/confusables-1.2.0/confusables/__init__.py:46: SyntaxWarning: invalid escape sequence '\*'
+    space_regex = "[\*_~|`\-\.]*" if include_character_padding else ''
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 1 warning in 0.34s
+===RUNNER===pytest
+===DONE===

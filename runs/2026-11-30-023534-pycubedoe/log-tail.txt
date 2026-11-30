@@ -1,0 +1,17 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/test_pycubedoe.py::test_pycubeDOE
+tests/test_pycubedoe.py::test_pycubeDOE
+tests/test_pycubedoe.py::test_pycubeDOE
+  /tmp/.local/lib/python3.13/site-packages/pycubedoe.py:196: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    df.drop(df.columns[-dropCol:], axis=1, inplace=True)
+tests/test_pycubedoe.py::test_pycubeDOE
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_pycubedoe.py::test_pycubeDOE returned <class 'tuple'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 4 warnings in 0.49s
+===RUNNER===pytest
+===DONE===

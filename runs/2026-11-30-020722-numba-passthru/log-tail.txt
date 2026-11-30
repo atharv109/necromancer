@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+____________ ERROR collecting numba_passthru/test/test_passthru.py _____________
+ImportError while importing test module '/work/src/numba-passthru-0.3.0/numba_passthru/test/test_passthru.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numba_passthru/test/test_passthru.py:9: in <module>
+    from numba_passthru import PassThruContainer, PassThruType, pass_thru_type
+numba_passthru/__init__.py:1: in <module>
+    from .numba_passthru import PassThruContainer, PassThruType, pass_thru_type
+numba_passthru/numba_passthru.py:5: in <module>
+    from llvmlite.llvmpy.core import Constant
+E   ModuleNotFoundError: No module named 'llvmlite.llvmpy'
+=========================== short test summary info ============================
+ERROR numba_passthru/test/test_passthru.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.52s
+===RUNNER===pytest
+===DONE===

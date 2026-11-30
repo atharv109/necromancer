@@ -1,0 +1,60 @@
+            return polynomial
+        elif attr == "ma":
+            import numpy.ma as ma
+            return ma
+        elif attr == "ctypeslib":
+            import numpy.ctypeslib as ctypeslib
+            return ctypeslib
+        elif attr == "exceptions":
+            import numpy.exceptions as exceptions
+            return exceptions
+        elif attr == "testing":
+            import numpy.testing as testing
+            return testing
+        elif attr == "matlib":
+            import numpy.matlib as matlib
+            return matlib
+        elif attr == "f2py":
+            import numpy.f2py as f2py
+            return f2py
+        elif attr == "typing":
+            import numpy.typing as typing
+            return typing
+        elif attr == "rec":
+            import numpy.rec as rec
+            return rec
+        elif attr == "char":
+            import numpy.char as char
+            return char
+        elif attr == "core":
+            import numpy.core as core
+            return core
+        elif attr == "strings":
+            import numpy.strings as strings
+            return strings
+        if attr in __future_scalars__:
+            # And future warnings for those that will change, but also give
+            # the AttributeError
+            warnings.warn(
+                f"In the future `np.{attr}` will be defined as the "
+                "corresponding NumPy scalar.", FutureWarning, stacklevel=2)
+        if attr in __former_attrs__:
+            raise AttributeError(__former_attrs__[attr], name=None)
+        if attr in __expired_attributes__:
+>           raise AttributeError(
+                f"`np.{attr}` was removed in the NumPy 2.0 release. "
+                f"{__expired_attributes__[attr]}",
+                name=None
+            )
+E           AttributeError: `np.NaN` was removed in the NumPy 2.0 release. Use `np.nan` instead.
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:763: AttributeError
+=============================== warnings summary ===============================
+qilum/tests/qilum_test.py::test_Dist_reject
+  /work/src/qilum-1.0.0/qilum/tests/qilum_test.py:188: RuntimeWarning: Bin widths are not constant. Assuming `density=True`.Specify `density` explicitly to silence this warning.
+    hist_dist = scipy.stats.rv_histogram((ys_inter, xs_inter))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED qilum/tests/qilum_test.py::test_Dist_walker - AttributeError: `np.NaN`...
+1 failed, 6 passed, 1 warning in 3.49s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,35 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ TestWhedon.test_load _____________________________
+self = <tests.test_papers.TestWhedon testMethod=test_load>
+    def setUp(self):
+        self.cli = Client
+        self.md = '%s/paper/paper.md' %test_dir
+>       self.paper = self.cli.paper(self.md)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_papers.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+whedon/main/paper.py:31: in __init__
+    self.metadata = read_yaml(filename, quiet=quiet)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+filename = '/work/src/whedon-0.0.2/tests/paper/paper.md', mode = 'r'
+quiet = False
+    def read_yaml(filename, mode='r', quiet=False):
+        '''read a yaml file, only including sections between ----
+                                                             ----
+        '''
+        metadata = {}
+        with open(filename, mode) as stream:
+            stream = stream.read()
+        # Read yaml section
+        section = stream.split('---')[1]
+>       docs = yaml.load_all(section)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: load_all() missing 1 required positional argument: 'Loader'
+whedon/utils/fileio.py:158: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_papers.py::TestWhedon::test_load - TypeError: load_all() mi...
+1 failed in 0.05s
+===RUNNER===pytest
+===DONE===

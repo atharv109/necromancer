@@ -1,0 +1,22 @@
+.....................s.............s.........                            [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/zerotk/easyfs/fixtures.py:152
+  /tmp/.local/lib/python3.13/site-packages/zerotk/easyfs/fixtures.py:152: PytestRemovedIn10Warning: @pytest.yield_fixture is deprecated.
+  Use @pytest.fixture instead; they are the same.
+    @pytest.yield_fixture
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: doctest_glob
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/easyfs_test.py:26
+  /work/src/zerotk.easyfs-1.0.3/tests/easyfs_test.py:26: PytestUnknownMarkWarning: Unknown pytest.mark.symlink - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.symlink
+tests/easyfs_test.py:60
+  /work/src/zerotk.easyfs-1.0.3/tests/easyfs_test.py:60: PytestUnknownMarkWarning: Unknown pytest.mark.symlink - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.symlink
+tests/easyfs_test.py:333
+  /work/src/zerotk.easyfs-1.0.3/tests/easyfs_test.py:333: PytestUnknownMarkWarning: Unknown pytest.mark.symlink - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.symlink
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+43 passed, 2 skipped, 5 warnings in 4.22s
+===RUNNER===pytest
+===DONE===

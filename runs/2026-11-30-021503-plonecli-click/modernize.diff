@@ -1,0 +1,54 @@
+--- a/tests/test_basic.py
++++ b/tests/test_basic.py
+@@ -81,9 +81,9 @@
+     assert not result.exception
+     assert 'FOO:[]' in result.output
+ 
+-    result = runner.invoke(cli, [u'--foo=\N{SNOWMAN}'])
+-    assert not result.exception
+-    assert u'FOO:[\N{SNOWMAN}]' in result.output
++    result = runner.invoke(cli, ['--foo=\N{SNOWMAN}'])
++    assert not result.exception
++    assert 'FOO:[\N{SNOWMAN}]' in result.output
+ 
+ 
+ def test_int_option(runner):
+--- a/tests/test_utils.py
++++ b/tests/test_utils.py
+@@ -11,7 +11,7 @@
+ 
+ def test_echo(runner):
+     with runner.isolation() as out:
+-        click.echo(u'\N{SNOWMAN}')
++        click.echo('\N{SNOWMAN}')
+         click.echo(b'\x44\x44')
+         click.echo(42, nl=False)
+         click.echo(b'a', nl=False)
+@@ -46,8 +46,8 @@
+ def test_echo_custom_file():
+     import io
+     f = io.StringIO()
+-    click.echo(u'hello', file=f)
+-    assert f.getvalue() == u'hello\n'
++    click.echo('hello', file=f)
++    assert f.getvalue() == 'hello\n'
+ 
+ 
+ def test_styling():
+@@ -81,13 +81,13 @@
+ def test_filename_formatting():
+     assert click.format_filename(b'foo.txt') == 'foo.txt'
+     assert click.format_filename(b'/x/foo.txt') == '/x/foo.txt'
+-    assert click.format_filename(u'/x/foo.txt') == '/x/foo.txt'
+-    assert click.format_filename(u'/x/foo.txt', shorten=True) == 'foo.txt'
++    assert click.format_filename('/x/foo.txt') == '/x/foo.txt'
++    assert click.format_filename('/x/foo.txt', shorten=True) == 'foo.txt'
+ 
+     # filesystem encoding on windows permits this.
+     if not WIN:
+         assert click.format_filename(b'/x/foo\xff.txt', shorten=True) \
+-            == u'foo\ufffd.txt'
++            == 'foo\ufffd.txt'
+ 
+ 
+ def test_prompts(runner):

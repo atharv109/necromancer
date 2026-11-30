@@ -1,0 +1,60 @@
+ERROR VEnCode/tests/test_extensions.py::GetVencodesFantomExternalHeuristicTest::test_e_values_created
+ERROR VEnCode/tests/test_extensions.py::GetVencodesFantomExternalHeuristicTest::test_if_correct_vencodes
+ERROR VEnCode/tests/test_extensions.py::GetVencodesFantomExternalHeuristicTest::test_validation
+ERROR VEnCode/tests/test_internals.py::RawDataFantom5Test::test_col_names_enhancers
+ERROR VEnCode/tests/test_internals.py::RawDataFantom5Test::test_ncols - Excep...
+ERROR VEnCode/tests/test_internals.py::RawDataFantom5Test::test_ncols_enhancers
+ERROR VEnCode/tests/test_internals.py::RawDataFantom5Test::test_nrows - Excep...
+ERROR VEnCode/tests/test_internals.py::RawDataFantom5Test::test_nrows_enhancers
+ERROR VEnCode/tests/test_internals.py::RawDataFantom5Test::test_open - Except...
+ERROR VEnCode/tests/test_internals.py::RawDataFantom5Test::test_open_enhancers
+ERROR VEnCode/tests/test_internals.py::RawDataFantom5Test::test_row_names - E...
+ERROR VEnCode/tests/test_internals.py::RawDataFantom5Test::test_row_names_enhancers
+ERROR VEnCode/tests/test_internals.py::DataNotParsedFantom5Test::test_primary_cells_ncols_enhancers
+ERROR VEnCode/tests/test_internals.py::DataNotParsedFantom5Test::test_primary_cells_ncols_promoters
+ERROR VEnCode/tests/test_internals.py::MakeCelltypeSpecificFantom5Test::test_donors_enhancers
+ERROR VEnCode/tests/test_internals.py::MakeCelltypeSpecificFantom5Test::test_donors_promoters
+ERROR VEnCode/tests/test_internals.py::MakeCelltypeSpecificFantom5Test::test_typos
+ERROR VEnCode/tests/test_internals.py::MergeDonorsPrimaryFantom5Test::test_col_names_equal
+ERROR VEnCode/tests/test_internals.py::MergeDonorsPrimaryFantom5Test::test_merged_enhancers_cols
+ERROR VEnCode/tests/test_internals.py::MergeDonorsPrimaryFantom5Test::test_merged_promoters_cols
+ERROR VEnCode/tests/test_internals.py::FilterByTargetFantom5Test::test_above_threshold_enhancers
+ERROR VEnCode/tests/test_internals.py::FilterByTargetFantom5Test::test_above_threshold_promoters
+ERROR VEnCode/tests/test_internals.py::DefineNonTargetCelltypesInactivityFantom5Test::test_if_int_enhancers
+ERROR VEnCode/tests/test_internals.py::DefineNonTargetCelltypesInactivityFantom5Test::test_if_int_promoters
+ERROR VEnCode/tests/test_internals.py::DefineNonTargetCelltypesInactivityFantom5Test::test_no_bigger_than_one_enhancers
+ERROR VEnCode/tests/test_internals.py::DefineNonTargetCelltypesInactivityFantom5Test::test_no_bigger_than_one_promoters
+ERROR VEnCode/tests/test_internals.py::FilterBySparsenessFantom5Test::test_ctp_still_in_df_enhancers
+ERROR VEnCode/tests/test_internals.py::FilterBySparsenessFantom5Test::test_ctp_still_in_df_promoters
+ERROR VEnCode/tests/test_internals.py::FilterBySparsenessFantom5Test::test_number_cols_enhancers
+ERROR VEnCode/tests/test_internals.py::FilterBySparsenessFantom5Test::test_number_cols_promoters
+ERROR VEnCode/tests/test_internals.py::FilterBySparsenessFantom5Test::test_percentile_col_not_in_df
+ERROR VEnCode/tests/test_internals.py::SortSparsenessFantom5Test::test_sort_enhancers
+ERROR VEnCode/tests/test_internals.py::SortSparsenessFantom5Test::test_sort_promoters
+ERROR VEnCode/tests/test_internals.py::HepatocyteHeuristicTest::test_e_values_created
+ERROR VEnCode/tests/test_internals.py::HepatocyteHeuristicTest::test_first_vencode
+ERROR VEnCode/tests/test_internals.py::HepatocyteHeuristicTest::test_if_correct_vencodes
+ERROR VEnCode/tests/test_internals.py::HepatocyteHeuristicTest::test_second_vencode
+ERROR VEnCode/tests/test_internals.py::HepatocyteSamplingTest::test_if_correct_vencodes
+ERROR VEnCode/tests/test_internals.py::HepatocyteSamplingTest::test_second_vencode
+ERROR VEnCode/tests/test_internals.py::HepatocyteSamplingTest::test_vencode
+ERROR VEnCode/tests/test_internals.py::VencodesAdipocyteTest::test_e_values_created
+ERROR VEnCode/tests/test_internals.py::VencodesAdipocyteTest::test_first_vencode
+ERROR VEnCode/tests/test_internals.py::VencodesAdipocyteTest::test_if_correct_vencodes
+ERROR VEnCode/tests/test_internals.py::VencodesAdipocyteTest::test_second_vencode
+ERROR VEnCode/tests/test_internals.py::VencodesKeratocytesTest::test_e_values_created
+ERROR VEnCode/tests/test_internals.py::VencodesKeratocytesTest::test_first_vencode
+ERROR VEnCode/tests/test_internals.py::VencodesKeratocytesTest::test_if_correct_vencodes
+ERROR VEnCode/tests/test_internals.py::VencodesKeratocytesTest::test_second_vencode
+ERROR VEnCode/tests/test_internals.py::VencodesKeratocytesTest::test_vencode_different_node
+ERROR VEnCode/tests/test_internals.py::VencodesBronchialEpTest::test_first_vencode
+ERROR VEnCode/tests/test_internals.py::VencodesOtherMethodsTest::test_export_e_values
+ERROR VEnCode/tests/test_internals.py::VencodesOtherMethodsTest::test_export_tpp
+ERROR VEnCode/tests/test_internals.py::VencodesOtherMethodsTest::test_export_ven_and_e
+ERROR VEnCode/tests/test_internals.py::VencodesOtherMethodsTest::test_export_vencodes
+ERROR VEnCode/tests/test_internals.py::VencodesOtherMethodsTest::test_get_vencodes_return
+ERROR VEnCode/tests/test_internals.py::VencodesOtherMethodsTest::test_vencode_mc_simulation
+ERROR VEnCode/tests/test_internals.py::VencodesOtherMethodsTest::test_view_vencodes
+27 failed, 122 passed, 152 warnings, 65 errors, 24 subtests passed in 48.59s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting test/test_slackchannelreader.py _______________
+ImportError while importing test module '/work/src/slackchannelreader-0.1.2/test/test_slackchannelreader.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_slackchannelreader.py:8: in <module>
+    from slackchannelreader.slackchannelreader import SlackInfoClient
+slackchannelreader/slackchannelreader.py:11: in <module>
+    from slackclient import SlackClient
+E   ModuleNotFoundError: No module named 'slackclient'
+=========================== short test summary info ============================
+ERROR test/test_slackchannelreader.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.11s
+===RUNNER===pytest
+===DONE===

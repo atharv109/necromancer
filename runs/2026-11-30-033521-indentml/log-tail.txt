@@ -1,0 +1,12 @@
+.........................................                                [100%]
+=============================== warnings summary ===============================
+indentml/parser.py:280
+  /work/src/indentml-0.2.3.post1/indentml/parser.py:280: SyntaxWarning: invalid escape sequence '\o'
+    \othertag
+indentml/parser.py:688
+  /work/src/indentml-0.2.3.post1/indentml/parser.py:688: SyntaxWarning: invalid escape sequence '\ '
+    Replaces '\\' and '\ ' with special stub
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 2 warnings in 0.05s
+===RUNNER===pytest
+===DONE===

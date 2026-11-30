@@ -1,0 +1,18 @@
+......                                                         [100%]
+=============================== warnings summary ===============================
+girepo/formatter.py:31
+  /work/src/girepo-0.3.2/girepo/formatter.py:31: SyntaxWarning: invalid escape sequence '\{'
+    escaped_separator = '\{0}'.format(separator)
+girepo/fetch.py:17
+  /work/src/girepo-0.3.2/girepo/fetch.py:17: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if response.status_code is not 200:
+test/test_formatter.py:11
+  /work/src/girepo-0.3.2/test/test_formatter.py:11: SyntaxWarning: invalid escape sequence '\|'
+    ("Hello | World", "|", "Hello \| World"),
+test/test_formatter.py:12
+  /work/src/girepo-0.3.2/test/test_formatter.py:12: SyntaxWarning: invalid escape sequence '\$'
+    ("Hello $ World", "$", "Hello \$ World"),
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 4 warnings, 10 subtests passed in 0.08s
+===RUNNER===pytest
+===DONE===

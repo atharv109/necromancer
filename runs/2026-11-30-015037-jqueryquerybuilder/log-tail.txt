@@ -1,0 +1,60 @@
+.............................ssssssssss................................. [ 82%]
+.........ssssssssss..........................................ssssssssss. [ 98%]
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+____________________________ test_a_rule[scenario6] ____________________________
+scenario = Scenario(is_valid=False, item=Item(name='hi', category=1, in_stock=True, price=-10, id=10))
+    def test_a_rule(scenario):
+        rule = Rule({
+            "condition": "AND",
+            "rules": [
+                {
+                    "id": "price",
+                    "field": "price",
+                    "type": "double",
+                    "input": "number",
+                    "operator": "less",
+                    "value": "10.25"
+                },
+                {
+                    "condition": "OR",
+                    "rules": [
+                        {
+                            "id": "category",
+                            "field": "category",
+                            "type": "integer",
+                            "input": "select",
+                            "operator": "equal",
+                            "value": "2"
+                        },
+                        {
+                            "id": "category",
+                            "field": "category",
+                            "type": "integer",
+                            "input": "select",
+                            "operator": "equal",
+                            "value": "1"
+                        }
+                    ]
+                }
+            ],
+            "valid": True
+        })
+        filters = SomeFilters(item=scenario.item)
+>       assert scenario.is_valid == rule.is_valid(filters, verbose=1)
+E       AssertionError: assert False == True
+E        +  where False = Scenario(is_valid=False, item=Item(name='hi', category=1, in_stock=True, price=-10, id=10)).is_valid
+E        +  and   True = is_valid(<tests.test_rules.SomeFilters object at 0x7de052bb7570>, verbose=1)
+E        +    where is_valid = (Rule(price() Operators.LESS 10.25) Conditions.AND (Rule(category() Operators.EQUAL 2) Conditions.OR Rule(category() Operators.EQUAL 1))).is_valid
+tests/test_rules.py:139: AssertionError
+----------------------------- Captured stdout call -----------------------------
+all
+  Rule(price(-10) Operators.LESS 10.25) == True
+  any
+    Rule(category(1) Operators.EQUAL 2) == False
+    Rule(category(1) Operators.EQUAL 1) == True
+=========================== short test summary info ============================
+FAILED tests/test_rules.py::test_a_rule[scenario6] - AssertionError: assert F...
+1 failed, 353 passed, 84 skipped in 0.41s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+___________________ FastVsNormalTestCase.test_specific_case ____________________
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+The above exception was the direct cause of the following exception:
+self = <tests.test_fastvsnormal.FastVsNormalTestCase testMethod=test_specific_case>
+    def test_specific_case(self):
+        x = np.array([1.0, 0.9, 1.2, 2.3, 3.8, 3.3, 4.2, 1.9, 0.5, 0.3, 0.3])
+        y = np.array([0.5, 1.0, 0.9, 1.2, 2.3, 3.8, 3.3, 4.2, 1.9, 0.5, 0.3])
+        euclidean = lambda x, y: np.abs((x - y))
+        d1, _, _, _ = accelerated_dtw(x, y, 'euclidean')
+>       d2, _, _, _ = accelerated_dtw(x, y, dist=euclidean)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_fastvsnormal.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+dtw/dtw.py:82: in accelerated_dtw
+    D0[1:, 1:] = cdist(x, y, dist)
+                 ^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/scipy/spatial/distance.py:2923: in cdist
+    return _cdist_callable(XA, XB, metric=metric, out=out, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+XA = array([[1. ],
+       [0.9],
+       [1.2],
+       [2.3],
+       [3.8],
+       [3.3],
+       [4.2],
+       [1.9],
+       [0.5],
+       [0.3],
+       [0.3]])
+XB = array([[0.5],
+       [1. ],
+       [0.9],
+       [1.2],
+       [2.3],
+       [3.8],
+       [3.3],
+       [4.2],
+       [1.9],
+       [0.5],
+       [0.3]])
+out = None
+metric = <function FastVsNormalTestCase.test_specific_case.<locals>.<lambda> at 0x76f5c787c180>
+kwargs = {}
+    def _cdist_callable(XA, XB, *, out, metric, **kwargs):
+        mA = XA.shape[0]
+        mB = XB.shape[0]
+        dm = _prepare_out_argument(out, np.float64, (mA, mB))
+        for i in range(mA):
+            for j in range(mB):
+>               dm[i, j] = metric(XA[i], XB[j], **kwargs)
+                ^^^^^^^^
+E               ValueError: setting an array element with a sequence.
+/tmp/.local/lib/python3.13/site-packages/scipy/spatial/distance.py:2602: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_fastvsnormal.py::FastVsNormalTestCase::test_specific_case
+1 failed, 4 passed in 0.64s
+===RUNNER===pytest
+===DONE===

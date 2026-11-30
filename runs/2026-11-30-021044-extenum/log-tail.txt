@@ -1,0 +1,60 @@
+            name, _ = overload_items[0]
+            method_register = classdict.pop(name)
+>           classdict._member_names.pop(classdict._member_names.index(name))
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'dict' object has no attribute 'index'
+extenum/constant_specific.py:63: AttributeError
+____________________ test_raise_function_is_not_registered _____________________
+    def test_raise_function_is_not_registered():
+        with pytest.raises(ValueError) as excinfo:
+>           class TestEnum(ConstantSpecificEnum):
+tests/test_constant_specific.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+metacls = <class 'extenum.constant_specific._ConstantSpecificMeta'>
+cls = 'TestEnum', bases = (<enum 'ConstantSpecificEnum'>,)
+classdict = _EnumDefaultDict(None, {'__module__': 'test_constant_specific', '__qualname__': 'test_raise_function_is_not_registered...<function test_raise_function_is_not_registered.<locals>.TestEnum.two at 0x7405c203a340>, '__static_attributes__': ()})
+    def __new__(metacls, cls, bases, classdict):
+        method_register = None
+        overload_items = list(filter(
+            lambda t: isinstance(t[1], _MethodRegister), classdict.items()))
+        if overload_items:
+            name, _ = overload_items[0]
+            method_register = classdict.pop(name)
+>           classdict._member_names.pop(classdict._member_names.index(name))
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'dict' object has no attribute 'index'
+extenum/constant_specific.py:63: AttributeError
+__________________ test_work_as_planet_constant_specific_enum __________________
+    def test_work_as_planet_constant_specific_enum():
+>       class Planet(ConstantSpecificEnum):
+tests/test_constant_specific.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+metacls = <class 'extenum.constant_specific._ConstantSpecificMeta'>
+cls = 'Planet', bases = (<enum 'ConstantSpecificEnum'>,)
+classdict = _EnumDefaultDict(None, {'__module__': 'test_constant_specific', '__qualname__': 'test_work_as_planet_constant_specific...as_planet_constant_specific_enum.<locals>.Planet.name at 0x7405c20389a0>, '__static_attributes__': ('mass', 'radius')})
+    def __new__(metacls, cls, bases, classdict):
+        method_register = None
+        overload_items = list(filter(
+            lambda t: isinstance(t[1], _MethodRegister), classdict.items()))
+        if overload_items:
+            name, _ = overload_items[0]
+            method_register = classdict.pop(name)
+>           classdict._member_names.pop(classdict._member_names.index(name))
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'dict' object has no attribute 'index'
+extenum/constant_specific.py:63: AttributeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: flake8-ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_common_behavior.py::test_work_as_normal_enum[ConstantSpecificEnum]
+FAILED tests/test_constant_specific.py::test_constant_specific_method - Attri...
+FAILED tests/test_constant_specific.py::test_strategy_enum_pattern - Attribut...
+FAILED tests/test_constant_specific.py::test_raise_const_is_not_registered - ...
+FAILED tests/test_constant_specific.py::test_raise_function_is_not_registered
+FAILED tests/test_constant_specific.py::test_work_as_planet_constant_specific_enum
+6 failed, 25 passed, 1 warning in 0.11s
+===RUNNER===pytest
+===DONE===

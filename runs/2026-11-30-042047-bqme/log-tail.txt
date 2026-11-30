@@ -1,0 +1,10 @@
+ImportError while loading conftest '/work/src/bqme-0.2.0/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from bqme.distributions import Normal, Gamma, Lognormal, Weibull
+bqme/__init__.py:2: in <module>
+    from bqme.models import NormalQM, GammaQM, LognormalQM
+bqme/models.py:4: in <module>
+    from pystan import StanModel
+E   ModuleNotFoundError: No module named 'pystan'
+===RUNNER===pytest
+===DONE===

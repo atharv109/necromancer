@@ -1,0 +1,20 @@
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+........................................................................ [ 47%]
+........................................................................ [ 63%]
+........................................................................ [ 79%]
+........................................................................ [ 95%]
+...................                                                      [100%]
+=============================== warnings summary ===============================
+test_semantics/test_data_control/test_controllers.py::TestControllerRoles::tested_element_index_type
+test_semantics/test_data_control/test_transactions.py::TestTransactionRoles::tested_element_index_type
+  /usr/local/lib/python3.13/unittest/case.py:707: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<class 'semantics.data_types.indices.RoleID'>)
+    return self.run(*args, **kwds)
+test_semantics/test_data_control/test_controllers.py::TestControllerLabels::tested_element_index_type
+test_semantics/test_data_control/test_transactions.py::TestTransactionLabels::tested_element_index_type
+  /usr/local/lib/python3.13/unittest/case.py:707: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<class 'semantics.data_types.indices.LabelID'>)
+    return self.run(*args, **kwds)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+451 passed, 4 warnings in 3.34s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+            return ma
+        elif attr == "ctypeslib":
+            import numpy.ctypeslib as ctypeslib
+            return ctypeslib
+        elif attr == "exceptions":
+            import numpy.exceptions as exceptions
+            return exceptions
+        elif attr == "testing":
+            import numpy.testing as testing
+            return testing
+        elif attr == "matlib":
+            import numpy.matlib as matlib
+            return matlib
+        elif attr == "f2py":
+            import numpy.f2py as f2py
+            return f2py
+        elif attr == "typing":
+            import numpy.typing as typing
+            return typing
+        elif attr == "rec":
+            import numpy.rec as rec
+            return rec
+        elif attr == "char":
+            import numpy.char as char
+            return char
+        elif attr == "core":
+            import numpy.core as core
+            return core
+        elif attr == "strings":
+            import numpy.strings as strings
+            return strings
+        if attr in __future_scalars__:
+            # And future warnings for those that will change, but also give
+            # the AttributeError
+            warnings.warn(
+                f"In the future `np.{attr}` will be defined as the "
+                "corresponding NumPy scalar.", FutureWarning, stacklevel=2)
+        if attr in __former_attrs__:
+            raise AttributeError(__former_attrs__[attr], name=None)
+        if attr in __expired_attributes__:
+>           raise AttributeError(
+                f"`np.{attr}` was removed in the NumPy 2.0 release. "
+                f"{__expired_attributes__[attr]}",
+                name=None
+            )
+E           AttributeError: `np.NaN` was removed in the NumPy 2.0 release. Use `np.nan` instead.
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:763: AttributeError
+=========================== short test summary info ============================
+FAILED embo/test/test_embo.py::TestBinarySequence::test_array_with_inf - Attr...
+FAILED embo/test/test_embo.py::TestBinarySequence::test_array_with_nan - Attr...
+FAILED embo/test/test_embo.py::TestBinarySequence::test_asymptote - Attribute...
+FAILED embo/test/test_embo.py::TestBinarySequence::test_asymptote_stochastic
+FAILED embo/test/test_embo.py::TestBinarySequence::test_empty_arrays - Attrib...
+FAILED embo/test/test_embo.py::TestBinarySequence::test_origin - AttributeErr...
+FAILED embo/test/test_embo.py::TestBinarySequence::test_origin_stochastic - A...
+ERROR embo/test/test_embo.py::test_origin
+ERROR embo/test/test_embo.py::test_asymptote
+7 failed, 10 passed, 2 errors, 30 subtests passed in 5.55s
+===RUNNER===pytest
+===DONE===

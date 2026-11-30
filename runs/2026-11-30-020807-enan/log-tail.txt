@@ -1,0 +1,60 @@
+enan/binom.py:150: in calc
+    self.res = self.__calc.calc(obj=self.data.get_obj(),ref=self.__ref,whole=self.__whole,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+enan/calculator/_binom.py:22: in calc
+    self.res = do_binom(obj,ref,whole,focus=None,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+obj = {1, 2, 3, 4, 5, 6, ...}
+ref = {'vLWmS': {7, 9, 17, 19, 25, 26, ...}, 'Xvzff': {2, 23, 35, 36, 49}, 'EyTss': {3, 7, 10, 11, 14, 15, ...}, 'OMwAC': {0, 1, 3, 5, 7, 10, ...}, ...}
+whole = {0, 1, 2, 3, 4, 5, ...}, focus = None, correction = 'fdr_bh'
+mode = 'greater'
+    def do_binom(obj,ref,whole,focus=None,correction="fdr_bh",mode="greater"):
+        """
+        conduct Binomial test and obtain p value corrected for multiple tests
+        all elements should be given as ID, except for term
+        Parameters
+        ----------
+        obj: set
+            a set of variables in signature of interest
+        ref: dict
+            a dict of term and member list of datasets
+        whole: set
+            a set of whole variables adjusted between datasets and interest
+        method: str
+            indicate method for correcting multiple tests
+            depend on "statsmodels.stats.multitest.multipletests"
+        focus: int
+            export results by XX th lowest p value
+        mode: str
+            indicate the type of significant judging
+            "greater", "two-sided", or "less"
+        """
+        pval = []
+        overlap = []
+        total = []
+        hit = []
+        ap = pval.append
+        ap2 = overlap.append
+        ap3 = total.append
+        ap4 = hit.append
+        n_whole = len(whole)
+        keys = list(ref.keys())
+        values = list(ref.values())
+        for m in values:
+            n_set = len(m)
+            pc = n_set/n_whole
+            inter = obj & m
+            n_inter = len(inter)
+>           ap(stats.binom_test(n_inter,n_set,pc,alternative=mode))
+               ^^^^^^^^^^^^^^^^
+E           AttributeError: module 'scipy.stats' has no attribute 'binom_test'. Did you mean: 'binomtest'?
+enan/calculator/_binom.py:74: AttributeError
+=========================== short test summary info ============================
+SUBFAILED(correction='fdr_bh', mode='greater', focus=None) tests/test_binom.py::SampleTest::test_calc
+SUBFAILED(correction='fdr_bh', mode='two-sided', focus=None) tests/test_binom.py::SampleTest::test_calc
+SUBFAILED(correction='fdr_bh', mode='less', focus=None) tests/test_binom.py::SampleTest::test_calc
+SUBFAILED(correction='fdr_bh', mode='greater', focus=3) tests/test_binom.py::SampleTest::test_calc
+4 failed, 6 passed, 16 subtests passed in 4.01s
+===RUNNER===pytest
+===DONE===

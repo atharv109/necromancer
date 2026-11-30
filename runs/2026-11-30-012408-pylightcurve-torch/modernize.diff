@@ -1,0 +1,44 @@
+--- a/tests/performance.py
++++ b/tests/performance.py
+@@ -19,7 +19,7 @@
+ pars = {'e': 0.01, 'i': 90., 'w': 0., 'rp': 0.05, 'method': 'linear', 'ldc': [0.1],
+         'P': 4., 't0': 5., 'a': 5., 'fp': 0.0001}
+ 
+-map_dict = lambda d, f: {k: (f(v) if k != 'method' else v) for k, v in d.items()}
++map_dict = lambda d, f: {k: (f(v) if k != 'method' else v) for k, v in list(d.items())}
+ get_pars = lambda n: map_dict(pars, lambda x: np.array(x)[None, None].repeat(n))
+ 
+ 
+--- a/tests/test_plc_compat.py
++++ b/tests/test_plc_compat.py
+@@ -38,8 +38,8 @@
+                     'quad': np.random.rand(2),
+                     'claret': np.random.rand(4)}
+         out.update({'limb_darkening_coefficients': pars_ldc[pars_scalars['method']]})
+-    out_np = {k: v for k, v in out.items() if k in parnames[function]}
+-    out_torch = {k: v if k == "method" else torch.tensor(v, dtype=torch.float64).view(1, -1) for k, v in out_np.items()}
++    out_np = {k: v for k, v in list(out.items()) if k in parnames[function]}
++    out_torch = {k: v if k == "method" else torch.tensor(v, dtype=torch.float64).view(1, -1) for k, v in list(out_np.items())}
+     return out_np, out_torch
+ 
+ 
+--- a/tests/test_transit_module.py
++++ b/tests/test_transit_module.py
+@@ -12,7 +12,7 @@
+ 
+ 
+ def map_dict(d, f): return {k: (f(v) if k != 'method' else v)
+-                            for k, v in d.items()}
++                            for k, v in list(d.items())}
+ 
+ 
+ params_dicts = {'scalar': pars,
+@@ -85,7 +85,7 @@
+ 
+ 
+ def test_transit_params():
+-    for k, d in params_dicts.items():
++    for k, d in list(params_dicts.items()):
+         tm = TransitModule(**d)
+         tm.set_time(time_array)
+ 

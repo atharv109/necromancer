@@ -1,0 +1,9 @@
+............                                                             [100%]
+=============================== warnings summary ===============================
+shournal_to_snakemake/shell_tokenizer.py:186
+  /work/src/shournal-to-snakemake-0.1/shournal_to_snakemake/shell_tokenizer.py:186: SyntaxWarning: invalid escape sequence '\,'
+    >> all  characters  within the quotes, with the exception of $, `, \, and,
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 1 warning in 0.02s
+===RUNNER===pytest
+===DONE===

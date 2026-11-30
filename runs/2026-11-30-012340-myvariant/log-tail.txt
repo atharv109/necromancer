@@ -1,0 +1,22 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+"myvariant 1.0.0" loaded from "/work/src/repo/myvariant/__init__.py"
+.......fetch_all implicitly disables HTTP request caching
+Scrolling with fetch_all/scroll_id is deprecated in favor of search_after, which Elasticsearch recommends for deep pagination. Send your query with search_after=* and pass each response's _search_after value back as search_after (with the same query parameters) to get the next page.
+Scrolling with fetch_all/scroll_id is deprecated in favor of search_after, which Elasticsearch recommends for deep pagination. Send your query with search_after=* and pass each response's _search_after value back as search_after (with the same query parameters) to get the next page.
+No more results to return.
+..F...s....
+======================================================================
+FAIL: test_query_hgvs (tests.test.TestMyVariantPy.test_query_hgvs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/repo/tests/test.py", line 119, in test_query_hgvs
+    self.assertEqual(len(qres['hits']), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+----------------------------------------------------------------------
+Ran 18 tests in 39.186s
+FAILED (failures=1, skipped=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

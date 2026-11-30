@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+_____ ERROR collecting altair_transform/transform/tests/test_transform.py ______
+ImportError while importing test module '/work/src/altair_transform-0.2.0/altair_transform/transform/tests/test_transform.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+altair_transform/transform/tests/test_transform.py:6: in <module>
+    from distutils.version import LooseVersion
+E   ModuleNotFoundError: No module named 'distutils'
+=========================== short test summary info ============================
+ERROR altair_transform/transform/tests/test_transform.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.77s
+===RUNNER===pytest
+===DONE===

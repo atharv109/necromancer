@@ -1,0 +1,60 @@
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_mc.py:165: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    source = np.matrix(test_matrices[5])
+tests/test_mc.py::test_iterate
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_mc.py:183: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    source = np.matrix(test_matrices[6][0])
+tests/test_mc.py::test_iterate
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_mc.py:184: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    target = np.matrix(test_matrices[6][1])
+tests/test_mc.py::test_iterate_sparse
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_mc.py:192: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    target = np.matrix(test_matrices[6][1])
+tests/test_mc.py::test_mcl
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_mc.py:199: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    source = np.matrix(test_matrices[7][0])
+tests/test_mc.py::test_mcl
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_mc.py:200: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    target = np.matrix(test_matrices[7][1])
+tests/test_mc.py::test_mcl_sparse
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_mc.py:208: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    target = np.matrix(test_matrices[7][1])
+tests/test_mc.py::test_get_clusters
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_mc.py:215: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    source = np.matrix(test_matrices[7][1])
+tests/test_modularity.py::test_is_undirected_1
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_modularity.py:55: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    source = np.matrix(test_matrices[0][0])
+tests/test_modularity.py::test_is_undirected_2
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_modularity.py:71: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    source = np.matrix(test_matrices[1][0])
+tests/test_modularity.py::test_conversion
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_modularity.py:87: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    source = np.matrix(test_matrices[2][0])
+tests/test_modularity.py::test_conversion
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_modularity.py:88: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    target = np.matrix(test_matrices[2][1])
+tests/test_modularity.py::test_conversion_sparse
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_modularity.py:96: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    target = np.matrix(test_matrices[2][1])
+tests/test_modularity.py::test_delta_matrix
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_modularity.py:104: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    target = np.matrix(test_matrices[3][1])
+tests/test_modularity.py::test_delta_matrix
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_modularity.py:106: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    delta = mc.delta_matrix(np.matrix(test_matrices[4][0]), source)
+tests/test_modularity.py::test_delta_matrix_sparse
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_modularity.py:112: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    target = np.matrix(test_matrices[3][1])
+tests/test_modularity.py::test_modularity
+  /work/src/markov_clustering-0.0.6.dev0/tests/test_modularity.py:119: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    source = np.matrix(test_matrices[4][0])
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_mc.py::test_normalize - TypeError: np.matrix is not support...
+FAILED tests/test_mc.py::test_inflate - TypeError: np.matrix is not supported...
+FAILED tests/test_mc.py::test_iterate - TypeError: np.matrix is not supported...
+FAILED tests/test_mc.py::test_mcl - TypeError: np.matrix is not supported. Pl...
+FAILED tests/test_modularity.py::test_modularity - TypeError: np.matrix is no...
+5 failed, 23 passed, 32 warnings in 1.62s
+===RUNNER===pytest
+===DONE===

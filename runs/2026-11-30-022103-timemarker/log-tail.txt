@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/timemarker-0.2.0
+configfile: setup.cfg
+collected 8 items
+tests/test_timer.py ........                                             [100%]
+============================== 8 passed in 1.04s ===============================
+===RUNNER===pytest
+===DONE===

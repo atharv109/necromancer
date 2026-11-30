@@ -1,0 +1,60 @@
+tests/test_contextvars.py:18
+  /work/src/repo/tests/test_contextvars.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:34
+  /work/src/repo/tests/test_contextvars.py:34: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:54
+  /work/src/repo/tests/test_contextvars.py:54: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:71
+  /work/src/repo/tests/test_contextvars.py:71: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:93
+  /work/src/repo/tests/test_contextvars.py:93: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:122
+  /work/src/repo/tests/test_contextvars.py:122: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:141
+  /work/src/repo/tests/test_contextvars.py:141: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:158
+  /work/src/repo/tests/test_contextvars.py:158: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:176
+  /work/src/repo/tests/test_contextvars.py:176: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:205
+  /work/src/repo/tests/test_contextvars.py:205: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:237
+  /work/src/repo/tests/test_contextvars.py:237: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:254
+  /work/src/repo/tests/test_contextvars.py:254: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_contextvars.py:271
+  /work/src/repo/tests/test_contextvars.py:271: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_contextvars.py::TestProcessorAsync::test_merge - Failed: as...
+FAILED tests/test_contextvars.py::TestProcessorAsync::test_bind - Failed: asy...
+FAILED tests/test_contextvars.py::TestProcessorAsync::test_unbind - Failed: a...
+FAILED tests/test_contextvars.py::TestProcessorAsync::test_clear - Failed: as...
+ERROR tests/test_contextvars.py::test_merge_no_contextvars
+ERROR tests/test_contextvars.py::test_merge_does_not_override
+ERROR tests/test_contextvars.py::test_bind_empty_event
+ERROR tests/test_contextvars.py::test_bind_multiple
+ERROR tests/test_contextvars.py::test_bind_nested
+ERROR tests/test_contextvars.py::test_unbind
+ERROR tests/test_contextvars.py::test_unbind_event_key
+ERROR tests/test_contextvars.py::test_unbind_non_bound_key
+ERROR tests/test_contextvars.py::test_context_binding
+ERROR tests/test_contextvars.py::test_context_binding_error
+ERROR tests/test_contextvars.py::test_clear
+ERROR tests/test_contextvars.py::test_clear_no_binds
+4 failed, 128 passed, 13 warnings, 12 errors in 0.27s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_core.py ______________________
+tests/test_core.py:6: in <module>
+    from .utils import create_label_array
+tests/utils.py:5: in <module>
+    char_add = np.core.defchararray.add
+               ^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/numpy/core/__init__.py:31: in __getattr__
+    attr = getattr(_core, attr_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'numpy._core' has no attribute 'defchararray'
+=========================== short test summary info ============================
+ERROR tests/test_core.py - AttributeError: module 'numpy._core' has no attrib...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.27s
+===RUNNER===pytest
+===DONE===

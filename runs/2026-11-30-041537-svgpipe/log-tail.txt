@@ -1,0 +1,9 @@
+.............                                                            [100%]
+=============================== warnings summary ===============================
+svgpipe/tests/test_inject.py::Test_SVGDocInj::test_inject_into_layer
+  /work/src/svgpipe-0.2.0/svgpipe/inject.py:36: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if not target_el:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 0.05s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,37 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: ankle (unittest.loader._FailedTest.ankle)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: ankle
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/ankle-0.4.1/ankle/__init__.py", line 1, in <module>
+    from .find import *  # noqa
+    ^^^^^^^^^^^^^^^^^^^
+  File "/work/src/ankle-0.4.1/ankle/find.py", line 1, in <module>
+    import html5lib
+  File "/tmp/.local/lib/python3.13/site-packages/html5lib/__init__.py", line 16, in <module>
+    from .html5parser import HTMLParser, parse, parseFragment
+  File "/tmp/.local/lib/python3.13/site-packages/html5lib/html5parser.py", line 7, in <module>
+    from . import tokenizer
+  File "/tmp/.local/lib/python3.13/site-packages/html5lib/tokenizer.py", line 19, in <module>
+    from .trie import Trie
+  File "/tmp/.local/lib/python3.13/site-packages/html5lib/trie/__init__.py", line 3, in <module>
+    from .py import Trie as PyTrie
+  File "/tmp/.local/lib/python3.13/site-packages/html5lib/trie/py.py", line 6, in <module>
+    from ._base import Trie as ABCTrie
+  File "/tmp/.local/lib/python3.13/site-packages/html5lib/trie/_base.py", line 3, in <module>
+    from collections import Mapping
+ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

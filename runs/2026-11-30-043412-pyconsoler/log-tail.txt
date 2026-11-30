@@ -1,0 +1,20 @@
+....F..........................                                          [100%]
+=================================== FAILURES ===================================
+_________________________ test_print_waiting_countdown _________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+tests/test_output.py:10
+  /work/src/pyconsoler-0.2.10/tests/test_output.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_output.py::test_print_waiting_countdown - Failed: async def...
+1 failed, 30 passed, 1 warning in 0.10s
+===RUNNER===pytest
+===DONE===

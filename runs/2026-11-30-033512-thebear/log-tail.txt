@@ -1,0 +1,27 @@
+................F..                                                      [100%]
+=================================== FAILURES ===================================
+________________________ MainCase.test_global_log_level ________________________
+self = <bear.tests.test_main.MainCase testMethod=test_global_log_level>
+    def test_global_log_level(self):
+        """
+        Test setting log level for all Bear loggers.
+        """
+        mock_logger = MagicMock()
+        patch_get = patch(
+            'bear.__main__.logging.getLogger',
+            return_value=mock_logger
+        )
+        with patch_get as get:
+            set_log_levels(9000)
+>           self.assertEqual(get.mock_calls, [
+                call('bear.hashing'), call('bear'),
+                call('bear.output'), call('bear.__main__')
+            ])
+E           AssertionError: [call('concurrent.futures'),
+E            call('concurrent')[98 chars]__')] != [call('bear.hashing'), call('bear'), call('bear.[27 chars]__')]
+bear/tests/test_main.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED bear/tests/test_main.py::MainCase::test_global_log_level - AssertionEr...
+1 failed, 18 passed in 0.17s
+===RUNNER===pytest
+===DONE===

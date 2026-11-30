@@ -1,0 +1,56 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_statistics.py ___________________
+ImportError while importing test module '/work/src/textory-0.2.7b0/tests/test_statistics.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_statistics.py:6: in <module>
+    from textory.util import neighbour_diff_squared, num_neighbours, neighbour_count, create_kernel
+textory/__init__.py:9: in <module>
+    from textory import textures, statistics
+textory/textures.py:8: in <module>
+    from .util import (_dask_neighbour_diff_squared, _win_view_stat, convolution,
+textory/util.py:4: in <module>
+    import decorator
+E   ModuleNotFoundError: No module named 'decorator'
+___________________ ERROR collecting tests/test_textures.py ____________________
+ImportError while importing test module '/work/src/textory-0.2.7b0/tests/test_textures.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_textures.py:8: in <module>
+    import decorator
+E   ModuleNotFoundError: No module named 'decorator'
+_____________________ ERROR collecting tests/test_util.py ______________________
+ImportError while importing test module '/work/src/textory-0.2.7b0/tests/test_util.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_util.py:7: in <module>
+    from textory.util import neighbour_diff_squared, num_neighbours, neighbour_count, create_kernel,\
+textory/__init__.py:9: in <module>
+    from textory import textures, statistics
+textory/textures.py:8: in <module>
+    from .util import (_dask_neighbour_diff_squared, _win_view_stat, convolution,
+textory/util.py:4: in <module>
+    import decorator
+E   ModuleNotFoundError: No module named 'decorator'
+=============================== warnings summary ===============================
+textory/__init__.py:1
+  /work/src/textory-0.2.7b0/textory/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import get_distribution, DistributionNotFound
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_statistics.py
+ERROR tests/test_textures.py
+ERROR tests/test_util.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 3 errors in 1.18s
+===RUNNER===pytest
+===DONE===

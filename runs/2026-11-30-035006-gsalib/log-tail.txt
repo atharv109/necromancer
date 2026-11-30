@@ -1,0 +1,60 @@
+        Reads a v0.x GATK report into a GATKReport object
+        :param lines: list of lines from report file
+        :return: None
+        """
+        n_tables = 0
+        table_id = None
+        table_data = []
+        for line in lines:
+            # skip blank lines and uninformative comments
+            # the GATKReport line will have been parsed by read_gatkreport
+            if (line.strip() == ''
+                    or (line.strip().startswith('#')
+                        and not line.lower().startswith('##:gatkreport'))):
+                continue
+            # there will be a GATKReport record for each table
+            elif line.lower().startswith('##:gatkreport'):
+                # add the previous table (if any) to the GATKReport object
+                if table_data:
+                    table_str = StringIO('\n'.join(table_data))
+                    if self.version == (0, 1):
+                        # Read a table of whitespace delimited lines into DataFrame
+                        df = pd.read_table(table_str, delim_whitespace=True, )
+                    else:
+                        # Read a table of fixed-width formatted lines into DataFrame
+                        df = pd.read_fwf(table_str, )
+                    df.name = table_id.table_name
+                    self.tables[df.name] = df
+                    # clear table data to start a new one
+                    table_id = None
+                    table_data = []
+                if table_id is None:
+                    # GATKReport record has table name
+                    table_id = self._get_table_v0_id(line)
+                    n_tables += 1
+                continue
+            elif table_id is not None:
+                # within a table, the first record is the column names
+                # and subsequent lines are data cells
+                table_data.append(line)
+        # check for last table
+        if table_data:
+            table_str = StringIO('\n'.join(table_data))
+            if self.version == (0, 1):
+                # Read a table of whitespace delimited lines into DataFrame
+>               df = pd.read_table(table_str, delim_whitespace=True, )
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               TypeError: read_table() got an unexpected keyword argument 'delim_whitespace'
+gsalib.py:250: TypeError
+=============================== warnings summary ===============================
+gsalib.py:64
+  /work/src/gsalib-1.0.6/gsalib.py:64: FutureWarning: Possible nested set at position 29
+    _report_rx = re.compile(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_gsalib.py::TestGsalibGatkReportV01Report::test_table_count
+FAILED test/test_gsalib.py::TestGsalibGatkReportV01Report::test_table_names
+FAILED test/test_gsalib.py::TestGsalibGatkReportV01Report::test_table_sizes
+3 failed, 10 passed, 1 warning in 0.54s
+===RUNNER===pytest
+===DONE===

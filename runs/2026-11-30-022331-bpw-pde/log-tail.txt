@@ -1,0 +1,28 @@
+............F.                                                           [100%]
+=================================== FAILURES ===================================
+______________________________ test_accessor_md5 _______________________________
+    def test_accessor_md5():
+        df = pd.DataFrame(MD5_DATA, columns=['text', 'expected'])
+>       assert_series_equal(df.text.bpw.hashify, df.expected, check_names=False)
+E       AssertionError: Attributes of Series are different
+E       
+E       Attribute "dtype" are different
+E       [left]:  <StringDtype(storage='python', na_value=<NA>)>
+E       [right]: <StringDtype(storage='python', na_value=nan)>
+tests/test_series.py:21: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+../../../usr/local/lib/python3.13/site-packages/_pytest/python.py:144
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_common.py::test_clean_name, argvalues type: zip
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_series.py::test_accessor_md5 - AssertionError: Attributes o...
+1 failed, 13 passed, 2 warnings in 1.57s
+===RUNNER===pytest
+===DONE===

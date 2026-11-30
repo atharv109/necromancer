@@ -1,0 +1,32 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: lode_runner (unittest.loader._FailedTest.lode_runner)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: lode_runner
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/lode_runner-0.4.6/lode_runner/__init__.py", line 1, in <module>
+    from lode_runner.core import run
+  File "/work/src/lode_runner-0.4.6/lode_runner/core.py", line 6, in <module>
+    from nose.core import TextTestResult, TextTestRunner, TestProgram
+  File "/tmp/.local/lib/python3.13/site-packages/nose/__init__.py", line 1, in <module>
+    from nose.core import collector, main, run, run_exit, runmodule
+  File "/tmp/.local/lib/python3.13/site-packages/nose/core.py", line 12, in <module>
+    from nose.loader import defaultTestLoader
+  File "/tmp/.local/lib/python3.13/site-packages/nose/loader.py", line 21, in <module>
+    from nose.importer import Importer, add_path, remove_path
+  File "/tmp/.local/lib/python3.13/site-packages/nose/importer.py", line 12, in <module>
+    from imp import find_module, load_module, acquire_lock, release_lock
+ModuleNotFoundError: No module named 'imp'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

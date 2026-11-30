@@ -1,0 +1,29 @@
+....F.....F...............                                               [100%]
+=================================== FAILURES ===================================
+____________ TestLayer.test_fit_single_model_with_multi_class_proba ____________
+self = <test_layer.TestLayer object at 0x7361e96a27b0>
+    def test_fit_single_model_with_multi_class_proba(self):
+>       layer_model = Layer([LogisticRegression(solver='lbfgs',
+                                                multi_class='multinomial')],
+                            proba=True)
+E       TypeError: LogisticRegression.__init__() got an unexpected keyword argument 'multi_class'
+tests/test_layer.py:42: TypeError
+__________ TestLayer.test_predict_single_model_with_multi_class_proba __________
+self = <test_layer.TestLayer object at 0x7361e967a300>
+    def test_predict_single_model_with_multi_class_proba(self):
+>       layer_model = Layer([LogisticRegression(solver='lbfgs',
+                                                multi_class='multinomial')],
+                            proba=True)
+E       TypeError: LogisticRegression.__init__() got an unexpected keyword argument 'multi_class'
+tests/test_layer.py:101: TypeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_layer.py::TestLayer::test_fit_single_model_with_multi_class_proba
+FAILED tests/test_layer.py::TestLayer::test_predict_single_model_with_multi_class_proba
+2 failed, 24 passed, 1 warning in 1.44s
+===RUNNER===pytest
+===DONE===

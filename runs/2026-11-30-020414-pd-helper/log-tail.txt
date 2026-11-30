@@ -1,0 +1,60 @@
+E   pandas.errors.LossySetitemError
+During handling of the above exception, another exception occurred:
+src/pd_helper/tests/test__reduce_precision.py:4: in <module>
+    class Test(TestCase):
+src/pd_helper/tests/test__reduce_precision.py:7: in Test
+    df = FakeDF().df
+         ^^^^^^^^
+src/pd_helper/tests/test__config.py:28: in __init__
+    self.df = faker.make_df(size=1000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+src/pd_helper/maker.py:203: in make_df
+    df_out = filler()
+             ^^^^^^^^
+src/pd_helper/maker.py:190: in filler
+    df['Retrieved'].update(s3['Retrieved'])
+/tmp/.local/lib/python3.13/site-packages/pandas/core/series.py:4008: in update
+    self._mgr = self._mgr.putmask(mask=mask, new=other)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/internals/managers.py:502: in putmask
+    return self.apply(
+/tmp/.local/lib/python3.13/site-packages/pandas/core/internals/managers.py:456: in apply
+    applied = getattr(b, f)(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:1270: in putmask
+    nb = self.setitem(indexer, new[indexer])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:1182: in setitem
+    nb = self.coerce_to_target_dtype(value, raise_on_upcast=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:484: in coerce_to_target_dtype
+    raise TypeError(f"Invalid value '{other}' for dtype '{self.values.dtype}'")
+E   TypeError: Invalid value '<StringArray>
+E   ['', '']
+E   Length: 2, dtype: str' for dtype 'bool'
+=============================== warnings summary ===============================
+src/pd_helper/maker.py:180
+  /work/src/pd_helper-1.0.0/src/pd_helper/maker.py:180: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+  Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+  For example, when doing 'df[col].update(other)', try using 'df.update({col: other})' instead, to perform the operation inplace on the original object.
+  See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+    df['Retrieved Date'].update(s1['Retrieved Date'])
+src/pd_helper/maker.py:184
+  /work/src/pd_helper-1.0.0/src/pd_helper/maker.py:184: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+  Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+  For example, when doing 'df[col].update(other)', try using 'df.update({col: other})' instead, to perform the operation inplace on the original object.
+  See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+    df['Retrieved Date'].update(s2['Retrieved Date'])
+src/pd_helper/maker.py:190
+  /work/src/pd_helper-1.0.0/src/pd_helper/maker.py:190: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+  Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+  For example, when doing 'df[col].update(other)', try using 'df.update({col: other})' instead, to perform the operation inplace on the original object.
+  See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+    df['Retrieved'].update(s3['Retrieved'])
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR src/pd_helper/tests/test__reduce_precision.py - TypeError: Invalid valu...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+3 warnings, 1 error in 0.72s
+===RUNNER===pytest
+===DONE===

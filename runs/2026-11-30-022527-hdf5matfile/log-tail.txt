@@ -1,0 +1,33 @@
+.....................F...                                                [100%]
+=================================== FAILURES ===================================
+_________________________________ test_logical _________________________________
+    def test_logical():
+>       b = load_var('b')
+            ^^^^^^^^^^^^^
+src/hdf5matfile/test/test_integers.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hdf5matfile/test/__init__.py:15: in load_var
+    return load_hdf5mat(p, var)
+           ^^^^^^^^^^^^^^^^^^^^
+src/hdf5matfile/__init__.py:299: in load_hdf5mat
+    data = file.load_variable(variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/hdf5matfile/__init__.py:177: in load_variable
+    return self.get_loader(h5object)[()]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/hdf5matfile/loaders.py:60: in __getitem__
+    return self.load(index)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <[KeyError('Unable to synchronously open attribute (invalid identifier type to function)') raised in repr()] LogicalLoader object at 0x7bdae4925400>
+index = ()
+    def load(self, index) -> np.ndarray:
+>       return super().load(index).astype('bool8')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Alias 'bool8' was removed in NumPy 2.0. Use a name without a digit at the end.
+src/hdf5matfile/loaders.py:192: TypeError
+=========================== short test summary info ============================
+FAILED src/hdf5matfile/test/test_integers.py::test_logical - TypeError: Alias...
+1 failed, 24 passed in 0.37s
+===RUNNER===pytest
+===DONE===

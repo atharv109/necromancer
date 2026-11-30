@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+synonym/extractor.py:6
+  /work/src/synonym-extractor-1.0/synonym/extractor.py:6: DeprecationWarning: This project has been depricated. Please use FlashText https://github.com/vi3k6i5/flashtext instead.
+    warnings.warn("This project has been depricated. " +
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.01s
+===RUNNER===pytest
+===DONE===

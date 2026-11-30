@@ -1,0 +1,26 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: dapt (unittest.loader._FailedTest.dapt)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: dapt
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/dapt-0.9.2/dapt/__init__.py", line 10, in <module>
+    from .storage import *
+  File "/work/src/dapt-0.9.2/dapt/storage/__init__.py", line 10, in <module>
+    from .box import Box
+  File "/work/src/dapt-0.9.2/dapt/storage/box.py", line 43, in <module>
+    from boxsdk import *
+ModuleNotFoundError: No module named 'boxsdk'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

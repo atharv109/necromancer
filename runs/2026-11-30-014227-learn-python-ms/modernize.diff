@@ -1,0 +1,11 @@
+--- a/lazy_loop_exercises/functions_test.py
++++ b/lazy_loop_exercises/functions_test.py
+@@ -77,7 +77,7 @@
+             next(response)
+             size = sum(
+                 sys.getsizeof(obj)
+-                for obj in response.gi_frame.f_locals.values()
++                for obj in list(response.gi_frame.f_locals.values())
+             )
+         else:
+             size = sys.getsizeof(response)

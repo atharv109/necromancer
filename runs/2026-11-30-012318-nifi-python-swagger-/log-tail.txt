@@ -1,0 +1,18 @@
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+........................................................................ [ 47%]
+........................................................................ [ 62%]
+........................................................................ [ 78%]
+........................................................................ [ 94%]
+...........................                                              [100%]
+=============================== warnings summary ===============================
+swagger_client/api_client.py:255
+  /work/src/nifi-python-swagger-client-1.5.0/swagger_client/api_client.py:255: SyntaxWarning: invalid escape sequence '\['
+    sub_kls = re.match('list\[(.*)\]', klass).group(1)
+swagger_client/api_client.py:260
+  /work/src/nifi-python-swagger-client-1.5.0/swagger_client/api_client.py:260: SyntaxWarning: invalid escape sequence '\('
+    sub_kls = re.match('dict\(([^,]*), (.*)\)', klass).group(2)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+459 passed, 2 warnings in 1.01s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,27 @@
+--- a/tests/test_main.py
++++ b/tests/test_main.py
+@@ -21,18 +21,18 @@
+         name = 'Kale'
+         date = '04-30-2018'
+         c = Crop(name, date)
+-        self.assertEquals(c.name, name)
+-        self.assertEquals(c.start_date, date)
+-        self.assertEquals(c.environment, 'outdoor')
++        self.assertEqual(c.name, name)
++        self.assertEqual(c.start_date, date)
++        self.assertEqual(c.environment, 'outdoor')
+ 
+     def test_to_dict(self):
+         name = 'Cilantro'
+         date = '04-30-2018'
+         c = Crop(name, date)
+         _dict = c.to_dict()
+-        self.assertEquals(type({}), type(_dict))
+-        self.assertEquals(_dict['start_date'], date)
+-        self.assertEquals(_dict['harvest_date'], None)
++        self.assertEqual(type({}), type(_dict))
++        self.assertEqual(_dict['start_date'], date)
++        self.assertEqual(_dict['harvest_date'], None)
+ 
+ 
+ class TestLoader(unittest.TestCase):

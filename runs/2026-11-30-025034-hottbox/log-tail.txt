@@ -1,0 +1,60 @@
+            return core
+        elif attr == "strings":
+            import numpy.strings as strings
+            return strings
+        if attr in __future_scalars__:
+            # And future warnings for those that will change, but also give
+            # the AttributeError
+            warnings.warn(
+                f"In the future `np.{attr}` will be defined as the "
+                "corresponding NumPy scalar.", FutureWarning, stacklevel=2)
+        if attr in __former_attrs__:
+            raise AttributeError(__former_attrs__[attr], name=None)
+        if attr in __expired_attributes__:
+            raise AttributeError(
+                f"`np.{attr}` was removed in the NumPy 2.0 release. "
+                f"{__expired_attributes__[attr]}",
+                name=None
+            )
+>       raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E       AttributeError: module 'numpy' has no attribute 'product'
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:769: AttributeError
+=============================== warnings summary ===============================
+hottbox/core/structures.py:597
+  /work/src/hottbox-0.3.2/hottbox/core/structures.py:597: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if rtype is "T":
+hottbox/core/structures.py:599
+  /work/src/hottbox-0.3.2/hottbox/core/structures.py:599: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    elif rtype is "K":
+hottbox/core/structures.py:641
+  /work/src/hottbox-0.3.2/hottbox/core/structures.py:641: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if rtype is "T":
+hottbox/core/structures.py:643
+  /work/src/hottbox-0.3.2/hottbox/core/structures.py:643: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    elif rtype is "K":
+hottbox/core/structures.py:690
+  /work/src/hottbox-0.3.2/hottbox/core/structures.py:690: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if self._state.rtype is "T":
+hottbox/core/structures.py:697
+  /work/src/hottbox-0.3.2/hottbox/core/structures.py:697: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if self._state.rtype is "T":
+hottbox/algorithms/decomposition/base.py:118
+  /work/src/hottbox-0.3.2/hottbox/algorithms/decomposition/base.py:118: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    param_names = [p for p in params.keys() if p is not "cost"]
+hottbox/algorithms/decomposition/tucker.py:312
+  /work/src/hottbox-0.3.2/hottbox/algorithms/decomposition/tucker.py:312: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if self.init is 'hosvd':
+hottbox/algorithms/decomposition/fusion/tests/test_cmtf.py::TestCMTF::test_init_fmat
+  /work/src/hottbox-0.3.2/hottbox/algorithms/decomposition/fusion/cmtf.py:179: RuntimeWarning: Specified rank is greater then one of the dimensions of a tensor (3 > [0.97969276 0.32837496 0.48707415]).
+  Factor matrices have been initialized randomly.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED hottbox/algorithms/decomposition/tests/test_cpd.py::TestParafac2::test_init_fmat
+FAILED hottbox/algorithms/decomposition/tests/test_cpd.py::TestParafac2::test_decompose
+FAILED hottbox/utils/generation/tests/test_basic.py::test_sparse - AttributeE...
+FAILED hottbox/utils/generation/tests/test_special.py::test_toeplitz - Attrib...
+FAILED hottbox/utils/generation/tests/test_special.py::test_toeplitz_random
+5 failed, 165 passed, 9 warnings in 3.57s
+===RUNNER===pytest
+===DONE===

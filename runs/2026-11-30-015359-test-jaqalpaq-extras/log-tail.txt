@@ -1,0 +1,60 @@
+tests/transpilers/qiskit/test_qiskit_unroller.py:3: in <module>
+    import jaqalpaq
+/tmp/.local/lib/python3.13/site-packages/jaqalpaq/__init__.py:4: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________ ERROR collecting tests/transpilers/quil/test_quil.py _____________
+ImportError while importing test module '/work/src/test-JaqalPaq-extras-0.0.1.1.0.0rc2/tests/transpilers/quil/test_quil.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/transpilers/quil/test_quil.py:2: in <module>
+    import jaqalpaq
+/tmp/.local/lib/python3.13/site-packages/jaqalpaq/__init__.py:4: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_________ ERROR collecting tests/transpilers/tket/test_tket_backend.py _________
+ImportError while importing test module '/work/src/test-JaqalPaq-extras-0.0.1.1.0.0rc2/tests/transpilers/tket/test_tket_backend.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/transpilers/tket/test_tket_backend.py:3: in <module>
+    import jaqalpaq
+/tmp/.local/lib/python3.13/site-packages/jaqalpaq/__init__.py:4: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_______ ERROR collecting tests/transpilers/tket/test_tket_transpiler.py ________
+ImportError while importing test module '/work/src/test-JaqalPaq-extras-0.0.1.1.0.0rc2/tests/transpilers/tket/test_tket_transpiler.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/transpilers/tket/test_tket_transpiler.py:3: in <module>
+    import jaqalpaq
+/tmp/.local/lib/python3.13/site-packages/jaqalpaq/__init__.py:4: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/scheduler/test_scheduler.py
+ERROR tests/transpilers/cirq/test_cirq_transpiler.py
+ERROR tests/transpilers/projectq/test_projectq_transpiler.py
+ERROR tests/transpilers/qiskit/test_qiskit_backend.py
+ERROR tests/transpilers/qiskit/test_qiskit_gates.py
+ERROR tests/transpilers/qiskit/test_qiskit_transpiler.py
+ERROR tests/transpilers/qiskit/test_qiskit_unroller.py
+ERROR tests/transpilers/quil/test_quil.py
+ERROR tests/transpilers/tket/test_tket_backend.py
+ERROR tests/transpilers/tket/test_tket_transpiler.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 10 errors during collection !!!!!!!!!!!!!!!!!!!
+10 errors in 0.13s
+===RUNNER===pytest
+===DONE===

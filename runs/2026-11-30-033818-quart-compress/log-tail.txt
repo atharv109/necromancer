@@ -1,0 +1,60 @@
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_______________________ TestUrls.test_compress_min_size ________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_______________________ TestUrls.test_mimetype_mismatch ________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_____________________ TestUrls.test_content_length_options _____________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+tests/test_flask_compress.py:83
+  /work/src/quart-compress-0.2.1/tests/test_flask_compress.py:83: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_flask_compress.py:94
+  /work/src/quart-compress-0.2.1/tests/test_flask_compress.py:94: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_flask_compress.py:113
+  /work/src/quart-compress-0.2.1/tests/test_flask_compress.py:113: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_flask_compress.py:126
+  /work/src/quart-compress-0.2.1/tests/test_flask_compress.py:126: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_flask_compress.py:133
+  /work/src/quart-compress-0.2.1/tests/test_flask_compress.py:133: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_flask_compress.py::TestDefaults::test_mimetypes_default - A...
+FAILED tests/test_flask_compress.py::TestDefaults::test_level_default - Attri...
+FAILED tests/test_flask_compress.py::TestDefaults::test_min_size_default - At...
+FAILED tests/test_flask_compress.py::TestDefaults::test_algorithm_default - A...
+FAILED tests/test_flask_compress.py::TestInit::test_constructor_init - Attrib...
+FAILED tests/test_flask_compress.py::TestInit::test_delayed_init - AttributeE...
+FAILED tests/test_flask_compress.py::TestUrls::test_br_algorithm - Failed: as...
+FAILED tests/test_flask_compress.py::TestUrls::test_compress_level - Failed: ...
+FAILED tests/test_flask_compress.py::TestUrls::test_compress_min_size - Faile...
+FAILED tests/test_flask_compress.py::TestUrls::test_mimetype_mismatch - Faile...
+FAILED tests/test_flask_compress.py::TestUrls::test_content_length_options - ...
+11 failed, 5 warnings in 0.28s
+===RUNNER===pytest
+===DONE===

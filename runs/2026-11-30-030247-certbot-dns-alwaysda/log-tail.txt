@@ -1,0 +1,60 @@
+certbot_dns_alwaysdata/dns_alwaysdata_test.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/certbot/plugins/dns_common.py:84: in perform
+    display_util.notify("Waiting %d seconds for DNS changes to propagate" %
+/tmp/.local/lib/python3.13/site-packages/certbot/display/util.py:33: in notify
+    obj.get_display().notification(msg, pause=False, decorate=False, wrap=False)
+    ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def get_display() -> Union[FileDisplay, NoninteractiveDisplay]:
+        """Get the display utility.
+        :return: the display utility
+        :rtype: Union[FileDisplay, NoninteractiveDisplay]
+        :raise: ValueError if the display utility is not configured yet.
+        """
+        if not _SERVICE.display:
+>           raise ValueError("This function was called too early in Certbot's execution "
+                             "as the display utility hasn't been configured yet.")
+E           ValueError: This function was called too early in Certbot's execution as the display utility hasn't been configured yet.
+/tmp/.local/lib/python3.13/site-packages/certbot/_internal/display/obj.py:555: ValueError
+_____________ AlwaysdataClientTest.test_add_txt_record_http_error ______________
+self = <certbot_dns_alwaysdata.dns_alwaysdata_test.AlwaysdataClientTest testMethod=test_add_txt_record_http_error>
+send_mock = <MagicMock name='send' id='123858722640896'>
+    @mock.patch('requests.adapters.HTTPAdapter.send')
+    def test_add_txt_record_http_error(self, send_mock):
+        get_mock = self.mocked_response(200, self.json_data('domain.json'))
+        exc = requests.Timeout()
+        send_mock.side_effect = self.mocked_send(('GET', get_mock), exc)
+>       with self.assertRaisesRegexp(errors.PluginError, 'Error adding the TXT record'):
+             ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AlwaysdataClientTest' object has no attribute 'assertRaisesRegexp'. Did you mean: 'assertRaisesRegex'?
+certbot_dns_alwaysdata/dns_alwaysdata_test.py:119: AttributeError
+_______________ AlwaysdataClientTest.test_find_domain_http_error _______________
+self = <certbot_dns_alwaysdata.dns_alwaysdata_test.AlwaysdataClientTest testMethod=test_find_domain_http_error>
+send_mock = <MagicMock name='send' id='123858722639888'>
+    @mock.patch('requests.adapters.HTTPAdapter.send')
+    def test_find_domain_http_error(self, send_mock):
+        send_mock.side_effect = self.mocked_send(requests.Timeout())
+>       with self.assertRaisesRegexp(errors.PluginError, 'Encountered error finding'):
+             ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AlwaysdataClientTest' object has no attribute 'assertRaisesRegexp'. Did you mean: 'assertRaisesRegex'?
+certbot_dns_alwaysdata/dns_alwaysdata_test.py:215: AttributeError
+_______________ AlwaysdataClientTest.test_find_domain_no_results _______________
+self = <certbot_dns_alwaysdata.dns_alwaysdata_test.AlwaysdataClientTest testMethod=test_find_domain_no_results>
+send_mock = <MagicMock name='send' id='123858723973376'>
+    @mock.patch('requests.adapters.HTTPAdapter.send')
+    def test_find_domain_no_results(self, send_mock):
+        get_mock = self.mocked_response(200, [])
+        send_mock.side_effect = self.mocked_send(*(('GET', get_mock),) * 3)
+>       with self.assertRaisesRegexp(errors.PluginError, 'Unable to determine domain'):
+             ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AlwaysdataClientTest' object has no attribute 'assertRaisesRegexp'. Did you mean: 'assertRaisesRegex'?
+certbot_dns_alwaysdata/dns_alwaysdata_test.py:223: AttributeError
+=========================== short test summary info ============================
+FAILED certbot_dns_alwaysdata/dns_alwaysdata_test.py::AuthenticatorTest::test_perform
+FAILED certbot_dns_alwaysdata/dns_alwaysdata_test.py::AlwaysdataClientTest::test_add_txt_record_http_error
+FAILED certbot_dns_alwaysdata/dns_alwaysdata_test.py::AlwaysdataClientTest::test_find_domain_http_error
+FAILED certbot_dns_alwaysdata/dns_alwaysdata_test.py::AlwaysdataClientTest::test_find_domain_no_results
+4 failed, 11 passed in 0.32s
+===RUNNER===pytest
+===DONE===

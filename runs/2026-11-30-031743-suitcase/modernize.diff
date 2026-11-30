@@ -1,0 +1,58 @@
+--- a/suitcase/test/test_fields.py
++++ b/suitcase/test/test_fields.py
+@@ -554,7 +554,7 @@
+     def test_default_dispatch(self):
+         msg = MyBasicDispatchMessage()
+         msg.unpack(b"\x10\x00\rHello, world!")
+-        self.assert_(isinstance(msg.body, MyDefaultTargetMessage))
++        self.assertTrue(isinstance(msg.body, MyDefaultTargetMessage))
+ 
+ 
+ class TestMessageDispatchingVariableLength(unittest.TestCase):
+@@ -1009,7 +1009,7 @@
+         e3.value = Structure32.from_data(b"\x12\x34\x56\x78")
+         m.array.append(e3)
+ 
+-        self.assertEquals(m.pack(), b"\x00\x12" +
++        self.assertEqual(m.pack(), b"\x00\x12" +
+                           b"\x01\x12\x34" +
+                           b"\x03\x12\x34\x56\x78")
+ 
+@@ -1100,7 +1100,7 @@
+         m2.array = [first]
+         m2.after = 0
+ 
+-        self.assertEquals(m2.pack(), b"\x01\x22\x33\x00")
++        self.assertEqual(m2.pack(), b"\x01\x22\x33\x00")
+ 
+     def test_unpack_after_valid(self):
+         m = BasicMessageArrayAfter.from_data(b"\x00\x11")
+@@ -1253,11 +1253,11 @@
+ class TestFieldAccessorDispatch(unittest.TestCase):
+     def test_on_unpack(self):
+         z = FieldAccessorDispatch.from_data(b'\x07Hello')
+-        self.assert_(isinstance(z.body, Zero))
++        self.assertTrue(isinstance(z.body, Zero))
+         self.assertEqual(z.body.body, b'Hello')
+ 
+         o = FieldAccessorDispatch.from_data(b'\x08\x11\x22\x33')
+-        self.assert_(isinstance(o.body, One))
++        self.assertTrue(isinstance(o.body, One))
+         self.assertEqual(o.body.first, 0x11)
+         self.assertEqual(o.body.second, 0x2233)
+ 
+@@ -1285,12 +1285,12 @@
+ class TestFieldAccessorMultiple(unittest.TestCase):
+     def test_unpack(self):
+         s = FieldAccessorMultiple.from_data(b'\x5A\xEE\x00')
+-        self.assert_(isinstance(s.body, Structure16))
++        self.assertTrue(isinstance(s.body, Structure16))
+         self.assertEqual(s.body.value, 0xEE00)
+ 
+         s2 = FieldAccessorMultiple.from_data(
+                 b'\x35\xFF\x00\x01')
+-        self.assert_(isinstance(s2.body, One))
++        self.assertTrue(isinstance(s2.body, One))
+         self.assertEqual(s2.body.first, 0xFF)
+         self.assertEqual(s2.body.second, 0x0001)
+ 

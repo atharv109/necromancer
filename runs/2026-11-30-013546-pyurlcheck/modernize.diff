@@ -1,0 +1,11 @@
+--- a/tests/test_find.py
++++ b/tests/test_find.py
+@@ -23,7 +23,7 @@
+         "./tests/examples/example3.txt",
+         "./tests/examples/example4.rst",
+     ]
+-    assert len(result.keys()) == 5
++    assert len(list(result.keys())) == 5
+ 
+ 
+ def test_populate_file_dict_bad_file():

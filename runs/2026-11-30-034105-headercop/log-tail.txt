@@ -1,0 +1,53 @@
+F............................................                            [100%]
+=================================== FAILURES ===================================
+_________________________ test_command_line_interface __________________________
+    def test_command_line_interface():
+        runner = CliRunner()
+        result = runner.invoke(cli.cmd)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_cli.py:55: AssertionError
+=============================== warnings summary ===============================
+tests/test_cli.py:59
+  /work/src/headercop-0.1.1/tests/test_cli.py:59: SyntaxWarning: invalid escape sequence '\s'
+    assert re.search('--help\s*Show this message and exit.', help_result.output) is not None
+headercop/cli.py:58
+  /work/src/headercop-0.1.1/headercop/cli.py:58: SyntaxWarning: invalid escape sequence '\s'
+    'may_skip_regex': '^(#|\s*$)'  # Only lines with this prefix may be skipped before header is expected
+headercop/cli.py:64
+  /work/src/headercop-0.1.1/headercop/cli.py:64: SyntaxWarning: invalid escape sequence '\s'
+    'may_skip_regex': '^(#|\s*$)'  # Only lines with this prefix may be skipped before header is expected
+tests/test_cli.py::test_basic_supported
+  /work/src/headercop-0.1.1/tests/test_cli.py:64: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_cli.py::test_basic_inject
+  /work/src/headercop-0.1.1/tests/test_cli.py:74: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_cli.py: 15 warnings
+  /tmp/.local/lib/python3.13/site-packages/pathspec/pathspec.py:326: DeprecationWarning: GitWildMatchPattern ('gitwildmatch') is deprecated. Use 'gitignore' for GitIgnoreBasicPattern or GitIgnoreSpecPattern instead.
+    patterns = [use_factory(__line) for __line in lines if __line]  # type: ignore[arg-type]
+tests/test_cli.py: 15 warnings
+  /tmp/.local/lib/python3.13/site-packages/pathspec/pattern.py:125: DeprecationWarning: GitWildMatchPattern ('gitwildmatch') is deprecated. Use 'gitignore' for GitIgnoreBasicPattern or GitIgnoreSpecPattern instead.
+    raw_regex, include = self.pattern_to_regex(pattern)
+tests/test_cli.py::test_basic_check_pass
+  /work/src/headercop-0.1.1/tests/test_cli.py:87: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_cli.py::test_basic_check_fail
+  /work/src/headercop-0.1.1/tests/test_cli.py:99: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_cli.py::test_noconfig_die
+  /work/src/headercop-0.1.1/tests/test_cli.py:110: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_cli.py::test_basic_check_diff_config_pass
+  /work/src/headercop-0.1.1/tests/test_cli.py:117: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/test_cli.py::test_checker_gitignored
+  /work/src/headercop-0.1.1/tests/test_cli.py:129: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_command_line_interface - assert 2 == 0
+1 failed, 44 passed, 40 warnings in 0.12s
+===RUNNER===pytest
+===DONE===

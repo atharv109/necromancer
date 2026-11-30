@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+Collecting click==8.0.1 (from nlon_py==0.1.5)
+  Downloading click-8.0.1-py3-none-any.whl.metadata (3.2 kB)
+Collecting cycler==0.10.0 (from nlon_py==0.1.5)
+  Downloading cycler-0.10.0-py2.py3-none-any.whl.metadata (722 bytes)
+Collecting Cython==0.29.23 (from nlon_py==0.1.5)
+  Downloading Cython-0.29.23-py2.py3-none-any.whl.metadata (2.7 kB)
+Collecting joblib==1.0.1 (from nlon_py==0.1.5)
+  Downloading joblib-1.0.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting kiwisolver==1.3.1 (from nlon_py==0.1.5)
+  Downloading kiwisolver-1.3.1.tar.gz (53 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting lxml==4.6.3 (from nlon_py==0.1.5)
+  Downloading lxml-4.6.3.tar.gz (3.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 135.9 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [3 lines of output]
+      Building lxml version 4.6.3.
+      Building without Cython.
+      Error: Please make sure the libxml2 and libxslt development packages are installed.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'lxml' when getting requirements to build wheel

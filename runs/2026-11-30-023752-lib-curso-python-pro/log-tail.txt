@@ -1,0 +1,25 @@
+.........EF..                                                            [100%]
+==================================== ERRORS ====================================
+_____________________ ERROR at setup of test_buscar_avatar _____________________
+file /work/src/lib_curso_python_pro_avellar-0.3/libpythonpro/tests/test_spam/test_github_api.py, line 21
+  def test_buscar_avatar(avatar_url):
+file /work/src/lib_curso_python_pro_avellar-0.3/libpythonpro/tests/test_spam/test_github_api.py, line 8
+  @pytest.fixture
+  def avatar_url(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: avatar_url, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, conexao, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sessao, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/lib_curso_python_pro_avellar-0.3/libpythonpro/tests/test_spam/test_github_api.py:8
+=================================== FAILURES ===================================
+________________________ test_buscar_avatar_integracao _________________________
+    def test_buscar_avatar_integracao():
+>       url = github_api.buscar_avatar('renzon')
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'libpythonpro.github_api' has no attribute 'buscar_avatar'. Did you mean: 'busca_avatar'?
+libpythonpro/tests/test_spam/test_github_api.py:27: AttributeError
+=========================== short test summary info ============================
+FAILED libpythonpro/tests/test_spam/test_github_api.py::test_buscar_avatar_integracao
+ERROR libpythonpro/tests/test_spam/test_github_api.py::test_buscar_avatar
+1 failed, 11 passed, 1 error in 1.18s
+===RUNNER===pytest
+===DONE===

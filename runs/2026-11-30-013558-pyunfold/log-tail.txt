@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/PyUnfold-0.5.0
+configfile: setup.cfg
+collected 85 items
+pyunfold/tests/test_callbacks.py .......................
+pyunfold/tests/test_init.py ..
+pyunfold/tests/test_mix.py ....
+pyunfold/tests/test_priors.py .............
+pyunfold/tests/test_teststat.py .........
+pyunfold/tests/test_unfold.py ...sss..................
+pyunfold/tests/test_utils.py ..........
+=============================== warnings summary ===============================
+pyunfold/tests/test_unfold.py::test_iterative_unfold[triangular]
+pyunfold/tests/test_unfold.py::test_iterative_unfold_max_iter
+  /work/src/PyUnfold-0.5.0/pyunfold/mix.py:64: RuntimeWarning: invalid value encountered in sqrt
+    err = np.sqrt(cvm.diagonal())
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 82 passed, 3 skipped, 2 warnings in 3.66s ===================
+===RUNNER===pytest
+===DONE===

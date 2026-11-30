@@ -1,0 +1,13 @@
+.............................................                            [100%]
+=============================== warnings summary ===============================
+test/test__main__.py::TestCLI::test_convert_a_file
+test/test__main__.py::TestCLI::test_convert_files
+test/test__main__.py::TestCLI::test_force_on
+test/test__main__.py::TestCLI::test_force_off
+test/test__main__.py::TestCLI::test_batch_convert_files
+  /work/src/pyabif-0.3.0/test/test__main__.py:26: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+45 passed, 5 warnings in 1.18s
+===RUNNER===pytest
+===DONE===

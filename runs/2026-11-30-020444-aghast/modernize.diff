@@ -1,0 +1,70 @@
+--- a/tests/test_fnalhist.py
++++ b/tests/test_fnalhist.py
+@@ -42,6 +42,6 @@
+         h_mascots.fill(animal="unicorn", vocalization="", height=np.nan, mass=np.nan)
+ 
+         h_converted = aghast.to_fnalhist(aghast.from_fnalhist(h_mascots))
+-        for k in h_mascots.values().keys():
+-            assert k in h_converted.values().keys()
++        for k in list(h_mascots.values()).keys():
++            assert k in list(h_converted.values()).keys()
+             assert np.all(h_mascots.values(overflow='allnan')[k] == h_converted.values(overflow='allnan')[k]), "mismatch for %r" % k
+--- a/tests/test_validity.py
++++ b/tests/test_validity.py
+@@ -292,23 +292,23 @@
+         h = Ntuple([Column("one", Column.int32)], [NtupleInstance([Chunk([ColumnChunk([], [0])])])])
+         h.checkvalid()
+         assert h.instances[0].chunks[0].column_chunks[0].array.tolist() == []
+-        assert {n: x.tolist() for n, x in h.instances[0].chunks[0].arrays.items()} == {"one": []}
+-        for arrays in h.instances[0].arrays: pass
+-        assert {n: x.tolist() for n, x in arrays.items()} == {"one": []}
++        assert {n: x.tolist() for n, x in list(h.instances[0].chunks[0].arrays.items())} == {"one": []}
++        for arrays in h.instances[0].arrays: pass
++        assert {n: x.tolist() for n, x in list(arrays.items())} == {"one": []}
+ 
+         h = Ntuple([Column("one", Column.int32)], [NtupleInstance([Chunk([ColumnChunk([Page(RawInlineBuffer(b"\x05\x00\x00\x00"))], [0, 1])])])])
+         h.checkvalid()
+         assert h.instances[0].chunks[0].column_chunks[0].array.tolist() == [5]
+-        assert {n: x.tolist() for n, x in h.instances[0].chunks[0].arrays.items()} == {"one": [5]}
+-        for arrays in h.instances[0].arrays: pass
+-        assert {n: x.tolist() for n, x in arrays.items()} == {"one": [5]}
++        assert {n: x.tolist() for n, x in list(h.instances[0].chunks[0].arrays.items())} == {"one": [5]}
++        for arrays in h.instances[0].arrays: pass
++        assert {n: x.tolist() for n, x in list(arrays.items())} == {"one": [5]}
+ 
+         h = Ntuple([Column("one", Column.int32)], [NtupleInstance([Chunk([ColumnChunk([Page(RawInlineBuffer(b"\x05\x00\x00\x00")), Page(RawInlineBuffer(b"\x04\x00\x00\x00\x03\x00\x00\x00"))], [0, 1, 3])])])])
+         h.checkvalid()
+         assert h.instances[0].chunks[0].column_chunks[0].array.tolist() == [5, 4, 3]
+-        assert {n: x.tolist() for n, x in h.instances[0].chunks[0].arrays.items()} == {"one": [5, 4, 3]}
+-        for arrays in h.instances[0].arrays: pass
+-        assert {n: x.tolist() for n, x in arrays.items()} == {"one": [5, 4, 3]}
++        assert {n: x.tolist() for n, x in list(h.instances[0].chunks[0].arrays.items())} == {"one": [5, 4, 3]}
++        for arrays in h.instances[0].arrays: pass
++        assert {n: x.tolist() for n, x in list(arrays.items())} == {"one": [5, 4, 3]}
+ 
+     def test_validity_Chunk(self):
+         h = Ntuple([Column("one", Column.float64)], [NtupleInstance([Chunk([ColumnChunk([], [0])])])])
+@@ -322,12 +322,12 @@
+         h = Ntuple([Column("one", Column.int32)], [NtupleInstance([Chunk([ColumnChunk([Page(RawInlineBuffer(b"\x05\x00\x00\x00"))], [0, 1])])])])
+         h.checkvalid()
+         for arrays in h.instances[0].arrays: pass
+-        assert {n: x.tolist() for n, x in arrays.items()} == {"one": [5]}
++        assert {n: x.tolist() for n, x in list(arrays.items())} == {"one": [5]}
+ 
+         h = Ntuple([Column("one", Column.int32)], [NtupleInstance([Chunk([ColumnChunk([Page(RawInlineBuffer(b"\x05\x00\x00\x00"))], [0, 1])]), Chunk([ColumnChunk([Page(RawInlineBuffer(b"\x05\x00\x00\x00"))], [0, 1])])])])
+         h.checkvalid()
+         for arrays in h.instances[0].arrays:
+-            assert {n: x.tolist() for n, x in arrays.items()} == {"one": [5]}
++            assert {n: x.tolist() for n, x in list(arrays.items())} == {"one": [5]}
+ 
+     def test_validity_Column(self):
+         h = Ntuple([Column("one", Column.float64), Column("two", Column.int32)], [NtupleInstance([])])
+@@ -336,7 +336,7 @@
+         h = Ntuple([Column("one", Column.int32), Column("two", Column.int16)], [NtupleInstance([Chunk([ColumnChunk([Page(RawInlineBuffer(b"\x05\x00\x00\x00"))], [0, 1]), ColumnChunk([Page(RawInlineBuffer(b"\x03\x00"))], [0, 1])])])])
+         h.checkvalid()
+         for arrays in h.instances[0].arrays: pass
+-        assert {n: x.tolist() for n, x in arrays.items()} == {"one": [5], "two": [3]}
++        assert {n: x.tolist() for n, x in list(arrays.items())} == {"one": [5], "two": [3]}
+ 
+     def test_validity_Ntuple(self):
+         h = Ntuple([Column("one", Column.float64)], [NtupleInstance([])])

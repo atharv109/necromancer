@@ -1,0 +1,60 @@
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/biovis-report-0.4.1/mkdocs/config/__init__.py", line 1, in <module>
+    from mkdocs.config.base import load_config, Config
+  File "/work/src/biovis-report-0.4.1/mkdocs/config/base.py", line 8, in <module>
+    from mkdocs import utils
+  File "/work/src/biovis-report-0.4.1/mkdocs/utils/__init__.py", line 14, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+======================================================================
+ERROR: mkdocs.contrib.header_injector (unittest.loader._FailedTest.mkdocs.contrib.header_injector)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: mkdocs.contrib.header_injector
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/biovis-report-0.4.1/mkdocs/contrib/header_injector/__init__.py", line 8, in <module>
+    from mkdocs.plugins import BasePlugin
+  File "/work/src/biovis-report-0.4.1/mkdocs/plugins.py", line 10, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+======================================================================
+ERROR: mkdocs.contrib.search (unittest.loader._FailedTest.mkdocs.contrib.search)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: mkdocs.contrib.search
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/biovis-report-0.4.1/mkdocs/contrib/search/__init__.py", line 7, in <module>
+    from mkdocs import utils
+  File "/work/src/biovis-report-0.4.1/mkdocs/utils/__init__.py", line 14, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+======================================================================
+ERROR: mkdocs.utils (unittest.loader._FailedTest.mkdocs.utils)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: mkdocs.utils
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/biovis-report-0.4.1/mkdocs/utils/__init__.py", line 14, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+FAILED (errors=5)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

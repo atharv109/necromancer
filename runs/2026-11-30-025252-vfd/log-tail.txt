@@ -1,0 +1,23 @@
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_vfd.py ______________________
+Fixture "get_plot_test_list" called directly. Fixtures are not meant to be called directly,
+but are created automatically when test functions request them as parameters.
+See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and
+https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+vfd/builder.py:75
+  /work/src/vfd-0.3.2/vfd/builder.py:75: SyntaxWarning: invalid escape sequence '\d'
+    _float_pattern = '[-+]?(?:(?:\d*\.\d+)|(?:\d+\.?))(?:[Ee][+-]?\d+)?'
+vfd/vfd.py:32
+  /work/src/vfd-0.3.2/vfd/vfd.py:32: SyntaxWarning: invalid escape sequence '\d'
+    _float_pattern = '[-+]?(?:(?:\d*\.\d+)|(?:\d+\.?))(?:[Ee][+-]?\d+)?'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_vfd.py - Failed: Fixture "get_plot_test_list" called directl...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+3 warnings, 1 error in 0.76s
+===RUNNER===pytest
+===DONE===

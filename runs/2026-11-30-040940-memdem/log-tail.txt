@@ -1,0 +1,8 @@
+ImportError while loading conftest '/work/src/memdem-0.1.0.post1/tests/conftest.py'.
+tests/conftest.py:1: in <module>
+    import rasterio
+/tmp/.local/lib/python3.13/site-packages/rasterio/__init__.py:25: in <module>
+    from rasterio._base import DatasetBase
+E   ImportError: libexpat.so.1: cannot open shared object file: No such file or directory
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,43 @@
+........................F...F..F...........................x............ [ 45%]
+........................................................................ [ 90%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+_____________________________ test_argument_choice _____________________________
+tests/test_bashcomplete.py:168: in test_argument_choice
+    assert list(get_choices(cli, 'lol', ['arg11'], '')) == ['arg21', 'arg22']
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+click/_bashcomplete.py:184: in get_choices
+    if is_incomplete_argument(ctx.params, param):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+click/_bashcomplete.py:105: in is_incomplete_argument
+    if isinstance(current_param_values, collections.Iterable) \
+                                        ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'collections' has no attribute 'Iterable'
+________________________ test_multi_value_option_choice ________________________
+tests/test_bashcomplete.py:233: in test_multi_value_option_choice
+    assert list(get_choices(cli, 'lol', ['--pos', 'pos1', 'pos2', 'arg1'], '')) == []
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+click/_bashcomplete.py:184: in get_choices
+    if is_incomplete_argument(ctx.params, param):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+click/_bashcomplete.py:105: in is_incomplete_argument
+    if isinstance(current_param_values, collections.Iterable) \
+                                        ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'collections' has no attribute 'Iterable'
+____________________________ test_long_chain_choice ____________________________
+tests/test_bashcomplete.py:284: in test_long_chain_choice
+    assert list(get_choices(cli, 'lol',
+click/_bashcomplete.py:184: in get_choices
+    if is_incomplete_argument(ctx.params, param):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+click/_bashcomplete.py:105: in is_incomplete_argument
+    if isinstance(current_param_values, collections.Iterable) \
+                                        ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'collections' has no attribute 'Iterable'
+=========================== short test summary info ============================
+FAILED tests/test_bashcomplete.py::test_argument_choice - AttributeError: mod...
+FAILED tests/test_bashcomplete.py::test_multi_value_option_choice - Attribute...
+FAILED tests/test_bashcomplete.py::test_long_chain_choice - AttributeError: m...
+3 failed, 155 passed, 1 xfailed in 0.33s
+===RUNNER===pytest
+===DONE===

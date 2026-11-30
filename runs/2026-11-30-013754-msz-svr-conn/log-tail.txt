@@ -1,0 +1,9 @@
+....................................                                     [100%]
+=============================== warnings summary ===============================
+tests/test_api_connection.py: 17 warnings
+  /work/src/msz_svr_conn-0.0.1/msz_svr_conn/connection.py:295: PendingDeprecationWarning: use of url stubs will be removed from the (call) method in favour of the (call_stub) method
+    warnings.warn(msg, PendingDeprecationWarning)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 17 warnings in 28.20s
+===RUNNER===pytest
+===DONE===

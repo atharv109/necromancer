@@ -1,0 +1,25 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_query.py _____________________
+tests/test_query.py:8: in <module>
+    import pyctd
+/tmp/.local/lib/python3.13/site-packages/pyctd/__init__.py:17: in <module>
+    from . import manager
+/tmp/.local/lib/python3.13/site-packages/pyctd/manager/__init__.py:11: in <module>
+    from . import database
+/tmp/.local/lib/python3.13/site-packages/pyctd/manager/database.py:37: in <module>
+    sqltypes.Text: np.unicode,
+                   ^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:769: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'unicode'
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/pyctd/manager/models.py:16
+  /tmp/.local/lib/python3.13/site-packages/pyctd/manager/models.py:16: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_query.py - AttributeError: module 'numpy' has no attribute '...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.90s
+===RUNNER===pytest
+===DONE===

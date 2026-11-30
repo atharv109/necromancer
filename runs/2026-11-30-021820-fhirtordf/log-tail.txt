@@ -1,0 +1,60 @@
+<http://hl7.org/fhir/Patient/f201.Patient.name_0> <http://hl7.org/fhir/HumanName.suffix> <http://hl7.org/fhir/Patient/f201.Patient.name_0.HumanName.suffix_0> .
+<http://hl7.org/fhir/Patient/f201.Patient.name_0> <http://hl7.org/fhir/HumanName.text> <http://hl7.org/fhir/Patient/f201.Patient.name_0.HumanName.text> .
+<http://hl7.org/fhir/Patient/f201.Patient.name_0> <http://hl7.org/fhir/HumanName.use> <http://hl7.org/fhir/Patient/f201.Patient.name_0.HumanName.use> .
+<http://hl7.org/fhir/Patient/f201.Patient.name_0> <http://hl7.org/fhir/index> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://hl7.org/fhir/Patient/f201.Patient.photo_0.Attachment.contentType> <http://hl7.org/fhir/value> "image/jpeg" .
+<http://hl7.org/fhir/Patient/f201.Patient.photo_0.Attachment.url> <http://hl7.org/fhir/value> "Binary/f006" .
+<http://hl7.org/fhir/Patient/f201.Patient.photo_0> <http://hl7.org/fhir/Attachment.contentType> <http://hl7.org/fhir/Patient/f201.Patient.photo_0.Attachment.contentType> .
+<http://hl7.org/fhir/Patient/f201.Patient.photo_0> <http://hl7.org/fhir/Attachment.url> <http://hl7.org/fhir/Patient/f201.Patient.photo_0.Attachment.url> .
+<http://hl7.org/fhir/Patient/f201.Patient.photo_0> <http://hl7.org/fhir/index> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_0.ContactPoint.system> <http://hl7.org/fhir/value> "phone" .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_0.ContactPoint.use> <http://hl7.org/fhir/value> "mobile" .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_0.ContactPoint.value> <http://hl7.org/fhir/value> "+31612345678" .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_0> <http://hl7.org/fhir/ContactPoint.system> <http://hl7.org/fhir/Patient/f201.Patient.telecom_0.ContactPoint.system> .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_0> <http://hl7.org/fhir/ContactPoint.use> <http://hl7.org/fhir/Patient/f201.Patient.telecom_0.ContactPoint.use> .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_0> <http://hl7.org/fhir/ContactPoint.value> <http://hl7.org/fhir/Patient/f201.Patient.telecom_0.ContactPoint.value> .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_0> <http://hl7.org/fhir/index> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_1.ContactPoint.system> <http://hl7.org/fhir/value> "phone" .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_1.ContactPoint.use> <http://hl7.org/fhir/value> "home" .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_1.ContactPoint.value> <http://hl7.org/fhir/value> "+31201234567" .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_1> <http://hl7.org/fhir/ContactPoint.system> <http://hl7.org/fhir/Patient/f201.Patient.telecom_1.ContactPoint.system> .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_1> <http://hl7.org/fhir/ContactPoint.use> <http://hl7.org/fhir/Patient/f201.Patient.telecom_1.ContactPoint.use> .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_1> <http://hl7.org/fhir/ContactPoint.value> <http://hl7.org/fhir/Patient/f201.Patient.telecom_1.ContactPoint.value> .
+<http://hl7.org/fhir/Patient/f201.Patient.telecom_1> <http://hl7.org/fhir/index> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://hl7.org/fhir/Patient/f201.Resource.id> <http://hl7.org/fhir/value> "f201" .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/DomainResource.text> <http://hl7.org/fhir/Patient/f201.DomainResource.text> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.active> <http://hl7.org/fhir/Patient/f201.Patient.active> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.address> <http://hl7.org/fhir/Patient/f201.Patient.address_0> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.birthDate> <http://hl7.org/fhir/Patient/f201.Patient.birthDate> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.communication> <http://hl7.org/fhir/Patient/f201.Patient.communication_0> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.contact> <http://hl7.org/fhir/Patient/f201.Patient.contact_0> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.deceasedBoolean> <http://hl7.org/fhir/Patient/f201.Patient.deceasedBoolean> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.gender> <http://hl7.org/fhir/Patient/f201.Patient.gender> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.identifier> <http://hl7.org/fhir/Patient/f201.Patient.identifier_0> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.identifier> <http://hl7.org/fhir/Patient/f201.Patient.identifier_1> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.managingOrganization> <http://hl7.org/fhir/Patient/f201.Patient.managingOrganization> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.maritalStatus> <http://hl7.org/fhir/Patient/f201.Patient.maritalStatus> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.multipleBirthBoolean> <http://hl7.org/fhir/Patient/f201.Patient.multipleBirthBoolean> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.name> <http://hl7.org/fhir/Patient/f201.Patient.name_0> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.photo> <http://hl7.org/fhir/Patient/f201.Patient.photo_0> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.telecom> <http://hl7.org/fhir/Patient/f201.Patient.telecom_0> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Patient.telecom> <http://hl7.org/fhir/Patient/f201.Patient.telecom_1> .
+<http://hl7.org/fhir/Patient/f201> <http://hl7.org/fhir/Resource.id> <http://hl7.org/fhir/Patient/f201.Resource.id> .----------------------------------------
+***** IN ACTUAL GRAPH BUT NOT EXPECTED *****
+Subject http://hl7.org/fhir/Organization/f201 DIFFERENCE: ==============================
+----------------------------------------
+Subject http://hl7.org/fhir/Patient/f201 DIFFERENCE: ==============================
+----------------------------------------
+=========================== short test summary info ============================
+FAILED tests/issue_tests/test_issue1.py::Issue1TestCase::test_reference - Ass...
+FAILED tests/python_library_tests/test_library.py::LibraryTestCase::test_basics
+FAILED tests/python_library_tests/test_library.py::LibraryTestCase::test_subjects
+FAILED tests/script_tests/test_fhirtordf.py::JSONToRDFTestCase::test_fhir_files
+FAILED tests/script_tests/test_fhirtordf.py::JSONToRDFTestCase::test_patient_example
+FAILED tests/script_tests/test_fhirtordf_parser.py::FHIRToRDFParserTestCase::test_help
+FAILED tests/script_tests/test_fhirtordf_parser.py::FHIRToRDFParserTestCase::test_narrative_text
+FAILED tests/script_tests/test_fhirtordf_parser.py::FHIRToRDFParserTestCase::test_no_args
+FAILED tests/script_tests/test_fhirtordf_parser.py::FHIRToRDFParserTestCase::test_sample_patient
+9 failed, 47 passed, 3 skipped, 2 xfailed in 42.87s
+===RUNNER===pytest
+===DONE===

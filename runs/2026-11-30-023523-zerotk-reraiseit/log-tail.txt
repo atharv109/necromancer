@@ -1,0 +1,60 @@
+tests/reraiseit_test.py:272: in testReraiseAddsMessagesCorrectly
+    assert traceback_message == exception_configuration.get_expected_traceback_message(e.value)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/reraiseit_test.py:96: in get_expected_traceback_message
+    exception_message = traceback._some_str(exception_message)
+                        ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'traceback' has no attribute '_some_str'
+_______________ testReraiseAddsMessagesCorrectly[AttributeError] _______________
+tests/reraiseit_test.py:272: in testReraiseAddsMessagesCorrectly
+    assert traceback_message == exception_configuration.get_expected_traceback_message(e.value)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/reraiseit_test.py:96: in get_expected_traceback_message
+    exception_message = traceback._some_str(exception_message)
+                        ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'traceback' has no attribute '_some_str'
+______________ testReraiseAddsMessagesCorrectly[OSError - empty] _______________
+tests/reraiseit_test.py:272: in testReraiseAddsMessagesCorrectly
+    assert traceback_message == exception_configuration.get_expected_traceback_message(e.value)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/reraiseit_test.py:96: in get_expected_traceback_message
+    exception_message = traceback._some_str(exception_message)
+                        ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'traceback' has no attribute '_some_str'
+______ testReraiseAddsMessagesCorrectly[OSError - ErrorNo, empty message] ______
+tests/reraiseit_test.py:272: in testReraiseAddsMessagesCorrectly
+    assert traceback_message == exception_configuration.get_expected_traceback_message(e.value)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/reraiseit_test.py:96: in get_expected_traceback_message
+    exception_message = traceback._some_str(exception_message)
+                        ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'traceback' has no attribute '_some_str'
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: doctest_glob
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/reraiseit_test.py::testReraiseKeepsTraceback[ValueError] - Attri...
+FAILED tests/reraiseit_test.py::testReraiseKeepsTraceback[KeyError] - Attribu...
+FAILED tests/reraiseit_test.py::testReraiseKeepsTraceback[OSError] - Attribut...
+FAILED tests/reraiseit_test.py::testReraiseKeepsTraceback[IOError] - Attribut...
+FAILED tests/reraiseit_test.py::testReraiseKeepsTraceback[SyntaxError] - Attr...
+FAILED tests/reraiseit_test.py::testReraiseKeepsTraceback[UnicodeDecodeError]
+FAILED tests/reraiseit_test.py::testReraiseKeepsTraceback[UnicodeEncodeError]
+FAILED tests/reraiseit_test.py::testReraiseKeepsTraceback[AttributeError] - A...
+FAILED tests/reraiseit_test.py::testReraiseKeepsTraceback[OSError - empty] - ...
+FAILED tests/reraiseit_test.py::testReraiseKeepsTraceback[OSError - ErrorNo, empty message]
+FAILED tests/reraiseit_test.py::testReraiseAddsMessagesCorrectly[ValueError]
+FAILED tests/reraiseit_test.py::testReraiseAddsMessagesCorrectly[KeyError] - ...
+FAILED tests/reraiseit_test.py::testReraiseAddsMessagesCorrectly[OSError] - A...
+FAILED tests/reraiseit_test.py::testReraiseAddsMessagesCorrectly[IOError] - A...
+FAILED tests/reraiseit_test.py::testReraiseAddsMessagesCorrectly[SyntaxError]
+FAILED tests/reraiseit_test.py::testReraiseAddsMessagesCorrectly[UnicodeDecodeError]
+FAILED tests/reraiseit_test.py::testReraiseAddsMessagesCorrectly[UnicodeEncodeError]
+FAILED tests/reraiseit_test.py::testReraiseAddsMessagesCorrectly[AttributeError]
+FAILED tests/reraiseit_test.py::testReraiseAddsMessagesCorrectly[OSError - empty]
+FAILED tests/reraiseit_test.py::testReraiseAddsMessagesCorrectly[OSError - ErrorNo, empty message]
+20 failed, 10 passed, 1 warning in 0.10s
+===RUNNER===pytest
+===DONE===

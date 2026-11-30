@@ -1,0 +1,43 @@
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+__________________________________ test_main ___________________________________
+service_mock = <MagicMock name='ServiceURL' id='139788108502016'>
+    @patch.object(urlwait, 'ServiceURL')
+    def test_main(service_mock):
+        os.environ['DATABASE_URL'] = 'mysql://root@db/logjammin'
+        os.environ['CACHE_URL'] = 'redis://localhost/1'
+        urlwait.main(['pgsql://db/postgres', '2'])
+        service_mock.assert_called_with('pgsql://db/postgres', '2')
+        urlwait.main()
+>       service_mock.assert_called_with('mysql://root@db/logjammin', urlwait.DEFAULT_TIMEOUT)
+tests/test_urlwait.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <MagicMock name='ServiceURL' id='139788108502016'>
+args = ('mysql://root@db/logjammin', 15), kwargs = {}
+    def assert_called_with(self, /, *args, **kwargs):
+        """assert that the last call was made with the specified arguments.
+        Raises an AssertionError if the args and keyword args passed in are
+        different to the last call to the mock."""
+        if self.call_args is None:
+            expected = self._format_mock_call_signature(args, kwargs)
+            actual = 'not called.'
+            error_message = ('expected call not found.\nExpected: %s\n  Actual: %s'
+                    % (expected, actual))
+            raise AssertionError(error_message)
+        def _error_message():
+            msg = self._format_mock_failure_message(args, kwargs)
+            return msg
+        expected = self._call_matcher(_Call((args, kwargs), two=True))
+        actual = self._call_matcher(self.call_args)
+        if actual != expected:
+            cause = expected if isinstance(expected, Exception) else None
+>           raise AssertionError(_error_message()) from cause
+E           AssertionError: expected call not found.
+E           Expected: ServiceURL('mysql://root@db/logjammin', 15)
+E             Actual: ServiceURL('-q', 15)
+/usr/local/lib/python3.13/unittest/mock.py:979: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_urlwait.py::test_main - AssertionError: expected call not f...
+1 failed, 5 passed in 0.14s
+===RUNNER===pytest
+===DONE===

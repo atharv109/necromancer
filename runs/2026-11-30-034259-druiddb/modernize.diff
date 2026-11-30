@@ -1,0 +1,47 @@
+--- a/tests/test_basic.py
++++ b/tests/test_basic.py
+@@ -11,7 +11,7 @@
+         chunks = []
+         expected = []
+         result = list(druiddb.db.rows_from_chunks(chunks))
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+ 
+     def test_rows_from_chunks_single_chunk(self):
+         chunks = ['[{"name": "alice"}, {"name": "bob"}, {"name": "charlie"}]']
+@@ -21,7 +21,7 @@
+             {'name': 'charlie'},
+         ]
+         result = list(druiddb.db.rows_from_chunks(chunks))
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+ 
+     def test_rows_from_chunks_multiple_chunks(self):
+         chunks = [
+@@ -34,7 +34,7 @@
+             {'name': 'charlie'},
+         ]
+         result = list(druiddb.db.rows_from_chunks(chunks))
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+ 
+     def test_rows_from_chunks_bracket_in_string(self):
+         chunks = ['[{"name": "ali{ce"}, {"name": "bob"}]']
+@@ -43,7 +43,7 @@
+             {'name': 'bob'},
+         ]
+         result = list(druiddb.db.rows_from_chunks(chunks))
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+ 
+     def test_rows_from_chunks_quote_in_string(self):
+         chunks = [r'[{"name": "ali\"ce"}, {"name": "bob"}]']
+@@ -52,7 +52,7 @@
+             {'name': 'bob'},
+         ]
+         result = list(druiddb.db.rows_from_chunks(chunks))
+-        self.assertEquals(result, expected)
++        self.assertEqual(result, expected)
+ 
+ 
+ if __name__ == '__main__':

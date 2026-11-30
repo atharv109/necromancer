@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 194, in _run_module_as_main
+  File "<frozen runpy>", line 151, in _get_module_details
+  File "<frozen runpy>", line 114, in _get_module_details
+  File "/usr/local/lib/python3.13/site-packages/pytest/__init__.py", line 11, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/usr/local/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
+    from _pytest.assertion import rewrite
+  File "/usr/local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 42, in <module>
+    from _pytest.assertion import util
+  File "/usr/local/lib/python3.13/site-packages/_pytest/assertion/util.py", line 24, in <module>
+    from _pytest.config import Config
+  File "/usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py", line 47, in <module>
+    from pluggy import HookimplOpts
+ImportError: cannot import name 'HookimplOpts' from 'pluggy' (/tmp/.local/lib/python3.13/site-packages/pluggy/__init__.py)
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,52 @@
+==================================== ERRORS ====================================
+________________________ ERROR collecting emloop/tests _________________________
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1312: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1027: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+emloop/__init__.py:2: in <module>
+    from .entry_point import train
+emloop/entry_point.py:19: in <module>
+    from emloop.cli import train, resume, evaluate, grid_search, get_emloop_arg_parser, invoke_dataset_method, \
+emloop/cli/__init__.py:1: in <module>
+    from .ls import list_train_dirs
+emloop/cli/ls.py:17: in <module>
+    from ..hooks.training_trace import TrainingTraceKeys
+emloop/hooks/__init__.py:22: in <module>
+    from .flatten import Flatten
+emloop/hooks/flatten.py:5: in <module>
+    import more_itertools
+E   ModuleNotFoundError: No module named 'more_itertools'
+=========================== short test summary info ============================
+ERROR emloop/tests - ModuleNotFoundError: No module named 'more_itertools'
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.47s
+===RUNNER===pytest
+===DONE===

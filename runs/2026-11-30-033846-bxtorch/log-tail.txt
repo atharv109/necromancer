@@ -1,0 +1,13 @@
+===INSTALLFAIL===
+Processing ./src/BxTorch-0.7.3
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+INFO: pip is looking at multiple versions of bxtorch to determine which version is compatible with other requirements. This could take a while.
+ERROR: Could not find a version that satisfies the requirement torch<1.5.0,>=1.4.0 (from bxtorch) (from versions: 2.5.0, 2.5.1, 2.6.0, 2.7.0, 2.7.1, 2.8.0, 2.9.0, 2.9.1, 2.10.0, 2.11.0, 2.12.0, 2.12.1, 2.13.0, 2.14.0, 2.14.1, 2.15.0)
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: No matching distribution found for torch<1.5.0,>=1.4.0

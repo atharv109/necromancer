@@ -1,0 +1,24 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: scikitplot (unittest.loader._FailedTest.scikitplot)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: scikitplot
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/scikit-plot-0.3.7/scikitplot/__init__.py", line 2, in <module>
+    from . import metrics, cluster, decomposition, estimators
+  File "/work/src/scikit-plot-0.3.7/scikitplot/metrics.py", line 27, in <module>
+    from scipy import interp
+ImportError: cannot import name 'interp' from 'scipy' (/tmp/.local/lib/python3.13/site-packages/scipy/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

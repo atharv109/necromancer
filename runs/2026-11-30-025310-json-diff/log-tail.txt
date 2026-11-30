@@ -1,0 +1,60 @@
+>       return _setlocale(category, locale)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       locale.Error: unsupported locale setting
+/usr/local/lib/python3.13/locale.py:609: Error
+____________________ TestMainArgsMgmt.test_args_run_output _____________________
+self = <test.test_json_diff.TestMainArgsMgmt testMethod=test_args_run_output>
+    def test_args_run_output(self):
+        save_stdout = tempfile.NamedTemporaryFile(prefix="json_diff_")
+        cur_loc = locale.getlocale()
+>       locale.setlocale(locale.LC_ALL, "cs_CZ.utf8")
+test/test_json_diff.py:244: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+category = 6, locale = 'cs_CZ.utf8'
+    def setlocale(category, locale=None):
+        """ Set the locale for the given category.  The locale can be
+            a string, an iterable of two strings (language code and encoding),
+            or None.
+            Iterables are converted to strings using the locale aliasing
+            engine.  Locale strings are passed directly to the C lib.
+            category may be given as one of the LC_* values.
+        """
+        if locale and not isinstance(locale, _builtin_str):
+            # convert to string
+            locale = normalize(_build_localename(locale))
+>       return _setlocale(category, locale)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       locale.Error: unsupported locale setting
+/usr/local/lib/python3.13/locale.py:609: Error
+_____________________ TestMainArgsMgmt.test_args_run_same ______________________
+self = <test.test_json_diff.TestMainArgsMgmt testMethod=test_args_run_same>
+    def test_args_run_same(self):
+        save_stdout = StringIO()
+        sys.stdout = save_stdout
+        cur_loc = locale.getlocale()
+>       locale.setlocale(locale.LC_ALL, "cs_CZ.utf8")
+test/test_json_diff.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+category = 6, locale = 'cs_CZ.utf8'
+    def setlocale(category, locale=None):
+        """ Set the locale for the given category.  The locale can be
+            a string, an iterable of two strings (language code and encoding),
+            or None.
+            Iterables are converted to strings using the locale aliasing
+            engine.  Locale strings are passed directly to the C lib.
+            category may be given as one of the LC_* values.
+        """
+        if locale and not isinstance(locale, _builtin_str):
+            # convert to string
+            locale = normalize(_build_localename(locale))
+>       return _setlocale(category, locale)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       locale.Error: unsupported locale setting
+/usr/local/lib/python3.13/locale.py:609: Error
+=========================== short test summary info ============================
+FAILED test/test_json_diff.py::TestMainArgsMgmt::test_args_run_different - lo...
+FAILED test/test_json_diff.py::TestMainArgsMgmt::test_args_run_output - local...
+FAILED test/test_json_diff.py::TestMainArgsMgmt::test_args_run_same - locale....
+3 failed, 20 passed, 3 skipped in 0.16s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,9 @@
+..........................................................               [100%]
+=============================== warnings summary ===============================
+udon/tests/test_threadlet.py::TestThreadlet::test_double_start
+  /work/src/udon-0.16.0/udon/asynchronous.py:297: DeprecationWarning: There is no current event loop
+    self._coro = asyncio.ensure_future(run())
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+58 passed, 1 warning in 1.55s
+===RUNNER===pytest
+===DONE===

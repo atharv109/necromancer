@@ -1,0 +1,38 @@
+.FF.................                                                     [100%]
+=================================== FAILURES ===================================
+______________________________ test_get_endpoint _______________________________
+    def test_get_endpoint():
+>       assert get_endpoint() == os.environ['ilx_endpoint']
+               ^^^^^^^^^^^^^^
+tests/test_intelex.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/intelex.py:115: in get_endpoint
+    ilx_endpoint = os.environ['ilx_endpoint']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = environ({'HOSTNAME': 'bf1d5d718fd4', 'HOME': '/tmp', 'OLDPWD': '/work', 'GPG_KEY': '7169605F62C751356D054A26A821E680E5.../intelex-0.0.30', 'PYTEST_VERSION': '9.2.0', 'PYTEST_CURRENT_TEST': 'tests/test_intelex.py::test_get_endpoint (call)'})
+key = 'ilx_endpoint'
+>   ???
+E   KeyError: 'ilx_endpoint'
+<frozen os>:717: KeyError
+_______________________________ test_get_aoikey ________________________________
+    def test_get_aoikey():
+>       assert get_apikey() == os.environ['ilx_apikey']
+               ^^^^^^^^^^^^
+tests/test_intelex.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/intelex.py:120: in get_apikey
+    ilx_apikey = os.environ['ilx_apikey']
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = environ({'HOSTNAME': 'bf1d5d718fd4', 'HOME': '/tmp', 'OLDPWD': '/work', 'GPG_KEY': '7169605F62C751356D054A26A821E680E5...rc/intelex-0.0.30', 'PYTEST_VERSION': '9.2.0', 'PYTEST_CURRENT_TEST': 'tests/test_intelex.py::test_get_aoikey (call)'})
+key = 'ilx_apikey'
+>   ???
+E   KeyError: 'ilx_apikey'
+<frozen os>:717: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_intelex.py::test_get_endpoint - KeyError: 'ilx_endpoint'
+FAILED tests/test_intelex.py::test_get_aoikey - KeyError: 'ilx_apikey'
+2 failed, 18 passed in 0.10s
+===RUNNER===pytest
+===DONE===

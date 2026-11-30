@@ -1,0 +1,60 @@
+          '--converging', '-max', '8', '-min', '2', '-algorithm', 'LINEAR'], None),
+        # Invalid cases
+        (['load'], SystemExit),
+        (['load', '-csv', 'boo'], SystemExit),
+        (['inline', '-csv', 'TEST_search', '-log-level', 'DEBUG', '-cache',
+          'TEST_cache', '-blf', 'TEST_block_list', '-dl',
+          'TEST_duplicates_list'], SystemExit),
+        (['-csv', 'test.csv'], SystemExit),
+        (['-l',
+          'CANADA_ENGLISH', '-ps', 'TESTPS', '-c', 'TestCity', '-cbl',
+          'Blocked Company', 'Blocked Company 2', '-p', 'INDEED', 'MONSTER',
+          '-r', '42', '-max-listing-days', '44', '--similar-results', '--random',
+          '--converging', '-max', '8', '-min', '2', '-algorithm',
+          'LINEAR'], SystemExit),
+    ])
+    def test_parse_cli_build_config_dict(argv, exp_exception):
+        """Functional test to ensure that the CLI functions as we expect
+        TODO: break down into test_parse_cli and test_config_parser
+        FIXME: add exception message assertions
+        """
+        # FUT
+        if exp_exception:
+            with pytest.raises(exp_exception):
+                args = parse_cli(argv)
+                cfg = build_config_dict(args)
+        else:
+            args = parse_cli(argv)
+>           cfg = build_config_dict(args)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/test_cli.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+args_dict = {'do_recovery_mode': False, 'load | inline': 'load', 'settings_yaml_file': 'tests/data/test_config.yml', 'no_scrape': True, ...}
+    def build_config_dict(args_dict: Dict[str, Any]) -> Dict[str, Any]:
+        """Parse the JobFunnel configuration settings and combine CLI, YAML and
+        defaults to build a valid config dictionary for initializing config objects.
+        """
+        # Build a config that respects CLI, defaults and YAML
+        # NOTE: we a passed settings YAML first so we can inject CLI after if needed
+        if 'settings_yaml_file' in args_dict:
+            # Load YAML
+            config = yaml.load(
+>               open(args_dict['settings_yaml_file'], 'r'),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                Loader=yaml.FullLoader,
+            )
+E           FileNotFoundError: [Errno 2] No such file or directory: 'tests/data/test_config.yml'
+jobfunnel/config/cli.py:303: FileNotFoundError
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/cerberus/validator.py:1614
+  /tmp/.local/lib/python3.13/site-packages/cerberus/validator.py:1614: DeprecationWarning: Methods for type testing are deprecated, use TypeDefinition and the 'types_mapping'-property of a Validator-instance instead.
+    warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/config/test_cli.py::test_parse_cli_build_config_dict[argv0-None]
+FAILED tests/config/test_cli.py::test_parse_cli_build_config_dict[argv1-None]
+FAILED tests/config/test_cli.py::test_parse_cli_build_config_dict[argv2-None]
+FAILED tests/config/test_cli.py::test_parse_cli_build_config_dict[argv3-None]
+4 failed, 38 passed, 1 warning in 1.77s
+===RUNNER===pytest
+===DONE===

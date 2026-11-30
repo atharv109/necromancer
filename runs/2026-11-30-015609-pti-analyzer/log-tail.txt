@@ -1,0 +1,21 @@
+..ssF....                                                                [100%]
+=================================== FAILURES ===================================
+__________________________ TestModel.test_pickle_load __________________________
+self = <tests.test_model.TestModel object at 0x75b74aa8bad0>
+    def test_pickle_load(self):
+>       t = Article.load_from_pickel("./data", 1)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_model.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'analyzer.model.Article'>, base_dir = './data', id = 1
+    @classmethod
+    def load_from_pickel(cls, base_dir, id):
+>       return pickle.load(open("{}/{}.pkl".format(base_dir, id), "rb"))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: './data/1.pkl'
+analyzer/model.py:102: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_model.py::TestModel::test_pickle_load - FileNotFoundError: ...
+1 failed, 6 passed, 2 skipped in 0.32s
+===RUNNER===pytest
+===DONE===

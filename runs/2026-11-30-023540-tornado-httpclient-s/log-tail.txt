@@ -1,0 +1,26 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: httpclient_session (unittest.loader._FailedTest.httpclient_session)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: httpclient_session
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/tornado-httpclient-session-0.2.5/httpclient_session/__init__.py", line 1, in <module>
+    from httpclient_session.sessions import Session
+  File "/work/src/tornado-httpclient-session-0.2.5/httpclient_session/sessions.py", line 3, in <module>
+    from httpclient_session.mocks import MockRequest
+  File "/work/src/tornado-httpclient-session-0.2.5/httpclient_session/mocks.py", line 6, in <module>
+    from tornado.httputil import _normalized_headers
+ImportError: cannot import name '_normalized_headers' from 'tornado.httputil' (/tmp/.local/lib/python3.13/site-packages/tornado/httputil.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

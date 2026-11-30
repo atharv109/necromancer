@@ -1,0 +1,60 @@
+                redirect=False,
+                assert_same_host=False,
+                preload_content=False,
+                decode_content=False,
+                retries=self.max_retries,
+                timeout=resolved_timeout,
+                chunked=chunked,
+            )
+        except (ProtocolError, OSError) as err:
+>           raise ConnectionError(err, request=request)
+E           requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+/tmp/.local/lib/python3.13/site-packages/requests/adapters.py:711: ConnectionError
+The above exception was the direct cause of the following exception:
+request = <SubRequest 'running_fhir_url' for <Function test_metadata_returns_ok[FHIRFlavor.MICROSOFT]>>
+    @pytest.fixture(
+        scope="session",
+        params=[FHIRFlavor.HAPI, FHIRFlavor.MICROSOFT],
+    )
+    def running_fhir_url(request):
+        flavor = request.param
+>       with FHIRRunner(flavor, host_ip="127.0.0.1") as running_fhir:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_fhir_runner.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pyembeddedfhir/fhir_runner.py:120: in __init__
+    self.running_fhir = self._start()
+                        ^^^^^^^^^^^^^
+pyembeddedfhir/fhir_runner.py:129: in _start
+    docker_client = docker.from_env()
+                    ^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/docker/client.py:110: in from_env
+    return cls(
+/tmp/.local/lib/python3.13/site-packages/docker/client.py:48: in __init__
+    self.api = APIClient(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/docker/api/client.py:207: in __init__
+    self._version = self._retrieve_server_version()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <docker.api.client.APIClient object at 0x7954f13b1a90>
+    def _retrieve_server_version(self):
+        try:
+            return self.version(api_version=False)["ApiVersion"]
+        except KeyError as ke:
+            raise DockerException(
+                'Invalid response from docker daemon: key "ApiVersion"'
+                ' is missing.'
+            ) from ke
+        except Exception as e:
+>           raise DockerException(
+                f'Error while fetching server API version: {e}'
+            ) from e
+E           docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+/tmp/.local/lib/python3.13/site-packages/docker/api/client.py:230: DockerException
+=========================== short test summary info ============================
+ERROR tests/integration/test_fhir_runner.py::test_metadata_returns_ok[FHIRFlavor.HAPI]
+ERROR tests/integration/test_fhir_runner.py::test_metadata_returns_ok[FHIRFlavor.MICROSOFT]
+8 passed, 2 errors in 0.36s
+===RUNNER===pytest
+===DONE===

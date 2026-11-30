@@ -1,0 +1,25 @@
+==================================== ERRORS ====================================
+___________ ERROR collecting lantz/sims/testsuite/test_simwrapper.py ___________
+ImportError while importing test module '/work/src/lantz-sims-0.5.2/lantz/sims/testsuite/test_simwrapper.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lantz/sims/__init__.py:13: in <module>
+    from . import fungen, experiment, voltmeter
+lantz/sims/fungen.py:17: in <module>
+    from .instrument import SimError, InstrumentHandler, main_generic, SIMULATORS
+lantz/sims/instrument.py:17: in <module>
+    from . import config
+lantz/sims/config.py:11: in <module>
+    from lantz.core.config import register_and_get
+/tmp/.local/lib/python3.13/site-packages/lantz/core/__init__.py:16: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR lantz/sims/testsuite/test_simwrapper.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s
+===RUNNER===pytest
+===DONE===

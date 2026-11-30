@@ -1,0 +1,13 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/mpiece-0.2.3/tests/test.py:14: SyntaxWarning: invalid escape sequence '\s'
+  no_space = re.compile('\s+')
+/work/src/mpiece-0.2.3/tests/test.py:47: SyntaxWarning: invalid escape sequence '\s'
+  re.sub('\s+', ' ', text)
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.007s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

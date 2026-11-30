@@ -1,0 +1,43 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: pipeline.loader (unittest.loader._FailedTest.pipeline.loader)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pipeline.loader
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/enlil-1.1.3/pipeline/loader/__init__.py", line 23, in <module>
+    from .entity_loader import EntityLoader
+  File "/work/src/enlil-1.1.3/pipeline/loader/entity_loader.py", line 27, in <module>
+    from .entities.area import Area
+  File "/work/src/enlil-1.1.3/pipeline/loader/entities/__init__.py", line 25, in <module>
+    from .package import Package
+  File "/work/src/enlil-1.1.3/pipeline/loader/entities/package.py", line 24, in <module>
+    from distutils.util import strtobool
+ModuleNotFoundError: No module named 'distutils'
+======================================================================
+ERROR: pipeline.renderizer (unittest.loader._FailedTest.pipeline.renderizer)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pipeline.renderizer
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/enlil-1.1.3/pipeline/renderizer/__init__.py", line 23, in <module>
+    from .renderizer import Renderizer
+  File "/work/src/enlil-1.1.3/pipeline/renderizer/renderizer.py", line 27, in <module>
+    from pkg_resources import resource_string
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

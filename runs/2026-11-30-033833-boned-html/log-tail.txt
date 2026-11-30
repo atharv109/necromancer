@@ -1,0 +1,41 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+.......F....F..
+======================================================================
+FAIL: test_complex_tails (boned_html.tests.BonerTestCase.test_complex_tails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/boned-html-0.2/boned_html/tests.py", line 241, in test_complex_tails
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        new,
+        ^^^^
+    ...<2 lines>...
+        '<strong>complicated</strong></em> wizzy <i>long</i>' +
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '<span class="y" id="chunk-3-3"> tail</span></body></html>')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '<htm[24 chars]span id="chunk-1-1" class="x"> </span>paragrap[174 chars]tml>' != '<htm[24 chars]span class="x" id="chunk-1-1"> </span>paragrap[174 chars]tml>'
+Diff is 969 characters long. Set self.maxDiff to None to see it.
+======================================================================
+FAIL: test_unchunk (boned_html.tests.ChunkTreeTestCase.test_unchunk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/boned-html-0.2/boned_html/tests.py", line 125, in test_unchunk
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        reformat(html.tostring(result, encoding="utf-8").decode("utf-8")),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        reformat(expected))
+        ^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['', [59 chars]span id="chunk-2-0" class="X">', 'A test', '</[518 chars], ''] != ['', [59 chars]span class="X" id="chunk-2-0">', 'A test', '</[518 chars], '']
+First differing element 9:
+'<span id="chunk-2-0" class="X">'
+'<span class="X" id="chunk-2-0">'
+Diff is 1044 characters long. Set self.maxDiff to None to see it.
+----------------------------------------------------------------------
+Ran 15 tests in 0.006s
+FAILED (failures=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

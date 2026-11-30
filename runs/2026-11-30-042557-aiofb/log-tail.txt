@@ -1,0 +1,31 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_aiofb.py _____________________
+ImportError while importing test module '/work/src/aiofb-0.1.4/tests/test_aiofb.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_aiofb.py:9: in <module>
+    from aiofb import api  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^
+aiofb/__init__.py:10: in <module>
+    from .api import *  # noqa
+    ^^^^^^^^^^^^^^^^^^
+aiofb/api.py:2: in <module>
+    import async_timeout
+E   ModuleNotFoundError: No module named 'async_timeout'
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+aiofb/api.py:48
+  /work/src/aiofb-0.1.4/aiofb/api.py:48: SyntaxWarning: invalid escape sequence '\*'
+    \*\*kwargs
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_aiofb.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 1 error in 0.25s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+/tmp/.local/lib/python3.13/site-packages/matplotlib/artist.py:1271: AttributeError
+_________________________ BlandAltmanTest.test_ndarray _________________________
+self = <tests.graph.test_bland_altman.BlandAltmanTest testMethod=test_ndarray>
+    def test_ndarray(self):
+        a = np.random.rand(1, 100)
+        b = np.random.rand(1, 100)
+>       ba_graph.bland_altman(a, b)
+tests/graph/test_bland_altman.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pyvisstats/graph/bland_altman.py:119: in bland_altman
+    ax.plot(mean_vals, diff_vals,
+/tmp/.local/lib/python3.13/site-packages/matplotlib/axes/_axes.py:1792: in plot
+    lines = [*self._get_lines(self, *args, data=data, **kwargs)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/matplotlib/axes/_base.py:331: in __call__
+    yield from self._plot_args(
+/tmp/.local/lib/python3.13/site-packages/matplotlib/axes/_base.py:554: in _plot_args
+    return [l[0] for l in result]
+                          ^^^^^^
+/tmp/.local/lib/python3.13/site-packages/matplotlib/axes/_base.py:547: in <genexpr>
+    result = (make_artist(axes, x[:, j % ncx], y[:, j % ncy], kw,
+/tmp/.local/lib/python3.13/site-packages/matplotlib/axes/_base.py:353: in _make_line
+    seg = mlines.Line2D(x, y, **kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/matplotlib/lines.py:431: in __init__
+    self._internal_update(kwargs)
+/tmp/.local/lib/python3.13/site-packages/matplotlib/artist.py:1313: in _internal_update
+    return self._update_props(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <matplotlib.lines.Line2D object at 0x71965ef865d0>
+props = {'label': 'A', 'LineStyle': '', 'Marker': 'o', 'MarkerSize': 6.0}
+errfmt = '{cls.__name__}.set() got an unexpected keyword argument {prop_name!r}'
+    def _update_props(self, props, errfmt):
+        """
+        Helper for `.Artist.set` and `.Artist.update`.
+        *errfmt* is used to generate error messages for invalid property
+        names; it gets formatted with ``type(self)`` for "{cls}" and the
+        property name for "{prop_name}".
+        """
+        ret = []
+        for k, v in props.items():
+            # Allow attributes we want to be able to update through
+            # art.update, art.set, setp.
+            if k == "axes":
+                ret.append(setattr(self, k, v))
+            else:
+                func = getattr(self, f"set_{k}", None)
+                if not callable(func):
+>                   raise AttributeError(
+                        errfmt.format(cls=type(self), prop_name=k),
+                        name=k)
+E                   AttributeError: Line2D.set() got an unexpected keyword argument 'LineStyle'
+/tmp/.local/lib/python3.13/site-packages/matplotlib/artist.py:1271: AttributeError
+=========================== short test summary info ============================
+FAILED tests/graph/test_bland_altman.py::BlandAltmanTest::test_dataframe_groupby
+FAILED tests/graph/test_bland_altman.py::BlandAltmanTest::test_dataframe_single_col
+FAILED tests/graph/test_bland_altman.py::BlandAltmanTest::test_ndarray - Attr...
+3 failed in 2.09s
+===RUNNER===pytest
+===DONE===

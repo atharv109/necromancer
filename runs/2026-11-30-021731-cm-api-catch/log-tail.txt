@@ -1,0 +1,9 @@
+......................................................                   [100%]
+=============================== warnings summary ===============================
+src/cm_api_tests/test_baseapiresource.py:21
+  /work/src/cm_api_catch-0.11.0.1/src/cm_api_tests/test_baseapiresource.py:21: PytestCollectionWarning: cannot collect test class 'TestApiResource' because it has a __init__ constructor (from: src/cm_api_tests/test_baseapiresource.py)
+    class TestApiResource(BaseApiResource):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+54 passed, 1 warning in 0.12s
+===RUNNER===pytest
+===DONE===

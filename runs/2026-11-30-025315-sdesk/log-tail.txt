@@ -1,0 +1,32 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: sdesk.api (unittest.loader._FailedTest.sdesk.api)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: sdesk.api
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/sdesk-0.2.3/sdesk/api/__init__.py", line 1, in <module>
+    from .client import SdeskClient
+  File "/work/src/sdesk-0.2.3/sdesk/api/client.py", line 3, in <module>
+    from requests_toolbelt import sessions
+  File "/tmp/.local/lib/python3.13/site-packages/requests_toolbelt/__init__.py", line 12, in <module>
+    from .adapters import SSLAdapter, SourceAddressAdapter
+  File "/tmp/.local/lib/python3.13/site-packages/requests_toolbelt/adapters/__init__.py", line 12, in <module>
+    from .ssl import SSLAdapter
+  File "/tmp/.local/lib/python3.13/site-packages/requests_toolbelt/adapters/ssl.py", line 16, in <module>
+    from .._compat import poolmanager
+  File "/tmp/.local/lib/python3.13/site-packages/requests_toolbelt/_compat.py", line 11, in <module>
+    from collections import Mapping, MutableMapping
+ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

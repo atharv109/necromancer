@@ -1,0 +1,24 @@
+F.....F..                                                                [100%]
+=================================== FAILURES ===================================
+__________________________________ test_main ___________________________________
+tests/test_growlog.py:28: in test_main
+    assert yaml.dump(seed_data()) in result.output
+E   assert '- environment: outdoor\n  harvest_date: null\n  name: Kale\n  notes: Grown from seed indoors and then soil.\n  qty: 3...st_date: null\n  name: Cilantro\n  notes: Grown from seed indoors and then soil.\n  qty: 2\n  start_date: 04-30-2018\n' in ''
+E    +  where '- environment: outdoor\n  harvest_date: null\n  name: Kale\n  notes: Grown from seed indoors and then soil.\n  qty: 3...st_date: null\n  name: Cilantro\n  notes: Grown from seed indoors and then soil.\n  qty: 2\n  start_date: 04-30-2018\n' = <function dump at 0x763a44d5fec0>([{'environment': 'outdoor', 'name': 'Kale', 'qty': 3, 'start_date': '04-30-2018', ...}, {'environment': 'indoor', 'name': 'Cilantro', 'qty': 2, 'start_date': '04-30-2018', ...}])
+E    +    where <function dump at 0x763a44d5fec0> = yaml.dump
+E    +    and   [{'environment': 'outdoor', 'name': 'Kale', 'qty': 3, 'start_date': '04-30-2018', ...}, {'environment': 'indoor', 'name': 'Cilantro', 'qty': 2, 'start_date': '04-30-2018', ...}] = seed_data()
+E    +  and   '' = <Result TypeError("load() missing 1 required positional argument: 'Loader'")>.output
+_________________________ TestLoader.test_load_growlog _________________________
+tests/test_main.py:55: in test_load_growlog
+    g = load_growlog()
+        ^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/growlog/main.py:50: in load_growlog
+    grow_dict = yaml.load(f)
+                ^^^^^^^^^^^^
+E   TypeError: load() missing 1 required positional argument: 'Loader'
+=========================== short test summary info ============================
+FAILED tests/test_growlog.py::test_main - assert '- environment: outdoor\n  h...
+FAILED tests/test_main.py::TestLoader::test_load_growlog - TypeError: load() ...
+2 failed, 7 passed in 0.16s
+===RUNNER===pytest
+===DONE===

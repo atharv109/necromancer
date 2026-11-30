@@ -1,0 +1,33 @@
+===INSTALLFAIL===
+  Stored in directory: /tmp/pip-ephem-wheel-cache-b7ac8vdn/wheels/af/11/74/a0d93cf389cc6aa96e351ea8fdd655b41d51d2a8f3bd43be86
+  Building wheel for ujson (pyproject.toml): started
+  Building wheel for ujson (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  × Building wheel for ujson (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [19 lines of output]
+      /tmp/pip-build-env-0_4wiuew/overlay/lib/python3.13/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+      !!
+              ********************************************************************************
+              Please consider removing the following classifiers in favor of a SPDX license expression:
+              License :: OSI Approved :: BSD License
+              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+              ********************************************************************************
+      !!
+        self._finalize_license_expression()
+      running bdist_wheel
+      running build
+      running build_ext
+      building 'ujson' extension
+      g++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -I./python -I./lib -I./deps/double-conversion/double-conversion -I/usr/local/include/python3.13 -c ./deps/double-conversion/double-conversion/bignum-dtoa.cc -o build/temp.linux-x86_64-cpython-313/deps/double-conversion/double-conversion/bignum-dtoa.o -D_GNU_SOURCE
+      error: [Errno 2] No such file or directory: 'g++'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for ujson
+Successfully built sdgs-dashboard
+Failed to build ujson
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> ujson

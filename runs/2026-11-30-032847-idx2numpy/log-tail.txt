@@ -1,0 +1,21 @@
+........F..                                                              [100%]
+=================================== FAILURES ===================================
+____________ TestConvertToString.test_very_high_dimensional_ndarray ____________
+self = <idx2numpy.test.converters_test.TestConvertToString testMethod=test_very_high_dimensional_ndarray>
+    def test_very_high_dimensional_ndarray(self):
+        HIGH_DIMENSIONS = 256
+        # Generate a high dimensional array containing 1 element
+        high_dim_arr = 1
+        for i in range(HIGH_DIMENSIONS):
+            high_dim_arr = [high_dim_arr]
+        self.assertRaises(
+            idx2numpy.FormatError,
+>           idx2numpy.convert_to_string, np.array(high_dim_arr))
+                                         ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: setting an array element with a sequence. The requested array would exceed the maximum number of dimension of 64.
+idx2numpy/test/converters_test.py:203: ValueError
+=========================== short test summary info ============================
+FAILED idx2numpy/test/converters_test.py::TestConvertToString::test_very_high_dimensional_ndarray
+1 failed, 10 passed in 0.37s
+===RUNNER===pytest
+===DONE===

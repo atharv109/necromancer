@@ -1,0 +1,31 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_utils.py _____________________
+ImportError while importing test module '/work/src/twitter2discord-0.1.6/tests/test_utils.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_utils.py:3: in <module>
+    from googletrans import Translator
+/tmp/.local/lib/python3.13/site-packages/googletrans/__init__.py:6: in <module>
+    from googletrans.client import Translator
+/tmp/.local/lib/python3.13/site-packages/googletrans/client.py:13: in <module>
+    import httpx
+/tmp/.local/lib/python3.13/site-packages/httpx/__init__.py:2: in <module>
+    from ._api import delete, get, head, options, patch, post, put, request, stream
+/tmp/.local/lib/python3.13/site-packages/httpx/_api.py:3: in <module>
+    from ._client import Client, StreamContextManager
+/tmp/.local/lib/python3.13/site-packages/httpx/_client.py:8: in <module>
+    from ._auth import Auth, BasicAuth, FunctionAuth
+/tmp/.local/lib/python3.13/site-packages/httpx/_auth.py:10: in <module>
+    from ._models import Request, Response
+/tmp/.local/lib/python3.13/site-packages/httpx/_models.py:1: in <module>
+    import cgi
+E   ModuleNotFoundError: No module named 'cgi'
+=========================== short test summary info ============================
+ERROR tests/test_utils.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.15s
+===RUNNER===pytest
+===DONE===

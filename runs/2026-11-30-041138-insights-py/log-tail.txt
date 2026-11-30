@@ -1,0 +1,60 @@
+               ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:604: in http_response
+    response = self.parent.error(
+/usr/local/lib/python3.13/urllib/request.py:533: in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:466: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <urllib.request.HTTPDefaultErrorHandler object at 0x734d5f86ea50>
+req = <urllib.request.Request object at 0x734d5f86f380>
+fp = <http.client.HTTPResponse object at 0x734d60970340>, code = 403
+msg = 'Forbidden', hdrs = <http.client.HTTPMessage object at 0x734d5f50df90>
+    def http_error_default(self, req, fp, code, msg, hdrs):
+>       raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E       urllib.error.HTTPError: HTTP Error 403: Forbidden
+/usr/local/lib/python3.13/urllib/request.py:613: HTTPError
+_________________ ERROR at setup of TestWebData.test_parseJson _________________
+cls = <class 'tests.test_webdata.TestWebData'>
+    @classmethod
+    def setUpClass(cls):
+>       cls.data = WebData("https://www.quandl.com/api/v3/datasets/UICT/TELE_ARM.json")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_webdata.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+insights/webdata.py:21: in __init__
+    self._readData()
+insights/webdata.py:29: in _readData
+    webUrl = urlopen(self._url)
+             ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:189: in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:495: in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:604: in http_response
+    response = self.parent.error(
+/usr/local/lib/python3.13/urllib/request.py:533: in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/urllib/request.py:466: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <urllib.request.HTTPDefaultErrorHandler object at 0x734d5f86ea50>
+req = <urllib.request.Request object at 0x734d5f86f380>
+fp = <http.client.HTTPResponse object at 0x734d60970340>, code = 403
+msg = 'Forbidden', hdrs = <http.client.HTTPMessage object at 0x734d5f50df90>
+    def http_error_default(self, req, fp, code, msg, hdrs):
+>       raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E       urllib.error.HTTPError: HTTP Error 403: Forbidden
+/usr/local/lib/python3.13/urllib/request.py:613: HTTPError
+=========================== short test summary info ============================
+ERROR tests/test_webdata.py::TestWebData::test_getData - urllib.error.HTTPErr...
+ERROR tests/test_webdata.py::TestWebData::test_parseJson - urllib.error.HTTPE...
+20 passed, 2 errors in 0.16s
+===RUNNER===pytest
+===DONE===

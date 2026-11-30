@@ -1,0 +1,15 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+hooly_utils_kit/Formatters.py:14
+  /work/src/hooly-utils-kit-0.0.4/hooly_utils_kit/Formatters.py:14: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if len(phone_number) is not 12:
+hooly_utils_kit/Formatters.py:15
+  /work/src/hooly-utils-kit-0.0.4/hooly_utils_kit/Formatters.py:15: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if len(phone_number) is 9:
+hooly_utils_kit/Formatters.py:19
+  /work/src/hooly-utils-kit-0.0.4/hooly_utils_kit/Formatters.py:19: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if len(phone_number) is 8:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 3 warnings in 0.02s
+===RUNNER===pytest
+===DONE===

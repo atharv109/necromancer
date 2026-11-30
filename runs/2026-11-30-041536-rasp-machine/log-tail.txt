@@ -1,0 +1,60 @@
+                          f"rasp assemble {self.TEST_PROGRAM}")
+tests/test_ui.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ui.py:34: in check_status
+    self.assertEqual(expected_status, status)
+E   AssertionError: 0 != 1
+_______________________ UiTests.test_assemble_with_debug _______________________
+self = <tests.test_ui.UiTests testMethod=test_assemble_with_debug>
+    def test_assemble_with_debug(self):
+>       self.check_status(ErrorCodes.OK,
+                          f"rasp assemble --debug {self.TEST_PROGRAM}")
+tests/test_ui.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ui.py:34: in check_status
+    self.assertEqual(expected_status, status)
+E   AssertionError: 0 != 1
+______________________ UiTests.test_assemble_with_output _______________________
+self = <tests.test_ui.UiTests testMethod=test_assemble_with_output>
+    def test_assemble_with_output(self):
+>       self.check_status(ErrorCodes.OK,
+                          f"rasp assemble --output test.rx {self.TEST_PROGRAM}")
+tests/test_ui.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ui.py:34: in check_status
+    self.assertEqual(expected_status, status)
+E   AssertionError: 0 != 1
+_____________________________ UiTests.test_execute _____________________________
+self = <tests.test_ui.UiTests testMethod=test_execute>
+    def test_execute(self):
+>       self.check_status(ErrorCodes.OK,
+                          f"rasp assemble {self.TEST_PROGRAM}")
+tests/test_ui.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ui.py:34: in check_status
+    self.assertEqual(expected_status, status)
+E   AssertionError: 0 != 1
+______________________ UiTests.test_execute_with_profiler ______________________
+self = <tests.test_ui.UiTests testMethod=test_execute_with_profiler>
+    def test_execute_with_profiler(self):
+>       self.check_status(ErrorCodes.OK,
+                          f"rasp assemble {self.TEST_PROGRAM}")
+tests/test_ui.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ui.py:34: in check_status
+    self.assertEqual(expected_status, status)
+E   AssertionError: 0 != 1
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/pyparsing.py:108
+  /tmp/.local/lib/python3.13/site-packages/pyparsing.py:108: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ui.py::UiTests::test_assemble - AssertionError: 0 != 1
+FAILED tests/test_ui.py::UiTests::test_assemble_with_debug - AssertionError: ...
+FAILED tests/test_ui.py::UiTests::test_assemble_with_output - AssertionError:...
+FAILED tests/test_ui.py::UiTests::test_execute - AssertionError: 0 != 1
+FAILED tests/test_ui.py::UiTests::test_execute_with_profiler - AssertionError...
+5 failed, 31 passed, 1 warning in 0.09s
+===RUNNER===pytest
+===DONE===

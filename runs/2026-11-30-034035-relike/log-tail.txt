@@ -1,0 +1,26 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: relike (unittest.loader._FailedTest.relike)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: relike
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/relike-0.0.4/relike/__init__.py", line 1, in <module>
+    from .pc import PC
+  File "/work/src/relike-0.0.4/relike/pc.py", line 6, in <module>
+    from .data_loader import DataLoader
+  File "/work/src/relike-0.0.4/relike/data_loader.py", line 4, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

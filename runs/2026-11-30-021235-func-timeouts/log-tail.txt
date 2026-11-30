@@ -1,0 +1,60 @@
+            @param kwargs  <dict/None> - Keyword arguments to pass to the function.
+            @raises - FunctionTimedOut if #timeout# is exceeded, otherwise anything #func# could raise will be raised
+            If the timeout is exceeded, FunctionTimedOut will be raised within the context of the called function every two seconds until it terminates,
+            but will not block the calling thread (a new thread will be created to perform the join). If possible, you should try/except FunctionTimedOut
+            to return cleanly, but in most cases it will 'just work'.
+            @return - The return value that #func# gives
+        '''
+        if not kwargs:
+            kwargs = {}
+        if not args:
+            args = ()
+        ret = []
+        exception = []
+        isStopped = False
+        def funcwrap(args2, kwargs2):
+            try:
+                ret.append( func(*args2, **kwargs2) )
+            except FunctionTimedOut:
+                # Don't print traceback to stderr if we time out
+                pass
+            except Exception as e:
+                exc_info = sys.exc_info()
+                if isStopped is False:
+                    # Assemble the alternate traceback, excluding this function
+                    #  from the trace (by going to next frame)
+                    # Pytohn3 reads native from __traceback__,
+                    # python2 has a different form for "raise"
+                    e.__traceback__ = exc_info[2].tb_next
+                    exception.append( e )
+        thread = StoppableThread(target=funcwrap, args=(args, kwargs))
+        thread.daemon = True
+        thread.start()
+        thread.join(timeout)
+        stopException = None
+>       if thread.isAlive():
+           ^^^^^^^^^^^^^^
+E       AttributeError: 'StoppableThread' object has no attribute 'isAlive'. Did you mean: 'is_alive'?
+func_timeouts/dafunc.py:89: AttributeError
+=============================== warnings summary ===============================
+tests/FuncTimeoutTests/test_Decorator.py:489
+  /work/src/func_timeouts-1.0.2/tests/FuncTimeoutTests/test_Decorator.py:489: PytestAssertRewriteWarning: assertion is always true, perhaps remove parentheses?
+    assert(result, timeout)
+tests/FuncTimeoutTests/test_Decorator.py:462
+  /work/src/func_timeouts-1.0.2/tests/FuncTimeoutTests/test_Decorator.py:462: PytestAssertRewriteWarning: assertion is always true, perhaps remove parentheses?
+    assert(result, True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/FuncTimeoutTests/test_Basic.py::TestBasic::test_funcTimeout - At...
+FAILED tests/FuncTimeoutTests/test_Basic.py::TestBasic::test_retry - Attribut...
+FAILED tests/FuncTimeoutTests/test_Basic.py::TestBasic::test_exception - Attr...
+FAILED tests/FuncTimeoutTests/test_Decorator.py::TestDecorator::test_funcSetTimeout
+FAILED tests/FuncTimeoutTests/test_Decorator.py::TestDecorator::test_funcSetTimeoutOverride
+FAILED tests/FuncTimeoutTests/test_Decorator.py::TestDecorator::test_funcSetTimeCalculate
+FAILED tests/FuncTimeoutTests/test_Decorator.py::TestDecorator::test_funcSetTimeCalculateWithOverride
+FAILED tests/FuncTimeoutTests/test_Decorator.py::TestDecorator::test_setFuncTimeoutetry
+FAILED tests/FuncTimeoutTests/test_Decorator.py::TestDecorator::test_timeout_decorator_should_return_timedout_exception_when_triggered
+FAILED tests/FuncTimeoutTests/test_Decorator.py::TestDecorator::test_that_timed_out_function_actually_ends
+10 failed, 9 passed, 2 warnings in 22.78s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+../../../tmp/.local/lib/python3.13/site-packages/gpkit/tools/tools.py:110
+../../../tmp/.local/lib/python3.13/site-packages/gpkit/tools/tools.py:110
+../../../tmp/.local/lib/python3.13/site-packages/gpkit/tools/tools.py:110
+  /tmp/.local/lib/python3.13/site-packages/gpkit/tools/tools.py:110: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+    res += ((-1)**(i-1) * 2**(2*i) * (2**(2*i) - 1) *
+../../../tmp/.local/lib/python3.13/site-packages/gpkit/nomials/array.py:62
+../../../tmp/.local/lib/python3.13/site-packages/gpkit/nomials/array.py:62
+../../../tmp/.local/lib/python3.13/site-packages/gpkit/nomials/array.py:62
+../../../tmp/.local/lib/python3.13/site-packages/gpkit/nomials/array.py:62
+  /tmp/.local/lib/python3.13/site-packages/gpkit/nomials/array.py:62: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+    out = (np.ndarray.__mul__(self**-1, other))
+../../../tmp/.local/lib/python3.13/site-packages/gpkit/nomials/array.py:82
+  /tmp/.local/lib/python3.13/site-packages/gpkit/nomials/array.py:82: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+    out = (np.ndarray.__neg__(self))
+../../../tmp/.local/lib/python3.13/site-packages/numpy/_core/_methods.py:53
+../../../tmp/.local/lib/python3.13/site-packages/numpy/_core/_methods.py:53
+../../../tmp/.local/lib/python3.13/site-packages/numpy/_core/_methods.py:53
+../../../tmp/.local/lib/python3.13/site-packages/numpy/_core/_methods.py:53
+../../../tmp/.local/lib/python3.13/site-packages/numpy/_core/_methods.py:53
+  /tmp/.local/lib/python3.13/site-packages/numpy/_core/_methods.py:53: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+    return umr_prod(a, axis, dtype, out, keepdims, initial, where)
+../../../tmp/.local/lib/python3.13/site-packages/numpy/_core/_methods.py:49
+../../../tmp/.local/lib/python3.13/site-packages/numpy/_core/_methods.py:49
+../../../tmp/.local/lib/python3.13/site-packages/numpy/_core/_methods.py:49
+  /tmp/.local/lib/python3.13/site-packages/numpy/_core/_methods.py:49: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+    return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+../../../tmp/.local/lib/python3.13/site-packages/gpkit/tests/t_model.py:100
+  /tmp/.local/lib/python3.13/site-packages/gpkit/tests/t_model.py:100: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+    m = Model(c, [c >= (x + 0.25)**2 + (y - 0.5)**2,
+../../../tmp/.local/lib/python3.13/site-packages/gpkit/tests/t_model.py:108
+  /tmp/.local/lib/python3.13/site-packages/gpkit/tests/t_model.py:108: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+    m = Model(c, [c >= (x + 0.25)**2 + (y - 0.5)**2,
+gpfit/classes.py:323: 1308 warnings
+gpfit/tests/test_examples.py: 2620 warnings
+gpfit/tests/test_fit.py: 2574 warnings
+gpfit/tests/test_plot_fit.py: 1759 warnings
+gpfit/tests/test_print_fit.py: 1334 warnings
+  /work/src/gpfit-0.2.0/gpfit/classes.py:323: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    dydsoftness.shape = (dydsoftness.size, 1)
+gpfit/maths/least_squares.py:74: 2 warnings
+gpfit/tests/test_examples.py: 6 warnings
+gpfit/tests/test_fit.py: 11 warnings
+gpfit/tests/test_plot_fit.py: 9 warnings
+gpfit/tests/test_print_fit.py: 3 warnings
+  /work/src/gpfit-0.2.0/gpfit/maths/least_squares.py:74: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    r.shape = (npt, 1)  # Make r into column vector
+gpfit/maths/least_squares.py:134: 856 warnings
+gpfit/tests/test_examples.py: 5350 warnings
+gpfit/tests/test_fit.py: 25055 warnings
+gpfit/tests/test_plot_fit.py: 4689 warnings
+gpfit/tests/test_print_fit.py: 4232 warnings
+  /work/src/gpfit-0.2.0/gpfit/maths/least_squares.py:134: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    r.shape = (npt, 1)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+60 passed, 50029 warnings in 30.67s
+===RUNNER===pytest
+===DONE===

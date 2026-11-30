@@ -1,0 +1,60 @@
+tests/test_queries.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+datapipelines/queries.py:209: in __call__
+    return self._root.evaluate(query, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+datapipelines/queries.py:60: in evaluate
+    child.evaluate(query, context)
+datapipelines/queries.py:85: in evaluate
+    is_true = child.evaluate(query, context)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+datapipelines/queries.py:198: in evaluate
+    self.child.evaluate(query, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <datapipelines.queries._TypeNode object at 0x78b9b6408150>
+query = {'dog': 'cat'}, context = None
+    def evaluate(self, query: MutableMapping[str, Any], context: PipelineContext = None) -> True:
+        try:
+            value = query[self.key]
+            for type in self.types:
+                if sys.version_info.minor >= 7 and hasattr(type, '__origin__'):  # The typing module contains a reference to the actual type via __origin__. Get that actual type for use in `issubclass`. This only works for python 3.7+, not 3.6 or below.
+                    type = type.__origin__
+                if issubclass(type, Enum) and isinstance(value, str):
+                    value = type(value)
+                if isinstance(value, type):
+                    query[self.key] = value
+                    return True
+>           raise WrongValueTypeError("{key} must be of type {type} in query! Got {badtype}.".format(key=self.key, type=self, badtype=type(value)))
+                                                                                                                                      ^^^^^^^^^^^
+E           ValueError: invalid literal for int() with base 10: 'cat'
+datapipelines/queries.py:173: ValueError
+__________________________ test_transform_unsupported __________________________
+    def test_transform_unsupported():
+        from datapipelines import UnsupportedError
+        transformer = SimpleDataTransformer()
+        value = 0
+        with pytest.raises(UnsupportedError):
+>           transformer.transform(str, value)
+tests/test_transformers.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <tests.test_transformers.SimpleDataTransformer object at 0x78b9b65965d0>
+target_type = <class 'str'>, value = 0, context = None
+    def wrapper(self: Any, target_type: Type[T], value: F, context: PipelineContext = None) -> T:
+        dispatch_type_name = f"{value.__class__.__name__} -> {target_type.__name__}"
+>       dispatch_type = dispatch_types[dispatch_type_name]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'int -> str'
+datapipelines/transformers.py:51: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_pipelines.py::test_build_type_graph - AttributeError: 'DiGr...
+FAILED tests/test_pipelines.py::test_pipeline_transform - networkx.exception....
+FAILED tests/test_pipelines.py::test_pipeline_transform_impossible - networkx...
+FAILED tests/test_pipelines.py::test_get_handlers - assert 0 == 1
+FAILED tests/test_pipelines.py::test_put_handlers_impossible - networkx.excep...
+FAILED tests/test_queries.py::test_has_as_or - ValueError: invalid literal fo...
+FAILED tests/test_queries.py::test_can_have_as_or - ValueError: invalid liter...
+FAILED tests/test_queries.py::test_can_have_as_and - ValueError: invalid lite...
+FAILED tests/test_transformers.py::test_transform_unsupported - KeyError: 'in...
+9 failed, 82 passed in 0.85s
+===RUNNER===pytest
+===DONE===

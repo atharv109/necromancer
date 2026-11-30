@@ -1,0 +1,12 @@
+===INSTALLFAIL===
+Processing ./src/overrides_extension-3.2.3
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+INFO: pip is looking at multiple versions of overrides-extension to determine which version is compatible with other requirements. This could take a while.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Package 'overrides-extension' requires a different Python: 3.13.18 not in '<3.10.0,>=3.6.0'

@@ -1,0 +1,60 @@
+FAILED tests/test_signal_handling.py::test_abort_one_job_in_thread_cannot_return_immediately[4]
+FAILED tests/test_signal_handling.py::test_abort_one_job_in_thread_cannot_return_immediately[100]
+FAILED tests/test_signal_handling.py::test_abort_one_job_in_subproc_returns_immediately[1]
+FAILED tests/test_signal_handling.py::test_abort_one_job_in_subproc_returns_immediately[2]
+FAILED tests/test_signal_handling.py::test_abort_one_job_in_subproc_returns_immediately[4]
+FAILED tests/test_signal_handling.py::test_abort_one_job_in_subproc_returns_immediately[100]
+FAILED tests/test_signal_handling.py::test_abort_one_spawned_job_returns_immediately[1]
+FAILED tests/test_signal_handling.py::test_abort_one_spawned_job_returns_immediately[2]
+FAILED tests/test_signal_handling.py::test_abort_one_spawned_job_returns_immediately[4]
+FAILED tests/test_signal_handling.py::test_abort_one_spawned_job_returns_immediately[100]
+FAILED tests/test_signal_handling.py::test_abort_one_non_terminating_job_teminates_then_kills[1]
+FAILED tests/test_signal_handling.py::test_abort_one_non_terminating_job_teminates_then_kills[2]
+FAILED tests/test_signal_handling.py::test_abort_one_non_terminating_job_teminates_then_kills[4]
+FAILED tests/test_signal_handling.py::test_abort_one_non_terminating_job_teminates_then_kills[100]
+FAILED tests/test_signal_handling.py::test_abort_job_with_two_subprocs_terminates_both[1]
+FAILED tests/test_signal_handling.py::test_abort_job_with_two_subprocs_terminates_both[2]
+FAILED tests/test_signal_handling.py::test_abort_job_with_two_subprocs_terminates_both[4]
+FAILED tests/test_signal_handling.py::test_abort_job_with_two_subprocs_terminates_both[100]
+FAILED tests/test_signal_handling.py::test_abort_job_with_two_non_terminating_kills_both[1]
+FAILED tests/test_signal_handling.py::test_abort_job_with_two_non_terminating_kills_both[2]
+FAILED tests/test_signal_handling.py::test_abort_job_with_two_non_terminating_kills_both[4]
+FAILED tests/test_signal_handling.py::test_abort_job_with_two_non_terminating_kills_both[100]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_returns_immediately[1]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_returns_immediately[2]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_returns_immediately[4]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_returns_immediately[100]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_in_threads_cannot_return_soon[1]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_in_threads_cannot_return_soon[2]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_in_threads_cannot_return_soon[4]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_in_threads_cannot_return_soon[100]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_in_subprocs_returns_immediately[1]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_in_subprocs_returns_immediately[2]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_in_subprocs_returns_immediately[4]
+FAILED tests/test_signal_handling.py::test_abort_many_jobs_in_subprocs_returns_immediately[100]
+FAILED tests/test_signal_handling.py::test_abort_many_spawned_jobs_returns_immediately[1]
+FAILED tests/test_signal_handling.py::test_abort_many_spawned_jobs_returns_immediately[2]
+FAILED tests/test_signal_handling.py::test_abort_many_spawned_jobs_returns_immediately[4]
+FAILED tests/test_signal_handling.py::test_abort_many_spawned_jobs_returns_immediately[100]
+FAILED tests/test_stream_mux.py::test_no_output - Failed: async def functions...
+FAILED tests/test_stream_mux.py::test_one_stream_undecorated - Failed: async ...
+FAILED tests/test_stream_mux.py::test_two_streams_undecorated - Failed: async...
+FAILED tests/test_stream_mux.py::test_one_stream_decorated - Failed: async de...
+FAILED tests/test_stream_mux.py::test_two_streams_decorated - Failed: async d...
+FAILED tests/test_stream_mux.py::test_one_charwise_stream_decorated - Failed:...
+FAILED tests/test_stream_mux.py::test_one_charwise_interrupted_stream_decorated
+FAILED tests/test_stream_mux.py::test_two_charwise_streams_decorated - Failed...
+FAILED tests/test_stream_mux.py::test_two_charwise_interrupted_streams_decorated
+FAILED tests/test_stream_mux.py::test_one_bytewise_stream_with_garbage - Fail...
+FAILED tests/test_stream_mux.py::test_one_bytewise_stream_in_binary_mode_with_garbage
+FAILED tests/test_stream_mux.py::test_write_to_file - Failed: async def funct...
+FAILED tests/test_stream_mux.py::test_follow_file_reads_from_beginning - Fail...
+FAILED tests/test_stream_mux.py::test_follow_file_first_read_is_immediate - F...
+FAILED tests/test_stream_mux.py::test_follow_file_second_read_after_period - ...
+FAILED tests/test_stream_mux.py::test_follow_file_read_after_writer_close - F...
+FAILED tests/test_stream_mux.py::test_follow_file_ignores_short_rewrites - Fa...
+FAILED tests/test_stream_mux.py::test_follow_file_reads_appends - Failed: asy...
+FAILED tests/test_stream_mux.py::test_internal_errors_are_propagated - Failed...
+395 failed, 33 passed, 6 warnings in 1.70s
+===RUNNER===pytest
+===DONE===

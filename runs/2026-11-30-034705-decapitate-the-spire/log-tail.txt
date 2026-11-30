@@ -1,0 +1,60 @@
+DEBUG    dts:game.py:9402 ASC 0 retrieved
+DEBUG    dts:game.py:9402 ASC 0 retrieved
+DEBUG    dts:game.py:8010 Adding Rgrt (572) to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Backstab'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Footwork'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Alchemize'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Concentrate'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.AllOutAttack'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Skewer'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.GlassKnife'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Acrobatics'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Backflip'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Bane'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.DeadlyPoison'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.BladeDance'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.CloakAndDagger'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.DaggerSpray'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.DaggerThrow'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Deflect'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.DodgeAndRoll'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.FlyingKnee'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Outmaneuver'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.PiercingWail'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.PoisonedStab'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Prepared'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.QuickSlash'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.Slice'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.SneakyStrike'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding <class 'decapitate_the_spire.game.SuckerPunch'> to CardGroupType.CARD_POOL
+DEBUG    dts:game.py:8010 Adding DbgS 999 (252) to CardGroupType.MASTER_DECK
+DEBUG    dts:game.py:8010 Adding DbgS 999 (529) to CardGroupType.MASTER_DECK
+DEBUG    dts:game.py:8010 Adding DbgS 999 (898) to CardGroupType.MASTER_DECK
+DEBUG    dts:game.py:8010 Adding DbgS 999 (071) to CardGroupType.MASTER_DECK
+DEBUG    dts:game.py:8010 Adding DbgS 999 (019) to CardGroupType.MASTER_DECK
+DEBUG    dts:game.py:8010 Adding DbgS 999 (d5f) to CardGroupType.MASTER_DECK
+DEBUG    dts:game.py:8010 Adding DbgS 999 (806) to CardGroupType.MASTER_DECK
+DEBUG    dts:game.py:8010 Adding DbgS 999 (5a4) to CardGroupType.MASTER_DECK
+DEBUG    dts:game.py:8010 Adding DbgS 999 (432) to CardGroupType.MASTER_DECK
+DEBUG    dts:game.py:8010 Adding DbgS 999 (d9d) to CardGroupType.MASTER_DECK
+DEBUG    dts:game.py:10060 Generating rooms with 57 available
+DEBUG    dts:game.py:10062 Shop: 3
+DEBUG    dts:game.py:10064 Rest: 7
+DEBUG    dts:game.py:10066 Treasure: 0
+DEBUG    dts:game.py:9393 ASC  0 check: [1.0] | 1|  1.6 
+DEBUG    dts:game.py:10071 Elite: 5
+DEBUG    dts:game.py:10073 Event: 13
+DEBUG    dts:game.py:10077 Monster: 29
+=========================== short test summary info ============================
+FAILED test/test_game.py::TestGame::test_cannot_pick_out_of_range_combat_reward
+FAILED test/test_game.py::TestGame::test_cannot_pick_potion_combat_reward_with_no_empty_slots
+FAILED test/test_game.py::TestGame::test_combat_reward_card - TypeError: Rand...
+FAILED test/test_game.py::TestGame::test_combat_reward_gold - TypeError: Rand...
+FAILED test/test_game.py::TestGame::test_combat_reward_pick_two_and_proceed
+FAILED test/test_game.py::TestGame::test_combat_reward_potion - TypeError: Ra...
+FAILED test/test_game.py::TestGame::test_exordium - TypeError: Random.shuffle...
+FAILED test/test_game.py::TestGame::test_picking_combat_reward_removes_reward_from_rewards
+FAILED test/test_game.py::TestGame::test_run_exordium - TypeError: Random.shu...
+9 failed, 168 passed in 2.58s
+===RUNNER===pytest
+===DONE===

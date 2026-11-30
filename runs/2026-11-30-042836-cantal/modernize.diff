@@ -1,0 +1,11 @@
+--- a/tests/test_stats.py
++++ b/tests/test_stats.py
+@@ -103,7 +103,7 @@
+ 
+             State(101)
+ 
+-            self.assertEquals(1, len(ws))
++            self.assertEqual(1, len(ws))
+ 
+ 
+ class TestScheme(TestBase):

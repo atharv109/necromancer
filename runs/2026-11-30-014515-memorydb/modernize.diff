@@ -1,0 +1,261 @@
+--- a/memorydb/test_memorydb.py
++++ b/memorydb/test_memorydb.py
+@@ -169,7 +169,7 @@
+ 
+         stats = self.provider.stats(scope, aggregate.Sum(lambda _: _['value']))
+ 
+-        self.assertEquals(stats, 60)
++        self.assertEqual(stats, 60)
+ 
+     def test_3_adds_and_query(self):
+         scope = idgen.generate(__name__)
+@@ -182,7 +182,7 @@
+         self.provider.insert(scope, idgen.generate(__name__), item3)
+ 
+         items = self.provider.query(scope, lambda _: _['title'].startswith('h'))
+-        self.assertEquals(len(items), 2)
++        self.assertEqual(len(items), 2)
+ 
+     def test_sample_wo_data(self):
+         scope = idgen.generate(__name__)
+@@ -190,7 +190,7 @@
+ 
+         sample = self.provider.sample(scope, 10)
+ 
+-        self.assertEquals(len(sample), 0)
++        self.assertEqual(len(sample), 0)
+                 
+     def test_20_adds_and_sample(self):
+         scope = idgen.generate(__name__)
+@@ -203,7 +203,7 @@
+ 
+         sample = self.provider.sample(scope, 10)
+ 
+-        self.assertEquals(len(sample), 10)
++        self.assertEqual(len(sample), 10)
+ 
+     def test_add_updateall_get(self):
+         scope = idgen.generate(__name__)
+@@ -232,9 +232,9 @@
+ 
+         items = self.provider.getAll(scope)
+ 
+-        self.assertEquals(items[2]['text'], item3Copy['text'])
+-        self.assertEquals(items[1]['text'], item2Copy['text'])
+-        self.assertEquals(items[0]['text'], item1Copy['text'])
++        self.assertEqual(items[2]['text'], item3Copy['text'])
++        self.assertEqual(items[1]['text'], item2Copy['text'])
++        self.assertEqual(items[0]['text'], item1Copy['text'])
+ 
+ 
+ if __name__ == '__main__':
+--- a/memorydb/test_textanalysis.py
++++ b/memorydb/test_textanalysis.py
+@@ -73,25 +73,25 @@
+         dump_single = analysis.dump()[sample_key]
+         self.assertIsNotNone(dump_single)
+         self.assertGreater(dump_single['sum'], 0)
+-        self.assertGreater(len(dump_single['spread'].keys()), 0)
+-
+-        self.assertEquals(dump['c']['spread'][1]['value'], 'item3')
+-        self.assertEquals(dump['c']['spread'][2]['value'], 'item2')
+-        self.assertEquals(dump['c']['spread'][3]['value'], 'item1')
+-
+-        self.assertEquals(dump['m']['spread'][1]['value'], 'item2')
+-        self.assertEquals(dump['m']['spread'][2]['value'], 'item3')
+-
+-        self.assertEquals(dump['z']['spread'][1]['value'], 'item1')
+-        self.assertEquals(dump['z']['spread'][1]['next']['value'], 'item3')
+-
+-        self.assertEquals(dump['d']['spread'][1]['value'], 'item2')
+-        self.assertEquals(dump['d']['spread'][3]['value'], 'item1')
+-        self.assertEquals(dump['d']['spread'][3]['next']['value'], 'item3')
+-
+-        self.assertEquals(dump['n']['spread'][2]['value'], 'item1')
+-        self.assertEquals(dump['n']['spread'][2]['next']['value'], 'item2')
+-        self.assertEquals(dump['n']['spread'][2]['next']['next']['value'], 'item3')
++        self.assertGreater(len(list(dump_single['spread'].keys())), 0)
++
++        self.assertEqual(dump['c']['spread'][1]['value'], 'item3')
++        self.assertEqual(dump['c']['spread'][2]['value'], 'item2')
++        self.assertEqual(dump['c']['spread'][3]['value'], 'item1')
++
++        self.assertEqual(dump['m']['spread'][1]['value'], 'item2')
++        self.assertEqual(dump['m']['spread'][2]['value'], 'item3')
++
++        self.assertEqual(dump['z']['spread'][1]['value'], 'item1')
++        self.assertEqual(dump['z']['spread'][1]['next']['value'], 'item3')
++
++        self.assertEqual(dump['d']['spread'][1]['value'], 'item2')
++        self.assertEqual(dump['d']['spread'][3]['value'], 'item1')
++        self.assertEqual(dump['d']['spread'][3]['next']['value'], 'item3')
++
++        self.assertEqual(dump['n']['spread'][2]['value'], 'item1')
++        self.assertEqual(dump['n']['spread'][2]['next']['value'], 'item2')
++        self.assertEqual(dump['n']['spread'][2]['next']['next']['value'], 'item3')
+ 
+     def test_get_tokenized_data_two_fields(self):
+         scope = idgen.generate(__name__)
+@@ -123,26 +123,26 @@
+         dump_single = analysis.dump()[sample_key]
+         self.assertIsNotNone(dump_single)
+         self.assertGreater(dump_single['sum'], 0)
+-        self.assertGreater(len(dump_single['spread'].keys()), 0)
+-
+-        self.assertEquals(dump['c']['spread'][1]['value'], 'item3')
+-        self.assertEquals(dump['c']['spread'][2]['value'], 'item2')
+-        self.assertEquals(dump['c']['spread'][5]['value'], 'item1')
+-
+-        self.assertEquals(dump['m']['spread'][5]['value'], 'item2')
+-        self.assertEquals(dump['m']['spread'][2]['value'], 'item3')
+-
+-        self.assertEquals(dump['z']['spread'][1]['value'], 'item1')
+-        self.assertEquals(dump['z']['spread'][2]['value'], 'item2')
+-        self.assertEquals(dump['z']['spread'][1]['next']['value'], 'item3')
+-
+-        self.assertEquals(dump['d']['spread'][9]['value'], 'item1')
+-        self.assertEquals(dump['d']['spread'][1]['value'], 'item2')
+-        self.assertEquals(dump['d']['spread'][9]['next']['value'], 'item3')
+-
+-        self.assertEquals(dump['n']['spread'][2]['value'], 'item1')
+-        self.assertEquals(dump['n']['spread'][2]['next']['value'], 'item2')
+-        self.assertEquals(dump['n']['spread'][2]['next']['next']['value'], 'item3')
++        self.assertGreater(len(list(dump_single['spread'].keys())), 0)
++
++        self.assertEqual(dump['c']['spread'][1]['value'], 'item3')
++        self.assertEqual(dump['c']['spread'][2]['value'], 'item2')
++        self.assertEqual(dump['c']['spread'][5]['value'], 'item1')
++
++        self.assertEqual(dump['m']['spread'][5]['value'], 'item2')
++        self.assertEqual(dump['m']['spread'][2]['value'], 'item3')
++
++        self.assertEqual(dump['z']['spread'][1]['value'], 'item1')
++        self.assertEqual(dump['z']['spread'][2]['value'], 'item2')
++        self.assertEqual(dump['z']['spread'][1]['next']['value'], 'item3')
++
++        self.assertEqual(dump['d']['spread'][9]['value'], 'item1')
++        self.assertEqual(dump['d']['spread'][1]['value'], 'item2')
++        self.assertEqual(dump['d']['spread'][9]['next']['value'], 'item3')
++
++        self.assertEqual(dump['n']['spread'][2]['value'], 'item1')
++        self.assertEqual(dump['n']['spread'][2]['next']['value'], 'item2')
++        self.assertEqual(dump['n']['spread'][2]['next']['next']['value'], 'item3')
+ 
+     def test_get_tokenized_data_terms(self):
+         scope = idgen.generate(__name__)
+@@ -174,8 +174,8 @@
+ 
+         scores = analysis.scores(sample_key)
+ 
+-        self.assertEquals(scores[0], 3)
+-        self.assertEquals(scores[1], 1)
++        self.assertEqual(scores[0], 3)
++        self.assertEqual(scores[1], 1)
+ 
+     def test_get_tokenized_data_top(self):
+         scope = idgen.generate(__name__)
+@@ -191,7 +191,7 @@
+ 
+         top = analysis.top(sample_key)
+ 
+-        self.assertEquals(top, 'item1')
++        self.assertEqual(top, 'item1')
+ 
+     def test_get_tokenized_data_all(self):
+         scope = idgen.generate(__name__)
+@@ -207,8 +207,8 @@
+ 
+         all = analysis.all(sample_key)
+ 
+-        self.assertEquals(all[0], 'item2')
+-        self.assertEquals(all[1], 'item3')
++        self.assertEqual(all[0], 'item2')
++        self.assertEqual(all[1], 'item3')
+ 
+     def test_get_tokenized_data_all_chained(self):
+         scope = idgen.generate(__name__)
+@@ -224,9 +224,9 @@
+ 
+         all = analysis.all(sample_key)
+ 
+-        self.assertEquals(all[0], 'item2')
+-        self.assertEquals(all[1], 'item1')
+-        self.assertEquals(all[2], 'item3')
++        self.assertEqual(all[0], 'item2')
++        self.assertEqual(all[1], 'item1')
++        self.assertEqual(all[2], 'item3')
+ 
+     def test_get_tokenized_data_filter(self):
+         scope = idgen.generate(__name__)
+@@ -243,10 +243,10 @@
+         top = analysis.top(sample_key)
+ 
+         filtered = analysis.filter(lambda p: p.startswith(sample_key))
+-        filtered_keys = filtered.keys()
+-
+-        self.assertEquals(filtered['d']['sum'], 7)
+-        self.assertEquals(filtered['dddd']['sum'], 2)
++        filtered_keys = list(filtered.keys())
++
++        self.assertEqual(filtered['d']['sum'], 7)
++        self.assertEqual(filtered['dddd']['sum'], 2)
+ 
+     def test_get_tokenized_data_scores_top_filter_more_data(self):
+         scope = idgen.generate(__name__)
+@@ -261,9 +261,9 @@
+         scores = analysis.scores(sample_key)
+         top = analysis.top(sample_key)
+         filtered = analysis.filter(lambda p: p.startswith(sample_key[0]))
+-        filtered_keys = filtered.keys()
++        filtered_keys = list(filtered.keys())
+         for p in filtered_keys:
+-            self.assertEquals(p[0], sample_key[0])
++            self.assertEqual(p[0], sample_key[0])
+             self.assertTrue(p in terms)
+ 
+     def test_get_tokenized_data_serialize(self):
+@@ -283,13 +283,13 @@
+         
+         serialized = analysis.serialize(filtered)
+         
+-        filtered_keys = filtered.keys()
++        filtered_keys = list(filtered.keys())
+ 
+         self.assertGreater(len(filtered_keys), len(serialized))
+ 
+         items = self.provider.get(scope, serialized)
+ 
+-        self.assertEquals(len(items), 3)
++        self.assertEqual(len(items), 3)
+ 
+     def test_get_tokenize_data_highlight(self):
+         scope = idgen.generate(__name__)
+@@ -309,7 +309,7 @@
+ 
+         highlighted = analysis.highlight(sample_key, p['title'], '<{{_}}>')
+         
+-        self.assertEquals(highlighted, 'n n z c c c <d> <d> <d> dddd')
++        self.assertEqual(highlighted, 'n n z c c c <d> <d> <d> dddd')
+ 
+     def test_dumpindices_for_all(self):
+         scope1 = idgen.generate(__name__)
+@@ -326,8 +326,8 @@
+         self.provider.textIndex(scope2, scope2_index)
+ 
+         all = self.provider.dumpindices()
+-        self.assertEquals(all[scope1], scope1_index)
+-        self.assertEquals(all[scope2], scope2_index)
++        self.assertEqual(all[scope1], scope1_index)
++        self.assertEqual(all[scope2], scope2_index)
+ 
+     def test_dumpindices_for_single_scope(self):
+         scope1 = idgen.generate(__name__)
+@@ -342,7 +342,7 @@
+             "headings": { "weight": 2 }
+         })
+ 
+-        self.assertEquals(self.provider.dumpindices(scope1), scope1_index)
++        self.assertEqual(self.provider.dumpindices(scope1), scope1_index)
+ 
+     def test_dumpindices_for_wrong_scope(self):
+         self.assertIsNone(self.provider.dumpindices('asdfasdf'))

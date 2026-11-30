@@ -1,0 +1,32 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/ConcordanceCrawler-1.0.2/ConcordanceCrawler/core/segmenter.py:51: SyntaxWarning: invalid escape sequence '\.'
+  chunks = re.split("([\n\.\?\!])", text)
+E
+======================================================================
+ERROR: ConcordanceCrawler.tests (unittest.loader._FailedTest.ConcordanceCrawler.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: ConcordanceCrawler.tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/ConcordanceCrawler-1.0.2/ConcordanceCrawler/tests/__init__.py", line 1, in <module>
+    from ConcordanceCrawler.tests.visitor_tests import TestVisitor
+  File "/work/src/ConcordanceCrawler-1.0.2/ConcordanceCrawler/tests/visitor_tests.py", line 3, in <module>
+    from ConcordanceCrawler.core.visitor import Visitor
+  File "/work/src/ConcordanceCrawler-1.0.2/ConcordanceCrawler/core/visitor.py", line 12, in <module>
+    import ConcordanceCrawler.core.urlrequest as urlrequest
+  File "/work/src/ConcordanceCrawler-1.0.2/ConcordanceCrawler/core/urlrequest.py", line 3, in <module>
+    import stopit
+  File "/tmp/.local/lib/python3.13/site-packages/stopit/__init__.py", line 10, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

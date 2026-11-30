@@ -1,0 +1,47 @@
+--- a/tests/test_integration.py
++++ b/tests/test_integration.py
+@@ -156,7 +156,7 @@
+                                           expected_fit_result = expected_fit_result,
+                                           minuit = minuit) is True
+     # Check the components
+-    for fit_type, fit_component in rp_fit.components.items():
++    for fit_type, fit_component in list(rp_fit.components.items()):
+         assert compare_fit_result_to_expected(
+             fit_result = fit_component.fit_result,
+             expected_fit_result = expected_rp_fit.components[fit_type].fit_result
+@@ -202,7 +202,7 @@
+                                           expected_fit_result = expected_fit_result,
+                                           minuit = minuit) is True
+     # Check the components
+-    for fit_type, fit_component in rp_fit.components.items():
++    for fit_type, fit_component in list(rp_fit.components.items()):
+         assert compare_fit_result_to_expected(
+             fit_result = fit_component.fit_result,
+             expected_fit_result = expected_rp_fit.components[fit_type].fit_result
+@@ -248,7 +248,7 @@
+                                           expected_fit_result = expected_fit_result,
+                                           minuit = minuit) is True
+     # Check the components
+-    for fit_type, fit_component in rp_fit.components.items():
++    for fit_type, fit_component in list(rp_fit.components.items()):
+         assert compare_fit_result_to_expected(
+             fit_result = fit_component.fit_result,
+             expected_fit_result = expected_rp_fit.components[fit_type].fit_result
+@@ -279,7 +279,7 @@
+     np.testing.assert_allclose(inclusive_component.evaluate_fit(x), expected_inclusive_component_values)
+ 
+     # Check that we've properly transfered the fit results to the summary components.
+-    for fit_type, fit_component in rp_fit.components.items():
++    for fit_type, fit_component in list(rp_fit.components.items()):
+         if fit_type.orientation in summary_components:
+             assert compare_fit_result_to_expected(fit_result = summary_components[fit_type.orientation].fit_result,
+                                                   expected_fit_result = fit_component.fit_result) is True
+@@ -348,7 +348,7 @@
+                                list(expected_rp_fit.fit_result.correlation_matrix.values()))
+     # Check the components
+     for (fit_type, fit_component), (expected_fit_type, expected_fit_component) in \
+-            zip(rp_fit.components.items(), expected_rp_fit.components.items()):
++            zip(list(rp_fit.components.items()), list(expected_rp_fit.components.items())):
+         assert fit_type == expected_fit_type
+         assert compare_fit_result_to_expected(fit_result = fit_component.fit_result,
+                                               expected_fit_result = expected_fit_component.fit_result) is True

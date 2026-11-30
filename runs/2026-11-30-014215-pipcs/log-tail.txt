@@ -1,0 +1,60 @@
+            # The module we're checking against is the module we're
+            # currently in (dataclasses.py).
+            dataclasses = sys.modules[__name__]
+            if (_is_initvar(a_type, dataclasses)
+                or (isinstance(f.type, str)
+                    and _is_type(f.type, cls, dataclasses, dataclasses.InitVar,
+                                 _is_initvar))):
+                f._field_type = _FIELD_INITVAR
+        # Validations for individual fields.  This is delayed until now,
+        # instead of in the Field() constructor, since only here do we
+        # know the field name, which allows for better error reporting.
+        # Special restrictions for ClassVar and InitVar.
+        if f._field_type in (_FIELD_CLASSVAR, _FIELD_INITVAR):
+            if f.default_factory is not MISSING:
+                raise TypeError(f'field {f.name} cannot have a '
+                                'default factory')
+            # Should I check for other field settings? default_factory
+            # seems the most serious to check for.  Maybe add others.  For
+            # example, how about init=False (or really,
+            # init=<not-the-default-init-value>)?  It makes no sense for
+            # ClassVar and InitVar to specify init=<anything>.
+        # kw_only validation and assignment.
+        if f._field_type in (_FIELD, _FIELD_INITVAR):
+            # For real and InitVar fields, if kw_only wasn't specified use the
+            # default value.
+            if f.kw_only is MISSING:
+                f.kw_only = default_kw_only
+        else:
+            # Make sure kw_only isn't set for ClassVars
+            assert f._field_type is _FIELD_CLASSVAR
+            if f.kw_only is not MISSING:
+                raise TypeError(f'field {f.name} is a ClassVar but specifies '
+                                'kw_only')
+        # For real fields, disallow mutable defaults.  Use unhashable as a proxy
+        # indicator for mutability.  Read the __hash__ attribute from the class,
+        # not the instance.
+        if f._field_type is _FIELD and f.default.__class__.__hash__ is None:
+>           raise ValueError(f'mutable default {type(f.default)} for field '
+                             f'{f.name} is not allowed: use default_factory')
+E           ValueError: mutable default <class 'pipcs.pipcs.Choices'> for field choice_variable is not allowed: use default_factory
+/usr/local/lib/python3.13/dataclasses.py:860: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_config.py::TestChoices::test_default - ValueError: mutable ...
+FAILED tests/test_config.py::TestChoices::test_invalid_choices - ValueError: ...
+FAILED tests/test_config.py::TestChoices::test_required_error - ValueError: m...
+FAILED tests/test_config.py::TestChoices::test_to_dict - ValueError: mutable ...
+FAILED tests/test_config.py::TestChoices::test_valid_default - ValueError: mu...
+FAILED tests/test_config.py::TestCondition::test_in - ValueError: mutable def...
+FAILED tests/test_config.py::TestCondition::test_logic - ValueError: mutable ...
+FAILED tests/test_config.py::TestCondition::test_required_error - ValueError:...
+FAILED tests/test_config.py::TestCondition::test_value - ValueError: mutable ...
+FAILED tests/test_config.py::TestConfig::test_default_choice - ValueError: mu...
+FAILED tests/test_config.py::TestConfig::test_get_value - ValueError: mutable...
+FAILED tests/test_config.py::TestConfig::test_missing - ValueError: mutable d...
+FAILED tests/test_config.py::TestConfig::test_to_dict - ValueError: mutable d...
+FAILED tests/test_config.py::TestConfig::test_update - ValueError: mutable de...
+FAILED tests/test_config.py::TestConfig::test_user_variables - ValueError: mu...
+15 failed, 2 passed in 0.33s
+===RUNNER===pytest
+===DONE===

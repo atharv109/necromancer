@@ -1,0 +1,21 @@
+ImportError while loading conftest '/work/src/ktdk-0.4.2/tests/conftest.py'.
+tests/conftest.py:1: in <module>
+    from ktdk import log_config
+ktdk/__init__.py:5: in <module>
+    from ktdk.core.reporters import Reporters
+ktdk/core/__init__.py:1: in <module>
+    from .tests import Test
+ktdk/core/tests.py:6: in <module>
+    from ktdk.core.mixins import CheckedMixin, ReportableMixin
+ktdk/core/mixins.py:8: in <module>
+    from ktdk.runtime.context import Context
+ktdk/runtime/__init__.py:1: in <module>
+    from .context import Context
+ktdk/runtime/context.py:8: in <module>
+    from ktdk.config import ConfigPaths, ConfigPropMixin
+ktdk/config.py:167: in <module>
+    class Config(collections.MutableMapping, ConfigPropMixin):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'collections' has no attribute 'MutableMapping'
+===RUNNER===pytest
+===DONE===

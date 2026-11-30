@@ -1,0 +1,9 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+test/test_token.py::TestProjectTokenBuilder::test_expiration
+  /work/src/reflect-0.3.0/test/test_token.py:40: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expiration = datetime.datetime.utcnow() + datetime.timedelta(minutes=15)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 0.05s
+===RUNNER===pytest
+===DONE===

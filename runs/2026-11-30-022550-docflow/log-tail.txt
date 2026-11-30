@@ -1,0 +1,14 @@
+.......................F.                                                [100%]
+=================================== FAILURES ===================================
+_____________________ TestWorkflow.test_transition_signal ______________________
+self = <tests.test_docflow.TestWorkflow testMethod=test_transition_signal>
+    def test_transition_signal(self):
+>       @MyDocumentWorkflow.submit.signal.connect
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'connect'
+tests/test_docflow.py:195: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_docflow.py::TestWorkflow::test_transition_signal - Attribut...
+1 failed, 24 passed in 0.04s
+===RUNNER===pytest
+===DONE===

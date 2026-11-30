@@ -1,0 +1,60 @@
+swagger_schema/tests/test_info.py: 17 warnings
+swagger_schema/tests/test_items.py: 6 warnings
+swagger_schema/tests/test_license.py: 3 warnings
+swagger_schema/tests/test_parameter.py: 1 warning
+swagger_schema/tests/test_response.py: 6 warnings
+swagger_schema/tests/test_schema.py: 20 warnings
+  /tmp/.local/lib/python3.13/site-packages/schematics/transforms.py:103: SchematicsDeprecationWarning: Call to deprecated function _valid_input_keys.
+    all_fields = schema._valid_input_keys
+swagger_schema/tests/test_contact.py: 1 warning
+swagger_schema/tests/test_external_documentation.py: 1 warning
+swagger_schema/tests/test_full_example.py: 8 warnings
+swagger_schema/tests/test_license.py: 1 warning
+swagger_schema/tests/test_parameter.py: 1 warning
+swagger_schema/tests/test_response.py: 1 warning
+swagger_schema/tests/test_schema.py: 16 warnings
+  /tmp/.local/lib/python3.13/site-packages/schematics/transforms.py:249: SchematicsDeprecationWarning: Call to deprecated function _options.
+    if schema._options.export_order:
+swagger_schema/tests/test_contact.py: 1 warning
+swagger_schema/tests/test_external_documentation.py: 1 warning
+swagger_schema/tests/test_full_example.py: 8 warnings
+swagger_schema/tests/test_license.py: 1 warning
+swagger_schema/tests/test_parameter.py: 1 warning
+swagger_schema/tests/test_response.py: 1 warning
+swagger_schema/tests/test_schema.py: 16 warnings
+  /tmp/.local/lib/python3.13/site-packages/schematics/transforms.py:255: SchematicsDeprecationWarning: Call to deprecated function _options.
+    schema._options.roles.get(context.role))
+swagger_schema/tests/test_contact.py: 1 warning
+swagger_schema/tests/test_external_documentation.py: 1 warning
+swagger_schema/tests/test_full_example.py: 8 warnings
+swagger_schema/tests/test_license.py: 1 warning
+swagger_schema/tests/test_parameter.py: 1 warning
+swagger_schema/tests/test_response.py: 1 warning
+swagger_schema/tests/test_schema.py: 16 warnings
+  /tmp/.local/lib/python3.13/site-packages/schematics/transforms.py:261: SchematicsDeprecationWarning: Call to deprecated function _options.
+    filter_func = schema._options.roles.get("default")
+swagger_schema/tests/test_contact.py: 3 warnings
+swagger_schema/tests/test_external_documentation.py: 2 warnings
+swagger_schema/tests/test_full_example.py: 482 warnings
+swagger_schema/tests/test_license.py: 2 warnings
+swagger_schema/tests/test_parameter.py: 21 warnings
+swagger_schema/tests/test_response.py: 59 warnings
+swagger_schema/tests/test_schema.py: 566 warnings
+  /tmp/.local/lib/python3.13/site-packages/schematics/deprecated.py:65: SchematicsDeprecationWarning: Call to deprecated function _options.
+    return super(class_property, self).__get__(type, type)
+swagger_schema/tests/test_full_example.py: 18 warnings
+swagger_schema/tests/test_response.py: 2 warnings
+swagger_schema/tests/test_schema.py: 2 warnings
+  /tmp/.local/lib/python3.13/site-packages/schematics/deprecated.py:65: SchematicsDeprecationWarning: Call to deprecated function fields.
+    return super(class_property, self).__get__(type, type)
+swagger_schema/tests/test_info.py: 20 warnings
+swagger_schema/tests/test_items.py: 51 warnings
+swagger_schema/tests/test_license.py: 1 warning
+swagger_schema/tests/test_response.py: 52 warnings
+swagger_schema/tests/test_schema.py: 30 warnings
+  /tmp/.local/lib/python3.13/site-packages/schematics/validate.py:91: SchematicsDeprecationWarning: Call to deprecated function _validator_functions.
+    atom.name in schema._validator_functions
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+31 passed, 1490 warnings in 0.11s
+===RUNNER===pytest
+===DONE===

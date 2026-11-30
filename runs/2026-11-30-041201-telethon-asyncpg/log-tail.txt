@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+      copying asyncpg/protocol/protocol.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+      copying asyncpg/protocol/protocol.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+      copying asyncpg/protocol/scram.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+      copying asyncpg/protocol/scram.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+      copying asyncpg/protocol/settings.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+      copying asyncpg/protocol/settings.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+      creating build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+      copying asyncpg/protocol/codecs/__init__.py -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+      copying asyncpg/protocol/codecs/array.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+      copying asyncpg/protocol/codecs/base.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+      copying asyncpg/protocol/codecs/base.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+      copying asyncpg/protocol/codecs/pgproto.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+      copying asyncpg/protocol/codecs/range.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+      copying asyncpg/protocol/codecs/record.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+      copying asyncpg/protocol/codecs/textutils.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+      creating build/lib.linux-x86_64-cpython-313/asyncpg/protocol/record
+      copying asyncpg/protocol/record/__init__.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/record
+      copying asyncpg/protocol/record/recordobj.c -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/record
+      copying asyncpg/protocol/record/recordobj.h -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/record
+      running build_ext
+      building 'asyncpg.pgproto.pgproto' extension
+      gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -I/usr/local/include/python3.13 -c asyncpg/pgproto/pgproto.c -o build/temp.linux-x86_64-cpython-313/asyncpg/pgproto/pgproto.o -O2 -fsigned-char -Wall -Wsign-compare -Wconversion
+      error: [Errno 2] No such file or directory: 'gcc'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for asyncpg
+  Building wheel for pyaes (pyproject.toml): started
+  Building wheel for pyaes (pyproject.toml): finished with status 'done'
+  Created wheel for pyaes: filename=pyaes-1.6.1-py3-none-any.whl size=26422 sha256=021ffb5b3de704c953513d0252648718dc130a85a281a39cbcf8679d417fd9dd
+  Stored in directory: /tmp/.cache/pip/wheels/cf/2b/cc/2cd1fc992150692e118eb782ca44536ebc2b566823353085ba
+Successfully built telethon_asyncpg pyaes
+Failed to build asyncpg
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> asyncpg

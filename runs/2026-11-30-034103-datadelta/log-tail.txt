@@ -1,0 +1,60 @@
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+  /work/src/datadelta-0.0.2/src/datadelta/datadelta.py:67: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    df_summary.reset_index(drop=True, inplace=True)
+test_datadelta.py::TestDataDelta::test_equal_dataframes
+test_datadelta.py::TestDataDelta::test_removed_columns
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+  /work/src/datadelta-0.0.2/src/datadelta/datadelta.py:253: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    combined_df.dropna(inplace=True)
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_main_case
+  /work/src/datadelta-0.0.2/src/datadelta/datadelta.py:207: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+    records_in_both_tables), columns_in_both_tables].sort_values(primary_key).reset_index(drop=True).fillna("na")
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_main_case
+  /work/src/datadelta-0.0.2/src/datadelta/datadelta.py:209: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+    records_in_both_tables), columns_in_both_tables].sort_values(primary_key).reset_index(drop=True).fillna("na")
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+  /work/src/datadelta-0.0.2/src/datadelta/datadelta.py:321: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    prop_of_record_changes_by_col.rename(columns={"index": "column_names",
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+  /work/src/datadelta-0.0.2/src/datadelta/datadelta.py:327: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    prop_of_record_changes_by_col.sort_values(
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+  /work/src/datadelta-0.0.2/src/datadelta/datadelta.py:330: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    prop_of_record_changes_by_col.reset_index(drop=True, inplace=True)
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+  /work/src/datadelta-0.0.2/src/datadelta/datadelta.py:387: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    record_changes_comparison_df.set_index(primary_key, inplace=True)
+test_datadelta.py::TestDataDelta::test_main_case
+test_datadelta.py::TestDataDelta::test_column_subset_case
+  /work/src/datadelta-0.0.2/src/datadelta/datadelta.py:392: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    record_changes_comparison_df.reset_index(inplace=True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test_datadelta.py::TestDataDelta::test_main_case - ModuleNotFoundError:...
+ERROR test_datadelta.py::TestDataDelta::test_column_subset_case - ModuleNotFo...
+2 passed, 56 warnings, 2 errors in 0.53s
+===RUNNER===pytest
+===DONE===

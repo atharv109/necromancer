@@ -1,0 +1,33 @@
+.......EE.                                                               [100%]
+==================================== ERRORS ====================================
+__________ ERROR at setup of TestXmlFactory.test_pretty_xml_to_stream __________
+file /work/src/zerotk.xml_factory-0.1.2/tests/test_xml_factory.py, line 197
+      def test_pretty_xml_to_stream(self, datadir):
+E       fixture 'datadir' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/zerotk.xml_factory-0.1.2/tests/test_xml_factory.py:197
+___________ ERROR at setup of TestXmlFactory.test_pretty_xml_to_file ___________
+file /work/src/zerotk.xml_factory-0.1.2/tests/test_xml_factory.py, line 215
+      def test_pretty_xml_to_file(self, datadir):
+E       fixture 'datadir' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/zerotk.xml_factory-0.1.2/tests/test_xml_factory.py:215
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: doctest_glob
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_xml_factory.py: 28 warnings
+  /tmp/.local/lib/python3.13/site-packages/zerotk/xml_factory/_xml_factory.py:192: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if element:
+tests/test_xml_factory.py: 12 warnings
+  /tmp/.local/lib/python3.13/site-packages/zerotk/xml_factory/_xml_factory.py:157: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+    if element:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_xml_factory.py::TestXmlFactory::test_pretty_xml_to_stream
+ERROR tests/test_xml_factory.py::TestXmlFactory::test_pretty_xml_to_file
+8 passed, 41 warnings, 2 errors in 0.05s
+===RUNNER===pytest
+===DONE===

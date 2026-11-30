@@ -1,0 +1,37 @@
+test/test_factory.py::test_factory_get_sink 
+-------------------------------- live log call ---------------------------------
+2026-11-30 01:30:35 [    INFO] [Factory.get_sink|in] ({'class': 'DummyPipelineSink', 'module': 'tgedr.pipeline.common.impl.dummy', 'config': {'s': 2, 'valid': True}}) (factory.py:36)
+2026-11-30 01:30:35 [    INFO] [Factory.__get|in] ({'class': 'DummyPipelineSink', 'module': 'tgedr.pipeline.common.impl.dummy', 'config': {'s': 2, 'valid': True}}, <class 'tgedr.pipeline.common.sink.PipelineSink'>) (factory.py:16)
+2026-11-30 01:30:35 [    INFO] [Factory.__get] loading PipelineComponent tgedr.pipeline.common.impl.dummy.DummyPipelineSink (factory.py:29)
+2026-11-30 01:30:35 [    INFO] [__init__|in] ({'s': 2, 'valid': True}) (common.py:35)
+2026-11-30 01:30:35 [    INFO] [__init__|out] (common.py:38)
+2026-11-30 01:30:35 [    INFO] [Factory.__get|out] =>  <tgedr.pipeline.common.impl.dummy.DummyPipelineSink object at 0x7be473f26270> (factory.py:31)
+2026-11-30 01:30:35 [    INFO] [Factory.get_sink|out] =>  <tgedr.pipeline.common.impl.dummy.DummyPipelineSink object at 0x7be473f26270> (factory.py:38)
+PASSED                                                                   [ 25%]
+test/test_factory.py::test_factory_get_source 
+-------------------------------- live log call ---------------------------------
+2026-11-30 01:30:35 [    INFO] [Factory.get_source|in] ({'class': 'DummyPipelineSource', 'module': 'tgedr.pipeline.common.impl.dummy', 'config': {'s': 2, 'valid': True}}) (factory.py:43)
+2026-11-30 01:30:35 [    INFO] [Factory.__get|in] ({'class': 'DummyPipelineSource', 'module': 'tgedr.pipeline.common.impl.dummy', 'config': {'s': 2, 'valid': True}}, <class 'tgedr.pipeline.common.source.PipelineSource'>) (factory.py:16)
+2026-11-30 01:30:35 [    INFO] [Factory.__get] loading PipelineComponent tgedr.pipeline.common.impl.dummy.DummyPipelineSource (factory.py:29)
+2026-11-30 01:30:35 [    INFO] [__init__|in] ({'s': 2, 'valid': True}) (common.py:35)
+2026-11-30 01:30:35 [    INFO] [__init__|out] (common.py:38)
+2026-11-30 01:30:35 [    INFO] [Factory.__get|out] =>  <tgedr.pipeline.common.impl.dummy.DummyPipelineSource object at 0x7be473f25550> (factory.py:31)
+2026-11-30 01:30:35 [    INFO] [Factory.get_source|out] =>  <tgedr.pipeline.common.impl.dummy.DummyPipelineSource object at 0x7be473f25550> (factory.py:45)
+PASSED                                                                   [ 50%]
+test/test_factory.py::test_factory_get_not_valid_source 
+-------------------------------- live log call ---------------------------------
+2026-11-30 01:30:35 [    INFO] [Factory.get_source|in] ({'class': 'DummyPipelineSource', 'module': 'tgedr.pipeline.common.impl.dummy', 'config': {'s': 7, 'valid': False}}) (factory.py:43)
+2026-11-30 01:30:35 [    INFO] [Factory.__get|in] ({'class': 'DummyPipelineSource', 'module': 'tgedr.pipeline.common.impl.dummy', 'config': {'s': 7, 'valid': False}}, <class 'tgedr.pipeline.common.source.PipelineSource'>) (factory.py:16)
+2026-11-30 01:30:35 [    INFO] [Factory.__get] loading PipelineComponent tgedr.pipeline.common.impl.dummy.DummyPipelineSource (factory.py:29)
+2026-11-30 01:30:35 [    INFO] [__init__|in] ({'s': 7, 'valid': False}) (common.py:35)
+PASSED                                                                   [ 75%]
+test/test_factory.py::test_factory_get_not_valid_sink 
+-------------------------------- live log call ---------------------------------
+2026-11-30 01:30:35 [    INFO] [Factory.get_sink|in] ({'class': 'DummyPipelineSink', 'module': 'tgedr.pipeline.common.impl.dummy', 'config': {'s': 2, 'valid': False}}) (factory.py:36)
+2026-11-30 01:30:35 [    INFO] [Factory.__get|in] ({'class': 'DummyPipelineSink', 'module': 'tgedr.pipeline.common.impl.dummy', 'config': {'s': 2, 'valid': False}}, <class 'tgedr.pipeline.common.sink.PipelineSink'>) (factory.py:16)
+2026-11-30 01:30:35 [    INFO] [Factory.__get] loading PipelineComponent tgedr.pipeline.common.impl.dummy.DummyPipelineSink (factory.py:29)
+2026-11-30 01:30:35 [    INFO] [__init__|in] ({'s': 2, 'valid': False}) (common.py:35)
+PASSED                                                                   [100%]
+============================== 4 passed in 0.01s ===============================
+===RUNNER===pytest
+===DONE===

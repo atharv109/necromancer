@@ -1,0 +1,26 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: typpy (unittest.loader._FailedTest.typpy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: typpy
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/typpy-0.4.0/typpy/__init__.py", line 3, in <module>
+    from .__main__ import run, type_check
+  File "/work/src/typpy-0.4.0/typpy/__main__.py", line 10, in <module>
+    from typpy.type_checker import TypeChecker
+  File "/work/src/typpy-0.4.0/typpy/type_checker.py", line 13, in <module>
+    from typpy.expression import check_expression
+ModuleNotFoundError: No module named 'typpy.expression'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

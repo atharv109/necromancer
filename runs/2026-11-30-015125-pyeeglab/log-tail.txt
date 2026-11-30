@@ -1,0 +1,28 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: pyeeglab (unittest.loader._FailedTest.pyeeglab)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: pyeeglab
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/PyEEGLab-0.10.0/pyeeglab/__init__.py", line 8, in <module>
+    from .preprocess import *
+  File "/work/src/PyEEGLab-0.10.0/pyeeglab/preprocess/__init__.py", line 1, in <module>
+    from .features import *
+  File "/work/src/PyEEGLab-0.10.0/pyeeglab/preprocess/features/__init__.py", line 2, in <module>
+    from .stat_features import Mean, Variance, Skewness, Kurtosis, ZeroCrossing, AbsoluteArea, PeakToPeak
+  File "/work/src/PyEEGLab-0.10.0/pyeeglab/preprocess/features/stat_features.py", line 5, in <module>
+    from scipy.integrate import simps
+ImportError: cannot import name 'simps' from 'scipy.integrate' (/tmp/.local/lib/python3.13/site-packages/scipy/integrate/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

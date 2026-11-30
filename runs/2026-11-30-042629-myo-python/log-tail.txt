@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+test/test_import.py::test_import
+  /work/src/myo-python-1.0.5/myo/_ffi.py:187: SyntaxWarning: invalid escape sequence '\s'
+    string = re.sub('^\s*#.*$', '', string, flags=re.M)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.04s
+===RUNNER===pytest
+===DONE===

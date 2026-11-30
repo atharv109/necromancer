@@ -1,0 +1,12 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/swagger-bundler-0.1.10.6/swagger_bundler/context.py:130: SyntaxWarning: invalid escape sequence '\S'
+  IDENTIFIER_RX = re.compile("^(\S+)\s+as\s+(\S+)$")  # e.g. "foo.yaml as F"
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

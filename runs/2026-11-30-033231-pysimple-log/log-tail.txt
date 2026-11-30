@@ -1,0 +1,11 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+simplelog/utils/json_log_formatter.py:120: 10 warnings
+simplelog/tests/test_json_format_basic.py: 4 warnings
+simplelog/tests/test_json_formatter_set_level.py: 20 warnings
+  /work/src/pysimple-log-0.0.5/simplelog/utils/json_log_formatter.py:120: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    extra['time'] = datetime.utcnow()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 34 warnings in 5.54s
+===RUNNER===pytest
+===DONE===

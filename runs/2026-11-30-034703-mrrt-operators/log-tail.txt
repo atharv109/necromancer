@@ -1,0 +1,60 @@
+ImportError while importing test module '/work/src/mrrt.operators-0.2.1/mrrt/operators/tests/test_fft.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mrrt/__init__.py:1: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_______ ERROR collecting mrrt/operators/tests/test_finite_difference.py ________
+ImportError while importing test module '/work/src/mrrt.operators-0.2.1/mrrt/operators/tests/test_finite_difference.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mrrt/__init__.py:1: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+__________ ERROR collecting mrrt/operators/tests/test_ortho_matrix.py __________
+ImportError while importing test module '/work/src/mrrt.operators-0.2.1/mrrt/operators/tests/test_ortho_matrix.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mrrt/__init__.py:1: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_______________ ERROR collecting mrrt/operators/tests/test_tv.py _______________
+ImportError while importing test module '/work/src/mrrt.operators-0.2.1/mrrt/operators/tests/test_tv.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mrrt/__init__.py:1: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR mrrt/operators/linop/tests/test_blkop.py
+ERROR mrrt/operators/linop/tests/test_linop.py
+ERROR mrrt/operators/tests/test_array_linop.py
+ERROR mrrt/operators/tests/test_basic_linops.py
+ERROR mrrt/operators/tests/test_block.py
+ERROR mrrt/operators/tests/test_composite.py
+ERROR mrrt/operators/tests/test_dct.py
+ERROR mrrt/operators/tests/test_dwt.py
+ERROR mrrt/operators/tests/test_fft.py
+ERROR mrrt/operators/tests/test_finite_difference.py
+ERROR mrrt/operators/tests/test_ortho_matrix.py
+ERROR mrrt/operators/tests/test_tv.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 12 errors during collection !!!!!!!!!!!!!!!!!!!
+12 errors in 0.34s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/sql/coercions.py:528: in _raise_for_expected
+    raise exc.ArgumentError(msg, code=code) from err
+E   sqlalchemy.exc.ArgumentError: Column expression, FROM clause, or other columns clause element expected, got [BindParameter('network_protocol', None, type_=Enum('IPv4', 'IPv6', name='networkprotocol')), BindParameter('transport_protocol', None, type_=Enum('UDP', 'TCP', name='transportprotocol')), BindParameter('port_number', None, type_=Integer()), Column('app_id', Integer(), ForeignKey('app.id'), table=<executable>, nullable=False)]. Did you mean to say select(BindParameter('network_protocol', None, type_=Enum('IPv4', 'IPv6', name='networkprotocol')), BindParameter('transport_protocol', None, type_=Enum('UDP', 'TCP', name='transportprotocol')), BindParameter('port_number', None, type_=Integer()), Column('app_id', Integer(), ForeignKey('app.id'), table=<executable>, nullable=False))?
+__________________ ERROR collecting kios/tests/test_system.py __________________
+kios/tests/test_system.py:27: in <module>
+    from .helper import get_test_data
+kios/tests/helper.py:34: in <module>
+    from kios import factory
+kios/factory.py:32: in <module>
+    from .db import PersistenceManager, SessionManager, Base
+kios/db.py:128: in <module>
+    _app_id_select = select([bindparam(NETWORK_PROTOCOL, type_=Enum(NetworkProtocol)),
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/sql/_selectable_constructors.py:617: in select
+    return Select(*entities)
+           ^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/sql/selectable.py:5668: in __init__
+    coercions.expect(
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/sql/coercions.py:405: in expect
+    resolved = impl._literal_coercion(
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/sql/coercions.py:644: in _literal_coercion
+    self._raise_for_expected(element, argname)
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/sql/coercions.py:1150: in _raise_for_expected
+    return super()._raise_for_expected(
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/sql/coercions.py:705: in _raise_for_expected
+    super()._raise_for_expected(
+/tmp/.local/lib/python3.13/site-packages/sqlalchemy/sql/coercions.py:528: in _raise_for_expected
+    raise exc.ArgumentError(msg, code=code) from err
+E   sqlalchemy.exc.ArgumentError: Column expression, FROM clause, or other columns clause element expected, got [BindParameter('network_protocol', None, type_=Enum('IPv4', 'IPv6', name='networkprotocol')), BindParameter('transport_protocol', None, type_=Enum('UDP', 'TCP', name='transportprotocol')), BindParameter('port_number', None, type_=Integer()), Column('app_id', Integer(), ForeignKey('app.id'), table=<executable>, nullable=False)]. Did you mean to say select(BindParameter('network_protocol', None, type_=Enum('IPv4', 'IPv6', name='networkprotocol')), BindParameter('transport_protocol', None, type_=Enum('UDP', 'TCP', name='transportprotocol')), BindParameter('port_number', None, type_=Integer()), Column('app_id', Integer(), ForeignKey('app.id'), table=<executable>, nullable=False))?
+=============================== warnings summary ===============================
+kios/db.py:41
+kios/db.py:41
+kios/db.py:41
+kios/db.py:41
+kios/db.py:41
+kios/db.py:41
+kios/db.py:41
+  /work/src/kios-0.1/kios/db.py:41: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+kios/db.py:75
+kios/db.py:75
+kios/db.py:75
+kios/db.py:75
+kios/db.py:75
+kios/db.py:75
+kios/db.py:75
+  /work/src/kios-0.1/kios/db.py:75: SADeprecationWarning: Type object <class 'sqlalchemy.sql.sqltypes.Integer'> does not include operator 'and_' in its operator classes.  Using built-in operators (not including custom or overridden operators) outside of a type's stated operator classes is deprecated and will raise InvalidRequestError in a future release
+    order_by=Port.number & Port.transport_protocol & Port.network_protocol)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR kios/tests/test_cli.py - sqlalchemy.exc.ArgumentError: Column expressio...
+ERROR kios/tests/test_core.py - sqlalchemy.exc.ArgumentError: Column expressi...
+ERROR kios/tests/test_db.py - sqlalchemy.exc.ArgumentError: Column expression...
+ERROR kios/tests/test_factory.py - sqlalchemy.exc.ArgumentError: Column expre...
+ERROR kios/tests/test_operations.py - sqlalchemy.exc.ArgumentError: Column ex...
+ERROR kios/tests/test_parser.py - sqlalchemy.exc.ArgumentError: Column expres...
+ERROR kios/tests/test_system.py - sqlalchemy.exc.ArgumentError: Column expres...
+!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!!
+14 warnings, 7 errors in 0.77s
+===RUNNER===pytest
+===DONE===

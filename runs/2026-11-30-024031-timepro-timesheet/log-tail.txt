@@ -1,0 +1,21 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_timesheet.py ___________________
+ImportError while importing test module '/work/src/timepro-timesheet-19.2.1/tests/test_timesheet.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_timesheet.py:1: in <module>
+    from timepro_timesheet.utils import convert_time_string_and_minutes_to_hours
+/tmp/.local/lib/python3.13/site-packages/timepro_timesheet/__init__.py:1: in <module>
+    from .version import __version__
+/tmp/.local/lib/python3.13/site-packages/timepro_timesheet/version.py:1: in <module>
+    from pkg_resources import get_distribution, DistributionNotFound
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/test_timesheet.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s
+===RUNNER===pytest
+===DONE===

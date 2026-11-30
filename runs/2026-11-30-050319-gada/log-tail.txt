@@ -1,0 +1,60 @@
+test/utils.py:66: in main
+    stdout, stderr = test_utils.run(argv)
+                     ^^^^^^^^^^^^^^^^^^^^
+gada/test_utils.py:119: in run
+    gada.main(
+gada/main.py:171: in main
+    run(node=args.node, argv=node_argv, stdin=stdin, stdout=stdout, stderr=stderr)
+gada/main.py:95: in run
+    runner = runners.load(node_config.get("runner", None))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+name = 'generic'
+    def load(name: str):
+        """Load a runner registered in **gada.runners**.
+        This will raise an exception if no runner is found.
+        :param name: runner name
+        :return: runner
+        """
+        import sys
+        import pkgutil
+        import importlib
+>       import pkg_resources
+E       ModuleNotFoundError: No module named 'pkg_resources'
+gada/runners/__init__.py:43: ModuleNotFoundError
+__________________________ RunnersTestCase.test_load ___________________________
+self = <test.test_runners.RunnersTestCase testMethod=test_load>
+    def test_load(self):
+        """Test loading python runner."""
+>       runner = runners.load("generic")
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+test/test_runners.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+name = 'generic'
+    def load(name: str):
+        """Load a runner registered in **gada.runners**.
+        This will raise an exception if no runner is found.
+        :param name: runner name
+        :return: runner
+        """
+        import sys
+        import pkgutil
+        import importlib
+>       import pkg_resources
+E       ModuleNotFoundError: No module named 'pkg_resources'
+gada/runners/__init__.py:43: ModuleNotFoundError
+=============================== warnings summary ===============================
+gada/test_utils.py::testnodes_path
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but gada/test_utils.py::testnodes_path returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_main.py::MainTestCase::test_main - ModuleNotFoundError: No m...
+FAILED test/test_main.py::MainTestCase::test_main_help - ModuleNotFoundError:...
+FAILED test/test_main.py::MainTestCase::test_main_remainder_args - ModuleNotF...
+FAILED test/test_runners.py::RunnersTestCase::test_load - ModuleNotFoundError...
+4 failed, 11 passed, 1 warning in 0.07s
+===RUNNER===pytest
+===DONE===

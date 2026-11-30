@@ -1,0 +1,60 @@
+        @mock.patch('argparse.ArgumentParser.parse_args',
+                return_value=argparse.Namespace(directory=self.test_dir,out=None,verbose=False,library=None,imports=False))
+        def runThawWithMockArgs(mock_args):
+            with mock.patch('sys.stdout',new=StringIO()) as mock_out:
+                thaw.main()
+                report = mock_out.getvalue()
+                self.assertTrue('1 MAJOR' in report)
+>       runThawWithMockArgs()
+/work/src/thaw-1.0.1/tests/test_flags.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/unittest/mock.py:1432: in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/work/src/thaw-1.0.1/tests/test_flags.py:218: in runThawWithMockArgs
+    thaw.main()
+/work/src/thaw-1.0.1/thaw/thaw.py:392: in main
+    latest_version = get_latest_version(library)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+library_name = 'tablib'
+    def get_latest_version(library_name):
+        '''
+        Takes in library name as string, looks it up on pypi, and returns
+        current version number as string
+        '''
+        url = f"https://pypi.org/project/{library_name}/"
+        try:
+            result = request.urlopen(url)
+            binary_data = result.read()
+            data = binary_data.decode('utf-8')
+            fulltitle = hacky_parse_for_library_title(data)
+            try:
+                name, version = fulltitle.split(' ')
+                return version
+            except:
+                raise WrongAssumptionError('get_latest_version',f"unable to split name and version properly. Full text is: \n{fulltext}")
+                return None
+        except:
+>           raise WrongAssumptionError('get_latest_version',f"unable to connect to {url}")
+E           thaw.thaw.WrongAssumptionError: ('get_latest_version', 'unable to connect to https://pypi.org/project/tablib/')
+/work/src/thaw-1.0.1/thaw/thaw.py:169: WrongAssumptionError
+_____________________ ThawTests.testGetLibrarySourceOther ______________________
+self = <tests.test_thaw.ThawTests testMethod=testGetLibrarySourceOther>
+    def testGetLibrarySourceOther(self):
+>       self.assertEqual(thaw.get_library_source('git+https://github.com/django/django.git@45dfb3641aa4d9828a7c5448d11aa67c7cbd7966',os.getcwd()),'other')
+E       AssertionError: 'pypi' != 'other'
+E       - pypi
+E       + other
+/work/src/thaw-1.0.1/tests/test_thaw.py:129: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_flags.py::ThawTests::testFlagImportsWithFlagAbsent - Assert...
+FAILED tests/test_flags.py::ThawTests::testFlagLibraryWithFlagAbsent - thaw.t...
+FAILED tests/test_flags.py::ThawTests::testFlagOutWithFlagPresent - thaw.thaw...
+FAILED tests/test_flags.py::ThawTests::testFlagVerboseWithFlagAbsent - thaw.t...
+FAILED tests/test_flags.py::ThawTests::testFlagVerboseWithFlagPresent - thaw....
+FAILED tests/test_flags.py::ThawTests::testOptionalDependencies - thaw.thaw.W...
+FAILED tests/test_thaw.py::ThawTests::testGetLibrarySourceOther - AssertionEr...
+7 failed, 39 passed in 1.10s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_storage.py:9: in <module>
+    from microsoft.opentelemetry.exporter.azuremonitor.storage import (
+microsoft/opentelemetry/exporter/azuremonitor/__init__.py:7: in <module>
+    from microsoft.opentelemetry.exporter.azuremonitor.export.trace import AzureMonitorSpanExporter
+microsoft/opentelemetry/exporter/azuremonitor/export/__init__.py:10: in <module>
+    from opentelemetry.sdk.metrics.export import MetricsExportResult
+/tmp/.local/lib/python3.13/site-packages/opentelemetry/sdk/metrics/__init__.py:20: in <module>
+    from opentelemetry import metrics as metrics_api
+/tmp/.local/lib/python3.13/site-packages/opentelemetry/metrics/__init__.py:43: in <module>
+    from opentelemetry.util import _load_meter_provider
+/tmp/.local/lib/python3.13/site-packages/opentelemetry/util/__init__.py:19: in <module>
+    from pkg_resources import iter_entry_points
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________________ ERROR collecting tests/test_utils.py _____________________
+ImportError while importing test module '/work/src/microsoft-opentelemetry-exporter-azuremonitor-1.0.0b1/tests/test_utils.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_utils.py:7: in <module>
+    from microsoft.opentelemetry.exporter.azuremonitor import utils
+microsoft/opentelemetry/exporter/azuremonitor/__init__.py:7: in <module>
+    from microsoft.opentelemetry.exporter.azuremonitor.export.trace import AzureMonitorSpanExporter
+microsoft/opentelemetry/exporter/azuremonitor/export/__init__.py:10: in <module>
+    from opentelemetry.sdk.metrics.export import MetricsExportResult
+/tmp/.local/lib/python3.13/site-packages/opentelemetry/sdk/metrics/__init__.py:20: in <module>
+    from opentelemetry import metrics as metrics_api
+/tmp/.local/lib/python3.13/site-packages/opentelemetry/metrics/__init__.py:43: in <module>
+    from opentelemetry.util import _load_meter_provider
+/tmp/.local/lib/python3.13/site-packages/opentelemetry/util/__init__.py:19: in <module>
+    from pkg_resources import iter_entry_points
+E   ModuleNotFoundError: No module named 'pkg_resources'
+__________________ ERROR collecting tests/trace/test_trace.py __________________
+ImportError while importing test module '/work/src/microsoft-opentelemetry-exporter-azuremonitor-1.0.0b1/tests/trace/test_trace.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/trace/test_trace.py:12: in <module>
+    from opentelemetry.sdk import trace
+/tmp/.local/lib/python3.13/site-packages/opentelemetry/sdk/trace/__init__.py:38: in <module>
+    from opentelemetry import context as context_api
+/tmp/.local/lib/python3.13/site-packages/opentelemetry/context/__init__.py:21: in <module>
+    from pkg_resources import iter_entry_points
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/test_base_exporter.py
+ERROR tests/test_options.py
+ERROR tests/test_storage.py
+ERROR tests/test_utils.py
+ERROR tests/trace/test_trace.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+5 errors in 0.35s
+===RUNNER===pytest
+===DONE===

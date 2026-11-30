@@ -1,0 +1,60 @@
+E           assert '{"dest": "X"...db964a91235"}' == '{"dest": "X"..."p13": false}'
+E             
+E             Skipping 274 identical leading characters in diff, use -v to show
+E             - 13": false}
+E             + 13": false, "nonce": 2, "digest": "ec79ac42b5538bb530d39db964a91235"}
+test/packet_test.py:27: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{'dest': 'X', 'type': '0', 'heartrate': '0.6880033105294446', 'power': '0.9262151635885877', 'cadence': '0.6687505087756451', 'distance': '0.8493214288245319', 'speed': '0.8081459280681044', 'time': '0.0016822901946619284', 'gear': '0.6757053302162086'}
+{'dest': 'X', 'type': '1', 'log': True, 'video': False, 'ant': False, 'video_running': False, 'video_recording': False, 'powermeter_running': False, 'heartrate_running': True, 'speed_running': True, 'calibration': True}
+{'dest': 'X', 'type': '2', 'valore': '5'}
+{'dest': 'X', 'type': '3', 'circonferenza': '0.476318203089684', 'run': '0.24749785885774422', 'log': True, 'csv': True, 'ant': True, 'potenza': '0.5657406710526885', 'led': '0.2983081192114575', 'calibration_value': '0.24270396048043164', 'update': '0.8749344364595137', 'p13': False, 'nonce': 2, 'digest': 'ec79ac42b5538bb530d39db964a91235'}
+_____________________________ TestTaurus.test_init _____________________________
+self = <test.taurus_test.TestTaurus object at 0x73c48718e0d0>
+    def test_init(self):
+>       tau0 = Taurus('0', 'listener0', server=self.server)
+                                               ^^^^^^^^^^^
+E       AttributeError: 'TestTaurus' object has no attribute 'server'
+test/taurus_test.py:18: AttributeError
+_____________________________ TestTaurus.test_data _____________________________
+self = <test.taurus_test.TestTaurus object at 0x73c48718e210>
+    def test_data(self):
+>       tau0 = Taurus('0', 'listener0', server=self.server)
+                                               ^^^^^^^^^^^
+E       AttributeError: 'TestTaurus' object has no attribute 'server'
+test/taurus_test.py:44: AttributeError
+____________________________ TestTaurus.test_state _____________________________
+self = <test.taurus_test.TestTaurus object at 0x73c487142650>
+    def test_state(self):
+>       tau0 = Taurus('0', 'listener0', server=self.server)
+                                               ^^^^^^^^^^^
+E       AttributeError: 'TestTaurus' object has no attribute 'server'
+test/taurus_test.py:103: AttributeError
+___________________________ TestTaurus.test_setting ____________________________
+self = <test.taurus_test.TestTaurus object at 0x73c487142780>
+    def test_setting(self):
+>       tau0 = Taurus('0', 'listener0', server=self.server)
+                                               ^^^^^^^^^^^
+E       AttributeError: 'TestTaurus' object has no attribute 'server'
+test/taurus_test.py:164: AttributeError
+___________________________ TestTaurus.test_receive ____________________________
+self = <test.taurus_test.TestTaurus object at 0x73c486ffe450>
+    def test_receive(self):
+        with pytest.raises(PacketInstanceException):
+>           self.taurus.receive(dict())
+            ^^^^^^^^^^^
+E           AttributeError: 'TestTaurus' object has no attribute 'taurus'
+test/taurus_test.py:229: AttributeError
+=========================== short test summary info ============================
+FAILED test/bike_test.py::TestBike::test_init - AttributeError: 'TestBike' ob...
+FAILED test/bike_test.py::TestBike::test_send - AttributeError: 'TestBike' ob...
+FAILED test/bike_test.py::TestBike::test_receive - AttributeError: 'TestBike'...
+FAILED test/packet_test.py::TestPacket::test_load - assert '{"dest": "X"...db...
+FAILED test/taurus_test.py::TestTaurus::test_init - AttributeError: 'TestTaur...
+FAILED test/taurus_test.py::TestTaurus::test_data - AttributeError: 'TestTaur...
+FAILED test/taurus_test.py::TestTaurus::test_state - AttributeError: 'TestTau...
+FAILED test/taurus_test.py::TestTaurus::test_setting - AttributeError: 'TestT...
+FAILED test/taurus_test.py::TestTaurus::test_receive - AttributeError: 'TestT...
+9 failed, 16 passed in 0.16s
+===RUNNER===pytest
+===DONE===

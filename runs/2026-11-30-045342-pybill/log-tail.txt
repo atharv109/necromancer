@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+      copying src/reportlab/fonts/Vera.ttf -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/VeraBd.ttf -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/VeraBI.ttf -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/VeraIt.ttf -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/_abi____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/_ab_____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/_ai_____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/_a______.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/cobo____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/cob_____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/com_____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/coo_____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/_ebi____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/_eb_____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/_ei_____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/_er_____.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/sy______.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/zd______.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/zx______.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/zy______.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/callig15.pfb -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/fonts/callig15.afm -> build/lib.linux-x86_64-cpython-313/reportlab/fonts
+      copying src/reportlab/lib/hyphen.mashed -> build/lib.linux-x86_64-cpython-313/reportlab/lib
+      running build_ext
+      building 'reportlab.lib._rl_accel' extension
+      gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -I/usr/local/include/python3.13 -c src/rl_addons/rl_accel/_rl_accel.c -o build/temp.linux-x86_64-cpython-313/src/rl_addons/rl_accel/_rl_accel.o
+      error: [Errno 2] No such file or directory: 'gcc'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for reportlab
+Successfully built pybill
+Failed to build reportlab
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> reportlab

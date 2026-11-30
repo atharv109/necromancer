@@ -1,0 +1,60 @@
+  /work/src/repo/tests/mock_connection.py:569: SyntaxWarning: invalid escape sequence '\d'
+    (re.match('/v1/spaces/(\d+)(\/charts/\d+)?$', self.request.uri))))
+tests/mock_connection.py:573
+  /work/src/repo/tests/mock_connection.py:573: SyntaxWarning: invalid escape sequence '\w'
+    re.match('/v1/metrics/([\w_]+)', self.request.uri))
+tests/mock_connection.py:577
+  /work/src/repo/tests/mock_connection.py:577: SyntaxWarning: invalid escape sequence '\w'
+    re.match('/v1/measurements/([\w_]+)', self.request.uri))
+tests/mock_connection.py:581
+  /work/src/repo/tests/mock_connection.py:581: SyntaxWarning: invalid escape sequence '\w'
+    re.match('/v1/%s/([\w_]+).json' % what, self.request.uri))
+tests/mock_connection.py:594
+  /work/src/repo/tests/mock_connection.py:594: SyntaxWarning: invalid escape sequence '\?'
+    return self._method_is('GET') and re.match('/v1/alerts\?name=.+',
+tests/mock_connection.py:599
+  /work/src/repo/tests/mock_connection.py:599: SyntaxWarning: invalid escape sequence '\d'
+    re.match('/v1/alerts/\d+', self.request.uri))
+tests/mock_connection.py:612
+  /work/src/repo/tests/mock_connection.py:612: SyntaxWarning: invalid escape sequence '\?'
+    re.match('/v1/spaces\?name=.+$', self.request.uri))
+tests/mock_connection.py:616
+  /work/src/repo/tests/mock_connection.py:616: SyntaxWarning: invalid escape sequence '\d'
+    re.match('/v1/spaces/\d+$', self.request.uri))
+tests/mock_connection.py:620
+  /work/src/repo/tests/mock_connection.py:620: SyntaxWarning: invalid escape sequence '\d'
+    re.match('/v1/spaces/\d+/charts$', self.request.uri))
+tests/mock_connection.py:624
+  /work/src/repo/tests/mock_connection.py:624: SyntaxWarning: invalid escape sequence '\d'
+    re.match('/v1/spaces/\d+/charts/\d+', self.request.uri))
+tests/mock_connection.py:631
+  /work/src/repo/tests/mock_connection.py:631: SyntaxWarning: invalid escape sequence '\d'
+    re.match('/v1/spaces/\d+/charts$', self.request.uri))
+tests/mock_connection.py:635
+  /work/src/repo/tests/mock_connection.py:635: SyntaxWarning: invalid escape sequence '\d'
+    re.match('/v1/spaces/\d+$', self.request.uri))
+tests/mock_connection.py:639
+  /work/src/repo/tests/mock_connection.py:639: SyntaxWarning: invalid escape sequence '\d'
+    re.match('/v1/spaces/\d+/charts/\d+', self.request.uri))
+tests/mock_connection.py:643
+  /work/src/repo/tests/mock_connection.py:643: SyntaxWarning: invalid escape sequence '\d'
+    re.match('/v1/spaces/\d+$', self.request.uri))
+tests/mock_connection.py:647
+  /work/src/repo/tests/mock_connection.py:647: SyntaxWarning: invalid escape sequence '\d'
+    re.match('/v1/spaces/\d+/charts/\d+$', self.request.uri))
+tests/mock_connection.py:657
+  /work/src/repo/tests/mock_connection.py:657: SyntaxWarning: invalid escape sequence '\w'
+    m = re.match('/v1/measurements/([\w_.]+)', self.request.uri)
+tests/mock_connection.py:659
+  /work/src/repo/tests/mock_connection.py:659: SyntaxWarning: invalid escape sequence '\w'
+    m = re.match('/v1/metrics/([\w_.]+)', self.request.uri)
+tests/mock_connection.py:667
+  /work/src/repo/tests/mock_connection.py:667: SyntaxWarning: invalid escape sequence '\w'
+    m = re.match('/v1/alerts/([\w_]+)', self.request.uri)
+tests/mock_connection.py:675
+  /work/src/repo/tests/mock_connection.py:675: SyntaxWarning: invalid escape sequence '\w'
+    m = re.match('.*name=([\w_]+)', self.request.uri)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+221 passed, 30 warnings in 0.36s
+===RUNNER===pytest
+===DONE===

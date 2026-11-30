@@ -1,0 +1,37 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting test/test_coros.py ______________________
+ImportError while importing test module '/work/src/wsstat-1.4.0/test/test_coros.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_coros.py:6: in <module>
+    from wsstat.clients import WebsocketTestingClient
+wsstat/clients.py:14: in <module>
+    import websockets.handshake
+E   ModuleNotFoundError: No module named 'websockets.handshake'
+_____________________ ERROR collecting test/test_wsstat.py _____________________
+ImportError while importing test module '/work/src/wsstat-1.4.0/test/test_wsstat.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_wsstat.py:8: in <module>
+    from wsstat.clients import ConnectedWebsocketConnection, WebsocketTestingClient
+wsstat/clients.py:14: in <module>
+    import websockets.handshake
+E   ModuleNotFoundError: No module named 'websockets.handshake'
+=============================== warnings summary ===============================
+wsstat/gui.py:25
+  /work/src/wsstat-1.4.0/wsstat/gui.py:25: DeprecationWarning: urwid.raw_display is moved to urwid.display.raw. Deprecated since urwid 2.4.0, will be removed in version 7.0.
+    class DummyScreen(urwid.raw_display.Screen):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_coros.py
+ERROR test/test_wsstat.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 2 errors in 0.29s
+===RUNNER===pytest
+===DONE===

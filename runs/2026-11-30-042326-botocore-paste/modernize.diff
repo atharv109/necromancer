@@ -1,0 +1,16 @@
+--- a/botocore_paste/tests/test_botocore_paste.py
++++ b/botocore_paste/tests/test_botocore_paste.py
+@@ -29,9 +29,9 @@
+             'aaa.credentials_file': os.path.join(d, 'credentials_1.ini'),
+         }
+         session = session_from_config(config, prefix='aaa.')
+-        self.assertEquals(session.profile, 'testing')
+-        self.assertEquals(session.get_config_variable('region'),
++        self.assertEqual(session.profile, 'testing')
++        self.assertEqual(session.get_config_variable('region'),
+                           'ap-northeast-1')
+         cred = session.get_credentials()
+-        self.assertEquals(cred.access_key, 'DUMMY_TESTING_KEY')
+-        self.assertEquals(cred.secret_key, 'DUMMY_TESTING_SECRET')
++        self.assertEqual(cred.access_key, 'DUMMY_TESTING_KEY')
++        self.assertEqual(cred.secret_key, 'DUMMY_TESTING_SECRET')

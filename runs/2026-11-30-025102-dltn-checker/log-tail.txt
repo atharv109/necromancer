@@ -1,0 +1,11 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/dltn_checker-0.0.2/dltnchecker/harvest.py:71: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+  if self.__status is not "Done":
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

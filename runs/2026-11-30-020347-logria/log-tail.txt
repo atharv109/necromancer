@@ -1,0 +1,60 @@
+_______________________ TestSessionHandler.test_sessions _______________________
+self = <tests.test_session.TestSessionHandler testMethod=test_sessions>
+    def test_sessions(self):
+        """
+        Test that we can get the sessions as a dict
+        """
+        s = session.SessionHandler()
+        actual = s.sessions()
+        expected = {
+            0: 'Cmd - Generate Test Logs',
+            1: 'File - Sample Access Log',
+            2: 'File - readme'
+        }
+>       self.assertEqual(actual, expected)
+E       AssertionError: {} != {0: 'Cmd - Generate Test Logs', 1: 'File -[35 chars]dme'}
+E       - {}
+E       + {0: 'Cmd - Generate Test Logs',
+E       +  1: 'File - Sample Access Log',
+E       +  2: 'File - readme'}
+tests/test_session.py:44: AssertionError
+____________________ TestSessionHandler.test_show_sessions _____________________
+self = <tests.test_session.TestSessionHandler testMethod=test_show_sessions>
+    def test_show_sessions(self):
+        """
+        Test that we can get the sessions as a list
+        """
+        s = session.SessionHandler()
+        actual = s.show_sessions()
+        expected = ['0: Cmd - Generate Test Logs',
+                    '1: File - Sample Access Log',
+                    '2: File - readme'
+                    ]
+>       self.assertEqual(actual, expected)
+E       AssertionError: Lists differ: [] != ['0: Cmd - Generate Test Logs', '1: File -[35 chars]dme']
+E       
+E       Second list contains 3 additional elements.
+E       First extra element 0:
+E       '0: Cmd - Generate Test Logs'
+E       
+E       - []
+E       + ['0: Cmd - Generate Test Logs',
+E       +  '1: File - Sample Access Log',
+E       +  '2: File - readme']
+tests/test_session.py:56: AssertionError
+=============================== warnings summary ===============================
+tests/test_processors.py:106
+  /work/src/Logria-0.9.14/tests/test_processors.py:106: SyntaxWarning: invalid escape sequence '\+'
+    pattern='\+',
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_command_parser.py::TestFormattingFunctions::test_resolve_command_as_list
+FAILED tests/test_command_parser.py::TestFormattingFunctions::test_resolve_command_as_string
+FAILED tests/test_command_parser.py::TestParserPathEnv::test_file_on_path - A...
+FAILED tests/test_session.py::TestSessionHandler::test_load_session - IndexEr...
+FAILED tests/test_session.py::TestSessionHandler::test_save_current_session
+FAILED tests/test_session.py::TestSessionHandler::test_sessions - AssertionEr...
+FAILED tests/test_session.py::TestSessionHandler::test_show_sessions - Assert...
+7 failed, 139 passed, 1 warning in 0.20s
+===RUNNER===pytest
+===DONE===

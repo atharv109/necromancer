@@ -1,0 +1,60 @@
+                if ">" not in name:
+                    separated_name = f">{name}"
+                    for custom_name, custom_object in custom_objects.items():
+                        if custom_name.endswith(separated_name):
+                            return custom_object
+            # Otherwise, attempt to retrieve the class object given the `module`
+            # and `class_name`. Import the module, find the class.
+            package = module.split(".", maxsplit=1)[0]
+            if package in {"keras", "keras_hub", "keras_cv", "keras_nlp"}:
+                try:
+                    mod = importlib.import_module(module)
+                    obj = vars(mod).get(name, None)
+                    if isinstance(obj, type) and issubclass(obj, KerasSaveable):
+                        return obj
+                    else:
+                        raise ValueError(
+                            f"Could not deserialize '{module}.{name}' because "
+                            "it is not a KerasSaveable subclass"
+                        )
+                except ModuleNotFoundError:
+                    raise TypeError(
+                        f"Could not deserialize {obj_type} '{name}' because "
+                        f"its parent module {module} cannot be imported. "
+                        f"Full object config: {full_config}"
+                    )
+>       raise TypeError(
+            f"Could not locate {obj_type} '{name}'. Make sure custom classes and "
+            "functions are decorated with "
+            "`@keras.saving.register_keras_serializable()`. If they are already "
+            "decorated, make sure they are all imported so that the decorator is "
+            f"run before trying to load them. Full object config: {full_config}"
+        )
+E       TypeError: Could not locate function 'swish'. Make sure custom classes and functions are decorated with `@keras.saving.register_keras_serializable()`. If they are already decorated, make sure they are all imported so that the decorator is run before trying to load them. Full object config: {'module': 'protoflow.functions.activations', 'class_name': 'function', 'config': 'swish', 'registered_name': 'swish_beta'}
+/tmp/.local/lib/python3.13/site-packages/keras/src/saving/serialization_lib.py:899: TypeError
+=============================== warnings summary ===============================
+protoflow/functions/normalization.py:20
+  /work/src/protoflow-0.3.4/protoflow/functions/normalization.py:20: SyntaxWarning: invalid escape sequence '\O'
+    the :math:`\Omega` matrix in GMLVQ.
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_applications.py::TestGLVQ::test_compile_and_fit - TypeError...
+FAILED tests/test_applications.py::TestGLVQ::test_prototype_distribution - Ty...
+FAILED tests/test_applications.py::TestGLVQ::test_summary - TypeError: Layer....
+FAILED tests/test_applications.py::TestGMLVQ::test_compile_and_fit - TypeErro...
+FAILED tests/test_applications.py::TestGMLVQ::test_prototype_distribution - T...
+FAILED tests/test_applications.py::TestGMLVQ::test_summary - TypeError: Layer...
+FAILED tests/test_applications.py::TestDeepLVQ::test_compile_and_fit - TypeEr...
+FAILED tests/test_applications.py::TestDeepLVQ::test_prototype_distribution
+FAILED tests/test_applications.py::TestDeepLVQ::test_summary - TypeError: Lay...
+FAILED tests/test_modules.py::TestLosses::test_glvq_blubb_squashing_deserialization
+FAILED tests/test_modules.py::TestLosses::test_glvq_foobar_squashing_deserialization
+FAILED tests/test_modules.py::TestLosses::test_glvq_identity_squashing_deserialization
+FAILED tests/test_modules.py::TestLosses::test_glvq_identity_squashing_serialization
+FAILED tests/test_modules.py::TestLosses::test_glvq_linear_squashing_deserialization
+FAILED tests/test_modules.py::TestLosses::test_glvq_linear_squashing_serialization
+FAILED tests/test_modules.py::TestLosses::test_glvq_swish_squashing_deserialization
+FAILED tests/test_modules.py::TestLosses::test_glvq_swish_squashing_serialization
+17 failed, 27 passed, 1 warning in 8.85s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,35 @@
+--- a/test/packet_test.py
++++ b/test/packet_test.py
+@@ -15,11 +15,11 @@
+         Packet.secret_key = None
+ 
+     def test_load(self):
+-        for tipo in test_packet.keys():
+-            tester = dict(test_packet[tipo])
+-            tester_tuple = tuple([tester[val] for val in tester.keys()])
++        for tipo in list(test_packet.keys()):
++            tester = dict(test_packet[tipo])
++            tester_tuple = tuple([tester[val] for val in list(tester.keys())])
+             tester_list = list(tester_tuple)
+-            tester_str = ';'.join(map(str, tester.values()))
++            tester_str = ';'.join(map(str, list(tester.values())))
+ 
+             # load con dizionario
+             p1 = Packet(tester)
+--- a/test/taurus_test.py
++++ b/test/taurus_test.py
+@@ -33,10 +33,10 @@
+         with pytest.raises(InvalidCodeException):
+             Taurus('X', 'listenerX', server=self.server)
+ 
+-        assert tau0 in self.server.listener.values()
+-        assert tau1 in self.server.listener.values()
+-
+-        assert self.taurus in self.server.listener.values()
++        assert tau0 in list(self.server.listener.values())
++        assert tau1 in list(self.server.listener.values())
++
++        assert self.taurus in list(self.server.listener.values())
+         assert self.taurus.transmitter is self.server
+         assert self.server.listener['X'] is self.taurus
+ 
