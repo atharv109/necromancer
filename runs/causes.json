@@ -1,0 +1,79 @@
+{
+  "stdlib": {
+    "packages": 65,
+    "brought_back": 20,
+    "rate": 0.3076923076923077,
+    "names_brought_back": [
+      "Boiler-Plate",
+      "datalore",
+      "dataq-instruments",
+      "dr-dump",
+      "jinjalint",
+      "jupyterhub-share-link",
+      "keyedlist",
+      "modapsclient",
+      "ndjsonTosvg",
+      "nifty-nesting",
+      "peewee-validates-updated",
+      "PyHatch",
+      "pyhomogeneity",
+      "pySCM",
+      "python-ls",
+      "qt-epics",
+      "semvergen",
+      "sparsedlist",
+      "unilog",
+      "weilan"
+    ]
+  },
+  "third-party": {
+    "packages": 42,
+    "brought_back": 0,
+    "rate": 0.0,
+    "names_brought_back": []
+  },
+  "toolchain": {
+    "packages": 67,
+    "brought_back": 6,
+    "rate": 0.08955223880597014,
+    "names_brought_back": [
+      "acdh-uri-norm-rules",
+      "dhivehi-nlp",
+      "Flask-Seeder",
+      "mixemup",
+      "multinorm",
+      "quippy"
+    ]
+  },
+  "test": {
+    "packages": 81,
+    "brought_back": 18,
+    "rate": 0.2222222222222222,
+    "names_brought_back": [
+      "calc-demo",
+      "cmdlet",
+      "cricket",
+      "crypto-cookie",
+      "cybox",
+      "gtin-validator",
+      "jsonschema_serialize_fork",
+      "jsonut",
+      "judge",
+      "Kruskals",
+      "marshmallowjson",
+      "pandevice",
+      "pysrt",
+      "pytest-doctest-import",
+      "python-xml-hl7",
+      "tplconfig",
+      "vector-shortcuts",
+      "viaenv"
+    ]
+  },
+  "unclassified": {
+    "packages": 321,
+    "brought_back": 0,
+    "rate": 0.0,
+    "names_brought_back": []
+  }
+}

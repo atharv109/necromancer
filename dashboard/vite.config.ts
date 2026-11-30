@@ -58,6 +58,8 @@ function runsPlugin(): Plugin {
       // audited tiers for runs written before the engine stamped verdict.tier
       if (fs.existsSync(path.join(runsDir, 'tiers.json')))
         fs.copyFileSync(path.join(runsDir, 'tiers.json'), path.join(out, 'tiers.json'))
+      if (fs.existsSync(path.join(runsDir, 'causes.json')))
+        fs.copyFileSync(path.join(runsDir, 'causes.json'), path.join(out, 'causes.json'))
       for (const runId of fs.readdirSync(runsDir)) {
         const events = path.join(runsDir, runId, 'events.jsonl')
         try {
