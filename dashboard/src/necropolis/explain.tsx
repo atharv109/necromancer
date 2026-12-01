@@ -43,7 +43,7 @@ type BeatPose = { at: number; pos: [number, number, number]; look: [number, numb
 export const EXPLAIN_BEATS: BeatPose[] = [
   { at: 0.02, pos: [-2.0, 1.75, 222.0], look: BEAT_LOOK, pitch: 0.004 },  // settle in, face on
   { at: 0.08, pos: [-1.7, 1.7, 221.4], look: BEAT_LOOK, pitch: 0.009 },   // beat 1: the tally, carved
-  { at: 0.21, pos: [2.2, 2.0, 220.9], look: BEAT_LOOK, pitch: -0.024 },   // beat 2: the fog rolls past
+  { at: 0.21, pos: [-2.6, 2.0, 221.0], look: BEAT_LOOK, pitch: -0.024 },  // beat 2: the fog rolls past, moon clear
   { at: 0.35, pos: [0, 2.05, 222.6], look: BEAT_LOOK, pitch: -0.033 },    // beat 3: wider, both decoys in frame
   { at: 0.49, pos: [-3.0, 1.7, 222.2], look: BEAT_LOOK, pitch: -0.028 },  // beat 4: the crack, moon clear of the stone
   { at: 0.65, pos: [-2.2, 1.2, 222.8], look: BEAT_LOOK, pitch: 0.037 },   // beat 5: low, ring and stone together
@@ -83,6 +83,70 @@ const WARM = '#E8B06A'
 
 /** the sliver of troika's Text the carve drives: mutable string, colour and material */
 type TroikaText = THREE.Mesh & { text: string; color: string | THREE.Color; material: THREE.Material }
+
+/** a flat ribbon (varying width) swept along a 2D centerline on the face plane */
+function ribbonGeometry(pts: { x: number; y: number }[], halfWidths: number[]): THREE.BufferGeometry {
+  const n = pts.length
+  const dirs = pts.map((_, i) => {
+    const a = pts[Math.max(0, i - 1)]
+    const b = pts[Math.min(n - 1, i + 1)]
+    const dx = b.x - a.x
+    const dy = b.y - a.y
+    const len = Math.hypot(dx, dy) || 1
+    return { x: -dy / len, y: dx / len }
+  })
+  const shape = new THREE.Shape()
+  const first = n - 1
+  for (let i = 0; i < n; i++) {
+    const x = pts[i].x + dirs[i].x * halfWidths[i]
+    const y = pts[i].y + dirs[i].y * halfWidths[i]
+    if (i === 0) shape.moveTo(x, y)
+    else shape.lineTo(x, y)
+  }
+  for (let i = first; i >= 0; i--) {
+    shape.lineTo(pts[i].x - dirs[i].x * halfWidths[i], pts[i].y - dirs[i].y * halfWidths[i])
+  }
+  shape.closePath()
+  return new THREE.ShapeGeometry(shape, 4)
+}
+
+/**
+ * the fracture: one jagged seam cut down the face, right of the tally, with two
+ * short branches branching off it — built once, seeded, as flat ribbons. The
+ * dark ribbons are the recess; the thin bright ones ride the same centerline
+ * (the glowing edge inside the cut).
+ */
+function crackGeometries(): { dark: THREE.BufferGeometry[]; glow: THREE.BufferGeometry[] } {
+  const rand = mulberry32(11)
+  const main: { x: number; y: number }[] = []
+  const widths: number[] = []
+  let x = 0.56
+  for (let y = 2.26; y > 0.78; y -= 0.16 + rand() * 0.1) {
+    x += (rand() - 0.5) * 0.34
+    main.push({ x, y })
+    widths.push(0.045 + rand() * 0.035)
+  }
+  const dark: THREE.BufferGeometry[] = []
+  const glow: THREE.BufferGeometry[] = []
+  const strand = (pts: { x: number; y: number }[], w0: number, w1: number) => {
+    const seg = pts.length - 1
+    dark.push(ribbonGeometry(pts, pts.map((_, i) => w0 + (w1 - w0) * (i / seg))))
+    glow.push(ribbonGeometry(pts, pts.map((_, i) => (w0 + (w1 - w0) * (i / seg)) * 0.35)))
+  }
+  strand(main, widths[0], widths[widths.length - 1])
+  // two short branches fork off the main seam, mid-face, angled away
+  const branch = (from: number, dx: number, dy: number) => {
+    const p0 = main[from]
+    const p1 = { x: p0.x + dx * 0.24, y: p0.y + dy * 0.22 }
+    const p2 = { x: p1.x + dx * 0.2, y: p1.y + dy * 0.16 }
+    strand([p0, p1, p2], 0.026, 0.008)
+  }
+  branch(3, -1.0, 0.7)
+  branch(5, 1.0, 0.55)
+  return { dark, glow }
+}
+
+const CRACK = crackGeometries()
 
 /** the names the 3.13 upgrade removed, drifting as faint glyphs inside the fog */
 const FOG_GHOSTS = ['imp', 'cgi', 'distutils', 'pkg_resources', 'SafeConfigParser']
@@ -188,17 +252,10 @@ type Ghost = { name: string; spawn: number; dur: number; x: number; y: number; h
 /** the fog's life on the beat clock: it rises with beat 2 and is gone by beat 3 (t = 0.28) */
 const FOG_WINDOW = { start: 0.1, end: 0.28 } as const
 
-/** the lantern's flight: where it floats in from, where it holds */
-const LANTERN_REST: [number, number, number] = [2.3, 2.7, STAGE.z + 2.2]
-const LANTERN_FROM: [number, number, number] = [5.5, 5.0, STAGE.z + 6.5]
-
-/** the fracture's slivers, in stone-group coordinates, right of the carved tally */
-const CRACK_SLIVERS = [
-  { x: 0.5, y: 1.95, w: 0.05, h: 0.7, rot: 0.06 },
-  { x: 0.44, y: 1.42, w: 0.042, h: 0.62, rot: 0.5 },
-  { x: 0.52, y: 1.0, w: 0.042, h: 0.55, rot: -0.3 },
-  { x: 0.66, y: 1.72, w: 0.032, h: 0.34, rot: -1.1 },
-]
+/** the lantern's flight: where it floats in from, where it holds — close in
+ * beside the stone, its beam crossing onto the fracture */
+const LANTERN_REST: [number, number, number] = [1.7, 1.5, STAGE.z + 1.1]
+const LANTERN_FROM: [number, number, number] = [4.6, 4.4, STAGE.z + 5.5]
 
 const RUNE_COUNT = 9
 
@@ -230,7 +287,7 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
   const stoneScale = 3.0 / stone.height
   const roundScale = 2.2 / round.height
   const wideScale = 2.0 / wide.height
-  const lanternScale = 0.55 / lantern.height
+  const lanternScale = 0.75 / lantern.height
 
   // ── the carve ────────────────────────────────────────────────────────────
   // the stone face, placed from the model's own bounding box so the text sits
@@ -334,8 +391,8 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
   const crackDarkRef = useRef<THREE.Group>(null)
   const crackGlowRef = useRef<THREE.Group>(null)
   const ringRef = useRef<THREE.Mesh>(null)
-  const sealRef = useRef<THREE.Mesh>(null)
-  const sealRimRef = useRef<THREE.Mesh>(null)
+  const sealRef = useRef<THREE.Group>(null)
+  const sealMarkRef = useRef<THREE.Mesh>(null)
   const lanternRef = useRef<THREE.Mesh>(null)
   const beamRef = useRef<THREE.Mesh>(null)
   const lampRef = useRef<THREE.PointLight>(null)
@@ -343,30 +400,61 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
   // the crack. mesh lookAt aims the object's +Z at the target, so the cone's
   // base is laid onto +Z by the rotation.
   const beamGeo = useMemo(() => {
-    const geo = new THREE.ConeGeometry(0.42, 2.2, 14, 1, true)
-    geo.translate(0, -1.1, 0)
+    const geo = new THREE.ConeGeometry(0.28, 1.2, 14, 1, true)
+    geo.translate(0, -0.6, 0)
     geo.rotateX(-Math.PI / 2)
     return geo
   }, [])
-  // the shaft fades along its length (cone v=0 at the apex, 1 at the base) so it
-  // reads as thrown light dying onto the crack, not a solid painted cone
-  const beamTex = useMemo(() => {
+  // the shaft: a soft cone of light — alpha fades along its length (bright at
+  // the lantern, warm haze at the stone) and dies at grazing view angles, so
+  // from the side it reads as thrown light, not a flat painted triangle
+  const beamMat = useMemo(() => new THREE.ShaderMaterial({
+    uniforms: { uOpacity: { value: 0 } },
+    vertexShader: /* glsl */`
+      varying float vAlong;
+      varying float vEdge;
+      void main() {
+        vAlong = uv.y;
+        vec3 viewNormal = normalize(normalMatrix * normal);
+        vEdge = abs(viewNormal.z);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */`
+      uniform float uOpacity;
+      varying float vAlong;
+      varying float vEdge;
+      void main() {
+        if (uOpacity <= 0.0) discard;
+        float along = mix(0.95, 0.22, vAlong);
+        float edge = pow(vEdge, 1.7);
+        gl_FragColor = vec4(1.0, 0.93, 0.8, max(uOpacity * along * edge, 0.0));
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+  }), [])
+  useEffect(() => () => beamMat.dispose(), [beamMat])
+  // the warm light that pools on the face where the beam lands, over the fracture
+  const patchTex = useMemo(() => {
+    const size = 128
     const canvas = document.createElement('canvas')
-    canvas.width = 4
-    canvas.height = 64
-    const ctx = canvas.getContext('2d')!
-    const grad = ctx.createLinearGradient(0, 0, 0, 64)
-    grad.addColorStop(0, 'rgba(255,236,208,0.9)')
-    grad.addColorStop(0.4, 'rgba(232,176,106,0.38)')
-    grad.addColorStop(1, 'rgba(232,176,106,0)')
-    ctx.fillStyle = grad
-    ctx.fillRect(0, 0, 4, 64)
+    canvas.width = size
+    canvas.height = size
+    const g = canvas.getContext('2d')!
+    const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+    grad.addColorStop(0, 'rgba(255,214,150,0.5)')
+    grad.addColorStop(0.5, 'rgba(226,160,96,0.2)')
+    grad.addColorStop(1, 'rgba(226,160,96,0)')
+    g.fillStyle = grad
+    g.fillRect(0, 0, size, size)
     return new THREE.CanvasTexture(canvas)
   }, [])
-  useEffect(() => () => beamTex.dispose(), [beamTex])
-  useEffect(() => {
-    beamRef.current?.lookAt(0.4, 1.8, STAGE.z + face.rz)
-  }, [face.rz])
+  useEffect(() => () => patchTex.dispose(), [patchTex])
+  const crackAim = useMemo(() => new THREE.Vector3(0.56, 1.5, STAGE.z + face.rz), [face.rz])
+  const patchRef = useRef<THREE.Sprite>(null)
 
   useFrame(() => {
     const p = scrollState.progress
@@ -439,25 +527,26 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
       ;(tallyRim.current.material as THREE.Material).opacity = red ? 0.55 : 0.28
     }
 
-    // the fracture opens in the stone's face with beat 4: dark slivers with a
-    // glowing edge, and the stone leans into it. the fix closes the fracture
-    // and the stone straightens with the ring.
+    // the fracture opens in the stone's face with beat 4: a jagged dark seam
+    // with a glowing edge, and the stone leans into it hard enough to read.
+    // the fix closes the fracture; the stone straightens as the ring rises.
     const open = ramp(t, 0.42, 0.5)
-    const straighten = ramp(t, 0.56, 0.64)
+    const rise = (1 - Math.cos(clamp01((t - 0.56) / 0.28) * Math.PI)) / 2
+    const straighten = ramp(t, 0.56, 0.84)
     const crackVis = open * (1 - straighten)
     if (stoneRef.current) {
-      stoneRef.current.rotation.z = 0.055 * crackVis
-      stoneRef.current.position.y = -0.16 * crackVis
+      stoneRef.current.rotation.z = 0.13 * crackVis
+      stoneRef.current.position.y = -0.34 * crackVis
     }
     for (const child of crackDarkRef.current?.children ?? []) {
       const mesh = child as THREE.Mesh
       const mat = mesh.material as THREE.MeshBasicMaterial | undefined
-      if (mat) mat.opacity = 0.92 * crackVis
+      if (mat) mat.opacity = crackVis
     }
     for (const child of crackGlowRef.current?.children ?? []) {
       const mesh = child as THREE.Mesh
       const mat = mesh.material as THREE.MeshBasicMaterial | undefined
-      if (mat) mat.opacity = 0.6 * crackVis
+      if (mat) mat.opacity = 0.75 * crackVis
     }
 
     // the lantern floats in over the fracture at the end of the crack, holds
@@ -476,42 +565,58 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
     }
     if (lampRef.current) {
       if (lanternRef.current) lampRef.current.position.copy(lanternRef.current.position)
-      lampRef.current.intensity = 3 * presence
+      lampRef.current.intensity = 4.5 * presence
     }
     if (beamRef.current) {
-      ;(beamRef.current.material as THREE.MeshBasicMaterial).opacity = 0.07 * presence
+      // the beam hangs under the lantern's body and points at the fracture,
+      // so the lit spot rides the crack the whole time
+      if (presence > 0.001) {
+        if (lanternRef.current) beamRef.current.position.copy(lanternRef.current.position)
+        else beamRef.current.position.set(...LANTERN_REST)
+        beamRef.current.lookAt(crackAim)
+        // the cone's own length is 1.2; stretch it along its axis so the base
+        // always lands on the fracture, however far the lantern is mid-flight
+        beamRef.current.scale.z = Math.max(0.2, beamRef.current.position.distanceTo(crackAim) / 1.2)
+      }
+      beamMat.uniforms.uOpacity.value = 0.35 * presence
       beamRef.current.visible = presence > 0.001
     }
+    const patch = patchRef.current
+    if (patch) (patch.material as THREE.SpriteMaterial).opacity = 0.5 * presence
 
-    // the rune ring rises with the fix: the circle on the ground, the runes
-    // around it rotating and rising on one scrub-tied envelope. the stone
-    // straightens inside it.
+    // the rune ring: a glowing band hugging the stone, rising from its base to
+    // mid-height on the fix envelope, its legible glyphs riding just above the
+    // band. the stone straightens inside it as it climbs.
     const ring = ramp(t, 0.56, 0.64) * (1 - ramp(t, 0.86, 0.96))
-    if (ringRef.current) (ringRef.current.material as THREE.MeshBasicMaterial).opacity = 0.6 * ring
-    const rise = Math.sin(clamp01((t - 0.56) / 0.4) * Math.PI)
+    // the band ends just under the carved 'tests' word: rising further would
+    // cross the tally the proof beat is about, so the climb is base → lower face
+    const bandY = 0.35 + rise * 0.72
+    if (ringRef.current) {
+      ;(ringRef.current.material as THREE.MeshBasicMaterial).opacity = 0.75 * ring
+      ringRef.current.position.y = bandY
+    }
     runeRefs.current.forEach((sprite, i) => {
       if (!sprite) return
       const angle = (i / RUNE_COUNT) * Math.PI * 2 + t * 2.2
-      sprite.position.set(Math.cos(angle) * 3.4, 0.14 + rise * 1.3, STAGE.z + Math.sin(angle) * 3.4)
-      ;(sprite.material as THREE.SpriteMaterial).opacity = 0.85 * ring * (0.35 + 0.65 * rise)
+      sprite.position.set(Math.cos(angle) * 1.05, bandY + 0.02, STAGE.z + Math.sin(angle) * 1.05)
+      ;(sprite.material as THREE.SpriteMaterial).opacity = 0.9 * ring
     })
 
-    // the wax seal is stamped onto the face while the count runs: it comes on
-    // big and high and presses down to the stone, a pulse of heat as it lands
+    // the wax seal is stamped onto the face below the (raised) tally while the
+    // count runs: it arrives big and away from the stone and presses in through
+    // an overshoot (big → squash → set), a pulse of heat as it lands
     const sealE = ramp(t, 0.74, 0.82)
-    const sealScale = 1 + (1 - sealE) * 1.2
+    const sealScale = 1 + 1.5 * (1 - sealE) ** 2 - 0.42 * Math.sin(sealE * Math.PI)
     const sealOn = sealE > 0 ? Math.min(1, sealE * 3) : 0
     if (sealRef.current) {
-      const mat = sealRef.current.material as THREE.MeshStandardMaterial
-      mat.opacity = sealOn
-      mat.emissiveIntensity = 0.35 + (1 - sealE) ** 2 * 0.5
+      sealRef.current.visible = sealOn > 0.001
       sealRef.current.scale.setScalar(sealScale)
-      sealRef.current.position.z = face.rz + 0.04 + (1 - sealE) * 0.3
-    }
-    if (sealRimRef.current) {
-      ;(sealRimRef.current.material as THREE.MeshStandardMaterial).opacity = sealOn
-      sealRimRef.current.scale.setScalar(sealScale)
-      sealRimRef.current.position.z = face.rz + 0.085 + (1 - sealE) * 0.3
+      sealRef.current.position.z = face.rz + 0.03 + (1 - sealE) * 0.3
+      for (const child of sealRef.current.children) {
+        ;((child as THREE.Mesh).material as THREE.MeshStandardMaterial).opacity = sealOn
+      }
+      const mark = (sealRef.current.children[2] as THREE.Mesh).material as THREE.MeshStandardMaterial
+      mark.emissiveIntensity = 0.35 + (1 - sealE) ** 2 * 0.5
     }
 
     // the halos: soft verdigris breath over each stone while it lives, and a
@@ -547,8 +652,11 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
 
   return (
     <group>
-      <mesh geometry={round.geometry} material={decoyMats[0]} position={[-6.5, 0, STAGE.z + 3]} rotation={[0, 0.3, 0]} scale={[roundScale, roundScale, roundScale]} castShadow receiveShadow />
-      <mesh geometry={wide.geometry} material={decoyMats[1]} position={[6.2, 0, STAGE.z + 2]} rotation={[0, -0.2, 0]} scale={[wideScale, wideScale, wideScale]} castShadow receiveShadow />
+      {/* the decoys cast onto the ground but do not receive: the moonlight's
+          self-shadow over a 340-unit shadow camera mangled close-up faces into
+          a dark D-arch (review item 6) */}
+      <mesh geometry={round.geometry} material={decoyMats[0]} position={[-6.5, 0, STAGE.z + 3]} rotation={[0, 0.3, 0]} scale={[roundScale, roundScale, roundScale]} castShadow />
+      <mesh geometry={wide.geometry} material={decoyMats[1]} position={[6.2, 0, STAGE.z + 2]} rotation={[0, -0.2, 0]} scale={[wideScale, wideScale, wideScale]} castShadow />
       {/* the living stones' halos: soft verdigris breath, gone with the fog */}
       <sprite ref={haloStoneRef} position={[STAGE.x, 1.7, STAGE.z + face.rz + 0.4]} scale={[4.6, 5.2, 1]}>
         <spriteMaterial map={haloTex} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
@@ -562,20 +670,19 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
 
       {/* the stone and everything on its face lean together */}
       <group ref={stoneRef} position={[STAGE.x, 0, STAGE.z]}>
-        <mesh geometry={stone.geometry} material={stoneMat} scale={[stoneScale, stoneScale, stoneScale]} castShadow receiveShadow />
-        {/* the fracture: dark slivers with a glowing edge, right of the tally */}
+        <mesh geometry={stone.geometry} material={stoneMat} scale={[stoneScale, stoneScale, stoneScale]} castShadow />
+        {/* the fracture: a jagged seam cut down the face, right of the tally —
+            dark recessed ribbons with a thin glowing edge riding inside them */}
         <group ref={crackDarkRef}>
-          {CRACK_SLIVERS.map((s, i) => (
-            <mesh key={i} position={[s.x, s.y, face.rz - 0.012]} rotation={[0, 0, s.rot]}>
-              <boxGeometry args={[s.w, s.h, 0.05]} />
-              <meshBasicMaterial color="#050706" transparent opacity={0} depthWrite={false} />
+          {CRACK.dark.map((geo, i) => (
+            <mesh key={i} geometry={geo} position={[0, 0, face.rz - 0.012]}>
+              <meshBasicMaterial color="#000000" transparent opacity={0} depthWrite={false} />
             </mesh>
           ))}
         </group>
         <group ref={crackGlowRef}>
-          {CRACK_SLIVERS.map((s, i) => (
-            <mesh key={i} position={[s.x, s.y, face.rz - 0.004]} rotation={[0, 0, s.rot]}>
-              <boxGeometry args={[s.w * 1.8, s.h * 1.04, 0.012]} />
+          {CRACK.glow.map((geo, i) => (
+            <mesh key={i} geometry={geo} position={[0, 0, face.rz - 0.004]}>
               <meshBasicMaterial color={ASH_RED_RIM} transparent opacity={0} depthWrite={false} />
             </mesh>
           ))}
@@ -590,48 +697,60 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
         </Text>
         {before !== null && after !== null && (
           <>
-            <Text ref={wordRim} font={monoWoff} fontSize={0.24} anchorX="center" anchorY="middle" position={[face.rx + rimX, 0.98 + rimY, face.rz + rimZ]} color={BONE}>
+            <Text ref={wordRim} font={monoWoff} fontSize={0.24} anchorX="center" anchorY="middle" position={[face.rx + rimX, 1.24 + rimY, face.rz + rimZ]} color={BONE}>
               tests
             </Text>
-            <Text font={monoWoff} fontSize={0.24} anchorX="center" anchorY="middle" position={[face.rx, 0.98, face.rz]} color={CARVE_MAIN}>
+            <Text font={monoWoff} fontSize={0.24} anchorX="center" anchorY="middle" position={[face.rx, 1.24, face.rz]} color={CARVE_MAIN}>
               tests
             </Text>
-            <Text ref={tallyRim} font={monoWoff} fontSize={0.44} anchorX="center" anchorY="middle" position={[face.rx + rimX * 1.6, 1.42 + rimY * 1.6, face.rz + rimZ * 1.6]} color={BONE}>
+            <Text ref={tallyRim} font={monoWoff} fontSize={0.44} anchorX="center" anchorY="middle" position={[face.rx + rimX * 1.6, 1.62 + rimY * 1.6, face.rz + rimZ * 1.6]} color={BONE}>
               {fmt.format(after)}
             </Text>
-            <Text ref={tallyMain} font={monoWoff} fontSize={0.44} anchorX="center" anchorY="middle" position={[face.rx, 1.42, face.rz]} color={CARVE_MAIN}>
+            <Text ref={tallyMain} font={monoWoff} fontSize={0.44} anchorX="center" anchorY="middle" position={[face.rx, 1.62, face.rz]} color={CARVE_MAIN}>
               {fmt.format(after)}
             </Text>
           </>
         )}
-        {/* the wax seal, stamped onto the face below the word */}
-        <mesh ref={sealRef} position={[0, 0.52, face.rz + 0.04]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.34, 0.37, 0.06, 24]} />
-          <meshStandardMaterial color={WAX} roughness={0.5} emissive={WAX_RIM} emissiveIntensity={0} transparent opacity={0} />
-        </mesh>
-        <mesh ref={sealRimRef} position={[0, 0.52, face.rz + 0.085]}>
-          <torusGeometry args={[0.21, 0.045, 8, 32]} />
-          <meshStandardMaterial color={WAX_RIM} roughness={0.45} transparent opacity={0} />
-        </mesh>
+        {/* the wax seal, stamped onto the face in clear space below the raised
+            tally: wax disc, raised rim ring, inner embossed mark */}
+        <group ref={sealRef} position={[0, 0.72, face.rz + 0.03]} visible={false}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.22, 0.25, 0.05, 24]} />
+            <meshStandardMaterial color={WAX} roughness={0.5} emissive={WAX_RIM} emissiveIntensity={0} transparent opacity={0} />
+          </mesh>
+          <mesh position={[0, 0, 0.028]}>
+            <torusGeometry args={[0.155, 0.026, 8, 32]} />
+            <meshStandardMaterial color={WAX_RIM} roughness={0.45} transparent opacity={0} />
+          </mesh>
+          <mesh ref={sealMarkRef} position={[0, 0, 0.032]}>
+            <torusGeometry args={[0.08, 0.017, 8, 24]} />
+            <meshStandardMaterial color={WAX_RIM} roughness={0.45} emissive={WAX_RIM} emissiveIntensity={0} transparent opacity={0} />
+          </mesh>
+        </group>
       </group>
 
-      {/* the rune ring: the circle on the ground, runes rising and rotating around it */}
-      <mesh ref={ringRef} position={[0, 0.06, STAGE.z]} rotation={[-Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[3.4, 0.04, 6, 64]} />
+      {/* the rune ring: a glowing band hugging the stone, rising base → mid-height,
+          glyphs riding just above the band and rotating around it */}
+      <mesh ref={ringRef} position={[0, 0.35, STAGE.z]} rotation={[-Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[1.05, 0.035, 8, 96]} />
         <meshBasicMaterial color="#7fb8a0" transparent opacity={0} depthWrite={false} />
       </mesh>
       {Array.from({ length: RUNE_COUNT }, (_, i) => (
-        <sprite key={i} ref={(sprite) => { runeRefs.current[i] = sprite }} scale={[0.5, 0.5, 1]}>
+        <sprite key={i} ref={(sprite) => { runeRefs.current[i] = sprite }} scale={[0.4, 0.4, 1]}>
           <spriteMaterial map={runeAtlas[i]} transparent opacity={0} depthWrite={false} />
         </sprite>
       ))}
 
-      {/* the lantern: floats in over the fracture, holds its beam on the crack */}
+      {/* the lantern: floats in beside the stone, its beam thrown onto the fracture */}
       <mesh ref={lanternRef} geometry={lantern.geometry} material={lanternMat} scale={[lanternScale, lanternScale, lanternScale]} />
-      <mesh ref={beamRef} geometry={beamGeo} position={[LANTERN_REST[0], LANTERN_REST[1], LANTERN_REST[2]]}>
-        <meshBasicMaterial map={beamTex} color="#ffffff" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
+      <mesh ref={beamRef} geometry={beamGeo} position={LANTERN_REST}>
+        <primitive object={beamMat} attach="material" />
       </mesh>
-      <pointLight ref={lampRef} color={WARM} distance={15} intensity={0} />
+      {/* the warm pool of light the beam leaves on the face, over the crack */}
+      <sprite ref={patchRef} position={[0.5, 1.35, STAGE.z + face.rz + 0.03]} scale={[1.15, 1.35, 1]}>
+        <spriteMaterial map={patchTex} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+      </sprite>
+      <pointLight ref={lampRef} color={WARM} distance={9} intensity={0} />
 
       {/* the fog: low puffs rolling from the horizon, the removed import names ghosting inside */}
       {puffs.map((pf, i) => (
