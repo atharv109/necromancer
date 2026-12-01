@@ -239,7 +239,7 @@ export default function Necropolis() {
               frameloop="never"
               camera={{ fov: 55, near: 0.5, far: 1500, position: [0, 1.75, 172] }}
               // measure mode = verification captures: CSS-resolution surface
-              dpr={caps.measure ? 1 : [1, 1.75]}
+              dpr={caps.measure ? 1 : [1, 2]}
               gl={{ antialias: true, powerPreference: 'high-performance' }}
               shadows={caps.mobile ? false : 'soft'}
               onCreated={() => setSceneReady(true)}

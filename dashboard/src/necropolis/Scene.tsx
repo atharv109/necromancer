@@ -262,6 +262,12 @@ function geometryOf(pool: Pool, model: { geometry: THREE.BufferGeometry }): THRE
 type RisenEntry = Grave & { delay: number }
 
 /** verdigris mist: brightest at its base, thinning upward and to its edges */
+/** max anisotropy on every canvas texture so grazing ground and headstone edges stay sharp */
+const crisp = (tex: THREE.CanvasTexture): THREE.CanvasTexture => {
+  tex.anisotropy = 16
+  return tex
+}
+
 function mistTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas')
   canvas.width = 256
@@ -277,7 +283,7 @@ function mistTexture(): THREE.CanvasTexture {
     g.fillStyle = grad
     g.fillRect(-128, -128, 256, 256)
   }
-  return new THREE.CanvasTexture(canvas)
+  return crisp(new THREE.CanvasTexture(canvas))
 }
 
 /**
@@ -624,7 +630,7 @@ function groundTexture(): THREE.CanvasTexture {
     }
     g.putImageData(img, 0, 0)
   }
-  const tex = new THREE.CanvasTexture(canvas)
+  const tex = crisp(new THREE.CanvasTexture(canvas))
   tex.colorSpace = THREE.SRGBColorSpace
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping
   tex.repeat.set(230, 230)
@@ -662,26 +668,6 @@ function skyTexture(): THREE.CanvasTexture {
     gradient.addColorStop(1, '#0E1218')
     g.fillStyle = gradient
     g.fillRect(0, 0, W, H)
-    // soft clouds of a few degrees each, drawn at the wrap offsets so the dome has no seam
-    for (let i = 0; i < 40; i++) {
-      const x = hash32('cloud', i, 1) * W
-      const y = 230 + hash32('cloud', i, 2) * 170
-      const rx = 22 + hash32('cloud', i, 3) * 56
-      const ry = rx * (0.22 + hash32('cloud', i, 4) * 0.16)
-      for (const dx of [-W, 0, W]) {
-        g.save()
-        g.translate(x + dx, y)
-        g.scale(1, ry / rx)
-        const grad = g.createRadialGradient(0, 0, 0, 0, 0, rx)
-        grad.addColorStop(0, 'rgba(120,138,176,0.14)')
-        grad.addColorStop(1, 'rgba(120,138,176,0)')
-        g.fillStyle = grad
-        g.beginPath()
-        g.arc(0, 0, rx, 0, Math.PI * 2)
-        g.fill()
-        g.restore()
-      }
-    }
     // stars, clustered toward the zenith; a seeded PRNG keeps them uniformly scattered,
     // with most small and dim and a few larger and brighter
     const rand = mulberry32(20261130)
@@ -696,7 +682,7 @@ function skyTexture(): THREE.CanvasTexture {
       g.fill()
     }
   }
-  const tex = new THREE.CanvasTexture(canvas)
+  const tex = crisp(new THREE.CanvasTexture(canvas))
   tex.colorSpace = THREE.SRGBColorSpace
   return tex
 }
@@ -716,7 +702,7 @@ function dotTexture(): THREE.CanvasTexture {
     g.fillStyle = grad
     g.fillRect(0, 0, size, size)
   }
-  return new THREE.CanvasTexture(canvas)
+  return crisp(new THREE.CanvasTexture(canvas))
 }
 
 const TWINKLE_COUNT = 13
@@ -841,7 +827,7 @@ function moonTexture(): THREE.CanvasTexture {
     g.fillRect(0, 0, size, size)
     g.restore()
   }
-  return new THREE.CanvasTexture(canvas)
+  return crisp(new THREE.CanvasTexture(canvas))
 }
 
 function Moon() {
@@ -870,7 +856,7 @@ function Haze() {
       ctx2.fillStyle = grad
       ctx2.fillRect(0, 0, 256, 256)
     }
-    return new THREE.CanvasTexture(canvas)
+    return crisp(new THREE.CanvasTexture(canvas))
   }, [])
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.7, 0]}>
@@ -1154,8 +1140,8 @@ export default function World({ data, caps, labelsRef }: { data: NecroData; caps
       <CameraRig />
       <DistrictLabels regions={cleared} labelsRef={labelsRef} />
       {!caps.mobile && !caps.reduced && (
-        <EffectComposer multisampling={0}>
-          <Bloom mipmapBlur intensity={1.5} luminanceThreshold={0.4} luminanceSmoothing={0.3} />
+        <EffectComposer multisampling={4}>
+          <Bloom mipmapBlur resolutionScale={1} intensity={1.5} luminanceThreshold={0.4} luminanceSmoothing={0.3} />
           <Vignette offset={0.26} darkness={0.6} />
           <Noise opacity={0.055} blendFunction={BlendFunction.OVERLAY} />
         </EffectComposer>

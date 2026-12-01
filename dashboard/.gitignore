@@ -3,3 +3,7 @@ dist/
 node_modules/.tmp/
 *.tsbuildinfo
 .npm-cache/
+
+# art-pass captures and generated run records
+screenshots/
+public/data/runs/
