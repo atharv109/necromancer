@@ -64,43 +64,41 @@ input from the top of the page to the end, one frame about every 3% of progress,
 seeded random scroll positions. Each frame records the camera, the chapter panels on screen, the
 counter, and the story lines, so the checks read what a visitor sees. No frame time is claimed here.
 
-- `screenshots/visitor/frames/v-0000.png` (walk start): progress 0.000, chapter on screen [0], mean 0.1065; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0059.png` (walk): progress 0.061, chapter on screen [0], mean 0.1181; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0083.png` (walk): progress 0.084, chapter on screen [], mean 0.1307; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0106.png` (walk): progress 0.107, chapter on screen [], mean 0.1251; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0150.png` (walk): progress 0.152, chapter on screen [], mean 0.125; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0196.png` (walk): progress 0.198, chapter on screen [], mean 0.1313; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0242.png` (walk): progress 0.244, chapter on screen [], mean 0.1325; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0288.png` (walk): progress 0.289, chapter on screen [], mean 0.1317; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0312.png` (walk): progress 0.312, chapter on screen [], mean 0.1319; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0355.png` (walk): progress 0.358, chapter on screen [], mean 0.132; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0381.png` (walk): progress 0.381, chapter on screen [], mean 0.1324; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0403.png` (walk): progress 0.404, chapter on screen [], mean 0.1326; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0448.png` (walk): progress 0.449, chapter on screen [], mean 0.1167; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0472.png` (walk): progress 0.472, chapter on screen [], mean 0.0971; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0516.png` (walk): progress 0.518, chapter on screen [], mean 0.0829; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0000.png` (walk start): progress 0.000, chapter on screen [0], mean 0.1061; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0059.png` (walk): progress 0.061, chapter on screen [0], mean 0.1202; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0082.png` (walk): progress 0.084, chapter on screen [], mean 0.1339; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0128.png` (walk): progress 0.129, chapter on screen [], mean 0.1496; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0173.png` (walk): progress 0.175, chapter on screen [], mean 0.1816; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0219.png` (walk): progress 0.221, chapter on screen [], mean 0.142; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0243.png` (walk): progress 0.244, chapter on screen [], mean 0.13; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0310.png` (walk): progress 0.312, chapter on screen [], mean 0.1306; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0335.png` (walk): progress 0.335, chapter on screen [], mean 0.1355; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0379.png` (walk): progress 0.381, chapter on screen [], mean 0.1402; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0425.png` (walk): progress 0.426, chapter on screen [], mean 0.1557; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0471.png` (walk): progress 0.472, chapter on screen [], mean 0.1006; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0515.png` (walk): progress 0.518, chapter on screen [], mean 0.0829; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
 - `screenshots/visitor/frames/v-0562.png` (walk): progress 0.564, chapter on screen [], mean 0.1326; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0607.png` (walk): progress 0.609, chapter on screen [], mean 0.0863; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0607.png` (walk): progress 0.609, chapter on screen [], mean 0.0862; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
 - `screenshots/visitor/frames/v-0653.png` (walk): progress 0.655, chapter on screen [], mean 0.1391; counter "not recorded" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0676.png` (walk): progress 0.678, chapter on screen [5], mean 0.1292; counter "158" (visible); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0720.png` (walk): progress 0.723, chapter on screen [5], mean 0.0839; counter "219" (visible); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0768.png` (walk): progress 0.769, chapter on screen [5], mean 0.077; counter "221" (visible); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0792.png` (walk): progress 0.792, chapter on screen [5], mean 0.0799; counter "221" (visible); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0835.png` (walk): progress 0.838, chapter on screen [5], mean 0.0868; counter "221" (visible); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0860.png` (walk): progress 0.861, chapter on screen [], mean 0.1432; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0905.png` (walk): progress 0.906, chapter on screen [6], mean 0.125; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0950.png` (walk): progress 0.952, chapter on screen [7], mean 0.1029; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/frames/v-0996.png` (walk): progress 0.998, chapter on screen [7], mean 0.0906; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0676.png` (walk): progress 0.678, chapter on screen [5], mean 0.1293; counter "158" (visible); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0721.png` (walk): progress 0.723, chapter on screen [5], mean 0.0839; counter "219" (visible); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0767.png` (walk): progress 0.769, chapter on screen [5], mean 0.0769; counter "221" (visible); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0791.png` (walk): progress 0.792, chapter on screen [5], mean 0.0793; counter "221" (visible); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0836.png` (walk): progress 0.838, chapter on screen [5], mean 0.0868; counter "221" (visible); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0882.png` (walk): progress 0.883, chapter on screen [6], mean 0.0986; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0927.png` (walk): progress 0.929, chapter on screen [], mean 0.146; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0950.png` (walk): progress 0.952, chapter on screen [7], mean 0.103; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/frames/v-0995.png` (walk): progress 0.998, chapter on screen [7], mean 0.0919; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
 - `screenshots/visitor/random/r-01.png` (random 1 target 0.509): progress 0.513, chapter on screen [], mean 0.0853; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/random/r-02.png` (random 2 target 0.457): progress 0.460, chapter on screen [], mean 0.1037; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/random/r-03.png` (random 3 target 0.497): progress 0.501, chapter on screen [], mean 0.1291; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/random/r-04.png` (random 4 target 0.309): progress 0.308, chapter on screen [], mean 0.1318; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/random/r-05.png` (random 5 target 0.404): progress 0.406, chapter on screen [], mean 0.1327; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/random/r-02.png` (random 2 target 0.457): progress 0.460, chapter on screen [], mean 0.1306; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/random/r-03.png` (random 3 target 0.497): progress 0.501, chapter on screen [], mean 0.1292; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/random/r-04.png` (random 4 target 0.309): progress 0.308, chapter on screen [], mean 0.1308; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/random/r-05.png` (random 5 target 0.404): progress 0.406, chapter on screen [], mean 0.151; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
 - `screenshots/visitor/random/r-06.png` (random 6 target 0.540): progress 0.545, chapter on screen [], mean 0.1334; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/random/r-07.png` (random 7 target 0.174): progress 0.170, chapter on screen [], mean 0.1254; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/random/r-08.png` (random 8 target 0.461): progress 0.464, chapter on screen [], mean 0.1002; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/random/r-09.png` (random 9 target 0.402): progress 0.404, chapter on screen [], mean 0.1326; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
-- `screenshots/visitor/random/r-10.png` (random 10 target 0.625): progress 0.632, chapter on screen [], mean 0.134; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/random/r-07.png` (random 7 target 0.174): progress 0.170, chapter on screen [], mean 0.175; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/random/r-08.png` (random 8 target 0.461): progress 0.464, chapter on screen [], mean 0.1163; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/random/r-09.png` (random 9 target 0.402): progress 0.404, chapter on screen [], mean 0.1505; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
+- `screenshots/visitor/random/r-10.png` (random 10 target 0.625): progress 0.632, chapter on screen [], mean 0.1343; counter "221" (hidden); stories "The versioneer Crypt", "one stale file raised 47 packages", "ezodf", "0 → 730 tests"
 
 Random positions:
 
@@ -123,14 +121,14 @@ Random positions:
 - pass: ezodf row present in featured.json, so the ezodf story beat is shown (before 0, after 730)
 - pass: ezodf story on the ezodf frames equals featured.json (import 0 → 730)
 - pass: district brought-back sum equals the counter total (districts 221, counter 221)
-- pass: walk runs from the top of the page to the end (start 0, end 0.9976)
+- pass: walk runs from the top of the page to the end (start 0, end 0.9975)
 - pass: one chapter on screen per frame (no overlapping copy) (0 frame(s) with two chapters)
 - pass: no empty frame (mean sRGB ≥ 0.06 on every frame) (0 empty)
-- pass: contrast: every visible text run meets AA (46 runs over 37 frames, 0 failing)
+- pass: contrast: every visible text run meets AA (36 runs over 35 frames, 0 failing)
 
 ## Contrast (every visible text run on every walk and random frame; AA = 4.5:1 body, 3:1 large)
 
-46 text runs over 37 frames, 0 failing.
+36 text runs over 35 frames, 0 failing.
 Lowest margin: "Python upgrades buried thousands of packages. We raise them." at 4.35:1 (needs 3:1) on frames/v-0059.png.
 
 ## Judgment calls

@@ -16,7 +16,7 @@ import * as THREE from 'three'
 import { buildRegions, farGeometry, hash32, VARIANT_COUNT, type Region, type GraveState } from './headstones'
 import { isSignedDistrict } from './labels'
 import { CH5, EX, RISE_TRIGGER, RISING_SHOT, mapAuthored } from './chapters'
-import Explainer, { EXPLAIN_CAMERA, EXPLAIN_PULL } from './explain'
+import Explainer, { EXPLAIN_BEATS, EXPLAIN_PULL } from './explain'
 import { scrollState } from './scroll'
 import type { NecroData } from './data'
 import { useModelGeometry, GRAVE_TARGET_HEIGHT } from './models'
@@ -83,9 +83,14 @@ function poseList(): Pose[] {
       { name: 'pine', right: 7.5, fwd: 4, height: 9 },
       { name: 'pine-crooked', right: -8, fwd: 2, height: 8 },
     ] },                                                                                     // down the avenue
-    // the ezodf explainer: the camera is pinned on its stage through the beats, then pulls back
-    { at: EX.start + (EX.end - EX.start) * 0.02, pos: EXPLAIN_CAMERA.pos, look: EXPLAIN_CAMERA.look, hold: true },
-    { at: EX.start + (EX.end - EX.start) * 0.9, pos: EXPLAIN_CAMERA.pos, look: EXPLAIN_CAMERA.look, hold: true },
+    // the ezodf explainer: the camera orbits the stone close-up through the
+    // beats, then pulls back only at the chapter's end
+    ...EXPLAIN_BEATS.map((beat) => ({
+      at: EX.start + (EX.end - EX.start) * beat.at,
+      pos: beat.pos,
+      look: beat.look,
+      pitch: beat.pitch,
+    })),
     { at: EX.end, pos: EXPLAIN_PULL.pos, look: EXPLAIN_PULL.look },
     { at: mapAuthored(0.216), pos: [-78.4, 1.2, 92.8], look: [-69.4, 0, 82.1], frame: [
       { name: 'pine', right: 5.2, fwd: 5, height: 9 },
@@ -1144,7 +1149,7 @@ export default function World({ data, caps, labelsRef, explainRef }: { data: Nec
         <Models data={data} caps={caps} pools={pools} risen={risen} cryptCenter={cryptCenter} />
       </Suspense>
       <Suspense>
-        <Explainer labelsRef={explainRef} />
+        <Explainer labelsRef={explainRef} ezodf={data.ezodf} />
       </Suspense>
       <CameraRig />
       <DistrictLabels regions={cleared} labelsRef={labelsRef} />

@@ -261,13 +261,9 @@ export default function Necropolis() {
       )}
       {worldReady && (
         <div className="necro-explain-labels" ref={explainRef}>
-          {EXPLAIN_LABELS.map((label) => {
-            // the tally is the real ezodf row; with no row the label is marked empty and never shown
-            const text = label.id === 'tally' ? (ezodfBeat ? `${format.format(ezodfBeat.before ?? 0)} → ${format.format(ezodfBeat.after ?? 0)}` : '') : label.text
-            return (
-              <span key={label.id} className={label.id === 'tally' ? 'necro-explain-label mono' : 'necro-explain-label'} data-empty={text ? undefined : 'true'}>{text}</span>
-            )
-          })}
+          {EXPLAIN_LABELS.map((label) => (
+            <span key={label.id} className="necro-explain-label">{label.text}</span>
+          ))}
         </div>
       )}
       {showGate && (
