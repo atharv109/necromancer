@@ -84,7 +84,7 @@ type Pose = {
  */
 function poseList(): Pose[] {
   return [
-    { at: 0,     pos: [0, 1.3, 164],  look: [0, 0, 50], pitch: 0 },                          // the gate (hero): level shot so no corner grazes the headroom; the mirrored half's copy of the moon is erased (art/sky-a.webp), so no twin can enter the frame
+    { at: 0,     pos: [0, 1.3, 164],  look: [0, 0, 50], pitch: 0 },                          // the gate (hero): level shot so no corner grazes the headroom; the wall carries one painted moon only (art/sky-360.webp), so no twin can enter the frame
     { at: mapAuthored(0.12),  pos: [0, 1.2, 104],  look: [0, 0, -10], frame: [
       { name: 'pine', right: 7.5, fwd: 4, height: 9 },
       { name: 'pine-crooked', right: -8, fwd: 2, height: 8 },
@@ -118,9 +118,9 @@ function poseList(): Pose[] {
       { name: 'lightpost-single', right: 4.8, fwd: 2.5, height: 3.2 },
       { name: 'lightpost-single', right: -4.8, fwd: 2.5, height: 3.2 },
     ] },                                                                                     // the crypt close-up
-    // out in the west rows. One moon centred (the mirrored pair still paints
-    // its twin 51° away, and this look puts it past the left frame edge), and
-    // the pitch brought below the plate's top rim so no corner grazes it
+    // out in the west rows. One moon centred (the panorama holds one moon, so
+    // no twin can edge into this look), and the pitch brought below the
+    // plate's top rim so no corner grazes it
     { at: 1,     pos: [-155, 1.2, 10], look: [-162.2, 0, -58.5], pitch: -0.02 },
   ]
 }
@@ -144,9 +144,25 @@ function CameraRig() {
     [poses],
   )
   useFrame(({ clock }) => {
-    if (new URLSearchParams(window.location.search).get('view') === 'explore') {
+    const sp = new URLSearchParams(window.location.search)
+    if (sp.get('view') === 'explore') {
       camera.position.set(-150, 1.6, 40)
-      camera.lookAt(-196, 1, -40)
+      // round-7 verification: `&yaw=`/`&pitch=` set the orientation for the
+      // rendered yaw sweep of the sky wall. yaw in world degrees (0 looks
+      // along the +x/+z bearing, matching the cylinder's sin/cos
+      // parametrization), pitch in degrees above the horizon.
+      if (sp.has('yaw') || sp.has('pitch')) {
+        const reach = 10
+        const yaw = THREE.MathUtils.degToRad(parseFloat(sp.get('yaw') ?? '0'))
+        const pitch = THREE.MathUtils.degToRad(parseFloat(sp.get('pitch') ?? '0'))
+        camera.lookAt(
+          camera.position.x + reach * Math.sin(yaw),
+          camera.position.y + reach * pitch,
+          camera.position.z + reach * Math.cos(yaw),
+        )
+      } else {
+        camera.lookAt(-196, 1, -40)
+      }
       return
     }
     const p = clamp01(scrollState.progress)
@@ -672,9 +688,10 @@ function groundTexture(): THREE.CanvasTexture {
  * Brief 2 — painted parallax layers: the sky plate and the silhouette band
  * replace the procedural dome, its stars and the moon sprite. Both are flat
  * painted strips keyed to alpha in scripts/key-magenta.py, wrapped on
- * cylinders centred on the world: the sky is a 3:1 panorama on two mirrored
- * 180° halves (mirrored-pair junctions meet on identical edge columns, so the
- * not-seamless plate never shows an edge), the silhouettes one mirrored tile
+ * cylinders centred on the world: the sky is one seamless wall — round 7,
+ * scripts/sky-360.py wraps the 3:1 plate plus a moonless wrap band (blended
+ * from the plate's own columns over wide noise-modulated fades) into a 2x-wide
+ * 360° panorama on a single full cylinder — the silhouettes one mirrored tile
  * stream on a full ring. Both sit beyond the exp2 fog's reach (~150 world
  * units), so fog is off and their bases blend with the fog line by their own
  * baked alpha ramps instead.
@@ -684,18 +701,23 @@ const SKY_R = 700
  * bearing the old moon sprite sat at, which the moonlight still matches */
 const SKY_MOON_U = 0.143
 const SKY_MOON_YAW = Math.atan2(-95, -430)
-/** the mirror axes sit on the plate's left edge column (the edge strip is
- * nearly flat blue-grey mist, so the axis is unreadable); both junctions
- * therefore meet on that column, and the second moon lands 51° from the
- * first — a bearing only the rising shot's yaw ever faces */
-const SKY_YAW = SKY_MOON_YAW - Math.PI * (1 - SKY_MOON_U)
+/** the plate is rotated by 1301 columns inside the 360° panorama (scripts/
+ * sky-360.py: pan col 0 = plate col 1301), so the painted moon moves to
+ * (0.143 - 1301/2172 + 1) = 0.544 of the panorama's first half = 0.272 of
+ * the whole 4344-column wall */
+const SKY_MOON_PAN_U = ((SKY_MOON_U - 1301 / 2172) + 1) % 1 / 2
+/** one wall, one moon: the yaw that lands the painted moon back on
+ * SKY_MOON_YAW. The wall is seen from inside, which mirrors u, so the moon's
+ * geometry angle is 2π(1 - SKY_MOON_PAN_U) and the world bearing is SKY_YAW +
+ * that angle (the cylinder parametrizes x = R·sinθ, z = R·cosθ) */
+const SKY_YAW = SKY_MOON_YAW - Math.PI * 2 * (1 - SKY_MOON_PAN_U)
 /** the plate bottom sits this far above the ground: above the fov top of the
  * walk's farthest wall distance, but low enough that the painted moon reads
  * near its old sprite elevation */
 const SKY_LIFT = 120
 /** synthesized headroom above the plate, in plate pixels: the gate hero's
  * up-look cleared the plate's top rim and read a dark band, so scripts/
- * extend-sky.py grows the wall upward out of the top rows' per-column
+ * sky-360.py grows the wall upward out of the top rows' per-column
  * continuation (the rim line vanishes entirely; the columns converge to one
  * flat night colour only in the headroom's top third) — and beyond the wall's
  * top the covering dome takes over, so no pose can ever see past the plate
@@ -704,47 +726,30 @@ const SKY_EXT = 350
 const SKY_H = ((Math.PI * SKY_R) / 2172) * (724 + SKY_EXT)
 /** the wall grows upward only, so the painted horizon keeps its world height */
 const SKY_CENTER = SKY_LIFT + (SKY_H - (Math.PI * SKY_R) / 3) / 2
-/** the headroom's converged top colour (scripts/extend-sky.py prints it);
- * the dome and the flattened junction edges settle into it */
+/** the headroom's converged top colour (the plate's own top rows, dimmed 8%,
+ * in scripts/sky-360.py); the dome and the wall's headroom settle into it */
 const SKY_NIGHT = '#363350'
 
 function SkyPlates() {
   const maxAniso = useThree((state) => state.gl.capabilities.getMaxAnisotropy())
-  const raw = useTexture([
-    `${import.meta.env.BASE_URL}art/sky.webp`,    // the moon lives here; it goes to the mirrored half
-    `${import.meta.env.BASE_URL}art/sky-a.webp`,  // its copy on the raw half is erased in scripts/extend-sky.py,
-  ])                                              // so the wall holds the moon once regardless of pose
-  const [plate, alt] = useMemo(() => {
-    const [a, b] = raw
-    for (const t of [a, b]) {
-      t.colorSpace = THREE.SRGBColorSpace
-      t.anisotropy = Math.min(16, maxAniso)
-      t.wrapS = THREE.RepeatWrapping
-    }
-    return [a, b]
+  const raw = useTexture([`${import.meta.env.BASE_URL}art/sky-360.webp`])
+  const tex = useMemo(() => {
+    raw[0].colorSpace = THREE.SRGBColorSpace
+    raw[0].anisotropy = Math.min(16, maxAniso)
+    raw[0].wrapS = THREE.RepeatWrapping
+    // the cylinder is seen from inside, which mirrors u: repeat.x = -1 keeps
+    // the panorama reading left-to-right (the same convention the mirrored
+    // pair used, so SKY_YAW stays one formula). The u wrap needs
+    // RepeatWrapping — ClampToEdge would smear the panorama's wrap columns.
+    raw[0].repeat.set(-1, 1)
+    return raw[0]
   }, [raw, maxAniso])
-  // the cylinder is seen from inside, which mirrors u: half A carries the
-  // pre-mirrored plate so it reads left-to-right (the painted moon lives in
-  // this half), half B the moon-erased plate (reads mirrored), and the two
-  // junction columns then match. The u wrap needs RepeatWrapping —
-  // ClampToEdge would smear the junction columns.
-  const flipped = useMemo(() => {
-    const tex = plate.clone()
-    tex.wrapS = THREE.RepeatWrapping
-    tex.repeat.x = -1
-    tex.needsUpdate = true
-    return tex
-  }, [plate])
-  const height = SKY_H // a 3:1 plate plus headroom on one half circumference
+  const height = SKY_H // the 3:1 plate plus headroom, on the full circumference
   return (
     <group position={[0, SKY_CENTER, 0]} rotation={[0, SKY_YAW, 0]}>
       <mesh renderOrder={-1}>
-        <cylinderGeometry args={[SKY_R, SKY_R, height, 64, 1, true, 0, Math.PI]} />
-        <meshBasicMaterial map={flipped} side={THREE.BackSide} fog={false} />
-      </mesh>
-      <mesh renderOrder={-1}>
-        <cylinderGeometry args={[SKY_R, SKY_R, height, 64, 1, true, Math.PI, Math.PI]} />
-        <meshBasicMaterial map={alt} side={THREE.BackSide} fog={false} />
+        <cylinderGeometry args={[SKY_R, SKY_R, height, 64, 1, true, 0, Math.PI * 2]} />
+        <meshBasicMaterial map={tex} side={THREE.BackSide} fog={false} />
       </mesh>
       {/* the dome: past the wall's top rim the columns have already converged
       to the flat night colour, so the seam is unreadable from any pose */}
