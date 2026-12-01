@@ -84,7 +84,8 @@ try {
       return o
     }
     const texts = []
-    document.querySelectorAll('.necro-panel *').forEach((el) => {
+    // the chapter copy and the ezodf explainer's projected captions, so both are checked for contrast
+    document.querySelectorAll('.necro-panel *, .necro-explain-label').forEach((el) => {
       const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).map((n) => n.textContent.trim()).join(' ')
       if (!own) return
       const cs = getComputedStyle(el)

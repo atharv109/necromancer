@@ -24,12 +24,13 @@ const visitor = read('screenshots/visitor/visitor.json')
 const contrast = read('screenshots/visitor/contrast.json')
 
 // chapter spans as scroll fractions, from the same heights as src/necropolis/chapters.ts
-const CHAPTER_VH = [170, 100, 100, 100, 320, 100, 130]
+// index 1 is the ezodf explainer (ex), which has no DOM chapter copy of its own
+const CHAPTER_VH = [170, 600, 100, 100, 100, 320, 100, 130]
 const TOTAL_VH = CHAPTER_VH.reduce((sum, vh) => sum + vh, 0)
 const boundsOf = (i) => CHAPTER_VH.slice(0, i).reduce((sum, vh) => sum + vh, 0) / TOTAL_VH
-const RISE = { start: boundsOf(4), end: boundsOf(5) }
-const CRYPT = { start: boundsOf(5), end: boundsOf(6) }
-const EZODF = { start: boundsOf(6), end: 1 }
+const RISE = { start: boundsOf(5), end: boundsOf(6) }
+const CRYPT = { start: boundsOf(6), end: boundsOf(7) }
+const EZODF = { start: boundsOf(7), end: 1 }
 
 const n = (value) => (value == null ? 'not recorded' : Number(value).toLocaleString('en-US'))
 const tier = (name) => index.broughtBack[name] ?? 0

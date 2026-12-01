@@ -12,6 +12,7 @@ import gsap from 'gsap'
 import { preloadNecro, type NecroData } from './data'
 import { BOUNDS, CH5, CHAPTER_IDS, CHAPTER_VH, type ChapterId } from './chapters'
 import { isSignedDistrict } from './labels'
+import { EXPLAIN_LABELS } from './explain'
 import { scrollState, startScroll } from './scroll'
 
 const World = lazy(() => import('./Scene'))
@@ -148,6 +149,7 @@ export default function Necropolis() {
   const [sceneReady, setSceneReady] = useState(false)
   const trackRef = useRef<HTMLDivElement>(null)
   const labelsRef = useRef<HTMLDivElement>(null)
+  const explainRef = useRef<HTMLDivElement>(null)
   const opened = useRef(false)
 
   useEffect(() => {
@@ -245,7 +247,7 @@ export default function Necropolis() {
               onCreated={() => setSceneReady(true)}
               className="necro-canvas"
             >
-              <World data={data!} caps={{ mobile: caps.mobile, reduced: caps.reduced, measure: caps.measure }} labelsRef={labelsRef} />
+              <World data={data!} caps={{ mobile: caps.mobile, reduced: caps.reduced, measure: caps.measure }} labelsRef={labelsRef} explainRef={explainRef} />
             </Canvas>
           </Suspense>
         </div>
@@ -255,6 +257,17 @@ export default function Necropolis() {
           {signedDistricts.map((district, i) => (
             <span key={`${district.label}-${i}`} className="necro-district-label">{district.label}</span>
           ))}
+        </div>
+      )}
+      {worldReady && (
+        <div className="necro-explain-labels" ref={explainRef}>
+          {EXPLAIN_LABELS.map((label) => {
+            // the tally is the real ezodf row; with no row the label is marked empty and never shown
+            const text = label.id === 'tally' ? (ezodfBeat ? `${format.format(ezodfBeat.before ?? 0)} → ${format.format(ezodfBeat.after ?? 0)}` : '') : label.text
+            return (
+              <span key={label.id} className={label.id === 'tally' ? 'necro-explain-label mono' : 'necro-explain-label'} data-empty={text ? undefined : 'true'}>{text}</span>
+            )
+          })}
         </div>
       )}
       {showGate && (
@@ -277,6 +290,7 @@ export default function Necropolis() {
             <h1 className="necro-title" aria-label="Necromancer">Necromancer</h1>
             <p className="necro-line">{CH_LINE}</p>
           </ChapterPanel>
+          <ChapterPanel id="ex" vh={CHAPTER_VH.ex} />
           <ChapterPanel id="ch2" vh={CHAPTER_VH.ch2} />
           <ChapterPanel id="ch3" vh={CHAPTER_VH.ch3} />
           <ChapterPanel id="ch4" vh={CHAPTER_VH.ch4} />

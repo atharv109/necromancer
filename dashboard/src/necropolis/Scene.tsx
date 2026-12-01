@@ -15,7 +15,8 @@ import { BlendFunction } from 'postprocessing'
 import * as THREE from 'three'
 import { buildRegions, farGeometry, hash32, VARIANT_COUNT, type Region, type GraveState } from './headstones'
 import { isSignedDistrict } from './labels'
-import { CH5, RISE_TRIGGER, RISING_SHOT } from './chapters'
+import { CH5, EX, RISE_TRIGGER, RISING_SHOT, mapAuthored } from './chapters'
+import Explainer, { EXPLAIN_CAMERA, EXPLAIN_PULL } from './explain'
 import { scrollState } from './scroll'
 import type { NecroData } from './data'
 import { useModelGeometry, GRAVE_TARGET_HEIGHT } from './models'
@@ -78,25 +79,29 @@ type Pose = {
 function poseList(): Pose[] {
   return [
     { at: 0,     pos: [0, 1.3, 164],  look: [0, 0, 50] },                                    // the gate (hero)
-    { at: 0.12,  pos: [0, 1.2, 104],  look: [0, 0, -10], frame: [
+    { at: mapAuthored(0.12),  pos: [0, 1.2, 104],  look: [0, 0, -10], frame: [
       { name: 'pine', right: 7.5, fwd: 4, height: 9 },
       { name: 'pine-crooked', right: -8, fwd: 2, height: 8 },
     ] },                                                                                     // down the avenue
-    { at: 0.216, pos: [-78.4, 1.2, 92.8], look: [-69.4, 0, 82.1], frame: [
+    // the ezodf explainer: the camera is pinned on its stage through the beats, then pulls back
+    { at: EX.start + (EX.end - EX.start) * 0.02, pos: EXPLAIN_CAMERA.pos, look: EXPLAIN_CAMERA.look, hold: true },
+    { at: EX.start + (EX.end - EX.start) * 0.9, pos: EXPLAIN_CAMERA.pos, look: EXPLAIN_CAMERA.look, hold: true },
+    { at: EX.end, pos: EXPLAIN_PULL.pos, look: EXPLAIN_PULL.look },
+    { at: mapAuthored(0.216), pos: [-78.4, 1.2, 92.8], look: [-69.4, 0, 82.1], frame: [
       { name: 'pine', right: 5.2, fwd: 5, height: 9 },
       { name: 'lightpost-single', right: -4.5, fwd: 6, height: 3.2 },
     ] },                                                                                     // the Mausoleum, faced inward (curse)
     // the Quarter, faced inward: held across the whole chapter, no prop in the frame
-    { at: 0.27,  pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
-    { at: 0.315, pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
-    { at: 0.36,  pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
-    { at: 0.4,   pos: [62.9, 1.3, -62.9], look: [69.4, 0, -82.1], frame: [
+    { at: mapAuthored(0.27),  pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
+    { at: mapAuthored(0.315), pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
+    { at: mapAuthored(0.36),  pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
+    { at: mapAuthored(0.4),   pos: [62.9, 1.3, -62.9], look: [69.4, 0, -82.1], frame: [
       { name: 'lightpost-single', right: 4.2, fwd: 3, height: 3.2 },
       { name: 'lightpost-single', right: -4.2, fwd: 3, height: 3.2 },
     ] },                                                                                     // approach to the crypt
-    { at: 0.58,  pos: [26, 14, -148],  look: [0, 0, -102], pitch: -0.25 },                  // the crane (mid-ch5)
+    { at: mapAuthored(0.58),  pos: [26, 14, -148],  look: [0, 0, -102], pitch: -0.25 },                  // the crane (mid-ch5)
     { at: RISING_SHOT, pos: [-127.7, 1.2, -35.75], look: [-185.5, 0, -51.9] },              // the rising: Garden rim, faced outward
-    { at: 0.8,   pos: [62.4, 1.2, -74.4], look: [69.4, 0, -82.1], frame: [
+    { at: mapAuthored(0.8),   pos: [62.4, 1.2, -74.4], look: [69.4, 0, -82.1], frame: [
       { name: 'lightpost-single', right: 4.8, fwd: 2.5, height: 3.2 },
       { name: 'lightpost-single', right: -4.8, fwd: 2.5, height: 3.2 },
     ] },                                                                                     // the crypt close-up
@@ -496,8 +501,8 @@ function Lightposts() {
  */
 function PathLanterns() {
   const lanterns = useMemo(() => {
-    const from = POSES.find((pose) => pose.at === 0.216)
-    const to = POSES.find((pose) => pose.at === 0.315)
+    const from = POSES.find((pose) => pose.at === mapAuthored(0.216))
+    const to = POSES.find((pose) => pose.at === mapAuthored(0.315))
     if (!from || !to) return []
     const [x0, , z0] = from.pos
     const [x1, , z1] = to.pos
@@ -889,7 +894,8 @@ function DistrictLabels({ regions, labelsRef }: { regions: Region[]; labelsRef: 
     // hidden during the gate/hero shot (the title owns that frame) and while the
     // ch5 story band is pinned center-screen; visible only inside the composed range
     const p = scrollState.progress
-    const hiddenBand = p < 0.09 || (p > 0.44 && p < 0.79)
+    // authored bands, mapped past the explainer. From the rising on, the pinned story copy (ch5, ch6, ch7) owns the frame, so no district name is drawn over it. The explainer's stage has none either.
+    const hiddenBand = p < mapAuthored(0.09) || p > mapAuthored(0.44) || (p >= EX.start - 0.02 && p < EX.end)
     const visible: string[] = []
     signs.forEach((region, i) => {
       const el = nodes[i] as HTMLElement | undefined
@@ -1072,7 +1078,7 @@ function Models({ data, caps, pools, risen, cryptCenter }: {
  */
 export type Caps = { mobile: boolean; reduced: boolean; measure: boolean }
 
-export default function World({ data, caps, labelsRef }: { data: NecroData; caps: Caps; labelsRef: RefObject<HTMLDivElement | null> }) {
+export default function World({ data, caps, labelsRef, explainRef }: { data: NecroData; caps: Caps; labelsRef: RefObject<HTMLDivElement | null>; explainRef: RefObject<HTMLDivElement | null> }) {
   const scene = useThree((state) => state.scene)
   const stride = caps.mobile && data.total > CAPACITY.sampled ? Math.ceil(data.total / CAPACITY.sampled) : 1
   const regions = useMemo(() => buildRegions({ districts: data.districts, plain: data.plain }, stride), [data.districts, data.plain, stride])
@@ -1136,6 +1142,9 @@ export default function World({ data, caps, labelsRef }: { data: NecroData; caps
       <fogExp2 attach="fog" args={[C.night, 0.0105]} />
       <Suspense>
         <Models data={data} caps={caps} pools={pools} risen={risen} cryptCenter={cryptCenter} />
+      </Suspense>
+      <Suspense>
+        <Explainer labelsRef={explainRef} />
       </Suspense>
       <CameraRig />
       <DistrictLabels regions={cleared} labelsRef={labelsRef} />

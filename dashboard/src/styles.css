@@ -382,6 +382,30 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 }
 
 /* district names, drawn above the canvas and above nothing the 3D scene can cover */
+/* ezodf explainer: short in-world captions, projected from the stage each frame */
+.necro-explain-labels {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.necro-explain-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font-family: var(--fraktur);
+  font-size: clamp(1.3rem, 1.6vw, 2rem);
+  color: var(--bone);
+  /* a dark plate behind each caption keeps it readable over the stage's glow; a spread shadow, not padding, so the plate sits outside the text box */
+  box-shadow: 0 0 0 16px rgba(8, 10, 14, 0.78);
+  border-radius: 2px;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
 .necro-district-labels {
   position: fixed;
   inset: 0;
