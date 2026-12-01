@@ -329,12 +329,13 @@ function PerfProbe() {
 
 type Grave = Region['graves'][number]
 
-const LOD_SPLIT = 140
+const LOD_SPLIT = 64
 /** graves closer than MID_SPLIT to the camera path draw the Meshy mid GLB
- * (~3k tris); mid-range graves draw the far GLB (1.2–2.7k); beyond LOD_SPLIT
- * the silhouette falls back to the cheap box. Tightened in the perf pass —
- * the wide shots drew every mid-tier bucket wholesale (94M tris/frame). */
-const MID_SPLIT = 32
+ * (~3k tris); mid-range graves draw the far GLB (now ~1-1.5k after the perf
+ * decimation, target band 12-64); beyond LOD_SPLIT the silhouette falls back
+ * to the cheap box. The corridor bands are distance-to-path, so a huge band
+ * made EVERY wide shot draw its whole middle tier (~25M extra tris). */
+const MID_SPLIT = 12
 const RISE_STAGGER = 3.2
 const RISE_DURATION = 1.15
 

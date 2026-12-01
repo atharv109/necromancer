@@ -7,8 +7,12 @@
  */
 import { chromium } from 'playwright'
 
-const build = process.argv[2] || 'new'
+const target = process.argv[2] || 'new'
 const port = process.argv[3] || '4179'
+// 'old' [port] = local preview of the pre-perf dist; 'old:<url>' = any old build URL
+const isOld = target === 'old' || target.startsWith('old:')
+const base = target.startsWith('old:') ? target.slice(4) : `http://localhost:${port}`
+const build = isOld ? 'old' : 'new'
 const browser = await chromium.launch({
   headless: false,
   args: [
@@ -16,16 +20,20 @@ const browser = await chromium.launch({
     '--disable-renderer-backgrounding',
     '--disable-background-timer-throttling',
     '--disable-backgrounding-occluded-windows',
+    // Windows: native window occlusion detection throttles rAF for overlapped windows
+    '--disable-features=CalculateNativeWinOcclusion',
   ],
 })
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } })
-const query = build === 'old' ? 'stats' : 'perf'
-await page.goto(`http://localhost:${port}/?${query}=1`, { waitUntil: 'load', timeout: 120000 })
+// measure=1 arms the lenis hook + dpr override; stats on the old build, perf+ on the new
+const query = isOld ? 'measure=1&stats=1' : 'measure=1&perf=1'
+await page.goto(`${base}/?${query}`, { waitUntil: 'load', timeout: 120000 })
 await page.locator('.necro-gate').waitFor({ state: 'detached', timeout: 90000 })
 await page.waitForFunction(() => !!window.__necroLenis, null, { timeout: 30000 })
 
 const beats = [0.25, 0.5, 0.79]
 for (const p of beats) {
+  await page.bringToFront()
   await page.evaluate(
     (p) =>
       window.__necroLenis.scrollTo(Math.round(window.__necroLenis.limit * p), { immediate: true, force: true }),
