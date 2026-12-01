@@ -110,41 +110,72 @@ function ribbonGeometry(pts: { x: number; y: number }[], halfWidths: number[]): 
 }
 
 /**
- * the fracture: one jagged seam cut down the face — through clear stone only:
- * the centerline starts at x 0.62, right of the name's edge (~0.53 at the 0.46
- * carve size), wanders at most ±0.07, so the seam's widest sweep stays clear of
- * both the letters (left) and the face edge (~0.7, right). The dark ribbons
- * are the recess; the thin bright ones ride the same centerline (the glowing
- * edge inside the cut).
+ * the fracture: one jagged seam cut across the face — it enters at the panel's
+ * top right, rides down the panel's right area in the clear column right of
+ * the carve (the name's glyph envelope ends at x ~0.53; the seam stays
+ * x 0.56..0.68 while it passes the name), then kicks left and sweeps
+ * diagonally across the flat panel in the band between the tally's bottom and
+ * the stone's bottom moulding, tailing off centre-left above the plinth. It
+ * follows the row gaps, so it never crosses the "ezodf" glyphs or the tally.
+ * The dark ribbons are the recess; the thin bright ones ride the same
+ * centerline (the glowing edge inside the cut).
  */
 function crackGeometries(): { dark: THREE.BufferGeometry[]; glow: THREE.BufferGeometry[] } {
   const rand = mulberry32(11)
+  // waypoints down the seam; w = ribbon half-width at the anchor
+  const anchors: { x: number; y: number; w: number }[] = [
+    { x: 0.68, y: 2.4, w: 0.026 },
+    { x: 0.62, y: 2.22, w: 0.07 },
+    { x: 0.55, y: 2.05, w: 0.09 },
+    { x: 0.62, y: 1.96, w: 0.05 },
+    { x: 0.55, y: 1.72, w: 0.095 },
+    { x: 0.6, y: 1.5, w: 0.055 },
+    { x: 0.52, y: 1.24, w: 0.09 },
+    { x: 0.57, y: 1.02, w: 0.05 },
+    { x: 0.42, y: 0.9, w: 0.085 },
+    { x: 0.05, y: 0.8, w: 0.09 },
+    { x: -0.35, y: 0.71, w: 0.055 },
+    { x: -0.58, y: 0.64, w: 0.03 },
+    { x: -0.66, y: 0.52, w: 0.014 },
+  ]
   const main: { x: number; y: number }[] = []
   const widths: number[] = []
-  let x = 0.62
-  for (let y = 1.88; y > 0.34; y -= 0.16 + rand() * 0.1) {
-    x += (rand() - 0.5) * 0.14
-    main.push({ x, y })
-    widths.push(0.07 + rand() * 0.04)
+  for (let i = 0; i < anchors.length - 1; i++) {
+    const a = anchors[i]
+    const b = anchors[i + 1]
+    const steps = 5
+    for (let s = 0; s < steps; s++) {
+      const f = s / steps
+      // jag: each midpoint sways around the anchor-to-anchor line
+      const jag = s === 0 ? 0 : (rand() - 0.5) * 0.06
+      main.push({
+        x: a.x + (b.x - a.x) * f + (f > 0 && f < 1 ? jag : 0),
+        y: a.y + (b.y - a.y) * f + (f > 0 && f < 1 ? (rand() - 0.5) * 0.03 : 0),
+      })
+      widths.push(a.w + (b.w - a.w) * f + (0.5 - Math.abs(f - 0.5)) * 0.012)
+    }
   }
+  main.push(anchors[anchors.length - 1])
+  widths.push(anchors[anchors.length - 1].w)
   const dark: THREE.BufferGeometry[] = []
   const glow: THREE.BufferGeometry[] = []
   const strand = (pts: { x: number; y: number }[], w0: number, w1: number) => {
     const seg = pts.length - 1
     dark.push(ribbonGeometry(pts, pts.map((_, i) => w0 + (w1 - w0) * (i / seg))))
-    glow.push(ribbonGeometry(pts, pts.map((_, i) => (w0 + (w1 - w0) * (i / seg)) * 0.35)))
+    glow.push(ribbonGeometry(pts, pts.map((_, i) => (w0 + (w1 - w0) * (i / seg)) * 0.5)))
   }
   strand(main, widths[0], widths[widths.length - 1])
-  // two short branches fork off the main seam, mid-face, angled up and down on
-  // the right side, away from the carve
-  const branch = (from: number, dx: number, dy: number) => {
+  // branches fork at the two lateral kicks: one mid-face on the right column,
+  // one at the diagonal sweep
+  const branch = (from: number, dx: number, dy: number, w = 0.026) => {
     const p0 = main[from]
-    const p1 = { x: p0.x + dx * 0.18, y: p0.y + dy * 0.22 }
-    const p2 = { x: p1.x + dx * 0.15, y: p1.y + dy * 0.16 }
-    strand([p0, p1, p2], 0.026, 0.008)
+    const p1 = { x: p0.x + dx * 0.16, y: p0.y + dy * 0.2 }
+    const p2 = { x: p1.x + dx * 0.13, y: p1.y + dy * 0.15 }
+    strand([p0, p1, p2], w, 0.006)
   }
-  branch(3, 0.6, 0.7)
-  branch(5, 0.5, -0.55)
+  branch(20, 0.55, 0.5)
+  branch(38, -0.3, -0.55)
+  branch(52, 0.5, -0.35, 0.02)
   return { dark, glow }
 }
 
@@ -663,12 +694,13 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
       {/* the stone and everything on its face lean together */}
       <group ref={stoneRef} position={[STAGE.x, 0, STAGE.z]}>
         <mesh geometry={stone.geometry} material={stoneMat} scale={[stoneScale, stoneScale, stoneScale]} castShadow />
-        {/* the fracture: a jagged seam cut down the face, right of the tally —
-            dark recessed ribbons with a thin glowing edge riding inside them */}
+        {/* the fracture: a jagged seam cut across the face — dark recessed
+            ribbons (lifted off pure black so the fissure reads against the
+            dying stone) with a thin glowing edge riding inside them */}
         <group ref={crackDarkRef}>
           {CRACK.dark.map((geo, i) => (
             <mesh key={i} geometry={geo} position={[0, 0, face.rz - 0.012]}>
-              <meshBasicMaterial color="#000000" transparent opacity={0} depthWrite={false} />
+              <meshBasicMaterial color="#2b1d14" transparent opacity={0} depthWrite={false} />
             </mesh>
           ))}
         </group>
@@ -680,34 +712,37 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
           ))}
         </group>
         {/* the carve: name above, the tally (number over word) beneath; each glyph
-            is a lit rim under a dark carve, and the flip recolours the number */}
-        <Text ref={nameRim} font={frakturWoff} fontSize={0.46} anchorX="center" anchorY="middle" position={[face.rx + rimX, 1.66 + rimY, face.rz + rimZ]} color={BONE}>
+            is a lit rim under a dark carve, and the flip recolours the number.
+            Re-spaced per review: the number grew (0.34 → 0.46), "tests" moved up
+            onto the flat panel (0.8 sat on the bottom moulding), and the seal
+            dropped onto the base below it */}
+        <Text ref={nameRim} font={frakturWoff} fontSize={0.46} anchorX="center" anchorY="middle" position={[face.rx + rimX, 1.7 + rimY, face.rz + rimZ]} color={BONE}>
           ezodf
         </Text>
-        <Text font={frakturWoff} fontSize={0.46} anchorX="center" anchorY="middle" position={[face.rx, 1.66, face.rz]} color={CARVE_MAIN}>
+        <Text font={frakturWoff} fontSize={0.46} anchorX="center" anchorY="middle" position={[face.rx, 1.7, face.rz]} color={CARVE_MAIN}>
           ezodf
         </Text>
         {before !== null && after !== null && (
           <>
-            <Text ref={wordRim} font={monoWoff} fontSize={0.2} anchorX="center" anchorY="middle" position={[face.rx + rimX, 0.8 + rimY, face.rz + rimZ]} color={BONE}>
+            <Text ref={wordRim} font={monoWoff} fontSize={0.17} anchorX="center" anchorY="middle" position={[face.rx + rimX, 0.92 + rimY, face.rz + rimZ]} color={BONE}>
               tests
             </Text>
-            <Text font={monoWoff} fontSize={0.2} anchorX="center" anchorY="middle" position={[face.rx, 0.8, face.rz]} color={CARVE_MAIN}>
+            <Text font={monoWoff} fontSize={0.17} anchorX="center" anchorY="middle" position={[face.rx, 0.92, face.rz]} color={CARVE_MAIN}>
               tests
             </Text>
-            <Text ref={tallyRim} font={monoWoff} fontSize={0.34} anchorX="center" anchorY="middle" position={[face.rx + rimX * 1.6, 1.16 + rimY * 1.6, face.rz + rimZ * 1.6]} color={BONE}>
+            <Text ref={tallyRim} font={monoWoff} fontSize={0.46} anchorX="center" anchorY="middle" position={[face.rx + rimX * 1.6, 1.22 + rimY * 1.6, face.rz + rimZ * 1.6]} color={BONE}>
               {fmt.format(after)}
             </Text>
-            <Text ref={tallyMain} font={monoWoff} fontSize={0.34} anchorX="center" anchorY="middle" position={[face.rx, 1.16, face.rz]} color={CARVE_MAIN}>
+            <Text ref={tallyMain} font={monoWoff} fontSize={0.46} anchorX="center" anchorY="middle" position={[face.rx, 1.22, face.rz]} color={CARVE_MAIN}>
               {fmt.format(after)}
             </Text>
           </>
         )}
-        {/* the painted wax seal (wax-seal.webp), stamped onto the stone in
-            clear space below the re-spaced tally; opaque cutout whose own
-            baked reds and highlights carry the read (emissiveMap keeps the
-            gloss visible under the lamp) */}
-        <group ref={sealRef} position={[0, 0.5, face.rz + 0.035]} visible={false}>
+        {/* the painted wax seal (wax-seal.webp), stamped onto the stone's base
+            in clear space below "tests"; opaque cutout whose own baked reds
+            and highlights carry the read (emissiveMap keeps the gloss visible
+            under the lamp) */}
+        <group ref={sealRef} position={[0, 0.36, face.rz + 0.035]} visible={false}>
           <mesh>
             <planeGeometry args={[0.5, 0.5]} />
             <meshStandardMaterial map={sealTex} transparent={false} alphaTest={0.35} roughness={0.32} color="#ffffff" emissiveMap={sealTex} emissive="#ffffff" emissiveIntensity={0.28} />

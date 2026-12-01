@@ -1169,8 +1169,9 @@ function Models({ data, caps, pools, risen, cryptCenter }: {
       <Framing />
       <Lightposts />
       <PathLanterns />
-      {/* the gate greeter: the ghost mascot hovers beside the gate in the hero shot */}
-      <Ghost position={[-5.5, 0.4, 149]} scale={1.2} />
+      {/* the gate greeter: the ghost mascot hovers beside the gate in the hero
+          shot — right of the right pillar, fully clear of the title text */}
+      <Ghost position={[6.9, 2.0, 149]} scale={1.2} />
     </>
   )
 }

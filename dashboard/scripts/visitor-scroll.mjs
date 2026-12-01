@@ -119,8 +119,28 @@ try {
   const progressOf = () => page.evaluate(() => window.__necroCam?.progress ?? 0)
 
   const frames = []
+  // settle-wait before every capture: Lenis keeps gliding after the last wheel
+  // delta, and a mid-inertia capture used to tear the canvas band into frames
+  // and text boxes into the contrast probe. Sample the progress until it stops
+  // moving (2 stable samples 120ms apart), with a hard fallback so a long
+  // glide can't hang the walk.
+  const settleScroll = async (timeout = 2500) => {
+    const limit = await page.evaluate(() => window.__necroLenis?.limit ?? 0)
+    if (!limit) return
+    let last = -1
+    let stable = 0
+    const t0 = Date.now()
+    while (Date.now() - t0 < timeout) {
+      const scroll = await page.evaluate(() => (window.__necroLenis?.scroll ?? window.scrollY))
+      if (Number.isFinite(scroll) && Math.abs(scroll - last) < 0.5) stable++
+      else stable = 0
+      if (stable >= 2) return
+      last = scroll
+      await page.waitForTimeout(120)
+    }
+  }
   const capture = async (dir, name, label) => {
-    await page.waitForTimeout(500)
+    await settleScroll()
     const file = `${name}.png`
     await page.screenshot({ path: path.join(dir, file), timeout: 300000 })
     const state = await readState()

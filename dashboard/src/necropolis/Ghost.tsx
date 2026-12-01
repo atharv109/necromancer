@@ -111,11 +111,13 @@ export default function Ghost(props: ThreeElements['group']) {
           '#include <emissivemap_fragment>',
           `#include <emissivemap_fragment>
           // bone-white emissive floor, brightest at the top so the crown of the
-          // dome never reads as lit-from-below under the dark stage lights
+          // dome never reads as lit-from-below under the dark stage lights.
+          // Kept under the composer's 0.4 luminance threshold so the body
+          // itself never blooms — the lantern is the only warm hot spot.
           float ghostTop = saturate(dot(normalize(vNormal), vec3(0.0, 1.0, 0.0)));
-          totalEmissiveRadiance += vec3(0.85, 0.82, 0.72) * (0.2 + 0.5 * ghostTop);
+          totalEmissiveRadiance += vec3(0.5, 0.5, 0.47) * (0.16 + 0.26 * ghostTop);
           float ghostFres = pow(1.0 - saturate(dot(normalize(vNormal), normalize(vViewPosition))), 7.0);
-          totalEmissiveRadiance += uRimColor * ghostFres * 1.5;
+          totalEmissiveRadiance += uRimColor * ghostFres * 1.9;
         `,
         )
     }
@@ -180,7 +182,7 @@ export default function Ghost(props: ThreeElements['group']) {
             keeps its bone-white (the light lives inside the glass) */}
         <group position={[0.46, 0.5, 0.1]}>
           <primitive object={lantern} />
-          <pointLight color="#ffb168" intensity={3.6} distance={0.9} decay={2.4} />
+          <pointLight color="#ffb168" intensity={0.8} distance={0.3} decay={2.4} />
         </group>
       </group>
     </group>
