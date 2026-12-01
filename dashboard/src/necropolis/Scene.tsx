@@ -254,8 +254,10 @@ function PerfProbe() {
   const gl = useThree((state) => state.gl)
   const scene = useThree((state) => state.scene)
   const tRef = useRef({ last: performance.now(), frames: 0, since: 0 })
-  // gl.info resets at the start of each render; sample after the frame draws
-  const renderRef = useRef({ triangles: 0, calls: 0 })
+  // gl.info resets at the start of each render; aggregate every render call
+  // that belongs to the same useFrame tick (scene + all composer passes)
+  const frameRef = useRef(0)
+  const accRef = useRef({ frame: -1, triangles: 0, calls: 0 })
   useEffect(() => {
     if (!enabled) return
     const renderer = gl as unknown as THREE.WebGLRenderer
@@ -263,7 +265,14 @@ function PerfProbe() {
     renderer.render = (sceneArg: THREE.Scene, cameraArg: THREE.Camera) => {
       orig(sceneArg, cameraArg)
       const info = renderer.info.render
-      if (info.calls > 1) renderRef.current = { triangles: info.triangles, calls: info.calls }
+      const acc = accRef.current
+      if (acc.frame !== frameRef.current) {
+        acc.frame = frameRef.current
+        acc.triangles = 0
+        acc.calls = 0
+      }
+      acc.triangles += info.triangles
+      acc.calls += info.calls
     }
     return () => {
       renderer.render = orig
@@ -271,6 +280,11 @@ function PerfProbe() {
   }, [enabled, gl])
   useFrame(() => {
     if (!enabled) return
+    // the accumulated render calls of the PREVIOUS tick (all passes of that
+    // frame) are what this publish reports
+    const previous = { ...accRef.current }
+    accRef.current = { frame: frameRef.current, triangles: 0, calls: 0 }
+    frameRef.current++
     const t = tRef.current
     const now = performance.now()
     t.frames++
@@ -279,6 +293,8 @@ function PerfProbe() {
     const fps = Math.round((t.frames / t.since) * 1000)
     t.last = now
     t.frames = 0
+    // unique textures only: dedupe material->texture pairs across meshes
+    const seen = new Set<THREE.Texture>()
     let texMB = 0
     let count = 0
     scene.traverse((child) => {
@@ -288,7 +304,8 @@ function PerfProbe() {
       for (const material of materials) {
         const standard = material as THREE.MeshStandardMaterial
         for (const tex of [standard.map, standard.normalMap, standard.roughnessMap, standard.aoMap, standard.emissiveMap]) {
-          if (!tex) continue
+          if (!tex || seen.has(tex)) continue
+          seen.add(tex)
           const image = tex.image as { width?: number; height?: number } | undefined
           if (!image?.width || !image?.height) continue
           // 4 bytes/px + ~33% mipmap chain; cube faces none here (no env maps)
@@ -300,8 +317,8 @@ function PerfProbe() {
     const info = (gl as unknown as THREE.WebGLRenderer).info
     window.__necroPerf = {
       fps,
-      calls: renderRef.current.calls,
-      triangles: renderRef.current.triangles,
+      calls: previous.calls,
+      triangles: previous.triangles,
       programs: info.programs ? info.programs.length : 0,
       textures: count,
       texMB: Math.round(texMB * 10) / 10,
