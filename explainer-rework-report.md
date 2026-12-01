@@ -377,3 +377,30 @@ Round 6 follow-up 2 (reviewer round 6c/6d - dead moon + far-right streak), sky-o
   WebGL render class, no texture column deviation).
 - checks: build green (20.5s), sweep 21 none empty, walk 27+10 fresh none empty, contrast 46 runs 0 fails worst
   3.32:1, FPS 13/13/12, art report 10/10; sky.webp 105 KB unchanged, sky-a.webp 91 KB.
+
+Round 6 review 3 (reviewer round 6e/6f - straight seam x ~1100-1110, smooth fill vs painted texture), sky-only, no deploy:
+- root cause pinned: the flagged seam was the DONOR CUT - the junction-identical strip (cols 0..140, forced equal
+  to the moon half) carried the melt-smoothed bright arcs, and the erased content began abruptly at col 141: a
+  straight, smooth-vs-textured boundary made worse by the melt's 120-col blur-soup on the moon side.
+- fill rebuilt from REAL PAINT per the instruction: the plate's own moonless same-rows region (clone dx 520, so
+  the source sits just right of the halo reach - hue/tone continuity; median-9 filter for the 3-4px stars the
+  median-5 missed), with every wisp of the placed paint kept - only its PER-ROW mean is re-centred onto the
+  per-row+glow target tone (a 2D-lowpass recenter dragged the placed green band down into purple blotches; the
+  per-row scalar cannot). No diffusion, no flat fill anywhere visible.
+- the blend is NOISE-MODULATED: a seeded smooth noise field (wavelength 24 px) pushes the radial boundary by up
+  to +-110 px inside the ~160-px fade band (ERASE 170..330), gated to start at dist 150 so inside the gate the
+  disk+rim are fully erased - no crescent can return, and the fade's iso-line is never a straight line.
+- the hue shock at the donor cut fixed by tint inheritance: the clone's chroma blends toward the kept arcs'
+  per-row tint (vertically smoothed 60 px, clipped 0.8..1.3) with the radial falloff, so the erased side carries
+  the halo's green cast near the junction and fades to the violet sky outward - the cut becomes green-to-green.
+- the junction melt narrowed 120 -> 56 columns so the strip carries mostly RAW arcs (textured) instead of a
+  120-col blur; the donor copy (cols 0..140 byte-identical to the moon half) is unchanged, junction diffs 0.00
+  by construction; stars no longer ghost into the fill.
+- rendered-frame verification per the reviewer's set - crops+scans on the DOM-hidden capture at 0.813
+  (screenshots/d-test/r6v-813-wide.png) plus walk frames v-0790, v-0815, v-0858, v-0951, v-0996 and random r-02
+  (r6v-*.png in the same dir), every one with a sustained vertical-edge scan: the boundary at x~1233 now reads
+  as a +3..9 lum soft texture transition (was a smooth-vs-textured shock with ~40-lum tone/hue steps); no
+  sky-texture column spikes anywhere (the faint x~1060 line in v-0815 is the pre-existing 1px tilted hairline
+  class; the bright slab edges at bearings near the gate are the scene mesh, out of sky scope).
+- checks: build green (17.6s), sweep 21 + walk 27+10 fresh none empty, contrast 42 runs 0 fails worst 3.32:1,
+  FPS 12/12/12, art report 10/10; sky.webp 105 KB, sky-a.webp 91 KB.
