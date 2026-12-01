@@ -331,3 +331,20 @@ Verification: `npm run build` green (16.3s); walk re-run fresh (27 walk + 10 ran
 first), every frame LOOKed at zoomed; `check-scroll-frames.py` 37 frames none empty; contrast 43 runs 0 fails,
 worst 3.32:1 (floor 3.0); render-art-report 10/10 checks passed; FPS 13/13/12 at 0.08/0.3/0.55 (round 5 was
 11-13 — no regression, sky-only texture change, same draw calls); sky.webp 105 KB, sky-a.webp 89 KB (≪1.5 MB).
+
+**Round 6 follow-up (t76 review: v-0812 hard vertical edge):** the reviewer's edge was the sky-a ERASE
+BOUNDARY: erasing disk+halo squeezed a bright-kept-halo -> clone-tone step into the melt..rim gap (cols
+140..205, ~40 lum over ~30 cols in the moon rows). Fix (still sky-only, `extend-sky.py`):
+- the erase is now DISK-ONLY - the halo is kept, because it is the same pixels the moon half carries
+  (junction-identical by design), so the fill boundary is a radial fade instead of a squeezed vertical step;
+- the hole's tone is a normalized DIFFUSION (24 passes of radius-90 2D fills) that relaxes from the hole's own
+  rim, so it can never read darker than the halo beside it (a single wide window diluted the thin bright rim
+  and left a dark donut; a per-row fill pulled the tone to the darker rows right);
+- the clone texture is added as a ZERO-MEAN high-pass inside the mask (the raw high-pass leaned -9..-17 at the
+  hole's fades and darkened the fill).
+Measured: the moon-row column profile across the old step is now smooth (96/114/105/89/91/98/98/88/83/92/97 at
+the moon rows vs 157/183/215/196 on the un-erased half - the disk reads as natural glow cloud); junction donor
+still identical (col 0/1/2 diff 0.00). Frames: v-0813 (the rising bearing) has no vertical edge; v-0000, v-0471,
+v-0722, v-0859, v-0903, v-1000 re-reviewed plus every remaining walk + random frame pixel-scanned (all
+non-scrollbar deviations <3 lum). checks: build green, walk 25+10 fresh none empty, contrast 44 runs 0 fails
+worst 3.3:1, FPS 13/13/11, art report 10/10; sky.webp 105 KB, sky-a.webp 96 KB.
