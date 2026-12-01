@@ -7,6 +7,7 @@
  */
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { preloadNecro, type NecroData } from './data'
@@ -181,6 +182,16 @@ export default function Necropolis() {
   const [data, setData] = useState<NecroData | null>(null)
   const [dataOk, setDataOk] = useState<boolean | null>(null)
   const [sceneReady, setSceneReady] = useState(false)
+  // perf tiers for the PerformanceMonitor: 1.5 is the cap (perf brief 2);
+  // the monitor steps it down under sustained load, never above 1.25 on incline
+  // ?tier=low forces the lowest tier for deterministic low-tier measurements
+  const [dprTier, setDprTier] = useState<1.5 | 1.25 | 1 | 0.75>(
+    new URLSearchParams(window.location.search).get('tier') === 'low' ? 0.75 : 1.5,
+  )
+  // webgl can die after detection (context lost) — the poster takes over
+  const [webglOk, setWebglOk] = useState(true)
+  // canvas wrap ref for the context-lost listener
+  const wrapRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const labelsRef = useRef<HTMLDivElement>(null)
   const explainRef = useRef<HTMLDivElement>(null)
@@ -210,7 +221,7 @@ export default function Necropolis() {
   useEffect(() => {
     if (!data || !sceneReady || opened.current) return
     opened.current = true
-    if (caps.reduced || !caps.webgl) {
+    if (caps.reduced || !caps.webgl || !webglOk) {
       setPhase('open')
       return
     }
@@ -221,7 +232,7 @@ export default function Necropolis() {
       window.clearTimeout(first)
       window.clearTimeout(second)
     }
-  }, [caps.reduced, caps.webgl, data, sceneReady])
+  }, [caps.reduced, caps.webgl, data, sceneReady, webglOk])
 
   useEffect(() => {
     if (phase !== 'opening' && phase !== 'open') return
@@ -231,6 +242,36 @@ export default function Necropolis() {
       if (stopTrack) stopTrack()
     }
   }, [phase, caps.reduced])
+
+  const worldReady = Boolean(data) && caps.webgl && !caps.reduced && webglOk
+
+  // perf brief 6: a lost WebGL context (or a renderer that never becomes
+  // ready) must land on the poster instantly — never a white page, never a
+  // hung preloader. The listener fires on the canvas element itself.
+  useEffect(() => {
+    if (!worldReady) return
+    const canvas = wrapRef.current?.querySelector('canvas')
+    if (!canvas) return
+    const onLost = (event: Event) => {
+      event.preventDefault()
+      setWebglOk(false)
+    }
+    canvas.addEventListener('webglcontextlost', onLost)
+    return () => canvas.removeEventListener('webglcontextlost', onLost)
+  }, [worldReady])
+
+  // preloader watchdog: if the renderer never reports ready after the data
+  // is in (context dies during creation, driver stall), drop to the poster
+  useEffect(() => {
+    if (dataOk !== true || sceneReady) return
+    const bail = window.setTimeout(() => setWebglOk(false), 12000)
+    return () => window.clearTimeout(bail)
+  }, [dataOk, sceneReady])
+
+  // context lost mid-session: detach the gate and settle into the poster
+  useEffect(() => {
+    if (!webglOk) setPhase('open')
+  }, [webglOk])
 
   const broughtBack = data?.broughtBack ?? null
   const versioneerCount = data?.versioneerCount ?? null
@@ -261,27 +302,46 @@ export default function Necropolis() {
     </div>
   ) : null
 
-  const worldReady = Boolean(data) && caps.webgl && !caps.reduced
   const showGate = phase === 'loading' || phase === 'theatre' || phase === 'opening'
-  const posterMode = caps.reduced || !caps.webgl
+  const posterMode = caps.reduced || !caps.webgl || !webglOk
   const pctText = `${Math.round((sceneReady ? 1 : pct) * 100)}%`
 
   return (
     <main className="necro-page" id="content">
       {worldReady && (
-        <div className="necro-canvas-wrap" aria-hidden="true">
+        <div className="necro-canvas-wrap" aria-hidden="true" ref={wrapRef}>
           <Suspense fallback={null}>
             <Canvas
               frameloop="never"
               camera={{ fov: 55, near: 0.5, far: 1500, position: [0, 1.75, 172] }}
               // measure mode = verification captures: CSS-resolution surface
-              dpr={caps.measure ? 1 : [1, 2]}
+              dpr={caps.measure ? 1 : dprTier}
               gl={{ antialias: true, powerPreference: 'high-performance' }}
-              shadows={caps.mobile ? false : 'soft'}
-              onCreated={() => setSceneReady(true)}
+              performance={{ min: 0.35 }}
+              // PCF (brief 3: PCFSoft removed); one small 1024 map via Moonlight
+              shadows
+              onCreated={({ gl }) => {
+                // hook for the WEBGL_lose_context verification probe
+                ;(window as unknown as { __necroRenderer?: unknown }).__necroRenderer = gl
+                setSceneReady(true)
+              }}
               className="necro-canvas"
             >
-              <World data={data!} caps={{ mobile: caps.mobile, reduced: caps.reduced, measure: caps.measure }} labelsRef={labelsRef} explainRef={explainRef} />
+              <PerformanceMonitor
+                // step the resolution tier down under sustained load; the
+                // lowest tier flips the low flag (N8AO off in World)
+                onIncline={() => setDprTier((tier) => (tier >= 1.5 ? 1.5 : tier === 0.75 ? 1 : tier === 1 ? 1.25 : 1.5))}
+                onDecline={() => setDprTier((tier) => (tier <= 0.75 ? 0.75 : tier === 1.5 ? 1.25 : tier === 1.25 ? 1 : 0.75))}
+                // a flip (sustained decline) pins the low tier at 0.75
+                onFallback={() => setDprTier(0.75)}
+              />
+              <AdaptiveDpr />
+              <World
+                data={data!}
+                caps={{ mobile: caps.mobile, reduced: caps.reduced, measure: caps.measure, low: dprTier <= 1 }}
+                labelsRef={labelsRef}
+                explainRef={explainRef}
+              />
             </Canvas>
           </Suspense>
         </div>

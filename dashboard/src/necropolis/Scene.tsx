@@ -10,8 +10,9 @@
 import { Suspense, useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Preload, useTexture, Detailed } from '@react-three/drei'
-import { EffectComposer, Bloom, Vignette, Noise, N8AO } from '@react-three/postprocessing'
+import { EffectComposer, Bloom, Vignette, Noise, N8AO, SMAA } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
+import { Perf as R3fPerf } from 'r3f-perf'
 import * as THREE from 'three'
 import { buildRegions, farGeometry, hash32, VARIANT_COUNT, type Region, type GraveState } from './headstones'
 import { isSignedDistrict } from './labels'
@@ -238,6 +239,77 @@ function StatsProbe() {
   return null
 }
 
+/**
+ * Perf instrument (?perf=1): every 0.5s publishes renderer reality — fps
+ * (self-clocked, for the anti-throttle probe launch), draw calls, triangles,
+ * programs and total texture VRAM (sums every material's image sizes at 4
+ * bytes/px + 33% mips; every model texture is albedo-only WebP).
+ */
+export type NecroPerf = { fps: number; calls: number; triangles: number; programs: number; textures: number; texMB: number }
+declare global {
+  interface Window { __necroPerf?: NecroPerf }
+}
+function PerfProbe() {
+  const enabled = useMemo(() => new URLSearchParams(window.location.search).has('perf'), [])
+  const gl = useThree((state) => state.gl)
+  const scene = useThree((state) => state.scene)
+  const tRef = useRef({ last: performance.now(), frames: 0, since: 0 })
+  // gl.info resets at the start of each render; sample after the frame draws
+  const renderRef = useRef({ triangles: 0, calls: 0 })
+  useEffect(() => {
+    if (!enabled) return
+    const renderer = gl as unknown as THREE.WebGLRenderer
+    const orig = renderer.render.bind(renderer)
+    renderer.render = (sceneArg: THREE.Scene, cameraArg: THREE.Camera) => {
+      orig(sceneArg, cameraArg)
+      const info = renderer.info.render
+      if (info.calls > 1) renderRef.current = { triangles: info.triangles, calls: info.calls }
+    }
+    return () => {
+      renderer.render = orig
+    }
+  }, [enabled, gl])
+  useFrame(() => {
+    if (!enabled) return
+    const t = tRef.current
+    const now = performance.now()
+    t.frames++
+    t.since = now - t.last
+    if (t.since < 500) return
+    const fps = Math.round((t.frames / t.since) * 1000)
+    t.last = now
+    t.frames = 0
+    let texMB = 0
+    let count = 0
+    scene.traverse((child) => {
+      const mesh = child as THREE.Mesh
+      if (!((mesh as THREE.Mesh).isMesh && mesh.material)) return
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+      for (const material of materials) {
+        const standard = material as THREE.MeshStandardMaterial
+        for (const tex of [standard.map, standard.normalMap, standard.roughnessMap, standard.aoMap, standard.emissiveMap]) {
+          if (!tex) continue
+          const image = tex.image as { width?: number; height?: number } | undefined
+          if (!image?.width || !image?.height) continue
+          // 4 bytes/px + ~33% mipmap chain; cube faces none here (no env maps)
+          texMB += (image.width * image.height * 4) / 1048576 * 1.33
+          count++
+        }
+      }
+    })
+    const info = (gl as unknown as THREE.WebGLRenderer).info
+    window.__necroPerf = {
+      fps,
+      calls: renderRef.current.calls,
+      triangles: renderRef.current.triangles,
+      programs: info.programs ? info.programs.length : 0,
+      textures: count,
+      texMB: Math.round(texMB * 10) / 10,
+    }
+  })
+  return null
+}
+
 type Grave = Region['graves'][number]
 
 const LOD_SPLIT = 212
@@ -316,7 +388,8 @@ function placeGrave(mesh: THREE.InstancedMesh, index: number, grave: Grave, scal
   mesh.setMatrixAt(index, mat4)
 }
 
-/** One settled variant pool: instanced, tinted by state, near ones cast shadows. */
+/** One settled variant pool: instanced, tinted by state. Nothing instanced
+ * casts shadows (perf brief 3: hero objects only), the ground keeps receiving. */
 function StonePool({ pool, model, dead, alive, index }: {
   pool: Pool
   model: { geometry: THREE.BufferGeometry; height: number }
@@ -349,7 +422,6 @@ function StonePool({ pool, model, dead, alive, index }: {
       ref={ref}
       args={[geometryOf(pool, model), material, pool.items.length]}
       frustumCulled
-      castShadow={!pool.far}
       receiveShadow
     />
   )
@@ -540,13 +612,16 @@ function RisingStones({ items, totalRisen, models, material }: {
   )
 }
 
-/** A hero prop: one model, scaled to a target height. */
-function Prop({ name, position, rotationY = 0, height, lod = 'full' }: {
+/** A hero prop: one model, scaled to a target height. Shadows on: hero only
+ * (perf brief 3) — this component is the gate/crypt/hero path; the pines,
+ * framing props and lantern posts draw through Propless silhouettes below. */
+function Prop({ name, position, rotationY = 0, height, lod = 'full', cast = false }: {
   name: string
   position: [number, number, number]
   rotationY?: number
   height: number
   lod?: LodTier
+  cast?: boolean
 }) {
   const model = useModelGeometry(name, lod)
   const scale = height / model.height
@@ -557,7 +632,7 @@ function Prop({ name, position, rotationY = 0, height, lod = 'full' }: {
       position={position}
       rotation={[0, rotationY, 0]}
       scale={[scale, scale, scale]}
-      castShadow
+      castShadow={cast}
       receiveShadow
     />
   )
@@ -586,7 +661,6 @@ function LodProp({ name, position, rotationY = 0, height, distances = PROP_LOD_D
     </Detailed>
   )
 }
-
 /**
  * A hanging Meshy lantern on a dark post — the lamppost read. Near posts carry
  * one of the capped warm point lights; the rest fake the glow with the shared
@@ -604,10 +678,10 @@ function LanternPost({ position, rotationY = 0, height = 3.1, lit = false }: {
   const lampY = height - 0.32
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
-      <mesh position={[0, height / 2, 0]} material={postMat} castShadow>
+      <mesh position={[0, height / 2, 0]} material={postMat}>
         <cylinderGeometry args={[0.05, 0.075, height, 8]} />
       </mesh>
-      <mesh geometry={lantern.geometry} material={lantern.material} position={[0, lampY, 0]} scale={[scale, scale, scale]} castShadow />
+      <mesh geometry={lantern.geometry} material={lantern.material} position={[0, lampY, 0]} scale={[scale, scale, scale]} />
       {lit && <pointLight position={[0, lampY, 0]} color="#ffb168" intensity={2.4} distance={7} decay={2} />}
     </group>
   )
@@ -1182,7 +1256,7 @@ function Models({ data, caps, pools, risen, cryptCenter }: {
  * labels and the composed camera spline. Post — bloom on the verdigris glow,
  * light vignette, grain — skips mobile and reduced motion.
  */
-export type Caps = { mobile: boolean; reduced: boolean; measure: boolean }
+export type Caps = { mobile: boolean; reduced: boolean; measure: boolean; low?: boolean }
 
 export default function World({ data, caps, labelsRef, explainRef }: { data: NecroData; caps: Caps; labelsRef: RefObject<HTMLDivElement | null>; explainRef: RefObject<HTMLDivElement | null> }) {
   const scene = useThree((state) => state.scene)
@@ -1257,10 +1331,16 @@ export default function World({ data, caps, labelsRef, explainRef }: { data: Nec
       </Suspense>
       <CameraRig />
       <StatsProbe />
+      <PerfProbe />
+      {new URLSearchParams(window.location.search).has('perf') && <R3fPerf position="top-right" />}
       <DistrictLabels regions={cleared} labelsRef={labelsRef} />
       {!caps.mobile && !caps.reduced && (
-        <EffectComposer multisampling={2}>
-          <N8AO halfRes aoRadius={3} intensity={0.75} />
+        <EffectComposer multisampling={0}>
+          {/* MSAA costs 2-8 samples per composer surface pixel on integrated
+              GPUs; SMAA does the smoothing in one cheap pass instead. N8AO
+              steps off entirely on the low perf tier. */}
+          <SMAA />
+          {!caps.low && <N8AO halfRes aoRadius={3} intensity={0.75} />}
           <Bloom mipmapBlur resolutionScale={0.5} intensity={1.5} luminanceThreshold={0.4} luminanceSmoothing={0.3} />
           <Vignette offset={0.26} darkness={0.6} />
           <Noise opacity={0.055} blendFunction={BlendFunction.OVERLAY} />
