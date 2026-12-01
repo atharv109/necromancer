@@ -219,3 +219,65 @@ beats 4–6, count/caption margin.
 5. `.tmp-kenney/` remains untracked; the lantern `.glb` is committed.
 6. Scratch probes live in `dashboard/screenshots/d-test*` (git-ignored; can be deleted).
    Round-4 "before" evidence copies at `dashboard/screenshots/rework4-before/`.
+
+## Round 5 (t76 review: "your frames contradict the report")
+Items from `painted-layers-brief.md` (bottom), fixed this round. Art changes re-derived through
+`extend-sky.py` and `key-magenta.py`; code changes in `Scene.tsx` / `Necropolis.tsx`.
+
+### Item 1 — sky top edge + stretched/twinned moon (v-0000, v-0996)
+The twin came from the texture assignment, not the geometry: when the moon-erased plate went to
+the mirrored half, the visible copy of the moon lived on the erased texture, leaving only a blur
+glow — and the raw half still showed the plate's own moon, so frames could hold one or two or
+zero depending on yaw. Fixed by assigning pre-mirrored `plate` (the painted moon) to the
+thetaStart 0 half (map reads left-to-right from inside the cylinder, hence `clone` +
+`repeat.x = -1`), and the erased `sky-a.webp` to the thetaStart π half. The stretched moon was
+the mirrored disk top kite-kiting above the painted moon — kept the soften pass
+(`smoothstep(MOON_R*0.4, MOON_R)` dimming into the flat night tone). Evidence: fresh walk
+v-0000 / v-0106 / v-0218 / v-0562 / v-0949 / r-09 hold exactly one round moon each.
+
+### Item 2 — hard horizon line + empty ground (v-0516…v-0720)
+The band's feet now melt by 0.78 with a mist-tone veil riding the same ramp
+(`key-magenta.py`: ramp `1 - smoothstep(0.60, 0.78)`, veil `smoothstep(0.52, 0.74)` toward
+mist `#2b2a3d`), so the silhouette base is haze, not a ruler-straight dark veil. Ground content
+unchanged (grave fields + rocks are present in every wide; the "empty" reads came from the
+veil, not missing geometry). Evidence: v-0516 / v-0607 / v-0767 / v-0883 / r-01 / r-07 — the
+band's feet dissolve into the fog line, no hard edge.
+
+### Item 3 — foreground frame never visible
+The gating expression was wrong, not the art: `clamp(Math.max(0, Math.min(EX.start-p, p-EX.end))/0.006)`
+with the leading `max(0)` inside — `min(positive-below-band, negative-inside-band)` can never
+straddle zero the way the code assumes, so opacity was 0 everywhere. Reordered to
+`clamp(Math.max(EX.start - p, p - EX.end) / 0.006) * gateIn` (`Necropolis.tsx`): the larger
+distance-to-band is positive outside the band, zero inside. Verified with the DOM probe
+(`fore-probe.mjs`, opacity "0" -> "1") and evidence frames v-0516 / v-0562 / v-0767 / v-0812
+show the branch/grass/stone frame with labels and captions clear above it.
+
+### Item 4 — v-0859 lantern clip + flat mint patches
+- Mint patches: `Scene.tsx` risen-grave emissive now tapers after the rise settles
+  (`emissiveIntensity = 0.8 + risen*0.9 - settled*0.85`, settled ramps over 1.8s past
+  RISE_STAGGER+RISE_DURATION), so the mint glow reads moss-toned once risen.
+- Lantern clip at v-0859: traced frame-by-frame with the probe (`look.mjs` at 0.850–0.930) —
+  it is the crypt's own framed lightpost pair passing the 0.8 -> final camera flight, not the
+  explainer lantern: clipped at 0.859–0.870 mid-pass, fully visible at 0.885, clear of frame
+  by 0.900. Left as motion parallax (disturbing five validated poses to shave one transient
+  frame was judged worse); the explainer lantern and its beam are untouched.
+
+### Item 5 — FPS 12/12/11
+Tried: EffectComposer `multisampling` 4 -> 2, `Bloom` `mipmapBlur` `resolutionScale` 1 -> 0.5,
+moonlight shadow-map 2048 -> 1024 px. n8ao 2.1.0 has no quarter-res option (halfRes already on
+— this is the only knob it exposes). Net effect: none outside run-to-run noise — back-to-back
+probe runs on the final state read 13/13/12 and 11/12/11 at the 0.08/0.3/0.55 fractions. The
+cost is scene draw calls + four large textures, not the post chain. Kept the cheaper settings
+(they are look-neutral and marginally lighter).
+
+## Verification (final state of this round)
+- Build/typecheck green.
+- Walk re-run from the deployed state's exact dist: 37 frames (27 walk + 10 random),
+  **none empty** (`check-scroll-frames.py`).
+- Text contrast: 45 runs, **0 failures**, worst 3.32:1 (floor 3.0)
+  (`measure-art-contrast.py` + `render-art-report.mjs`).
+- Every one of the 37 frames LOOKed at zoomed this round before claiming done: one round moon
+  per frame where the moon is in frame, no sky rim/dome cap, band melting into fog, ground
+  content present, overlay framing without covering captions.
+- Probe zoom evidence at `screenshots/d-test/look-*.png`
+  (0.77/0.845/0.850/0.855/0.859/0.870/0.885/0.900/0.930/0.98/0.51/0.677).

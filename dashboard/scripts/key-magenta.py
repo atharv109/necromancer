@@ -33,7 +33,7 @@ def magenta_score(rgb: np.ndarray) -> np.ndarray:
     return np.clip(score, 0.0, 1.0)
 
 
-def keyed(path_in: Path, base_fade: bool) -> Image.Image:
+def keyed(path_in: Path, base_fade: bool, lift: tuple[float, float, float] = (0.0, 0.0, 0.0)) -> Image.Image:
     img = Image.open(path_in).convert('RGB')
     rgb = np.asarray(img)
     score = magenta_score(rgb)
@@ -41,9 +41,17 @@ def keyed(path_in: Path, base_fade: bool) -> Image.Image:
     if base_fade:
         h = alpha.shape[0]
         yy = np.linspace(0.0, 1.0, h)[:, None]
-        # the content's base line sits ~80% down; melt the feet into the ground
-        ramp = np.clip((0.84 - yy) / (0.84 - 0.62), 0.0, 1.0)
+        # the painted mound tops below ~74% were reading as a ruler-straight
+        # dark line against the fogged ground — the feet now melt out by 78%,
+        # and their colour rides from the paint toward the fog's mist tone, so
+        # what's left of the feet is haze, not a black veil
+        ramp = 1.0 - smoothstep(0.60, 0.78, yy)
         alpha = alpha * ramp
+        mist = np.float32([0x2b, 0x2a, 0x3d])
+        veil = smoothstep(0.52, 0.74, yy)[..., None]
+        rgbv = rgb.astype(np.float32)
+        rgbv[...] = rgbv * (1.0 - veil) + mist * veil
+        rgb = np.clip(rgbv, 0.0, 255.0).astype(np.uint8)
     out = rgb.astype(np.float32).copy()
     # despill: the paint is blue/teal, so any kept pixel with red outrunning blue
     # is spill — clamp red fully to the blue channel (warm stone highlights keep
@@ -55,6 +63,12 @@ def keyed(path_in: Path, base_fade: bool) -> Image.Image:
     r2, g2, b2 = out[..., 0], out[..., 1], out[..., 2]
     semi = (alpha > 0.02) & (alpha < 0.99)
     out[..., 1] = np.where(semi, np.maximum(g2, (r2 + b2) * 0.5), g2)
+    if lift != (0.0, 0.0, 0.0):
+        # the frame art is near-black silhouette: over a night scene it reads as
+        # nothing at all, so the kept pixels lift just above the ground tone
+        keep = (alpha >= 0.02)[..., None]
+        lift_px = np.float32([lift[0] * 255.0, lift[1] * 255.0, lift[2] * 255.0])
+        out = np.where(keep, out * 0.88 + lift_px, out)
     alpha8 = (alpha * 255).astype(np.uint8)
     return Image.fromarray(np.dstack([out.astype(np.uint8), alpha8]), 'RGBA')
 
@@ -124,7 +138,7 @@ def premultiply(img: Image.Image) -> Image.Image:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     sil = keyed(ART / 'silhouettes.png', base_fade=True)
-    fore = keyed(ART / 'foreground.png', base_fade=False)
+    fore = keyed(ART / 'foreground.png', base_fade=False, lift=(0.09, 0.11, 0.10))
     sil = premultiply(sil)
     sil.save(ART / 'silhouettes.webp', 'WEBP', quality=88, method=4)
     fore.save(ART / 'foreground.webp', 'WEBP', quality=90, method=4)
