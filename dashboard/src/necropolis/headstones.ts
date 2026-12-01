@@ -17,8 +17,8 @@ export type Region = {
   detailed: boolean
 }
 
-/** headstone model variants (one InstancedMesh per variant) */
-export const VARIANT_COUNT = 5
+/** headstone model variants (one InstancedMesh per variant), Meshy models */
+export const VARIANT_COUNT = 4
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5))
 const AREA_PER_GRAVE = 2.05
@@ -171,9 +171,9 @@ export function buildRegions(
 }
 
 /**
- * Far-tier headstones: a plain box. Near graves use the Kenney CC0 GLB
- * variants (see models.ts) — see Scene.tsx. Both feed InstancedMeshes
- * (one draw per variant×state near, one per state far).
+ * Far-tier headstones: a plain box. Near graves use the Meshy mid GLB
+ * variants, the mid-range uses the far GLBs (see models.ts) — see Scene.tsx.
+ * All feed InstancedMeshes (one draw per variant×state×tier).
  */
 export function farGeometry(): THREE.BufferGeometry {
   return new THREE.BoxGeometry(0.62, 1.05, 0.24)

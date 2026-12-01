@@ -14,20 +14,31 @@ import { useGLTF } from '@react-three/drei'
 
 const base = import.meta.env.BASE_URL
 
-/** lathe profile: points from the tail tip (y = 0) to the dome top (y = 1) */
+/** ghost proportions: taller than wide (~1 : 1.4), dome head on top */
+const GHOST_H = 1.4
+const DOME_R = 0.5
+const DOME_Y = 0.9
+
+/** lathe profile: points from the tail tip (y = 0) to the dome top (y = GHOST_H) */
 function buildGhostProfile(): THREE.Vector2[] {
   const points: THREE.Vector2[] = []
-  const DOME_R = 0.5
-  for (let i = 0; i <= 60; i++) {
-    const y = 1 - i / 60
+  const ELLIPSE_B = 0.95 // vertical semi-axis of the underside, joined at the
+  // dome's equator where both curves' slope is vertical — no crease ring
+  for (let i = 0; i <= 64; i++) {
+    const y = GHOST_H * (1 - i / 64)
     let r: number
-    if (y > 0.5) {
-      // upper half: hemisphere of radius DOME_R centered at y = 0.5
-      r = DOME_R * Math.sqrt(Math.max(0, 1 - ((y - 0.5) / DOME_R) ** 2))
+    if (y > DOME_Y) {
+      // round dome head: hemisphere of radius DOME_R centered at y = DOME_Y
+      r = DOME_R * Math.sqrt(Math.max(0, 1 - ((y - DOME_Y) / DOME_R) ** 2))
+    } else if (y > 0.1) {
+      // body narrows from the dome's widest into the tail root (elliptical)
+      const d = (DOME_Y - y) / ELLIPSE_B
+      r = DOME_R * Math.sqrt(Math.max(0, 1 - d * d))
     } else {
-      // lower half: gentle taper — stays thick, the hem post-process does the waves
-      const t = y / 0.5
-      r = DOME_R * (0.3 + 0.7 * t ** 1.25)
+      // the tail tapers to a rounded tip that the curl swings to one side
+      const t = y / 0.1
+      const root = DOME_R * Math.sqrt(Math.max(0, 1 - ((DOME_Y - 0.1) / ELLIPSE_B) ** 2))
+      r = 0.055 + (root - 0.055) * t ** 0.8
     }
     points.push(new THREE.Vector2(Math.max(0.001, r), y))
   }
@@ -35,8 +46,8 @@ function buildGhostProfile(): THREE.Vector2[] {
 }
 
 /**
- * Post-process the lathe: a scalloped hem (radial wave near y = 0) and a lean
- * that pushes the lower tail to one side, like a classic ghost wisp.
+ * Post-process the lathe: the tail end (and only it) gets a scalloped hem,
+ * and the whole tail curls to one side, growing downward — a classic wisp.
  */
 function applyHem(geometry: THREE.LatheGeometry): THREE.LatheGeometry {
   const pos = geometry.attributes.position as THREE.BufferAttribute
@@ -44,26 +55,24 @@ function applyHem(geometry: THREE.LatheGeometry): THREE.LatheGeometry {
     const x = pos.getX(i)
     const y = pos.getY(i)
     const z = pos.getZ(i)
+    const yN = y / GHOST_H
     const theta = Math.atan2(z, x)
-    // scalloped hem: radial wave fading out by y ≈ 0.4
-    const hem = Math.max(0, 1 - y / 0.4) ** 1.5
-    const scallop = 1 + 0.12 * hem * Math.sin(theta * 5 + 0.6)
-    pos.setX(i, x * scallop)
-    pos.setZ(i, z * scallop)
-    // tail lean to one side, growing downward
-    pos.setX(i, x * scallop - 0.26 * (1 - y) ** 2)
+    // scalloped hem only at the tail end (gone by y ≈ 0.24)
+    const hem = Math.max(0, 1 - y / 0.24) ** 1.5
+    const scallop = 1 + 0.16 * hem * Math.sin(theta * 4 + 0.6)
+    // tail curls to one side, with a slight 3D twist near the tip
+    const curl = 0.34 * (1 - yN) ** 2
+    pos.setX(i, x * scallop - curl)
+    pos.setZ(i, z * scallop + 0.1 * (1 - yN) ** 3)
   }
   pos.needsUpdate = true
-  // chunky proportions: wider and squatter, baked into the geometry so the
-  // face and lantern offsets stay in the same local space
-  geometry.scale(1.16, 0.93, 1.16)
   geometry.computeVertexNormals()
   return geometry
 }
 
 /** wobble weight: 0 at the head (face stays readable) growing toward the tail */
 const WOBBLE_WEIGHT_LINE = /* glsl */ `
-  float yN = clamp(position.y, 0.0, 1.0);
+  float yN = clamp(position.y / ${GHOST_H.toFixed(1)}, 0.0, 1.0);
   float wobbleW = 1.0 - smoothstep(0.62, 0.88, yN);
 `
 
@@ -101,6 +110,10 @@ export default function Ghost(props: ThreeElements['group']) {
         .replace(
           '#include <emissivemap_fragment>',
           `#include <emissivemap_fragment>
+          // bone-white emissive floor, brightest at the top so the crown of the
+          // dome never reads as lit-from-below under the dark stage lights
+          float ghostTop = saturate(dot(normalize(vNormal), vec3(0.0, 1.0, 0.0)));
+          totalEmissiveRadiance += vec3(0.85, 0.82, 0.72) * (0.2 + 0.5 * ghostTop);
           float ghostFres = pow(1.0 - saturate(dot(normalize(vNormal), normalize(vViewPosition))), 7.0);
           totalEmissiveRadiance += uRimColor * ghostFres * 1.5;
         `,
@@ -142,26 +155,30 @@ export default function Ghost(props: ThreeElements['group']) {
     <group {...props}>
       <group ref={groupRef}>
         <mesh geometry={bodyGeometry} material={bodyMaterial} />
-        {/* stubby arm reaching from the shoulder to the lantern's handle */}
-        <mesh position={[0.55, 0.55, 0.1]} rotation={[0, 0, -0.05]} scale={[0.25, 0.058, 0.058]} material={bodyMaterial}>
-          <sphereGeometry args={[0.5, 20, 14]} />
+        {/* stubby capsule arm from the shoulder down to the lantern's handle */}
+        <mesh
+          position={[0.43, 0.73, 0.06]}
+          rotation={[0, 0, 3.46]}
+          material={bodyMaterial}
+        >
+          <capsuleGeometry args={[0.048, 0.14, 6, 14]} />
         </mesh>
         {/* face: two dark ovals + a small smile; the head barely wobbles */}
-        <mesh position={[-0.175, 0.61, 0.5]} scale={[1.0, 1.45, 0.22]}>
+        <mesh position={[-0.16, 1.02, 0.44]} scale={[1.0, 1.45, 0.22]}>
           <sphereGeometry args={[0.055, 24, 16]} />
           <meshStandardMaterial color="#241f2c" roughness={0.6} />
         </mesh>
-        <mesh position={[0.175, 0.61, 0.5]} scale={[1.0, 1.45, 0.22]}>
+        <mesh position={[0.16, 1.02, 0.44]} scale={[1.0, 1.45, 0.22]}>
           <sphereGeometry args={[0.055, 24, 16]} />
           <meshStandardMaterial color="#241f2c" roughness={0.6} />
         </mesh>
-        <mesh position={[0, 0.478, 0.55]} rotation={[0, 0, Math.PI + (Math.PI - Math.PI * 0.55) / 2]}>
+        <mesh position={[0, 0.88, 0.46]} rotation={[0, 0, Math.PI + (Math.PI - Math.PI * 0.55) / 2]}>
           <torusGeometry args={[0.085, 0.011, 8, 28, Math.PI * 0.55]} />
           <meshStandardMaterial color="#241f2c" roughness={0.6} />
         </mesh>
         {/* carried lantern, mid LOD, warm point light bounded so the body
             keeps its bone-white (the light lives inside the glass) */}
-        <group position={[0.63, 0.32, 0.12]}>
+        <group position={[0.46, 0.5, 0.1]}>
           <primitive object={lantern} />
           <pointLight color="#ffb168" intensity={3.6} distance={0.9} decay={2.4} />
         </group>

@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { EX } from './chapters'
 import { scrollState } from './scroll'
 import { useModelGeometry } from './models'
+import Ghost from './Ghost'
 import type { FeaturedRow } from './data'
 import frakturWoff from '@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff?url'
 import monoWoff from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff?url'
@@ -110,9 +111,9 @@ function ribbonGeometry(pts: { x: number; y: number }[], halfWidths: number[]): 
 
 /**
  * the fracture: one jagged seam cut down the face — through clear stone only:
- * the centerline starts at x 0.8, right of the name's edge (~0.53 at the 0.56
+ * the centerline starts at x 0.62, right of the name's edge (~0.53 at the 0.46
  * carve size), wanders at most ±0.07, so the seam's widest sweep stays clear of
- * both the letters (left) and the face edge (~0.96, right). The dark ribbons
+ * both the letters (left) and the face edge (~0.7, right). The dark ribbons
  * are the recess; the thin bright ones ride the same centerline (the glowing
  * edge inside the cut).
  */
@@ -120,8 +121,8 @@ function crackGeometries(): { dark: THREE.BufferGeometry[]; glow: THREE.BufferGe
   const rand = mulberry32(11)
   const main: { x: number; y: number }[] = []
   const widths: number[] = []
-  let x = 0.8
-  for (let y = 2.3; y > 0.72; y -= 0.16 + rand() * 0.1) {
+  let x = 0.62
+  for (let y = 1.88; y > 0.34; y -= 0.16 + rand() * 0.1) {
     x += (rand() - 0.5) * 0.14
     main.push({ x, y })
     widths.push(0.07 + rand() * 0.04)
@@ -238,6 +239,12 @@ const FOG_WINDOW = { start: 0.1, end: 0.28 } as const
 const LANTERN_REST: [number, number, number] = [1.7, 1.5, STAGE.z + 1.1]
 const LANTERN_FROM: [number, number, number] = [4.6, 4.4, STAGE.z + 5.5]
 
+/** bearer constants: where the ghost lantern-bearer hovers in beats 4-5; its
+ * held lantern lands at LANTERN_REST (ghost local lantern offset × scale) */
+const BEARER_POS: [number, number, number] = [1.3, 1.08, STAGE.z + 1.0]
+const BEARER_SCALE = 0.85
+const BEARER_LANTERN_OFFSET: [number, number, number] = [0.39, 0.42, 0.09]
+
 /** how the painted rune ring rides on the fix envelope: spin speed (rad/s)
  * and the world size of the ring plane (its painted circle then has radius
  * ~0.94 of the plane's half-width) */
@@ -252,27 +259,18 @@ const RING_SIZE = 2.6
  * supplies the carved numbers; without it the stone carries only the name.
  */
 export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<HTMLDivElement | null>; ezodf?: FeaturedRow }) {
-  const stone = useModelGeometry('gravestone-bevel')
-  const round = useModelGeometry('gravestone-round')
-  const wide = useModelGeometry('gravestone-wide')
-  const lantern = useModelGeometry('lantern-candle')
+  const stone = useModelGeometry('headstone-gothic', 'full')
+  const round = useModelGeometry('obelisk', 'mid')
+  const wide = useModelGeometry('celtic-cross', 'mid')
   const stoneMat = useMemo(() => (stone.material as THREE.MeshStandardMaterial).clone(), [stone.material])
   const decoyMats = useMemo(
     () => [round.material, wide.material].map((m) => (m as THREE.MeshStandardMaterial).clone()),
     [round.material, wide.material],
   )
   const decoyBase = useMemo(() => decoyMats.map((m) => m.color.clone()), [decoyMats])
-  const lanternMat = useMemo(() => (lantern.material as THREE.MeshStandardMaterial).clone(), [lantern.material])
-  // a candle-warm tint over the kenney colormap; untinted the glass blooms neon green
-  useEffect(() => {
-    lanternMat.color.set('#A88A64')
-    lanternMat.emissive.set('#3A2E1C')
-    lanternMat.emissiveIntensity = 0.25
-  }, [lanternMat])
   const stoneScale = 3.0 / stone.height
   const roundScale = 2.2 / round.height
   const wideScale = 2.0 / wide.height
-  const lanternScale = 0.75 / lantern.height
 
   // ── the carve ────────────────────────────────────────────────────────────
   // the stone face, placed from the model's own bounding box so the text sits
@@ -386,7 +384,8 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
   const crackGlowRef = useRef<THREE.Group>(null)
   const ringRef = useRef<THREE.Group>(null)
   const sealRef = useRef<THREE.Group>(null)
-  const lanternRef = useRef<THREE.Mesh>(null)
+  const bearerRef = useRef<THREE.Group>(null)
+  const lanternWorld = useMemo(() => new THREE.Vector3(), [])
   const beamRef = useRef<THREE.Mesh>(null)
   const lampRef = useRef<THREE.PointLight>(null)
   // the lantern's beam: a soft additive cone, apex at the lantern, opening onto
@@ -446,7 +445,7 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
     return new THREE.CanvasTexture(canvas)
   }, [])
   useEffect(() => () => patchTex.dispose(), [patchTex])
-  const crackAim = useMemo(() => new THREE.Vector3(0.78, 1.5, STAGE.z + face.rz), [face.rz])
+  const crackAim = useMemo(() => new THREE.Vector3(0.6, 1.08, STAGE.z + face.rz), [face.rz])
   const patchRef = useRef<THREE.Sprite>(null)
 
   useFrame(({ clock }) => {
@@ -549,27 +548,31 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
     const lanternIn = ramp(t, 0.46, 0.54)
     const settle = 1 - (1 - lanternIn) ** 2
     const presence = settle * (1 - ramp(t, 0.83, 0.9))
-    if (lanternRef.current) {
-      lanternRef.current.visible = presence > 0.001
-      lanternRef.current.position.set(
-        LANTERN_FROM[0] + (LANTERN_REST[0] - LANTERN_FROM[0]) * settle,
-        LANTERN_FROM[1] + (LANTERN_REST[1] - LANTERN_FROM[1]) * settle + Math.sin(t * 46) * 0.055 * presence,
-        LANTERN_FROM[2] + (LANTERN_REST[2] - LANTERN_FROM[2]) * settle,
+    if (bearerRef.current) {
+      bearerRef.current.visible = presence > 0.001
+      bearerRef.current.position.set(
+        LANTERN_FROM[0] + (BEARER_POS[0] - LANTERN_FROM[0]) * settle,
+        LANTERN_FROM[1] + (BEARER_POS[1] - LANTERN_FROM[1]) * settle + Math.sin(t * 46) * 0.055 * presence,
+        LANTERN_FROM[2] + (BEARER_POS[2] - LANTERN_FROM[2]) * settle,
       )
     }
+    lanternWorld.set(
+      (bearerRef.current?.position.x ?? BEARER_POS[0]) + BEARER_LANTERN_OFFSET[0],
+      (bearerRef.current?.position.y ?? BEARER_POS[1]) + BEARER_LANTERN_OFFSET[1],
+      (bearerRef.current?.position.z ?? BEARER_POS[2]) + BEARER_LANTERN_OFFSET[2],
+    )
     if (lampRef.current) {
-      if (lanternRef.current) lampRef.current.position.copy(lanternRef.current.position)
+      lampRef.current.position.copy(lanternWorld)
       lampRef.current.intensity = 4.5 * presence
     }
     if (beamRef.current) {
-      // the beam hangs under the lantern's body and points at the fracture,
+      // the beam hangs under the bearer's lantern and points at the fracture,
       // so the lit spot rides the crack the whole time
       if (presence > 0.001) {
-        if (lanternRef.current) beamRef.current.position.copy(lanternRef.current.position)
-        else beamRef.current.position.set(...LANTERN_REST)
+        beamRef.current.position.copy(lanternWorld)
         beamRef.current.lookAt(crackAim)
         // the cone's own length is 1.2; stretch it along its axis so the base
-        // always lands on the fracture, however far the lantern is mid-flight
+        // always lands on the fracture, however far the bearer is mid-flight
         beamRef.current.scale.z = Math.max(0.2, beamRef.current.position.distanceTo(crackAim) / 1.2)
       }
       beamMat.uniforms.uOpacity.value = 0.35 * presence
@@ -678,24 +681,24 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
         </group>
         {/* the carve: name above, the tally (number over word) beneath; each glyph
             is a lit rim under a dark carve, and the flip recolours the number */}
-        <Text ref={nameRim} font={frakturWoff} fontSize={0.56} anchorX="center" anchorY="middle" position={[face.rx + rimX, 2.06 + rimY, face.rz + rimZ]} color={BONE}>
+        <Text ref={nameRim} font={frakturWoff} fontSize={0.46} anchorX="center" anchorY="middle" position={[face.rx + rimX, 1.66 + rimY, face.rz + rimZ]} color={BONE}>
           ezodf
         </Text>
-        <Text font={frakturWoff} fontSize={0.56} anchorX="center" anchorY="middle" position={[face.rx, 2.06, face.rz]} color={CARVE_MAIN}>
+        <Text font={frakturWoff} fontSize={0.46} anchorX="center" anchorY="middle" position={[face.rx, 1.66, face.rz]} color={CARVE_MAIN}>
           ezodf
         </Text>
         {before !== null && after !== null && (
           <>
-            <Text ref={wordRim} font={monoWoff} fontSize={0.2} anchorX="center" anchorY="middle" position={[face.rx + rimX, 1.1 + rimY, face.rz + rimZ]} color={BONE}>
+            <Text ref={wordRim} font={monoWoff} fontSize={0.2} anchorX="center" anchorY="middle" position={[face.rx + rimX, 0.8 + rimY, face.rz + rimZ]} color={BONE}>
               tests
             </Text>
-            <Text font={monoWoff} fontSize={0.2} anchorX="center" anchorY="middle" position={[face.rx, 1.1, face.rz]} color={CARVE_MAIN}>
+            <Text font={monoWoff} fontSize={0.2} anchorX="center" anchorY="middle" position={[face.rx, 0.8, face.rz]} color={CARVE_MAIN}>
               tests
             </Text>
-            <Text ref={tallyRim} font={monoWoff} fontSize={0.34} anchorX="center" anchorY="middle" position={[face.rx + rimX * 1.6, 1.5 + rimY * 1.6, face.rz + rimZ * 1.6]} color={BONE}>
+            <Text ref={tallyRim} font={monoWoff} fontSize={0.34} anchorX="center" anchorY="middle" position={[face.rx + rimX * 1.6, 1.16 + rimY * 1.6, face.rz + rimZ * 1.6]} color={BONE}>
               {fmt.format(after)}
             </Text>
-            <Text ref={tallyMain} font={monoWoff} fontSize={0.34} anchorX="center" anchorY="middle" position={[face.rx, 1.5, face.rz]} color={CARVE_MAIN}>
+            <Text ref={tallyMain} font={monoWoff} fontSize={0.34} anchorX="center" anchorY="middle" position={[face.rx, 1.16, face.rz]} color={CARVE_MAIN}>
               {fmt.format(after)}
             </Text>
           </>
@@ -704,7 +707,7 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
             clear space below the re-spaced tally; opaque cutout whose own
             baked reds and highlights carry the read (emissiveMap keeps the
             gloss visible under the lamp) */}
-        <group ref={sealRef} position={[0, 0.82, face.rz + 0.035]} visible={false}>
+        <group ref={sealRef} position={[0, 0.5, face.rz + 0.035]} visible={false}>
           <mesh>
             <planeGeometry args={[0.5, 0.5]} />
             <meshStandardMaterial map={sealTex} transparent={false} alphaTest={0.35} roughness={0.32} color="#ffffff" emissiveMap={sealTex} emissive="#ffffff" emissiveIntensity={0.28} />
@@ -722,13 +725,18 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
         </mesh>
       </group>
 
-      {/* the lantern: floats in beside the stone, its beam thrown onto the fracture */}
-      <mesh ref={lanternRef} geometry={lantern.geometry} material={lanternMat} scale={[lanternScale, lanternScale, lanternScale]} />
+      {/* the ghost lantern-bearer: floats in beside the stone carrying the
+          lantern-mid (its own warm light inside), its beam thrown onto the
+          fracture — replaces the floating explainer lantern (beats 4-5) */}
+      <group ref={bearerRef} position={BEARER_POS} visible={false}>
+        <Ghost scale={BEARER_SCALE} />
+      </group>
+      {/* the beam hangs under the bearer's lantern and points at the fracture */}
       <mesh ref={beamRef} geometry={beamGeo} position={LANTERN_REST}>
         <primitive object={beamMat} attach="material" />
       </mesh>
       {/* the warm pool of light the beam leaves on the face, over the crack */}
-      <sprite ref={patchRef} position={[0.78, 1.35, STAGE.z + face.rz + 0.03]} scale={[1.15, 1.35, 1]}>
+      <sprite ref={patchRef} position={[0.6, 0.98, STAGE.z + face.rz + 0.03]} scale={[1.15, 1.35, 1]}>
         <spriteMaterial map={patchTex} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
       </sprite>
       <pointLight ref={lampRef} color={WARM} distance={9} intensity={0} />

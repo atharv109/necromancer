@@ -11,9 +11,9 @@ import Ghost from '../src/necropolis/Ghost.tsx'
 const note = document.getElementById('note')
 const angle = new URLSearchParams(location.search).get('angle') ?? 'a'
 const cameraByAngle = {
-  a: [0, -0.25, 4.7],
-  b: [2.4, -0.1, 3.5],
-  c: [4.3, -0.4, 1.3],
+  a: [0, -0.1, 5.2],
+  b: [2.6, 0.05, 3.9],
+  c: [4.7, -0.25, 1.5],
 }
 
 function GhostReady() {
@@ -30,7 +30,7 @@ createRoot(document.getElementById('root')).render(
       camera: { position: cameraByAngle[angle] ?? cameraByAngle.a, fov: 38 },
       gl: { antialias: true },
       onCreated: ({ camera, scene }) => {
-        camera.lookAt(0, -0.5, 0)
+        camera.lookAt(0, -0.2, 0)
         window.__ghostScene = scene
         window.__camInfo = `cam ${camera.position.toArray().map((v) => v.toFixed(2))} fov ${camera.fov} quat ${camera.quaternion.toArray().map((v) => v.toFixed(2))}`
       },

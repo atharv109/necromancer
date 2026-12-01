@@ -9,7 +9,7 @@
  */
 import { Suspense, useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { Preload, useTexture } from '@react-three/drei'
+import { Preload, useTexture, Detailed } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette, Noise, N8AO } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
 import * as THREE from 'three'
@@ -19,7 +19,8 @@ import { CH5, EX, RISE_TRIGGER, RISING_SHOT, mapAuthored } from './chapters'
 import Explainer, { EXPLAIN_BEATS, EXPLAIN_PULL, sealShake } from './explain'
 import { scrollState } from './scroll'
 import type { NecroData } from './data'
-import { useModelGeometry, GRAVE_TARGET_HEIGHT } from './models'
+import { useModelGeometry, GRAVE_TARGET_HEIGHT, type LodTier } from './models'
+import Ghost from './Ghost'
 
 declare global {
   interface Window {
@@ -58,7 +59,7 @@ const CAPACITY = { full: 24000, sampled: 6000 } as const
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 
-type Frame = { name: 'pine' | 'pine-crooked' | 'lightpost-single'; right: number; fwd: number; height: number }
+type Frame = { name: 'pine' | 'pine-crooked' | 'lantern'; right: number; fwd: number; height: number }
 type Pose = {
   at: number
   pos: [number, number, number]
@@ -102,26 +103,27 @@ function poseList(): Pose[] {
     { at: EX.end, pos: EXPLAIN_PULL.pos, look: EXPLAIN_PULL.look, pitch: -0.24 },
     { at: mapAuthored(0.216), pos: [-78.4, 1.2, 92.8], look: [-69.4, 0, 82.1], frame: [
       { name: 'pine', right: 5.2, fwd: 5, height: 9 },
-      { name: 'lightpost-single', right: -4.5, fwd: 6, height: 3.2 },
+      { name: 'lantern', right: -4.5, fwd: 6, height: 3.2 },
     ] },                                                                                     // the Mausoleum, faced inward (curse)
     // the Quarter, faced inward: held across the whole chapter, no prop in the frame
     { at: mapAuthored(0.27),  pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
     { at: mapAuthored(0.315), pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
     { at: mapAuthored(0.36),  pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
     { at: mapAuthored(0.4),   pos: [62.9, 1.3, -62.9], look: [69.4, 0, -82.1], frame: [
-      { name: 'lightpost-single', right: 4.2, fwd: 3, height: 3.2 },
-      { name: 'lightpost-single', right: -4.2, fwd: 3, height: 3.2 },
+      { name: 'lantern', right: 4.2, fwd: 3, height: 3.2 },
+      { name: 'lantern', right: -4.2, fwd: 3, height: 3.2 },
     ] },                                                                                     // approach to the crypt
     { at: mapAuthored(0.58),  pos: [26, 14, -148],  look: [0, 0, -102], pitch: -0.25 },                  // the crane (mid-ch5)
     { at: RISING_SHOT, pos: [-127.7, 1.2, -35.75], look: [-185.5, 0, -51.9] },              // the rising: Garden rim, faced outward
     { at: mapAuthored(0.8),   pos: [62.4, 1.2, -74.4], look: [69.4, 0, -82.1], frame: [
-      { name: 'lightpost-single', right: 4.8, fwd: 2.5, height: 3.2 },
-      { name: 'lightpost-single', right: -4.8, fwd: 2.5, height: 3.2 },
+      { name: 'lantern', right: 4.8, fwd: 2.5, height: 3.2 },
+      { name: 'lantern', right: -4.8, fwd: 2.5, height: 3.2 },
     ] },                                                                                     // the crypt close-up
     // out in the west rows. One moon centred (the mirrored pair still paints
     // its twin 51° away, and this look puts it past the left frame edge), and
-    // the pitch brought below the plate's top rim so no corner grazes it
-    { at: 1,     pos: [-155, 1.2, 10], look: [-162.2, 0, -58.5], pitch: -0.02 },
+    // the pitch raised enough that the painted moon sits fully inside the
+    // frame instead of grazing the top rim
+    { at: 1,     pos: [-155, 1.2, 10], look: [-162.2, 0, -58.5], pitch: 0.055 },
   ]
 }
 
@@ -182,9 +184,67 @@ function CameraRig() {
   return null
 }
 
+/** Dev overlay (?stats): live triangle/draw-call count + total GLB bytes. */
+function StatsProbe() {
+  const enabled = useMemo(() => new URLSearchParams(window.location.search).has('stats'), [])
+  const elRef = useRef<HTMLDivElement | null>(null)
+  const renderRef = useRef({ triangles: 0, calls: 0 })
+  const bytesRef = useRef(-1)
+  const frameRef = useRef(0)
+  const gl = useThree((state) => state.gl)
+  useEffect(() => {
+    if (!enabled) return
+    const el = document.createElement('div')
+    el.id = 'necro-stats'
+    el.style.cssText = 'position:fixed;top:10px;left:10px;z-index:50;font:600 12px "JetBrains Mono",monospace;color:#9fe8c4;background:rgba(10,10,18,0.82);padding:6px 9px;border-radius:6px;pointer-events:none;white-space:pre'
+    elRef.current = el
+    document.body.appendChild(el)
+    // gl.info is reset at the start of each render, so anything read inside
+    // useFrame sees the reset state; wrap the renderer's own call and sample
+    // the counts after the frame has actually been drawn. The post chain
+    // (EffectComposer) then draws its fullscreen composite quad over the info
+    // as a 1-tri/1-call render, so keep only real scene draws (many calls).
+    const renderer = gl as THREE.WebGLRenderer
+    const orig = renderer.render.bind(renderer)
+    renderer.render = (scene: THREE.Scene, camera: THREE.Camera) => {
+      orig(scene, camera)
+      const info = renderer.info.render
+      if (info.calls > 1) renderRef.current = { triangles: info.triangles, calls: info.calls }
+    }
+    return () => {
+      renderer.render = orig
+      el.remove()
+      elRef.current = null
+    }
+  }, [enabled, gl])
+  useFrame(() => {
+    if (!enabled) return
+    frameRef.current++
+    if (bytesRef.current < 0 || frameRef.current % 30 === 0) {
+      bytesRef.current = performance.getEntriesByType('resource')
+        .filter((entry) => entry.name.endsWith('.glb'))
+        .reduce((sum, entry) => sum + ((entry as PerformanceResourceTiming).encodedBodySize || (entry as PerformanceResourceTiming).decodedBodySize || (entry as PerformanceResourceTiming).transferSize || 0), 0)
+    }
+    const render = renderRef.current
+    if (elRef.current) {
+      elRef.current.textContent = `tris ${render.triangles.toLocaleString()} · calls ${render.calls} · glb ${(bytesRef.current / 1024).toFixed(0)} kB`
+    }
+    ;(window as { __necroStats?: { triangles: number; calls: number; bytes: number } }).__necroStats = {
+      triangles: render.triangles,
+      calls: render.calls,
+      bytes: bytesRef.current,
+    }
+  })
+  return null
+}
+
 type Grave = Region['graves'][number]
 
 const LOD_SPLIT = 212
+/** graves closer than MID_SPLIT to the camera path draw the Meshy mid GLB
+ * (~3k tris); mid-range graves draw the far GLB (1.2–2.7k); beyond LOD_SPLIT
+ * the silhouette falls back to the cheap box */
+const MID_SPLIT = 60
 const RISE_STAGGER = 3.2
 const RISE_DURATION = 1.15
 
@@ -192,26 +252,40 @@ const easeInOut = (v: number) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v 
 
 const farBox = farGeometry()
 
-type Pool = { variant: number; state: GraveState; far: boolean; items: Grave[] }
+type Pool = { variant: number; state: GraveState; far: boolean; tier: Tier; items: Grave[] }
+/** tier of the per-instance distance buckets; the tier picks the drawn LOD */
+type Tier = 'mid' | 'lo' | 'box'
 
 /**
- * Bucket every settled grave by (variant × state × LOD). Near graves draw
- * with their Kenney variant; far graves share one box geometry per state —
- * one draw call per bucket either way.
+ * Bucket every settled grave by (variant × state × tier). Distance to the
+ * camera path (not to the centre) decides the tier, so a grave draws its
+ * near tier only where the walk actually gets close to it. One draw call
+ * per bucket either way.
  */
-function splitPools(regions: Region[]): { pools: Pool[]; risen: Grave[] } {
+function splitPools(regions: Region[], path: THREE.Vector3[]): { pools: Pool[]; risen: Grave[] } {
   const buckets = new Map<string, Pool>()
   const pools: Pool[] = []
   const risen: Grave[] = []
-  const poolFor = (variant: number, state: GraveState, far: boolean) => {
-    const key = `${variant}|${state}|${far ? 'far' : 'near'}`
+  const poolFor = (variant: number, state: GraveState, tier: Tier) => {
+    const key = `${variant}|${state}|${tier}`
     let pool = buckets.get(key)
     if (!pool) {
-      pool = { variant, state, far, items: [] }
+      pool = { variant, state, far: tier === 'box', tier, items: [] }
       buckets.set(key, pool)
       pools.push(pool)
     }
     return pool
+  }
+  const LOD_SPLIT_2 = LOD_SPLIT * LOD_SPLIT
+  const tierOf = (grave: Grave): Tier => {
+    let best = Infinity
+    for (const point of path) {
+      const d2 = (grave.x - point.x) ** 2 + (grave.z - point.z) ** 2
+      if (d2 < best) best = d2
+    }
+    if (best < MID_SPLIT * MID_SPLIT) return 'mid'
+    if (best < LOD_SPLIT_2) return 'lo'
+    return 'box'
   }
   for (const region of regions) {
     for (const grave of region.graves) {
@@ -219,10 +293,8 @@ function splitPools(regions: Region[]): { pools: Pool[]; risen: Grave[] } {
         risen.push(grave)
         continue
       }
-      // every grave within the LOD split draws its Kenney variant; only the
-      // distant silhouette falls back to the cheap box
-      const far = Math.hypot(grave.x, grave.z) >= LOD_SPLIT
-      poolFor(far ? 0 : grave.variant, grave.state, far).items.push(grave)
+      const tier = tierOf(grave)
+      poolFor(grave.variant, grave.state, tier).items.push(grave)
     }
   }
   return { pools, risen }
@@ -468,14 +540,20 @@ function RisingStones({ items, totalRisen, models, material }: {
   )
 }
 
-/** A hero prop: one Kenney model, scaled to a target height. */
-function Prop({ name, position, rotationY = 0, height }: { name: string; position: [number, number, number]; rotationY?: number; height: number }) {
-  const { geometry, material, height: modelHeight } = useModelGeometry(name)
-  const scale = height / modelHeight
+/** A hero prop: one model, scaled to a target height. */
+function Prop({ name, position, rotationY = 0, height, lod = 'full' }: {
+  name: string
+  position: [number, number, number]
+  rotationY?: number
+  height: number
+  lod?: LodTier
+}) {
+  const model = useModelGeometry(name, lod)
+  const scale = height / model.height
   return (
     <mesh
-      geometry={geometry}
-      material={material}
+      geometry={model.geometry}
+      material={model.material}
       position={position}
       rotation={[0, rotationY, 0]}
       scale={[scale, scale, scale]}
@@ -485,15 +563,61 @@ function Prop({ name, position, rotationY = 0, height }: { name: string; positio
   )
 }
 
-/** The entrance gate: two pillars, the leaf swung open beside the left pillar so the camera's walk stays clear. */
+/** three-tier LOD distances for the hero props (drei Detailed) */
+const PROP_LOD_DISTANCES = [0, 60, 150]
+
+/** A hero prop with real distance LOD: full → mid → far (drei <Detailed>). */
+function LodProp({ name, position, rotationY = 0, height, distances = PROP_LOD_DISTANCES }: {
+  name: string
+  position: [number, number, number]
+  rotationY?: number
+  height: number
+  distances?: number[]
+}) {
+  const full = useModelGeometry(name, 'full')
+  const mid = useModelGeometry(name, 'mid')
+  const far = useModelGeometry(name, 'far')
+  const s = (model: { height: number }) => height / model.height
+  return (
+    <Detailed distances={distances} position={position} rotation={[0, rotationY, 0]}>
+      <mesh geometry={full.geometry} material={full.material} scale={[s(full), s(full), s(full)]} castShadow receiveShadow />
+      <mesh geometry={mid.geometry} material={mid.material} scale={[s(mid), s(mid), s(mid)]} castShadow receiveShadow />
+      <mesh geometry={far.geometry} material={far.material} scale={[s(far), s(far), s(far)]} />
+    </Detailed>
+  )
+}
+
+/**
+ * A hanging Meshy lantern on a dark post — the lamppost read. Near posts carry
+ * one of the capped warm point lights; the rest fake the glow with the shared
+ * lantern material's emissive.
+ */
+function LanternPost({ position, rotationY = 0, height = 3.1, lit = false }: {
+  position: [number, number, number]
+  rotationY?: number
+  height?: number
+  lit?: boolean
+}) {
+  const lantern = useModelGeometry('lantern', 'mid')
+  const postMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#241f2e', roughness: 0.85, metalness: 0.3 }), [])
+  const scale = 0.5 / lantern.height
+  const lampY = height - 0.32
+  return (
+    <group position={position} rotation={[0, rotationY, 0]}>
+      <mesh position={[0, height / 2, 0]} material={postMat} castShadow>
+        <cylinderGeometry args={[0.05, 0.075, height, 8]} />
+      </mesh>
+      <mesh geometry={lantern.geometry} material={lantern.material} position={[0, lampY, 0]} scale={[scale, scale, scale]} castShadow />
+      {lit && <pointLight position={[0, lampY, 0]} color="#ffb168" intensity={2.4} distance={7} decay={2} />}
+    </group>
+  )
+}
+
+/** The entrance gate: one Meshy gate with distance LOD. */
 function EntranceGate() {
   return (
     <group position={[0, 0, 150]}>
-      <Prop name="border-pillar" position={[-3.7, 0, 0]} height={4.4} />
-      <Prop name="border-pillar" position={[3.7, 0, 0]} height={4.4} />
-      <Prop name="fence-gate" position={[-3.6, 0, 0.2]} rotationY={Math.PI / 2} height={4.0} />
-      <Prop name="pillar-square" position={[-6.1, 0, 0]} height={2.6} />
-      <Prop name="pillar-square" position={[6.1, 0, 0]} height={2.6} />
+      <LodProp name="gate" position={[0, 0, 0]} height={5.2} />
     </group>
   )
 }
@@ -501,21 +625,17 @@ function EntranceGate() {
 /** Lantern lightposts along the avenue, alternating sides. */
 function Lightposts() {
   const posts = useMemo(() => {
-    const list: { position: [number, number, number]; model: 'lightpost-single' | 'lightpost-double'; id: number }[] = []
+    const list: { position: [number, number, number]; id: number }[] = []
     const zs = [122, 84, 46, 8, -30, -68, -106, -140]
     zs.forEach((z, i) => {
-      list.push({
-        id: i,
-        position: [i % 2 ? -6.4 : 6.4, 0, z],
-        model: i % 3 === 2 ? 'lightpost-double' : 'lightpost-single',
-      })
+      list.push({ id: i, position: [i % 2 ? -6.4 : 6.4, 0, z] })
     })
     return list
   }, [])
   return (
     <>
       {posts.map((post) => (
-        <Prop key={post.id} name={post.model} position={post.position} height={3.1} />
+        <LanternPost key={post.id} position={post.position} height={3.1} lit={post.id < 4} />
       ))}
     </>
   )
@@ -552,7 +672,7 @@ function PathLanterns() {
   return (
     <>
       {lanterns.map((lantern) => (
-        <Prop key={lantern.key} name="lightpost-single" position={lantern.position} height={3.2} />
+        <LanternPost key={lantern.key} position={lantern.position} height={3.2} />
       ))}
     </>
   )
@@ -614,7 +734,9 @@ function Framing() {
   return (
     <>
       {items.map((item) => (
-        <Prop key={item.key} name={item.name} position={item.position} rotationY={item.rotationY} height={item.height} />
+        item.name === 'lantern'
+          ? <LanternPost key={item.key} position={item.position} rotationY={item.rotationY} height={item.height} />
+          : <Prop key={item.key} name={item.name} position={item.position} rotationY={item.rotationY} height={item.height} />
       ))}
     </>
   )
@@ -774,11 +896,29 @@ function SilhouetteBand() {
     strip.wrapS = THREE.MirroredRepeatWrapping
     strip.repeat.x = BAND_TILES
   }, [strip, maxAniso])
+  // the baked fade leaves residual alpha in the strip's last rows, and the
+  // premultiplied blending keeps it visible: a 1px bright line along the
+  // bottom rim, tilted wherever the camera sits off the band's centre. Force
+  // the alpha to zero across the rim's bottom 4% in the shader so the melt
+  // ends at nothing instead of an edge.
+  const material = useMemo(() => {
+    const mat = new THREE.MeshBasicMaterial({ map: strip, side: THREE.BackSide, transparent: true, depthWrite: false, fog: false })
+    mat.blending = THREE.CustomBlending
+    mat.blendEquation = THREE.AddEquation
+    mat.blendSrc = THREE.OneFactor
+    mat.blendDst = THREE.OneMinusSrcAlphaFactor
+    mat.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <alphatest_fragment>',
+        '#include <alphatest_fragment>\n\tdiffuseColor.a *= smoothstep(0.0, 0.04, vMapUv.y);',
+      )
+    }
+    return mat
+  }, [strip])
   return (
     // positioned so the strip's baked fade-out (16% up from its bottom) ends at the ground line
-    <mesh position={[0, BAND_H * 0.34, 0]}>
+    <mesh position={[0, BAND_H * 0.34, 0]} material={material}>
       <cylinderGeometry args={[BAND_R, BAND_R, BAND_H, 96, 1, true]} />
-      <meshBasicMaterial map={strip} side={THREE.BackSide} transparent depthWrite={false} fog={false} blending={THREE.CustomBlending} blendEquation={THREE.AddEquation} blendSrc={THREE.OneFactor} blendDst={THREE.OneMinusSrcAlphaFactor} />
     </mesh>
   )
 }
@@ -963,7 +1103,9 @@ function tintOf(base: THREE.MeshStandardMaterial, tint: THREE.Color): THREE.Mesh
 }
 
 /**
- * Materials are shared clones of the bevel model's colormap material.
+ * Materials are shared clones of each variant's texture material. Graves draw
+ * the Meshy mid GLB close-in and the far GLB mid-range (per-instance distance
+ * buckets over the camera path); the box tier is silhouette only.
  */
 function Models({ data, caps, pools, risen, cryptCenter }: {
   data: NecroData
@@ -972,12 +1114,18 @@ function Models({ data, caps, pools, risen, cryptCenter }: {
   risen: Grave[]
   cryptCenter: { x: number; z: number }
 }) {
-  const m0 = useModelGeometry('gravestone-bevel')
-  const m1 = useModelGeometry('gravestone-round')
-  const m2 = useModelGeometry('gravestone-wide')
-  const m3 = useModelGeometry('gravestone-cross')
-  const m4 = useModelGeometry('gravestone-decorative')
-  const models = [m0, m1, m2, m3, m4]
+  const m0 = useModelGeometry('headstone-gothic', 'mid')
+  const m1 = useModelGeometry('obelisk', 'mid')
+  const m2 = useModelGeometry('celtic-cross', 'mid')
+  const m3 = useModelGeometry('slab-cracked', 'mid')
+  const f0 = useModelGeometry('headstone-gothic', 'far')
+  const f1 = useModelGeometry('obelisk', 'far')
+  const f2 = useModelGeometry('celtic-cross', 'far')
+  const f3 = useModelGeometry('slab-cracked', 'far')
+  const models = [m0, m1, m2, m3]
+  const farModels = [f0, f1, f2, f3]
+  const geometryFor = (pool: Pool) =>
+    pool.tier === 'box' ? { geometry: farBox, height: 1 } : (pool.tier === 'mid' ? models : farModels)[pool.variant]!
   const materials = useMemo(() => ({
     dead: tintOf(m0.material, C.dead),
     alive: tintOf(m0.material, C.alive),
@@ -997,9 +1145,9 @@ function Models({ data, caps, pools, risen, cryptCenter }: {
       <Moonlight shadows={!caps.mobile} />
       {pools.map((pool, i) => (
         <StonePool
-          key={`${pool.variant}|${pool.state}|${pool.far ? 'far' : 'near'}#${i}`}
+          key={`${pool.variant}|${pool.state}|${pool.tier}#${i}`}
           pool={pool}
-          model={pool.far ? { geometry: farBox, height: 1 } : models[pool.variant]!}
+          model={geometryFor(pool)}
           dead={materials.dead}
           alive={materials.alive}
           index={i}
@@ -1016,11 +1164,13 @@ function Models({ data, caps, pools, risen, cryptCenter }: {
       <Avenue />
       <Haze />
       <EntranceGate />
-      <Prop name="crypt-a" position={[cryptCenter.x, 0, cryptCenter.z]} rotationY={0.35} height={3.4} />
+      <LodProp name="crypt" position={[cryptCenter.x, 0, cryptCenter.z]} rotationY={0.35} height={3.4} />
       <Pines />
       <Framing />
       <Lightposts />
       <PathLanterns />
+      {/* the gate greeter: the ghost mascot hovers beside the gate in the hero shot */}
+      <Ghost position={[-5.5, 0.4, 149]} scale={1.2} />
     </>
   )
 }
@@ -1037,16 +1187,19 @@ export default function World({ data, caps, labelsRef, explainRef }: { data: Nec
   const scene = useThree((state) => state.scene)
   const stride = caps.mobile && data.total > CAPACITY.sampled ? Math.ceil(data.total / CAPACITY.sampled) : 1
   const regions = useMemo(() => buildRegions({ districts: data.districts, plain: data.plain }, stride), [data.districts, data.plain, stride])
+  const pathPoints = useMemo(
+    () => new THREE.CatmullRomCurve3(POSES.map((pose) => new THREE.Vector3(...pose.pos)), false, 'catmullrom', 0.4).getPoints(400),
+    [],
+  )
   const cleared = useMemo(() => {
     // push graves off the camera's path: displaced, never removed, so every
     // package still stands in the world (the instance count is checked)
-    const path = new THREE.CatmullRomCurve3(POSES.map((pose) => new THREE.Vector3(...pose.pos)), false, 'catmullrom', 0.4).getPoints(400)
     const clearSq = PATH_CLEARANCE * PATH_CLEARANCE
     for (const region of regions) {
       for (const grave of region.graves) {
         let best = Infinity
-        let near = path[0]
-        for (const point of path) {
+        let near = pathPoints[0]
+        for (const point of pathPoints) {
           const d2 = (grave.x - point.x) ** 2 + (grave.z - point.z) ** 2
           if (d2 < best) { best = d2; near = point }
         }
@@ -1072,7 +1225,7 @@ export default function World({ data, caps, labelsRef, explainRef }: { data: Nec
     }
     return regions
   }, [regions])
-  const { pools, risen } = useMemo(() => splitPools(cleared), [cleared])
+  const { pools, risen } = useMemo(() => splitPools(cleared, pathPoints), [cleared, pathPoints])
   const crypt = data.districts.find((district) => district.killer === 'configparser / versioneer.py')
   const cryptCenter = useMemo(() => {
     if (crypt) {
@@ -1088,7 +1241,7 @@ export default function World({ data, caps, labelsRef, explainRef }: { data: Nec
     window.__necro = {
       instances: pools.reduce((n2, p) => n2 + p.items.length, 0) + risen.length,
       drawCalls: 1,
-      pools: pools.length + 5,
+      pools: pools.length + VARIANT_COUNT,
     }
   })
   return (
@@ -1102,6 +1255,7 @@ export default function World({ data, caps, labelsRef, explainRef }: { data: Nec
         <Explainer labelsRef={explainRef} ezodf={data.ezodf} />
       </Suspense>
       <CameraRig />
+      <StatsProbe />
       <DistrictLabels regions={cleared} labelsRef={labelsRef} />
       {!caps.mobile && !caps.reduced && (
         <EffectComposer multisampling={2}>

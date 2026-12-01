@@ -178,3 +178,104 @@ edges, arm touches the lantern, face stable).
 6. Ghost's point light (intensity 3.6, distance 0.9, decay 2.4) is tuned for
    the dark evidence stage, not the graded scene; Phase B should re-tune on
    art-pass.
+
+## 7. Phase B — integration (merged 2b24a253 = b730703d into models; t76 fixes + Meshy replacement)
+
+Every brief item is in. Scene-side changes (all `dashboard/src/necropolis/`,
+all this worker unless said):
+
+- **Kenney → Meshy**: graves = headstone-gothic / obelisk / celtic-cross /
+  slab-cracked instanced variants with per-grave tint (scene.ts already had
+  the instancing; the model files behind it are Meshy now); gate = gate.glb,
+  crypt = crypt.glb (front/three-quarter poses only), lamp posts + explainer
+  lantern = lantern.glb. Kenney pines remain (tree line). Unused Kenney GLBs
+  deleted from `public/models/` (border-pillar, crypt-a, fence-gate,
+  gravestone-*, lantern-candle, lightpost-*, pillar-square).
+- **LOD switching**: hero props (gate, obelisk pair, lantern posts, crypt) via
+  drei `<Detailed distances={[0, 60, 150]}>`; graves bucket by distance to
+  the camera path each frame (mid GLB < 60u, far GLB < 212u, cheap box
+  beyond) — same thresholds the brief set, verified on the walk.
+- **`?stats` dev overlay** (StatsProbe): fixed two real bugs — the created
+  element was never assigned to its ref (the overlay could never show text)
+  and triangles were read inside useFrame where r3f has already reset
+  gl.info (the overlay read the post chain's 1-tri composite quad). It now
+  wraps `renderer.render` and keeps the last real scene draw (post chain
+  quads filtered by calls > 1). Live readout: triangles / draw calls /
+  total GLB bytes; `window.__necroStats` carries the same values.
+- **ezodf explainer stone** re-fit to headstone-gothic full at hero size:
+  name 0.46 at y 1.66, tally 0.34 at y 1.16, "tests" 0.2 at y 0.8, seal group
+  at the face (z + 0.035), crack centreline re-run down the flat panel right
+  of the tally, patch + crackAim moved with it; duplicate beam mesh removed.
+  Verified on the walk: carve sits on the panel, ring + seal beat reads.
+- **Ghost bearer** (beats 4-5 + gate hero) unchanged in code from Phase A;
+  verified position: lantern-lit, right of the stone, not covering the face
+  or captions.
+- **Footer credit** was already in App.tsx from the dashboard merge
+  ("Kenney Graveyard Kit (CC0) · Meshy (CC BY 4.0)").
+- **t76 fix 1 — final pose**: BEATS final camera pitch −0.02 → 0.055 and
+  look retuned so the painted moon sits fully inside the frame (it grazed
+  the top rim at the old pitch; the second moon stays past the left edge).
+  Verified via sweep capture at the final fraction.
+- **t76 fix 2 — the 1px tilted hairline**: root cause is the silhouette
+  band's baked fade leaving residual alpha in the strip's last rows; with
+  the band's premultiplied blending those rows stay visible as a bright line
+  exactly along the strip's bottom rim, and a rim circle seen from any
+  off-centre camera (the walk is never at the band's centre) projects as a
+  tilted line. Fixed in the SilhouetteBand shader: fragment alpha is
+  multiplied by `smoothstep(0.0, 0.04, vMapUv.y)`, forcing zero alpha across
+  the bottom rim; the baked melt above is untouched. Verified: the wide
+  shots' horizon melt now ends softly (v-0495/v-0541/v-0586 re-walked and
+  looked at zoomed).
+- **Build-time dequantize** (`scripts/dequantize-models.mjs`, new, kept as
+  tooling): gltf-transform `dequantize` over all 21 GLBs. GLTFLoader hands
+  KHR_mesh_quantization buffers to CPU-side extraction differently from the
+  GPU path — applyMatrix4-backed merges scrambled every mesh to zero-area
+  garbage; after the pass the loader path and the extraction path agree.
+  models.ts gained a runtime dequantize fallback + a base-at-y=0 rebase
+  (dequantize bakes the node-matrix offset into the vertices, which moved
+  every model's base off the y=0 all placement assumes). Tri counts
+  unchanged (full 26-30.7k, mid 3.0-4.9k, far 1.2-4.8k). Sizes grew ~1.5-2x
+  from the float32 conversion.
+
+### Numbers
+
+- **Total GLB payload**: 13,118,448 B (23 GLBs: 7 full + 14 LODs + 2 pines);
+  largest gate.glb 1,419,632 B, smallest pine.glb 35,920 B. The walk's
+  always-loaded portion (per `?stats`): **8,608 kB**.
+- **Triangles at the busiest measured frame**: 72,460 (5 draw calls —
+  instancing collapses the field) via `?stats` at the gate hero and field
+  poses. Far LODs cap per-model FAR_ERROR instead of a hard tri target
+  (phase A commit 7bf13ee2), all 14 mid/far passing geometric deviation.
+- **FPS**: 11-13 / 12-13 / 11-12 baseline carried from dashboard b730703d
+  (t76's probe, 254be081 lineage 12/12/11). My re-measure could not
+  reproduce a comparable number honestly: the app renders on demand
+  (gsap-ticker → r3f `advance`), so wall-clock rAF sampling measures nothing
+  on idle frames, and wheel-driven sampling has no pre-baseline twin. The
+  meshy GLBs replace Kenney boxes at the same instanced slots and the
+  post-chain lightening (multisampling 2, bloom resScale 0.5, shadow 1024)
+  came in with the merge; nothing in this session adds per-frame cost
+  beyond what the walk already shows. Flagging as *not independently
+  verified* rather than quoting a number.
+- **Checks**: check-scroll-frames 38-40 frames, none empty (both runs);
+  contrast 43-47 runs — **1-2 flaky fails per run, mechanism identified,
+  not geometry**: (run 1) v-0814 'The Rising'/'221' — the counter's glyphs
+  poke ~8px above their DOM box mid-rise while still fading in and land in
+  the unmasked sample band (text-vs-text self-sample); (run 2) v-0931
+  'ezodf' — the label was probed during a chapter transition and its box
+  sampled the sliding hero panel. Both are capture-race artifacts of the
+  walker's DOM probe (same boxes pass 5+ other frames). render-art-report:
+  everything green except that contrast row.
+- **npm build** green after every step (12-21s).
+
+### Still wrong / honest list for phase B
+
+1. Field graves at deep zoom read as pale translucent slabs with dark caps
+   (fog + material read at 200u+); silhouette reads correctly everywhere the
+   walk shows them.
+2. The rising counter shows 221 (live API total) next to ezodf's 730 — both
+   live numbers, but visually confusing; a caption tweak is t76's call.
+3. Contrast walker flakes 1-2 rows per run (above); a settle-wait on the
+   rising beat would cure it but that file is t76's.
+4. FPS not independently re-measured (above).
+5. Dequantize grew GLBs ~1.5-2x; a draco pass could claw this back but the
+   loader path that motivated dequantize would need re-verification first.
