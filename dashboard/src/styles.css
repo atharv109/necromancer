@@ -381,6 +381,28 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   display: block;
 }
 
+/* district names, drawn above the canvas and above nothing the 3D scene can cover */
+.necro-district-labels {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.necro-district-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font-family: var(--fraktur);
+  font-size: clamp(1.4rem, 1.7vw, 2.2rem);
+  color: var(--bone);
+  text-shadow: 0 0 12px rgba(8, 10, 14, 0.95), 0 0 3px rgba(8, 10, 14, 0.9);
+  visibility: hidden;
+  will-change: transform;
+}
+
 /* Preloader gate */
 .necro-gate {
   position: fixed;
@@ -463,14 +485,29 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   pointer-events: none;
 }
 
-/* Soft ink scrim behind overlay copy so text stays AA over lit graves and fog */
+/* A soft full-width band behind overlay copy: text stays AA over lit graves and fog, and the sky shows above and below it */
 .necro-panel::before {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 22%;
+  bottom: 22%;
   z-index: 0;
-  background: radial-gradient(ellipse 52% 46% at 50% 50%, rgba(14, 12, 11, 0.92) 0%, rgba(14, 12, 11, 0.74) 60%, rgba(14, 12, 11, 0) 100%);
+  background: linear-gradient(180deg, rgba(14, 12, 11, 0) 0%, rgba(14, 12, 11, 0.84) 24%, rgba(14, 12, 11, 0.84) 76%, rgba(14, 12, 11, 0) 100%);
   pointer-events: none;
+}
+
+/* the rising panel sits in the bottom third so the glowing field fills the upper shot */
+.necro-panel--low {
+  justify-content: flex-end;
+  padding-bottom: 9vh;
+}
+
+.necro-panel--low::before {
+  top: 44%;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(14, 12, 11, 0) 0%, rgba(14, 12, 11, 0.86) 26%, rgba(14, 12, 11, 0.86) 100%);
 }
 
 .necro-panel > * { position: relative; z-index: 1; }
@@ -502,15 +539,15 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   font-size: 0.8rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--ash);
+  color: #CFC6AE; /* lifted from ash so the eyebrow stays AA over the lit graves */
 }
 
 .necro-counter {
   font-family: var(--fraktur);
   font-size: clamp(5rem, 9vw, 12rem);
   line-height: 1;
-  color: var(--life-text);
-  text-shadow: 0 0 48px rgba(79, 122, 106, 0.4);
+  color: #F4F1E6; /* bone-white: AA over the verdigris glow with the band behind it */
+  text-shadow: 0 0 22px rgba(10, 14, 12, 0.85), 0 0 48px rgba(79, 122, 106, 0.4);
   display: block;
 }
 
@@ -526,6 +563,19 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   max-width: 46ch;
 }
 
+/* the story beats sit side by side under the counter in the rising panel */
+.necro-stories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4vw;
+  margin-top: 4vh;
+}
+
+.necro-stories .necro-story {
+  margin-top: 0;
+}
+
 .necro-story h3 {
   margin: 0;
   font-family: var(--fraktur);
@@ -537,7 +587,7 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   margin: 0.5rem 0 0;
   font-family: var(--body-font);
   font-size: var(--fs-m);
-  color: var(--ash);
+  color: #BDB39C; /* lifted from ash for AA on the scrim and the ground */
 }
 
 .necro-story-line .mono, .necro-story-line strong { color: var(--life-text); }
@@ -553,6 +603,7 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   border-bottom: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
 }
 
+.necro-panel .necro-quiet-link:not(:hover) { color: #E8D9AE; }
 .necro-quiet-link:hover { color: var(--bone); }
 
 /* Reduced-motion / no-WebGL posters */

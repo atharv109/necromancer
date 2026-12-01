@@ -7,3 +7,5 @@ export const TOTAL_VH = CHAPTER_IDS.reduce((sum, id) => sum + CHAPTER_VH[id], 0)
 export const BOUNDS: number[] = CHAPTER_IDS.map((_, i) => CHAPTER_IDS.slice(0, i).reduce((s, id) => s + CHAPTER_VH[id], 0) / TOTAL_VH)
 export const CH5 = { start: BOUNDS[4], end: BOUNDS[5] }
 export const RISE_TRIGGER = CH5.start - 0.01
+/** scroll fraction of the rising shot: the camera reaches it and the counter starts */
+export const RISING_SHOT = 0.655

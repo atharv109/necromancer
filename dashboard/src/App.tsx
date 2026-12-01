@@ -45,7 +45,7 @@ export default function App() {
           <NavLink to="/ledger">The full ledger</NavLink>
           <a href={REPO}>GitHub repo</a>
           <a href={`${REPO}/blob/main/DEVLOG.md`}>Devlog</a>
-          <span>3D models: Kenney Graveyard Kit (CC0) · ground texture: Poly Haven (CC0)</span>
+          <span>3D models: Kenney Graveyard Kit (CC0)</span>
         </footer>
       </Suspense>
     </BrowserRouter>

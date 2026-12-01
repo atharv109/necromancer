@@ -9,10 +9,10 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { preloadNecro, type NecroData } from './data'
-import { CHAPTER_VH, type ChapterId } from './chapters'
-import { startScroll } from './scroll'
+import { BOUNDS, CH5, CHAPTER_IDS, CHAPTER_VH, type ChapterId } from './chapters'
+import { isSignedDistrict } from './labels'
+import { scrollState, startScroll } from './scroll'
 
 const World = lazy(() => import('./Scene'))
 
@@ -41,39 +41,100 @@ function detectCaps() {
 
 const CH_LINE = 'Python upgrades buried thousands of packages. We raise them.'
 
-function RiseCounter({ value, animate }: { value: number | null; animate: boolean }) {
+const RISE_COUNT_SECONDS = 4.35
+
+/**
+ * The rising total. It counts up from the moment the Rising chapter enters and
+ * holds the exact import total for as long as that chapter is on screen. It is
+ * shown only while the chapter is, and restarts when the visitor scrolls back
+ * above it. No digit is shown before the first non-zero step.
+ */
+function RiseCounter({ value }: { value: number | null }) {
   const textRef = useRef<HTMLSpanElement>(null)
   useEffect(() => {
-    if (!animate || value === null || !textRef.current) return
-    const state = { v: 0 }
-    const tween = gsap.to(state, {
-      v: value,
-      duration: 1.8,
-      ease: 'power2.out',
-      paused: true,
-      onUpdate: () => {
-        if (textRef.current) textRef.current.textContent = Math.round(state.v).toLocaleString()
-      },
-    })
-    gsap.registerPlugin(ScrollTrigger)
-    const trigger = ScrollTrigger.create({
-      trigger: textRef.current,
-      start: 'top 85%',
-      onEnter: () => tween.play(),
-      onLeaveBack: () => tween.pause(0),
-    })
-    return () => {
-      trigger.kill()
-      tween.kill()
+    const el = textRef.current
+    if (!el) return
+    if (value === null) {
+      el.textContent = notRecorded
+      el.style.visibility = 'visible'
+      return
     }
-  }, [animate, value])
-  return <span ref={textRef} className="necro-counter">{animate && value !== null ? '0' : (value === null ? notRecorded : format.format(value))}</span>
+    el.style.visibility = 'hidden'
+    const state = { v: 0 }
+    let tween: gsap.core.Tween | null = null
+    let landed = false
+    // one clock: the GSAP ticker checks where the scroll is, as the rest of the page does
+    const tick = () => {
+      const p = scrollState.progress
+      const inChapter = p >= CH5.start && p < CH5.end
+      if (!inChapter) {
+        if (tween) tween.kill()
+        tween = null
+        landed = false
+        state.v = 0
+        el.style.visibility = 'hidden'
+        return
+      }
+      if (landed || tween) return
+      state.v = 0
+      tween = gsap.to(state, {
+        v: value,
+        duration: RISE_COUNT_SECONDS,
+        ease: 'power2.out',
+        onUpdate: () => {
+          const shown = Math.round(state.v)
+          if (shown <= 0) return
+          el.textContent = format.format(shown)
+          el.style.visibility = 'visible'
+        },
+        onComplete: () => {
+          el.textContent = format.format(value)
+          el.style.visibility = 'visible'
+          landed = true
+          tween = null
+        },
+      })
+    }
+    gsap.ticker.add(tick)
+    return () => {
+      gsap.ticker.remove(tick)
+      if (tween) tween.kill()
+    }
+  }, [value])
+  return <span ref={textRef} className="necro-counter" />
 }
 
-function ChapterPanel({ id, vh, children }: { id: ChapterId; vh: number; children?: React.ReactNode }) {
+/** scroll distance over which a chapter's text fades out at its end and the next one fades in at its start */
+const CHAPTER_FADE = 0.02
+
+/**
+ * A chapter's copy is on screen only inside its own span of scroll. The panel
+ * fades out over the chapter's last CHAPTER_FADE and the next panel fades in
+ * over its first, so two chapters' text never shows at once and the exit is
+ * clean. The first chapter does not fade in and the last does not fade out, so
+ * the opening and the closing frames stay at full strength.
+ */
+function ChapterPanel({ id, vh, low, children }: { id: ChapterId; vh: number; low?: boolean; children?: React.ReactNode }) {
+  const panelRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const panel = panelRef.current
+    if (!panel) return
+    const i = CHAPTER_IDS.indexOf(id)
+    const start = BOUNDS[i]
+    const end = i + 1 < CHAPTER_IDS.length ? BOUNDS[i + 1] : Infinity
+    const clamp = (v: number) => Math.min(1, Math.max(0, v))
+    const tick = () => {
+      const p = scrollState.progress
+      const fadeIn = i === 0 ? 1 : clamp((p - start) / CHAPTER_FADE)
+      const fadeOut = end === Infinity ? 1 : clamp((end - p) / CHAPTER_FADE)
+      panel.style.opacity = String(Math.min(fadeIn, fadeOut))
+    }
+    gsap.ticker.add(tick)
+    return () => gsap.ticker.remove(tick)
+  }, [id])
   return (
     <section className="necro-section" data-chapter={id} style={{ height: `${vh}vh` }}>
-      {children ? <div className="necro-panel">{children}</div> : null}
+      {children ? <div ref={panelRef} className={low ? 'necro-panel necro-panel--low' : 'necro-panel'}>{children}</div> : null}
     </section>
   )
 }
@@ -86,6 +147,7 @@ export default function Necropolis() {
   const [dataOk, setDataOk] = useState<boolean | null>(null)
   const [sceneReady, setSceneReady] = useState(false)
   const trackRef = useRef<HTMLDivElement>(null)
+  const labelsRef = useRef<HTMLDivElement>(null)
   const opened = useRef(false)
 
   useEffect(() => {
@@ -136,30 +198,32 @@ export default function Necropolis() {
 
   const broughtBack = data?.broughtBack ?? null
   const versioneerCount = data?.versioneerCount ?? null
-  const ezodf = data?.ezodf
-  const stories = (
-    <>
-      <div className="necro-story">
-        <h3>The versioneer Crypt</h3>
-        <p className="necro-story-line">
-          one stale file raised{' '}
-          <strong className="mono">{versioneerCount === null ? notRecorded : format.format(versioneerCount)}</strong>{' '}
-          packages
-        </p>
-        <Link className="necro-quiet-link" to="/versioneer">into the Crypt</Link>
-      </div>
-      <div className="necro-story">
-        <h3>ezodf</h3>
-        <p className="necro-story-line">
-          <strong className="mono">
-            {ezodf?.before ?? 0} → {ezodf?.after ?? notRecorded}
-          </strong>{' '}
-          tests
-        </p>
-        <Link className="necro-quiet-link" to="/pkg/ezodf">the record</Link>
-      </div>
-    </>
+  // the ezodf beat exists only when the import row does; without it the beat is not shown
+  const ezodfBeat = data?.ezodf && data.ezodf.before !== undefined && data.ezodf.after !== undefined ? data.ezodf : null
+  // district names drawn as DOM labels; same filter and order as the World's regions
+  const signedDistricts = data?.districts.filter((district) => isSignedDistrict(district.killer, district.label)) ?? []
+  // one chapter, one story: each sits in its own pinned section so only one is on screen at a time
+  const versioneerStory = (
+    <div className="necro-story">
+      <h3>The versioneer Crypt</h3>
+      <p className="necro-story-line">
+        one stale file raised{' '}
+        <strong className="mono">{versioneerCount === null ? notRecorded : format.format(versioneerCount)}</strong>{' '}
+        packages
+      </p>
+      <Link className="necro-quiet-link" to="/versioneer">into the Crypt</Link>
+    </div>
   )
+  const ezodfStory = ezodfBeat ? (
+    <div className="necro-story">
+      <h3>ezodf</h3>
+      <p className="necro-story-line">
+        <strong className="mono">{ezodfBeat.before} → {ezodfBeat.after}</strong>{' '}
+        tests
+      </p>
+      <Link className="necro-quiet-link" to="/pkg/ezodf">the record</Link>
+    </div>
+  ) : null
 
   const worldReady = Boolean(data) && caps.webgl && !caps.reduced
   const showGate = phase === 'loading' || phase === 'theatre' || phase === 'opening'
@@ -181,9 +245,16 @@ export default function Necropolis() {
               onCreated={() => setSceneReady(true)}
               className="necro-canvas"
             >
-              <World data={data!} caps={{ mobile: caps.mobile, reduced: caps.reduced, measure: caps.measure }} />
+              <World data={data!} caps={{ mobile: caps.mobile, reduced: caps.reduced, measure: caps.measure }} labelsRef={labelsRef} />
             </Canvas>
           </Suspense>
+        </div>
+      )}
+      {worldReady && (
+        <div className="necro-district-labels" ref={labelsRef}>
+          {signedDistricts.map((district, i) => (
+            <span key={`${district.label}-${i}`} className="necro-district-label">{district.label}</span>
+          ))}
         </div>
       )}
       {showGate && (
@@ -209,16 +280,18 @@ export default function Necropolis() {
           <ChapterPanel id="ch2" vh={CHAPTER_VH.ch2} />
           <ChapterPanel id="ch3" vh={CHAPTER_VH.ch3} />
           <ChapterPanel id="ch4" vh={CHAPTER_VH.ch4} />
-          <ChapterPanel id="ch5" vh={CHAPTER_VH.ch5}>
+          <ChapterPanel id="ch5" vh={CHAPTER_VH.ch5} low>
             <div className="necro-rise">
               <p className="necro-eyebrow">The Rising</p>
-              <RiseCounter value={broughtBack} animate={!caps.reduced} />
+              <RiseCounter value={broughtBack} />
               <p className="necro-sub">raised and proven by their own tests</p>
             </div>
-            {stories}
           </ChapterPanel>
-          <ChapterPanel id="ch6" vh={CHAPTER_VH.ch6} />
+          <ChapterPanel id="ch6" vh={CHAPTER_VH.ch6}>
+            <div className="necro-stories">{versioneerStory}</div>
+          </ChapterPanel>
           <ChapterPanel id="ch7" vh={CHAPTER_VH.ch7}>
+            {ezodfStory && <div className="necro-stories">{ezodfStory}</div>}
             <Link className="necro-quiet-link" to="/ledger">the full ledger</Link>
           </ChapterPanel>
         </div>
@@ -232,7 +305,7 @@ export default function Necropolis() {
 function PosterNecropolis({ data, dataOk }: { data: NecroData | null; dataOk: boolean | null }) {
   const broughtBack = data?.broughtBack ?? null
   const versioneerCount = data?.versioneerCount ?? null
-  const ezodf = data?.ezodf
+  const ezodfBeat = data?.ezodf && data.ezodf.before !== undefined && data.ezodf.after !== undefined ? data.ezodf : null
   return (
     <div className="necro-posters">
       <NecroPosterArt />
@@ -251,11 +324,13 @@ function PosterNecropolis({ data, dataOk }: { data: NecroData | null; dataOk: bo
               <p className="necro-story-line">one stale file raised <strong className="mono">{versioneerCount === null ? notRecorded : format.format(versioneerCount)}</strong> packages</p>
               <Link className="necro-quiet-link" to="/versioneer">into the Crypt</Link>
             </div>
-            <div className="necro-story">
-              <h3>ezodf</h3>
-              <p className="necro-story-line"><strong className="mono">{ezodf?.before ?? 0} → {ezodf?.after ?? notRecorded}</strong> tests</p>
-              <Link className="necro-quiet-link" to="/pkg/ezodf">the record</Link>
-            </div>
+            {ezodfBeat && (
+              <div className="necro-story">
+                <h3>ezodf</h3>
+                <p className="necro-story-line"><strong className="mono">{ezodfBeat.before} → {ezodfBeat.after}</strong> tests</p>
+                <Link className="necro-quiet-link" to="/pkg/ezodf">the record</Link>
+              </div>
+            )}
           </div>
         )}
       </section>

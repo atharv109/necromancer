@@ -1,30 +1,29 @@
 /**
  * The necropolis world. Art pass: Kenney Graveyard Kit (CC0) GLB headstone
- * variants (one InstancedMesh per variant), cold blue-violet night with soft
- * moonlight shadows, textured ground (Poly Haven, CC0), eye-level camera
- * spline through composed chapter shots, hero props (gate, crypt, pines,
- * lightposts) and camera-facing district billboards. Far graves stay a cheap
- * instanced box. Post: bloom bounded to the verdigris glow, vignette, grain.
+ * variants (one InstancedMesh per variant, tinted per grave), a painted
+ * gradient sky, procedural moss ground, soft moonlight shadows, eye-level
+ * camera spline through composed chapter shots, hero props (gate, crypt,
+ * pines, lightposts), low-poly tufts and rocks, and district labels drawn in
+ * the DOM above the canvas. Far graves stay a cheap instanced box. Post:
+ * bloom bounded to the verdigris glow, light vignette, grain.
  */
-import { Suspense, useEffect, useMemo, useRef } from 'react'
-import { useFrame, useThree, useLoader } from '@react-three/fiber'
-import { Billboard, Preload, Text } from '@react-three/drei'
+import { Suspense, useEffect, useMemo, useRef, type RefObject } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { Preload } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette, Noise } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
-import { TextureLoader } from 'three'
 import * as THREE from 'three'
 import { buildRegions, farGeometry, hash32, VARIANT_COUNT, type Region, type GraveState } from './headstones'
-import { CH5, RISE_TRIGGER } from './chapters'
+import { isSignedDistrict } from './labels'
+import { CH5, RISE_TRIGGER, RISING_SHOT } from './chapters'
 import { scrollState } from './scroll'
 import type { NecroData } from './data'
 import { useModelGeometry, GRAVE_TARGET_HEIGHT } from './models'
-import labelFontUrl from '@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff?url'
 
 declare global {
   interface Window {
     __necro?: { instances: number; drawCalls: number; pools: number }
     __necroCam?: { progress: number; cam: [number, number, number] }
-    __necroSigns?: { label: string; x: number; z: number }[]
     __necroVisible?: string[]
     __necroRise?: { progress: number; emissive: number; t: number }
     __necroScene?: unknown
@@ -46,6 +45,8 @@ const C = {
 }
 
 const ORBIT = 118
+/** per-grave tint multiplier target: stone grey drifting toward moss */
+const MOSS = new THREE.Color(0.78, 0.9, 0.72)
 const CAPACITY = { full: 24000, sampled: 6000 } as const
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
@@ -60,12 +61,19 @@ type Pose = {
   pitch?: number
   /** foreground props at the frame edges, in the camera's right/forward axes */
   frame?: Frame[]
+  /**
+   * The camera holds still between this pose and the next when both are held,
+   * so a shot can stay on screen for a whole chapter instead of only at its stop.
+   */
+  hold?: boolean
 }
 
 /**
- * Composed shots, one per chapter stop, low (≈1.2 m) and inside the graves.
- * Each shot stands in or beside a district patch so headstones fill the near
- * and middle of the frame. `at` is the scroll progress the pose is reached at.
+ * Composed shots, one per chapter stop, low (≈1.2 m). A district shot stands
+ * just outside its patch and faces inward, so the graves fill the middle and
+ * foreground; the rising stands inside the Garden's rim and faces outward at
+ * the risen graves, which the outer rim holds. `at` is the scroll progress the
+ * pose is reached at.
  */
 function poseList(): Pose[] {
   return [
@@ -74,23 +82,21 @@ function poseList(): Pose[] {
       { name: 'pine', right: 7.5, fwd: 4, height: 9 },
       { name: 'pine-crooked', right: -8, fwd: 2, height: 8 },
     ] },                                                                                     // down the avenue
-    { at: 0.216, pos: [-66.2, 1.2, 78.3], look: [-88.8, 0, 105], frame: [
+    { at: 0.216, pos: [-78.4, 1.2, 92.8], look: [-69.4, 0, 82.1], frame: [
       { name: 'pine', right: 5.2, fwd: 5, height: 9 },
       { name: 'lightpost-single', right: -4.5, fwd: 6, height: 3.2 },
-    ] },                                                                                     // inside the Mausoleum rows (curse)
-    { at: 0.315, pos: [0, 1.2, -96.5], look: [0, 0, -131.5], frame: [
-      { name: 'pine-crooked', right: -5, fwd: 4.5, height: 8.5 },
-    ] },                                                                                     // deeper: the Quarter
+    ] },                                                                                     // the Mausoleum, faced inward (curse)
+    // the Quarter, faced inward: held across the whole chapter, no prop in the frame
+    { at: 0.27,  pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
+    { at: 0.315, pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
+    { at: 0.36,  pos: [0, 1.2, -118.2], look: [0, 0, -101.5], hold: true },
     { at: 0.4,   pos: [62.9, 1.3, -62.9], look: [69.4, 0, -82.1], frame: [
       { name: 'lightpost-single', right: 4.2, fwd: 3, height: 3.2 },
       { name: 'lightpost-single', right: -4.2, fwd: 3, height: 3.2 },
     ] },                                                                                     // approach to the crypt
     { at: 0.58,  pos: [26, 14, -148],  look: [0, 0, -102], pitch: -0.25 },                  // the crane (mid-ch5)
-    { at: 0.655, pos: [-122.8, 1.2, -34.4], look: [-144.1, 0, -40.4], frame: [
-      { name: 'pine', right: 5, fwd: 4, height: 10 },
-      { name: 'pine-crooked', right: -6, fwd: 6, height: 9 },
-    ] },                                                                                     // the rising, inside the Garden
-    { at: 0.735, pos: [62.4, 1.2, -74.4], look: [69.4, 0, -82.1], frame: [
+    { at: RISING_SHOT, pos: [-127.7, 1.2, -35.75], look: [-185.5, 0, -51.9] },              // the rising: Garden rim, faced outward
+    { at: 0.8,   pos: [62.4, 1.2, -74.4], look: [69.4, 0, -82.1], frame: [
       { name: 'lightpost-single', right: 4.8, fwd: 2.5, height: 3.2 },
       { name: 'lightpost-single', right: -4.8, fwd: 2.5, height: 3.2 },
     ] },                                                                                     // the crypt close-up
@@ -107,6 +113,7 @@ const PATH_CLEARANCE = 2.2
 function CameraRig() {
   const { camera } = useThree()
   const poses = POSES
+  const heldLook = useMemo(() => new THREE.Vector3(), [])
   const posCurve = useMemo(
     () => new THREE.CatmullRomCurve3(poses.map((pose) => new THREE.Vector3(...pose.pos)), false, 'catmullrom', 0.4),
     [poses],
@@ -129,8 +136,11 @@ function CameraRig() {
     const span = poses[i + 1].at - poses[i].at
     const local = clamp01((p - poses[i].at) / (span || 1))
     const t = (i + local) / n
-    camera.position.copy(posCurve.getPoint(t))
-    const target = lookCurve.getPoint(t)
+    // between two held poses the camera stays put; the spline would drift off them
+    const still = poses[i].hold === true && poses[i + 1].hold === true
+    if (still) camera.position.set(...poses[i].pos)
+    else camera.position.copy(posCurve.getPoint(t))
+    const target = still ? heldLook.set(...poses[i].look) : lookCurve.getPoint(t)
     const reach = Math.hypot(target.x - camera.position.x, target.z - camera.position.z)
     const pitchA = poses[i].pitch ?? PITCH
     const pitchB = poses[i + 1].pitch ?? PITCH
@@ -222,7 +232,14 @@ function StonePool({ pool, model, dead, alive, index }: {
     const mesh = ref.current
     if (!mesh) return
     const modelScale = pool.far ? 1 : GRAVE_TARGET_HEIGHT / model.height
-    pool.items.forEach((grave, i) => placeGrave(mesh, i, grave, graveScale(grave, modelScale)))
+    const tint = new THREE.Color()
+    pool.items.forEach((grave, i) => {
+      placeGrave(mesh, i, grave, graveScale(grave, modelScale))
+      // stone grey to moss: a per-grave multiplier on the shared material, no photo maps
+      const k = hash32('tint', Math.floor(grave.x * 13 + grave.z * 7))
+      mesh.setColorAt(i, tint.setRGB(1, 1, 1).lerp(MOSS, k * 0.5))
+    })
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
     mesh.instanceMatrix.needsUpdate = true
     mesh.computeBoundingSphere()
   }, [pool, model])
@@ -243,6 +260,68 @@ function geometryOf(pool: Pool, model: { geometry: THREE.BufferGeometry }): THRE
 }
 
 type RisenEntry = Grave & { delay: number }
+
+/** verdigris mist: brightest at its base, thinning upward and to its edges */
+function mistTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas')
+  canvas.width = 256
+  canvas.height = 128
+  const g = canvas.getContext('2d')
+  if (g) {
+    g.translate(128, 128)
+    g.scale(1, 2)
+    const grad = g.createRadialGradient(0, 0, 0, 0, 0, 128)
+    grad.addColorStop(0, 'rgba(120,226,186,0.9)')
+    grad.addColorStop(0.5, 'rgba(79,160,130,0.35)')
+    grad.addColorStop(1, 'rgba(79,122,106,0)')
+    g.fillStyle = grad
+    g.fillRect(-128, -128, 256, 256)
+  }
+  return new THREE.CanvasTexture(canvas)
+}
+
+/**
+ * Low mist lit green between the risen headstones. Cards stand on the ground
+ * among the stones and face the rising camera, so the light comes up from the
+ * graves rather than from a band in the sky. They fade in through the rise,
+ * are additive and do not write depth, so the stones stay in front of them.
+ */
+function RisingMist({ items }: { items: Grave[] }) {
+  const matRef = useRef<THREE.MeshBasicMaterial>(null)
+  const rising = POSES.find((pose) => pose.at === RISING_SHOT)
+  const tex = useMemo(mistTexture, [])
+  useEffect(() => () => tex.dispose(), [tex])
+  const cards = useMemo(() => {
+    if (!rising || items.length === 0) return []
+    const [cx, , cz] = rising.pos
+    const step = Math.max(1, Math.floor(items.length / 22))
+    return items.filter((_, i) => i % step === 0).slice(0, 22).map((grave, i) => {
+      const dx = cx - grave.x
+      const dz = cz - grave.z
+      return {
+        key: i,
+        x: grave.x + (hash32('mist', i, 1) - 0.5) * 6,
+        z: grave.z + (hash32('mist', i, 2) - 0.5) * 6,
+        yaw: Math.atan2(dx, dz),
+        width: 12 + hash32('mist', i, 3) * 10,
+      }
+    })
+  }, [items, rising])
+  useFrame(() => {
+    const k = clamp01((scrollState.progress - RISE_TRIGGER) / (RISING_SHOT - RISE_TRIGGER))
+    if (matRef.current) matRef.current.opacity = 0.7 * easeInOut(k)
+  })
+  return (
+    <>
+      {cards.map((card) => (
+        <mesh key={card.key} position={[card.x, 2.2, card.z]} rotation={[0, card.yaw, 0]} renderOrder={-0.5}>
+          <planeGeometry args={[card.width, 4.4]} />
+          <meshBasicMaterial ref={card.key === 0 ? matRef : undefined} map={tex} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} />
+        </mesh>
+      ))}
+    </>
+  )
+}
 
 /**
  * The rising: all brought-back graves in five variant meshes, raised in a
@@ -369,13 +448,13 @@ function Prop({ name, position, rotationY = 0, height }: { name: string; positio
   )
 }
 
-/** The entrance gate: two pillars and the gate leaf across the avenue head. */
+/** The entrance gate: two pillars, the leaf swung open beside the left pillar so the camera's walk stays clear. */
 function EntranceGate() {
   return (
     <group position={[0, 0, 150]}>
       <Prop name="border-pillar" position={[-3.7, 0, 0]} height={4.4} />
       <Prop name="border-pillar" position={[3.7, 0, 0]} height={4.4} />
-      <Prop name="fence-gate" position={[0, 0, 0.2]} height={4.0} />
+      <Prop name="fence-gate" position={[-3.6, 0, 0.2]} rotationY={Math.PI / 2} height={4.0} />
       <Prop name="pillar-square" position={[-6.1, 0, 0]} height={2.6} />
       <Prop name="pillar-square" position={[6.1, 0, 0]} height={2.6} />
     </group>
@@ -400,6 +479,43 @@ function Lightposts() {
     <>
       {posts.map((post) => (
         <Prop key={post.id} name={post.model} position={post.position} height={3.1} />
+      ))}
+    </>
+  )
+}
+
+/**
+ * Lanterns along the empty stretch from the curse shot to the Quarter, one
+ * row on each side of the path, so the walk has something to read as it goes.
+ */
+function PathLanterns() {
+  const lanterns = useMemo(() => {
+    const from = POSES.find((pose) => pose.at === 0.216)
+    const to = POSES.find((pose) => pose.at === 0.315)
+    if (!from || !to) return []
+    const [x0, , z0] = from.pos
+    const [x1, , z1] = to.pos
+    const dx = x1 - x0
+    const dz = z1 - z0
+    const len = Math.hypot(dx, dz) || 1
+    // perpendicular to the path, in the ground plane
+    const px = -dz / len
+    const pz = dx / len
+    const list: { key: number; position: [number, number, number] }[] = []
+    for (let i = 1; i <= 9; i++) {
+      const t = i / 10
+      const side = i % 2 ? 1 : -1
+      list.push({
+        key: i,
+        position: [x0 + dx * t + px * 9 * side, 0, z0 + dz * t + pz * 9 * side],
+      })
+    }
+    return list
+  }, [])
+  return (
+    <>
+      {lanterns.map((lantern) => (
+        <Prop key={lantern.key} name="lightpost-single" position={lantern.position} height={3.2} />
       ))}
     </>
   )
@@ -467,26 +583,198 @@ function Framing() {
   )
 }
 
-/** Ground: Poly Haven mud-leaves (CC0), tiled; receives the moonlight shadows. */
+/** Procedural ground: a dark moss-and-earth canvas painted once and tiled, with fine grain. */
+function groundTexture(): THREE.CanvasTexture {
+  const size = 512
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const g = canvas.getContext('2d')
+  if (g) {
+    g.fillStyle = '#1d2219'
+    g.fillRect(0, 0, size, size)
+    // soft moss and earth patches; each is drawn at the tile's wrap offsets so the repeat has no seam
+    for (let i = 0; i < 420; i++) {
+      const x = hash32('ground', i, 1) * size
+      const y = hash32('ground', i, 2) * size
+      const r = 14 + hash32('ground', i, 3) * 70
+      const moss = hash32('ground', i, 4) > 0.45
+      const grad = g.createRadialGradient(0, 0, 0, 0, 0, r)
+      grad.addColorStop(0, moss ? 'rgba(51,67,42,0.6)' : 'rgba(61,49,36,0.5)')
+      grad.addColorStop(1, 'rgba(0,0,0,0)')
+      g.fillStyle = grad
+      for (const dx of [-size, 0, size]) {
+        for (const dy of [-size, 0, size]) {
+          g.save()
+          g.translate(x + dx, y + dy)
+          g.fillRect(-r, -r, r * 2, r * 2)
+          g.restore()
+        }
+      }
+    }
+    // fine grain so the ground reads as a surface, not a gradient
+    const img = g.getImageData(0, 0, size, size)
+    let seed = 7
+    for (let i = 0; i < img.data.length; i += 4) {
+      seed = (seed * 16807) % 2147483647
+      const grain = (seed / 2147483647 - 0.5) * 20
+      img.data[i] += grain
+      img.data[i + 1] += grain
+      img.data[i + 2] += grain * 0.8
+    }
+    g.putImageData(img, 0, 0)
+  }
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+  tex.repeat.set(230, 230)
+  return tex
+}
+
+/** Seeded PRNG (mulberry32): a fixed, well-mixed sequence, so the sky is the same on every load. */
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+/** Painted sky dome: a gradient from zenith to the fog colour at the horizon, with soft clouds and stars. */
+function skyTexture(): THREE.CanvasTexture {
+  // 2048 wide: the dome spans 360°, so one texel is about 0.18° and a star stays a few pixels on screen
+  const W = 2048
+  const H = 1024
+  const canvas = document.createElement('canvas')
+  canvas.width = W
+  canvas.height = H
+  const g = canvas.getContext('2d')
+  if (g) {
+    // canvas top is the zenith, the middle row is the horizon, which the fog colour meets
+    const gradient = g.createLinearGradient(0, 0, 0, H)
+    gradient.addColorStop(0, '#05070D')
+    gradient.addColorStop(0.25, '#101726')
+    gradient.addColorStop(0.36, '#1A2236')
+    gradient.addColorStop(0.42, '#0E1218')
+    gradient.addColorStop(1, '#0E1218')
+    g.fillStyle = gradient
+    g.fillRect(0, 0, W, H)
+    // soft clouds of a few degrees each, drawn at the wrap offsets so the dome has no seam
+    for (let i = 0; i < 40; i++) {
+      const x = hash32('cloud', i, 1) * W
+      const y = 230 + hash32('cloud', i, 2) * 170
+      const rx = 22 + hash32('cloud', i, 3) * 56
+      const ry = rx * (0.22 + hash32('cloud', i, 4) * 0.16)
+      for (const dx of [-W, 0, W]) {
+        g.save()
+        g.translate(x + dx, y)
+        g.scale(1, ry / rx)
+        const grad = g.createRadialGradient(0, 0, 0, 0, 0, rx)
+        grad.addColorStop(0, 'rgba(120,138,176,0.14)')
+        grad.addColorStop(1, 'rgba(120,138,176,0)')
+        g.fillStyle = grad
+        g.beginPath()
+        g.arc(0, 0, rx, 0, Math.PI * 2)
+        g.fill()
+        g.restore()
+      }
+    }
+    // stars, clustered toward the zenith; a seeded PRNG keeps them uniformly scattered,
+    // with most small and dim and a few larger and brighter
+    const rand = mulberry32(20261130)
+    for (let i = 0; i < 1400; i++) {
+      const x = rand() * W
+      const y = Math.pow(rand(), 1.4) * 440
+      const r = 0.3 + Math.pow(rand(), 5) * 1.6
+      const a = 0.2 + Math.pow(rand(), 2) * 0.8
+      g.fillStyle = `rgba(226,232,246,${a.toFixed(2)})`
+      g.beginPath()
+      g.arc(x, y, r, 0, Math.PI * 2)
+      g.fill()
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}
+
+/** A soft round dot, used for the twinkling stars. */
+function dotTexture(): THREE.CanvasTexture {
+  const size = 64
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const g = canvas.getContext('2d')
+  if (g) {
+    const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+    grad.addColorStop(0, 'rgba(236,240,252,1)')
+    grad.addColorStop(0.3, 'rgba(226,232,246,0.5)')
+    grad.addColorStop(1, 'rgba(226,232,246,0)')
+    g.fillStyle = grad
+    g.fillRect(0, 0, size, size)
+  }
+  return new THREE.CanvasTexture(canvas)
+}
+
+const TWINKLE_COUNT = 13
+
+/** A few bright stars on the dome that breathe in and out, out of step with each other. */
+function Twinkle() {
+  const tex = useMemo(dotTexture, [])
+  useEffect(() => () => tex.dispose(), [tex])
+  const stars = useMemo(() => {
+    const rand = mulberry32(4242)
+    return Array.from({ length: TWINKLE_COUNT }, () => {
+      const az = rand() * Math.PI * 2
+      const el = (0.15 + rand() * 0.6) * (Math.PI / 2)
+      const d = 640
+      return {
+        position: [Math.cos(el) * Math.cos(az) * d, Math.sin(el) * d, Math.cos(el) * Math.sin(az) * d] as [number, number, number],
+        size: 1.4 + rand() * 1.6,
+        phase: rand() * Math.PI * 2,
+        speed: 0.6 + rand() * 0.8,
+      }
+    })
+  }, [])
+  const mats = useRef<(THREE.SpriteMaterial | null)[]>([])
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    stars.forEach((star, i) => {
+      const m = mats.current[i]
+      if (m) m.opacity = 0.5 + 0.45 * Math.sin(t * star.speed + star.phase)
+    })
+  })
+  return (
+    <>
+      {stars.map((star, i) => (
+        <sprite key={i} position={star.position} scale={[star.size, star.size, 1]}>
+          <spriteMaterial ref={(m: THREE.SpriteMaterial | null) => { mats.current[i] = m }} map={tex} transparent depthWrite={false} blending={THREE.AdditiveBlending} fog={false} />
+        </sprite>
+      ))}
+    </>
+  )
+}
+
+function Sky() {
+  const material = useMemo(
+    () => new THREE.MeshBasicMaterial({ map: skyTexture(), side: THREE.BackSide, depthWrite: false, fog: false }),
+    [],
+  )
+  return (
+    <>
+      <mesh renderOrder={-1} material={material}>
+        <sphereGeometry args={[700, 48, 24]} />
+      </mesh>
+      <Twinkle />
+    </>
+  )
+}
+
 function Ground() {
-  const base = import.meta.env.BASE_URL
-  const diff = useLoader(TextureLoader, `${base}models/brown_mud_leaves_01_diff_1k.jpg`)
-  const normal = useLoader(TextureLoader, `${base}models/brown_mud_leaves_01_nor_gl_1k.jpg`)
-  const material = useMemo(() => {
-    ;[diff, normal].forEach((tex) => {
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping
-      tex.repeat.set(230, 230)
-    })
-    diff.colorSpace = THREE.SRGBColorSpace
-    return new THREE.MeshStandardMaterial({
-      map: diff,
-      normalMap: normal,
-      normalScale: new THREE.Vector2(0.35, 0.35),
-      color: new THREE.Color('#4a4e55'),
-      roughness: 1,
-      metalness: 0,
-    })
-  }, [diff, normal])
+  const material = useMemo(() => new THREE.MeshStandardMaterial({ map: groundTexture(), color: '#d9c7a0', roughness: 1, metalness: 0 }), [])
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow material={material}>
       <planeGeometry attach="geometry" args={[2600, 2600]} />
@@ -503,24 +791,67 @@ function Avenue() {
   )
 }
 
+/** Stylized moon: a lit disc with craters, a terminator shade on the far side, and a soft halo. */
+function moonTexture(): THREE.CanvasTexture {
+  const size = 256
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const g = canvas.getContext('2d')
+  if (g) {
+    const c = size / 2
+    const r = size * 0.27
+    const halo = g.createRadialGradient(c, c, r, c, c, c)
+    halo.addColorStop(0, 'rgba(176,196,236,0.34)')
+    halo.addColorStop(0.45, 'rgba(150,172,220,0.12)')
+    halo.addColorStop(1, 'rgba(150,172,220,0)')
+    g.fillStyle = halo
+    g.fillRect(0, 0, size, size)
+    g.save()
+    g.beginPath()
+    g.arc(c, c, r, 0, Math.PI * 2)
+    g.clip()
+    const disc = g.createRadialGradient(c - r * 0.3, c - r * 0.3, r * 0.1, c, c, r)
+    disc.addColorStop(0, '#EEF1F8')
+    disc.addColorStop(1, '#AEB8CE')
+    g.fillStyle = disc
+    g.fillRect(0, 0, size, size)
+    // maria and craters: a dark floor with a lit lower rim
+    for (let i = 0; i < 16; i++) {
+      const a = hash32('moon', i, 1) * Math.PI * 2
+      const d = Math.sqrt(hash32('moon', i, 2)) * r * 0.8
+      const cr = r * (0.05 + hash32('moon', i, 3) * 0.14)
+      const x = c + Math.cos(a) * d
+      const y = c + Math.sin(a) * d
+      g.fillStyle = 'rgba(120,130,158,0.32)'
+      g.beginPath()
+      g.arc(x, y, cr, 0, Math.PI * 2)
+      g.fill()
+      g.strokeStyle = 'rgba(255,255,255,0.35)'
+      g.lineWidth = Math.max(1, cr * 0.18)
+      g.beginPath()
+      g.arc(x + cr * 0.12, y + cr * 0.16, cr, Math.PI * 0.1, Math.PI * 0.9)
+      g.stroke()
+    }
+    // terminator: the lit side sits upper-right, so the lower-left limb falls into shade
+    const shade = g.createRadialGradient(c + r * 0.4, c - r * 0.4, r * 0.6, c, c, r)
+    shade.addColorStop(0, 'rgba(14,18,30,0)')
+    shade.addColorStop(1, 'rgba(14,18,30,0.45)')
+    g.fillStyle = shade
+    g.fillRect(0, 0, size, size)
+    g.restore()
+  }
+  return new THREE.CanvasTexture(canvas)
+}
+
 function Moon() {
   const tex = useMemo(() => {
-    const canvas = document.createElement('canvas')
-    canvas.width = 128
-    canvas.height = 128
-    const ctx2 = canvas.getContext('2d')
-    if (ctx2) {
-      const grad = ctx2.createRadialGradient(64, 64, 8, 64, 64, 64)
-      grad.addColorStop(0, 'rgba(214,224,242,0.95)')
-      grad.addColorStop(0.35, 'rgba(214,224,242,0.35)')
-      grad.addColorStop(1, 'rgba(214,224,242,0)')
-      ctx2.fillStyle = grad
-      ctx2.fillRect(0, 0, 128, 128)
-    }
-    return new THREE.CanvasTexture(canvas)
+    const map = moonTexture()
+    map.colorSpace = THREE.SRGBColorSpace
+    return map
   }, [])
   return (
-    <sprite position={[-95, 128, -430]} scale={[95, 95, 1]}>
+    <sprite position={[-95, 128, -430]} scale={[110, 110, 1]}>
       <spriteMaterial map={tex} transparent depthWrite={false} fog={false} />
     </sprite>
   )
@@ -549,76 +880,110 @@ function Haze() {
   )
 }
 
-/** District names: billboards that always face the camera, shown while in shot. */
+/** Measurement hook: the capture scripts read which district labels are on screen. */
 function capsSignsMeasure(): boolean {
   return new URLSearchParams(window.location.search).get('measure') === '1'
 }
 
-function DistrictSigns({ regions }: { regions: Region[] }) {
+/**
+ * District names as DOM labels above the canvas, placed by projecting each
+ * district's anchor every frame. Nothing in the 3D scene can cover them. The
+ * spans are rendered by Necropolis in the same order as `signs` below.
+ */
+function DistrictLabels({ regions, labelsRef }: { regions: Region[]; labelsRef: RefObject<HTMLDivElement | null> }) {
   const camera = useThree((state) => state.camera)
-  const refs = useRef<(THREE.Group | null)[]>([])
-  const signs = useMemo(
-    // the versioneer crypt's name is carried by the ch5 HTML story band — a
-    // 3D billboard for it can only ever overlap that text, so it is not drawn
-    () => regions.filter((region): region is Region & { label: string } =>
-      Boolean(region.label) && region.killer !== 'configparser / versioneer.py'),
-    [regions],
-  )
-  useEffect(() => {
-    if (!capsSignsMeasure()) return
-    window.__necroSigns = signs.map((region) => {
-      const outward = new THREE.Vector2(region.center.x, region.center.y).normalize()
-      return {
-        label: region.label,
-        x: +(region.center.x + outward.x * (region.radius + 10)).toFixed(1),
-        z: +(region.center.y + outward.y * (region.radius + 10)).toFixed(1),
-      }
-    })
-  }, [signs])
+  const size = useThree((state) => state.size)
+  // the versioneer crypt's name is carried by the ch5 HTML story band, so it has no label here
+  const signs = useMemo(() => regions.filter((region) => isSignedDistrict(region.killer, region.label)), [regions])
+  const anchor = useMemo(() => new THREE.Vector3(), [])
   useFrame(() => {
-    // hidden during the gate/hero shot (the title owns that frame) and while
-    // the ch5 story band is pinned center-screen (a billboard at this range
-    // would sit on the HTML text); visible only inside the composed range
+    const nodes = labelsRef.current?.children
+    if (!nodes) return
+    camera.updateMatrixWorld()
+    // hidden during the gate/hero shot (the title owns that frame) and while the
+    // ch5 story band is pinned center-screen; visible only inside the composed range
     const p = scrollState.progress
     const hiddenBand = p < 0.09 || (p > 0.44 && p < 0.79)
     const visible: string[] = []
-    signs.forEach((sign, i) => {
-      const group = refs.current[i]
-      if (!group) return
-      const distance = camera.position.distanceTo(group.position)
-      const show = !hiddenBand && distance < 95 && distance > 30
-      group.visible = show
-      if (show) visible.push(sign.label)
+    signs.forEach((region, i) => {
+      const el = nodes[i] as HTMLElement | undefined
+      if (!el || !region.label) return
+      // the far side of the district from the camera: a camera standing outside
+      // the rim would otherwise put the name behind its own lens
+      const toCamera = new THREE.Vector2(camera.position.x - region.center.x, camera.position.z - region.center.y)
+      const len = toCamera.length()
+      const away = len > 1 ? toCamera.multiplyScalar(-1 / len) : new THREE.Vector2(region.center.x, region.center.y).normalize()
+      anchor.set(region.center.x + away.x * (region.radius + 10), 4.4, region.center.y + away.y * (region.radius + 10))
+      const distance = camera.position.distanceTo(anchor)
+      const ndc = anchor.clone().project(camera)
+      const onScreen = ndc.z < 1 && Math.abs(ndc.x) < 1 && Math.abs(ndc.y) < 1
+      const show = !hiddenBand && distance < 95 && distance > 30 && onScreen
+      el.style.visibility = show ? 'visible' : 'hidden'
+      el.style.transform = `translate(${((ndc.x + 1) / 2) * size.width}px, ${((1 - ndc.y) / 2) * size.height}px) translate(-50%, -50%)`
+      if (show) visible.push(region.label)
     })
     if (capsSignsMeasure()) window.__necroVisible = visible
   })
+  return null
+}
+
+/** Low-poly grass tufts and rocks: a fixed scatter kept off the avenue. */
+const TUFT_COLORS = ['#3b4a2c', '#2f3d26', '#4a5330', '#2a3324']
+const ROCK_COLORS = ['#4a4a46', '#3c3d3a', '#55524a']
+const tuftGeometry = new THREE.ConeGeometry(0.42, 1.1, 4, 1).translate(0, 0.55, 0)
+const rockGeometry = new THREE.IcosahedronGeometry(0.6, 0)
+
+type Scatterer = { x: number; z: number; spin: number; tilt: number; size: number; stretch: number; color: string }
+
+function scatter(salt: string, count: number, size: number, palette: string[]): Scatterer[] {
+  const list: Scatterer[] = []
+  for (let i = 0; i < count; i++) {
+    const angle = hash32(salt, i, 1) * Math.PI * 2
+    const radius = 14 + Math.sqrt(hash32(salt, i, 2)) * 220
+    const x = Math.cos(angle) * radius
+    const z = Math.sin(angle) * radius
+    if (Math.abs(x) < 8) continue
+    list.push({
+      x,
+      z,
+      spin: hash32(salt, i, 3) * Math.PI * 2,
+      tilt: (hash32(salt, i, 4) - 0.5) * 0.4,
+      size: size * (0.6 + hash32(salt, i, 5) * 0.8),
+      stretch: 0.8 + hash32(salt, i, 6) * 0.5,
+      color: palette[Math.floor(hash32(salt, i, 7) * palette.length) % palette.length]!,
+    })
+  }
+  return list
+}
+
+function ScatterSet({ items, geometry, lift }: { items: Scatterer[]; geometry: THREE.BufferGeometry; lift: number }) {
+  const ref = useRef<THREE.InstancedMesh>(null!)
+  const material = useMemo(() => new THREE.MeshStandardMaterial({ color: '#ffffff', flatShading: true, roughness: 1 }), [])
+  useEffect(() => {
+    const mesh = ref.current
+    if (!mesh) return
+    const position = new THREE.Vector3()
+    const scale = new THREE.Vector3()
+    const color = new THREE.Color()
+    items.forEach((item, i) => {
+      quat.setFromEuler(euler.set(item.tilt, item.spin, 0))
+      mat4.compose(position.set(item.x, lift, item.z), quat, scale.set(item.size, item.size * item.stretch, item.size))
+      mesh.setMatrixAt(i, mat4)
+      mesh.setColorAt(i, color.set(item.color))
+    })
+    mesh.instanceMatrix.needsUpdate = true
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+  }, [items, lift])
+  return <instancedMesh ref={ref} args={[geometry, material, items.length]} frustumCulled />
+}
+
+function Scatter() {
+  const tufts = useMemo(() => scatter('tuft', 900, 0.9, TUFT_COLORS), [])
+  const rocks = useMemo(() => scatter('rock', 160, 0.7, ROCK_COLORS), [])
   return (
     <>
-      {signs.map((region, i) => {
-        const outward = new THREE.Vector2(region.center.x, region.center.y).normalize()
-        const x = region.center.x + outward.x * (region.radius + 10)
-        const z = region.center.y + outward.y * (region.radius + 10)
-        return (
-          <Billboard
-            key={region.label}
-            follow
-            ref={(group) => { refs.current[i] = group as THREE.Group | null }}
-            position={[x, 4.4, z]}
-          >
-            <Text
-              font={labelFontUrl}
-              fontSize={4.2}
-              color={C.bone}
-              anchorX="center"
-              anchorY="middle"
-              material-transparent
-              material-opacity={0.88}
-            >
-              {region.label}
-            </Text>
-          </Billboard>
-        )
-      })}
+      <ScatterSet items={tufts} geometry={tuftGeometry} lift={0} />
+      <ScatterSet items={rocks} geometry={rockGeometry} lift={0.2} />
     </>
   )
 }
@@ -655,12 +1020,11 @@ function tintOf(base: THREE.MeshStandardMaterial, tint: THREE.Color): THREE.Mesh
 /**
  * Materials are shared clones of the bevel model's colormap material.
  */
-function Models({ data, caps, pools, risen, regions, cryptCenter }: {
+function Models({ data, caps, pools, risen, cryptCenter }: {
   data: NecroData
   caps: Caps
   pools: Pool[]
   risen: Grave[]
-  regions: Region[]
   cryptCenter: { x: number; z: number }
 }) {
   const m0 = useModelGeometry('gravestone-bevel')
@@ -696,8 +1060,11 @@ function Models({ data, caps, pools, risen, regions, cryptCenter }: {
           index={i}
         />
       ))}
+      <RisingMist items={risen} />
       <RisingStones items={risen} totalRisen={data.broughtBack} models={models} material={materials.risen} />
+      <Sky />
       <Ground />
+      <Scatter />
       <Avenue />
       <Haze />
       <Moon />
@@ -706,20 +1073,20 @@ function Models({ data, caps, pools, risen, regions, cryptCenter }: {
       <Pines />
       <Framing />
       <Lightposts />
-      <DistrictSigns regions={regions} />
+      <PathLanterns />
     </>
   )
 }
 
 /**
  * The world: textured grounds, avenue, cold moonlight with soft shadows,
- * exponential fog, CC0 props, variant headstone pools, the rising, billboard
- * signs and the composed camera spline. Post — bloom on the verdigris glow,
- * vignette, grain — skips mobile and reduced motion.
+ * exponential fog, CC0 props, variant headstone pools, the rising, DOM district
+ * labels and the composed camera spline. Post — bloom on the verdigris glow,
+ * light vignette, grain — skips mobile and reduced motion.
  */
 export type Caps = { mobile: boolean; reduced: boolean; measure: boolean }
 
-export default function World({ data, caps }: { data: NecroData; caps: Caps }) {
+export default function World({ data, caps, labelsRef }: { data: NecroData; caps: Caps; labelsRef: RefObject<HTMLDivElement | null> }) {
   const scene = useThree((state) => state.scene)
   const stride = caps.mobile && data.total > CAPACITY.sampled ? Math.ceil(data.total / CAPACITY.sampled) : 1
   const regions = useMemo(() => buildRegions({ districts: data.districts, plain: data.plain }, stride), [data.districts, data.plain, stride])
@@ -782,13 +1149,14 @@ export default function World({ data, caps }: { data: NecroData; caps: Caps }) {
       <color attach="background" args={[C.night]} />
       <fogExp2 attach="fog" args={[C.night, 0.0105]} />
       <Suspense>
-        <Models data={data} caps={caps} pools={pools} risen={risen} regions={cleared} cryptCenter={cryptCenter} />
+        <Models data={data} caps={caps} pools={pools} risen={risen} cryptCenter={cryptCenter} />
       </Suspense>
       <CameraRig />
+      <DistrictLabels regions={cleared} labelsRef={labelsRef} />
       {!caps.mobile && !caps.reduced && (
         <EffectComposer multisampling={0}>
           <Bloom mipmapBlur intensity={1.5} luminanceThreshold={0.4} luminanceSmoothing={0.3} />
-          <Vignette offset={0.26} darkness={0.72} />
+          <Vignette offset={0.26} darkness={0.6} />
           <Noise opacity={0.055} blendFunction={BlendFunction.OVERLAY} />
         </EffectComposer>
       )}
