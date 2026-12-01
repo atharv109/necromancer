@@ -32,6 +32,7 @@ for (const p of [0.25, 0.5, 0.79]) {
       new Promise((res) => {
         const renderer = window.__necroRenderer
         const samples = []
+        renderer.info.autoReset = true
         const orig = renderer.render.bind(renderer)
         renderer.render = (scene, camera) => {
           const t0 = performance.now()

@@ -329,12 +329,12 @@ function PerfProbe() {
 
 type Grave = Region['graves'][number]
 
-const LOD_SPLIT = 64
+const LOD_SPLIT = 48
 /** graves closer than MID_SPLIT to the camera path draw the Meshy mid GLB
- * (~3k tris); mid-range graves draw the far GLB (now ~1-1.5k after the perf
- * decimation, target band 12-64); beyond LOD_SPLIT the silhouette falls back
- * to the cheap box. The corridor bands are distance-to-path, so a huge band
- * made EVERY wide shot draw its whole middle tier (~25M extra tris). */
+ * (~3k tris); mid-range graves draw the far GLB (decimated to ~430-460 tris
+ * for the perf brief's 300-500 target); beyond LOD_SPLIT the silhouette falls
+ * back to the cheap box. The corridor bands are distance-to-path, so a huge
+ * band made EVERY wide shot draw its whole middle tier (~25M extra tris). */
 const MID_SPLIT = 12
 const RISE_STAGGER = 3.2
 const RISE_DURATION = 1.15
@@ -407,8 +407,15 @@ function placeGrave(mesh: THREE.InstancedMesh, index: number, grave: Grave, scal
   mesh.setMatrixAt(index, mat4)
 }
 
-/** One settled variant pool: instanced, tinted by state. Nothing instanced
- * casts shadows (perf brief 3: hero objects only), the ground keeps receiving. */
+/** the field chunk grid: a pool's bounding sphere spans the whole yard, so
+ * three.js would frustum-cull it wholesale — split each pool into cell-sized
+ * InstancedMeshes so off-screen chunks actually drop out (review item: culling
+ * was doing nothing per instance) */
+const CHUNK_CELL = 36
+
+/** One settled variant pool: instanced, tinted by state, chunked by grid cell.
+ * Nothing instanced casts shadows (perf brief 3: hero objects only), the
+ * ground keeps receiving. */
 function StonePool({ pool, model, dead, alive, index }: {
   pool: Pool
   model: { geometry: THREE.BufferGeometry; height: number }
@@ -416,16 +423,38 @@ function StonePool({ pool, model, dead, alive, index }: {
   alive: THREE.Material
   index: number
 }) {
-  const ref = useRef<THREE.InstancedMesh>(null!)
+  const chunks = useMemo(() => {
+    const map = new Map<string, Grave[]>()
+    for (const grave of pool.items) {
+      const key = `${Math.floor(grave.x / CHUNK_CELL)}:${Math.floor(grave.z / CHUNK_CELL)}`
+      const list = map.get(key)
+      if (list) list.push(grave)
+      else map.set(key, [grave])
+    }
+    return [...map.values()]
+  }, [pool])
   const material = pool.far
     ? useMemo(() => new THREE.MeshStandardMaterial({ color: C.far, roughness: 0.95, metalness: 0.02 }), [])
     : pool.state === 'dead' ? dead : alive
+  return chunks.map((chunk, ci) => (
+    <PoolChunk key={ci} pool={pool} chunk={chunk} model={model} material={material} index={index * 97 + ci} />
+  ))
+}
+
+function PoolChunk({ pool, chunk, model, material, index }: {
+  pool: Pool
+  chunk: Grave[]
+  model: { geometry: THREE.BufferGeometry; height: number }
+  material: THREE.Material
+  index: number
+}) {
+  const ref = useRef<THREE.InstancedMesh>(null!)
   useEffect(() => {
     const mesh = ref.current
     if (!mesh) return
     const modelScale = pool.far ? 1 : GRAVE_TARGET_HEIGHT / model.height
     const tint = new THREE.Color()
-    pool.items.forEach((grave, i) => {
+    chunk.forEach((grave, i) => {
       placeGrave(mesh, i, grave, graveScale(grave, modelScale))
       // stone grey to moss: a per-grave multiplier on the shared material, no photo maps
       const k = hash32('tint', Math.floor(grave.x * 13 + grave.z * 7))
@@ -434,12 +463,12 @@ function StonePool({ pool, model, dead, alive, index }: {
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
     mesh.instanceMatrix.needsUpdate = true
     mesh.computeBoundingSphere()
-  }, [pool, model])
+  }, [pool, model, chunk])
   void index
   return (
     <instancedMesh
       ref={ref}
-      args={[geometryOf(pool, model), material, pool.items.length]}
+      args={[geometryOf(pool, model), material, chunk.length]}
       frustumCulled
       receiveShadow
     />
@@ -1357,7 +1386,11 @@ export default function World({ data, caps, labelsRef, explainRef }: { data: Nec
         <EffectComposer multisampling={0}>
           {/* MSAA costs 2-8 samples per composer surface pixel on integrated
               GPUs; SMAA does the smoothing in one cheap pass instead. N8AO
-              steps off entirely on the low perf tier. */}
+              steps off entirely on the low perf tier. Shader warning X3595
+              ("gradient instruction inside a loop") is emitted by N8AO 2.1.0's
+              depth-normal prepass (latest release, 2026-11); it is a one-time
+              compile warning, not an error — the low tier dodges it entirely.
+              Re-check on any n8ao upgrade. */}
           <SMAA />
           {!caps.low && <N8AO halfRes aoRadius={3} intensity={0.75} />}
           <Bloom mipmapBlur resolutionScale={0.5} intensity={1.5} luminanceThreshold={0.4} luminanceSmoothing={0.3} />

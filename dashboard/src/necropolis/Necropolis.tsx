@@ -224,12 +224,17 @@ export default function Necropolis() {
   }, [])
 
   useEffect(() => {
-    if (!data || !sceneReady || opened.current) return
-    opened.current = true
+    if (!data || opened.current) return
+    // no-renderer paths (reduced motion, WebGL blocked, context gone) must not
+    // wait for sceneReady — that never fires without a canvas, and the gate
+    // would hang at "Summoning... 100%" (the laptop failure); open on data
     if (caps.reduced || !caps.webgl || !webglOk) {
+      opened.current = true
       setPhase('open')
       return
     }
+    if (!sceneReady) return
+    opened.current = true
     setPhase('theatre')
     const first = window.setTimeout(() => setPhase('opening'), 1250)
     const second = window.setTimeout(() => setPhase('open'), 2650)
@@ -478,7 +483,6 @@ function NecroPosterArt() {
       {row(40, 17, 13, 34)}
       {row(330, 17, 13, 44)}
       {row(180, 9, 22, 30)}
-      <ellipse cx="400" cy="212" rx="420" ry="26" fill="var(--ash)" opacity="0.05" />
       {row(560, 13, 13, 38)}
     </svg>
   )

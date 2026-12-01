@@ -22,7 +22,7 @@ for (const name of process.argv.slice(2)) {
     .listMeshes()
     .flatMap((m) => m.listPrimitives())
     .reduce((n, p) => n + p.getIndices().getCount() / 3, 0)
-  if (name.startsWith('obelisk') || name.startsWith('celtic-cross')) {
+  if (name.includes('far') || process.env.FORCE_SLOPPY) {
     for (const mesh of doc.getRoot().listMeshes()) {
       for (const prim of mesh.listPrimitives()) {
         await MeshoptSimplifier.ready
@@ -30,8 +30,8 @@ for (const name of process.argv.slice(2)) {
         const pos = prim.getAttribute('POSITION').getArray().slice(0)
         const remap = MeshoptSimplifier.generatePositionRemap(pos, 3) // Int32Array[vertCount] -> compact id
         const remapped = Uint32Array.from(idx, (i) => remap[i])
-        const target = Math.max(1500, Math.round((idx.length / 3) * 0.12)) * 3
-        const [out] = MeshoptSimplifier.simplifySloppy(remapped, pos, 3, null, target, 0.01)
+        const target = Math.min(idx.length - 3, Math.max(Number(process.env.MINTRIS ?? 500), Math.round((idx.length / 3) * 0.09)) * 3)
+        const [out] = MeshoptSimplifier.simplifySloppy(remapped, pos, 3, null, target, Number(process.env.SERR ?? 0.3))
         // survivors live in remap space; first original index per remap id keeps its attributes
         const first = new Map()
         for (let i = 0; i < remap.length; i++) if (!first.has(remap[i])) first.set(remap[i], i)
@@ -57,7 +57,7 @@ for (const name of process.argv.slice(2)) {
   } else {
     await doc.transform(
       weld({}),
-      simplify({ simplifier: MeshoptSimplifier, ratio: 0.12, error: 0.05 }),
+      simplify({ simplifier: MeshoptSimplifier, ratio: Number(process.env.RATIO ?? 0.05), error: Number(process.env.ERROR ?? 0.5) }),
     )
   }
   const prims = doc.getRoot().listMeshes().flatMap((mesh) => mesh.listPrimitives())
