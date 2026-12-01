@@ -7,20 +7,23 @@ Round-6 rules (fifth iteration):
    moon directly above the real one - the "tall oval" on the gate hero). The
    disk mask stops short of the halo, so the halo still mirrors and the rim
    stays pixel-continuous;
-2. sky-a.webp (the wall's raw thetaStart-pi half) has its DISK inpainted back
-   to cloud texture while its HALO is kept (the halo is the same pixels the
-   moon half carries, so the pair stays junction-identical and the fill
-   boundary is a radial fade). The tone comes from a 2D normalized fill (the
-   wrapping halo's brightness seeds the hole, so it never reads darker than
-   its rim); the texture comes from cloning the plate's own clean sky from
-   the same rows, shifted right, added as a ZERO-MEAN high-pass inside the
-   mask so the clone moves cloud structure but never tone. The old erase
-   left a flat pale block; a pure diffusion fill left a smooth dark pit; a
-   plain clone shifted the row's tone and - erasing the halo too - squeezed
-   a bright-halo -> clone step into the melt..rim gap (cols 140..205) that
-   read as a hard vertical edge at the rising bearing (v-0812).
-   The mask is gated to start ~140 columns in (past the edge melt's reach),
-   so the two textures' junction columns stay matched;
+2. sky-a.webp (the wall's raw thetaStart-pi half) has its DISK + HALO erased
+   to cloud texture - a kept halo around an erased disk read as a "dead moon"
+   eclipse (reviewer round 6c), and a column gate that partly kept the halo in
+   cols 140..206 left a bright vertical strip with a hard edge (round 6d). The
+   erase mask is purely RADIAL: everything inside ERASE_INNER is fully
+   replaced and the halo fades out radially, reaching the surrounding cloud
+   tone by ERASE_OUTER. Tone is PER-ROW (each row filled from its own clean
+   columns - a wide 2D fill gave one flat dome whose top half read as a pale
+   vertical column against the dark top sky) plus a radial GLOW continuation:
+   the kept halo's excess over its row's cloud tone is inherited at full
+   strength inside ERASE_INNER and decays to zero by ERASE_OUTER, so the
+   erased side never dips below the arcs it borders. Texture comes from
+   cloning the plate's own clean sky from the same rows, shifted right, added
+   as a ZERO-MEAN high-pass inside the mask so the clone moves cloud
+   structure but never tone. The junction columns (0..COL_KEEP) are forced
+   identical to the moon half by a donor copy after the melt, which is what
+   keeps the seam continuous - the erase mask needs no column gate;
 3. the 120-column junction strips used to blend to ONE flat night tone that is
    darker than the bright halo rows beside the moon - a flat vertical band in
    most wide shots. They now melt toward a wide per-row horizontal blur of the
@@ -43,18 +46,25 @@ MOON_U = 0.143   # the painted moon's column (keep in sync with SKY_MOON_U)
 MOON_ROW = 157   # the disk's measured centre row in the plate
 MOON_DISK_R = 105  # the measured bright disk radius (rows 55..259 measured)
 DISK_FADE = 45   # disk mask soft edge width (head mirror only)
-# the sky-a erase is DISK ONLY: the halo is kept, because it is the same
-# pixels the moon half carries (junction-identical by design), so the disk's
-# fill boundary is a radial fade whose tone the per-row fill matches. Erasing
-# the halo too squeezed a bright-halo -> clone step into the melt..rim gap
-# (cols 140..205) and read as a hard vertical edge at the rising bearing
-# (v-0812); the disk-only erase has no such squeeze.
-DISK_ERASE_FADE = 85  # radial fade of the sky-a disk erase past the rim
-COL_KEEP = 140   # columns kept identical between the pair (covers the edge
-# melt's ~180-col reach so the junctions stay continuous; the disk rim starts
-# at col ~205, so the gate is full before any disk content)
-RADIAL_R = 90  # diffusion radius per pass (24 passes reach ~2000 cols, so the
-# hole's tone relaxes from its own rim, never from a far row average)
+# the sky-a erase covers DISK + HALO (reviewer round 6b: a kept halo around an
+# erased disk read as a "dead moon" eclipse): everything inside ERASE_INNER is
+# fully replaced (past the disk rim so no crescent rim survives the fade) and
+# the fade runs to ERASE_OUTER so the halo fades out radially to the
+# surrounding cloud tone. The junction columns stay identical: the fill tone
+# is normalized diffusion relaxing from the hole's own rim, which at the gate
+# boundary is the kept halo, so the glow continues smoothly with no step.
+ERASE_INNER = 170   # full-replace radius (disk rim at 105 is well inside)
+ERASE_OUTER = 330   # the mask reaches 0 here (arcs span ~140..280)
+DISK_ERASE_FADE = ERASE_OUTER - ERASE_INNER  # kept for the radial_mask args
+COL_KEEP = 140   # columns the donor copy forces identical to the moon half
+# (see below); the disk rim starts at col ~205, so the erase fully covers the
+# disk from the first non-donored column on
+ROW_R = 520  # per-row tone radius: each row's hole tone comes from that row's
+# clean content left/right (the sky is banded, so tone must vary with row -
+# a 2D average gave one flat ~95-100 dome whose top half read as a pale
+# vertical column against the dark top sky)
+GLOW_STRIP = (COL_KEEP - 20, COL_KEEP)  # kept halo slice measured per row
+GLOW_CAP = 1.8  # max multiplicative glow brightening (safety)
 
 
 def smoothstep(e0: float, e1: float, x: np.ndarray) -> np.ndarray:
@@ -92,27 +102,13 @@ def fill_rows(img: np.ndarray, mask: np.ndarray, radius: int = 140) -> np.ndarra
     return img * (1.0 - mask)[..., None] + est * mask[..., None]
 
 
-def fill_diffuse(img: np.ndarray, mask: np.ndarray, radius: int = 90,
-                 iters: int = 24) -> np.ndarray:
-    """Iterated normalized 2D fill (normalized diffusion): each pass fills the
-    hole from the pass's own boundary ring, so the tone starts from the LOCAL
-    rim (the wrapping halo) and relaxes inward - a single wide window would
-    dilute the thin bright rim into the whole neighbourhood and read darker
-    than its rim. The tone field is allowed to be smooth; the cloud texture
-    comes from the clone's zero-mean high-pass. The mask drives the composite
-    every pass, so the hole stays fully replaced."""
-    cur = img.astype(np.float32)
-    for _ in range(iters):
-        cur = _fill_box(cur, mask, radius)
-    return cur
-
-
-def _fill_box(img: np.ndarray, mask: np.ndarray, radius: int) -> np.ndarray:
+def fill_rows_tone(img: np.ndarray, mask: np.ndarray, radius: int = 520) -> np.ndarray:
+    """Per-row normalized tone field (RAW - not composited; the caller blends
+    it by the mask so the glow scale applies to the replaced part only). The
+    sky's tone is banded, so each row is filled from its own clean columns."""
     k = (1.0 - mask).astype(np.float32)
-    num = blur_axis(blur_axis(img * k[..., None], 0, radius), 1, radius)
-    den = np.maximum(blur_axis(blur_axis(k, 0, radius), 1, radius), 1e-6)
-    est = num / den[..., None]
-    return img * (1.0 - mask)[..., None] + est * mask[..., None]
+    return blur_axis(img * k[..., None], 1, radius, passes=2) \
+        / np.maximum(blur_axis(k, 1, radius, passes=2), 1e-6)[..., None]
 
 
 def clone_fill(img: np.ndarray, mask: np.ndarray, dx: int = 700, speckle: int = 5) -> np.ndarray:
@@ -128,15 +124,12 @@ def clone_fill(img: np.ndarray, mask: np.ndarray, dx: int = 700, speckle: int = 
     return img * (1.0 - mask)[..., None] + clone * mask[..., None]
 
 
-def radial_mask(w: int, h: int, inner: float, outer: float, gate_col: np.ndarray | None = None) -> np.ndarray:
-    """1 = inpaint inside `inner`, fading to 0 by `outer`, optionally column-gated."""
+def radial_mask(w: int, h: int, inner: float, outer: float) -> np.ndarray:
+    """1 = inpaint inside `inner`, fading to 0 by `outer`, centred on the moon."""
     cols = np.arange(w, dtype=np.float32)
     rows = np.arange(h, dtype=np.float32)
     dist = np.sqrt((cols[None, :] - MOON_U * w) ** 2 + (rows[:, None] - MOON_ROW) ** 2)
-    mask = 1.0 - smoothstep(inner, outer, dist)
-    if gate_col is not None:
-        mask = mask * gate_col[None, :]
-    return mask
+    return 1.0 - smoothstep(inner, outer, dist)
 
 
 def main() -> None:
@@ -146,19 +139,36 @@ def main() -> None:
     sky = np.median(rgb[0:8].reshape(-1, 3), axis=0) * 0.92
 
     cols = np.arange(w, dtype=np.float32)
-    gate = smoothstep(float(COL_KEEP), COL_KEEP + 66.0, cols)
 
-    # the raw half: the DISK erased to cloud texture, its halo kept (the same
-    # pixels the moon half carries). The tone is a 2D fill of the original
-    # (the wrapping halo's brightness dominates near the boundary, so the
-    # fill never reads darker than its rim - no donut), the texture is the
-    # plate's own clean sky from +700 columns, added as a ZERO-MEAN high-pass
-    # inside the mask (the raw high-pass leans negative at the hole's left /
-    # right fades and darkened the fill), so the clone moves structure but
-    # never tone.
-    ring = radial_mask(w, h, MOON_DISK_R, MOON_DISK_R + DISK_ERASE_FADE, gate_col=gate)
+    # the raw half: DISK + HALO erased to plain cloud (a kept halo around an
+    # erased disk read as a "dead moon"; a column gate that PARTLY kept the
+    # halo inside cols 140..206 left a bright vertical strip with a hard edge
+    # where the gate hit 1.0). The mask is now purely radial - the halo fades
+    # out radially to the surrounding cloud tone - and the junction columns
+    # stay identical through the donor copy below (the melt strip it overrides
+    # never reaches the erased region's own columns). Tone is PER-ROW (a wide
+    # 2D window reads as a pale vertical column against the dark top sky)
+    # plus a radial GLOW continuation: the kept halo's excess over its row's
+    # cloud tone is inherited at full strength inside ERASE_INNER and decays
+    # to zero by ERASE_OUTER. Texture is the plate's own clean sky from +700
+    # columns as a ZERO-MEAN high-pass inside the mask: the clone moves cloud
+    # structure, never tone.
+    ring = radial_mask(w, h, ERASE_INNER, ERASE_OUTER)
+    dist = np.sqrt((cols[None, :] - MOON_U * w) ** 2
+                   + (np.arange(h, dtype=np.float32)[:, None] - MOON_ROW) ** 2)
+    rowtone = fill_rows_tone(rgb, ring, radius=ROW_R)
+    strip_lum = rgb[:, GLOW_STRIP[0]:GLOW_STRIP[1]].mean(axis=(1, 2))
+    # hole tone luminance per row, over the widest fully-replaced band
+    hole_lum = rowtone[:, 310 - 90:310 + 90].mean(axis=(1, 2)).clip(min=24.0)
+    excess = np.clip(strip_lum - hole_lum, 0.0, None)
+    falloff = 1.0 - smoothstep(ERASE_INNER, ERASE_OUTER, dist)
+    glow = excess[:, None] * falloff
+    scale = np.minimum(1.0 + glow / np.maximum(rowtone.mean(axis=2), 24.0), GLOW_CAP)
+    est = rowtone * scale[..., None]
+    # the glow rides the ring's own fade too, so the replaced part decays back
+    # to the original arcs before the mask reaches zero
+    est = est * ring[:, :, None] + rgb * (1.0 - ring[:, :, None])
     clone = clone_fill(rgb, ring)
-    est = fill_diffuse(rgb, ring, radius=RADIAL_R, iters=24)
     hp = clone - blur_axis(clone, 1, 90)
     correction = (hp * ring[:, :, None]).sum(axis=(0, 1)) / max(ring.sum(), 1.0)
     hp = hp - correction[None, None, :]
