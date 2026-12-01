@@ -192,6 +192,11 @@ export default function Necropolis() {
   const [webglOk, setWebglOk] = useState(true)
   // canvas wrap ref for the context-lost listener
   const wrapRef = useRef<HTMLDivElement>(null)
+  // measure-mode overrides for deterministic perf measurements: ?dpr=N pins
+  // the surface resolution, ?low=1 forces the low tier (N8AO off)
+  const measureParams = caps.measure
+    ? new URLSearchParams(window.location.search)
+    : null
   const trackRef = useRef<HTMLDivElement>(null)
   const labelsRef = useRef<HTMLDivElement>(null)
   const explainRef = useRef<HTMLDivElement>(null)
@@ -315,7 +320,9 @@ export default function Necropolis() {
               frameloop="never"
               camera={{ fov: 55, near: 0.5, far: 1500, position: [0, 1.75, 172] }}
               // measure mode = verification captures: CSS-resolution surface
-              dpr={caps.measure ? 1 : dprTier}
+              dpr={caps.measure
+                ? (measureParams && Number(measureParams.get('dpr')) ? Number(measureParams.get('dpr')) : 1)
+                : dprTier}
               gl={{ antialias: true, powerPreference: 'high-performance' }}
               performance={{ min: 0.35 }}
               // PCF (brief 3: PCFSoft removed); one small 1024 map via Moonlight
@@ -338,7 +345,12 @@ export default function Necropolis() {
               <AdaptiveDpr />
               <World
                 data={data!}
-                caps={{ mobile: caps.mobile, reduced: caps.reduced, measure: caps.measure, low: dprTier <= 1 }}
+                caps={{
+                  mobile: caps.mobile,
+                  reduced: caps.reduced,
+                  measure: caps.measure,
+                  low: dprTier <= 1 || (Boolean(measureParams) && measureParams!.has('low')),
+                }}
                 labelsRef={labelsRef}
                 explainRef={explainRef}
               />
