@@ -1,0 +1,45 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/sixer-1.6.1/sixer.py:445: SyntaxWarning: invalid escape sequence '\.'
+  XRANGE_REGEX = re.compile("(?<!moves\.)xrange *\(")
+.......................................F.FF.
+======================================================================
+FAIL: test_nonexistent_operation (tests.TestProgram.test_nonexistent_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/sixer-1.6.1/tests.py", line 1396, in test_nonexistent_operation
+    self.assertEqual(stderr, '')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: '/work/src/sixer-1.6.1/sixer.py:445: Synta[96 chars]")\n' != ''
+- /work/src/sixer-1.6.1/sixer.py:445: SyntaxWarning: invalid escape sequence '\.'
+-   XRANGE_REGEX = re.compile("(?<!moves\.)xrange *\(")
+======================================================================
+FAIL: test_patch_dir (tests.TestProgram.test_patch_dir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/sixer-1.6.1/tests.py", line 1357, in test_patch_dir
+    stdout = self.run_sixer(2, path)
+  File "/work/src/sixer-1.6.1/tests.py", line 1328, in run_sixer
+    self.assertEqual(stderr, '')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: '/work/src/sixer-1.6.1/sixer.py:445: Synta[96 chars]")\n' != ''
+- /work/src/sixer-1.6.1/sixer.py:445: SyntaxWarning: invalid escape sequence '\.'
+-   XRANGE_REGEX = re.compile("(?<!moves\.)xrange *\(")
+======================================================================
+FAIL: test_patch_file (tests.TestProgram.test_patch_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/src/sixer-1.6.1/tests.py", line 1336, in test_patch_file
+    stdout = self.run_sixer(1, tmp.name)
+  File "/work/src/sixer-1.6.1/tests.py", line 1328, in run_sixer
+    self.assertEqual(stderr, '')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: '/work/src/sixer-1.6.1/sixer.py:445: Synta[96 chars]")\n' != ''
+- /work/src/sixer-1.6.1/sixer.py:445: SyntaxWarning: invalid escape sequence '\.'
+-   XRANGE_REGEX = re.compile("(?<!moves\.)xrange *\(")
+----------------------------------------------------------------------
+Ran 44 tests in 4.313s
+FAILED (failures=3)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,60 @@
+                "CACHE_MEMCACHED_PASSWORD": "test",
+            },
+        }
+        app.config["CACHE_TYPE"] = "flask_caching.backends." + cache_type.__name__
+        app.config.update(extra_config.get(cache_type, {}))
+>       cache = Cache(app=app)
+                ^^^^^^^^^^^^^^
+tests/test_init.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/flask_caching/__init__.py:186: in __init__
+    self.init_app(app, config)
+/tmp/.local/lib/python3.13/site-packages/flask_caching/__init__.py:241: in init_app
+    self._set_cache(app, config)
+/tmp/.local/lib/python3.13/site-packages/flask_caching/__init__.py:272: in _set_cache
+    app.extensions["cache"][self] = cache_factory(
+/tmp/.local/lib/python3.13/site-packages/flask_caching/backends/memcache.py:298: in factory
+    return cls(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/flask_caching/backends/memcache.py:285: in __init__
+    super().__init__(*args, **kwargs)
+/tmp/.local/lib/python3.13/site-packages/flask_caching/backends/memcache.py:242: in __init__
+    super().__init__(default_timeout=default_timeout)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <flask_caching.backends.memcache.SpreadSASLMemcachedCache object at 0x72b164f2e900>
+servers = ['127.0.0.1:11211'], default_timeout = 300, key_prefix = None
+    def __init__(self, servers=None, default_timeout=300, key_prefix=None):
+        super().__init__(default_timeout)
+        if servers is None or isinstance(servers, (list, tuple)):
+            if servers is None:
+                servers = ["127.0.0.1:11211"]
+            self._client = self.import_preferred_memcache_lib(servers)
+            if self._client is None:
+>               raise RuntimeError("no memcache module found")
+E               RuntimeError: no memcache module found
+/tmp/.local/lib/python3.13/site-packages/flask_caching/backends/memcache.py:70: RuntimeError
+=============================== warnings summary ===============================
+tests/test_backend_cache.py::TestNullCache::test_has
+  /usr/local/lib/python3.13/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Class-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'make_cache' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+tests/test_basic_app.py: 5 warnings
+tests/test_cache.py: 19 warnings
+tests/test_memoize.py: 39 warnings
+tests/test_templates.py: 1 warning
+tests/test_view.py: 14 warnings
+  /tmp/.local/lib/python3.13/site-packages/flask_caching/__init__.py:258: DeprecationWarning: Using the initialization functions in flask_caching.backend is deprecated.  Use the a full path to backend classes directly.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_init.py::test_init_nullcache[MemcachedCache] - RuntimeError...
+FAILED tests/test_init.py::test_init_nullcache[RedisCache] - RuntimeError: no...
+FAILED tests/test_init.py::test_init_nullcache[RedisSentinelCache] - RuntimeE...
+FAILED tests/test_init.py::test_init_nullcache[SASLMemcachedCache] - RuntimeE...
+FAILED tests/test_init.py::test_init_nullcache[SpreadSASLMemcachedCache] - Ru...
+5 failed, 123 passed, 78 skipped, 79 warnings in 86.79s (0:01:26)
+===RUNNER===pytest
+===DONE===

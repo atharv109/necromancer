@@ -1,0 +1,13 @@
+ImportError while loading conftest '/work/src/genericclient-base-1.4.2/tests/conftest.py'.
+tests/conftest.py:7: in <module>
+    from genericclient_base import BaseGenericClient
+genericclient_base/__init__.py:6: in <module>
+    from . import exceptions, utils
+genericclient_base/utils.py:5: in <module>
+    from .structures import CaseInsensitiveDict
+genericclient_base/structures.py:5: in <module>
+    class CaseInsensitiveDict(collections.MutableMapping):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'collections' has no attribute 'MutableMapping'
+===RUNNER===pytest
+===DONE===

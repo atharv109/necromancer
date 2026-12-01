@@ -1,0 +1,47 @@
+==================================== ERRORS ====================================
+___________ ERROR collecting src/sentrysyslog/tests/test_logging.py ____________
+ImportError while importing test module '/work/src/sentry-syslog-0.1.5/src/sentrysyslog/tests/test_logging.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/sentrysyslog/tests/__init__.py:7: in <module>
+    from sentry_sdk import hub
+E   ImportError: cannot import name 'hub' from 'sentry_sdk' (/tmp/.local/lib/python3.13/site-packages/sentry_sdk/__init__.py)
+____________ ERROR collecting src/sentrysyslog/tests/test_sentry.py ____________
+ImportError while importing test module '/work/src/sentry-syslog-0.1.5/src/sentrysyslog/tests/test_sentry.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/sentrysyslog/tests/__init__.py:7: in <module>
+    from sentry_sdk import hub
+E   ImportError: cannot import name 'hub' from 'sentry_sdk' (/tmp/.local/lib/python3.13/site-packages/sentry_sdk/__init__.py)
+_________ ERROR collecting src/sentrysyslog/tests/test_sentrysyslog.py _________
+ImportError while importing test module '/work/src/sentry-syslog-0.1.5/src/sentrysyslog/tests/test_sentrysyslog.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/sentrysyslog/tests/__init__.py:7: in <module>
+    from sentry_sdk import hub
+E   ImportError: cannot import name 'hub' from 'sentry_sdk' (/tmp/.local/lib/python3.13/site-packages/sentry_sdk/__init__.py)
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/lark/utils.py:118
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:118: DeprecationWarning: module 'sre_parse' is deprecated
+    import sre_parse
+../../../tmp/.local/lib/python3.13/site-packages/lark/utils.py:119
+  /tmp/.local/lib/python3.13/site-packages/lark/utils.py:119: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR src/sentrysyslog/tests/test_logging.py
+ERROR src/sentrysyslog/tests/test_sentry.py
+ERROR src/sentrysyslog/tests/test_sentrysyslog.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 3 errors in 0.22s
+===RUNNER===pytest
+===DONE===

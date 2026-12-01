@@ -1,0 +1,48 @@
+...............s..s...s...........s.....................ss.......        [100%]
+=============================== warnings summary ===============================
+tests/dsdparser/test_pil_parser.py: 44 warnings
+tests/test_memory.py: 4 warnings
+tests/test_objectio.py: 31 warnings
+  /work/src/dsdobjects-0.8/dsdobjects/dsdparser/pil_parser.py:14: PyparsingDeprecationWarning: 'setDefaultWhitespaceChars' deprecated - use 'set_default_whitespace_chars'
+    ParseElementEnhance.setDefaultWhitespaceChars(crn_DWC)
+tests/dsdparser/test_pil_parser.py: 572 warnings
+tests/test_memory.py: 52 warnings
+tests/test_objectio.py: 403 warnings
+  /work/src/dsdobjects-0.8/dsdobjects/dsdparser/pil_parser.py:19: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    return x.setParseAction(TPA(tag))
+tests/dsdparser/test_pil_parser.py: 44 warnings
+tests/test_memory.py: 4 warnings
+tests/test_objectio.py: 31 warnings
+  /work/src/dsdobjects-0.8/dsdobjects/dsdparser/pil_parser.py:63: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    species = delimitedList(identifier, '+')
+tests/dsdparser/test_pil_parser.py: 44 warnings
+tests/test_memory.py: 4 warnings
+tests/test_objectio.py: 31 warnings
+  /work/src/dsdobjects-0.8/dsdobjects/dsdparser/pil_parser.py:72: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    restingset = G(T(S("state") + identifier + S("=") + S('[') + G(delimitedList(identifier)) + S(']') + OneOrMore(LineEnd().suppress()), 'resting-macrostate')) \
+tests/dsdparser/test_pil_parser.py: 44 warnings
+tests/test_memory.py: 4 warnings
+tests/test_objectio.py: 31 warnings
+  /work/src/dsdobjects-0.8/dsdobjects/dsdparser/pil_parser.py:73: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    | G(T(S("macrostate") + identifier + S("=") + S('[') + G(delimitedList(identifier)) + S(']') + OneOrMore(LineEnd().suppress()), 'resting-macrostate'))
+tests/dsdparser/test_pil_parser.py: 44 warnings
+tests/test_memory.py: 4 warnings
+tests/test_objectio.py: 31 warnings
+  /work/src/dsdobjects-0.8/dsdobjects/dsdparser/pil_parser.py:103: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return document.parseString(data).asList()
+tests/dsdparser/test_seesaw_parser.py: 26 warnings
+  /work/src/dsdobjects-0.8/dsdobjects/dsdparser/seesaw_parser.py:15: PyparsingDeprecationWarning: 'setDefaultWhitespaceChars' deprecated - use 'set_default_whitespace_chars'
+    ParseElementEnhance.setDefaultWhitespaceChars(crn_DWC)
+tests/dsdparser/test_seesaw_parser.py: 26 warnings
+  /work/src/dsdobjects-0.8/dsdobjects/dsdparser/seesaw_parser.py:47: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    inputs = G(S("{") + delimitedList(number, ",") + S("}"))
+tests/dsdparser/test_seesaw_parser.py: 26 warnings
+  /work/src/dsdobjects-0.8/dsdobjects/dsdparser/seesaw_parser.py:48: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    outputs= G(S("{") + delimitedList((number | L('f')), ",") + S("}"))
+tests/dsdparser/test_seesaw_parser.py: 26 warnings
+  /work/src/dsdobjects-0.8/dsdobjects/dsdparser/seesaw_parser.py:78: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return document.parseString(data).asList()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+59 passed, 6 skipped, 1526 warnings in 0.85s
+===RUNNER===pytest
+===DONE===

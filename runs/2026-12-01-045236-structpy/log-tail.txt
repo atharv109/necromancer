@@ -1,0 +1,24 @@
+............F........................................................... [ 94%]
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+_______________________ test_get_label[MapMultidigraph] ________________________
+net = <structpy.graph.labeled_digraph.map_multidigraph.MapMultidigraph object at 0x73898170b390>
+    def test_get_label(net):
+>       assert net.label(1, 2) == 'a'
+E       AssertionError: assert {'a'} == 'a'
+E        +  where {'a'} = label(1, 2)
+E        +    where label = <structpy.graph.labeled_digraph.map_multidigraph.MapMultidigraph object at 0x73898170b390>.label
+structpy/graph/labeled_digraph/test_labeled_digraph.py:34: AssertionError
+__________________________ test_pointer_for_primitive __________________________
+    def test_pointer_for_primitive():
+        p = Pointer(5)
+        assert +p == 5
+>       p < +p + 2
+E       TypeError: '<' not supported between instances of 'Pointer' and 'int'
+structpy/language/test/test_pointer.py:42: TypeError
+=========================== short test summary info ============================
+FAILED structpy/graph/labeled_digraph/test_labeled_digraph.py::test_get_label[MapMultidigraph]
+FAILED structpy/language/test/test_pointer.py::test_pointer_for_primitive - T...
+2 failed, 74 passed in 0.16s
+===RUNNER===pytest
+===DONE===

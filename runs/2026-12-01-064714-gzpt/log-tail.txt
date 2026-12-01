@@ -1,0 +1,30 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/gzpt-0.3/gzpt/zel.py:99: SyntaxWarning: invalid escape sequence '\e'
+  Maximum order in \ell used for the angular sum used to compute P_ZA as 1d integrals (Schneider & Bartelmann 1995)
+/work/src/gzpt-0.3/gzpt/zel.py:338: SyntaxWarning: invalid escape sequence '\e'
+  Maximum order in \ell used for the angular sum used to compute P_ZA as 1d integrals (Schneider & Bartelmann 1995)
+E
+======================================================================
+ERROR: gzpt (unittest.loader._FailedTest.gzpt)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: gzpt
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/gzpt-0.3/gzpt/__init__.py", line 2, in <module>
+    from .gzpt import hzpt
+  File "/work/src/gzpt-0.3/gzpt/gzpt.py", line 4, in <module>
+    from gzpt.zel import *
+  File "/work/src/gzpt-0.3/gzpt/zel.py", line 6, in <module>
+    from scipy.misc import derivative
+ImportError: cannot import name 'derivative' from 'scipy.misc' (/tmp/.local/lib/python3.13/site-packages/scipy/misc/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,40 @@
+...F......                                                               [100%]
+=================================== FAILURES ===================================
+___________________________ test_clean_up_pythonpath ___________________________
+pytester = <Pytester PosixPath('/tmp/pytest-of-unknown/pytest-0/test_clean_up_pythonpath0')>
+    def test_clean_up_pythonpath(pytester: Pytester) -> None:
+        """Test that the srcpaths plugin cleans up after itself."""
+        pytester.makefile(".ini", pytest="[pytest]\npythonpath=I_SHALL_BE_REMOVED\n")
+        pytester.makepyfile(test_foo="""def test_foo(): pass""")
+        before: Optional[List[str]] = None
+        after: Optional[List[str]] = None
+        class Plugin:
+            @pytest.hookimpl(hookwrapper=True, tryfirst=True)
+            def pytest_unconfigure(self) -> Generator[None, None, None]:
+                nonlocal before, after
+                before = sys.path.copy()
+                yield
+                after = sys.path.copy()
+        result = pytester.runpytest_inprocess(plugins=[Plugin()])
+        assert result.ret == 0
+        assert before is not None
+        assert after is not None
+        assert any("I_SHALL_BE_REMOVED" in entry for entry in before)
+>       assert not any("I_SHALL_BE_REMOVED" in entry for entry in after)
+E       assert not True
+E        +  where True = any(<generator object test_clean_up_pythonpath.<locals>.<genexpr> at 0x7ee0b5664e10>)
+/work/src/pytest-srcpaths-1.2.1/tests/test_pythonpath.py:65: AssertionError
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/pytest-of-unknown/pytest-0/test_clean_up_pythonpath0
+configfile: pytest.ini
+plugins: srcpaths-1.2.1
+collected 1 item
+test_foo.py .                                                            [100%]
+============================== 1 passed in 0.01s ===============================
+=========================== short test summary info ============================
+FAILED tests/test_pythonpath.py::test_clean_up_pythonpath - assert not True
+1 failed, 9 passed in 0.41s
+===RUNNER===pytest
+===DONE===

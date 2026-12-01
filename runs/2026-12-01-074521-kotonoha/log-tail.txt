@@ -1,0 +1,46 @@
+..................EEEEE..................                                [100%]
+==================================== ERRORS ====================================
+_________________________ ERROR at setup of test_basic _________________________
+file /work/src/kotonoha-0.4.1/tests/mecab_handler_test.py, line 47
+  def test_basic(mecab_mocker, mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mecab_mocker, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/kotonoha-0.4.1/tests/mecab_handler_test.py:47
+______________________ ERROR at setup of test_meaningful _______________________
+file /work/src/kotonoha-0.4.1/tests/mecab_handler_test.py, line 56
+  def test_meaningful(mecab_mocker, mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mecab_mocker, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/kotonoha-0.4.1/tests/mecab_handler_test.py:56
+_______________________ ERROR at setup of test_by_filter _______________________
+file /work/src/kotonoha-0.4.1/tests/mecab_handler_test.py, line 65
+  def test_by_filter(mecab_mocker, mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mecab_mocker, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/kotonoha-0.4.1/tests/mecab_handler_test.py:65
+_________________________ ERROR at setup of test_nouns _________________________
+file /work/src/kotonoha-0.4.1/tests/mecab_handler_test.py, line 77
+  def test_nouns(mecab_mocker, mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mecab_mocker, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/kotonoha-0.4.1/tests/mecab_handler_test.py:77
+_________________________ ERROR at setup of test_verbs _________________________
+file /work/src/kotonoha-0.4.1/tests/mecab_handler_test.py, line 86
+  def test_verbs(mecab_mocker, mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, mecab_mocker, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/kotonoha-0.4.1/tests/mecab_handler_test.py:86
+=========================== short test summary info ============================
+ERROR tests/mecab_handler_test.py::test_basic
+ERROR tests/mecab_handler_test.py::test_meaningful
+ERROR tests/mecab_handler_test.py::test_by_filter
+ERROR tests/mecab_handler_test.py::test_nouns
+ERROR tests/mecab_handler_test.py::test_verbs
+36 passed, 5 errors in 0.14s
+===RUNNER===pytest
+===DONE===

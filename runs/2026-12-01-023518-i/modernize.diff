@@ -1,0 +1,11 @@
+--- a/tests/test_icecream.py
++++ b/tests/test_icecream.py
+@@ -494,7 +494,7 @@
+                     list(range(15))])
+ 
+         lines = err.getvalue().strip().splitlines()
+-        self.assertRegexpMatches(
++        self.assertRegex(
+             lines[0],
+             r'ic\| test_icecream.py:\d+ in testMultilineContainerArgs\(\)',
+         )

@@ -1,0 +1,60 @@
+rrule34/tests/test_formatting_fr.py:62: AssertionError
+_______________________________ test_every_thing _______________________________
+    def test_every_thing():
+>       assert rr(
+            include_start_date=True, freq=MONTHLY,
+            dtstart=datetime(2010, 1, 10, 10, 1, 10),
+            until=datetime(2020, 2, 20, 20, 2, 20),
+            bysetpos=(-4, -2, 1), bymonth=(2, 5, 11), bymonthday=(12, 15, 18, 20),
+            byyearday=(12, 87, 350, 220), byweekno=(12, 13, 39),
+            byweekday=(1, 2, 4, 5),
+            byhour=(10, 15, 19), byminute=15, bysecond=(14, 29),
+            byeaster=(-3, -2, 1)
+        ) == (
+            'Tous les mois depuis le dimanche 10 janvier 2010 à 10:01:10 '
+            'jusqu’au jeudi 20 février 2020 à 20:02:20 la 1ère '
+            'et les 2ème et 4ème dernières occurences en février, mai et novembre '
+            'les 12ème, 15ème, 18ème et 20ème jours du mois les 12ème, 87ème, '
+            '220ème et 350ème jours de l’année les semaines n°12, 13 et 39 '
+            'le mardi, mercredi, vendredi et samedi 2 et 3 jours avant Pâques '
+            'et le lendemain de Pâques')
+E       AssertionError: assert 'Tous les moi...ain de Pâques' == 'Tous les moi...ain de Pâques'
+E         
+E         Skipping 38 identical leading characters in diff, use -v to show
+E         - nvier 2010 à 10:01:10 jusqu’au jeudi 20 février 2020 à 20:02:20 la 1ère et les 2ème et 4ème dernières occurences en février, mai et novembre les 12ème, 15ème, 18ème et 20ème jours du mois les 12ème, 87ème, 220ème et 350ème jours de l’année les semaines n°12, 13 et 39 le mardi, mercredi, vendredi et samedi 2 et 3 jours avant Pâques et le lendemain de Pâques
+E         ?           ^^                                        ^^          ^^^^^^^^^^^^^^^^^^^^^^
+E         + nvier 2010, 10:01:10 temps universel coordonné jusqu’au jeudi ...
+E         
+E         ...Full output truncated, use '-vv' to show
+rrule34/tests/test_formatting_fr.py:90: AssertionError
+________________________________ test_rrule_set ________________________________
+    def test_rrule_set():
+        rrset = rruleset()
+        rrset.rrule(rrule(freq=SECONDLY))
+        assert rrs(rrset) == 'Toutes les secondes'
+        rrset.rrule(rrule(freq=MONTHLY))
+        assert rrs(rrset) == 'Toutes les secondes et tous les mois'
+        rrset.rdate(datetime(2015, 5, 15, 15, 50, 25))
+>       assert rrs(rrset) == (
+            'Toutes les secondes, tous les mois et le '
+            'vendredi 15 mai 2015 à 15:50:25')
+E       AssertionError: assert 'Toutes les s...sel coordonné' == 'Toutes les s...15 à 15:50:25'
+E         
+E         Skipping 51 identical leading characters in diff, use -v to show
+E         - 5 mai 2015 à 15:50:25
+E         + 5 mai 2015, 15:50:25 temps universel coordonné
+rrule34/tests/test_formatting_fr.py:116: AssertionError
+=========================== short test summary info ============================
+FAILED rrule34/tests/test_formatting_en.py::test_every_since - AssertionError...
+FAILED rrule34/tests/test_formatting_en.py::test_every_until - AttributeError...
+FAILED rrule34/tests/test_formatting_en.py::test_every_since_until - Assertio...
+FAILED rrule34/tests/test_formatting_en.py::test_every_thing - AssertionError...
+FAILED rrule34/tests/test_formatting_en.py::test_rrule_set - AssertionError: ...
+FAILED rrule34/tests/test_formatting_fr.py::test_every_since - AssertionError...
+FAILED rrule34/tests/test_formatting_fr.py::test_every_until - AttributeError...
+FAILED rrule34/tests/test_formatting_fr.py::test_every_since_until - Assertio...
+FAILED rrule34/tests/test_formatting_fr.py::test_every_thing - AssertionError...
+FAILED rrule34/tests/test_formatting_fr.py::test_rrule_set - AssertionError: ...
+10 failed, 8 passed in 0.15s
+===RUNNER===pytest
+===DONE===

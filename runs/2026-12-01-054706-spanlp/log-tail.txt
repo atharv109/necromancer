@@ -1,0 +1,10 @@
+.....................................................                    [100%]
+=============================== warnings summary ===============================
+spanlp/domain/constant.py:52
+spanlp/domain/constant.py:52
+  /work/src/spanlp-1.1.0/spanlp/domain/constant.py:52: SyntaxWarning: invalid escape sequence '\o'
+    "><(((*>", "\o/", "*\\0/*", "//0‑0\\\\", "v.v", "O_O", "o‑o", "O_o", "o_O", "o_o", "O-O", ">.<", "^5", "o/\o", ">_>^ ^<_<", ":-)"]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+53 passed, 2 warnings in 0.10s
+===RUNNER===pytest
+===DONE===

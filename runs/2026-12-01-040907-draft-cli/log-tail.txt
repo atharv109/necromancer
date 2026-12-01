@@ -1,0 +1,60 @@
+                        section = SECTION_BREAK
+                elif len(split_branch) == 4:
+                    if headers["chapter"] or not draft:
+                        section = "### " + title + "\n\n"
+                    else:
+                        section = SECTION_BREAK
+                elif len(split_branch) == 5:
+                    if headers["sub_chapter"] or not draft:
+                        section = "#### " + title + "\n\n"
+                    else:
+                        section = SECTION_BREAK
+                elif len(split_branch) == 2:
+                    continue
+                page = page + section
+        if draft:
+            title = os.listdir("project")[0]
+            file_name = title + ".md"
+            html_name = title + ".html"
+        else:
+            file_name = "outline.md"
+            html_name = "outline.html"
+        file_name = self._create_next_filename(file_name)
+        with open(file_name, "w") as fp:
+            page = re.sub("\\n{3,}","\\n\\n", page)
+            fp.write(page)
+            with open(html_name, "w") as ht:
+>               renderer = mistune.Renderer(escape=False, hard_wrap=False)
+                           ^^^^^^^^^^^^^^^^
+E               AttributeError: module 'mistune' has no attribute 'Renderer'. Did you mean: 'renderers'?
+draft/outliner.py:177: AttributeError
+=============================== warnings summary ===============================
+draft/formatter.py:35
+  /work/src/draft-cli-0.1.2/draft/formatter.py:35: SyntaxWarning: invalid escape sequence '\.'
+    split_pattern = '[\.|\\”|\"] {0,2}\\n'
+draft/formatter.py:36
+  /work/src/draft-cli-0.1.2/draft/formatter.py:36: SyntaxWarning: invalid escape sequence '\.'
+    unsplit_pattern = '[\.|?|!]\"?”? [A-Z|\"|“]'
+draft/formatter.py:45
+  /work/src/draft-cli-0.1.2/draft/formatter.py:45: SyntaxWarning: invalid escape sequence '\.'
+    pattern = '([\"\“]?[A-Z][^\.!?]*[\.!?][\"\”]?) {1,2}'
+draft/outliner.py:78
+  /work/src/draft-cli-0.1.2/draft/outliner.py:78: SyntaxWarning: invalid escape sequence '\*'
+    outline_tag = '(?<=\*{3}\n).*(?=\n\*{3})'
+draft/outliner.py:463
+  /work/src/draft-cli-0.1.2/draft/outliner.py:463: SyntaxWarning: invalid escape sequence '\s'
+    section = "((?<=[\\n\s])|^)#{1,5} .*?\\n"
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::TestOutliners::test_compile - AssertionError: 1 != 0
+FAILED tests/test_cli.py::TestOutliners::test_outline - AssertionError: 1 != 0
+FAILED tests/test_outliner.py::TestCompileProject::test_compiles_project - At...
+FAILED tests/test_outliner.py::TestCompileProject::test_creates_outline - Att...
+FAILED tests/test_outliner.py::TestCompileProject::test_headers_ignored_if_compiled_project
+FAILED tests/test_outliner.py::TestCompileProject::test_headers_overridden - ...
+FAILED tests/test_outliner.py::TestCompileProject::test_includes_author - Att...
+FAILED tests/test_outliner.py::TestCompileProject::test_increments_outline_if_exists
+FAILED tests/test_outliner.py::TestCompileProject::test_outline_unaffected_by_header_settings
+9 failed, 45 passed, 5 warnings in 0.26s
+===RUNNER===pytest
+===DONE===

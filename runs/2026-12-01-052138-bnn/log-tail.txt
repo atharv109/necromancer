@@ -1,0 +1,42 @@
+........FF...                                                            [100%]
+=================================== FAILURES ===================================
+_____________________ EngineTestCase.test_engine_function ______________________
+self = <test_engine.EngineTestCase testMethod=test_engine_function>
+    def test_engine_function(self):
+        model = copy.copy(self.net)
+>       chef = BinaryChef(self.asset_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_engine.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <bnn.engine.BinaryChef object at 0x7dd329d19a90>
+config = 'test/assets/test.yaml', user_modules = []
+    def __init__(self, config: str, user_modules: List[Callable[..., nn.Module]] = []) -> None:
+>       with open(config) as file:
+             ^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'test/assets/test.yaml'
+bnn/engine.py:36: FileNotFoundError
+_______________________ EngineTestCase.test_step_length ________________________
+self = <test_engine.EngineTestCase testMethod=test_step_length>
+    def test_step_length(self):
+>       chef = BinaryChef(self.asset_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_engine.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <bnn.engine.BinaryChef object at 0x7dd278c39090>
+config = 'test/assets/test.yaml', user_modules = []
+    def __init__(self, config: str, user_modules: List[Callable[..., nn.Module]] = []) -> None:
+>       with open(config) as file:
+             ^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'test/assets/test.yaml'
+bnn/engine.py:36: FileNotFoundError
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:377
+  /tmp/.local/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+    cpu = _conversion_method_template(device=torch.device("cpu"))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_engine.py::EngineTestCase::test_engine_function - FileNotFou...
+FAILED test/test_engine.py::EngineTestCase::test_step_length - FileNotFoundEr...
+2 failed, 11 passed, 1 warning in 1.86s
+===RUNNER===pytest
+===DONE===

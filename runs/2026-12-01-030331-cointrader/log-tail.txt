@@ -1,0 +1,15 @@
+..........                                                               [100%]
+=============================== warnings summary ===============================
+tests/strategies/test_followtrend.py::test_monoton_raising
+  /work/src/cointrader-0.4.0/cointrader/__init__.py:11: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+tests/strategies/test_followtrend.py: 100 warnings
+  /work/src/cointrader-0.4.0/cointrader/strategies/trend.py:117: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    datetime.datetime.utcfromtimestamp(d),
+tests/strategies/test_followtrend.py: 10 warnings
+  /work/src/cointrader-0.4.0/cointrader/strategies/trend.py:121: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    return Signal(signal, datetime.datetime.utcfromtimestamp(d))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 111 warnings in 0.26s
+===RUNNER===pytest
+===DONE===

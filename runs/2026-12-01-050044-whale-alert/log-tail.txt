@@ -1,0 +1,60 @@
+            return self[name]
+>       return object.__getattribute__(self, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'DataFrame' object has no attribute 'append'
+/tmp/.local/lib/python3.13/site-packages/pandas/core/generic.py:6434: AttributeError
+__________________ WritingExcelFile.test_writes_an_excel_file __________________
+self = <tests.test_whale_alert.WritingExcelFile testMethod=test_writes_an_excel_file>
+    def test_writes_an_excel_file(self):
+        self.whale.transactions.get_transactions = mock.MagicMock().method()
+        self.whale.transactions.get_transactions.return_value = (True, good_transactions, good_status)
+        success = self.whale.fetch_and_store_data(0)
+>       success = self.whale.to_excel()
+                  ^^^^^^^^^^^^^^^^^^^^^
+tests/test_whale_alert.py:384: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+whalealert/whalealert.py:342: in to_excel
+    writer = pd.ExcelWriter(output_file, engine='openpyxl')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <pandas.io.excel._openpyxl.OpenpyxlWriter object at 0x77ef48e3c830>
+path = 'whaleAlert.xlsx', engine = 'openpyxl', date_format = None
+datetime_format = None, mode = 'w', storage_options = None
+if_sheet_exists = None, engine_kwargs = None, kwargs = {}
+    def __init__(  # pyright: ignore[reportInconsistentConstructor]
+        self,
+        path: FilePath | WriteExcelBuffer | ExcelWriter[Any],
+        engine: str | None = None,
+        date_format: str | None = None,
+        datetime_format: str | None = None,
+        mode: str = "w",
+        storage_options: StorageOptions | None = None,
+        if_sheet_exists: ExcelWriterIfSheetExists | None = None,
+        engine_kwargs: dict[str, Any] | None = None,
+        **kwargs,
+    ) -> None:
+        # Use the openpyxl module as the Excel writer.
+>       from openpyxl.workbook import Workbook
+E       ModuleNotFoundError: No module named 'openpyxl'
+/tmp/.local/lib/python3.13/site-packages/pandas/io/excel/_openpyxl.py:54: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_blockchain_wildcard_gets_all_blockchain
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_both_wildcards_return_all_results
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_both_wildcards_return_all_results_as_dict
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_getting_all_data_as_df
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_invalid_blockchain_is_ignored
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_invalid_symbols_are_ignored
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_multiple_blockchain_multiple_symbols_request_multiple_results
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_multiple_blockchain_multiple_symbols_request_one_result
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_single_blockchain_multiple_symbols_request_multiple_results
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_single_blockchain_multiple_symbols_request_one_result
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_single_blockchain_single_symbol_request_one_result
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_single_pretty_format_huge_sum
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_single_result_pretty_format
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_single_result_pretty_format_medium_sum
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_symbol_widcard_gets_all_symbols
+FAILED tests/test_publisher_reader.py::RequestingStatusByExchange::test_values_only_taken_after_timestamp
+FAILED tests/test_whale_alert.py::WritingExcelFile::test_writes_an_excel_file
+17 failed, 68 passed in 2.10s
+===RUNNER===pytest
+===DONE===

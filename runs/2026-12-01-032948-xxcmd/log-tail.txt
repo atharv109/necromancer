@@ -1,0 +1,37 @@
+===INSTALLFAIL===
+      Traceback (most recent call last):
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+          ~~~~^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 175, in prepare_metadata_for_build_wheel
+          return hook(metadata_directory, config_settings)
+        File "/tmp/pip-build-env-ha2fxwf3/overlay/lib/python3.13/site-packages/flit_core/buildapi.py", line 49, in prepare_metadata_for_build_wheel
+          metadata = make_metadata(module, ini_info)
+        File "/tmp/pip-build-env-ha2fxwf3/overlay/lib/python3.13/site-packages/flit_core/common.py", line 464, in make_metadata
+          md_dict.update(get_info_from_module(module, ini_info.dynamic_metadata))
+                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-ha2fxwf3/overlay/lib/python3.13/site-packages/flit_core/common.py", line 228, in get_info_from_module
+          docstring, version = get_docstring_and_version_via_import(target)
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+        File "/tmp/pip-build-env-ha2fxwf3/overlay/lib/python3.13/site-packages/flit_core/common.py", line 201, in get_docstring_and_version_via_import
+          spec.loader.exec_module(m)
+          ~~~~~~~~~~~~~~~~~~~~~~~^^^
+        File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+        File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+        File "/work/src/xxcmd-0.10.1/xxcmd/__init__.py", line 6, in <module>
+          from .main import main, __version__
+        File "/work/src/xxcmd-0.10.1/xxcmd/main.py", line 5, in <module>
+          import xxcmd
+      ModuleNotFoundError: No module named 'xxcmd'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+× Encountered error while generating package metadata.
+╰─> from file:///work/src/xxcmd-0.10.1
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

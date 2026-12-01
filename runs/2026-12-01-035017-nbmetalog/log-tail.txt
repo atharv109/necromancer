@@ -1,0 +1,30 @@
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+__________________________ test_dataframe_full_digest __________________________
+    def test_dataframe_full_digest():
+        df = pd.DataFrame({
+             "A": 1.0,
+             "B": pd.Timestamp("20130102"),
+             "C": pd.Series(1, index=list(range(4)), dtype="float32"),
+             "D": np.array([3] * 4, dtype="int32"),
+             "E": pd.Categorical(["test", "train", "test", "train"]),
+             "F": "foo",
+        })
+>       assert \
+            nbm.get_dataframe_full_digest(df) \
+            == '8ebde3e7d75fee3e8a590c103b35d4c2c6646977c95fc824297874eb427c374e'
+E       AssertionError: assert '70b10a342f86...fbe5fa367f3f8' == '8ebde3e7d75f...874eb427c374e'
+E         
+E         - 8ebde3e7d75fee3e8a590c103b35d4c2c6646977c95fc824297874eb427c374e
+E         + 70b10a342f867a04520d3560bd9f2fc9cd42e92eb4809a7126dfbe5fa367f3f8
+tests/test_dataframe_full_digest.py:22: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_dataframe_full_digest.py::test_dataframe_full_digest - Asse...
+1 failed, 3 passed, 1 warning in 0.76s
+===RUNNER===pytest
+===DONE===

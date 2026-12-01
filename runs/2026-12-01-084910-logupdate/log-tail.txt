@@ -1,0 +1,28 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: logupdate (unittest.loader._FailedTest.logupdate)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: logupdate
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/logupdate-0.3.1/logupdate/__init__.py", line 1, in <module>
+    from .core import logupdate
+  File "/work/src/logupdate-0.3.1/logupdate/core.py", line 3, in <module>
+    from ansiwrap import wrap
+  File "/tmp/.local/lib/python3.13/site-packages/ansiwrap/__init__.py", line 1, in <module>
+    from .core import *
+  File "/tmp/.local/lib/python3.13/site-packages/ansiwrap/core.py", line 6, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,51 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+..../work/src/dirq-1.8/test/testDirQueue.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dirquxmktxcj/dirq/00000000/6b0e3b062cbf3d/a' mode='r' encoding='UTF-8'>
+  assert open(data_file).read() == 'a\n'
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......./work/src/dirq-1.8/test/testDirQueueBase.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dirq-base3lg57c6q/dirq/foo' mode='w' encoding='UTF-8'>
+  open(test_file, 'w').write('bar')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../work/src/dirq-1.8/test/testDirQueueBase.py:64: ResourceWarning: unclosed file <_io.BufferedWriter name=3>
+  QueueBase._file_create(self.tempfile, 0, False)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/dirq-1.8/test/testDirQueueBase.py:70: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/dirq-basehrpq60b1/file'>
+  QueueBase._file_create(self.tempfile, 0, True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../work/src/dirq-1.8/test/testDirQueueBase.py:88: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/dirq-baseuawqxt8t/file'>
+  open(self.tempfile, 'wb').write(text)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/dirq-1.8/test/testDirQueueBase.py:96: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/dirq-baseuawqxt8t/file'>
+  codecs.open(self.tempfile, 'w', 'utf8').write(text)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............./work/src/dirq-1.8/test/testDirQueueSimple.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dirq-simplevqcm93yu/dirq/6b0e3b00/6b0e3b0633f598.tmp' mode='r' encoding='UTF-8'>
+  assert open(fn, 'r').read() == data
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./work/src/dirq-1.8/test/testDirQueueSimple.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dirq-simplen8nlzaj4/elem.tmp' mode='w' encoding='UTF-8'>
+  open(_tmpName, 'w').write(data)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/dirq-1.8/test/testDirQueueSimple.py:62: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dirq-simplen8nlzaj4/dirq/elems/6b0e3b063420ce' mode='r' encoding='UTF-8'>
+  assert open(self.qdir + '/' + newName).read() == data
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./work/src/dirq-1.8/test/testDirQueueSimple.py:69: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dirq-simplecmb5flz3/dirq/6b0e3b00/6b0e3b06344396' mode='r' encoding='UTF-8'>
+  assert open(self.qdir + '/' + elem).read() == data
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./work/src/dirq-1.8/test/testDirQueueSimple.py:76: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dirq-simple_q3ljpm6/foo.bar' mode='w' encoding='UTF-8'>
+  open(path, 'w').write(data)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/work/src/dirq-1.8/test/testDirQueueSimple.py:78: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dirq-simple_q3ljpm6/dirq/6b0e3b00/6b0e3b0634651c' mode='r' encoding='UTF-8'>
+  assert open(self.qdir + '/' + elem).read() == data
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./work/src/dirq-1.8/test/testDirQueueSimple.py:87: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dirq-simpleheyv03c9/dirq/foo.bar' mode='w' encoding='UTF-8'>
+  open(elem_full_path, 'w').write(data)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../work/src/dirq-1.8/test/testDirQueueSimple.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dirq-simpleftqorpra/dirq/6b0e3b00/foo.bar' mode='w' encoding='UTF-8'>
+  open(self.qdir + '/' + fake_elem, 'w').write('')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........
+----------------------------------------------------------------------
+Ran 42 tests in 9.720s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

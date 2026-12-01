@@ -1,0 +1,60 @@
+self = <caniusepython3.test.test_check.CheckTest testMethod=test_requirements>
+    @skip_pypi_timeouts
+    def test_requirements(self):
+        with tempfile.NamedTemporaryFile('w') as file:
+            file.write(py2_project+'\n')
+            file.flush()
+>           self.assertFalse(ciu.check(requirements_paths=[file.name]))
+E           AssertionError: True is not false
+caniusepython3/test/test_check.py:54: AssertionError
+_______________________ RequiresTests.test_tests_require _______________________
+self = <caniusepython3.test.test_command.RequiresTests testMethod=test_tests_require>
+    def test_tests_require(self):
+>       self.verify_cmd('tests_require')
+caniusepython3/test/test_command.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caniusepython3/test/test_command.py:32: in verify_cmd
+    self.assertEqual(frozenset(got), frozenset(['pip']))
+E   AssertionError: Items in the second set but not the first:
+E   'pip'
+__________________________ NetworkTests.test_blockers __________________________
+self = <caniusepython3.test.test_dependencies.NetworkTests testMethod=test_blockers>
+    def test_blockers(self):
+        got = frozenset(dependencies.blockers(['ralph_scrooge']))
+        if not got:
+            self.skipTest("reaching distlib failed")
+        else:
+            want = frozenset([('ralph', 'ralph_scrooge'), ('ralph-assets', 'ralph_scrooge')])
+>           self.assertEqual(got, want)
+E           AssertionError: Items in the first set but not the second:
+E           ('ralph_scrooge',)
+E           Items in the second set but not the first:
+E           ('ralph', 'ralph_scrooge')
+E           ('ralph-assets', 'ralph_scrooge')
+caniusepython3/test/test_dependencies.py:76: AssertionError
+________________________ NetworkTests.test_dependencies ________________________
+self = <caniusepython3.test.test_dependencies.NetworkTests testMethod=test_dependencies>
+    def test_dependencies(self):
+        got = dependencies.dependencies('pastescript')
+        if got is None:
+            self.skipTest("reaching distlib failed")
+        else:
+>           self.assertEqual(set(got), frozenset(['six', 'pastedeploy', 'paste']))
+E           AssertionError: set() != frozenset({'pastedeploy', 'six', 'paste'})
+caniusepython3/test/test_dependencies.py:83: AssertionError
+=============================== warnings summary ===============================
+caniusepython3/test/test_command.py::RequiresTests::test_tests_require
+  /tmp/.local/lib/python3.13/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+    warnings.warn(msg)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED caniusepython3/test/test_check.py::CheckTest::test_case_insensitivity
+FAILED caniusepython3/test/test_check.py::CheckTest::test_failure - Assertion...
+FAILED caniusepython3/test/test_check.py::CheckTest::test_metadata - Assertio...
+FAILED caniusepython3/test/test_check.py::CheckTest::test_requirements - Asse...
+FAILED caniusepython3/test/test_command.py::RequiresTests::test_tests_require
+FAILED caniusepython3/test/test_dependencies.py::NetworkTests::test_blockers
+FAILED caniusepython3/test/test_dependencies.py::NetworkTests::test_dependencies
+7 failed, 44 passed, 9 skipped, 1 warning in 2.73s
+===RUNNER===pytest
+===DONE===

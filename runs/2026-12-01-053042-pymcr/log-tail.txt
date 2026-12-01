@@ -1,0 +1,60 @@
+        mcrar = McrAR()
+        mcrar.fit(D_known, ST=St_known)
+        assert_equal(1, mcrar.n_iter_opt)
+        assert ((mcrar.D_ - D_known)**2).mean() < 1e-10
+        assert ((mcrar.D_opt_ - D_known)**2).mean() < 1e-10
+        mcrar.fit(D_known, C=C_known)
+>       assert_equal(2, mcrar.n_iter_opt)
+E       AssertionError: 
+E       Items are not equal:
+E        ACTUAL: 2
+E        DESIRED: 1
+pymcr/tests/test_mcr.py:47: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Error increased above fractional tol_increase (ST iter). Exiting
+Error increased above fractionalctol_increase (C iter). Exiting
+------------------------------ Captured log call -------------------------------
+INFO     pymcr.mcr:mcr.py:508 Error increased above fractional tol_increase (ST iter). Exiting
+INFO     pymcr.mcr:mcr.py:422 Error increased above fractionalctol_increase (C iter). Exiting
+________________________ test_sklearn_mcr_ideal_default ________________________
+dataset = (array([[0.  , 1.  ],
+       [0.05, 0.95],
+       [0.1 , 0.9 ],
+       [0.15, 0.85],
+       [0.2 , 0.8 ],
+       [0.25... 2., 2., 2., 2.,
+        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+        0., 0., 0., 0., 0.]]))
+    def test_sklearn_mcr_ideal_default(dataset):
+        """ Provides C/St_known so optimal should be 1 iteration """
+        C_known, D_known, St_known = dataset
+        mcrar = McrAR(fit_kwargs={'ST':St_known})
+        mcrar.fit(D_known)
+        assert_equal(1, mcrar.n_iter_opt)
+        assert ((mcrar.D_ - D_known)**2).mean() < 1e-10
+        assert ((mcrar.D_opt_ - D_known)**2).mean() < 1e-10
+        mcrar = McrAR(fit_kwargs={'C':C_known})
+        mcrar.fit(D_known)
+>       assert_equal(2, mcrar.n_iter_opt)
+E       AssertionError: 
+E       Items are not equal:
+E        ACTUAL: 2
+E        DESIRED: 1
+pymcr/tests/test_mcr_sklearn_like.py:49: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Error increased above fractional tol_increase (ST iter). Exiting
+Error increased above fractionalctol_increase (C iter). Exiting
+------------------------------ Captured log call -------------------------------
+INFO     pymcr.mcr:mcr.py:508 Error increased above fractional tol_increase (ST iter). Exiting
+INFO     pymcr.mcr:mcr.py:422 Error increased above fractionalctol_increase (C iter). Exiting
+=========================== short test summary info ============================
+FAILED pymcr/tests/test_constraints.py::test_cut_below_exclude - AttributeErr...
+FAILED pymcr/tests/test_constraints.py::test_cut_below_nonzerosum - Attribute...
+FAILED pymcr/tests/test_constraints.py::test_cut_below_nonzerosum_exclude - A...
+FAILED pymcr/tests/test_constraints.py::test_cut_above_nonzerosum - Attribute...
+FAILED pymcr/tests/test_constraints.py::test_cut_above_exclude - AttributeErr...
+FAILED pymcr/tests/test_mcr.py::test_mcr_ideal_default - AssertionError: 
+FAILED pymcr/tests/test_mcr_sklearn_like.py::test_sklearn_mcr_ideal_default
+7 failed, 53 passed, 1 skipped in 1.84s
+===RUNNER===pytest
+===DONE===

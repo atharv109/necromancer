@@ -1,0 +1,38 @@
+--- a/tests/test_hooks_value_transforms.py
++++ b/tests/test_hooks_value_transforms.py
+@@ -19,7 +19,7 @@
+ 
+     @staticmethod
+     def _before_serialize(_, dict_value):
+-        return [{'key': k, 'value': v} for k, v in dict_value.items()]
++        return [{'key': k, 'value': v} for k, v in list(dict_value.items())]
+ 
+     def test_array_of_arrays(self):
+         """Transform array values for a nested array"""
+@@ -132,7 +132,7 @@
+     @staticmethod
+     def _after_parse(_, dict_value):
+         list_value = []
+-        for key, value in dict_value.items():
++        for key, value in list(dict_value.items()):
+             list_value.append((key, value))
+ 
+         return sorted(list_value)
+--- a/tests/test_text_encoding.py
++++ b/tests/test_text_encoding.py
+@@ -13,12 +13,12 @@
+ 
+ 
+ _VALUE = {
+-        'value': u'Hello, 世界!',
++        'value': 'Hello, 世界!',
+ }
+ 
+-_XML_STRING = u"""<root><value>Hello, 世界!</value></root>"""
++_XML_STRING = """<root><value>Hello, 世界!</value></root>"""
+ 
+-_XML_STRING_INDENTED = u"""<?xml version="1.0" encoding="utf-8"?>
++_XML_STRING_INDENTED = """<?xml version="1.0" encoding="utf-8"?>
+ <root>
+     <value>Hello, 世界!</value>
+ </root>

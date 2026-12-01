@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/nbt2yaml-0.4.2
+configfile: setup.cfg
+collected 29 items
+tests/test_dump_nbt.py ........                                          [ 27%]
+tests/test_dump_yaml.py ........                                         [ 55%]
+tests/test_parse_nbt.py .....                                            [ 72%]
+tests/test_parse_yaml.py ........                                        [100%]
+============================== 29 passed in 0.25s ==============================
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,52 @@
+.F...                                                                    [100%]
+=================================== FAILURES ===================================
+_______________________________ test_diag_plots ________________________________
+    def test_diag_plots():
+        x = np.random.uniform(size=100)
+        y = 2 + 0.5*x + np.random.normal(size=100)
+        df = DataFrame(data={'x':x, 'y':y})
+        model = ols('y ~ x', data=df).fit()
+>       assert diag_plots(model, y) is None
+               ^^^^^^^^^^^^^^^^^^^^
+tests/test_diag_plots.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+model = <statsmodels.regression.linear_model.RegressionResultsWrapper object at 0x7049c1916660>
+y = array([ 2.51407841,  3.14589598,  4.13516529,  2.57600869,  2.90270795,
+        3.8194386 ,  3.50637821,  3.07375558, ...370109,  1.61977418,  1.79650888,  1.69361376,
+        1.22417294,  0.98127936,  0.09481232,  3.78312743,  2.86717799])
+    def diag_plots(model, y):
+        """ Produce the four R-style OLS diagnostics plots.
+        Parameters
+        ----------
+        model : Statsmodels.api.ols object
+            A fitted Statsmodels ols model.
+        y : numpy array, pandas series/dataframe
+            The response/target variable of the model.
+        Returns
+        -------
+        matplotlib.pyplot figure
+            A 2-by-2 figure containing four diagnostics plots.
+        Examples
+        --------
+        >>> # Generate data with numpy
+        >>> x = np.random.uniform(size=100)
+        >>> y = 2 + 0.5*x + np.random.normal(size=100)
+        >>> # Put into a pandas df because of Statsmodels requirement
+        >>> df = pd.DataFrame(data={'x':x, 'y', y})
+        >>> # Create the ols model from statsmodels.formula.api
+        >>> model = ols('y ~ x', data=df).fit()
+        >>> # Create the plots
+        >>> enhancesa.diag_plots(model, y)
+        """
+        _, axes = plt.subplots(figsize=(15, 8), nrows=2, ncols=2)
+        ax1, ax2, ax3, ax4 = axes.flatten()
+        # Fitted vs. residuals plot
+>       sns.residplot(model.fittedvalues, model.resid,
+                        lowess=True, line_kws={'color':'red'}, ax=ax1)
+E       TypeError: residplot() takes from 0 to 1 positional arguments but 2 positional arguments (and 3 keyword-only arguments) were given
+enhancesa/diag_plots.py:44: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_diag_plots.py::test_diag_plots - TypeError: residplot() tak...
+1 failed, 4 passed in 3.94s
+===RUNNER===pytest
+===DONE===

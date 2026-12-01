@@ -1,0 +1,60 @@
+test/test_MQTTLogger.py:307: TypeError
+_________________ ERROR at setup of mqtt_test_5.test_start_csv _________________
+cls = <class 'test_MQTTLogger.mqtt_test_5'>
+    @classmethod
+    def setUpClass(cls):
+>       cls.s = csv.MQTT_csv_saver(channels_to_use=["VAL1", "VAL2", "VAL3", "VAL4", "VAL6", "VAL5"], filepath="test/",
+                                   mqtt_port=7883, mqtt_ip="127.0.0.1", mqtt_topic="pydslog/0/in/", json_index="payload",
+                                   frequency=500, filename="test.csv", labeled=True, save_as_signal=False,
+                                    header=True, custom_header=None, add_tmp=None, date_format="%d/%m/%Y,%H:%M:%S",
+                                   w_mode="w", delimiter=",")
+E       TypeError: MQTT_csv_saver.__init__() got an unexpected keyword argument 'frequency'
+test/test_MQTTLogger.py:307: TypeError
+=============================== warnings summary ===============================
+PyDSlog/csv/IO5640Logger.py:3
+  /work/src/PyDSlog-0.0.7/PyDSlog/csv/IO5640Logger.py:3: SyntaxWarning: invalid escape sequence '\ '
+    |  _ \  _   _ |  _ \ / ___| | |  ___    __ _          / ___|/ ___|\ \   / /
+PyDSlog/stream/MQTTStream.py:3
+  /work/src/PyDSlog-0.0.7/PyDSlog/stream/MQTTStream.py:3: SyntaxWarning: invalid escape sequence '\ '
+    |  _ \  _   _ |  _ \ / ___| | |  ___    __ _          / ___|/ ___|\ \   / /
+PyDSlog/stream/IO5640Stream.py:3
+  /work/src/PyDSlog-0.0.7/PyDSlog/stream/IO5640Stream.py:3: SyntaxWarning: invalid escape sequence '\ '
+    |  _ \  _   _ |  _ \ / ___| | |  ___    __ _          / ___|/ ___|\ \   / /
+PyDSlog/stream/MLS160AStream.py:3
+  /work/src/PyDSlog-0.0.7/PyDSlog/stream/MLS160AStream.py:3: SyntaxWarning: invalid escape sequence '\ '
+    |  _ \  _   _ |  _ \ / ___| | |  ___    __ _          / ___|/ ___|\ \   / /
+PyDSlog/stream/ArduinoStream.py:3
+  /work/src/PyDSlog-0.0.7/PyDSlog/stream/ArduinoStream.py:3: SyntaxWarning: invalid escape sequence '\ '
+    |  _ \  _   _ |  _ \ / ___| | |  ___    __ _          / ___|/ ___|\ \   / /
+PyDSlog/csv/MLS160ALogger.py:3
+  /work/src/PyDSlog-0.0.7/PyDSlog/csv/MLS160ALogger.py:3: SyntaxWarning: invalid escape sequence '\ '
+    |  _ \  _   _ |  _ \ / ___| | |  ___    __ _          / ___|/ ___|\ \   / /
+PyDSlog/csv/MQTTLogger.py:3
+  /work/src/PyDSlog-0.0.7/PyDSlog/csv/MQTTLogger.py:3: SyntaxWarning: invalid escape sequence '\ '
+    |  _ \  _   _ |  _ \ / ___| | |  ___    __ _          / ___|/ ___|\ \   / /
+PyDSlog/csv/ArduinoLogger.py:3
+  /work/src/PyDSlog-0.0.7/PyDSlog/csv/ArduinoLogger.py:3: SyntaxWarning: invalid escape sequence '\ '
+    |  _ \  _   _ |  _ \ / ___| | |  ___    __ _          / ___|/ ___|\ \   / /
+test/test_MQTTStream.py::mqtt_stream_test_1::test_parameters
+test/test_MQTTStream.py::mqtt_stream_test_2::test_read
+  /work/src/PyDSlog-0.0.7/PyDSlog/stream/MQTTStream.py:46: DeprecationWarning: Callback API version 1 is deprecated, update to latest version
+    self.client_mqtt_data              = mqtt.Client(client_id=self.mqtt_client_id, clean_session=True)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_MQTTLogger.py::mqtt_test_1::test_format_csv - TypeError: MQTT...
+ERROR test/test_MQTTLogger.py::mqtt_test_1::test_header - TypeError: MQTT_csv...
+ERROR test/test_MQTTLogger.py::mqtt_test_1::test_parameters - TypeError: MQTT...
+ERROR test/test_MQTTLogger.py::mqtt_test_1::test_start_csv - TypeError: MQTT_...
+ERROR test/test_MQTTLogger.py::mqtt_test_2::test_header - TypeError: MQTT_csv...
+ERROR test/test_MQTTLogger.py::mqtt_test_2::test_start_csv - TypeError: MQTT_...
+ERROR test/test_MQTTLogger.py::mqtt_test_3::test_header - TypeError: MQTT_csv...
+ERROR test/test_MQTTLogger.py::mqtt_test_3::test_start_csv - TypeError: MQTT_...
+ERROR test/test_MQTTLogger.py::mqtt_test_4::test_format_csv - TypeError: MQTT...
+ERROR test/test_MQTTLogger.py::mqtt_test_4::test_header - TypeError: MQTT_csv...
+ERROR test/test_MQTTLogger.py::mqtt_test_4::test_start_csv - TypeError: MQTT_...
+ERROR test/test_MQTTLogger.py::mqtt_test_5::test_format_csv - TypeError: MQTT...
+ERROR test/test_MQTTLogger.py::mqtt_test_5::test_header - TypeError: MQTT_csv...
+ERROR test/test_MQTTLogger.py::mqtt_test_5::test_start_csv - TypeError: MQTT_...
+56 passed, 10 warnings, 14 errors in 10.30s
+===RUNNER===pytest
+===DONE===

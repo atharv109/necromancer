@@ -1,0 +1,60 @@
+                            x_original, abs_tol=tol)
+E       TypeError: only 0-dimensional arrays can be converted to Python scalars
+tests/test_yeo_johnson_inverse_transform.py:59: TypeError
+__________________ test_lmbda_is_3[2.33333333-3.0-1.0-1e-08] ___________________
+x_inverted = 2.33333333, lmbda = 3.0, x_original = 1.0, tol = 1e-08
+    @pytest.mark.parametrize('x_inverted, lmbda, x_original, tol',
+                             [
+                                 (-0.66666667, 3., -2., 1e-7),
+                                 (-0.5, 3., -1., 1e-8),
+                                 (0., 3., 0., 1e-8),
+                                 (2.33333333, 3., 1., 1e-8),
+                                 (8.66666667, 3., 2., 1e-8)
+                             ])
+    def test_lmbda_is_3(x_inverted, lmbda, x_original, tol):
+>       assert math.isclose(yeo_johnson_inverse(x_inverted, lmbda),
+                            x_original, abs_tol=tol)
+E       TypeError: only 0-dimensional arrays can be converted to Python scalars
+tests/test_yeo_johnson_inverse_transform.py:59: TypeError
+__________________ test_lmbda_is_3[8.66666667-3.0-2.0-1e-08] ___________________
+x_inverted = 8.66666667, lmbda = 3.0, x_original = 2.0, tol = 1e-08
+    @pytest.mark.parametrize('x_inverted, lmbda, x_original, tol',
+                             [
+                                 (-0.66666667, 3., -2., 1e-7),
+                                 (-0.5, 3., -1., 1e-8),
+                                 (0., 3., 0., 1e-8),
+                                 (2.33333333, 3., 1., 1e-8),
+                                 (8.66666667, 3., 2., 1e-8)
+                             ])
+    def test_lmbda_is_3(x_inverted, lmbda, x_original, tol):
+>       assert math.isclose(yeo_johnson_inverse(x_inverted, lmbda),
+                            x_original, abs_tol=tol)
+E       TypeError: only 0-dimensional arrays can be converted to Python scalars
+tests/test_yeo_johnson_inverse_transform.py:59: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_percentile_target_encoder.py::test_encoding_is_set1_correct
+FAILED tests/test_percentile_target_encoder.py::test_encoding_is_set2_correct
+FAILED tests/test_percentile_target_encoder.py::test_encoding_is_set3_correct
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_0[-4.0-0.0--2.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_0[-1.5-0.0--1.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_0[0.0-0.0-0.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_0[0.69314718-0.0-1.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_0[1.09861229-0.0-2.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_2[-1.09861229-2.0--2.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_2[-0.69314718-2.0--1.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_2[0.0-2.0-0.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_2[1.5-2.0-1.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_2[4.0-2.0-2.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_minus2[-20--2.0--2.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_minus2[-3.75--2.0--1.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_minus2[0.0--2.0-0.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_minus2[0.375--2.0-1.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_minus2[0.44444444--2.0-2.0-1e-06]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_3[-0.66666667-3.0--2.0-1e-07]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_3[-0.5-3.0--1.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_3[0.0-3.0-0.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_3[2.33333333-3.0-1.0-1e-08]
+FAILED tests/test_yeo_johnson_inverse_transform.py::test_lmbda_is_3[8.66666667-3.0-2.0-1e-08]
+23 failed, 1 passed in 1.05s
+===RUNNER===pytest
+===DONE===

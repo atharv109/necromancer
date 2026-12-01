@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ TestDocker_compose_cleanup.test_command_line_interface ____________
+self = <tests.test_docker_compose_cleanup.TestDocker_compose_cleanup testMethod=test_command_line_interface>
+    def test_command_line_interface(self):
+        """Test the CLI."""
+        runner = CliRunner()
+        result = runner.invoke(cli.main)
+>       assert result.exit_code == 0
+E       assert -1 == 0
+E        +  where -1 = <Result ModuleNotFoundError("No module named 'distutils'")>.exit_code
+tests/test_docker_compose_cleanup.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_docker_compose_cleanup.py::TestDocker_compose_cleanup::test_command_line_interface
+1 failed in 0.10s
+===RUNNER===pytest
+===DONE===

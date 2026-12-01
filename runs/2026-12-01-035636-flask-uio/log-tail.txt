@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_core.py ______________________
+ImportError while importing test module '/work/src/flask_uio-0.1.6.2/tests/test_core.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_core.py:2: in <module>
+    from flask_uio import CoreElement
+flask_uio/__init__.py:25: in <module>
+    from .table import Table, TableColItem, TableDateItem, TableDateTimeItem, TableStaticLinkItem
+flask_uio/table.py:5: in <module>
+    from flask_sqlalchemy import Pagination
+E   ImportError: cannot import name 'Pagination' from 'flask_sqlalchemy' (/tmp/.local/lib/python3.13/site-packages/flask_sqlalchemy/__init__.py). Did you mean: 'pagination'?
+____________________ ERROR collecting tests/test_element.py ____________________
+ImportError while importing test module '/work/src/flask_uio-0.1.6.2/tests/test_element.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_element.py:1: in <module>
+    from flask_uio import Element
+flask_uio/__init__.py:25: in <module>
+    from .table import Table, TableColItem, TableDateItem, TableDateTimeItem, TableStaticLinkItem
+flask_uio/table.py:5: in <module>
+    from flask_sqlalchemy import Pagination
+E   ImportError: cannot import name 'Pagination' from 'flask_sqlalchemy' (/tmp/.local/lib/python3.13/site-packages/flask_sqlalchemy/__init__.py). Did you mean: 'pagination'?
+=========================== short test summary info ============================
+ERROR tests/test_core.py
+ERROR tests/test_element.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.57s
+===RUNNER===pytest
+===DONE===

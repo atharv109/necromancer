@@ -1,0 +1,60 @@
+self = <spandas.series.Series object at 0x7d2a75c24980>, key = ['e']
+    def get_by_index(self, key):
+        if not isinstance(key, list):
+            key = [key]
+        row2index = dict(zip(range(len(self)), self.index))
+        key_row = [r for r, i in row2index.items() if i in key]
+>       return self[np.array(key_row, copy=False)]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: Unable to avoid copy while creating an array as requested.
+E       If using `np.array(obj, copy=False)` replace it with `np.asarray(obj)` to allow a copy when needed (no behavior change in NumPy 1.x).
+E       For more details, see https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword.
+spandas/series.py:147: ValueError
+_________________________________ test_assign __________________________________
+    def test_assign():
+        tmp = a.copy()
+        tmp[1] = 10
+        assert np.all(tmp.values == np.array([0, 10, 2, 3, 4])) and \
+               np.all(tmp.index == np.array(['a', 'b', 'c', 'd', 'e']))
+        tmp = a.copy()
+        tmp[np.array([1, 2, 3])] = 10
+        assert np.all(tmp.values == np.array([0, 10, 10, 10, 4])) and \
+               np.all(tmp.index == np.array(['a', 'b', 'c', 'd', 'e']))
+        tmp = a.copy()
+        tmp[0:2] = 10
+        assert np.all(tmp.values == np.array([10, 10, 2, 3, 4])) and \
+               np.all(tmp.index == np.array(['a', 'b', 'c', 'd', 'e']))
+        tmp = a.copy()
+        # set by index
+        tmp[a.index == 'e'] = 10
+        assert np.all(tmp.values == np.array([0, 1, 2, 3, 10])) and \
+               np.all(tmp.index == np.array(['a', 'b', 'c', 'd', 'e']))
+        tmp = a.copy()
+>       tmp.set_by_index('e', 10)
+test/test_series.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <spandas.series.Series object at 0x7d2a75c57490>, key = 'e', value = 10
+    def set_by_index(self, key, value):
+        try:
+            k2v = dict(zip(key, value))
+        except:
+            k2v = {key: value}
+        row2index = dict(zip(range(len(self)), self.index))
+        key_row = [r for r, i in row2index.items() if i in k2v]
+        value_row = [k2v[row2index[r]] for r in key_row]
+        assert len(key_row) == len(value_row)
+>       self[np.array(key_row, copy=False)] = value_row
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: Unable to avoid copy while creating an array as requested.
+E       If using `np.array(obj, copy=False)` replace it with `np.asarray(obj)` to allow a copy when needed (no behavior change in NumPy 1.x).
+E       For more details, see https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword.
+spandas/series.py:169: ValueError
+=========================== short test summary info ============================
+FAILED test/test_dataframe.py::test_indexing - ValueError: Unable to avoid co...
+FAILED test/test_dataframe.py::test_assign - ValueError: Unable to avoid copy...
+FAILED test/test_dataframe.py::test_transpose - ValueError: Unable to avoid c...
+FAILED test/test_series.py::test_indexing - ValueError: Unable to avoid copy ...
+FAILED test/test_series.py::test_assign - ValueError: Unable to avoid copy wh...
+5 failed, 17 passed in 0.63s
+===RUNNER===pytest
+===DONE===

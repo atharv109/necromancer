@@ -1,0 +1,60 @@
+    @pytest.fixture
+    def conf_report_hw():
+        conf_file = os.path.join(os.path.dirname(__file__), 'report_zero_length.json')
+        if '@' in conf_file or ',' in conf_file or ';' in conf_file:
+            pytest.skip('Cannot pass device config because path has [@,;] in it')
+>       hw = HardwareManager('virtual:report_test@%s' % conf_file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_report_device.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/decorator/__init__.py:340: in sync_fun
+    return caller(func, *(extras + args), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/typedargs/utils.py:35: in _check_and_execute
+    retval = func(*convargs, **convkw)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/iotile/core/hw/hwmanager.py:74: in __init__
+    self.stream = self._create_stream(adapter, record=record)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/iotile/core/hw/hwmanager.py:870: in _create_stream
+    return AdapterStream(adapter_factory(port), record=record)
+                         ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/iotile/core/hw/transport/virtualadapter.py:141: in __init__
+    loaded_dev = self._load_device(name, config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <iotile.core.hw.transport.virtualadapter.VirtualDeviceAdapter object at 0x7cc3f5641400>
+name = 'report_test'
+config = '/work/src/iotile-test-2.1.0/test/report_zero_length.json'
+    def _load_device(self, name, config):
+        """Load a device either from a script or from an installed module"""
+        if config is None:
+            config_dict = {}
+        elif isinstance(config, dict):
+            config_dict = config
+        elif config[0] == '#':
+            # Allow passing base64 encoded json directly in the port string to ease testing.
+            import base64
+            config_str = str(base64.b64decode(config[1:]), 'utf-8')
+            config_dict = json.loads(config_str)
+        else:
+            try:
+                with open(config, "r") as conf:
+                    data = json.load(conf)
+            except IOError as exc:
+>               raise ArgumentError("Could not open config file", error=str(exc), path=config)
+E               typedargs.exceptions.ArgumentError: ArgumentError: Could not open config file
+E               Additional Information:
+E               error: [Errno 2] No such file or directory: '/work/src/iotile-test-2.1.0/test/report_zero_length.json'
+E               path: /work/src/iotile-test-2.1.0/test/report_zero_length.json
+/tmp/.local/lib/python3.13/site-packages/iotile/core/hw/transport/virtualadapter.py:197: ArgumentError
+=============================== warnings summary ===============================
+test/test_report_tester.py: 11 warnings
+  /tmp/.local/lib/python3.13/site-packages/iotile/core/hw/reports/report.py:253: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.received_time = datetime.datetime.utcnow()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_report_device.py::test_config_file - typedargs.exceptions.Arg...
+6 passed, 11 warnings, 1 error in 0.29s
+===RUNNER===pytest
+===DONE===

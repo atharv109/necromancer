@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tor/test/test_rules.py ____________________
+ImportError while importing test module '/work/src/tower_of_rapunzel-0.10.0/tor/test/test_rules.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tor/test/test_rules.py:22: in <module>
+    from turberfield.dialogue.matcher import Matcher
+E   ModuleNotFoundError: No module named 'turberfield'
+=========================== short test summary info ============================
+ERROR tor/test/test_rules.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s
+===RUNNER===pytest
+===DONE===

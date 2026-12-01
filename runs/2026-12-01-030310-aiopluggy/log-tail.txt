@@ -1,0 +1,60 @@
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+________________________ test_add_hookimpls_from_object ________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+________________________ test_add_hookimpls_from_module ________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_________________________________ test_replay __________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+tests/multicall/test_multicall_first.py:11
+  /work/src/aiopluggy-0.1.5rc3/tests/multicall/test_multicall_first.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/multicall/test_multicall_parallel.py:11
+  /work/src/aiopluggy-0.1.5rc3/tests/multicall/test_multicall_parallel.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_plugin_manager.py:53
+  /work/src/aiopluggy-0.1.5rc3/tests/test_plugin_manager.py:53: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_plugin_manager.py:65
+  /work/src/aiopluggy-0.1.5rc3/tests/test_plugin_manager.py:65: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_plugin_manager.py:75
+  /work/src/aiopluggy-0.1.5rc3/tests/test_plugin_manager.py:75: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_plugin_manager.py:84
+  /work/src/aiopluggy-0.1.5rc3/tests/test_plugin_manager.py:84: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/multicall/test_multicall_first.py::test_async - Failed: async de...
+FAILED tests/multicall/test_multicall_parallel.py::test_async - Failed: async...
+FAILED tests/test_plugin_manager.py::test_add_hookimpls_from_class - Failed: ...
+FAILED tests/test_plugin_manager.py::test_add_hookimpls_from_object - Failed:...
+FAILED tests/test_plugin_manager.py::test_add_hookimpls_from_module - Failed:...
+FAILED tests/test_plugin_manager.py::test_replay - Failed: async def function...
+6 failed, 9 passed, 6 warnings in 0.12s
+===RUNNER===pytest
+===DONE===

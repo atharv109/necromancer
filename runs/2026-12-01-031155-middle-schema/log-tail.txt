@@ -1,0 +1,53 @@
+.......F................F...                                             [100%]
+=================================== FAILURES ===================================
+______________________________ test_optional_type ______________________________
+tests/test_openapi.py:173: in test_optional_type
+    class TestModel(middle.Model):
+/tmp/.local/lib/python3.13/site-packages/middle/model.py:96: in __new__
+    _implement_converters(f, k, annotations)
+/tmp/.local/lib/python3.13/site-packages/middle/model.py:199: in _implement_converters
+    converter_fn = converter(field.type)
+                   ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/middle/dispatch.py:25: in __call__
+    return fn(*args)
+           ^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/middle/converters.py:156: in converter
+    raise InvalidType()
+E   middle.exceptions.InvalidType: The required type is not supported by ``middle``. Please, see https://middle.readthedocs.io/en/latest/extending.html for more information on how to add your own types.
+______________________________ test_optional_type ______________________________
+tests/test_skel.py:185: in test_optional_type
+    class TestModel(middle.Model):
+/tmp/.local/lib/python3.13/site-packages/middle/model.py:96: in __new__
+    _implement_converters(f, k, annotations)
+/tmp/.local/lib/python3.13/site-packages/middle/model.py:199: in _implement_converters
+    converter_fn = converter(field.type)
+                   ^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/middle/dispatch.py:25: in __call__
+    return fn(*args)
+           ^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/middle/converters.py:156: in converter
+    raise InvalidType()
+E   middle.exceptions.InvalidType: The required type is not supported by ``middle``. Please, see https://middle.readthedocs.io/en/latest/extending.html for more information on how to add your own types.
+=============================== warnings summary ===============================
+tests/test_openapi_complex.py:69
+  /work/src/middle-schema-0.2.0/tests/test_openapi_complex.py:69: SyntaxWarning: invalid escape sequence '\d'
+    pattern="^\d+x\d+$",
+tests/test_openapi_complex.py:163
+  /work/src/middle-schema-0.2.0/tests/test_openapi_complex.py:163: SyntaxWarning: invalid escape sequence '\d'
+    "pattern": "^\d+x\d+$",
+tests/test_openapi_complex.py:245
+  /work/src/middle-schema-0.2.0/tests/test_openapi_complex.py:245: SyntaxWarning: invalid escape sequence '\d'
+    "pattern": "^\d+x\d+$",
+tests/test_skel_complex.py:69
+  /work/src/middle-schema-0.2.0/tests/test_skel_complex.py:69: SyntaxWarning: invalid escape sequence '\d'
+    pattern="^\d+x\d+$",
+tests/test_skel_complex.py:182
+  /work/src/middle-schema-0.2.0/tests/test_skel_complex.py:182: SyntaxWarning: invalid escape sequence '\d'
+    assert c.validator_data.rules == {"pattern": "^\d+x\d+$"}
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_openapi.py::test_optional_type - middle.exceptions.InvalidT...
+FAILED tests/test_skel.py::test_optional_type - middle.exceptions.InvalidType...
+2 failed, 26 passed, 5 warnings in 0.26s
+===RUNNER===pytest
+===DONE===

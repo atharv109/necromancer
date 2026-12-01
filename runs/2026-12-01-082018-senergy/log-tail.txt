@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_skeleton.py ____________________
+ImportError while importing test module '/work/src/senergy-0.0.5/tests/test_skeleton.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_skeleton.py:5: in <module>
+    from senergy.skeleton import fib
+/tmp/.local/lib/python3.13/site-packages/senergy/__init__.py:2: in <module>
+    from pkg_resources import get_distribution, DistributionNotFound
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/test_skeleton.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.07s
+===RUNNER===pytest
+===DONE===

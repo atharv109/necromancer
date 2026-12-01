@@ -1,0 +1,60 @@
+self = <straitlets.traits.Instance object at 0x7dbb6b0c2570>
+obj = <straitlets.tests.test_serializable.test_allow_none.<locals>.MyClass object at 0x7dbb6b018d70>
+    def default(self, obj: t.Any = None) -> G | None:
+        """The default generator for this trait
+        Notes
+        -----
+        This method is registered to HasTraits classes during ``class_init``
+        in the same way that dynamic defaults defined by ``@default`` are.
+        """
+        if self.default_value is not Undefined:
+            return self.default_value  # type:ignore[no-any-return]
+        elif hasattr(self, "make_dynamic_default"):
+>           return self.make_dynamic_default()  # type:ignore[no-any-return]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: 'NoneType' object is not callable
+/tmp/.local/lib/python3.13/site-packages/traitlets/traitlets.py:622: TypeError
+__________________________ test_multiple_trait_errors __________________________
+    def test_multiple_trait_errors():
+        with pytest.raises(MultipleTraitErrors) as e:
+            MultipleErrorsStrict()
+>       assert re.match(
+            dedent(
+                """\
+                ^
+                x: No default value found for x trait of <.+?>
+                --------------------
+                y: No default value found for y trait of <.+?>$"""
+            ),
+            str(e.value)
+        )
+E       assert None
+E        +  where None = <function match at 0x7dbb6ca44040>('^\nx: No default value found for x trait of <.+?>\n--------------------\ny: No default value found for y trait of <.+?>$', "\nx: The 'x' trait of a MultipleErrorsStrict instance expected an int, not the Sentinel traitlets.Undefined.\n--------------------\ny: The 'y' trait of a MultipleErrorsStrict instance expected an int, not the Sentinel traitlets.Undefined.")
+E        +    where <function match at 0x7dbb6ca44040> = re.match
+E        +    and   '^\nx: No default value found for x trait of <.+?>\n--------------------\ny: No default value found for y trait of <.+?>$' = dedent('            ^\n            x: No default value found for x trait of <.+?>\n            --------------------\n            y: No default value found for y trait of <.+?>$')
+E        +    and   "\nx: The 'x' trait of a MultipleErrorsStrict instance expected an int, not the Sentinel traitlets.Undefined.\n--------------------\ny: The 'y' trait of a MultipleErrorsStrict instance expected an int, not the Sentinel traitlets.Undefined." = str(MultipleTraitErrors({'x': TraitError("The 'x' trait of a MultipleErrorsStrict instance expected an int, not the Sentin...TraitError("The 'y' trait of a MultipleErrorsStrict instance expected an int, not the Sentinel traitlets.Undefined.")}))
+E        +      where MultipleTraitErrors({'x': TraitError("The 'x' trait of a MultipleErrorsStrict instance expected an int, not the Sentin...TraitError("The 'y' trait of a MultipleErrorsStrict instance expected an int, not the Sentinel traitlets.Undefined.")}) = <ExceptionInfo MultipleTraitErrors({'x': TraitError("The 'x' trait of a MultipleErrorsStrict instance expected an int,...r("The 'y' trait of a MultipleErrorsStrict instance expected an int, not the Sentinel traitlets.Undefined.")}) tblen=3>.value
+straitlets/tests/test_serializable.py:496: AssertionError
+=============================== warnings summary ===============================
+straitlets/tests/test_builtin_serializables.py: 19 warnings
+straitlets/tests/test_examples.py: 8 warnings
+straitlets/tests/test_serializable.py: 127 warnings
+  /tmp/.local/lib/python3.13/site-packages/traitlets/traitlets.py:657: DeprecationWarning: Explicit using of Undefined as the default value is deprecated in traitlets 5.0, and may cause exceptions in the future.
+    warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED straitlets/tests/test_builtin_serializables.py::test_all_pg_kwargs_required
+FAILED straitlets/tests/test_examples.py::test_example_skip_names[skip_names3]
+FAILED straitlets/tests/test_examples.py::test_example_skip_names[skip_names4]
+FAILED straitlets/tests/test_examples.py::test_write_example_yaml[skip_names3]
+FAILED straitlets/tests/test_examples.py::test_write_example_yaml[skip_names4]
+FAILED straitlets/tests/test_serializable.py::test_allow_none[_roundtrip_to_dict]
+FAILED straitlets/tests/test_serializable.py::test_allow_none[_roundtrip_to_json]
+FAILED straitlets/tests/test_serializable.py::test_allow_none[_roundtrip_to_yaml]
+FAILED straitlets/tests/test_serializable.py::test_allow_none[_roundtrip_to_base64]
+FAILED straitlets/tests/test_serializable.py::test_allow_none[_roundtrip_to_environ_dict]
+FAILED straitlets/tests/test_serializable.py::test_allow_none[_roundtrip_to_os_environ]
+FAILED straitlets/tests/test_serializable.py::test_multiple_trait_errors - as...
+12 failed, 212 passed, 1 skipped, 154 warnings in 0.76s
+===RUNNER===pytest
+===DONE===

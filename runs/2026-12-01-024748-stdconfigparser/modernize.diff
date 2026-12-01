@@ -1,0 +1,58 @@
+--- a/test/test_configparser.py
++++ b/test/test_configparser.py
+@@ -44,16 +44,16 @@
+         return sorted(self.data.keys())
+ 
+     def values(self):
+-        return [i[1] for i in self.items()]
++        return [i[1] for i in list(self.items())]
+ 
+     def iteritems(self):
+-        return iter(self.items())
++        return iter(list(self.items()))
+ 
+     def iterkeys(self):
+-        return iter(self.keys())
++        return iter(list(self.keys()))
+ 
+     def itervalues(self):
+-        return iter(self.values())
++        return iter(list(self.values()))
+ 
+     __iter__ = iterkeys
+ 
+@@ -124,10 +124,10 @@
+         E.append(self.default_section)
+         E.sort()
+         eq(L, E)
+-        L = cf['Spacey Bar From The Beginning'].items()
++        L = list(cf['Spacey Bar From The Beginning'].items())
+         L = sorted(list(L))
+         eq(L, F)
+-        L = cf.items()
++        L = list(cf.items())
+         L = sorted(list(L))
+         self.assertEqual(len(L), len(E))
+         for name, section in L:
+@@ -534,7 +534,7 @@
+         eq(set(cf["A"].keys()), {"a-b"})
+         eq(set(cf["a"].keys()), {"b"})
+         del cf["a"]["B"]
+-        eq(len(cf["a"].keys()), len({}))
++        eq(len(list(cf["a"].keys())), len({}))
+ 
+         # SF bug #432369:
+         cf = self.fromstring(
+@@ -1432,10 +1432,10 @@
+         cf_copy.read_dict(cf)
+         # we have to clean up option duplicates that appeared because of
+         # the magic DEFAULTSECT behaviour.
+-        for section in cf_copy.values():
++        for section in list(cf_copy.values()):
+             if section.name == self.default_section:
+                 continue
+-            for default, value in cf[self.default_section].items():
++            for default, value in list(cf[self.default_section].items()):
+                 if section[default] == value:
+                     del section[default]
+         return cf_copy

@@ -1,0 +1,16 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+tests/conftest.py:18
+  /work/src/Flask-Model-Management-0.1.0/tests/conftest.py:18: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+tests/test_app.py::test_operation[models_and_columns1-create]
+tests/test_app.py::test_operation[models_and_columns1-read]
+tests/test_app.py::test_operation[models_and_columns1-update]
+tests/test_app.py::test_operation[models_and_columns1-update]
+tests/test_app.py::test_operation[models_and_columns1-delete]
+  /tmp/.local/lib/python3.13/site-packages/wtforms/fields/choices.py:624: DeprecationWarning: Passing SelectField choices as tuples is deprecated and will be removed in wtforms 3.4. Please use SelectChoice instead.
+    super().__init__(label, validators, **kwargs)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 6 warnings in 0.47s
+===RUNNER===pytest
+===DONE===

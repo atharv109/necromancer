@@ -1,0 +1,16 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+tests/integration/test_virtual_gpu.py::TestVirtualGPU::test_in_joblib_parallel_single_job
+tests/unit/test_virtual_gpu.py::TestVirtualGPU::test_create
+  /work/src/tf2-vgpu-0.1.0/tf2_vgpu/virtual_gpu.py:39: UserWarning: Not using GPU due to: list index out of range
+    warnings.warn(f"Not using GPU due to: {e}")
+tests/integration/test_virtual_gpu.py::TestVirtualGPU::test_in_joblib_parallel_single_job
+  /tmp/.local/lib/python3.13/site-packages/keras/src/ops/nn.py:959: UserWarning: You are using a softmax over axis -1 of a tensor of shape (None, 1). This axis has size 1. The softmax operation will always return the value 1, which is likely not what you intended. Did you mean to use a sigmoid instead?
+    warnings.warn(
+tests/integration/test_virtual_gpu.py::TestVirtualGPU::test_in_joblib_parallel_single_job
+  /tmp/.local/lib/python3.13/site-packages/keras/src/ops/nn.py:959: UserWarning: You are using a softmax over axis -1 of a tensor of shape (32, 1). This axis has size 1. The softmax operation will always return the value 1, which is likely not what you intended. Did you mean to use a sigmoid instead?
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 4 warnings in 27.29s
+===RUNNER===pytest
+===DONE===

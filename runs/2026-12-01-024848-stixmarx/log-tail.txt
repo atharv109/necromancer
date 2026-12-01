@@ -1,0 +1,60 @@
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+stixmarx/__init__.py:26: in parse
+    stix_package = parser.parse_xml(xml_input, encoding)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stixmarx/parser.py:294: in parse_xml
+    parser = MarkingParser(root=xml_input, encoding=encoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stixmarx/parser.py:79: in __init__
+    self._markingmap = markingmap.build(self._root, encoding)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stixmarx/markingmap.py:237: in build
+    marked.addall(nodeset, spec)
+stixmarx/markingmap.py:157: in addall
+    self.add(key, value)
+stixmarx/markingmap.py:139: in add
+    key = self._make_key(key)  # Reduce the amount of casting
+          ^^^^^^^^^^^^^^^^^^^
+stixmarx/markingmap.py:120: in _make_key
+    elif xml.is_content(node):
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+node = '//node() | //@*'
+    def is_content(node):
+        """Return True if the input `node` is a text node."""
+>       return ((isinstance(node, etree._ElementStringResult) or
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+                isinstance(node, etree._ElementUnicodeResult)) and
+                not is_attribute(node))
+E       AttributeError: module 'lxml.etree' has no attribute '_ElementStringResult'. Did you mean: '_ElementUnicodeResult'?
+stixmarx/xml.py:59: AttributeError
+=============================== warnings summary ===============================
+stixmarx/utils.py:618
+stixmarx/utils.py:618
+  /work/src/repo/stixmarx/utils.py:618: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "created": str(datetime.datetime.utcnow()),
+../../../tmp/.local/lib/python3.13/site-packages/cybox/test/objects/win_service_test.py:41
+  /tmp/.local/lib/python3.13/site-packages/cybox/test/objects/win_service_test.py:41: SyntaxWarning: invalid escape sequence '\W'
+    'startup_command_line': u('C:\WINDOWS\system32\svchost.exe -k wsappx -p'),
+../../../tmp/.local/lib/python3.13/site-packages/cybox/test/utils/normalize_test.py:52
+  /tmp/.local/lib/python3.13/site-packages/cybox/test/utils/normalize_test.py:52: SyntaxWarning: invalid escape sequence '\W'
+    file_path_string = "C:\Windows\System32\abcd.dll"
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED stixmarx/test/marking_test.py::MarkingTest::test_marking_path_parsing
+FAILED stixmarx/test/marking_test.py::MarkingTest::test_marking_path_parsing_for_observable
+FAILED stixmarx/test/model_test.py::ModelMappingTests::test_mapping_assertion
+FAILED stixmarx/test/serialize_test.py::SerializeTest::test_marking_round_trip
+ERROR stixmarx/test/parser_test.py::MarkingParserTests::test_parse - Attribut...
+ERROR stixmarx/test/parser_test.py::MarkingParserTests::test_reserialize - At...
+ERROR stixmarx/test/parser_test.py::FieldXMLTests::test_description_markings
+ERROR stixmarx/test/parser_test.py::FieldXMLTests::test_id_markings - Attribu...
+ERROR stixmarx/test/parser_test.py::FieldXMLTests::test_multiple_values_in_same_location
+ERROR stixmarx/test/parser_test.py::FieldXMLTests::test_same_value_different_location
+ERROR stixmarx/test/parser_test.py::FieldXMLTests::test_timestamp_markings - ...
+ERROR stixmarx/test/parser_test.py::FieldXMLTests::test_title_markings - Attr...
+ERROR stixmarx/test/parser_test.py::FieldXMLTests::test_unmarked - AttributeE...
+ERROR stixmarx/test/parser_test.py::ListXMLTests::test_alternate_id_list - At...
+4 failed, 40 passed, 4 warnings, 10 errors in 0.68s
+===RUNNER===pytest
+===DONE===

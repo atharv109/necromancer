@@ -1,0 +1,23 @@
+F..............                                                          [100%]
+=================================== FAILURES ===================================
+__________________________ [doctest] beambending.beam __________________________
+001 Main module containing the main class Beam, and auxiliary classes PointLoadH,
+002 PointLoadV, DistributedLoadH, and DistributedLoadV.
+003 
+004 Example
+005 -------
+006 >>> my_beam = Beam(9)
+007 >>> my_beam.pinned_support = 2    # x-coordinate of the pinned support
+008 >>> my_beam.rolling_support = 7  # x-coordinate of the rolling support
+009 >>> my_beam.add_loads([PointLoadV(-20, 3)])  # 20 kN downwards, at x=3 m
+010 >>> print("(F_Ax, F_Ay, F_By) =", my_beam.get_reaction_forces())
+Expected:
+    (F_Ax, F_Ay, F_By) = (0.0, 16.0, 4.0)
+Got:
+    (F_Ax, F_Ay, F_By) = (np.float64(0.0), np.float64(16.0), np.float64(4.000000000000001))
+/work/src/beambending-1.1.1/beambending/beam.py:10: DocTestFailure
+=========================== short test summary info ============================
+FAILED beambending/beam.py::beambending.beam
+1 failed, 14 passed in 2.16s
+===RUNNER===pytest
+===DONE===

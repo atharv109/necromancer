@@ -1,0 +1,60 @@
+E       + [{'address': 1073741825, 'data': [0, 1, 2, 3]}]
+E       ?                                  ^ ^^ ^^ ^^ ^
+test/test_swd.py:653: AssertionError
+__________________ TestWriteMemUnalignedAddress.test_64bytes ___________________
+self = <test_swd.TestWriteMemUnalignedAddress testMethod=test_64bytes>
+    def test_64bytes(self):
+        """Test writing memory"""
+        data = list(range(64))
+        self._swd.write_mem(0xb1000005, data)
+>       self.assertEqual(self._drv.write_mem8_mock.get_call_log(), [
+            {'address': 0xb1000005, 'data': data[:63]},
+            {'address': 0xb1000044, 'data': data[63:]},
+        ])
+E       AssertionError: Lists differ: [{'ad[23 chars]ta': b'\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\[152 chars]'?'}] != [{'ad[23 chars]ta': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12[237 chars]63]}]
+E       
+E       First differing element 0:
+E       {'add[22 chars]ta': b'\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\[112 chars]<=>'}
+E       {'add[22 chars]ta': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12[197 chars] 62]}
+E       
+E       Diff is 1460 characters long. Set self.maxDiff to None to see it.
+test/test_swd.py:661: AssertionError
+__________________ TestWriteMemUnalignedAddress.test_67bytes ___________________
+self = <test_swd.TestWriteMemUnalignedAddress testMethod=test_67bytes>
+    def test_67bytes(self):
+        """Test writing memory"""
+        data = list(range(67))
+        self._swd.write_mem(0x42000009, data)
+>       self.assertEqual(self._drv.write_mem8_mock.get_call_log(), [
+            {'address': 0x42000009, 'data': data[:63]},
+        ])
+E       AssertionError: Lists differ: [{'ad[23 chars]ta': b'\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\[113 chars]=>'}] != [{'ad[23 chars]ta': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12[198 chars]62]}]
+E       
+E       First differing element 0:
+E       {'add[22 chars]ta': b'\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\[112 chars]<=>'}
+E       {'add[22 chars]ta': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12[197 chars] 62]}
+E       
+E       Diff is 1294 characters long. Set self.maxDiff to None to see it.
+test/test_swd.py:670: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_swd.py::TestWriteMem::test_1024bytes - ValueError: bytes mus...
+FAILED test/test_swd.py::TestWriteMem::test_1028bytes - ValueError: bytes mus...
+FAILED test/test_swd.py::TestWriteMem::test_2048bytes - ValueError: bytes mus...
+FAILED test/test_swd.py::TestWriteMem::test_4bytes - AssertionError: Lists di...
+FAILED test/test_swd.py::TestWriteMem::test_64bytes - AssertionError: Lists d...
+FAILED test/test_swd.py::TestWriteMemUnalignedSize::test_1023bytes - ValueErr...
+FAILED test/test_swd.py::TestWriteMemUnalignedSize::test_1025bytes - ValueErr...
+FAILED test/test_swd.py::TestWriteMemUnalignedSize::test_1087bytes - ValueErr...
+FAILED test/test_swd.py::TestWriteMemUnalignedSize::test_1byte - AssertionErr...
+FAILED test/test_swd.py::TestWriteMemUnalignedSize::test_63bytes - AssertionE...
+FAILED test/test_swd.py::TestWriteMemUnalignedSize::test_65bytes - TypeError:...
+FAILED test/test_swd.py::TestWriteMemUnalignedAddress::test_1024bytes - Value...
+FAILED test/test_swd.py::TestWriteMemUnalignedAddress::test_1087bytes - Value...
+FAILED test/test_swd.py::TestWriteMemUnalignedAddress::test_1150bytes - Value...
+FAILED test/test_swd.py::TestWriteMemUnalignedAddress::test_126bytes - Assert...
+FAILED test/test_swd.py::TestWriteMemUnalignedAddress::test_4bytes - Assertio...
+FAILED test/test_swd.py::TestWriteMemUnalignedAddress::test_64bytes - Asserti...
+FAILED test/test_swd.py::TestWriteMemUnalignedAddress::test_67bytes - Asserti...
+18 failed, 100 passed in 0.35s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-9xu3abgc/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-9xu3abgc/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 33, in <module>
+        File "/tmp/pip-install-pw2w35ng/phonenumbers_5e17b1f9b590428a8c663141cb30576f/phonenumbers/__init__.py", line 133, in <module>
+          from .phonenumbermatcher import PhoneNumberMatch, PhoneNumberMatcher, Leniency
+        File "/tmp/pip-install-pw2w35ng/phonenumbers_5e17b1f9b590428a8c663141cb30576f/phonenumbers/phonenumbermatcher.py", line 119, in <module>
+          _PATTERN = re.compile(u("(?:") + _LEAD_CLASS + _PUNCTUATION + u(")") + _LEAD_LIMIT +
+                                _DIGIT_SEQUENCE + u("(?:") + _PUNCTUATION + _DIGIT_SEQUENCE + u(")") + _BLOCK_LIMIT +
+                                u("(?:") + _EXTN_PATTERNS_FOR_MATCHING + u(")?"),
+                                _REGEX_FLAGS)
+        File "/usr/local/lib/python3.13/re/__init__.py", line 289, in compile
+          return _compile(pattern, flags)
+        File "/usr/local/lib/python3.13/re/__init__.py", line 350, in _compile
+          p = _compiler.compile(pattern, flags)
+        File "/usr/local/lib/python3.13/re/_compiler.py", line 748, in compile
+          p = _parser.parse(p, flags)
+        File "/usr/local/lib/python3.13/re/_parser.py", line 980, in parse
+          p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+        File "/usr/local/lib/python3.13/re/_parser.py", line 459, in _parse_sub
+          itemsappend(_parse(source, state, verbose, nested + 1,
+                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             not nested and not items))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/re/_parser.py", line 841, in _parse
+          raise source.error('global flags not at the start '
+                             'of the expression',
+                             source.tell() - start)
+      re.PatternError: global flags not at the start of the expression at position 57
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'phonenumbers' when getting requirements to build wheel

@@ -1,0 +1,56 @@
+--- a/functional/test/test_functional.py
++++ b/functional/test/test_functional.py
+@@ -543,7 +543,7 @@
+ 
+     def test_group_by_key(self):
+         l = [('a', 1), ('a', 2), ('a', 3), ('b', -1), ('b', 1), ('c', 10), ('c', 5)]
+-        e = {"a": [1, 2, 3], "b": [-1, 1], "c": [10, 5]}.items()
++        e = list({"a": [1, 2, 3], "b": [-1, 1], "c": [10, 5]}.items())
+         result = seq(l).group_by_key()
+         self.assertEqual(result.len(), len(e))
+         for e0, e1 in zip(result, e):
+@@ -619,7 +619,7 @@
+     def test_average(self):
+         l = [1, 2]
+         self.assertEqual(1.5, seq(l).average())
+-        self.assertEquals(4.5, seq(l).average(lambda x: x * 3))
++        self.assertEqual(4.5, seq(l).average(lambda x: x * 3))
+ 
+     def test_set(self):
+         l = [1, 1, 2, 2, 3]
+@@ -712,7 +712,7 @@
+ 
+     def test_reduce_by_key(self):
+         l = [('a', 1), ('a', 2), ('a', 3), ('b', -1), ('b', 1), ('c', 10), ('c', 5)]
+-        e = {"a": 6, "b": 0, "c": 15}.items()
++        e = list({"a": 6, "b": 0, "c": 15}.items())
+         result = seq(l).reduce_by_key(lambda x, y: x + y)
+         self.assertEqual(result.len(), len(e))
+         for e0, e1 in zip(result, e):
+--- a/functional/test/test_streams.py
++++ b/functional/test/test_streams.py
+@@ -48,7 +48,7 @@
+         list_test_path = 'functional/test/data/test_list.json'
+         dict_test_path = 'functional/test/data/test_dict.json'
+         list_expect = [1, 2, 3, 4, 5]
+-        dict_expect = list(six.viewitems({u'a': 1, u'b': 2, u'c': 3}))
++        dict_expect = list(six.viewitems({'a': 1, 'b': 2, 'c': 3}))
+ 
+         result = seq.json(list_test_path).to_list()
+         self.assertEqual(list_expect, result)
+@@ -127,13 +127,13 @@
+ 
+     def test_to_json(self):
+         tmp_path = 'functional/test/data/tmp/output.txt'
+-        elements = [[u'a', 1], [u'b', 2], [u'c', 3]]
++        elements = [['a', 1], ['b', 2], ['c', 3]]
+         sequence = seq(elements)
+         sequence.to_json(tmp_path)
+         result = seq.json(tmp_path).to_list()
+         self.assertEqual(elements, result)
+ 
+-        dict_expect = {u'a': 1, u'b': 2, u'c': 3}
++        dict_expect = {'a': 1, 'b': 2, 'c': 3}
+         sequence.to_json(tmp_path, root_array=False)
+         result = seq.json(tmp_path).to_dict()
+         self.assertEqual(dict_expect, result)

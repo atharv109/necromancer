@@ -1,0 +1,34 @@
+===INSTALLFAIL===
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  × Preparing metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [20 lines of output]
+      + /usr/local/bin/python3.13 /tmp/pip-install-db7mixmv/numpy_7f39ba86540745a7803518f2de7660c4/vendored-meson/meson/meson.py setup /tmp/pip-install-db7mixmv/numpy_7f39ba86540745a7803518f2de7660c4 /tmp/pip-install-db7mixmv/numpy_7f39ba86540745a7803518f2de7660c4/.mesonpy-spulyfw4 -Dbuildtype=release -Db_ndebug=if-release -Db_vscrt=md --native-file=/tmp/pip-install-db7mixmv/numpy_7f39ba86540745a7803518f2de7660c4/.mesonpy-spulyfw4/meson-python-native-file.ini
+      The Meson build system
+      Version: 1.2.99
+      Source dir: /tmp/pip-install-db7mixmv/numpy_7f39ba86540745a7803518f2de7660c4
+      Build dir: /tmp/pip-install-db7mixmv/numpy_7f39ba86540745a7803518f2de7660c4/.mesonpy-spulyfw4
+      Build type: native build
+      Project name: NumPy
+      Project version: 1.26.4
+      ../meson.build:1:0: ERROR: Unknown compiler(s): [['cc'], ['gcc'], ['clang'], ['nvc'], ['pgcc'], ['icc'], ['icx']]
+      The following exception(s) were encountered:
+      Running `cc --version` gave "[Errno 2] No such file or directory: 'cc'"
+      Running `gcc --version` gave "[Errno 2] No such file or directory: 'gcc'"
+      Running `clang --version` gave "[Errno 2] No such file or directory: 'clang'"
+      Running `nvc --version` gave "[Errno 2] No such file or directory: 'nvc'"
+      Running `pgcc --version` gave "[Errno 2] No such file or directory: 'pgcc'"
+      Running `icc --version` gave "[Errno 2] No such file or directory: 'icc'"
+      Running `icx --version` gave "[Errno 2] No such file or directory: 'icx'"
+      A full log can be found at /tmp/pip-install-db7mixmv/numpy_7f39ba86540745a7803518f2de7660c4/.mesonpy-spulyfw4/meson-logs/meson-log.txt
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+× Encountered error while generating package metadata.
+╰─> numpy
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

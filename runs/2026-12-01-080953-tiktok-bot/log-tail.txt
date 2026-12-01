@@ -1,0 +1,32 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: tiktok_bot (unittest.loader._FailedTest.tiktok_bot)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tiktok_bot
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/tiktok_bot-0.6.4/tiktok_bot/__init__.py", line 1, in <module>
+    from .bot import TikTokBot
+  File "/work/src/tiktok_bot-0.6.4/tiktok_bot/bot/__init__.py", line 1, in <module>
+    from .bot import TikTokBot
+  File "/work/src/tiktok_bot-0.6.4/tiktok_bot/bot/bot.py", line 4, in <module>
+    from loguru import logger
+  File "/tmp/.local/lib/python3.13/site-packages/loguru/__init__.py", line 10, in <module>
+    from ._logger import Logger as _Logger
+  File "/tmp/.local/lib/python3.13/site-packages/loguru/_logger.py", line 18, in <module>
+    from ._better_exceptions import ExceptionFormatter
+  File "/tmp/.local/lib/python3.13/site-packages/loguru/_better_exceptions.py", line 2, in <module>
+    import distutils.errors
+ModuleNotFoundError: No module named 'distutils'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,60 @@
+.................................................F.......FF........FF... [ 92%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_flat_map_set_of_list_to_list _______________________
+    def test_flat_map_set_of_list_to_list():
+        a = {(1, 2, 5), (7, 12), (15, 22, 26)}
+        expected = [1, 2, 5, 7, 12, 15, 22, 26]
+        a_f = FINQ(a)
+>       assert a_f.flat_map().to_list() == expected
+E       assert [7, 12, 1, 2, 5, 15, ...] == [1, 2, 5, 7, 12, 15, ...]
+E         
+E         At index 0 diff: 7 != 1
+E         Use -v to get more diff
+test/test_flat_maps.py:37: AssertionError
+__________________________________ test_join ___________________________________
+    def test_join():
+        a = [1, 2, 5, 7]
+        expected = '1257'
+        a_f = FINQ(a)
+>       assert a_f.map(str).join() == expected
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: FINQ.join() missing 3 required positional arguments: 'sequence', 'condition', and 'aggregate'
+test/test_join.py:10: TypeError
+_____________________________ test_join_with_delim _____________________________
+    def test_join_with_delim():
+        a = [1, 2, 5, 7]
+        expected = '1, 2, 5, 7'
+        a_f = FINQ(a)
+>       assert a_f.map(str).join(', ') == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: FINQ.join() missing 2 required positional arguments: 'condition' and 'aggregate'
+test/test_join.py:19: TypeError
+_________________________________ test_reduce __________________________________
+    def test_reduce():
+        a = [1, 2, 5, 7, 12, 15, 22, 26]
+        expected = 90
+        a_f = FINQ(a)
+>       assert a_f.reduce(lambda a, b: a + b) == expected
+E       assert <finq.main.FINQReduce object at 0x7fcfb1e45940> == 90
+E        +  where <finq.main.FINQReduce object at 0x7fcfb1e45940> = reduce(<function test_reduce.<locals>.<lambda> at 0x7fcfb1c8c040>)
+E        +    where reduce = <finq.main.FINQ object at 0x7fcfb1c943c0>.reduce
+test/test_reduce.py:10: AssertionError
+____________________________ test_reduce_with_first ____________________________
+    def test_reduce_with_first():
+        a = [1, 2, 5, 7, 12, 15, 22, 26]
+        expected = 100
+        a_f = FINQ(a)
+>       assert a_f.reduce_with_first(10, lambda a, b: a + b) == expected
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'FINQ' object has no attribute 'reduce_with_first'
+test/test_reduce.py:19: AttributeError
+=========================== short test summary info ============================
+FAILED test/test_flat_maps.py::test_flat_map_set_of_list_to_list - assert [7,...
+FAILED test/test_join.py::test_join - TypeError: FINQ.join() missing 3 requir...
+FAILED test/test_join.py::test_join_with_delim - TypeError: FINQ.join() missi...
+FAILED test/test_reduce.py::test_reduce - assert <finq.main.FINQReduce object...
+FAILED test/test_reduce.py::test_reduce_with_first - AttributeError: 'FINQ' o...
+5 failed, 73 passed in 0.13s
+===RUNNER===pytest
+===DONE===

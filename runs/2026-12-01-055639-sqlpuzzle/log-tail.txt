@@ -1,0 +1,14 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/sqlpuzzle-2.2.1/sqlpuzzle/__init__.py:129: SyntaxWarning: invalid escape sequence '\|'
+  Q object in Django, so you can use it with logical operands (& and \|).
+/work/src/sqlpuzzle-2.2.1/sqlpuzzle/_backends/sql.py:27: SyntaxWarning: invalid escape sequence '\.'
+  '(\.(({quote}([^{quote}]|({quote}{quote}))+{quote})|[^{quote}. ]+)){{0,2}}$'
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

@@ -1,0 +1,60 @@
+___________________________ test_testvector_coverage ___________________________
+    def test_testvector_coverage():
+        # this calls `select_shortlist`, which ensures various cases are covered
+>       _ = seedweed.vectors.generate(print_to_stdout=False, return_vectors=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_generate.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+parameters = <seedweed.vectors.Parameters object at 0x71d4e6219d30>
+print_to_stdout = False, return_vectors = False
+    def generate(parameters=Parameters(), print_to_stdout=True, return_vectors=False):
+        import itertools
+        if print_to_stdout:
+            print(
+                "".join(
+                    (
+                        "seed,rp_id,nonce,mac,credential_id,secret_scalar,public_key,",
+                        "example_signature_for_seedweed,iterations",
+                    )
+                )
+            )
+        max_iterations = 0
+        vectors = []
+        for extra_state, seed, nonce, rp_id in itertools.product(
+            parameters.extra_states,
+            parameters.seeds,
+            parameters.nonces,
+            parameters.rp_ids,
+        ):
+            rp_id_hash = H(rp_id.encode())
+            credential_id = seedweed.credential_id_from_seed_nonce_rpidhash(
+                seed,
+                nonce,
+                rp_id_hash,
+                extra_state,
+            )
+            assert seedweed.validate_credential_id(seed, credential_id, rp_id_hash)
+            mac = credential_id[-32:]
+            (
+                secret_scalar,
+                public_point,
+                keypair,
+                iterations,
+            ) = seedweed.keypair_from_seed_mac(seed, mac)
+            # TODO: we really need some examples with >1 iterations,
+            # ideally even some rare >2 case
+            if iterations > max_iterations:
+                max_iterations = iterations
+            assert 1 <= secret_scalar < P256.order
+            # X big-endian 32B || Y big-endian 32B
+>           public_key = keypair.verifying_key._raw_encode()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'VerifyingKey' object has no attribute '_raw_encode'
+seedweed/vectors.py:149: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_conformance.py::test_make_credential_conformance - Attribut...
+FAILED tests/test_conformance.py::test_incorrectness - AttributeError: 'Verif...
+FAILED tests/test_generate.py::test_testvector_coverage - AttributeError: 'Ve...
+3 failed, 5 passed in 0.09s
+===RUNNER===pytest
+===DONE===

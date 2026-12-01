@@ -1,0 +1,33 @@
+===INSTALLFAIL===
+  error: subprocess-exited-with-error
+  × Building wheel for plover-stroke (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [22 lines of output]
+      /tmp/pip-build-env-qon12wb0/overlay/lib/python3.13/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+      !!
+              ********************************************************************************
+              Please consider removing the following classifiers in favor of a SPDX license expression:
+              License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)
+              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+              ********************************************************************************
+      !!
+        self._finalize_license_expression()
+      running bdist_wheel
+      running build
+      running build_py
+      creating build/lib.linux-x86_64-cpython-313
+      copying plover_stroke.py -> build/lib.linux-x86_64-cpython-313
+      running build_ext
+      building '_plover_stroke' extension
+      gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -I/usr/local/include/python3.13 -c _plover_stroke.c -o build/temp.linux-x86_64-cpython-313/_plover_stroke.o
+      error: [Errno 2] No such file or directory: 'gcc'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for plover-stroke
+Successfully built plover_emoji
+Failed to build xkbcommon evdev plover-stroke
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> xkbcommon, evdev, plover-stroke

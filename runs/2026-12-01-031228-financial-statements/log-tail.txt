@@ -1,0 +1,60 @@
+E       AttributeError: 'Table' object has no attribute 'purge'
+/tmp/.local/lib/python3.13/site-packages/tinydb/database.py:255: AttributeError
+______________________________ test_download_data ______________________________
+    def test_download_data():
+        config = ConfigParser()
+        with open('tests/fixtures/configs/config.cfg') as f:
+>           config.read_file(f)
+tests/test_downloader.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/configparser.py:767: in read_file
+    self._read(f, source)
+/usr/local/lib/python3.13/configparser.py:1063: in _read
+    ParsingError._raise_all(self._read_inner(fp, fpname))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/configparser.py:1071: in _read_inner
+    for st.lineno, line in enumerate(map(Line, fp), start=1):
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <encodings.utf_8.IncrementalDecoder object at 0x7385fe9d9160>
+input = b'[downloader]\nbase_url = https://or.justice.cz/ias/ui/\nsearch_url = rejstrik-$firma?jenPlatne=VSECHNY&ico=\nlimit_d...parser]\nvlastni_kapital = Vlastn\xed zdroje kryt\xed st\xe1l.a ob\xec\x9e. aktiv celkem\ncizi_zdroje = Ciz\xed zdroje'
+final = False
+>   ???
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe1 in position 191: invalid continuation byte
+<frozen codecs>:325: UnicodeDecodeError
+______________________________ test_download_data ______________________________
+    def test_download_data():
+        config = ConfigParser()
+        with open('tests/fixtures/configs/config.cfg') as f:
+>           config.read_file(f)
+tests/test_parser.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/configparser.py:767: in read_file
+    self._read(f, source)
+/usr/local/lib/python3.13/configparser.py:1063: in _read
+    ParsingError._raise_all(self._read_inner(fp, fpname))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/configparser.py:1071: in _read_inner
+    for st.lineno, line in enumerate(map(Line, fp), start=1):
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <encodings.utf_8.IncrementalDecoder object at 0x7385fe9fc830>
+input = b'[downloader]\nbase_url = https://or.justice.cz/ias/ui/\nsearch_url = rejstrik-$firma?jenPlatne=VSECHNY&ico=\nlimit_d...parser]\nvlastni_kapital = Vlastn\xed zdroje kryt\xed st\xe1l.a ob\xec\x9e. aktiv celkem\ncizi_zdroje = Ciz\xed zdroje'
+final = False
+>   ???
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe1 in position 191: invalid continuation byte
+<frozen codecs>:325: UnicodeDecodeError
+=========================== short test summary info ============================
+FAILED tests/test_data.py::test_import_icos - AttributeError: 'Table' object ...
+FAILED tests/test_data.py::test_get_not_downloaded - AttributeError: 'Table' ...
+FAILED tests/test_data.py::test_get_not_downloaded_empty - AttributeError: 'T...
+FAILED tests/test_data.py::test_get_not_parsed - AttributeError: 'Table' obje...
+FAILED tests/test_data.py::test_get_not_parsed_empty - AttributeError: 'Table...
+FAILED tests/test_data.py::test_update_downloaded - AttributeError: 'Table' o...
+FAILED tests/test_data.py::test_update_failed - AttributeError: 'Table' objec...
+FAILED tests/test_data.py::test_update_parsed - AttributeError: 'Table' objec...
+FAILED tests/test_downloader.py::test_download_data - UnicodeDecodeError: 'ut...
+FAILED tests/test_parser.py::test_download_data - UnicodeDecodeError: 'utf-8'...
+10 failed in 0.24s
+===RUNNER===pytest
+===DONE===

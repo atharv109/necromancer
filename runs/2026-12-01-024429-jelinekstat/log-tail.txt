@@ -1,0 +1,24 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+jelinekstat/jelinekstat.py:6
+  /work/src/jelinekstat-0.1.1/jelinekstat/jelinekstat.py:6: SyntaxWarning: invalid escape sequence '\ '
+    :math:`\\boldsymbol{k}`'s principal values :math:`k_1, k_2\ \\&\ k_3`, with
+jelinekstat/jelinekstat.py:147
+  /work/src/jelinekstat-0.1.1/jelinekstat/jelinekstat.py:147: SyntaxWarning: invalid escape sequence '\ '
+    :math:`\\boldsymbol{p}_1, \\boldsymbol{p}_2\ \&\ \\boldsymbol{p}_3` as is
+jelinekstat/jelinekstat.py:603
+  /work/src/jelinekstat-0.1.1/jelinekstat/jelinekstat.py:603: SyntaxWarning: invalid escape sequence '\p'
+    labels = ['$k_1 = ' + str(round(kK[0], 3)) + '\pm' +
+jelinekstat/jelinekstat.py:605
+  /work/src/jelinekstat-0.1.1/jelinekstat/jelinekstat.py:605: SyntaxWarning: invalid escape sequence '\p'
+    '$k_2 = ' + str(round(kK[1], 3)) + '\pm' +
+jelinekstat/jelinekstat.py:628
+  /work/src/jelinekstat-0.1.1/jelinekstat/jelinekstat.py:628: SyntaxWarning: invalid escape sequence '\%'
+    ax.line(0, 0, ':k', lw=1, label='$'+confLvl + '\%$ conf. regions')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 6 warnings in 0.01s
+===RUNNER===pytest
+===DONE===

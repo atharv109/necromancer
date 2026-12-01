@@ -1,0 +1,60 @@
+/tmp/.local/lib/python3.13/site-packages/iotile/core/utilities/async_tools/event_loop.py:678: TypeError
+_________________________ test_jlink_parse_conn_string _________________________
+    def test_jlink_parse_conn_string():
+        #jlink no device and no mux set
+>       jlink_test = JLinkAdapter("")
+                     ^^^^^^^^^^^^^^^^
+test/test_basic.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+iotile_transport_jlink/jlink.py:44: in __init__
+    self._jlink_async = AsyncJLink(self, loop)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+iotile_transport_jlink/jlink_background.py:42: in __init__
+    self.rpc_response_event = self._loop.create_event() # triggered when the controller acknowledge rpc response
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <iotile.core.utilities.async_tools.event_loop.BackgroundEventLoop object at 0x76de056e4d70>
+    def create_event(self):
+        """Attach an Event to the background loop.
+        Returns:
+            asyncio.Event
+        """
+        self.start()
+>       return asyncio.Event(loop=self.loop)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Event.__init__() got an unexpected keyword argument 'loop'
+/tmp/.local/lib/python3.13/site-packages/iotile/core/utilities/async_tools/event_loop.py:678: TypeError
+_____________________ test_jlink_parse_conn_string_repeat ______________________
+    def test_jlink_parse_conn_string_repeat():
+        """Tests to see if _parse_conn_string properly determines whether to disconnect
+        or connect jlink"""
+        """Default is given"""
+>       jlink_test_mux = JLinkAdapter("mux=ftdi;device=nrf52")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_basic.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+iotile_transport_jlink/jlink.py:44: in __init__
+    self._jlink_async = AsyncJLink(self, loop)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+iotile_transport_jlink/jlink_background.py:42: in __init__
+    self.rpc_response_event = self._loop.create_event() # triggered when the controller acknowledge rpc response
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <iotile.core.utilities.async_tools.event_loop.BackgroundEventLoop object at 0x76de056e4d70>
+    def create_event(self):
+        """Attach an Event to the background loop.
+        Returns:
+            asyncio.Event
+        """
+        self.start()
+>       return asyncio.Event(loop=self.loop)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Event.__init__() got an unexpected keyword argument 'loop'
+/tmp/.local/lib/python3.13/site-packages/iotile/core/utilities/async_tools/event_loop.py:678: TypeError
+=========================== short test summary info ============================
+FAILED test/test_basic.py::test_jlink_parse_port - TypeError: Event.__init__(...
+FAILED test/test_basic.py::test_jlink_parse_conn_string - TypeError: Event.__...
+FAILED test/test_basic.py::test_jlink_parse_conn_string_repeat - TypeError: E...
+3 failed in 0.22s
+===RUNNER===pytest
+===DONE===

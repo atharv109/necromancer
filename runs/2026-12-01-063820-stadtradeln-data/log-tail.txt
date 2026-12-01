@@ -1,0 +1,60 @@
+________________________________ test_load_csv _________________________________
+csv_filename = 'test.csv'
+    def test_load_csv(csv_filename):
+>       df = load_csv(csv_filename)
+             ^^^^^^^^^^^^^^^^^^^^^^
+test/test_pandas_importer.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/stadtradeln_data_tools/pandas_importer.py:21: in load_csv
+    remaining_data = df[set(df.columns).difference({'edge_geo', 'occurrences'})]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pandas/core/frame.py:4284: in __getitem__
+    check_dict_or_set_indexers(key)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+key = set()
+    def check_dict_or_set_indexers(key) -> None:
+        """
+        Check if the indexer is or contains a dict or set, which is no longer allowed.
+        """
+        if isinstance(key, set) or (
+            isinstance(key, tuple) and any(isinstance(x, set) for x in key)
+        ):
+>           raise TypeError(
+                "Passing a set as an indexer is not supported. Use a list instead."
+            )
+E           TypeError: Passing a set as an indexer is not supported. Use a list instead.
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexing.py:3772: TypeError
+___________________________ test_write_and_load_csv ____________________________
+dataframe =    latitude_start  longitude_start  ...  occurrences additional_data
+0             0.0              0.0  ...          ...           7               g
+7             0.0              3.0  ...            8               h
+[8 rows x 6 columns]
+    def test_write_and_load_csv(dataframe):
+        filename = "test.csv"
+>       write_csv(dataframe, filename)
+test/test_pandas_importer.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/stadtradeln_data_tools/pandas_importer.py:49: in write_csv
+    remaining_data = df[set(df.columns).difference(
+/tmp/.local/lib/python3.13/site-packages/pandas/core/frame.py:4284: in __getitem__
+    check_dict_or_set_indexers(key)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+key = {'additional_data'}
+    def check_dict_or_set_indexers(key) -> None:
+        """
+        Check if the indexer is or contains a dict or set, which is no longer allowed.
+        """
+        if isinstance(key, set) or (
+            isinstance(key, tuple) and any(isinstance(x, set) for x in key)
+        ):
+>           raise TypeError(
+                "Passing a set as an indexer is not supported. Use a list instead."
+            )
+E           TypeError: Passing a set as an indexer is not supported. Use a list instead.
+/tmp/.local/lib/python3.13/site-packages/pandas/core/indexing.py:3772: TypeError
+=========================== short test summary info ============================
+FAILED test/test_pandas_importer.py::test_load_csv - TypeError: Passing a set...
+FAILED test/test_pandas_importer.py::test_write_and_load_csv - TypeError: Pas...
+2 failed, 6 passed in 0.71s
+===RUNNER===pytest
+===DONE===

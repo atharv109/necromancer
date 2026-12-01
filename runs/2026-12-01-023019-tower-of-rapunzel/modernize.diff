@@ -1,0 +1,11 @@
+--- a/tor/test/test_rules.py
++++ b/tor/test/test_rules.py
+@@ -90,7 +90,7 @@
+         self.assertLess(ranking[0][-1].coins_n, 42)
+ 
+     def test_topology(self):
+-        for location, options in tor.rules.topology.items():
++        for location, options in list(tor.rules.topology.items()):
+             if location == "chamber":
+                 self.assertIn("balcony", options)
+             elif location == "balcony":

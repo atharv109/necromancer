@@ -1,0 +1,39 @@
+==================================== ERRORS ====================================
+__________ ERROR collecting tests/preprocessing/test_transformers.py ___________
+ImportError while importing test module '/work/src/behalearn-3.0.1/tests/preprocessing/test_transformers.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/preprocessing/test_transformers.py:4: in <module>
+    from pandas.util.testing import assert_series_equal
+E   ModuleNotFoundError: No module named 'pandas.util.testing'
+________________ ERROR collecting tests/test_authentication.py _________________
+ImportError while importing test module '/work/src/behalearn-3.0.1/tests/test_authentication.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_authentication.py:7: in <module>
+    from pandas.util.testing import assert_frame_equal
+E   ModuleNotFoundError: No module named 'pandas.util.testing'
+__________________ ERROR collecting tests/test_scalability.py __________________
+ImportError while importing test module '/work/src/behalearn-3.0.1/tests/test_scalability.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scalability.py:4: in <module>
+    from pandas.util.testing import assert_frame_equal
+E   ModuleNotFoundError: No module named 'pandas.util.testing'
+=========================== short test summary info ============================
+ERROR tests/preprocessing/test_transformers.py
+ERROR tests/test_authentication.py
+ERROR tests/test_scalability.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 1.48s
+===RUNNER===pytest
+===DONE===

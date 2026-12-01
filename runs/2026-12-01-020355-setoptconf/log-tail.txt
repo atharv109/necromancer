@@ -1,0 +1,12 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_datatypes.py ____________________
+'yield' keyword is allowed in fixtures, but not in tests (test_simple_sanitization)
+____________________ ERROR collecting test/test_settings.py ____________________
+'yield' keyword is allowed in fixtures, but not in tests (test_name)
+=========================== short test summary info ============================
+ERROR test/test_datatypes.py - Failed: 'yield' keyword is allowed in fixtures...
+ERROR test/test_settings.py - Failed: 'yield' keyword is allowed in fixtures,...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.15s
+===RUNNER===pytest
+===DONE===

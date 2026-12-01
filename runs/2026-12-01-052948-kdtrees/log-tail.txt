@@ -1,0 +1,60 @@
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E      ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 2 dimensions. The detected shape was (1, 2) + inhomogeneous part.
+kdtrees/_kdtree.py:421: ValueError
+__________________________________ test_d2PN ___________________________________
+    def test_d2PN():
+    	tree = KDTree.initialize([[1],[5],[6]])
+>   	assert np.all(tree.proximal_neighbor([4], d=2) == np.asarray([[[5],1],[[6],2]]))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_kdtree_neighbors.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <kdtrees._kdtree.KDTree object at 0x708b1d56d2d0>, point = array([4])
+d = 2, neighbors = array([], dtype=float64)
+    def proximal_neighbor(self, point, d=0, neighbors=[]):
+    	"""
+    	Determine the KDTree nodes that are within `d` distance
+    	to `point` and their distances.
+    	Parameters
+    	----------
+    	point : array-like or scalar
+    		The query point, where the last axis denotes the features.
+    	d : int, default=0
+    		The maximum acceptable distance for neighbors.
+    	neighbors : list, default=[]
+    		The list of `n` tuples, referring to proximal neighbors within
+    		`d` distance from `point`, sorted based on proximity.
+    		The first value in the tuple is the point, while the
+    		second is the distance to `point`.
+    	Returns
+    	-------
+    	neighbors : list, shape (n_neighbors, 2)
+    		The list of `n` tuples, referring to proximal neighbors within
+    		`d` distance from `point`.
+    	"""
+    	if self.accept is None:
+    		point = np.asarray(point)
+    	if self.k != utils.check_dimensionality(point, accept=self.accept):
+    		raise ValueError("Point must be same dimensionality as the KDTree")
+    	if d == 0:
+    		exists = self.search(point)
+    		return [(exists, 0.0)] if exists else []
+    	neighbors = np.asarray(neighbors)
+    	dist = utils.distance(point, self.value, accept=self.accept)
+    	if dist <= d and point != self.value:
+    		if len(neighbors) > 0:
+    			idx = neighbors[:,1].searchsorted(dist)
+    			neighbors = np.insert(neighbors, idx, np.asarray([self.value, dist]), axis=0)
+    		else:
+>   			neighbors = np.asarray([[self.value, dist]])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E      ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 2 dimensions. The detected shape was (1, 2) + inhomogeneous part.
+kdtrees/_kdtree.py:421: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_kdtree_neighbors.py::test_1NN - ValueError: setting an arra...
+FAILED tests/test_kdtree_neighbors.py::test_2NN - ValueError: setting an arra...
+FAILED tests/test_kdtree_neighbors.py::test_2NN_2D - ValueError: setting an a...
+FAILED tests/test_kdtree_neighbors.py::test_d1PN - ValueError: setting an arr...
+FAILED tests/test_kdtree_neighbors.py::test_d2PN - ValueError: setting an arr...
+5 failed, 66 passed in 0.41s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,30 @@
+F.F                                                                      [100%]
+=================================== FAILURES ===================================
+_______________________________ test_cli_jupyter _______________________________
+tests/jupyter/test_cli.py:36: in test_cli_jupyter
+    assert result.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+----------------------------- Captured stdout call -----------------------------
+Testing CLI with: jupyter => 
+____________________________ test_cli_help_version _____________________________
+tests/test_cli.py:62: in test_cli_help_version
+    assert result.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+----------------------------- Captured stdout call -----------------------------
+Testing CLI with:  => 2
+=============================== warnings summary ===============================
+tests/jupyter/test_cli.py::test_cli_jupyter
+  /work/src/aiscalator-0.1.18/tests/jupyter/test_cli.py:29: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+tests/jupyter/test_command.py::test_prepare_docker_image_env_extra_options
+  /work/src/aiscalator-0.1.18/src/aiscalator/core/config.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    '"' + str(datetime
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/jupyter/test_cli.py::test_cli_jupyter - assert 2 == 0
+FAILED tests/test_cli.py::test_cli_help_version - assert 2 == 0
+2 failed, 1 passed, 2 warnings in 0.20s
+===RUNNER===pytest
+===DONE===

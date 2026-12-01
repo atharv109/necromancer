@@ -1,0 +1,60 @@
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+skijumpdesign/__init__.py:2: in <module>
+    from .functions import (make_jump, plot_jump, snow_budget, plot_efh,
+skijumpdesign/functions.py:17: in <module>
+    from .surfaces import (FlatSurface, HorizontalSurface, TakeoffSurface,
+skijumpdesign/surfaces.py:8: in <module>
+    from scipy.integrate import solve_ivp, trapz, quad
+E   ImportError: cannot import name 'trapz' from 'scipy.integrate' (/tmp/.local/lib/python3.13/site-packages/scipy/integrate/__init__.py)
+____________ ERROR collecting skijumpdesign/tests/test_surfaces.py _____________
+ImportError while importing test module '/work/src/skijumpdesign-1.4.0/skijumpdesign/tests/test_surfaces.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+skijumpdesign/__init__.py:2: in <module>
+    from .functions import (make_jump, plot_jump, snow_budget, plot_efh,
+skijumpdesign/functions.py:17: in <module>
+    from .surfaces import (FlatSurface, HorizontalSurface, TakeoffSurface,
+skijumpdesign/surfaces.py:8: in <module>
+    from scipy.integrate import solve_ivp, trapz, quad
+E   ImportError: cannot import name 'trapz' from 'scipy.integrate' (/tmp/.local/lib/python3.13/site-packages/scipy/integrate/__init__.py)
+__________ ERROR collecting skijumpdesign/tests/test_trajectories.py ___________
+ImportError while importing test module '/work/src/skijumpdesign-1.4.0/skijumpdesign/tests/test_trajectories.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+skijumpdesign/__init__.py:2: in <module>
+    from .functions import (make_jump, plot_jump, snow_budget, plot_efh,
+skijumpdesign/functions.py:17: in <module>
+    from .surfaces import (FlatSurface, HorizontalSurface, TakeoffSurface,
+skijumpdesign/surfaces.py:8: in <module>
+    from scipy.integrate import solve_ivp, trapz, quad
+E   ImportError: cannot import name 'trapz' from 'scipy.integrate' (/tmp/.local/lib/python3.13/site-packages/scipy/integrate/__init__.py)
+______________ ERROR collecting skijumpdesign/tests/test_utils.py ______________
+ImportError while importing test module '/work/src/skijumpdesign-1.4.0/skijumpdesign/tests/test_utils.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+skijumpdesign/__init__.py:2: in <module>
+    from .functions import (make_jump, plot_jump, snow_budget, plot_efh,
+skijumpdesign/functions.py:17: in <module>
+    from .surfaces import (FlatSurface, HorizontalSurface, TakeoffSurface,
+skijumpdesign/surfaces.py:8: in <module>
+    from scipy.integrate import solve_ivp, trapz, quad
+E   ImportError: cannot import name 'trapz' from 'scipy.integrate' (/tmp/.local/lib/python3.13/site-packages/scipy/integrate/__init__.py)
+=========================== short test summary info ============================
+ERROR skijumpdesign/tests/test_functions.py
+ERROR skijumpdesign/tests/test_skiers.py
+ERROR skijumpdesign/tests/test_surfaces.py
+ERROR skijumpdesign/tests/test_trajectories.py
+ERROR skijumpdesign/tests/test_utils.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+5 errors in 3.20s
+===RUNNER===pytest
+===DONE===

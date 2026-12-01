@@ -1,0 +1,15 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_________________________ test_command_line_interface __________________________
+    def test_command_line_interface():
+        runner = CliRunner()
+        result = runner.invoke(main)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_abhealer.py:31: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_abhealer.py::test_command_line_interface - assert 2 == 0
+1 failed, 1 passed in 0.04s
+===RUNNER===pytest
+===DONE===

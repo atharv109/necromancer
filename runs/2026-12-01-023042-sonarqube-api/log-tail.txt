@@ -1,0 +1,12 @@
+.............                                                            [100%]
+=============================== warnings summary ===============================
+tests/test_cmd.py:162
+  /work/src/sonarqube_api-1.3.1/tests/test_cmd.py:162: SyntaxWarning: invalid escape sequence '\l'
+    'X123,no,BLOCKER,\lala,Do not use lala,\n'
+tests/test_cmd.py:164
+  /work/src/sonarqube_api-1.3.1/tests/test_cmd.py:164: SyntaxWarning: invalid escape sequence '\l'
+    'X123,no,so-so,\lala,Do not use lala,\n'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 2 warnings in 0.17s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,34 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+threevis/context.py:81
+  /work/src/threevis-0.1.0.post25/threevis/context.py:81: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    mat = three.MeshLambertMaterial(color='#dddddd', colorWrite=shading is not 'hidden')
+threevis/context.py:91
+  /work/src/threevis-0.1.0.post25/threevis/context.py:91: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    mat.wireframe = shading is 'wireframe'
+threevis/context.py:94
+  /work/src/threevis-0.1.0.post25/threevis/context.py:94: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if z_offset is not 0:
+threevis/context.py:99
+  /work/src/threevis-0.1.0.post25/threevis/context.py:99: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if normals is 'vertex':
+threevis/context.py:101
+  /work/src/threevis-0.1.0.post25/threevis/context.py:101: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    elif normals is 'face':
+threevis/context.py:153
+  /work/src/threevis-0.1.0.post25/threevis/context.py:153: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if z_offset is not 0:
+threevis/context.py:227
+  /work/src/threevis-0.1.0.post25/threevis/context.py:227: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if z_offset is not 0:
+threevis/mesh.py:44
+threevis/mesh.py:44
+  /work/src/threevis-0.1.0.post25/threevis/mesh.py:44: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    assert(normal_element is 'face' or normal_element is 'point')
+threevis/mesh.py:46
+  /work/src/threevis-0.1.0.post25/threevis/mesh.py:46: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if normal_element is 'face':
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 10 warnings in 0.48s
+===RUNNER===pytest
+===DONE===

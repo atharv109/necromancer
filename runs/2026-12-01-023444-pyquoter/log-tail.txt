@@ -1,0 +1,9 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+test/database_test.py: 27 warnings
+  /work/src/pyquoter-1.0.0/quoter/data/dbconnect.py:112: DeprecationWarning: The default date adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    res = command.execute(request, params)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 27 warnings in 0.26s
+===RUNNER===pytest
+===DONE===

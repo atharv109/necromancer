@@ -1,0 +1,44 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_resources.py ____________________
+ImportError while importing test module '/work/src/universal-rest-client-2.3.5/test/test_resources.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_resources.py:2: in <module>
+    import rest_client as client
+rest_client/__init__.py:10: in <module>
+    from contracts import contract, new_contract
+/tmp/.local/lib/python3.13/site-packages/contracts/__init__.py:12: in <module>
+    from .main import (check, fail, check_multiple, contract_decorator,
+/tmp/.local/lib/python3.13/site-packages/contracts/main.py:7: in <module>
+    from .backported import getcallargs, getfullargspec
+/tmp/.local/lib/python3.13/site-packages/contracts/backported.py:2: in <module>
+    from inspect import ArgSpec
+E   ImportError: cannot import name 'ArgSpec' from 'inspect' (/usr/local/lib/python3.13/inspect.py)
+__________________ ERROR collecting test/test_rest_client.py ___________________
+ImportError while importing test module '/work/src/universal-rest-client-2.3.5/test/test_rest_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_rest_client.py:2: in <module>
+    import rest_client as client
+rest_client/__init__.py:10: in <module>
+    from contracts import contract, new_contract
+/tmp/.local/lib/python3.13/site-packages/contracts/__init__.py:12: in <module>
+    from .main import (check, fail, check_multiple, contract_decorator,
+/tmp/.local/lib/python3.13/site-packages/contracts/main.py:7: in <module>
+    from .backported import getcallargs, getfullargspec
+/tmp/.local/lib/python3.13/site-packages/contracts/backported.py:2: in <module>
+    from inspect import ArgSpec
+E   ImportError: cannot import name 'ArgSpec' from 'inspect' (/usr/local/lib/python3.13/inspect.py)
+=========================== short test summary info ============================
+ERROR test/test_resources.py
+ERROR test/test_rest_client.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.11s
+===RUNNER===pytest
+===DONE===

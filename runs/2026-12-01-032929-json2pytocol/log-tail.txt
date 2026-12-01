@@ -1,0 +1,60 @@
+        result = jp._generate_classes_text(file_name="test", parsed_json=json.loads(test_json))
+>       assert result == ""
+E       assert 'from typing ...reet: int\n\n' == ''
+E         
+E         + from typing import Protocol, Optional, List, Union
+E         + 
+E         + 
+E         + class Test(Protocol):
+E         + 	type: List["Type"]
+E         + ...
+E         
+E         ...Full output truncated, use '-vv' to show
+tests/test_json_to_python.py:401: AssertionError
+____________________ test_object_missing_should_be_optional ____________________
+    def test_object_missing_should_be_optional():
+        test_json = """
+        {
+        "type":[{ "address":{"address1":{"street": 2},"address2":{"street": 3}}},
+        { "address":{"address1":{"street": 2}}}]
+        }
+        """
+        result = jp._generate_classes_text(file_name="test", parsed_json=json.loads(test_json))
+>       assert result == ""
+E       assert 'from typing ...reet: int\n\n' == ''
+E         
+E         + from typing import Protocol, Optional, List, Union
+E         + 
+E         + 
+E         + class Test(Protocol):
+E         + 	type: List["Type"]
+E         + ...
+E         
+E         ...Full output truncated, use '-vv' to show
+tests/test_json_to_python.py:412: AssertionError
+____________________ test_should_create_wrapper_on_top_list ____________________
+    def test_should_create_wrapper_on_top_list():
+        test_json = """
+        [
+        {"number":1},
+        {"number":2}
+        ]
+        """
+        result = jp._generate_classes_text(file_name="test", parsed_json=json.loads(test_json))
+>       assert result == ""
+E       AssertionError: assert 'from typing ...mber: int\n\n' == ''
+E         
+E         + from typing import Protocol, Optional, List, Union
+E         + 
+E         + 
+E         + class Test(Protocol):
+E         + 	number: int
+E         +
+tests/test_json_to_python.py:423: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_json_to_python.py::test_bject_with_value_should_be_union - ...
+FAILED tests/test_json_to_python.py::test_object_missing_should_be_optional
+FAILED tests/test_json_to_python.py::test_should_create_wrapper_on_top_list
+3 failed, 12 passed in 0.04s
+===RUNNER===pytest
+===DONE===

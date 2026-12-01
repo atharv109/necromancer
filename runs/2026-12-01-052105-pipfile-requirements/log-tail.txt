@@ -1,0 +1,21 @@
+........F........                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_convert_include_hash ___________________________
+    def test_convert_include_hash():
+        command = "pipfile2req -p tests --hashes"
+        proc = subprocess.Popen(
+            command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE
+        )
+        _, err = proc.communicate()
+        print(err)
+>       assert proc.returncode == 0
+E       AssertionError: assert 127 == 0
+E        +  where 127 = <Popen: returncode: 127 args: 'pipfile2req -p tests --hashes'>.returncode
+test_pipfile_requirements.py:43: AssertionError
+----------------------------- Captured stdout call -----------------------------
+b'/bin/sh: 1: pipfile2req: not found\n'
+=========================== short test summary info ============================
+FAILED test_pipfile_requirements.py::test_convert_include_hash - AssertionErr...
+1 failed, 16 passed in 0.06s
+===RUNNER===pytest
+===DONE===

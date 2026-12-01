@@ -1,0 +1,9 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+fant_sizer/fant_sizer.py:123
+  /work/src/fant_sizer-0.7/fant_sizer/fant_sizer.py:123: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+    if len(result) % 2 is not 0:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 0.01s
+===RUNNER===pytest
+===DONE===

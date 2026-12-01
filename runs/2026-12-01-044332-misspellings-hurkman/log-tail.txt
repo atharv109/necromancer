@@ -1,0 +1,60 @@
+____________________________ Tests.test_good_flag_m ____________________________
+self = <test_cli.Tests testMethod=test_good_flag_m>
+    def test_good_flag_m(self):
+        p = subprocess.Popen([CLI, '-d', '-m', 'small_msl.txt'],
+                             cwd=BASE_PATH,
+                             stderr=subprocess.PIPE,
+                             stdout=subprocess.PIPE)
+        (output, error_output) = p.communicate()
+>       self.assertEqual(error_output.decode(), '')
+E       AssertionError: "/work/src/misspellings_hurkman-10.3/test[114 chars]')\n" != ''
+E       - /work/src/misspellings_hurkman-10.3/tests/../misspellings:34: SyntaxWarning: invalid escape sequence '\.'
+E       -   EXCLUDED_RE = re.compile('\.(py[co]|s?o|a)$')
+tests/test_cli.py:84: AssertionError
+____________________________ Tests.test_good_flag_s ____________________________
+self = <test_cli.Tests testMethod=test_good_flag_s>
+    def test_good_flag_s(self):
+        test_out = os.path.join(BASE_PATH, 'various_spellings.test_out')
+        good_out = os.path.join(BASE_PATH, 'various_spellings.good_out')
+        if os.path.exists(test_out):
+            os.unlink(test_out)
+        p = subprocess.Popen([CLI, '-s', test_out,
+                              'various_spellings.c'],
+                             cwd=BASE_PATH,
+                             stderr=subprocess.PIPE,
+                             stdout=subprocess.PIPE,
+                             stdin=subprocess.PIPE)
+        (output, error_output) = p.communicate(
+            input='\n'.encode('utf8'))
+>       self.assertEqual(error_output.decode(), '')
+E       AssertionError: "/work/src/misspellings_hurkman-10.3/test[114 chars]')\n" != ''
+E       - /work/src/misspellings_hurkman-10.3/tests/../misspellings:34: SyntaxWarning: invalid escape sequence '\.'
+E       -   EXCLUDED_RE = re.compile('\.(py[co]|s?o|a)$')
+tests/test_cli.py:111: AssertionError
+____________________________ Tests.test_standard_in ____________________________
+self = <test_cli.Tests testMethod=test_standard_in>
+    def test_standard_in(self):
+        p = subprocess.Popen([CLI, '-f', '-'],
+                             cwd=BASE_PATH,
+                             stderr=subprocess.PIPE,
+                             stdout=subprocess.PIPE,
+                             stdin=subprocess.PIPE)
+        (output, error_output) = p.communicate(
+            input='nine_mispellings.c\n'.encode('utf8'))
+>       self.assertEqual(error_output.decode(), '')
+E       AssertionError: "/work/src/misspellings_hurkman-10.3/test[114 chars]')\n" != ''
+E       - /work/src/misspellings_hurkman-10.3/tests/../misspellings:34: SyntaxWarning: invalid escape sequence '\.'
+E       -   EXCLUDED_RE = re.compile('\.(py[co]|s?o|a)$')
+tests/test_cli.py:129: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_class.py::UtilityFunctionTestCase::test_split_words_with_camel_case
+FAILED tests/test_cli.py::Tests::test_bad_file - AssertionError: 4 != 2
+FAILED tests/test_cli.py::Tests::test_bad_flag_f - AssertionError: 4 != 2
+FAILED tests/test_cli.py::Tests::test_good_file - AssertionError: "/work/src/...
+FAILED tests/test_cli.py::Tests::test_good_flag_f - AssertionError: "/work/sr...
+FAILED tests/test_cli.py::Tests::test_good_flag_m - AssertionError: "/work/sr...
+FAILED tests/test_cli.py::Tests::test_good_flag_s - AssertionError: "/work/sr...
+FAILED tests/test_cli.py::Tests::test_standard_in - AssertionError: "/work/sr...
+8 failed, 16 passed in 0.37s
+===RUNNER===pytest
+===DONE===

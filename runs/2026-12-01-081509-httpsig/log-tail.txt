@@ -1,0 +1,12 @@
+.......................................                                  [100%]
+=============================== warnings summary ===============================
+httpsig/__init__.py:1
+  /work/src/httpsig-1.3.0/httpsig/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import get_distribution, DistributionNotFound
+httpsig/tests/test_utils.py::TestUtils::test_get_fingerprint
+  /work/src/httpsig-1.3.0/httpsig/utils.py:207: FutureWarning: Possible set union at position 10
+    key = re.split(regex, key)[1]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+39 passed, 2 warnings in 0.45s
+===RUNNER===pytest
+===DONE===

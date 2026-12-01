@@ -1,0 +1,60 @@
+        """
+>       base, build_date, build_commit = tag.split("_")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 3, got 1)
+/tmp/.local/lib/python3.13/site-packages/tag_spy/image_tag_triple.py:53: ValueError
+___________________ test_from_tag[latest_2020_abcdefg-None] ____________________
+tag = 'latest_2020_abcdefg', expected = None
+    @pytest.mark.parametrize(
+        "tag, expected",
+        [
+            pytest.param(
+                "latest",
+                None,
+                marks=pytest.mark.raises(
+                    exception=ValueError, message="not enough values to unpack"
+                ),
+            ),
+            pytest.param(
+                "latest_2020_abcdefg",
+                None,
+                marks=pytest.mark.raises(
+                    exception=ValueError, message="Invalid isoformat string"
+                ),
+            ),
+            ("latest_2020-04-29_abcdefg", ("latest", date(2020, 4, 29), "abcdefg")),
+        ],
+    )
+    def test_from_tag(tag: str, expected: Tuple) -> None:
+        """Test that image tag triples of the correct format are initialized."""
+>       triple = ImageTagTriple.from_tag(tag)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_unit/test_image_tag_triple.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'tag_spy.image_tag_triple.ImageTagTriple'>
+tag = 'latest_2020_abcdefg'
+    @classmethod
+    def from_tag(cls, tag: str) -> ImageTagTriple:
+        """
+        Create a tag triple representation from a complete image tag.
+        Args:
+            tag (str): A Docker image tag of the form '<base>_<date>_<commit>'.
+        Returns:
+            ImageTagTriple: A new instance with separate tag parts.
+        Raises:
+            ValueError: In case the tag does not conform with the triple format or the
+                <date> is not in iso-8601 format.
+        """
+        base, build_date, build_commit = tag.split("_")
+>       return cls(base=base, date=date.fromisoformat(build_date), commit=build_commit)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: Invalid isoformat string: '2020'
+/tmp/.local/lib/python3.13/site-packages/tag_spy/image_tag_triple.py:54: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_e2e/test_response.py::test_from_tag[400] - urllib.error.HTT...
+FAILED tests/test_e2e/test_response.py::test_from_tag[500] - urllib.error.HTT...
+FAILED tests/test_unit/test_image_tag_triple.py::test_from_tag[latest-None]
+FAILED tests/test_unit/test_image_tag_triple.py::test_from_tag[latest_2020_abcdefg-None]
+4 failed, 19 passed in 0.59s
+===RUNNER===pytest
+===DONE===

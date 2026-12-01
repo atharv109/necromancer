@@ -1,0 +1,60 @@
+Fixture "test_dispenser" called directly. Fixtures are not meant to be called directly,
+but are created automatically when test functions request them as parameters.
+See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and
+https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly
+_____________ test_predict_seatemp[test_dispenser-kws3-expected3] ______________
+Fixture "test_dispenser" called directly. Fixtures are not meant to be called directly,
+but are created automatically when test functions request them as parameters.
+See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and
+https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly
+__________________________ test_prediction_precentile __________________________
+    def test_prediction_precentile():
+        goal = np.array([[0, 2, 4], [5, 7, 9]])
+        ens = np.reshape(np.arange(10), (2, 5))
+        pred = Prediction(ensemble=ens)
+>       victim = pred.percentile()
+                 ^^^^^^^^^^^^^^^^^
+bayfox/tests/test_prediction.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = Prediction(ensemble=array([[0, 1, 2, 3, 4],
+       [5, 6, 7, 8, 9]]))
+q = array([ 5., 50., 95.]), interpolation = 'nearest'
+    def percentile(self, q=None, interpolation='nearest'):
+        """Compute the qth ranked percentile from ensemble members.
+        Parameters
+        ----------
+        q : float ,sequence of floats, or None, optional
+            Percentiles (i.e. [0, 100]) to compute. Default is 5%, 50%, 95%.
+        interpolation : str, optional
+            Passed to numpy.percentile. Default is 'nearest'.
+        Returns
+        -------
+        perc : ndarray
+            A 2d (nxm) array of floats where n is the number of predictands in
+            the ensemble and m is the number of percentiles ('len(q)').
+        """
+        if q is None:
+            q = [5, 50, 95]
+        q = np.array(q, dtype=np.float64, copy=True)
+        # Because analog ensembles have 3 dims
+        target_axis = list(range(self.ensemble.ndim))[1:]
+>       perc = np.percentile(self.ensemble, q=q, axis=target_axis,
+                             interpolation=interpolation)
+E       TypeError: percentile() got an unexpected keyword argument 'interpolation'
+bayfox/predict.py:33: TypeError
+=========================== short test summary info ============================
+FAILED bayfox/tests/test_modelparams_drawsdispenser.py::test_dispenser_dispatch[named_empty_dispenser-diskws0-expected0]
+FAILED bayfox/tests/test_modelparams_drawsdispenser.py::test_dispenser_dispatch[named_empty_dispenser-diskws1-expected1]
+FAILED bayfox/tests/test_modelparams_drawsdispenser.py::test_dispenser_dispatch[named_empty_dispenser-diskws2-expected2]
+FAILED bayfox/tests/test_predict_d18oc.py::test_predict_d18oc[test_dispenser-kws0-expected0]
+FAILED bayfox/tests/test_predict_d18oc.py::test_predict_d18oc[test_dispenser-kws1-expected1]
+FAILED bayfox/tests/test_predict_d18oc.py::test_predict_d18oc[test_dispenser-kws2-expected2]
+FAILED bayfox/tests/test_predict_d18oc.py::test_predict_d18oc[test_dispenser-kws3-expected3]
+FAILED bayfox/tests/test_predict_seatemp.py::test_predict_seatemp[test_dispenser-kws0-expected0]
+FAILED bayfox/tests/test_predict_seatemp.py::test_predict_seatemp[test_dispenser-kws1-expected1]
+FAILED bayfox/tests/test_predict_seatemp.py::test_predict_seatemp[test_dispenser-kws2-expected2]
+FAILED bayfox/tests/test_predict_seatemp.py::test_predict_seatemp[test_dispenser-kws3-expected3]
+FAILED bayfox/tests/test_prediction.py::test_prediction_precentile - TypeErro...
+12 failed, 1 passed in 0.98s
+===RUNNER===pytest
+===DONE===

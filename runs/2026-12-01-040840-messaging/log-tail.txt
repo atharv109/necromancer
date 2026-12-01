@@ -1,0 +1,9 @@
+................                                                         [100%]
+=============================== warnings summary ===============================
+test/queue_test.py::QueueTest::test_queue_null
+  /usr/local/lib/python3.13/unittest/case.py:707: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method QueueTest.test_queue_null of <test.queue_test.QueueTest testMethod=test_queue_null>>)
+    return self.run(*args, **kwds)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 1 warning in 0.26s
+===RUNNER===pytest
+===DONE===

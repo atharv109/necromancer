@@ -1,0 +1,25 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: babelfish (unittest.loader._FailedTest.babelfish)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: babelfish
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/temp-babelfish-0.5.6.dev0/babelfish/__init__.py", line 20, in <module>
+    from .converters import (LanguageConverter, LanguageReverseConverter, LanguageEquivalenceConverter, CountryConverter,
+        CountryReverseConverter)
+  File "/work/src/temp-babelfish-0.5.6.dev0/babelfish/converters/__init__.py", line 5, in <module>
+    from pkg_resources import iter_entry_points, EntryPoint
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

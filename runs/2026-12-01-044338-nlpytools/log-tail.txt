@@ -1,0 +1,60 @@
+nlptools/preprocessing/test_featurization.py:72: in test_save_tfidf
+    tfidf.save_to_file(file)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <nlptools.preprocessing.featurization.Tfidf object at 0x7000028d4b00>
+filename = '/work/src/nlpytools-0.1.0/nlptools/preprocessing/../../test_cases/tfidf_test.p'
+    def save_to_file(self, filename):
+        """
+        Saves the current status of the Featurizer to a pickled file. Useful for deploying.
+        """
+        if not filename.endswith(".p"):
+            filename+=".p"
+>       with open(filename, 'wb') as f:
+             ^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nlpytools-0.1.0/nlptools/preprocessing/../../test_cases/tfidf_test.p'
+nlptools/preprocessing/featurization.py:79: FileNotFoundError
+_______________________ test_raw_document_normalization ________________________
+    def test_raw_document_normalization():
+        normalizer=Normalizer()
+        case = normalizer.normalize_raw_document(test_case_folder+"test_normalize_document_file.txt")
+        expected = open(test_case_folder+"test_normalize_document_expected.txt").read()
+>       assert case == expected
+E       AssertionError: assert 'reuters @Hom... attention.\n' == 'reuters @Hom... attention.\n'
+E         
+E         Skipping 247 identical leading characters in diff, use -v to show
+E         -  still hast gone through unfortunately #LockdownNow #lockdownuk #COVIDIOTS
+E         +  still hasn't gone through unfortunately #LockdownNow #lockdownuk #COVIDIOTS
+E         ?           ++
+E            You cant sanitize food. Eat at your own risk. #shutdownfastfod nonessential #covid19 #coronavirus #covidiots tips: . co/h1ABdDOfbH
+E            Is this what trump wants in exchange for Wall Street gains? #COVIDIOTS...
+E         
+E         ...Full output truncated, use '-vv' to show
+nlptools/preprocessing/test_normalization.py:95: AssertionError
+=============================== warnings summary ===============================
+nlptools/preprocessing/normalization.py:7
+  /work/src/nlpytools-0.1.0/nlptools/preprocessing/normalization.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+nlptools/preprocessing/test_featurization.py::test_bowfeaturizer
+nlptools/preprocessing/test_featurization.py::test_bowfeaturizer_fit_transform
+  /work/src/nlpytools-0.1.0/nlptools/preprocessing/featurization.py:145: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    return np.matrix(sentence_arrays)
+nlptools/preprocessing/test_featurization.py::test_tf_idf_full_doc
+  /work/src/nlpytools-0.1.0/nlptools/preprocessing/featurization.py:227: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    return np.matrix(sentence_arrays)
+nlptools/preprocessing/test_normalization.py::test_document_normalization
+nlptools/preprocessing/test_normalization.py::test_wrong_document_normalization
+nlptools/preprocessing/test_normalization.py::test_wrong_sentence_normalization
+nlptools/preprocessing/test_normalization.py::test_raw_document_normalization
+  /work/src/nlpytools-0.1.0/nlptools/preprocessing/normalization.py:224: UserWarning: This function can imply in data loss and reverts all lemmatization and pos tagging process. It is recomended that any text is normalized prior to tokenization.
+    warnings.warn(
+nlptools/preprocessing/test_normalization.py::test_sentence_normalization
+  /work/src/nlpytools-0.1.0/nlptools/preprocessing/normalization.py:246: UserWarning: This function can imply in data loss and reverts all lemmatization and pos tagging process. Also, it creates a standalone sentence in relation to parent Document. It is recomended that any text is normalized prior to tokenization.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED nlptools/preprocessing/test_featurization.py::test_save_tfidf - FileNo...
+FAILED nlptools/preprocessing/test_featurization.py::test_load_file - FileNot...
+FAILED nlptools/preprocessing/test_normalization.py::test_raw_document_normalization
+3 failed, 57 passed, 9 warnings in 2.19s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,30 @@
+......E......................EE....                                      [100%]
+==================================== ERRORS ====================================
+____________ ERROR at setup of test_can_build_lines_out_of_widgets _____________
+file /work/src/pycp-8.0.8/test/test_progress.py, line 8
+  def test_can_build_lines_out_of_widgets(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, test_dir, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pycp-8.0.8/test/test_progress.py:8
+________________ ERROR at setup of test_output_does_not_wrap_1 _________________
+file /work/src/pycp-8.0.8/test/test_pycp.py, line 236
+  def test_output_does_not_wrap_1(test_dir, capsys, mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, test_dir, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pycp-8.0.8/test/test_pycp.py:236
+________________ ERROR at setup of test_output_does_not_wrap_2 _________________
+file /work/src/pycp-8.0.8/test/test_pycp.py, line 251
+  def test_output_does_not_wrap_2(test_dir, capsys, mocker):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, test_dir, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/pycp-8.0.8/test/test_pycp.py:251
+=========================== short test summary info ============================
+ERROR test/test_progress.py::test_can_build_lines_out_of_widgets
+ERROR test/test_pycp.py::test_output_does_not_wrap_1
+ERROR test/test_pycp.py::test_output_does_not_wrap_2
+32 passed, 3 errors in 0.11s
+===RUNNER===pytest
+===DONE===

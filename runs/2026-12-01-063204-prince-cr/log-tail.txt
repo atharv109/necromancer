@@ -1,0 +1,60 @@
+prince_cr/cross_sections/disintegration.py:9: in <module>
+    from .base import CrossSectionBase
+prince_cr/cross_sections/base.py:8: in <module>
+    import prince_cr.decays as decs
+prince_cr/decays.py:4: in <module>
+    from scipy.integrate import trapz
+E   ImportError: cannot import name 'trapz' from 'scipy.integrate' (/tmp/.local/lib/python3.13/site-packages/scipy/integrate/__init__.py)
+------------------------------- Captured stdout --------------------------------
+CUPY not found for GPU support. Degrading to MKL.
+MKL runtime not found. Degrading to scipy.
+Downloading for PriNCe database file prince_db_05.h5.
+------------------------------- Captured stderr --------------------------------
+  0%|          | 0.00/108 [00:00<?, ?MB/s]
+ 33%|███▎      | 36.0/108 [00:00<00:00, 356MB/s]
+ 77%|███████▋  | 83.0/108 [00:00<00:00, 418MB/s]
+109MB [00:00, 429MB/s]                          
+______________ ERROR collecting prince_cr/tests/test_intrates.py _______________
+ImportError while importing test module '/work/src/prince_cr-0.6.0/prince_cr/tests/test_intrates.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prince_cr/tests/test_intrates.py:6: in <module>
+    from prince_cr import cross_sections, photonfields, core
+prince_cr/cross_sections/__init__.py:1: in <module>
+    from prince_cr.cross_sections.disintegration import CompositeCrossSection, TabulatedCrossSection
+prince_cr/cross_sections/disintegration.py:9: in <module>
+    from .base import CrossSectionBase
+prince_cr/cross_sections/base.py:8: in <module>
+    import prince_cr.decays as decs
+prince_cr/decays.py:4: in <module>
+    from scipy.integrate import trapz
+E   ImportError: cannot import name 'trapz' from 'scipy.integrate' (/tmp/.local/lib/python3.13/site-packages/scipy/integrate/__init__.py)
+_____________ ERROR collecting prince_cr/tests/test_propagation.py _____________
+ImportError while importing test module '/work/src/prince_cr-0.6.0/prince_cr/tests/test_propagation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prince_cr/tests/test_propagation.py:6: in <module>
+    from prince_cr import cross_sections, photonfields, core
+prince_cr/cross_sections/__init__.py:1: in <module>
+    from prince_cr.cross_sections.disintegration import CompositeCrossSection, TabulatedCrossSection
+prince_cr/cross_sections/disintegration.py:9: in <module>
+    from .base import CrossSectionBase
+prince_cr/cross_sections/base.py:8: in <module>
+    import prince_cr.decays as decs
+prince_cr/decays.py:4: in <module>
+    from scipy.integrate import trapz
+E   ImportError: cannot import name 'trapz' from 'scipy.integrate' (/tmp/.local/lib/python3.13/site-packages/scipy/integrate/__init__.py)
+=========================== short test summary info ============================
+ERROR prince_cr/tests/test_csec.py
+ERROR prince_cr/tests/test_intrates.py
+ERROR prince_cr/tests/test_propagation.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 1.46s
+===RUNNER===pytest
+===DONE===

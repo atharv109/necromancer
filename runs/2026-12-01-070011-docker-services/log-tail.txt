@@ -1,0 +1,60 @@
+                        POSTGRES_PORT: "{env[POSTGRES_PORT_5432_TCP_PORT]/}"
+                        DATABASE_URL: "postgres://myuser:$3cr3t@localhost:{env[POSTGRES_PORT_5432_TCP_PORT]/mydb}"
+            redis: redis:latest
+        '''
+>       services = parse_services(config)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_config.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docker_services/__init__.py:92: in parse_services
+    _['name']: _ for _ in _parse()
+                          ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def _parse():
+>       config = yaml.load(config_yaml)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: load() missing 1 required positional argument: 'Loader'
+docker_services/__init__.py:71: TypeError
+______________ test_parse_services_with_variables_and_containers _______________
+    def test_parse_services_with_variables_and_containers():
+        config = '''
+            postgres:
+                image: postgres:10
+                environment:
+                    POSTGRES_USERNAME: myuser
+                    POSTGRES_PASSWORD: $3cr3t
+                    POSTGRES_DB: mydb
+                    _templates:
+                        POSTGRES_PORT: "{env[POSTGRES_PORT_5432_TCP_PORT]}"
+                        DATABASE_URL: "postgres://{env[POSTGRES_USERNAME]}:{env[POSTGRES_PASSWORD]}@localhost:{env[POSTGRES_PORT_5432_TCP_PORT]}/{env[POSTGRES_DB]}"
+            redis: redis:latest
+        '''
+>       for service in start_docker_services(config):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_config.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docker_services/__init__.py:132: in start_docker_services
+    services = parse_services(services_config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+docker_services/__init__.py:92: in parse_services
+    _['name']: _ for _ in _parse()
+                          ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def _parse():
+>       config = yaml.load(config_yaml)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: load() missing 1 required positional argument: 'Loader'
+docker_services/__init__.py:71: TypeError
+=========================== short test summary info ============================
+FAILED docker_services/__init__.py::docker_services.parse_services
+FAILED tests/test_config.py::test_parse_services_normal - TypeError: load() m...
+FAILED tests/test_config.py::test_parse_services_mixed - TypeError: load() mi...
+FAILED tests/test_config.py::test_parse_services_mixed_no_version - TypeError...
+FAILED tests/test_config.py::test_parse_services_mixed_no_image - TypeError: ...
+FAILED tests/test_config.py::test_parse_services_with_options - TypeError: lo...
+FAILED tests/test_config.py::test_parse_services_with_options_mixed - TypeErr...
+FAILED tests/test_config.py::test_parse_services_with_variables - TypeError: ...
+FAILED tests/test_config.py::test_parse_services_with_variables_and_containers
+9 failed, 1 passed in 0.09s
+===RUNNER===pytest
+===DONE===

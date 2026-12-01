@@ -1,0 +1,60 @@
+  - pytest-trio
+  - pytest-twisted
+_________________________ test_trade_subscribe_success _________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+__________________________ test_trade_subscribe_fail ___________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_____________________________ test_trade_noheader ______________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+onetoken/autil_test.py:5
+  /work/src/onetoken-0.2.210201.1/onetoken/autil_test.py:5: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+onetoken/quote_test.py:10
+  /work/src/onetoken-0.2.210201.1/onetoken/quote_test.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+onetoken/quote_test.py:29
+  /work/src/onetoken-0.2.210201.1/onetoken/quote_test.py:29: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+onetoken/quote_test.py:52
+  /work/src/onetoken-0.2.210201.1/onetoken/quote_test.py:52: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+onetoken/websocket_trade_test.py:9
+  /work/src/onetoken-0.2.210201.1/onetoken/websocket_trade_test.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+onetoken/websocket_trade_test.py:27
+  /work/src/onetoken-0.2.210201.1/onetoken/websocket_trade_test.py:27: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+onetoken/websocket_trade_test.py:44
+  /work/src/onetoken-0.2.210201.1/onetoken/websocket_trade_test.py:44: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED onetoken/autil_test.py::test_http - Failed: async def functions are no...
+FAILED onetoken/quote_test.py::test_tick_quote - Failed: async def functions ...
+FAILED onetoken/quote_test.py::test_tick_v3_quote - Failed: async def functio...
+FAILED onetoken/quote_test.py::test_candle_quote - Failed: async def function...
+FAILED onetoken/websocket_trade_test.py::test_trade_subscribe_success - Faile...
+FAILED onetoken/websocket_trade_test.py::test_trade_subscribe_fail - Failed: ...
+FAILED onetoken/websocket_trade_test.py::test_trade_noheader - Failed: async ...
+7 failed, 6 passed, 7 warnings in 0.30s
+===RUNNER===pytest
+===DONE===

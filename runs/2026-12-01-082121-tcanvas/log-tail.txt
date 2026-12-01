@@ -1,0 +1,60 @@
+            from .core import _BaseCommand
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+        if name == "OptionParser":
+            from .parser import _OptionParser
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+        if name == "__version__":
+            import importlib.metadata
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+>       raise AttributeError(name)
+E       AttributeError: get_terminal_size
+/tmp/.local/lib/python3.13/site-packages/click/__init__.py:144: AttributeError
+=========================== short test summary info ============================
+FAILED src/tcanvas/test_all.py::test_tcanvas - AttributeError: get_terminal_size
+1 failed, 1 passed in 0.03s
+===RUNNER===pytest
+===DONE===

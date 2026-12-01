@@ -1,0 +1,36 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting test/test_classification.py _________________
+ImportError while importing test module '/work/src/sklearn-json-0.1.0/test/test_classification.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_classification.py:13: in <module>
+    import sklearn_json as skljson
+sklearn_json/__init__.py:1: in <module>
+    from sklearn_json import classification as clf
+sklearn_json/classification.py:7: in <module>
+    from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier, _gb_losses
+E   ImportError: cannot import name '_gb_losses' from 'sklearn.ensemble' (/tmp/.local/lib/python3.13/site-packages/sklearn/ensemble/__init__.py)
+___________________ ERROR collecting test/test_regression.py ___________________
+ImportError while importing test module '/work/src/sklearn-json-0.1.0/test/test_regression.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_regression.py:11: in <module>
+    import sklearn_json as skljson
+sklearn_json/__init__.py:1: in <module>
+    from sklearn_json import classification as clf
+sklearn_json/classification.py:7: in <module>
+    from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier, _gb_losses
+E   ImportError: cannot import name '_gb_losses' from 'sklearn.ensemble' (/tmp/.local/lib/python3.13/site-packages/sklearn/ensemble/__init__.py)
+=========================== short test summary info ============================
+ERROR test/test_classification.py
+ERROR test/test_regression.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 1.50s
+===RUNNER===pytest
+===DONE===

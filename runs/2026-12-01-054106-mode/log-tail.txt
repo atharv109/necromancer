@@ -1,0 +1,60 @@
+t/functional/test_supervisors.py:133
+  /work/src/mode-4.4.0/t/functional/test_supervisors.py:133: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_aiter.py:21
+  /work/src/mode-4.4.0/t/functional/utils/test_aiter.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_aiter.py:36
+  /work/src/mode-4.4.0/t/functional/utils/test_aiter.py:36: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_aiter.py:49
+  /work/src/mode-4.4.0/t/functional/utils/test_aiter.py:49: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_aiter.py:55
+  /work/src/mode-4.4.0/t/functional/utils/test_aiter.py:55: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_aiter.py:75
+  /work/src/mode-4.4.0/t/functional/utils/test_aiter.py:75: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_contexts.py:5
+  /work/src/mode-4.4.0/t/functional/utils/test_contexts.py:5: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_locals.py:67
+  /work/src/mode-4.4.0/t/functional/utils/test_locals.py:67: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_locals.py:96
+  /work/src/mode-4.4.0/t/functional/utils/test_locals.py:96: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_times.py:54
+  /work/src/mode-4.4.0/t/functional/utils/test_times.py:54: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_times.py:66
+  /work/src/mode-4.4.0/t/functional/utils/test_times.py:66: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+t/functional/utils/test_times.py:79
+  /work/src/mode-4.4.0/t/functional/utils/test_times.py:79: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR t/unit/test_debug.py
+ERROR t/unit/test_locals.py
+ERROR t/unit/test_services.py
+ERROR t/unit/test_supervisors.py
+ERROR t/unit/test_threads.py
+ERROR t/unit/test_worker.py
+ERROR t/unit/utils/test_imports.py
+ERROR t/unit/utils/test_logging.py
+ERROR t/unit/utils/test_objects.py
+ERROR t/functional/test_proxy.py
+ERROR t/functional/test_service.py
+ERROR t/functional/test_signals.py
+ERROR t/functional/test_timers.py
+ERROR t/functional/utils/test_collections.py
+ERROR t/functional/utils/test_compat.py
+ERROR t/functional/utils/test_futures.py
+ERROR t/functional/utils/test_queues.py
+ERROR t/functional/utils/test_tracebacks.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 18 errors during collection !!!!!!!!!!!!!!!!!!!
+15 warnings, 18 errors in 0.79s
+===RUNNER===pytest
+===DONE===

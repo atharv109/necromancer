@@ -1,0 +1,60 @@
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <easytext.trainer.metric_tracker.MetricTracker object at 0x7740473cafd0>
+file_path = '/work/src/easytext-nlp-0.4.2/easytext/tests/../../data/easytext/tests/trainer/metric_tracker.json'
+    def save(self, file_path: str):
+        """
+        将 metric tracker 保存到文件
+        :param file_path:
+        :return:
+        """
+>       with open(file_path, mode="w", encoding="utf-8") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/easytext-nlp-0.4.2/easytext/tests/../../data/easytext/tests/trainer/metric_tracker.json'
+easytext/trainer/metric_tracker.py:121: FileNotFoundError
+=============================== warnings summary ===============================
+easytext/tests/modules/test_lattice_lstm.py::test_word_lstm_cell_with_bias
+easytext/tests/modules/test_lattice_lstm.py::test_word_lstm_cell_without_bias
+  /work/src/easytext-nlp-0.4.2/easytext/modules/lattice_lstm.py:80: FutureWarning: `nn.init.orthogonal` is now deprecated in favor of `nn.init.orthogonal_`.
+    init.orthogonal(self.weight_ih)
+easytext/tests/modules/test_lattice_lstm.py::test_word_lstm_cell_with_bias
+  /work/src/easytext-nlp-0.4.2/easytext/modules/lattice_lstm.py:89: FutureWarning: `nn.init.constant` is now deprecated in favor of `nn.init.constant_`.
+    init.constant(self.bias, val=0)
+easytext/tests/modules/test_lattice_lstm.py::test_word_lstm_cell_with_bias
+  /work/src/easytext-nlp-0.4.2/easytext/tests/modules/test_lattice_lstm.py:38: FutureWarning: `nn.init.constant` is now deprecated in favor of `nn.init.constant_`.
+    torch.nn.init.constant(word_lstm_cell.bias, val=1.0)
+easytext/tests/modules/test_lattice_lstm.py::test_multi_input_lstm_cell
+easytext/tests/modules/test_lattice_lstm.py::test_multi_input_lstm_cell_without_bias
+  /work/src/easytext-nlp-0.4.2/easytext/modules/lattice_lstm.py:183: FutureWarning: `nn.init.orthogonal` is now deprecated in favor of `nn.init.orthogonal_`.
+    init.orthogonal(self.weight_ih)
+easytext/tests/modules/test_lattice_lstm.py::test_multi_input_lstm_cell
+easytext/tests/modules/test_lattice_lstm.py::test_multi_input_lstm_cell_without_bias
+  /work/src/easytext-nlp-0.4.2/easytext/modules/lattice_lstm.py:184: FutureWarning: `nn.init.orthogonal` is now deprecated in favor of `nn.init.orthogonal_`.
+    init.orthogonal(self.alpha_weight_ih)
+easytext/tests/modules/test_lattice_lstm.py::test_multi_input_lstm_cell
+  /work/src/easytext-nlp-0.4.2/easytext/modules/lattice_lstm.py:200: FutureWarning: `nn.init.constant` is now deprecated in favor of `nn.init.constant_`.
+    init.constant(self.bias, val=0)
+easytext/tests/modules/test_lattice_lstm.py::test_multi_input_lstm_cell
+  /work/src/easytext-nlp-0.4.2/easytext/modules/lattice_lstm.py:201: FutureWarning: `nn.init.constant` is now deprecated in favor of `nn.init.constant_`.
+    init.constant(self.alpha_bias, val=0)
+easytext/tests/modules/test_lattice_lstm.py::test_multi_input_lstm_cell
+  /work/src/easytext-nlp-0.4.2/easytext/tests/modules/test_lattice_lstm.py:115: FutureWarning: `nn.init.constant` is now deprecated in favor of `nn.init.constant_`.
+    torch.nn.init.constant(cell.bias, val=1.0)
+easytext/tests/modules/test_lattice_lstm.py::test_multi_input_lstm_cell
+  /work/src/easytext-nlp-0.4.2/easytext/tests/modules/test_lattice_lstm.py:116: FutureWarning: `nn.init.constant` is now deprecated in favor of `nn.init.constant_`.
+    torch.nn.init.constant(cell.alpha_bias, val=0.5)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED easytext/tests/component/factory/test_component_factory.py::test_component_factory
+FAILED easytext/tests/component/factory/test_component_factory.py::test_component_nested_factory
+FAILED easytext/tests/component/factory/test_component_factory.py::test_component_training_factory
+FAILED easytext/tests/component/factory/test_component_factory.py::test_component_evaluate_factory
+FAILED easytext/tests/component/factory/test_component_factory.py::test_component_with_object
+FAILED easytext/tests/component/factory/test_component_factory.py::test_default_typename
+FAILED easytext/tests/data/test_embedding_loader.py::test_glove_loader - File...
+FAILED easytext/tests/trainer/test_config.py::test_config - FileNotFoundError...
+FAILED easytext/tests/trainer/test_metric_tracker.py::test_metric_tracker_save_and_load
+ERROR easytext/tests/data/test_pretrained_vocabulary.py::test_pretrained_vocabulary
+ERROR easytext/tests/data/test_pretrained_vocabulary.py::test_save_and_load
+9 failed, 57 passed, 12 warnings, 2 errors in 10.04s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+    if utils.get_manifest(dHcmJsonFile) != dManifest:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+dHcmConfig = None
+    def get_manifest(dHcmConfig):
+>       return dHcmConfig['source']['manifest']
+               ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+hcm/utils.py:41: TypeError
+___________________ testUtilsMethods.test_read_dependencies ____________________
+self = <tests.utils.test_utils.testUtilsMethods testMethod=test_read_dependencies>
+    def test_read_dependencies(self):
+        dDependencies = {}
+        dDependencies['requires'] = {}
+        dDependencies['requires']['queen'] = None
+        dDependencies['requires']['king'] = None
+        dDependencies['requires']['castle'] = None
+        self.assertEqual(utils.read_dependencies('./bad_directory'), None)
+>       self.assertEqual(utils.read_dependencies('./tests/utils'), dDependencies)
+E       AssertionError: None != {'requires': {'queen': None, 'king': None, 'castle': None}}
+tests/utils/test_utils.py:76: AssertionError
+__________________ testReadHcmJsonFile.test_reading_json_file __________________
+self = <tests.utils.test_utils.testReadHcmJsonFile testMethod=test_reading_json_file>
+    def test_reading_json_file(self):
+>       with open(sTestLocation + 'rook/hcm.json') as json_file:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tests/subcommand/publish/rook/hcm.json'
+tests/utils/test_utils.py:107: FileNotFoundError
+=============================== warnings summary ===============================
+hcm/utils.py:56
+  /work/src/hcm-0.14/hcm/utils.py:56: SyntaxWarning: invalid escape sequence '\.'
+    if re.match('^[0-9]+\.[0-9]+\.[0-9]+$', sVersion):
+hcm/utils.py:233
+  /work/src/hcm-0.14/hcm/utils.py:233: SyntaxWarning: invalid escape sequence '\|'
+    if re.match('^r[0-9]+ \| ', sOutput):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/subcommand/publish/test_publish.py::testUpdateManifest::test_update_manifest
+FAILED tests/subcommand/publish/test_publish.py::testWriteConfigurationFile::test_write_configuration
+FAILED tests/subcommand/show/test_show.py::testUpdateManifest::test_show_with_dependencies
+FAILED tests/subcommand/show/test_show.py::testUpdateManifest::test_show_without_dependencies
+FAILED tests/subcommand/sub_list/test_sub_list.py::testReadHcmJsonFile::test_hcm_json_file_w_missing_info
+FAILED tests/subcommand/sub_list/test_sub_list.py::testReadHcmJsonFile::test_read_badly_formatted_hcm_json_file
+FAILED tests/subcommand/sub_list/test_sub_list.py::testList::test_print_versions
+FAILED tests/subcommand/sub_list/test_sub_list.py::testList::test_print_versions_w_all
+FAILED tests/subcommand/validate/test_validate.py::testUpdateManifest::test_add_file_to_manifest
+FAILED tests/subcommand/validate/test_validate.py::testUpdateManifest::test_check_for_changed_files
+FAILED tests/subcommand/validate/test_validate.py::testUpdateManifest::test_check_for_extra_files
+FAILED tests/subcommand/validate/test_validate.py::testUpdateManifest::test_check_for_missing_files
+FAILED tests/subcommand/validate/test_validate.py::testUpdateManifest::test_generate_manifest
+FAILED tests/subcommand/validate/test_validate.py::testUpdateManifest::test_validate
+FAILED tests/subcommand/validate/test_validate.py::testUpdateManifest::test_validate_w_reporting
+FAILED tests/subcommand/validate/test_validate.py::testUpdateManifest::test_validate_w_reporting_differing_md5sums
+FAILED tests/subcommand/validate/test_validate.py::testUpdateManifest::test_validate_w_reporting_on_extra_file
+FAILED tests/subcommand/validate/test_validate.py::testUpdateManifest::test_validate_w_reporting_on_missing_file
+FAILED tests/utils/test_utils.py::testUtilsMethods::test_read_dependencies - ...
+FAILED tests/utils/test_utils.py::testReadHcmJsonFile::test_reading_json_file
+20 failed, 98 passed, 2 warnings in 0.45s
+===RUNNER===pytest
+===DONE===

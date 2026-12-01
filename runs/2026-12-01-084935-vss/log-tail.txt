@@ -1,0 +1,41 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: tests (unittest.loader._FailedTest.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/vss-1.0.5/tests/__init__.py", line 6, in <module>
+    from vss import Signal, VSSBranchError, find_signal, load_tree
+  File "/work/src/vss-1.0.5/vss/__init__.py", line 12, in <module>
+    from .tree import load_tree, VSSSpecError, VSSTree
+  File "/work/src/vss-1.0.5/vss/tree/__init__.py", line 7, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+======================================================================
+ERROR: vss (unittest.loader._FailedTest.vss)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: vss
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/vss-1.0.5/vss/__init__.py", line 12, in <module>
+    from .tree import load_tree, VSSSpecError, VSSTree
+  File "/work/src/vss-1.0.5/vss/tree/__init__.py", line 7, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

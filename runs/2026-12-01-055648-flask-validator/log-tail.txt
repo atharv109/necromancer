@@ -1,0 +1,43 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_constraint.py ___________________
+ImportError while importing test module '/work/src/Flask-Validator-1.4.2/test/test_constraint.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_constraint.py:3: in <module>
+    from flask_validator import ValidateInteger, ValidateString, ValidateInteger, ValidateBoolean, \
+flask_validator/__init__.py:5: in <module>
+    from .constraints import ValidateInteger, ValidateNumeric, ValidateString, ValidateBoolean, \
+flask_validator/constraints/__init__.py:10: in <module>
+    from .financial import ValidateCreditCard, ValidateCurrency, ValidateIBAN, ValidateBIC
+flask_validator/constraints/financial.py:11: in <module>
+    from schwifty import IBAN, BIC
+/tmp/.local/lib/python3.13/site-packages/schwifty/__init__.py:1: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+____________________ ERROR collecting test/test_message.py _____________________
+ImportError while importing test module '/work/src/Flask-Validator-1.4.2/test/test_message.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_message.py:6: in <module>
+    from flask_sqlalchemy import SQLAlchemy
+/tmp/.local/lib/python3.13/site-packages/flask_sqlalchemy/__init__.py:14: in <module>
+    from flask import _app_ctx_stack, abort, current_app, request
+E   ImportError: cannot import name '_app_ctx_stack' from 'flask' (/tmp/.local/lib/python3.13/site-packages/flask/__init__.py)
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/pytz/tzinfo.py:27
+  /tmp/.local/lib/python3.13/site-packages/pytz/tzinfo.py:27: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    _epoch = datetime.utcfromtimestamp(0)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/test_constraint.py
+ERROR test/test_message.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 2 errors in 0.42s
+===RUNNER===pytest
+===DONE===

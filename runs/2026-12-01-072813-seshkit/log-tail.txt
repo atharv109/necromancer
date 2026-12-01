@@ -1,0 +1,21 @@
+..ss.......s.ss.ss.F                                                     [100%]
+=================================== FAILURES ===================================
+_________________________ test_command_line_interface __________________________
+    def test_command_line_interface():
+        """Test the CLI."""
+        runner = CliRunner()
+        result = runner.invoke(cli.top)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_seshkit.py:32: AssertionError
+=============================== warnings summary ===============================
+tests/cmds/test_config.py::test_config_prints_existing_config
+  /work/src/seshkit-0.0.1/tests/cmds/test_config.py:31: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem():
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_seshkit.py::test_command_line_interface - assert 2 == 0
+1 failed, 12 passed, 7 skipped, 1 warning in 0.22s
+===RUNNER===pytest
+===DONE===

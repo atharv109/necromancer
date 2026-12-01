@@ -1,0 +1,20 @@
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/parser/test_jaqalpup_parser.py _____________
+ImportError while importing test module '/work/src/test-QSCOUT-gatemodels-0.0.1.1.0.0rc2/tests/parser/test_jaqalpup_parser.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/parser/test_jaqalpup_parser.py:4: in <module>
+    from jaqalpaq.core import (
+/tmp/.local/lib/python3.13/site-packages/jaqalpaq/__init__.py:4: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/parser/test_jaqalpup_parser.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.07s
+===RUNNER===pytest
+===DONE===

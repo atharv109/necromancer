@@ -1,0 +1,12 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+test/test_client_communication.py::ClientCommunicationTest::test_device_list_retrieval
+test/test_client_communication.py::ClientCommunicationTest::test_device_list_retrieval
+test/test_status_communication.py::StatusCommunicationTest::test_status_retrieval
+test/test_status_communication.py::StatusCommunicationTest::test_status_retrieval
+  /tmp/.local/lib/python3.13/site-packages/httpretty/core.py:1077: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 4 warnings in 0.10s
+===RUNNER===pytest
+===DONE===

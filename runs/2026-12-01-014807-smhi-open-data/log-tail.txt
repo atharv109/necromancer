@@ -1,0 +1,45 @@
+.....F.                                                                  [100%]
+=================================== FAILURES ===================================
+_________________________ TestClient.test_observations _________________________
+self = <tests.test_client.TestClient testMethod=test_observations>
+    def test_observations(self):
+>       observations = self.client.get_latest_observations(parameter=Parameter.TemperaturePast1h)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_client.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <smhi_open_data.client.SMHIOpenDataClient object at 0x74a5ceffc050>
+parameter = <Parameter.TemperaturePast1h: 1>
+    def get_latest_observations(self, parameter: Parameter) -> List[Dict[str, Any]]:
+        """Get latest raw SMHI observations from available stations.
+        Args:
+            parameter_id (Parameter): Returns observations for a specific parameter.
+        Returns:
+            List[Dict[str, Any]]: List of raw SMHI observations from available stations.
+        """
+        # Check if parameter has station set
+        res = self._query(
+            service=f"parameter/{parameter.value}/station-set.json"
+        )
+        station_set = res['stationSet']
+        if station_set is None:
+            # TODO: Get values from stations instead
+            raise NotImplementedError(f"Not implemented for parameter: {parameter}")
+        # Check if station set has any periods
+        res = self._query(
+            service=f"parameter/{parameter.value}/station-set/all.json"
+        )
+        periods = res['period']
+        if periods is None or len(periods) == 0:
+>           raise NotImplementedError(f"Not implemented for parameter: {parameter}")
+E           NotImplementedError: Not implemented for parameter: Parameter.TemperaturePast1h
+smhi_open_data/client.py:108: NotImplementedError
+=============================== warnings summary ===============================
+smhi_open_data/utils.py:9
+  /work/src/smhi-open-data-0.0.8/smhi_open_data/utils.py:9: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.utcfromtimestamp(0)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_client.py::TestClient::test_observations - NotImplementedEr...
+1 failed, 6 passed, 1 warning in 89.62s (0:01:29)
+===RUNNER===pytest
+===DONE===

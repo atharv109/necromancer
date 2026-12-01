@@ -1,0 +1,60 @@
+pyuplift/utils/retriever.py:18: in retrieve_from_gz
+    with gzip.open(archive_path, 'rb') as f_in:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/gzip.py:66: in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <gzip on 0x7cee77990b80>
+filename = '/work/src/pyuplift-0.0.4.1/tests/utils/data/test.test.gz'
+mode = 'rb', compresslevel = 9, fileobj = None, mtime = None
+    def __init__(self, filename=None, mode=None,
+                 compresslevel=_COMPRESS_LEVEL_BEST, fileobj=None, mtime=None):
+        """Constructor for the GzipFile class.
+        At least one of fileobj and filename must be given a
+        non-trivial value.
+        The new class instance is based on fileobj, which can be a regular
+        file, an io.BytesIO object, or any other object which simulates
+        a file.  It defaults to None, in which case filename is opened to
+        provide a file object.
+        When fileobj is not None, the filename argument is only used to be
+        included in the gzip file header, which may include the original
+        filename of the uncompressed file.  It defaults to the filename of
+        fileobj, if discernible; otherwise, it defaults to the empty string,
+        and in this case the original filename is not included in the
+        header.
+        The mode argument can be any of 'r', 'rb', 'a', 'ab', 'w', 'wb',
+        'x', or 'xb' depending on whether the file will be read or written.
+        The default is the mode of fileobj if discernible; otherwise, the
+        default is 'rb'.  A mode of 'r' is equivalent to one of 'rb', and
+        similarly for 'w' and 'wb', 'a' and 'ab', and 'x' and 'xb'.
+        The compresslevel argument is an integer from 0 to 9 controlling
+        the level of compression; 1 is fastest and produces the least
+        compression, and 9 is slowest and produces the most compression.
+        0 is no compression at all. The default is 9.
+        The optional mtime argument is the timestamp requested by gzip.
+        The time is in Unix format, i.e., seconds since 00:00:00 UTC,
+        January 1, 1970.  If mtime is omitted or None, the current time
+        is used.  Use mtime = 0 to generate a compressed stream that does
+        not depend on creation time.
+        """
+        if mode and ('t' in mode or 'U' in mode):
+            raise ValueError("Invalid mode: {!r}".format(mode))
+        if mode and 'b' not in mode:
+            mode += 'b'
+        try:
+            if fileobj is None:
+>               fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '/work/src/pyuplift-0.0.4.1/tests/utils/data/test.test.gz'
+/usr/local/lib/python3.13/gzip.py:205: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/datasets/loaders/test_criteo_uplift_prediction.py::test_download_criteo_uplift_prediction
+FAILED tests/datasets/loaders/test_criteo_uplift_prediction.py::test_load_criteo_uplift_prediction
+FAILED tests/datasets/loaders/test_lalonde_nsw.py::test_download_lalonde_nsw
+FAILED tests/datasets/loaders/test_lalonde_nsw.py::test_download_lalonde_nsw__twice
+FAILED tests/datasets/loaders/test_lalonde_nsw.py::test_load_lalonde_nsw - At...
+FAILED tests/utils/test_retriever.py::test_retrieve_from_gz - FileNotFoundErr...
+6 failed, 67 passed in 6.63s
+===RUNNER===pytest
+===DONE===

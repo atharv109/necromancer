@@ -1,0 +1,60 @@
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyhumour/__init__.py:1: in <module>
+    from pyhumour.main import PyHumour
+pyhumour/main.py:6: in <module>
+    from pyhumour._properties.language_models import HMMHelper, NgramHelper
+pyhumour/_properties/language_models.py:1: in <module>
+    from keras.preprocessing.text import Tokenizer
+E   ModuleNotFoundError: No module named 'keras.preprocessing.text'
+________ ERROR collecting pyhumour/tests/properties/test_obviousness.py ________
+ImportError while importing test module '/work/src/pyhumour-0.1.1/pyhumour/tests/properties/test_obviousness.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyhumour/__init__.py:1: in <module>
+    from pyhumour.main import PyHumour
+pyhumour/main.py:6: in <module>
+    from pyhumour._properties.language_models import HMMHelper, NgramHelper
+pyhumour/_properties/language_models.py:1: in <module>
+    from keras.preprocessing.text import Tokenizer
+E   ModuleNotFoundError: No module named 'keras.preprocessing.text'
+_________ ERROR collecting pyhumour/tests/utilities/test_preprocess.py _________
+ImportError while importing test module '/work/src/pyhumour-0.1.1/pyhumour/tests/utilities/test_preprocess.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyhumour/__init__.py:1: in <module>
+    from pyhumour.main import PyHumour
+pyhumour/main.py:6: in <module>
+    from pyhumour._properties.language_models import HMMHelper, NgramHelper
+pyhumour/_properties/language_models.py:1: in <module>
+    from keras.preprocessing.text import Tokenizer
+E   ModuleNotFoundError: No module named 'keras.preprocessing.text'
+=============================== warnings summary ===============================
+pyhumour/_properties/language_models.py:90
+  /work/src/pyhumour-0.1.1/pyhumour/_properties/language_models.py:90: SyntaxWarning: invalid escape sequence '\|'
+    "'[@_!#$%^&*()<>?/\|}{~:]'"
+pyhumour/_properties/language_models.py:199
+  /work/src/pyhumour-0.1.1/pyhumour/_properties/language_models.py:199: SyntaxWarning: invalid escape sequence '\-'
+    word = re.sub("[.\-\/]", " ", word)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR pyhumour/tests/properties/test_adjective_absurdity.py
+ERROR pyhumour/tests/properties/test_compatibility.py
+ERROR pyhumour/tests/properties/test_conflict.py
+ERROR pyhumour/tests/properties/test_hmm.py
+ERROR pyhumour/tests/properties/test_inappropriateness.py
+ERROR pyhumour/tests/properties/test_ngram.py
+ERROR pyhumour/tests/properties/test_noun_absurdity.py
+ERROR pyhumour/tests/properties/test_obviousness.py
+ERROR pyhumour/tests/utilities/test_preprocess.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 9 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 9 errors in 5.32s
+===RUNNER===pytest
+===DONE===

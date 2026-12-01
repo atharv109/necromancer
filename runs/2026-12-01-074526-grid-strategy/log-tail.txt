@@ -1,0 +1,14 @@
+.......................................                                  [100%]
+=============================== warnings summary ===============================
+tests/test_strategies.py::test_rectangular_strategy_with_bad_input[-1]
+tests/test_strategies.py::test_rectangular_strategy_with_bad_input[-1000]
+  /tmp/.local/lib/python3.13/site-packages/grid_strategy/strategies.py:237: RuntimeWarning: invalid value encountered in sqrt
+    for i in range(int(np.sqrt(n)), 0, -step):
+tests/test_strategies.py::test_square_strategy_with_bad_input[-1]
+tests/test_strategies.py::test_square_strategy_with_bad_input[-1000]
+  /tmp/.local/lib/python3.13/site-packages/grid_strategy/strategies.py:44: RuntimeWarning: invalid value encountered in sqrt
+    n_sqrtf = np.sqrt(n)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+39 passed, 4 warnings in 0.74s
+===RUNNER===pytest
+===DONE===

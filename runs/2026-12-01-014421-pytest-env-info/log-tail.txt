@@ -1,0 +1,60 @@
+E           and: ''
+E           and: '============================== 1 passed in 0.01s ==============================='
+E       remains unmatched: '*::test_sth PASSED'
+/work/src/pytest-env-info-0.3.0/tests/test_pytest_env_info.py:47: Failed
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/pytest-of-unknown/pytest-0/test_pyver0
+plugins: env-info-0.3.0
+collecting ... collected 1 item
+test_pyver.py::test_sth PASSED                                           [100%]
+============================== 1 passed in 0.01s ===============================
+________________________________ test_pymajver _________________________________
+testdir = <Testdir local('/tmp/pytest-of-unknown/pytest-0/test_pymajver0')>
+    def test_pymajver(testdir):
+        """Make sure that our filter set the PYTEST_PYMAJVER envvar."""
+        # create a temporary pytest test module
+        testdir.makepyfile("""
+            def test_sth():
+                import os
+                assert os.environ.get('PYTEST_PYMAJVER') == '%s'
+        """ % str(sys.version_info[0]))
+        # run pytest with the following cmd args
+        result = testdir.runpytest(
+            '-v'
+        )
+        # fnmatch_lines does an assertion internally
+>       result.stdout.fnmatch_lines([
+            '*::test_sth PASSED',
+        ])
+E       Failed: nomatch: '*::test_sth PASSED'
+E           and: '============================= test session starts =============================='
+E           and: 'platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python'
+E           and: 'cachedir: .pytest_cache'
+E           and: 'rootdir: /tmp/pytest-of-unknown/pytest-0/test_pymajver0'
+E           and: 'plugins: env-info-0.3.0'
+E           and: 'collecting ... collected 1 item'
+E           and: ''
+E           and: 'test_pymajver.py::test_sth PASSED                                        [100%]'
+E           and: ''
+E           and: '============================== 1 passed in 0.01s ==============================='
+E       remains unmatched: '*::test_sth PASSED'
+/work/src/pytest-env-info-0.3.0/tests/test_pytest_env_info.py:71: Failed
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/pytest-of-unknown/pytest-0/test_pymajver0
+plugins: env-info-0.3.0
+collecting ... collected 1 item
+test_pymajver.py::test_sth PASSED                                        [100%]
+============================== 1 passed in 0.01s ===============================
+=========================== short test summary info ============================
+FAILED tests/test_pytest_env_info.py::test_pytestver - Failed: nomatch: '*::t...
+FAILED tests/test_pytest_env_info.py::test_pyver - Failed: nomatch: '*::test_...
+FAILED tests/test_pytest_env_info.py::test_pymajver - Failed: nomatch: '*::te...
+3 failed in 0.11s
+===RUNNER===pytest
+===DONE===

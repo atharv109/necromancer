@@ -1,0 +1,60 @@
+zaifbot/trade/strategy.py:5: in <module>
+    from zaifbot.trade.trade import Trade
+zaifbot/trade/trade.py:2: in <module>
+    from zaifbot.db.dao.trades import TradesDao
+zaifbot/db/dao/trades.py:1: in <module>
+    from zaifbot.db.seed import Trades
+zaifbot/db/seed.py:3: in <module>
+    from zaifbot.db.config import Base
+zaifbot/db/config.py:27: in <module>
+    metadata = MetaData(bind=engine)
+               ^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: MetaData.__init__() got an unexpected keyword argument 'bind'
+________________ ERROR collecting tests/trade/test_strategy.py _________________
+tests/trade/test_strategy.py:2: in <module>
+    from zaifbot.trade import Strategy
+zaifbot/trade/__init__.py:1: in <module>
+    from .strategy import Strategy
+zaifbot/trade/strategy.py:5: in <module>
+    from zaifbot.trade.trade import Trade
+zaifbot/trade/trade.py:2: in <module>
+    from zaifbot.db.dao.trades import TradesDao
+zaifbot/db/dao/trades.py:1: in <module>
+    from zaifbot.db.seed import Trades
+zaifbot/db/seed.py:3: in <module>
+    from zaifbot.db.config import Base
+zaifbot/db/config.py:27: in <module>
+    metadata = MetaData(bind=engine)
+               ^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: MetaData.__init__() got an unexpected keyword argument 'bind'
+__________________ ERROR collecting tests/trade/test_trade.py __________________
+tests/trade/test_trade.py:2: in <module>
+    from zaifbot.trade.trade import Trade
+zaifbot/trade/__init__.py:1: in <module>
+    from .strategy import Strategy
+zaifbot/trade/strategy.py:5: in <module>
+    from zaifbot.trade.trade import Trade
+zaifbot/trade/trade.py:2: in <module>
+    from zaifbot.db.dao.trades import TradesDao
+zaifbot/db/dao/trades.py:1: in <module>
+    from zaifbot.db.seed import Trades
+zaifbot/db/seed.py:3: in <module>
+    from zaifbot.db.config import Base
+zaifbot/db/config.py:27: in <module>
+    metadata = MetaData(bind=engine)
+               ^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: MetaData.__init__() got an unexpected keyword argument 'bind'
+=========================== short test summary info ============================
+ERROR tests/exchange/test_action.py - TypeError: MetaData.__init__() got an u...
+ERROR tests/exchange/test_candle_sticks.py - TypeError: MetaData.__init__() g...
+ERROR tests/exchange/test_currency_pairs.py - TypeError: MetaData.__init__() ...
+ERROR tests/exchange/test_period.py - TypeError: MetaData.__init__() got an u...
+ERROR tests/exchange/test_tick.py - TypeError: MetaData.__init__() got an une...
+ERROR tests/rules/test_entry.py - TypeError: MetaData.__init__() got an unexp...
+ERROR tests/rules/test_exit.py - TypeError: MetaData.__init__() got an unexpe...
+ERROR tests/trade/test_strategy.py - TypeError: MetaData.__init__() got an un...
+ERROR tests/trade/test_trade.py - TypeError: MetaData.__init__() got an unexp...
+!!!!!!!!!!!!!!!!!!! Interrupted: 9 errors during collection !!!!!!!!!!!!!!!!!!!!
+9 errors in 0.42s
+===RUNNER===pytest
+===DONE===

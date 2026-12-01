@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/StdConfigParser-1.0.1
+configfile: setup.cfg
+testpaths: test
+collected 14 items / 1 error
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_configparser.py __________________
+test/test_configparser.py:1007: in <module>
+    class ConfigParserTestCaseLegacyInterpolation(ConfigParserTestCase):
+test/test_configparser.py:1009: in ConfigParserTestCaseLegacyInterpolation
+    interpolation = configparser.LegacyInterpolation()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'stdconfigparser' has no attribute 'LegacyInterpolation'. Did you mean: 'BasicInterpolation'?
+=========================== short test summary info ============================
+ERROR test/test_configparser.py - AttributeError: module 'stdconfigparser' ha...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.13s ===============================
+===RUNNER===pytest
+===DONE===

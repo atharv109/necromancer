@@ -1,0 +1,60 @@
+        if self._py:
+            self._trans.setStatus(self._trans, status)
+        else:
+>           self._trans.setStatus(self._trans, _(status))
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'setStatus'
+/tmp/.local/lib/python3.13/site-packages/cat/transaction.py:54: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  root:container.py:57 cat sdk has not been initialized!
+WARNING  root:container.py:57 cat sdk has not been initialized!
+WARNING  root:container.py:57 cat sdk has not been initialized!
+____________________________________ test3 _____________________________________
+    def test3():
+        try:
+            trans = cat.Transaction("Trans", "T3")
+>           trans.add_data("content")
+test/test_trans.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/cat/transaction.py:71: in add_data
+    self.__add_data(data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <cat.transaction.Transaction object at 0x70fd406f74d0>, data = 'content'
+    def __add_data(self, data):
+        if self._py:
+            self._trans.addData(self._trans, data)
+        else:
+>           self._trans.addData(self._trans, _(data))
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'addData'
+/tmp/.local/lib/python3.13/site-packages/cat/transaction.py:61: AttributeError
+During handling of the above exception, another exception occurred:
+    def test3():
+        try:
+            trans = cat.Transaction("Trans", "T3")
+            trans.add_data("content")
+            trans.add_data("key", "val")
+            trans.set_status("error")
+            trans.set_duration(500)
+            trans.set_duration_start(time.time() * 1000 - 30 * 1000)
+            trans.set_timestamp(time.time() * 1000 - 30 * 1000)
+        finally:
+            # NOTE don't forget to complete the transaction!
+>           trans.complete()
+test/test_trans.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <cat.transaction.Transaction object at 0x70fd406f74d0>
+    def complete(self):
+        if not self._completed:
+>           self._trans.complete(self._trans)
+            ^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'complete'
+/tmp/.local/lib/python3.13/site-packages/cat/transaction.py:46: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  root:container.py:57 cat sdk has not been initialized!
+=========================== short test summary info ============================
+FAILED test/test_trans.py::test2 - AttributeError: 'NoneType' object has no a...
+FAILED test/test_trans.py::test3 - AttributeError: 'NoneType' object has no a...
+2 failed, 9 passed in 0.07s
+===RUNNER===pytest
+===DONE===

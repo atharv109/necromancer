@@ -1,0 +1,41 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ TestResourceConfig.test_from_context _____________________
+self = <tests.cloudshell.cp.kubernetes.test_resource_config.TestResourceConfig testMethod=test_from_context>
+from_context = <MagicMock name='from_context' id='138680595436880'>
+    @patch(
+        "cloudshell.cp.kubernetes.resource_config.GenericResourceConfig.from_context"
+    )
+    def test_from_context(self, from_context):
+        instance_mock = Mock()
+        from_context.return_value = instance_mock
+        shell_name = Mock()
+        context = Mock()
+        instance = KubernetesResourceConfig.from_context(shell_name, context)
+        self.assertIs(instance_mock, instance)
+>       from_context.called_once_with(shell_name, context)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/cloudshell/cp/kubernetes/test_resource_config.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <MagicMock name='from_context' id='138680595436880'>
+name = 'called_once_with'
+    def __getattr__(self, name):
+        if name in {'_mock_methods', '_mock_unsafe'}:
+            raise AttributeError(name)
+        elif self._mock_methods is not None:
+            if name not in self._mock_methods or name in _all_magics:
+                raise AttributeError("Mock object has no attribute %r" % name)
+        elif _is_magic(name):
+            raise AttributeError(name)
+        if not self._mock_unsafe and (not self._mock_methods or name not in self._mock_methods):
+            if name.startswith(('assert', 'assret', 'asert', 'aseert', 'assrt')) or name in _ATTRIB_DENY_LIST:
+>               raise AttributeError(
+                    f"{name!r} is not a valid assertion. Use a spec "
+                    f"for the mock if {name!r} is meant to be an attribute.")
+E               AttributeError: 'called_once_with' is not a valid assertion. Use a spec for the mock if 'called_once_with' is meant to be an attribute.. Did you mean: 'assert_called_once_with'?
+/usr/local/lib/python3.13/unittest/mock.py:695: AttributeError
+=========================== short test summary info ============================
+FAILED tests/cloudshell/cp/kubernetes/test_resource_config.py::TestResourceConfig::test_from_context
+1 failed in 0.15s
+===RUNNER===pytest
+===DONE===

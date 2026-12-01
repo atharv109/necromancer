@@ -1,0 +1,60 @@
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+protocols/tests/test_util/test_dependency_manager.py:3: in <module>
+    import protocols.reports_6_1_0
+protocols/reports_6_1_0.py:8: in <module>
+    from protocols.protocol import ProtocolElement
+protocols/protocol.py:7: in <module>
+    from past.builtins import basestring
+/tmp/.local/lib/python3.13/site-packages/past/__init__.py:88: in <module>
+    from past.translation import install_hooks as autotranslate
+/tmp/.local/lib/python3.13/site-packages/past/translation/__init__.py:35: in <module>
+    import imp
+E   ModuleNotFoundError: No module named 'imp'
+_________ ERROR collecting protocols/tests/test_util/test_factories.py _________
+ImportError while importing test module '/work/src/GelReportModels-7.8.0/protocols/tests/test_util/test_factories.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+protocols/tests/test_util/test_factories.py:5: in <module>
+    import protocols.reports_4_0_0
+protocols/reports_4_0_0.py:8: in <module>
+    from protocols.protocol import ProtocolElement
+protocols/protocol.py:7: in <module>
+    from past.builtins import basestring
+/tmp/.local/lib/python3.13/site-packages/past/__init__.py:88: in <module>
+    from past.translation import install_hooks as autotranslate
+/tmp/.local/lib/python3.13/site-packages/past/translation/__init__.py:35: in <module>
+    import imp
+E   ModuleNotFoundError: No module named 'imp'
+=========================== short test summary info ============================
+ERROR protocols/tests/test_migration/test_migration.py
+ERROR protocols/tests/test_migration/test_migration_helpers.py
+ERROR protocols/tests/test_migration/test_migration_participant_110_to_participant_100.py
+ERROR protocols/tests/test_migration/test_migration_participant_112_to_participant_113.py
+ERROR protocols/tests/test_migration/test_migration_participant_120_to_participant_130.py
+ERROR protocols/tests/test_migration/test_migration_reports_210_to_reports_300.py
+ERROR protocols/tests/test_migration/test_migration_reports_300_to_participant_100.py
+ERROR protocols/tests/test_migration/test_migration_reports_300_to_reports_400.py
+ERROR protocols/tests/test_migration/test_migration_reports_400_to_reports_300.py
+ERROR protocols/tests/test_migration/test_migration_reports_400_to_reports_500.py
+ERROR protocols/tests/test_migration/test_migration_reports_500_to_reports_300.py
+ERROR protocols/tests/test_migration/test_migration_reports_500_to_reports_400.py
+ERROR protocols/tests/test_migration/test_migration_reports_500_to_reports_600.py
+ERROR protocols/tests/test_migration/test_migration_reports_600_to_reports_500.py
+ERROR protocols/tests/test_migration/test_migration_reports_601_to_reports_600.py
+ERROR protocols/tests/test_migration/test_migration_reports_601_to_reports_602.py
+ERROR protocols/tests/test_migration/test_migration_reports_610_to_reports_611.py
+ERROR protocols/tests/test_migration/test_migration_reports_611_to_reports_620.py
+ERROR protocols/tests/test_migration/test_migration_reports_cancer_400_to_600_to_400.py
+ERROR protocols/tests/test_migration/test_migration_reports_rd_210_to_600_to_300.py
+ERROR protocols/tests/test_migration/test_migration_reports_rd_300_to_600_to_300.py
+ERROR protocols/tests/test_migration/test_participants.py
+ERROR protocols/tests/test_protocol.py
+ERROR protocols/tests/test_util/test_dependency_manager.py
+ERROR protocols/tests/test_util/test_factories.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 25 errors during collection !!!!!!!!!!!!!!!!!!!
+25 errors in 1.52s
+===RUNNER===pytest
+===DONE===

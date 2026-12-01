@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tambo/tests/test_parser.py __________________
+ImportError while importing test module '/work/src/tambo-0.4.0/tambo/tests/test_parser.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tambo/tests/test_parser.py:1: in <module>
+    from py.test import raises
+E   ModuleNotFoundError: No module named 'py.test'; 'py' is not a package
+=========================== short test summary info ============================
+ERROR tambo/tests/test_parser.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.10s
+===RUNNER===pytest
+===DONE===

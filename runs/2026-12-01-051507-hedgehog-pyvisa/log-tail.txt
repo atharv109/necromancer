@@ -1,0 +1,9 @@
+.x..........                                                             [100%]
+=============================== warnings summary ===============================
+pyvisa/rname.py:446
+  /work/src/hedgehog-pyvisa-2.0.0/pyvisa/rname.py:446: SyntaxWarning: invalid escape sequence '\ '
+    \           Makes the character that follows it an ordinary character
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 1 xfailed, 1 warning in 0.10s
+===RUNNER===pytest
+===DONE===

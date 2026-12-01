@@ -1,0 +1,60 @@
+>       gen_tasks = generate_tasks(name, ref(**creator_kwargs), ref.__doc__)
+                                         ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: IncrementalTasks.create_doit_tasks() missing 1 required positional argument: 'self'
+/tmp/.local/lib/python3.13/site-packages/doit/loader.py:169: TypeError
+___________________________ TestTasks.test_dot_graph ___________________________
+self = <test_tasks.TestTasks object at 0x70ded49956d0>
+cmd_run = <doit.cmd_run.Run object at 0x70ded3eedfd0>, rm_generated_deps = None
+    def test_dot_graph(self, cmd_run, rm_generated_deps):
+>       cmd_run.execute(cmd_run.params, ['dep-dot'])
+/work/src/pytest-incremental-0.6.0/tests/test_tasks.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/doit/cmd_base.py:556: in execute
+    self.task_list = self.loader.load_tasks(cmd=self, pos_args=args)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/doit/cmd_base.py:355: in load_tasks
+    tasks = loader.load_tasks(
+/tmp/.local/lib/python3.13/site-packages/doit/loader.py:222: in load_tasks
+    _process_gen(ref, creator_kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ref = <function IncrementalTasks.create_doit_tasks at 0x70ded48dff60>
+creator_kwargs = {}
+    def _process_gen(ref, creator_kwargs):
+        """process a task creator, generating tasks"""
+>       gen_tasks = generate_tasks(name, ref(**creator_kwargs), ref.__doc__)
+                                         ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: IncrementalTasks.create_doit_tasks() missing 1 required positional argument: 'self'
+/tmp/.local/lib/python3.13/site-packages/doit/loader.py:169: TypeError
+___________________________ TestTasks.test_img_graph ___________________________
+self = <test_tasks.TestTasks object at 0x70ded4932c40>
+cmd_run = <doit.cmd_run.Run object at 0x70ded419bcb0>, rm_generated_deps = None
+    def test_img_graph(self, cmd_run, rm_generated_deps):
+        # dumb test just check task is created
+        IncrementalTasks(['xxx.py'], ['yyy.py'])
+>       cmd_run.execute(cmd_run.params, ['dep-image'])
+/work/src/pytest-incremental-0.6.0/tests/test_tasks.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/doit/cmd_base.py:556: in execute
+    self.task_list = self.loader.load_tasks(cmd=self, pos_args=args)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/doit/cmd_base.py:355: in load_tasks
+    tasks = loader.load_tasks(
+/tmp/.local/lib/python3.13/site-packages/doit/loader.py:222: in load_tasks
+    _process_gen(ref, creator_kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ref = <function IncrementalTasks.create_doit_tasks at 0x70ded48dff60>
+creator_kwargs = {}
+    def _process_gen(ref, creator_kwargs):
+        """process a task creator, generating tasks"""
+>       gen_tasks = generate_tasks(name, ref(**creator_kwargs), ref.__doc__)
+                                         ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: IncrementalTasks.create_doit_tasks() missing 1 required positional argument: 'self'
+/tmp/.local/lib/python3.13/site-packages/doit/loader.py:169: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_functional.py::test_xdist_not_supported - AssertionError: a...
+FAILED tests/test_tasks.py::TestTasks::test_print_deps - TypeError: Increment...
+FAILED tests/test_tasks.py::TestTasks::test_dot_graph - TypeError: Incrementa...
+FAILED tests/test_tasks.py::TestTasks::test_img_graph - TypeError: Incrementa...
+4 failed, 31 passed in 0.82s
+===RUNNER===pytest
+===DONE===

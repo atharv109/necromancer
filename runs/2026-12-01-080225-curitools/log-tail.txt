@@ -1,0 +1,43 @@
+..........FF                                                             [100%]
+=================================== FAILURES ===================================
+____________________ TestSubmissionsPage.test_extract_table ____________________
+self = <curitools.tests.test_status.TestSubmissionsPage testMethod=test_extract_table>
+    def test_extract_table(self):
+        repositorio_dir = os.path.dirname(os.path.realpath(__file__))
+        file_name = os.path.join(repositorio_dir, "tabelasubmissoes.html")
+>       fn = open(file_name, 'r')
+             ^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/CUriTools-0.7.1/curitools/tests/tabelasubmissoes.html'
+curitools/tests/test_status.py:11: FileNotFoundError
+___________________________ TestSubPage.test_gettext ___________________________
+self = <curitools.tests.test_subpage.TestSubPage testMethod=test_gettext>
+        def test_gettext(self):
+            repositorio_dir = os.path.dirname(os.path.realpath(__file__))
+            file_submit = os.path.join(repositorio_dir, "1011.cpp")
+            sub = rp.SubmissionPage(session=None,problem="1011", file_path=file_submit)
+            text = """#include<iostream>
+    using namespace std;
+    int main(){
+        int total = 10;
+        cout << "VALOR A PAGAR: R$ " << total <<endl;
+        return 1 ;
+    }"""
+            self.maxDiff = None
+            list1 = text.splitlines()
+>           list2 = sub.read_file().splitlines()
+                    ^^^^^^^^^^^^^^^
+curitools/tests/test_subpage.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <curitools.requestpages.pages.SubmissionPage object at 0x73abbe286270>
+    def read_file(self):
+        text = ""
+>       with open(self.file_path, "r") as handle:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/CUriTools-0.7.1/curitools/tests/1011.cpp'
+curitools/requestpages/pages.py:70: FileNotFoundError
+=========================== short test summary info ============================
+FAILED curitools/tests/test_status.py::TestSubmissionsPage::test_extract_table
+FAILED curitools/tests/test_subpage.py::TestSubPage::test_gettext - FileNotFo...
+2 failed, 10 passed in 0.18s
+===RUNNER===pytest
+===DONE===

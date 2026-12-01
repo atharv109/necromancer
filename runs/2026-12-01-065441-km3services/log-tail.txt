@@ -1,0 +1,30 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_core.py ______________________
+tests/test_core.py:4: in <module>
+    from km3services.core import KM3Service
+km3services/__init__.py:2: in <module>
+    version = importlib.metadata.version(__name__)
+              ^^^^^^^^^
+E   NameError: name 'importlib' is not defined. Did you forget to import 'importlib'?
+____________________ ERROR collecting tests/test_oscprob.py ____________________
+tests/test_oscprob.py:7: in <module>
+    from km3services.oscprob import OscProb
+km3services/__init__.py:2: in <module>
+    version = importlib.metadata.version(__name__)
+              ^^^^^^^^^
+E   NameError: name 'importlib' is not defined. Did you forget to import 'importlib'?
+_____________________ ERROR collecting tests/test_tools.py _____________________
+tests/test_tools.py:4: in <module>
+    from km3services._tools import _infinite, _zipequalize
+km3services/__init__.py:2: in <module>
+    version = importlib.metadata.version(__name__)
+              ^^^^^^^^^
+E   NameError: name 'importlib' is not defined. Did you forget to import 'importlib'?
+=========================== short test summary info ============================
+ERROR tests/test_core.py - NameError: name 'importlib' is not defined. Did yo...
+ERROR tests/test_oscprob.py - NameError: name 'importlib' is not defined. Did...
+ERROR tests/test_tools.py - NameError: name 'importlib' is not defined. Did y...
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.33s
+===RUNNER===pytest
+===DONE===
