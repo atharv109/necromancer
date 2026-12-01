@@ -329,11 +329,12 @@ function PerfProbe() {
 
 type Grave = Region['graves'][number]
 
-const LOD_SPLIT = 212
+const LOD_SPLIT = 140
 /** graves closer than MID_SPLIT to the camera path draw the Meshy mid GLB
  * (~3k tris); mid-range graves draw the far GLB (1.2–2.7k); beyond LOD_SPLIT
- * the silhouette falls back to the cheap box */
-const MID_SPLIT = 60
+ * the silhouette falls back to the cheap box. Tightened in the perf pass —
+ * the wide shots drew every mid-tier bucket wholesale (94M tris/frame). */
+const MID_SPLIT = 32
 const RISE_STAGGER = 3.2
 const RISE_DURATION = 1.15
 
