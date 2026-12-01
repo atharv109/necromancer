@@ -381,6 +381,27 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   display: block;
 }
 
+/* Painted foreground frame (brief 2): branches/ivy at the top corners, grass
+   and stones at the bottom corners, keyed to alpha. Screen-space, a touch
+   oversized so parallax never pulls an edge into view, and faded out during
+   the gate hero and the explainer close-ups so captions keep their backdrop. */
+.necro-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.necro-frame img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  will-change: transform;
+}
+
 /* district names, drawn above the canvas and above nothing the 3D scene can cover */
 /* ezodf explainer: one caption at a time, held in a fixed lower-third line —
    large display text with a soft glow, no plate, always above the 3D frame */

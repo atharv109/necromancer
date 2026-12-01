@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Text } from '@react-three/drei'
+import { Text, useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import { EX } from './chapters'
 import { scrollState } from './scroll'
@@ -77,8 +77,6 @@ const BONE = new THREE.Color('#E8DFC9')
 const CARVE_MAIN = '#121613'
 const ASH_RED_MAIN = '#9C4432'
 const ASH_RED_RIM = '#C97F5E'
-const WAX = '#8C3626'
-const WAX_RIM = '#6B241C'
 const WARM = '#E8B06A'
 
 /** the sliver of troika's Text the carve drives: mutable string, colour and material */
@@ -111,20 +109,22 @@ function ribbonGeometry(pts: { x: number; y: number }[], halfWidths: number[]): 
 }
 
 /**
- * the fracture: one jagged seam cut down the face, right of the tally, with two
- * short branches branching off it — built once, seeded, as flat ribbons. The
- * dark ribbons are the recess; the thin bright ones ride the same centerline
- * (the glowing edge inside the cut).
+ * the fracture: one jagged seam cut down the face — through clear stone only:
+ * the centerline starts at x 0.8, right of the name's edge (~0.53 at the 0.56
+ * carve size), wanders at most ±0.07, so the seam's widest sweep stays clear of
+ * both the letters (left) and the face edge (~0.96, right). The dark ribbons
+ * are the recess; the thin bright ones ride the same centerline (the glowing
+ * edge inside the cut).
  */
 function crackGeometries(): { dark: THREE.BufferGeometry[]; glow: THREE.BufferGeometry[] } {
   const rand = mulberry32(11)
   const main: { x: number; y: number }[] = []
   const widths: number[] = []
-  let x = 0.56
-  for (let y = 2.26; y > 0.78; y -= 0.16 + rand() * 0.1) {
-    x += (rand() - 0.5) * 0.34
+  let x = 0.8
+  for (let y = 2.3; y > 0.72; y -= 0.16 + rand() * 0.1) {
+    x += (rand() - 0.5) * 0.14
     main.push({ x, y })
-    widths.push(0.045 + rand() * 0.035)
+    widths.push(0.07 + rand() * 0.04)
   }
   const dark: THREE.BufferGeometry[] = []
   const glow: THREE.BufferGeometry[] = []
@@ -134,15 +134,16 @@ function crackGeometries(): { dark: THREE.BufferGeometry[]; glow: THREE.BufferGe
     glow.push(ribbonGeometry(pts, pts.map((_, i) => (w0 + (w1 - w0) * (i / seg)) * 0.35)))
   }
   strand(main, widths[0], widths[widths.length - 1])
-  // two short branches fork off the main seam, mid-face, angled away
+  // two short branches fork off the main seam, mid-face, angled up and down on
+  // the right side, away from the carve
   const branch = (from: number, dx: number, dy: number) => {
     const p0 = main[from]
-    const p1 = { x: p0.x + dx * 0.24, y: p0.y + dy * 0.22 }
-    const p2 = { x: p1.x + dx * 0.2, y: p1.y + dy * 0.16 }
+    const p1 = { x: p0.x + dx * 0.18, y: p0.y + dy * 0.22 }
+    const p2 = { x: p1.x + dx * 0.15, y: p1.y + dy * 0.16 }
     strand([p0, p1, p2], 0.026, 0.008)
   }
-  branch(3, -1.0, 0.7)
-  branch(5, 1.0, 0.55)
+  branch(3, 0.6, 0.7)
+  branch(5, 0.5, -0.55)
   return { dark, glow }
 }
 
@@ -199,30 +200,10 @@ function puffTexture(): THREE.CanvasTexture {
 }
 
 /**
- * one rune: a few angular strokes, the sigil's handwriting, drawn once —
- * seeded, so the ring is the same ring on every load and every scrub back
+ * camera-shake shared state: the seal's stamp-in pulses this each frame and
+ * Scene's CameraRig jitters the camera by it (a small, quick thud)
  */
-function runeTexture(seed: number): THREE.CanvasTexture {
-  const size = 64
-  const canvas = document.createElement('canvas')
-  canvas.width = size
-  canvas.height = size
-  const g = canvas.getContext('2d')!
-  const rand = mulberry32(seed)
-  g.strokeStyle = 'rgba(168,227,196,0.95)'
-  g.lineWidth = 5
-  g.lineCap = 'round'
-  const px = (v: number) => 12 + v * 40
-  g.beginPath()
-  g.moveTo(px(rand() * 2), px(0))
-  g.lineTo(px(rand() * 2), px(2))
-  for (let k = 0, marks = 2 + Math.floor(rand() * 2); k < marks; k++) {
-    g.moveTo(px(rand() * 2), px(rand() * 2))
-    g.lineTo(px(rand() * 2), px(rand() * 2))
-  }
-  g.stroke()
-  return new THREE.CanvasTexture(canvas)
-}
+export const sealShake = { amp: 0 }
 
 /**
  * one ghost glyph: a removed import name, painted once and carried inside the
@@ -257,7 +238,11 @@ const FOG_WINDOW = { start: 0.1, end: 0.28 } as const
 const LANTERN_REST: [number, number, number] = [1.7, 1.5, STAGE.z + 1.1]
 const LANTERN_FROM: [number, number, number] = [4.6, 4.4, STAGE.z + 5.5]
 
-const RUNE_COUNT = 9
+/** how the painted rune ring rides on the fix envelope: spin speed (rad/s)
+ * and the world size of the ring plane (its painted circle then has radius
+ * ~0.94 of the plane's half-width) */
+const RING_SPIN = 0.25
+const RING_SIZE = 2.6
 
 /**
  * The stage: the ezodf stone with its decoys beside it, the name and the test
@@ -352,7 +337,18 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
     }))
   }, [])
   const ghostAtlas = useMemo(() => ghosts.map((ghost) => ghostTexture(ghost.name)), [ghosts])
-  const runeAtlas = useMemo(() => Array.from({ length: RUNE_COUNT }, (_, i) => runeTexture(i * 7 + 3)), [])
+  // the painted ring and seal (brief 2): keyed WebP images
+  const base = import.meta.env.BASE_URL
+  const runeTex = useTexture(`${base}art/rune-ring.webp`)
+  const sealTex = useTexture(`${base}art/wax-seal.webp`)
+  useMemo(() => {
+    runeTex.colorSpace = THREE.SRGBColorSpace
+    sealTex.colorSpace = THREE.SRGBColorSpace
+  }, [runeTex, sealTex])
+  useEffect(() => () => {
+    runeTex.dispose()
+    sealTex.dispose()
+  }, [runeTex, sealTex])
   // capped on-screen width, so SafeConfigParser stays inside the stage
   const ghostWidths = useMemo(
     () => ghosts.map((ghost, i) => Math.min(3.4, ghost.h * ghostAtlas[i].width)),
@@ -378,21 +374,18 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
   }, [])
   const puffRefs = useRef<(THREE.Sprite | null)[]>([])
   const ghostRefs = useRef<(THREE.Sprite | null)[]>([])
-  const runeRefs = useRef<(THREE.Sprite | null)[]>([])
   useEffect(() => () => {
     puffTex.dispose()
     haloTex.dispose()
     ghostAtlas.forEach(({ tex }) => tex.dispose())
-    runeAtlas.forEach((tex) => tex.dispose())
-  }, [puffTex, haloTex, ghostAtlas, runeAtlas])
+  }, [puffTex, haloTex, ghostAtlas])
 
   // ── the physical events ──────────────────────────────────────────────────
   const stoneRef = useRef<THREE.Group>(null)
   const crackDarkRef = useRef<THREE.Group>(null)
   const crackGlowRef = useRef<THREE.Group>(null)
-  const ringRef = useRef<THREE.Mesh>(null)
+  const ringRef = useRef<THREE.Group>(null)
   const sealRef = useRef<THREE.Group>(null)
-  const sealMarkRef = useRef<THREE.Mesh>(null)
   const lanternRef = useRef<THREE.Mesh>(null)
   const beamRef = useRef<THREE.Mesh>(null)
   const lampRef = useRef<THREE.PointLight>(null)
@@ -453,10 +446,11 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
     return new THREE.CanvasTexture(canvas)
   }, [])
   useEffect(() => () => patchTex.dispose(), [patchTex])
-  const crackAim = useMemo(() => new THREE.Vector3(0.56, 1.5, STAGE.z + face.rz), [face.rz])
+  const crackAim = useMemo(() => new THREE.Vector3(0.78, 1.5, STAGE.z + face.rz), [face.rz])
   const patchRef = useRef<THREE.Sprite>(null)
 
-  useFrame(() => {
+  useFrame(({ clock }) => {
+    const dt = Math.min(0.1, clock.getDelta())
     const p = scrollState.progress
     const t = clamp01((p - EX.start) / (EX.end - EX.start))
 
@@ -531,7 +525,7 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
     // with a glowing edge, and the stone leans into it hard enough to read.
     // the fix closes the fracture; the stone straightens as the ring rises.
     const open = ramp(t, 0.42, 0.5)
-    const rise = (1 - Math.cos(clamp01((t - 0.56) / 0.28) * Math.PI)) / 2
+    const rise = (1 - Math.cos(clamp01((t - 0.56) / 0.16) * Math.PI)) / 2
     const straighten = ramp(t, 0.56, 0.84)
     const crackVis = open * (1 - straighten)
     if (stoneRef.current) {
@@ -546,7 +540,7 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
     for (const child of crackGlowRef.current?.children ?? []) {
       const mesh = child as THREE.Mesh
       const mat = mesh.material as THREE.MeshBasicMaterial | undefined
-      if (mat) mat.opacity = 0.75 * crackVis
+      if (mat) mat.opacity = 0.95 * crackVis
     }
 
     // the lantern floats in over the fracture at the end of the crack, holds
@@ -584,40 +578,35 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
     const patch = patchRef.current
     if (patch) (patch.material as THREE.SpriteMaterial).opacity = 0.5 * presence
 
-    // the rune ring: a glowing band hugging the stone, rising from its base to
-    // mid-height on the fix envelope, its legible glyphs riding just above the
-    // band. the stone straightens inside it as it climbs.
-    const ring = ramp(t, 0.56, 0.64) * (1 - ramp(t, 0.86, 0.96))
-    // the band ends just under the carved 'tests' word: rising further would
-    // cross the tally the proof beat is about, so the climb is base → lower face
-    const bandY = 0.35 + rise * 0.72
+    // the painted rune ring: a flat glowing circle lying around the stone's base,
+    // spinning slowly, rising from the base to mid-height so it crosses the tally
+    // on its way, fading as it arrives. the stone straightens inside it as it climbs.
+    const ring = ramp(t, 0.56, 0.64) * (1 - ramp(t, 0.72, 0.80))
+    // the band crosses the tally just before the proof beat and is gone by the
+    // count's landing, so the tally reads clean through the count and seal
+    const bandY = 0.15 + rise * 1.35
     if (ringRef.current) {
-      ;(ringRef.current.material as THREE.MeshBasicMaterial).opacity = 0.75 * ring
+      ringRef.current.visible = ring > 0.001
+      const ringMesh = ringRef.current.children[0] as THREE.Mesh
+      ;(ringMesh.material as THREE.MeshBasicMaterial).opacity = 0.9 * ring
       ringRef.current.position.y = bandY
+      ringMesh.rotation.y += dt * RING_SPIN
     }
-    runeRefs.current.forEach((sprite, i) => {
-      if (!sprite) return
-      const angle = (i / RUNE_COUNT) * Math.PI * 2 + t * 2.2
-      sprite.position.set(Math.cos(angle) * 1.05, bandY + 0.02, STAGE.z + Math.sin(angle) * 1.05)
-      ;(sprite.material as THREE.SpriteMaterial).opacity = 0.9 * ring
-    })
 
-    // the wax seal is stamped onto the face below the (raised) tally while the
-    // count runs: it arrives big and away from the stone and presses in through
-    // an overshoot (big → squash → set), a pulse of heat as it lands
+    // the painted wax seal is stamped onto the face below the (re-spaced)
+    // tally while the count runs: it arrives big and away from the stone and
+    // presses in through a quick scale-down 1.4 → 1.0 and a small camera thud
+    // as it lands. OPAQUE at all times (the alphaTest cutout carries the
+    // shape; no opacity animation, no translucent ghost mid-stamp).
     const sealE = ramp(t, 0.74, 0.82)
-    const sealScale = 1 + 1.5 * (1 - sealE) ** 2 - 0.42 * Math.sin(sealE * Math.PI)
-    const sealOn = sealE > 0 ? Math.min(1, sealE * 3) : 0
+    const sealScale = 1 + 0.4 * (1 - sealE)
     if (sealRef.current) {
-      sealRef.current.visible = sealOn > 0.001
+      sealRef.current.visible = sealE > 0.001
       sealRef.current.scale.setScalar(sealScale)
-      sealRef.current.position.z = face.rz + 0.03 + (1 - sealE) * 0.3
-      for (const child of sealRef.current.children) {
-        ;((child as THREE.Mesh).material as THREE.MeshStandardMaterial).opacity = sealOn
-      }
-      const mark = (sealRef.current.children[2] as THREE.Mesh).material as THREE.MeshStandardMaterial
-      mark.emissiveIntensity = 0.35 + (1 - sealE) ** 2 * 0.5
+      sealRef.current.position.z = face.rz + 0.035 + (1 - sealE) * 0.25
     }
+    // the thud: a half-sine pulse peaking as the seal lands (sealE ~0.825)
+    sealShake.amp = 0.055 * Math.sin(Math.PI * clamp01((sealE - 0.65) / 0.35))
 
     // the halos: soft verdigris breath over each stone while it lives, and a
     // warmer one as the count lands and the seal goes on
@@ -689,57 +678,49 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
         </group>
         {/* the carve: name above, the tally (number over word) beneath; each glyph
             is a lit rim under a dark carve, and the flip recolours the number */}
-        <Text ref={nameRim} font={frakturWoff} fontSize={0.62} anchorX="center" anchorY="middle" position={[face.rx + rimX, 2.02 + rimY, face.rz + rimZ]} color={BONE}>
+        <Text ref={nameRim} font={frakturWoff} fontSize={0.56} anchorX="center" anchorY="middle" position={[face.rx + rimX, 2.06 + rimY, face.rz + rimZ]} color={BONE}>
           ezodf
         </Text>
-        <Text font={frakturWoff} fontSize={0.62} anchorX="center" anchorY="middle" position={[face.rx, 2.02, face.rz]} color={CARVE_MAIN}>
+        <Text font={frakturWoff} fontSize={0.56} anchorX="center" anchorY="middle" position={[face.rx, 2.06, face.rz]} color={CARVE_MAIN}>
           ezodf
         </Text>
         {before !== null && after !== null && (
           <>
-            <Text ref={wordRim} font={monoWoff} fontSize={0.24} anchorX="center" anchorY="middle" position={[face.rx + rimX, 1.24 + rimY, face.rz + rimZ]} color={BONE}>
+            <Text ref={wordRim} font={monoWoff} fontSize={0.2} anchorX="center" anchorY="middle" position={[face.rx + rimX, 1.1 + rimY, face.rz + rimZ]} color={BONE}>
               tests
             </Text>
-            <Text font={monoWoff} fontSize={0.24} anchorX="center" anchorY="middle" position={[face.rx, 1.24, face.rz]} color={CARVE_MAIN}>
+            <Text font={monoWoff} fontSize={0.2} anchorX="center" anchorY="middle" position={[face.rx, 1.1, face.rz]} color={CARVE_MAIN}>
               tests
             </Text>
-            <Text ref={tallyRim} font={monoWoff} fontSize={0.44} anchorX="center" anchorY="middle" position={[face.rx + rimX * 1.6, 1.62 + rimY * 1.6, face.rz + rimZ * 1.6]} color={BONE}>
+            <Text ref={tallyRim} font={monoWoff} fontSize={0.34} anchorX="center" anchorY="middle" position={[face.rx + rimX * 1.6, 1.5 + rimY * 1.6, face.rz + rimZ * 1.6]} color={BONE}>
               {fmt.format(after)}
             </Text>
-            <Text ref={tallyMain} font={monoWoff} fontSize={0.44} anchorX="center" anchorY="middle" position={[face.rx, 1.62, face.rz]} color={CARVE_MAIN}>
+            <Text ref={tallyMain} font={monoWoff} fontSize={0.34} anchorX="center" anchorY="middle" position={[face.rx, 1.5, face.rz]} color={CARVE_MAIN}>
               {fmt.format(after)}
             </Text>
           </>
         )}
-        {/* the wax seal, stamped onto the face in clear space below the raised
-            tally: wax disc, raised rim ring, inner embossed mark */}
-        <group ref={sealRef} position={[0, 0.72, face.rz + 0.03]} visible={false}>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.22, 0.25, 0.05, 24]} />
-            <meshStandardMaterial color={WAX} roughness={0.5} emissive={WAX_RIM} emissiveIntensity={0} transparent opacity={0} />
-          </mesh>
-          <mesh position={[0, 0, 0.028]}>
-            <torusGeometry args={[0.155, 0.026, 8, 32]} />
-            <meshStandardMaterial color={WAX_RIM} roughness={0.45} transparent opacity={0} />
-          </mesh>
-          <mesh ref={sealMarkRef} position={[0, 0, 0.032]}>
-            <torusGeometry args={[0.08, 0.017, 8, 24]} />
-            <meshStandardMaterial color={WAX_RIM} roughness={0.45} emissive={WAX_RIM} emissiveIntensity={0} transparent opacity={0} />
+        {/* the painted wax seal (wax-seal.webp), stamped onto the stone in
+            clear space below the re-spaced tally; opaque cutout whose own
+            baked reds and highlights carry the read (emissiveMap keeps the
+            gloss visible under the lamp) */}
+        <group ref={sealRef} position={[0, 0.82, face.rz + 0.035]} visible={false}>
+          <mesh>
+            <planeGeometry args={[0.5, 0.5]} />
+            <meshStandardMaterial map={sealTex} transparent={false} alphaTest={0.35} roughness={0.32} color="#ffffff" emissiveMap={sealTex} emissive="#ffffff" emissiveIntensity={0.28} />
           </mesh>
         </group>
       </group>
 
-      {/* the rune ring: a glowing band hugging the stone, rising base → mid-height,
-          glyphs riding just above the band and rotating around it */}
-      <mesh ref={ringRef} position={[0, 0.35, STAGE.z]} rotation={[-Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[1.05, 0.035, 8, 96]} />
-        <meshBasicMaterial color="#7fb8a0" transparent opacity={0} depthWrite={false} />
-      </mesh>
-      {Array.from({ length: RUNE_COUNT }, (_, i) => (
-        <sprite key={i} ref={(sprite) => { runeRefs.current[i] = sprite }} scale={[0.4, 0.4, 1]}>
-          <spriteMaterial map={runeAtlas[i]} transparent opacity={0} depthWrite={false} />
-        </sprite>
-      ))}
+      {/* the painted rune ring (rune-ring.webp): a flat glowing circle lying
+          around the stone's base, rising base → mid-height and spinning slowly;
+          additive so the green paint blooms over the scene */}
+      <group ref={ringRef} position={[0, 0.15, STAGE.z]} rotation={[0.12, 0, 0]} visible={false}>
+        <mesh>
+          <planeGeometry args={[RING_SIZE, RING_SIZE]} />
+          <meshBasicMaterial map={runeTex} transparent opacity={0} depthWrite={false} blending={THREE.CustomBlending} blendEquation={THREE.AddEquation} blendSrc={THREE.OneFactor} blendDst={THREE.OneFactor} side={THREE.DoubleSide} />
+        </mesh>
+      </group>
 
       {/* the lantern: floats in beside the stone, its beam thrown onto the fracture */}
       <mesh ref={lanternRef} geometry={lantern.geometry} material={lanternMat} scale={[lanternScale, lanternScale, lanternScale]} />
@@ -747,7 +728,7 @@ export default function Explainer({ labelsRef, ezodf }: { labelsRef: RefObject<H
         <primitive object={beamMat} attach="material" />
       </mesh>
       {/* the warm pool of light the beam leaves on the face, over the crack */}
-      <sprite ref={patchRef} position={[0.5, 1.35, STAGE.z + face.rz + 0.03]} scale={[1.15, 1.35, 1]}>
+      <sprite ref={patchRef} position={[0.78, 1.35, STAGE.z + face.rz + 0.03]} scale={[1.15, 1.35, 1]}>
         <spriteMaterial map={patchTex} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
       </sprite>
       <pointLight ref={lampRef} color={WARM} distance={9} intensity={0} />

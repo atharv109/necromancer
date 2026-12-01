@@ -10,7 +10,7 @@ import { Canvas } from '@react-three/fiber'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { preloadNecro, type NecroData } from './data'
-import { BOUNDS, CH5, CHAPTER_IDS, CHAPTER_VH, type ChapterId } from './chapters'
+import { BOUNDS, CH5, CHAPTER_IDS, CHAPTER_VH, EX, type ChapterId } from './chapters'
 import { isSignedDistrict } from './labels'
 import { EXPLAIN_LABELS } from './explain'
 import { scrollState, startScroll } from './scroll'
@@ -140,6 +140,37 @@ function ChapterPanel({ id, vh, low, children }: { id: ChapterId; vh: number; lo
   )
 }
 
+/**
+ * Painted foreground frame (brief 2): branches and ivy overhead, grass and
+ * stones at the feet, as a screen-space overlay with a slight scroll
+ * parallax. Faded out over the gate hero and the explainer close-ups so the
+ * stone and the captions keep their backdrop.
+ */
+function ForegroundFrame() {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const clamp = (v: number) => Math.min(1, Math.max(0, v))
+    const tick = () => {
+      const p = scrollState.progress
+      // hidden over the gate hero (before 0.055) and around the explainer band
+      const gateIn = clamp((p - 0.055) / 0.03)
+      const explainOut = clamp(Math.max(0, Math.min(EX.start - p, p - EX.end)) / 0.006)
+      el.style.opacity = String(0.9 * gateIn * explainOut)
+      // slight parallax: drifts up ~18px across the whole walk
+      el.style.transform = `translateY(${((0.5 - p) * 18).toFixed(1)}px)`
+    }
+    gsap.ticker.add(tick)
+    return () => gsap.ticker.remove(tick)
+  }, [])
+  return (
+    <div ref={ref} className="necro-frame" aria-hidden="true">
+      <img src={`${import.meta.env.BASE_URL}art/foreground.webp`} alt="" draggable={false} />
+    </div>
+  )
+}
+
 export default function Necropolis() {
   const caps = useMemo(detectCaps, [])
   const [phase, setPhase] = useState<Phase>('loading')
@@ -252,6 +283,7 @@ export default function Necropolis() {
           </Suspense>
         </div>
       )}
+      {worldReady && !posterMode && !caps.mobile && <ForegroundFrame />}
       {worldReady && (
         <div className="necro-district-labels" ref={labelsRef}>
           {signedDistricts.map((district, i) => (

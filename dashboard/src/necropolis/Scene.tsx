@@ -9,14 +9,14 @@
  */
 import { Suspense, useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { Preload } from '@react-three/drei'
-import { EffectComposer, Bloom, Vignette, Noise } from '@react-three/postprocessing'
+import { Preload, useTexture } from '@react-three/drei'
+import { EffectComposer, Bloom, Vignette, Noise, N8AO } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
 import * as THREE from 'three'
 import { buildRegions, farGeometry, hash32, VARIANT_COUNT, type Region, type GraveState } from './headstones'
 import { isSignedDistrict } from './labels'
 import { CH5, EX, RISE_TRIGGER, RISING_SHOT, mapAuthored } from './chapters'
-import Explainer, { EXPLAIN_BEATS, EXPLAIN_PULL } from './explain'
+import Explainer, { EXPLAIN_BEATS, EXPLAIN_PULL, sealShake } from './explain'
 import { scrollState } from './scroll'
 import type { NecroData } from './data'
 import { useModelGeometry, GRAVE_TARGET_HEIGHT } from './models'
@@ -31,13 +31,15 @@ declare global {
   }
 }
 
-// Cold blue-violet night palette. Fog and background #0E1218 per the brief.
+// Violet night palette, graded toward the painted sky plate (brief 2): the
+// fog/background meets the plate's near-black bottom (~#15171F), and the
+// moonlight and hemisphere bounce read violet like the painted moon.
 const C = {
-  night: new THREE.Color('#0E1218'),
-  moonlight: new THREE.Color('#A9B7E6'),
-  hemiSky: new THREE.Color('#26304E'),
-  hemiGround: new THREE.Color('#14110E'),
-  ambient: new THREE.Color('#1B2233'),
+  night: new THREE.Color('#121320'),
+  moonlight: new THREE.Color('#B2B0DC'),
+  hemiSky: new THREE.Color('#2A3452'),
+  hemiGround: new THREE.Color('#161320'),
+  ambient: new THREE.Color('#1C1A30'),
   dead: new THREE.Color('#8d939e'),
   alive: new THREE.Color('#d8d4c6'),
   far: new THREE.Color('#4b505a'),
@@ -112,7 +114,10 @@ function poseList(): Pose[] {
       { name: 'lightpost-single', right: 4.8, fwd: 2.5, height: 3.2 },
       { name: 'lightpost-single', right: -4.8, fwd: 2.5, height: 3.2 },
     ] },                                                                                     // the crypt close-up
-    { at: 1,     pos: [-155, 1.2, 10], look: [-178, 0, -55] },                               // out in the west rows
+    // out in the west rows. The look is yawed past straight-west so the
+    // second moon (a bearing the twin shot needs but this frame must not
+    // hold, ~51° from the first with its halo) clears the right frame edge
+    { at: 1,     pos: [-155, 1.2, 10], look: [-162.2, 0, -58.5] },
   ]
 }
 
@@ -134,7 +139,7 @@ function CameraRig() {
     () => new THREE.CatmullRomCurve3(poses.map((pose) => new THREE.Vector3(...pose.look)), false, 'catmullrom', 0.4),
     [poses],
   )
-  useFrame(() => {
+  useFrame(({ clock }) => {
     if (new URLSearchParams(window.location.search).get('view') === 'explore') {
       camera.position.set(-150, 1.6, 40)
       camera.lookAt(-196, 1, -40)
@@ -161,6 +166,13 @@ function CameraRig() {
     window.__necroCam = {
       progress: +p.toFixed(4),
       cam: [+camera.position.x.toFixed(1), +camera.position.y.toFixed(1), +camera.position.z.toFixed(1)],
+    }
+    // the seal's stamp thud: a tiny positional jitter while the pulse is live.
+    // Applied after the __necroCam readout so captures stay reproducible.
+    if (sealShake.amp > 0.0005) {
+      const w = clock.elapsedTime * 55
+      camera.position.x += sealShake.amp * Math.sin(w * 2.3) * 0.7
+      camera.position.y += sealShake.amp * Math.sin(w * 1.9 + 1.4) * 0.5
     }
   })
   return null
@@ -649,125 +661,100 @@ function groundTexture(): THREE.CanvasTexture {
   return tex
 }
 
-/** Seeded PRNG (mulberry32): a fixed, well-mixed sequence, so the sky is the same on every load. */
-function mulberry32(seed: number): () => number {
-  let a = seed >>> 0
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0
-    let t = a
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
+/**
+ * Brief 2 — painted parallax layers: the sky plate and the silhouette band
+ * replace the procedural dome, its stars and the moon sprite. Both are flat
+ * painted strips keyed to alpha in scripts/key-magenta.py, wrapped on
+ * cylinders centred on the world: the sky is a 3:1 panorama on two mirrored
+ * 180° halves (mirrored-pair junctions meet on identical edge columns, so the
+ * not-seamless plate never shows an edge), the silhouettes one mirrored tile
+ * stream on a full ring. Both sit beyond the exp2 fog's reach (~150 world
+ * units), so fog is off and their bases blend with the fog line by their own
+ * baked alpha ramps instead.
+ */
+const SKY_R = 700
+/** the painted moon's column in the plate (~14% from the left) and the
+ * bearing the old moon sprite sat at, which the moonlight still matches */
+const SKY_MOON_U = 0.143
+const SKY_MOON_YAW = Math.atan2(-95, -430)
+/** the mirror axes sit on the plate's left edge column (the edge strip is
+ * nearly flat blue-grey mist, so the axis is unreadable); both junctions
+ * therefore meet on that column, and the second moon lands 51° from the
+ * first — a bearing only the rising shot's yaw ever faces */
+const SKY_YAW = SKY_MOON_YAW - Math.PI * (1 - SKY_MOON_U)
+/** the plate bottom sits this far above the ground: above the fov top of the
+ * walk's farthest wall distance, but low enough that the painted moon reads
+ * near its old sprite elevation */
+const SKY_LIFT = 120
+/** synthesized headroom above the plate, in plate pixels: the gate hero's
+ * up-look cleared the plate's top rim and read a dark band, so scripts/
+ * extend-sky.py grows the wall upward out of the top rows' dimming
+ * continuation — the plate's own sky keeps its rows and the rim sits above
+ * every fov top in the walk */
+const SKY_EXT = 350
+const SKY_H = ((Math.PI * SKY_R) / 2172) * (724 + SKY_EXT)
+/** the wall grows upward only, so the painted horizon keeps its world height */
+const SKY_CENTER = SKY_LIFT + (SKY_H - (Math.PI * SKY_R) / 3) / 2
 
-/** Painted sky dome: a gradient from zenith to the fog colour at the horizon, with soft clouds and stars. */
-function skyTexture(): THREE.CanvasTexture {
-  // 2048 wide: the dome spans 360°, so one texel is about 0.18° and a star stays a few pixels on screen
-  const W = 2048
-  const H = 1024
-  const canvas = document.createElement('canvas')
-  canvas.width = W
-  canvas.height = H
-  const g = canvas.getContext('2d')
-  if (g) {
-    // canvas top is the zenith, the middle row is the horizon, which the fog colour meets
-    const gradient = g.createLinearGradient(0, 0, 0, H)
-    gradient.addColorStop(0, '#05070D')
-    gradient.addColorStop(0.25, '#101726')
-    gradient.addColorStop(0.36, '#1A2236')
-    gradient.addColorStop(0.42, '#0E1218')
-    gradient.addColorStop(1, '#0E1218')
-    g.fillStyle = gradient
-    g.fillRect(0, 0, W, H)
-    // stars, clustered toward the zenith; a seeded PRNG keeps them uniformly scattered,
-    // with most small and dim and a few larger and brighter
-    const rand = mulberry32(20261130)
-    for (let i = 0; i < 1400; i++) {
-      const x = rand() * W
-      const y = Math.pow(rand(), 1.4) * 440
-      const r = 0.3 + Math.pow(rand(), 5) * 1.6
-      const a = 0.2 + Math.pow(rand(), 2) * 0.8
-      g.fillStyle = `rgba(226,232,246,${a.toFixed(2)})`
-      g.beginPath()
-      g.arc(x, y, r, 0, Math.PI * 2)
-      g.fill()
-    }
-  }
-  const tex = crisp(new THREE.CanvasTexture(canvas))
-  tex.colorSpace = THREE.SRGBColorSpace
-  return tex
-}
-
-/** A soft round dot, used for the twinkling stars. */
-function dotTexture(): THREE.CanvasTexture {
-  const size = 64
-  const canvas = document.createElement('canvas')
-  canvas.width = size
-  canvas.height = size
-  const g = canvas.getContext('2d')
-  if (g) {
-    const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
-    grad.addColorStop(0, 'rgba(236,240,252,1)')
-    grad.addColorStop(0.3, 'rgba(226,232,246,0.5)')
-    grad.addColorStop(1, 'rgba(226,232,246,0)')
-    g.fillStyle = grad
-    g.fillRect(0, 0, size, size)
-  }
-  return crisp(new THREE.CanvasTexture(canvas))
-}
-
-const TWINKLE_COUNT = 13
-
-/** A few bright stars on the dome that breathe in and out, out of step with each other. */
-function Twinkle() {
-  const tex = useMemo(dotTexture, [])
-  useEffect(() => () => tex.dispose(), [tex])
-  const stars = useMemo(() => {
-    const rand = mulberry32(4242)
-    return Array.from({ length: TWINKLE_COUNT }, () => {
-      const az = rand() * Math.PI * 2
-      const el = (0.15 + rand() * 0.6) * (Math.PI / 2)
-      const d = 640
-      return {
-        position: [Math.cos(el) * Math.cos(az) * d, Math.sin(el) * d, Math.cos(el) * Math.sin(az) * d] as [number, number, number],
-        size: 1.4 + rand() * 1.6,
-        phase: rand() * Math.PI * 2,
-        speed: 0.6 + rand() * 0.8,
-      }
-    })
-  }, [])
-  const mats = useRef<(THREE.SpriteMaterial | null)[]>([])
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime
-    stars.forEach((star, i) => {
-      const m = mats.current[i]
-      if (m) m.opacity = 0.5 + 0.45 * Math.sin(t * star.speed + star.phase)
-    })
-  })
+function SkyPlates() {
+  const maxAniso = useThree((state) => state.gl.capabilities.getMaxAnisotropy())
+  const plate = useTexture(`${import.meta.env.BASE_URL}art/sky.webp`)
+  useMemo(() => {
+    plate.colorSpace = THREE.SRGBColorSpace
+    plate.anisotropy = Math.min(16, maxAniso)
+    plate.wrapS = THREE.RepeatWrapping
+  }, [plate, maxAniso])
+  // the cylinder is seen from inside, which mirrors u: half A carries the
+  // pre-mirrored plate so it reads left-to-right, half B the raw plate (reads
+  // mirrored), and the two junction columns then match. The u wrap needs
+  // RepeatWrapping — ClampToEdge would smear the junction columns.
+  const flipped = useMemo(() => {
+    const tex = plate.clone()
+    tex.wrapS = THREE.RepeatWrapping
+    tex.repeat.x = -1
+    tex.needsUpdate = true
+    return tex
+  }, [plate])
+  const height = SKY_H // a 3:1 plate plus headroom on one half circumference
   return (
-    <>
-      {stars.map((star, i) => (
-        <sprite key={i} position={star.position} scale={[star.size, star.size, 1]}>
-          <spriteMaterial ref={(m: THREE.SpriteMaterial | null) => { mats.current[i] = m }} map={tex} transparent depthWrite={false} blending={THREE.AdditiveBlending} fog={false} />
-        </sprite>
-      ))}
-    </>
-  )
-}
-
-function Sky() {
-  const material = useMemo(
-    () => new THREE.MeshBasicMaterial({ map: skyTexture(), side: THREE.BackSide, depthWrite: false, fog: false }),
-    [],
-  )
-  return (
-    <>
-      <mesh renderOrder={-1} material={material}>
-        <sphereGeometry args={[700, 48, 24]} />
+    <group position={[0, SKY_CENTER, 0]} rotation={[0, SKY_YAW, 0]}>
+      <mesh renderOrder={-1}>
+        <cylinderGeometry args={[SKY_R, SKY_R, height, 64, 1, true, 0, Math.PI]} />
+        <meshBasicMaterial map={flipped} side={THREE.BackSide} fog={false} />
       </mesh>
-      <Twinkle />
-    </>
+      <mesh renderOrder={-1}>
+        <cylinderGeometry args={[SKY_R, SKY_R, height, 64, 1, true, Math.PI, Math.PI]} />
+        <meshBasicMaterial map={plate} side={THREE.BackSide} fog={false} />
+      </mesh>
+    </group>
+  )
+}
+
+/**
+ * The silhouette strip (dead trees, fence, angels, crypt) as one horizon ring:
+ * a full cylinder around the 3D field, the strip mirrored end-to-end so the
+ * repeats read as alternations rather than copies. Its baked base ramp melts
+ * the feet into the fogged ground; the wall's own bottom is buried below.
+ */
+const BAND_R = 340
+const BAND_TILES = 34
+const BAND_H = (2 * Math.PI * BAND_R) / BAND_TILES / 3 // the strip is 3:1
+
+function SilhouetteBand() {
+  const maxAniso = useThree((state) => state.gl.capabilities.getMaxAnisotropy())
+  const strip = useTexture(`${import.meta.env.BASE_URL}art/silhouettes.webp`)
+  useMemo(() => {
+    strip.colorSpace = THREE.SRGBColorSpace
+    strip.anisotropy = Math.min(16, maxAniso)
+    strip.wrapS = THREE.MirroredRepeatWrapping
+    strip.repeat.x = BAND_TILES
+  }, [strip, maxAniso])
+  return (
+    // positioned so the strip's baked fade-out (16% up from its bottom) ends at the ground line
+    <mesh position={[0, BAND_H * 0.34, 0]}>
+      <cylinderGeometry args={[BAND_R, BAND_R, BAND_H, 96, 1, true]} />
+      <meshBasicMaterial map={strip} side={THREE.BackSide} transparent depthWrite={false} fog={false} blending={THREE.CustomBlending} blendEquation={THREE.AddEquation} blendSrc={THREE.OneFactor} blendDst={THREE.OneMinusSrcAlphaFactor} />
+    </mesh>
   )
 }
 
@@ -786,72 +773,6 @@ function Avenue() {
       <planeGeometry attach="geometry" args={[13, 320]} />
       <meshStandardMaterial attach="material" color={C.hemiGround} roughness={1} />
     </mesh>
-  )
-}
-
-/** Stylized moon: a lit disc with craters, a terminator shade on the far side, and a soft halo. */
-function moonTexture(): THREE.CanvasTexture {
-  const size = 256
-  const canvas = document.createElement('canvas')
-  canvas.width = size
-  canvas.height = size
-  const g = canvas.getContext('2d')
-  if (g) {
-    const c = size / 2
-    const r = size * 0.27
-    const halo = g.createRadialGradient(c, c, r, c, c, c)
-    halo.addColorStop(0, 'rgba(176,196,236,0.34)')
-    halo.addColorStop(0.45, 'rgba(150,172,220,0.12)')
-    halo.addColorStop(1, 'rgba(150,172,220,0)')
-    g.fillStyle = halo
-    g.fillRect(0, 0, size, size)
-    g.save()
-    g.beginPath()
-    g.arc(c, c, r, 0, Math.PI * 2)
-    g.clip()
-    const disc = g.createRadialGradient(c - r * 0.3, c - r * 0.3, r * 0.1, c, c, r)
-    disc.addColorStop(0, '#EEF1F8')
-    disc.addColorStop(1, '#AEB8CE')
-    g.fillStyle = disc
-    g.fillRect(0, 0, size, size)
-    // maria and craters: a dark floor with a lit lower rim
-    for (let i = 0; i < 16; i++) {
-      const a = hash32('moon', i, 1) * Math.PI * 2
-      const d = Math.sqrt(hash32('moon', i, 2)) * r * 0.8
-      const cr = r * (0.05 + hash32('moon', i, 3) * 0.14)
-      const x = c + Math.cos(a) * d
-      const y = c + Math.sin(a) * d
-      g.fillStyle = 'rgba(120,130,158,0.32)'
-      g.beginPath()
-      g.arc(x, y, cr, 0, Math.PI * 2)
-      g.fill()
-      g.strokeStyle = 'rgba(255,255,255,0.35)'
-      g.lineWidth = Math.max(1, cr * 0.18)
-      g.beginPath()
-      g.arc(x + cr * 0.12, y + cr * 0.16, cr, Math.PI * 0.1, Math.PI * 0.9)
-      g.stroke()
-    }
-    // terminator: the lit side sits upper-right, so the lower-left limb falls into shade
-    const shade = g.createRadialGradient(c + r * 0.4, c - r * 0.4, r * 0.6, c, c, r)
-    shade.addColorStop(0, 'rgba(14,18,30,0)')
-    shade.addColorStop(1, 'rgba(14,18,30,0.45)')
-    g.fillStyle = shade
-    g.fillRect(0, 0, size, size)
-    g.restore()
-  }
-  return crisp(new THREE.CanvasTexture(canvas))
-}
-
-function Moon() {
-  const tex = useMemo(() => {
-    const map = moonTexture()
-    map.colorSpace = THREE.SRGBColorSpace
-    return map
-  }, [])
-  return (
-    <sprite position={[-95, 128, -430]} scale={[110, 110, 1]}>
-      <spriteMaterial map={tex} transparent depthWrite={false} fog={false} />
-    </sprite>
   )
 }
 
@@ -1061,12 +982,14 @@ function Models({ data, caps, pools, risen, cryptCenter }: {
       ))}
       <RisingMist items={risen} />
       <RisingStones items={risen} totalRisen={data.broughtBack} models={models} material={materials.risen} />
-      <Sky />
+      <Suspense fallback={null}>
+        <SkyPlates />
+        <SilhouetteBand />
+      </Suspense>
       <Ground />
       <Scatter />
       <Avenue />
       <Haze />
-      <Moon />
       <EntranceGate />
       <Prop name="crypt-a" position={[cryptCenter.x, 0, cryptCenter.z]} rotationY={0.35} height={3.4} />
       <Pines />
@@ -1157,6 +1080,7 @@ export default function World({ data, caps, labelsRef, explainRef }: { data: Nec
       <DistrictLabels regions={cleared} labelsRef={labelsRef} />
       {!caps.mobile && !caps.reduced && (
         <EffectComposer multisampling={4}>
+          <N8AO halfRes aoRadius={3} intensity={0.75} />
           <Bloom mipmapBlur resolutionScale={1} intensity={1.5} luminanceThreshold={0.4} luminanceSmoothing={0.3} />
           <Vignette offset={0.26} darkness={0.6} />
           <Noise opacity={0.055} blendFunction={BlendFunction.OVERLAY} />
