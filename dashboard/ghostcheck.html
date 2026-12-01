@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ghost check</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #171226; overflow: hidden; }
+      #root { height: 100%; }
+      canvas { display: block; }
+      #note { position: fixed; left: 8px; top: 8px; color: #9db; font: 12px monospace; z-index: 2; }
+    </style>
+  </head>
+  <body>
+    <div id="note">loading…</div>
+    <div id="root"></div>
+    <script type="module" src="/scripts/ghostcheck-entry.mjs"></script>
+  </body>
+</html>
