@@ -1,6 +1,6 @@
 /**
  * One-off: remove KHR_mesh_quantization from every Meshy GLB in public/models/
- * (full + mid + far, 7 models). GLTFLoader hands quantized buffers to CPU-side
+ * (full + mid + far, 13 models). GLTFLoader hands quantized buffers to CPU-side
  * extraction differently from the GPU path, which broke applyMatrix4-based
  * merges in models.ts (zero or scrambled positions). After this pass every
  * position/normal/uv is real float32 metric data and the raw loader path and
@@ -10,7 +10,7 @@
  * Prints file, tris, bytes + the remaining extensionsUsed per file.
  */
 import { spawnSync } from 'node:child_process'
-import { readFileSync, renameSync, statSync, unlinkSync } from 'node:fs'
+import { existsSync, readFileSync, renameSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -19,7 +19,8 @@ const modelsDir = path.join(dashboardRoot, 'public', 'models')
 const cli = path.join(dashboardRoot, 'node_modules', '@gltf-transform', 'cli', 'bin', 'cli.js')
 const tmp = path.join(modelsDir, '.deq-tmp.glb')
 
-const MODELS = ['headstone-gothic', 'lantern', 'obelisk', 'celtic-cross', 'slab-cracked', 'gate', 'crypt']
+const MODELS = ['headstone-gothic', 'lantern', 'obelisk', 'celtic-cross', 'slab-cracked', 'gate', 'crypt',
+  'rubble', 'fence', 'boulders', 'tree-dead', 'stump', 'sapling']
 const suffixes = ['', '-mid', '-far']
 
 function jsonOf(file) {
@@ -31,6 +32,7 @@ function jsonOf(file) {
 for (const name of MODELS) {
   for (const suffix of suffixes) {
     const file = path.join(modelsDir, `${name}${suffix}.glb`)
+    if (!existsSync(file)) continue
     const before = jsonOf(file)
     const hadQuant = (before.extensionsUsed ?? []).includes('KHR_mesh_quantization')
     const result = spawnSync(process.execPath, [cli, 'dequantize', file, tmp], { encoding: 'utf8' })
