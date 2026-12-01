@@ -6,8 +6,10 @@
  * pixel difference of each LOD against the full model — a silhouette/texture drift
  * signal; a LOD whose silhouette collapses shows up as a large diff.
  *
- * Run from dashboard/: node scripts/model-lod-evidence.mjs
- * PNGs land in ../runs/meshy-evidence/lods/
+ * Run from dashboard/: node scripts/model-lod-evidence.mjs [model]
+ * PNGs land in ../runs/meshy-evidence/lods/. A MODEL argument limits one run
+ * to that model so a capture can be chunked per model (one browser per process);
+ * all 7 models run when the argument is omitted.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -20,7 +22,9 @@ const worktreeRoot = path.resolve(dashboardRoot, '..')
 const outDir = path.join(worktreeRoot, 'runs', 'meshy-evidence', 'lods')
 mkdirSync(outDir, { recursive: true })
 
+const modelFilter = process.argv[2] ?? null
 const MODELS = ['headstone-gothic', 'lantern', 'obelisk', 'celtic-cross', 'slab-cracked', 'gate', 'crypt']
+  .filter((model) => !modelFilter || model === modelFilter)
 const LODS = ['full', 'mid', 'far']
 const angles = ['a', 'b', 'c']
 
@@ -95,3 +99,6 @@ try {
 // pixel drift vs the full LOD is computed by scripts/lod-diff.py (PIL)
 writeFileSync(path.join(outDir, 'turntable-log.json'), JSON.stringify(diffs, null, 2))
 console.log(`evidence: ${outDir} (${diffs.length} frames)`)
+// the finally block closed browser + server, but vite/playwright handles can
+// keep the process alive on Windows; exit explicitly so chunked runs return
+process.exit(0)

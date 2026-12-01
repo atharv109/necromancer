@@ -73,7 +73,12 @@ const TARGETS = [
   ['mid', 3000, null, 2, '0.01'],
   ['far', 1200, 512, 3, '1'],
 ]
-const HERO_FAR_TARGET = { gate: 2400, crypt: 2400 }
+const HERO_FAR_TARGET = { gate: 2400, crypt: 2400, 'headstone-gothic': 2400 }
+// gothic far collapsed its face panel at error 1.0 (interior drift, not silhouette);
+// hero models simplify with a tighter error bound so the panel keeps its volume,
+// lantern's thin frame drifted 3.6% mean off the full mesh at error 1.0 — every
+// flagged model keeps a deviation cap so the geometric check stays in the clean band
+const FAR_ERROR = { gate: '0.02', crypt: '0.02', lantern: '0.02', 'headstone-gothic': '0.008' }
 
 mkdirSync(tmpDir, { recursive: true })
 const rows = []
@@ -84,7 +89,8 @@ try {
     rows.push({ file: `${name}.glb`, tris, bytes: statSync(source).size })
     for (const [lod, target, maxWidth, rounds, error] of TARGETS) {
       const thisTarget = lod === 'far' ? (HERO_FAR_TARGET[name] ?? target) : target
-      simplifyItr(source, path.join(tmpDir, 'simplified.glb'), thisTarget, error, rounds)
+      const thisError = lod === 'far' ? (FAR_ERROR[name] ?? error) : error
+      simplifyItr(source, path.join(tmpDir, 'simplified.glb'), thisTarget, thisError, rounds)
       const simplified = path.join(tmpDir, 'simplified.glb')
       let out = simplified
       if (maxWidth) {

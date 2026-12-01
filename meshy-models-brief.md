@@ -51,3 +51,14 @@ The crypt is detailed only on the front and sides: crypt shots stay front-on or 
 
 ## Report
 Write `meshy-models-report.md` (worktree root): what changed per item, the LOD table, the tri count at the busiest frame, the total model bytes, FPS, evidence paths, and an honest "still wrong" list. Then `hc send t76 "<one line + report path>"`.
+
+## Phase A fixes (reviewer, after a29c4493); do these while you wait for "phase B"
+1. **headstone-gothic-far is broken:** in contacts/headstone-gothic.png, the face panel collapses into a diagonal triangle (row 3). The silhouette diff can't catch interior collapse, so also compare the interior (e.g. per-pixel luminance diff inside the mask, or an edge map) and re-check EVERY far/mid LOD with it. Fix with seam/border locking or a higher target for that model; whatever the tris land at, the face must stay a clean flat panel.
+2. **Ghost doesn't match the spec yet:**
+   - The tail: it's a teardrop tapering to one point. The spec is a dome flowing into a WAVY tapering tail: a scalloped hem/curl that sways, offset to one side like a classic ghost wisp.
+   - The colour: the dome reads tan/orange (the warm light washing it). Keep it bone-white: limit the lantern light's reach on the body, or use a bone-white emissive floor.
+   - The translucency and the verdigris rim glow aren't visible; make the rim clearly green at the edges.
+   - Holding the lantern: it floats beside the body. Add a small stubby arm or nub that holds the lantern's handle.
+   - Chunkier and friendlier: slightly wider and squatter.
+   Re-render the 3 angles and look at them.
+Commit, hc send t76 "phase A fixes done: ...", and keep waiting for "phase B".

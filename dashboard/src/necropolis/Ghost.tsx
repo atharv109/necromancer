@@ -25,13 +25,40 @@ function buildGhostProfile(): THREE.Vector2[] {
       // upper half: hemisphere of radius DOME_R centered at y = 0.5
       r = DOME_R * Math.sqrt(Math.max(0, 1 - ((y - 0.5) / DOME_R) ** 2))
     } else {
-      // lower half: tapering tail with a soft radial wave
+      // lower half: gentle taper — stays thick, the hem post-process does the waves
       const t = y / 0.5
-      r = DOME_R * t ** 1.35 * (1 + 0.13 * Math.sin((1 - t) * 7.5))
+      r = DOME_R * (0.3 + 0.7 * t ** 1.25)
     }
     points.push(new THREE.Vector2(Math.max(0.001, r), y))
   }
   return points
+}
+
+/**
+ * Post-process the lathe: a scalloped hem (radial wave near y = 0) and a lean
+ * that pushes the lower tail to one side, like a classic ghost wisp.
+ */
+function applyHem(geometry: THREE.LatheGeometry): THREE.LatheGeometry {
+  const pos = geometry.attributes.position as THREE.BufferAttribute
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i)
+    const y = pos.getY(i)
+    const z = pos.getZ(i)
+    const theta = Math.atan2(z, x)
+    // scalloped hem: radial wave fading out by y ≈ 0.4
+    const hem = Math.max(0, 1 - y / 0.4) ** 1.5
+    const scallop = 1 + 0.12 * hem * Math.sin(theta * 5 + 0.6)
+    pos.setX(i, x * scallop)
+    pos.setZ(i, z * scallop)
+    // tail lean to one side, growing downward
+    pos.setX(i, x * scallop - 0.26 * (1 - y) ** 2)
+  }
+  pos.needsUpdate = true
+  // chunky proportions: wider and squatter, baked into the geometry so the
+  // face and lantern offsets stay in the same local space
+  geometry.scale(1.16, 0.93, 1.16)
+  geometry.computeVertexNormals()
+  return geometry
 }
 
 /** wobble weight: 0 at the head (face stays readable) growing toward the tail */
@@ -44,7 +71,7 @@ export default function Ghost(props: ThreeElements['group']) {
   const timeUniform = useMemo(() => ({ value: 0 }), [])
   const groupRef = useRef<THREE.Group>(null)
 
-  const bodyGeometry = useMemo(() => new THREE.LatheGeometry(buildGhostProfile(), 72), [])
+  const bodyGeometry = useMemo(() => applyHem(new THREE.LatheGeometry(buildGhostProfile(), 72)), [])
 
   const bodyMaterial = useMemo(() => {
     const material = new THREE.MeshPhysicalMaterial({
@@ -52,12 +79,12 @@ export default function Ghost(props: ThreeElements['group']) {
       roughness: 0.52,
       metalness: 0.0,
       transparent: true,
-      opacity: 0.94,
+      opacity: 0.9,
       depthWrite: true,
     })
     material.onBeforeCompile = (shader) => {
       shader.uniforms.uTime = timeUniform
-      shader.uniforms.uRimColor = { value: new THREE.Color('#7fd6a4') }
+      shader.uniforms.uRimColor = { value: new THREE.Color('#5ee6a2') }
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', `#include <common>
           uniform float uTime;
@@ -74,8 +101,8 @@ export default function Ghost(props: ThreeElements['group']) {
         .replace(
           '#include <emissivemap_fragment>',
           `#include <emissivemap_fragment>
-          float ghostFres = pow(1.0 - saturate(dot(normalize(vNormal), normalize(vViewPosition))), 3.0);
-          totalEmissiveRadiance += uRimColor * ghostFres * 1.15;
+          float ghostFres = pow(1.0 - saturate(dot(normalize(vNormal), normalize(vViewPosition))), 7.0);
+          totalEmissiveRadiance += uRimColor * ghostFres * 1.5;
         `,
         )
     }
@@ -115,23 +142,28 @@ export default function Ghost(props: ThreeElements['group']) {
     <group {...props}>
       <group ref={groupRef}>
         <mesh geometry={bodyGeometry} material={bodyMaterial} />
+        {/* stubby arm reaching from the shoulder to the lantern's handle */}
+        <mesh position={[0.55, 0.55, 0.1]} rotation={[0, 0, -0.05]} scale={[0.25, 0.058, 0.058]} material={bodyMaterial}>
+          <sphereGeometry args={[0.5, 20, 14]} />
+        </mesh>
         {/* face: two dark ovals + a small smile; the head barely wobbles */}
-        <mesh position={[-0.16, 0.66, 0.482]} scale={[1.0, 1.45, 0.35]}>
+        <mesh position={[-0.175, 0.61, 0.5]} scale={[1.0, 1.45, 0.22]}>
           <sphereGeometry args={[0.055, 24, 16]} />
           <meshStandardMaterial color="#241f2c" roughness={0.6} />
         </mesh>
-        <mesh position={[0.16, 0.66, 0.482]} scale={[1.0, 1.45, 0.35]}>
+        <mesh position={[0.175, 0.61, 0.5]} scale={[1.0, 1.45, 0.22]}>
           <sphereGeometry args={[0.055, 24, 16]} />
           <meshStandardMaterial color="#241f2c" roughness={0.6} />
         </mesh>
-        <mesh position={[0, 0.52, 0.5]} rotation={[0, 0, Math.PI + (Math.PI - Math.PI * 0.55) / 2]}>
+        <mesh position={[0, 0.478, 0.55]} rotation={[0, 0, Math.PI + (Math.PI - Math.PI * 0.55) / 2]}>
           <torusGeometry args={[0.085, 0.011, 8, 28, Math.PI * 0.55]} />
           <meshStandardMaterial color="#241f2c" roughness={0.6} />
         </mesh>
-        {/* carried lantern, mid LOD, warm point light inside — hip height, clear of the face */}
-        <group position={[0.42, 0.2, 0.2]}>
+        {/* carried lantern, mid LOD, warm point light bounded so the body
+            keeps its bone-white (the light lives inside the glass) */}
+        <group position={[0.63, 0.32, 0.12]}>
           <primitive object={lantern} />
-          <pointLight color="#ffb168" intensity={2.4} distance={5.5} decay={1.8} />
+          <pointLight color="#ffb168" intensity={3.6} distance={0.9} decay={2.4} />
         </group>
       </group>
     </group>
