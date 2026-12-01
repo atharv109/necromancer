@@ -154,10 +154,13 @@ function ForegroundFrame() {
     const clamp = (v: number) => Math.min(1, Math.max(0, v))
     const tick = () => {
       const p = scrollState.progress
-      // hidden over the gate hero (before 0.055) and around the explainer band
+      // hidden over the gate hero (before 0.055) and across the explainer band;
+      // outside the band the larger of the two distances is positive and the
+      // frame fades in over 0.006 of the walk (the earlier max(0, min(...))
+      // form was never positive, so the overlay never showed at all)
       const gateIn = clamp((p - 0.055) / 0.03)
-      const explainOut = clamp(Math.max(0, Math.min(EX.start - p, p - EX.end)) / 0.006)
-      el.style.opacity = String(0.9 * gateIn * explainOut)
+      const explainOut = clamp(Math.max(EX.start - p, p - EX.end) / 0.006)
+      el.style.opacity = String(1 * gateIn * explainOut)
       // slight parallax: drifts up ~18px across the whole walk
       el.style.transform = `translateY(${((0.5 - p) * 18).toFixed(1)}px)`
     }

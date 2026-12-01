@@ -36,6 +36,10 @@ declare global {
 // moonlight and hemisphere bounce read violet like the painted moon.
 const C = {
   night: new THREE.Color('#121320'),
+  /** the exp2 fog settles distant ground into this washed violet-grey mist
+   * instead of near-black, so the wide shots' flats read as a floor and the
+   * band's feet melt into it (the plate's own horizon mist is lighter still) */
+  mist: new THREE.Color('#2b2a3d'),
   moonlight: new THREE.Color('#B2B0DC'),
   hemiSky: new THREE.Color('#2A3452'),
   hemiGround: new THREE.Color('#161320'),
@@ -80,7 +84,7 @@ type Pose = {
  */
 function poseList(): Pose[] {
   return [
-    { at: 0,     pos: [0, 1.3, 164],  look: [0, 0, 50] },                                    // the gate (hero)
+    { at: 0,     pos: [0, 1.3, 164],  look: [0, 0, 50], pitch: 0 },                          // the gate (hero): level shot so no corner grazes the headroom; the mirrored half's copy of the moon is erased (art/sky-a.webp), so no twin can enter the frame
     { at: mapAuthored(0.12),  pos: [0, 1.2, 104],  look: [0, 0, -10], frame: [
       { name: 'pine', right: 7.5, fwd: 4, height: 9 },
       { name: 'pine-crooked', right: -8, fwd: 2, height: 8 },
@@ -114,10 +118,10 @@ function poseList(): Pose[] {
       { name: 'lightpost-single', right: 4.8, fwd: 2.5, height: 3.2 },
       { name: 'lightpost-single', right: -4.8, fwd: 2.5, height: 3.2 },
     ] },                                                                                     // the crypt close-up
-    // out in the west rows. The look is yawed past straight-west so the
-    // second moon (a bearing the twin shot needs but this frame must not
-    // hold, ~51° from the first with its halo) clears the right frame edge
-    { at: 1,     pos: [-155, 1.2, 10], look: [-162.2, 0, -58.5] },
+    // out in the west rows. One moon centred (the mirrored pair still paints
+    // its twin 51° away, and this look puts it past the left frame edge), and
+    // the pitch brought below the plate's top rim so no corner grazes it
+    { at: 1,     pos: [-155, 1.2, 10], look: [-162.2, 0, -58.5], pitch: -0.02 },
   ]
 }
 
@@ -434,8 +438,11 @@ function RisingStones({ items, totalRisen, models, material }: {
     }
     const risenFrac = clamp01(t / (RISE_STAGGER + RISE_DURATION))
     // 3.2 blew the stones into flat mint blobs under bloom; ~1.7 keeps
-    // the headstone silhouette inside the glow
-    material.emissiveIntensity = 0.8 + risenFrac * 0.9
+    // the headstone silhouette inside the glow. After the rise completes the
+    // glow tapers back: at the crypt close-up range a 1.7 emissive face read
+    // as a flat mint patch, and the settled rows read better as dim moss.
+    const settled = clamp01((t - (RISE_STAGGER + RISE_DURATION)) / 1.8)
+    material.emissiveIntensity = 0.8 + risenFrac * 0.9 - settled * 0.85
     if (window.__necro) {
       window.__necroRise = {
         progress: +scrollState.progress.toFixed(4),
@@ -688,26 +695,39 @@ const SKY_YAW = SKY_MOON_YAW - Math.PI * (1 - SKY_MOON_U)
 const SKY_LIFT = 120
 /** synthesized headroom above the plate, in plate pixels: the gate hero's
  * up-look cleared the plate's top rim and read a dark band, so scripts/
- * extend-sky.py grows the wall upward out of the top rows' dimming
- * continuation — the plate's own sky keeps its rows and the rim sits above
- * every fov top in the walk */
+ * extend-sky.py grows the wall upward out of the top rows' per-column
+ * continuation (the rim line vanishes entirely; the columns converge to one
+ * flat night colour only in the headroom's top third) — and beyond the wall's
+ * top the covering dome takes over, so no pose can ever see past the plate
+ * into the void */
 const SKY_EXT = 350
 const SKY_H = ((Math.PI * SKY_R) / 2172) * (724 + SKY_EXT)
 /** the wall grows upward only, so the painted horizon keeps its world height */
 const SKY_CENTER = SKY_LIFT + (SKY_H - (Math.PI * SKY_R) / 3) / 2
+/** the headroom's converged top colour (scripts/extend-sky.py prints it);
+ * the dome and the flattened junction edges settle into it */
+const SKY_NIGHT = '#363350'
 
 function SkyPlates() {
   const maxAniso = useThree((state) => state.gl.capabilities.getMaxAnisotropy())
-  const plate = useTexture(`${import.meta.env.BASE_URL}art/sky.webp`)
-  useMemo(() => {
-    plate.colorSpace = THREE.SRGBColorSpace
-    plate.anisotropy = Math.min(16, maxAniso)
-    plate.wrapS = THREE.RepeatWrapping
-  }, [plate, maxAniso])
+  const raw = useTexture([
+    `${import.meta.env.BASE_URL}art/sky.webp`,    // the moon lives here; it goes to the mirrored half
+    `${import.meta.env.BASE_URL}art/sky-a.webp`,  // its copy on the raw half is erased in scripts/extend-sky.py,
+  ])                                              // so the wall holds the moon once regardless of pose
+  const [plate, alt] = useMemo(() => {
+    const [a, b] = raw
+    for (const t of [a, b]) {
+      t.colorSpace = THREE.SRGBColorSpace
+      t.anisotropy = Math.min(16, maxAniso)
+      t.wrapS = THREE.RepeatWrapping
+    }
+    return [a, b]
+  }, [raw, maxAniso])
   // the cylinder is seen from inside, which mirrors u: half A carries the
-  // pre-mirrored plate so it reads left-to-right, half B the raw plate (reads
-  // mirrored), and the two junction columns then match. The u wrap needs
-  // RepeatWrapping — ClampToEdge would smear the junction columns.
+  // pre-mirrored plate so it reads left-to-right (the painted moon lives in
+  // this half), half B the moon-erased plate (reads mirrored), and the two
+  // junction columns then match. The u wrap needs RepeatWrapping —
+  // ClampToEdge would smear the junction columns.
   const flipped = useMemo(() => {
     const tex = plate.clone()
     tex.wrapS = THREE.RepeatWrapping
@@ -724,7 +744,13 @@ function SkyPlates() {
       </mesh>
       <mesh renderOrder={-1}>
         <cylinderGeometry args={[SKY_R, SKY_R, height, 64, 1, true, Math.PI, Math.PI]} />
-        <meshBasicMaterial map={plate} side={THREE.BackSide} fog={false} />
+        <meshBasicMaterial map={alt} side={THREE.BackSide} fog={false} />
+      </mesh>
+      {/* the dome: past the wall's top rim the columns have already converged
+      to the flat night colour, so the seam is unreadable from any pose */}
+      <mesh renderOrder={-1} position={[0, SKY_H / 2, 0]}>
+        <sphereGeometry args={[SKY_R, 32, 24, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshBasicMaterial color={SKY_NIGHT} side={THREE.BackSide} fog={false} depthWrite={false} />
       </mesh>
     </group>
   )
@@ -739,7 +765,6 @@ function SkyPlates() {
 const BAND_R = 340
 const BAND_TILES = 34
 const BAND_H = (2 * Math.PI * BAND_R) / BAND_TILES / 3 // the strip is 3:1
-
 function SilhouetteBand() {
   const maxAniso = useThree((state) => state.gl.capabilities.getMaxAnisotropy())
   const strip = useTexture(`${import.meta.env.BASE_URL}art/silhouettes.webp`)
@@ -915,7 +940,7 @@ function Moonlight({ shadows }: { shadows: boolean }) {
       intensity={2.4}
       color={C.moonlight}
       castShadow={shadows}
-      shadow-mapSize={[2048, 2048]}
+      shadow-mapSize={[1024, 1024]}
       shadow-camera-near={20}
       shadow-camera-far={460}
       shadow-camera-left={-170}
@@ -1069,7 +1094,7 @@ export default function World({ data, caps, labelsRef, explainRef }: { data: Nec
   return (
     <>
       <color attach="background" args={[C.night]} />
-      <fogExp2 attach="fog" args={[C.night, 0.0105]} />
+      <fogExp2 attach="fog" args={[C.mist, 0.0095]} />
       <Suspense>
         <Models data={data} caps={caps} pools={pools} risen={risen} cryptCenter={cryptCenter} />
       </Suspense>
@@ -1079,9 +1104,9 @@ export default function World({ data, caps, labelsRef, explainRef }: { data: Nec
       <CameraRig />
       <DistrictLabels regions={cleared} labelsRef={labelsRef} />
       {!caps.mobile && !caps.reduced && (
-        <EffectComposer multisampling={4}>
+        <EffectComposer multisampling={2}>
           <N8AO halfRes aoRadius={3} intensity={0.75} />
-          <Bloom mipmapBlur resolutionScale={1} intensity={1.5} luminanceThreshold={0.4} luminanceSmoothing={0.3} />
+          <Bloom mipmapBlur resolutionScale={0.5} intensity={1.5} luminanceThreshold={0.4} luminanceSmoothing={0.3} />
           <Vignette offset={0.26} darkness={0.6} />
           <Noise opacity={0.055} blendFunction={BlendFunction.OVERLAY} />
         </EffectComposer>
