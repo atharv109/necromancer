@@ -331,3 +331,49 @@ Verification: `npm run build` green (16.3s); walk re-run fresh (27 walk + 10 ran
 first), every frame LOOKed at zoomed; `check-scroll-frames.py` 37 frames none empty; contrast 43 runs 0 fails,
 worst 3.32:1 (floor 3.0); render-art-report 10/10 checks passed; FPS 13/13/12 at 0.08/0.3/0.55 (round 5 was
 11-13 — no regression, sky-only texture change, same draw calls); sky.webp 105 KB, sky-a.webp 89 KB (≪1.5 MB).
+
+**Round 6 follow-up (t76 review: v-0812 hard vertical edge):** the reviewer's edge was the sky-a ERASE
+BOUNDARY: erasing disk+halo squeezed a bright-kept-halo -> clone-tone step into the melt..rim gap (cols
+140..205, ~40 lum over ~30 cols in the moon rows). Fix (still sky-only, `extend-sky.py`):
+- the erase is now DISK-ONLY - the halo is kept, because it is the same pixels the moon half carries
+  (junction-identical by design), so the fill boundary is a radial fade instead of a squeezed vertical step;
+- the hole's tone is a normalized DIFFUSION (24 passes of radius-90 2D fills) that relaxes from the hole's own
+  rim, so it can never read darker than the halo beside it (a single wide window diluted the thin bright rim
+  and left a dark donut; a per-row fill pulled the tone to the darker rows right);
+- the clone texture is added as a ZERO-MEAN high-pass inside the mask (the raw high-pass leaned -9..-17 at the
+  hole's fades and darkened the fill).
+Measured: the moon-row column profile across the old step is now smooth (96/114/105/89/91/98/98/88/83/92/97 at
+the moon rows vs 157/183/215/196 on the un-erased half - the disk reads as natural glow cloud); junction donor
+still identical (col 0/1/2 diff 0.00). Frames: v-0813 (the rising bearing) has no vertical edge; v-0000, v-0471,
+v-0722, v-0859, v-0903, v-1000 re-reviewed plus every remaining walk + random frame pixel-scanned (all
+non-scrollbar deviations <3 lum). checks: build green, walk 25+10 fresh none empty, contrast 44 runs 0 fails
+worst 3.3:1, FPS 13/13/11, art report 10/10; sky.webp 105 KB, sky-a.webp 96 KB.
+
+Round 6 follow-up 2 (reviewer round 6c/6d - dead moon + far-right streak), sky-only, no deploy:
+- "dead moon" (eclipse): a kept halo around the erased disk read as a ring of halo + thin crescent rim around an
+  empty disc (x ~1000-1250, y 50-300 at 1080p). The erase now covers DISK + HALO with a purely RADIAL mask:
+  everything inside ERASE_INNER 170 is fully replaced (past the disk rim, so no crescent survives) and the halo
+  fades out radially to the surrounding cloud tone by ERASE_OUTER 330. The old column gate is GONE - a gate that
+  partly kept the halo inside cols 140..206 left a bright vertical strip with a hard right edge where the gate
+  hit 1.0 (visible in the texture zoom). The junction stays identical purely through the donor copy (the melt
+  strip cols 0..120 plus its smoothstep tail is all <=140, so every changed column is donor-overridden; the
+  final wall's cols 0..140 are byte-identical to the moon half).
+- the pale vertical column the DOM-hidden probe exposed last round: the 2D diffusion tone was one flat ~95..100
+  dome, far brighter than the dark top sky, so its top half read as a column at the rising bearing. Tone is now
+  PER-ROW (each row filled from its own clean columns, radius 520) plus a radial GLOW continuation: the kept
+  halo's excess over its row's cloud tone (measured at the kept strip cols 120..140) is inherited at full
+  strength inside ERASE_INNER and decays to zero by ERASE_OUTER (multiplicative, capped 1.8, so the row hue is
+  kept and the glow vanishes wherever the kept content does not exceed the row's cloud tone - no glow at the
+  dark top rows).
+- measured: erased tone 70..88 at the dark top rows (ambient 56..96), 110..125 at the moon rows (kept arcs
+  105..135), 98..117 at the band rows - it tracks its row instead of a flat dome; worst 1-col luminance gradient
+  in the final wall at the moon rows is 9.7 lum; v-0813's sky band has no non-scrollbar column deviation > ~1.1
+  lum; junction donor identical (col 0 diff 0.00 by construction).
+- frames: v-0813 dead-moon crop is plain fog/cloud, no ring/rim/crescent; v-0767, v-0859, v-1000, r-01, r-07
+  crops clean. Two residuals confirmed pre-existing, out of sky-texture scope (Scene.tsx side, per the round-6
+  residual note): the theta-pi seam boundary at the rising (the moon half's kept halo ending against the raw
+  half's erased sky - donor cols 0..140 byte-identical plus sky.webp byte-identical, so unchanged from the build
+  you reviewed), and the thin 1px tilted streak at x~1620, y~300-560 (survives the DOM-hidden probe at 0.813 ->
+  WebGL render class, no texture column deviation).
+- checks: build green (20.5s), sweep 21 none empty, walk 27+10 fresh none empty, contrast 46 runs 0 fails worst
+  3.32:1, FPS 13/13/12, art report 10/10; sky.webp 105 KB unchanged, sky-a.webp 91 KB.
