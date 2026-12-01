@@ -15,6 +15,7 @@ export const MODEL_FILES = [
   'gravestone-cross', 'gravestone-decorative',
   'crypt-a', 'fence-gate', 'border-pillar', 'pillar-square',
   'pine', 'pine-crooked', 'lightpost-single', 'lightpost-double',
+  'lantern-candle',
 ] as const
 
 export const modelUrl = (name: string) => `${base}models/${name}.glb`

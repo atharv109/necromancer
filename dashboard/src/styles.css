@@ -382,7 +382,8 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 }
 
 /* district names, drawn above the canvas and above nothing the 3D scene can cover */
-/* ezodf explainer: short in-world captions, projected from the stage each frame */
+/* ezodf explainer: one caption at a time, held in a fixed lower-third line —
+   large display text with a soft glow, no plate, always above the 3D frame */
 .necro-explain-labels {
   position: fixed;
   inset: 0;
@@ -391,19 +392,32 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   overflow: hidden;
 }
 
-.necro-explain-label {
+/* one soft scrim across the safe zone, not a plate per caption: the bone
+   display text must read over the lit ground of the close-ups too */
+.necro-explain-labels::before {
+  content: '';
   position: absolute;
   left: 0;
-  top: 0;
-  white-space: nowrap;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  background: linear-gradient(180deg, rgba(8, 10, 14, 0) 0%, rgba(8, 10, 14, 0.62) 55%, rgba(8, 10, 14, 0.74) 100%);
+}
+
+.necro-explain-label {
+  position: absolute;
+  left: 50%;
+  bottom: 17%;
+  transform: translateX(-50%);
+  max-width: min(92vw, 22em);
+  text-align: center;
   font-family: var(--fraktur);
-  font-size: clamp(1.3rem, 1.6vw, 2rem);
+  font-size: clamp(2rem, 1rem + 2.4vw, 3.4rem);
+  line-height: 1.15;
   color: var(--bone);
-  /* a dark plate behind each caption keeps it readable over the stage's glow; a spread shadow, not padding, so the plate sits outside the text box */
-  box-shadow: 0 0 0 16px rgba(8, 10, 14, 0.78);
-  border-radius: 2px;
+  text-shadow: 0 0 18px rgba(127, 184, 160, 0.4), 0 2px 14px rgba(8, 10, 14, 0.9), 0 0 4px rgba(8, 10, 14, 0.85);
   visibility: hidden;
-  will-change: transform, opacity;
+  will-change: opacity;
 }
 
 .necro-district-labels {

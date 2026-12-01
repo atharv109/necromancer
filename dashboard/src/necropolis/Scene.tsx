@@ -91,7 +91,9 @@ function poseList(): Pose[] {
       look: beat.look,
       pitch: beat.pitch,
     })),
-    { at: EX.end, pos: EXPLAIN_PULL.pos, look: EXPLAIN_PULL.look },
+    // the pull-back lands on the stone in the city: pitched down from the
+    // horizon so the stone is the subject, the graves around it
+    { at: EX.end, pos: EXPLAIN_PULL.pos, look: EXPLAIN_PULL.look, pitch: -0.24 },
     { at: mapAuthored(0.216), pos: [-78.4, 1.2, 92.8], look: [-69.4, 0, 82.1], frame: [
       { name: 'pine', right: 5.2, fwd: 5, height: 9 },
       { name: 'lightpost-single', right: -4.5, fwd: 6, height: 3.2 },
