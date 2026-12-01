@@ -62,3 +62,14 @@ Write `meshy-models-report.md` (worktree root): what changed per item, the LOD t
    - Chunkier and friendlier: slightly wider and squatter.
    Re-render the 3 angles and look at them.
 Commit, hc send t76 "phase A fixes done: ...", and keep waiting for "phase B".
+
+## Phase B review (reviewer, after ed41024e on art-pass)
+Good: the gothic stone with the carving, the gate in the hero, the rune ring now reads as runes, the wax seal, the ghost carrying the lantern with a beam on the stone.
+Fix:
+1. **Black band at the top ~25% of the frame** in v-0452 (pull-back) and v-0931: new; not in t7d's round-5/6 walks. Find out whether it's a DOM panel or the canvas, and fix it. It isn't a sampling artifact if a visitor can see it.
+2. **Ghost blown out:** in the explainer it reads as a glowing yellow-white blob (bloom + the lantern light). It should be bone-white with a visible GREEN rim, and the lantern the only warm hot spot. Exclude the body from bloom, or lower its emissive and the light's reach on it.
+3. **Ghost missing from the gate hero** (brief item 4). Add it near the gate, small, clear of the title text.
+4. **Crack:** it now reads as a thin vertical orange stick down the stone's right edge. Make it a real jagged fracture across the face panel (diagonal, through the panel, not along the edge, not crossing the "ezodf" glyphs).
+5. **Tally layout on the gothic panel:** the number is small, "tests" sits on the panel's bottom moulding, and in the seal beat the wax seal covers "tests". Re-space: number bigger, "tests" on the flat panel, seal below "tests" on the base/plinth or the panel's bottom.
+6. Contrast flakes: add the settle-wait in the walker (scripts/visitor-scroll.mjs), so contrast runs pass deterministically.
+Merge dashboard again before the build (t7d is still fixing a sky seam visible in v-0792/v-0815; don't touch the sky). Deploy art-pass, append to the report, hc send t76.
