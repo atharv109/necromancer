@@ -7,6 +7,7 @@ import { GATE } from './geometry'
 import './home25d.css' // before chapter imports: chapter css must be able to override shell primitives
 import Ch2How from './chapters/Ch2How'
 import Ch3Ezodf from './chapters/Ch3Ezodf'
+import Ch4Rising from './chapters/Ch4Rising'
 import Ch6Kiro from './chapters/Ch6Kiro'
 
 type IndexData = {
@@ -221,6 +222,8 @@ export default function Home25D() {
       <Ch2How />
       {/* 3 · THE CLEARING */}
       <Ch3Ezodf />
+      {/* 4 · THE RISING */}
+      <Ch4Rising />
       {/* 6 · BUILT WITH KIRO */}
       <Ch6Kiro />
 
