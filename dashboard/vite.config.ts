@@ -13,10 +13,14 @@ try {
   /* junction missing: the dev server will surface it */
 }
 
+const projectRoot = fileURLToPath(new URL('./', import.meta.url))
+
 export default defineConfig({
   server: {
     fs: {
-      allow: [nodeModules, realNodeModules],
+      // project root: worktrees of this repo are not the implicit workspace
+      // root, so without it the dev server 403s on the worktree's own files
+      allow: [projectRoot, nodeModules, realNodeModules],
     },
   },
   plugins: [
