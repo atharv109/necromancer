@@ -1,0 +1,101 @@
+/* Chapter 4 — THE RISING. Tokens only: --n-* on .home25d, shell primitives
+   (.pin-wrap, .layer, .ch-heading, .mascot) and styles.css root tokens. */
+
+/* scene: the same clean night-sky plate as the hero, dimmed for the field
+   (sky-a.webp has baked-in seam lines that show at this dim level) */
+.home25d .ch-rising .rising-sky img { filter: brightness(.45) saturate(.85); }
+
+/* four parallax terrace rows of graves; all rows use the dark-1/risen pair so
+   the glow swap is real art, alternating a horizontal mirror for variety */
+.home25d .ch-rising .rising-field { position: absolute; inset: 0; pointer-events: none; }
+.home25d .ch-rising .grave-row {
+  position: absolute; left: 50%; translate: -50% 0; z-index: 2;
+  will-change: transform, opacity;
+}
+.home25d .ch-rising .grave-row img { width: 100%; height: auto; display: block; }
+.home25d .ch-rising .grave-row .glow { position: absolute; left: 0; top: 0; }
+.home25d .ch-rising .grave-row.flip img { transform: scaleX(-1); }
+.home25d .ch-rising .row-4 { width: 78%; bottom: 40%; }
+.home25d .ch-rising .row-4 img { filter: brightness(.6); }
+.home25d .ch-rising .row-3 { width: 92%; bottom: 24%; }
+.home25d .ch-rising .row-3 img { filter: brightness(.8); }
+.home25d .ch-rising .row-2 { width: 106%; bottom: 10%; }
+.home25d .ch-rising .row-1 { width: 124%; bottom: -2%; z-index: 3; }
+
+/* hover targets live inside the un-flipped front row so they track its transform */
+.home25d .ch-rising .grave-spot {
+  position: absolute; width: 5.5%; height: 55%; pointer-events: auto; z-index: 5;
+  display: block; background: none; border: 0; padding: 0; cursor: pointer;
+}
+.home25d .ch-rising .grave-spot:focus-visible {
+  outline: 1px dashed color-mix(in srgb, var(--bone) 60%, transparent);
+}
+
+/* grave tooltip: one shared element, anchored inside the pinned section */
+.home25d .grave-tip {
+  position: absolute; z-index: 40; transform: translate(-50%, calc(-100% - 14px));
+  padding: .5rem .75rem; border-radius: 3px; text-align: center; pointer-events: none;
+  background: color-mix(in srgb, var(--h-night) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bone) 26%, transparent);
+  box-shadow: 0 6px 24px rgba(10, 8, 6, .6);
+  display: flex; flex-direction: column; gap: .15rem;
+}
+.home25d .grave-tip-name {
+  font-family: var(--mono); font-size: .92rem; color: var(--n-text);
+}
+.home25d .grave-tip-verdict {
+  font-size: var(--n-label-size); letter-spacing: var(--n-label-track);
+  text-transform: uppercase; color: var(--n-label);
+}
+.home25d .grave-tip-hint { font-size: .78rem; color: var(--n-text-dim); }
+
+/* text block: the chapter's one question, answered in plain words */
+.home25d .ch-rising .rising-head {
+  position: absolute; left: 0; right: 0; top: calc(2.5vh + 108px); z-index: 10;
+  text-align: center; pointer-events: none; text-shadow: var(--n-text-shadow);
+  padding: 0 4vw;
+}
+@media (min-width: 1001px) {
+  .home25d .ch-rising .rising-head { top: calc(2.5vh + 126px); }
+}
+@media (max-width: 720px) {
+  .home25d .ch-rising .rising-head { top: calc(2.5vh + 150px); }
+}
+.home25d .ch-rising .rising-head::before {
+  content: ''; position: absolute; z-index: -1; inset: -9rem -12vw -7rem;
+  background: var(--n-scrim);
+}
+.home25d .ch-rising .rising-q {
+  margin: 0; font-size: var(--n-tagline-size); color: var(--n-text);
+}
+.home25d .ch-rising .rising-count {
+  margin: .4rem 0 0; font-family: var(--fraktur); font-weight: 400;
+  font-size: clamp(3.6rem, 1rem + 8vw, 9.5rem); line-height: 1; color: var(--n-text);
+}
+.home25d .ch-rising .rising-sub {
+  margin: .4rem auto 0; max-width: 30ch; font-size: var(--n-body-size); color: var(--n-text-dim);
+}
+/* breakdown chips: carved-stone labels with plain words */
+.home25d .ch-rising .rising-chips {
+  display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center;
+  margin: 1.1rem 0 0; padding: 0; list-style: none;
+}
+.home25d .ch-rising .rising-chip {
+  font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
+  color: var(--n-label); padding: .45rem .8rem; border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--bone) 30%, transparent);
+  background: color-mix(in srgb, var(--h-night) 55%, transparent);
+}
+.home25d .ch-rising .rising-chip strong { color: var(--n-text); font-weight: 600; margin-right: .2em; }
+
+/* the site mascot waves over the field (ghost in every section) */
+.home25d .ch-rising .rising-mascot { right: 7vw; bottom: 42%; width: 96px; }
+
+@media (max-width: 720px) {
+  .home25d .ch-rising .rising-mascot { width: 64px; right: 4vw; bottom: 46%; }
+  .home25d .ch-rising .grave-spot { height: 40%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home25d .ch-rising .rising-mascot { animation: none; }
+}

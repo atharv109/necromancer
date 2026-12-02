@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { useData } from '../catalog'
 import { GATE } from './geometry'
+import Ch4Rising from './chapters/Ch4Rising'
 import './home25d.css'
 
 type IndexData = {
@@ -198,6 +199,9 @@ export default function Home25D() {
           </div>
         </div>
       </section>
+
+      {/* 4 · THE RISING */}
+      <Ch4Rising />
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
     </div>
