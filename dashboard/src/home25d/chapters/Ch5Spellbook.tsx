@@ -23,6 +23,12 @@ function whatBroke(ruleId: string) {
     : 'the tests ran on old Python idioms'
 }
 
+// count as a number word for prose ("Twelve spells"); falls back to digits
+const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty']
+function numWord(n: number) {
+  return WORDS[n] ?? String(n)
+}
+
 type Versioneer = {
   rule: string
   url: string
@@ -37,6 +43,10 @@ export default function Ch5Spellbook() {
   const versioneer = useData<Versioneer>('versioneer.json')?.data
   const [active, setActive] = useState(0)
   const current = spells[active]
+  const versioneerCount = versioneer?.rows.length
+  // superlative stays honest: computed, only rendered if r012 really is the max
+  const r012 = spells.find((s) => s.shortId === 'r012')
+  const biggest = !!r012 && spells.length > 0 && spells.every((s) => s.souls <= r012.souls)
 
   return (
     <section className="ch ch-spellbook" id="ch-spellbook" data-chapter="spellbook">
@@ -46,7 +56,7 @@ export default function Ch5Spellbook() {
         <header className="sb-head">
           <h2 className="ch-heading">The Spellbook</h2>
           <p className="sb-q">Which spells raised them?</p>
-          <p className="sb-a">Twelve spells — each one fixes exactly one kind of break, proven by the packages' own tests.</p>
+          <p className="sb-a">{spells.length ? numWord(spells.length) : '…'} spells — each one fixes exactly one kind of break, proven by the packages' own tests.</p>
         </header>
 
         {/* the rune wheel: like the TreeHacks tracks wheel, ghost at the centre */}
@@ -84,8 +94,7 @@ export default function Ch5Spellbook() {
               <p className="sb-card-row">{current ? whatBroke(current.ruleId) : '…'}</p>
               <p className="sb-label">The fix</p>
               <p className="sb-card-row">{current?.fixes ?? '…'}</p>
-              <p className="sb-label">Packages raised</p>
-              <p className="sb-card-souls">{current ? current.souls : '…'}</p>
+              <p className="sb-card-souls">{current ? `Raised ${current.souls} packages` : '…'}</p>
               {current?.shortId === 'r012' && versioneer && (
                 <p className="sb-card-sub">
                   {versioneer.rows.length} in versioneer.py, {current.souls - versioneer.rows.length} in other files
@@ -97,8 +106,8 @@ export default function Ch5Spellbook() {
             </div>
           </div>
           <p className="sb-plaque">
-            One stale file, versioneer.py, broke <strong>{versioneer ? versioneer.rows.length : '…'}</strong> packages —
-            the biggest rule in the book.
+            One stale versioneer.py file broke <strong>{versioneerCount ?? '…'}</strong> packages
+            {biggest ? ' — the biggest spell in the book' : ''}.
           </p>
         </aside>
       </div>
