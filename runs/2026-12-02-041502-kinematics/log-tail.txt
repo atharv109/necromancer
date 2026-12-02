@@ -1,0 +1,23 @@
+==================================== ERRORS ====================================
+______________ ERROR collecting kinematics/tests/test_attitude.py ______________
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+The above exception was the direct cause of the following exception:
+kinematics/tests/test_attitude.py:157: in <module>
+    class TestExpMap():
+kinematics/tests/test_attitude.py:160: in TestExpMap
+    R = attitude.rot1(angle)
+        ^^^^^^^^^^^^^^^^^^^^
+kinematics/attitude.py:75: in rot1
+    rot_mat[1, 1] = cos_a
+    ^^^^^^^^^^^^^
+E   ValueError: setting an array element with a sequence.
+------------------------------- Captured stdout --------------------------------
+Unknown input. 'r' or 'c' for row/column notation.
+Unknown input. 'r' or 'c' for row/column notation.
+Unknown input. 'r' or 'c' for row/column notation.
+=========================== short test summary info ============================
+ERROR kinematics/tests/test_attitude.py - ValueError: setting an array elemen...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.37s
+===RUNNER===pytest
+===DONE===

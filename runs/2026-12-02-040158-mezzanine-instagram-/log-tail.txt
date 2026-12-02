@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 5, in <module>
+        File "/tmp/pip-build-env-dzk8m6yp/overlay/lib/python3.13/site-packages/setuptools/__init__.py", line 117, in setup
+          return distutils.core.setup(**attrs)  # type: ignore[return-value]
+                 ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/tmp/pip-build-env-dzk8m6yp/overlay/lib/python3.13/site-packages/setuptools/_distutils/core.py", line 142, in setup
+          dist.parse_config_files()
+          ~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-dzk8m6yp/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 758, in parse_config_files
+          setupcfg.parse_configuration(
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+              self, self.command_options, ignore_option_errors=ignore_option_errors
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          )
+          ^
+        File "/tmp/pip-build-env-dzk8m6yp/overlay/lib/python3.13/site-packages/setuptools/config/setupcfg.py", line 177, in parse_configuration
+          options.parse()
+          ~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-dzk8m6yp/overlay/lib/python3.13/site-packages/setuptools/config/setupcfg.py", line 504, in parse
+          section_parser_method(section_options)
+          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-dzk8m6yp/overlay/lib/python3.13/site-packages/setuptools/config/setupcfg.py", line 479, in parse_section
+          self[name] = value
+          ~~~~^^^^^^
+        File "/tmp/pip-build-env-dzk8m6yp/overlay/lib/python3.13/site-packages/setuptools/config/setupcfg.py", line 296, in __setitem__
+          parsed = self.parsers.get(option_name, lambda x: x)(value)
+        File "/tmp/pip-build-env-dzk8m6yp/overlay/lib/python3.13/site-packages/setuptools/_vendor/packaging/specifiers.py", line 821, in __init__
+          self._specs: tuple[Specifier, ...] = tuple(map(Specifier, split_specifiers))
+                                               ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-dzk8m6yp/overlay/lib/python3.13/site-packages/setuptools/_vendor/packaging/specifiers.py", line 369, in __init__
+          raise InvalidSpecifier(f"Invalid specifier: {spec!r}")
+      packaging.specifiers.InvalidSpecifier: Invalid specifier: '!=3.5*'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/mezzanine-instagram-feed-1.1.0' when getting requirements to build wheel

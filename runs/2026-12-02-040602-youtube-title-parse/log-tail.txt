@@ -1,0 +1,12 @@
+...........................................ss........................... [ 55%]
+............................................s.............               [100%]
+=============================== warnings summary ===============================
+test/test_fallback_artist.py: 4 warnings
+test/test_fallback_title.py: 4 warnings
+test/test_jypentertainment.py: 72 warnings
+  /work/src/youtube_title_parse-1.0.0/youtube_title_parse/plugins/quoted_title.py:25: DeprecationWarning: 'count' is passed as positional argument
+    text = re.sub(loose_rex, lambda re_match: r" %s " % re_match.group(), text, 1)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+127 passed, 3 skipped, 80 warnings in 0.16s
+===RUNNER===pytest
+===DONE===

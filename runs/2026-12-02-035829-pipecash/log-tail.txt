@@ -1,0 +1,60 @@
+            self.__getLine("ToObserve", "fail", "Start", ArgListNoArgs),
+            self.__getLine("ToObserve", "fail", "Error", ExceptoionMsg)
+        ])
+        actualLines = sorted(lines)
+>       self.assertEqual(actualLines[0], expectedLines[0])
+E       AssertionError: "['To[33 chars]ail with data: {'error': AssertionError('testing the error')}" != "['To[33 chars]ail with data: {'error': AssertionError('testing the error',)}"
+E       - ['ToObserve', 'fail', 'Error'] from fail with data: {'error': AssertionError('testing the error')}
+E       + ['ToObserve', 'fail', 'Error'] from fail with data: {'error': AssertionError('testing the error',)}
+E       ?                                                                                                 +
+tests/general_test/test_observedMethod.py:129: AssertionError
+__________ ObservedMethodTest.test_observedMethod_withArgs_failedCall __________
+self = <tests.general_test.test_observedMethod.ObservedMethodTest testMethod=test_observedMethod_withArgs_failedCall>
+    def test_observedMethod_withArgs_failedCall(self):
+        lines[:] = []
+        try:
+            ToObserve().fail(1, 2)
+            self.fail("Call should have thrown an exception")
+        except AssertionError:
+            pass
+        self.__waitForLogLines(2)
+        expectedLines = sorted([
+            self.__getLine("ToObserve", "fail", "Start", ArgListWithArgs),
+            self.__getLine("ToObserve", "fail", "Error", ExceptoionMsg)
+        ])
+        actualLines = sorted(lines)
+>       self.assertEqual(actualLines[0], expectedLines[0])
+E       AssertionError: "['To[33 chars]ail with data: {'error': AssertionError('testing the error')}" != "['To[33 chars]ail with data: {'error': AssertionError('testing the error',)}"
+E       - ['ToObserve', 'fail', 'Error'] from fail with data: {'error': AssertionError('testing the error')}
+E       + ['ToObserve', 'fail', 'Error'] from fail with data: {'error': AssertionError('testing the error',)}
+E       ?                                                                                                 +
+tests/general_test/test_observedMethod.py:145: AssertionError
+=============================== warnings summary ===============================
+tests/agent_test/test_agentControl.py: 1 warning
+tests/agent_test/test_agentPropagateEvent.py: 2 warnings
+tests/agent_test/test_agentReceive.py: 1 warning
+tests/general_test/test_observedMethod.py: 16 warnings
+tests/general_test/test_pipeObserver.py: 23 warnings
+  /work/src/pipecash-0.1.0.4/pipecash/pipeObserver.py:50: DeprecationWarning: setName() is deprecated, set the name attribute instead
+    thread.setName("OBS")
+tests/general_test/test_scheduler.py::PipeSchedulerTest::test_scheduler_scheduleMultipleSimpleTasks
+tests/general_test/test_scheduler.py::PipeSchedulerTest::test_scheduler_scheduleSimpleTask
+tests/general_test/test_scheduler.py::PipeSchedulerTest::test_scheduler_scheduleSimpleTask2s
+  /work/src/pipecash-0.1.0.4/pipecash/pipeScheduler.py:89: DeprecationWarning: setName() is deprecated, set the name attribute instead
+    thread.setName("SCH")
+tests/general_test/test_scheduler.py: 17 warnings
+  /work/src/pipecash-0.1.0.4/pipecash/pipeScheduler.py:114: DeprecationWarning: setName() is deprecated, set the name attribute instead
+    thread.setName("SCH(%s)" % triggeredSchedule)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/agent_test/test_agentControl.py::AgentControlTest::test_agentControl
+FAILED tests/agent_test/test_agentPropagateEvent.py::AgentPropagateTest::test_eventPropagation
+FAILED tests/agent_test/test_agentReceive.py::AgentReceiveTest::test_agentReceiveEvent
+FAILED tests/cli_test/test_pipecash_cli.py::TestPipecash::test_command_line_interface
+FAILED tests/general_test/test_observedMethod.py::ObservedMethodTest::test_observedFunction_failedCall
+FAILED tests/general_test/test_observedMethod.py::ObservedMethodTest::test_observedFunction_withArgs_failedCall
+FAILED tests/general_test/test_observedMethod.py::ObservedMethodTest::test_observedMethod_failedCall
+FAILED tests/general_test/test_observedMethod.py::ObservedMethodTest::test_observedMethod_withArgs_failedCall
+8 failed, 124 passed, 63 warnings in 10.79s
+===RUNNER===pytest
+===DONE===

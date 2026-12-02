@@ -1,0 +1,32 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_data.py ______________________
+ImportError while importing test module '/work/src/repo/tests/test_data.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data.py:3: in <module>
+    from asreviewcontrib.statistics.statistics import DataStatistics
+asreviewcontrib/statistics/__init__.py:15: in <module>
+    from asreviewcontrib.statistics.statistics import StateStatistics
+asreviewcontrib/statistics/statistics.py:21: in <module>
+    from asreview.analysis.analysis import Analysis
+E   ModuleNotFoundError: No module named 'asreview.analysis'
+_____________________ ERROR collecting tests/test_stat.py ______________________
+ImportError while importing test module '/work/src/repo/tests/test_stat.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_stat.py:4: in <module>
+    from asreview.settings import ASReviewSettings
+E   ModuleNotFoundError: No module named 'asreview.settings'
+=========================== short test summary info ============================
+ERROR tests/test_data.py
+ERROR tests/test_stat.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 2.01s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,38 @@
+........................................................................ [ 52%]
+.............................................F...................        [100%]
+=================================== FAILURES ===================================
+______________ MonitoringMiddlewareTests.test___call___not_debug _______________
+self = <repoze.debug.tests.test_threads.MonitoringMiddlewareTests testMethod=test___call___not_debug>
+    def test___call___not_debug(self):
+        _environ = {'PATH_INFO': '/path/info',
+                    'REQUEST_METHOD': 'GET',
+                   }
+        _started = []
+        _body = []
+        def _start_response(status, response_headers, exc_info=None):
+            _started.append((status, response_headers, exc_info))
+            return _body.append
+        app = DummyApp()
+        mw = self._makeOne(app)
+        chunks = list(mw(_environ, _start_response))
+        self.assertEqual(app._environ, _environ)
+        self.assertEqual(chunks, ['body'])
+>       self.assertEqual(_started,
+                        [('200 OK',
+                          [('Content-Type', 'text/html; charset=UTF-8')],
+                          None)])
+E       AssertionError: Lists differ: [('200 OK', [], None)] != [('200 OK', [('Content-Type', 'text/html; charset=UTF-8')], None)]
+E       
+E       First differing element 0:
+E       ('200 OK', [], None)
+E       ('200 OK', [('Content-Type', 'text/html; charset=UTF-8')], None)
+E       
+E       - [('200 OK', [], None)]
+E       + [('200 OK', [('Content-Type', 'text/html; charset=UTF-8')], None)]
+repoze/debug/tests/test_threads.py:126: AssertionError
+=========================== short test summary info ============================
+FAILED repoze/debug/tests/test_threads.py::MonitoringMiddlewareTests::test___call___not_debug
+1 failed, 136 passed in 0.17s
+===PYTEST_FLAGS===--import-mode=importlib
+===RUNNER===pytest
+===DONE===

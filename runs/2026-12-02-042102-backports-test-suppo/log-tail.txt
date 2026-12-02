@@ -1,0 +1,32 @@
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_script_helper.py _________________
+ImportError while importing test module '/work/src/backports.test.support-0.1.1/tests/test_script_helper.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_script_helper.py:13: in <module>
+    from backports.test.support import script_helper
+/tmp/.local/lib/python3.13/site-packages/backports/test/support/__init__.py:22: in <module>
+    import nntplib
+E   ModuleNotFoundError: No module named 'nntplib'
+____________________ ERROR collecting tests/test_support.py ____________________
+ImportError while importing test module '/work/src/backports.test.support-0.1.1/tests/test_support.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_support.py:16: in <module>
+    from backports.test import support
+/tmp/.local/lib/python3.13/site-packages/backports/test/support/__init__.py:22: in <module>
+    import nntplib
+E   ModuleNotFoundError: No module named 'nntplib'
+=========================== short test summary info ============================
+ERROR tests/test_script_helper.py
+ERROR tests/test_support.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.12s
+===RUNNER===pytest
+===DONE===

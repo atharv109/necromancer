@@ -1,0 +1,21 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+cma/core_test.py::TestCMA::test_branin_fn
+cma/core_test.py::TestCMA::test_branin_fn
+cma/core_test.py::TestCMA::test_branin_fn
+cma/core_test.py::TestCMA::test_branin_fn
+  /tmp/.local/lib/python3.13/site-packages/gast/astn.py:23: DeprecationWarning: Attribute.__init__ got an unexpected keyword argument '___pyct_anno'. Support for arbitrary keyword arguments is deprecated and will be removed in Python 3.15.
+    new_node = cls(
+cma/core_test.py::TestCMA::test_branin_fn
+  /tmp/.local/lib/python3.13/site-packages/gast/astn.py:23: DeprecationWarning: Call.__init__ got an unexpected keyword argument '___pyct_anno'. Support for arbitrary keyword arguments is deprecated and will be removed in Python 3.15.
+    new_node = cls(
+cma/core_test.py::TestCMA::test_branin_fn
+  /tmp/.local/lib/python3.13/site-packages/gast/astn.py:23: DeprecationWarning: BinOp.__init__ got an unexpected keyword argument '___pyct_anno'. Support for arbitrary keyword arguments is deprecated and will be removed in Python 3.15.
+    new_node = cls(
+cma/core_test.py::TestCMA::test_branin_fn
+  /tmp/.local/lib/python3.13/site-packages/gast/astn.py:23: DeprecationWarning: Lambda.__init__ got an unexpected keyword argument '___pyct_anno'. Support for arbitrary keyword arguments is deprecated and will be removed in Python 3.15.
+    new_node = cls(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 7 warnings in 9.85s
+===RUNNER===pytest
+===DONE===

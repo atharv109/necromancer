@@ -1,0 +1,60 @@
+        response.status_code = 401
+        response.reason = 'Foo bar'
+        with pytest.raises(requests.HTTPError) as exc:
+>           self.uploader._raise_for_status(response, 'foo.tar.gz')
+            ^^^^^^^^^^^^^
+E           AttributeError: 'TestPackageUploader' object has no attribute 'uploader'
+tests/test_upload.py:137: AttributeError
+___________ TestPackageUploader.test_raise_for_status_conflict_error ___________
+self = <tests.test_upload.TestPackageUploader object at 0x7ab5bc69fa10>
+    def test_raise_for_status_conflict_error(self):
+        response = requests.Response()
+        response.status_code = 409
+        response.reason = 'Foo bar'
+        with pytest.raises(exceptions.PackageConflictError) as exc:
+>           self.uploader._raise_for_status(response, 'foo.tar.gz')
+            ^^^^^^^^^^^^^
+E           AttributeError: 'TestPackageUploader' object has no attribute 'uploader'
+tests/test_upload.py:148: AttributeError
+_______________________ TestPackageUploader.test_upload ________________________
+self = <tests.test_upload.TestPackageUploader object at 0x7ab5bc69fd90>
+read_file_mock = <MagicMock name='_read_file' id='134920967388000'>
+post_mock = <MagicMock name='post' id='134920967387664'>
+    @mock.patch.object(requests.Session, 'post')
+    @mock.patch.object(upload.PackageUploader, '_read_file')
+    def test_upload(self, read_file_mock, post_mock):
+        read_file_mock.return_value = 'foo\nbar\n'
+        response_mock = requests.Response()
+        response_mock.status_code = 200
+        post_mock.return_value = response_mock
+>       response = self.uploader.upload('/foo/bar.tar.gz')
+                   ^^^^^^^^^^^^^
+E       AttributeError: 'TestPackageUploader' object has no attribute 'uploader'
+tests/test_upload.py:160: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_download.py::TestPackageDownloader::test_make_download_dir
+FAILED tests/test_download.py::TestPackageDownloader::test_make_download_dir_when_not_set
+FAILED tests/test_download.py::TestPackageDownloader::test_list_download_dir
+FAILED tests/test_download.py::TestPackageDownloader::test_download_requirements_file
+FAILED tests/test_download.py::TestPackageDownloader::test_download_no_use_wheel
+FAILED tests/test_pypirc.py::TestRCParser::test_read_index_servers - Attribut...
+FAILED tests/test_pypirc.py::TestRCParser::test_read_index_servers_when_no_distutils_section
+FAILED tests/test_pypirc.py::TestRCParser::test_read_index_servers_when_no_index_servers
+FAILED tests/test_pypirc.py::TestRCParser::test_read_server_auth - AttributeE...
+FAILED tests/test_pypirc.py::TestRCParser::test_read_server_auth_without_password
+FAILED tests/test_pypirc.py::TestRCParser::test_find_repo_config_not_found - ...
+FAILED tests/test_pypirc.py::TestRCParser::test_find_repo_config_by_server_name
+FAILED tests/test_pypirc.py::TestRCParser::test_find_repo_config_by_repository
+FAILED tests/test_pypirc.py::TestRCParser::test_get_repository_config - Attri...
+FAILED tests/test_pypirc.py::TestRCParser::test_get_repository_config_when_no_distutils_section
+FAILED tests/test_pypirc.py::TestRCParser::test_get_repository_config_when_no_repository_section
+FAILED tests/test_upload.py::TestPackageUploader::test_init - AttributeError:...
+FAILED tests/test_upload.py::TestPackageUploader::test_read_file - AttributeE...
+FAILED tests/test_upload.py::TestPackageUploader::test_make_request_files - A...
+FAILED tests/test_upload.py::TestPackageUploader::test_raise_for_status_ok - ...
+FAILED tests/test_upload.py::TestPackageUploader::test_raise_for_status_401
+FAILED tests/test_upload.py::TestPackageUploader::test_raise_for_status_conflict_error
+FAILED tests/test_upload.py::TestPackageUploader::test_upload - AttributeErro...
+23 failed, 51 passed in 0.38s
+===RUNNER===pytest
+===DONE===

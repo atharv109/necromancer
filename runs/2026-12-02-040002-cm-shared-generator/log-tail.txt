@@ -1,0 +1,11 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=24) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+........
+----------------------------------------------------------------------
+Ran 8 tests in 1.293s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

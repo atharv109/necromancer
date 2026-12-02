@@ -1,0 +1,22 @@
+--- a/prwlock/tests/test_prwlock.py
++++ b/prwlock/tests/test_prwlock.py
+@@ -46,7 +46,7 @@
+     def test_deserialization(self):
+         s = pickle.dumps(self.rwlock)
+         t = pickle.loads(s)
+-        self.assertEquals(t._fd, self.rwlock._fd)
++        self.assertEqual(t._fd, self.rwlock._fd)
+ 
+     def test_cleanup(self):
+         os.close(self.rwlock._fd)
+--- a/prwlock/tests/test_wrwlock.py
++++ b/prwlock/tests/test_wrwlock.py
+@@ -27,7 +27,7 @@
+     def test_deserialization(self):
+         s = pickle.dumps(self.rwlock)
+         t = pickle.loads(s)
+-        self.assertEquals(t._mtag, self.rwlock._mtag)
++        self.assertEqual(t._mtag, self.rwlock._mtag)
+ 
+     def test_read_release(self):
+         self.rwlock.acquire_read()

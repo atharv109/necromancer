@@ -1,0 +1,36 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: senior_hcm (unittest.loader._FailedTest.senior_hcm)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: senior_hcm
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/senior-hcm-0.0.2/senior_hcm/__init__.py", line 3, in <module>
+    import requests
+  File "/tmp/.local/lib/python3.13/site-packages/requests/__init__.py", line 43, in <module>
+    import urllib3
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/__init__.py", line 8, in <module>
+    from .connectionpool import (
+    ...<3 lines>...
+    )
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/connectionpool.py", line 11, in <module>
+    from .exceptions import (
+    ...<13 lines>...
+    )
+  File "/tmp/.local/lib/python3.13/site-packages/urllib3/exceptions.py", line 2, in <module>
+    from .packages.six.moves.http_client import (
+        IncompleteRead as httplib_IncompleteRead
+    )
+ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

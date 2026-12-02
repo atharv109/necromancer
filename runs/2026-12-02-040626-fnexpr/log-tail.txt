@@ -1,0 +1,60 @@
+>       assert ast_expr.fn.__code__ == lambda_expr.__code__
+E       assert <code object <lambda> at 0x7113f934ae90, file "", line -1> == <code object <lambda> at 0x7113f934aa30, file "<string>", line 1>
+E        +  where <code object <lambda> at 0x7113f934ae90, file "", line -1> = <function <lambda> at 0x7113f94f31a0>.__code__
+E        +    where <function <lambda> at 0x7113f94f31a0> = <FnExpr: a[1:2]>.fn
+E        +  and   <code object <lambda> at 0x7113f934aa30, file "<string>", line 1> = <function <lambda> at 0x7113f94f3380>.__code__
+tests/test_expressions.py:23: AssertionError
+____________________________ test_ast[a[...,12:9]] _____________________________
+expr = 'a[...,12:9]'
+    @pytest.mark.parametrize("expr", EXPRESSIONS)
+    def test_ast(expr):
+        from fnexpr.vars import a
+        ast_expr = eval(expr, {"a": a})
+        lambda_expr = eval("lambda a: " + expr, {})
+>       assert ast_expr.fn.__code__ == lambda_expr.__code__
+E       assert <code object <lambda> at 0x7113f934b910, file "", line -1> == <code object <lambda> at 0x7113f934b2f0, file "<string>", line 1>
+E        +  where <code object <lambda> at 0x7113f934b910, file "", line -1> = <function <lambda> at 0x7113f94f3740>.__code__
+E        +    where <function <lambda> at 0x7113f94f3740> = <FnExpr: a[..., 12:9]>.fn
+E        +  and   <code object <lambda> at 0x7113f934b2f0, file "<string>", line 1> = <function <lambda> at 0x7113f94f3560>.__code__
+tests/test_expressions.py:23: AssertionError
+___________________________ test_ast[[1, 2, a] + a] ____________________________
+expr = '[1, 2, a] + a'
+    @pytest.mark.parametrize("expr", EXPRESSIONS)
+    def test_ast(expr):
+        from fnexpr.vars import a
+        ast_expr = eval(expr, {"a": a})
+        lambda_expr = eval("lambda a: " + expr, {})
+>       assert ast_expr.fn.__code__ == lambda_expr.__code__
+E       assert <code object <lambda> at 0x7113f93242d0, file "", line -1> == <code object <lambda> at 0x7113f9324030, file "<string>", line 1>
+E        +  where <code object <lambda> at 0x7113f93242d0, file "", line -1> = <function <lambda> at 0x7113f94f3920>.__code__
+E        +    where <function <lambda> at 0x7113f94f3920> = <FnExpr: [1, 2, a] + a>.fn
+E        +  and   <code object <lambda> at 0x7113f9324030, file "<string>", line 1> = <function <lambda> at 0x7113f94f3b00>.__code__
+tests/test_expressions.py:23: AssertionError
+=============================== warnings summary ===============================
+tests/test_expressions.py: 10 warnings
+  /work/src/fnexpr-0.1/fnexpr/__init__.py:283: DeprecationWarning: Expression.__init__ got an unexpected keyword argument 'lineno'. Support for arbitrary keyword arguments is deprecated and will be removed in Python 3.15.
+    expr_ast = ast.Expression(body=lambda_ast, **_dummy_args)
+tests/test_expressions.py: 10 warnings
+  /work/src/fnexpr-0.1/fnexpr/__init__.py:283: DeprecationWarning: Expression.__init__ got an unexpected keyword argument 'col_offset'. Support for arbitrary keyword arguments is deprecated and will be removed in Python 3.15.
+    expr_ast = ast.Expression(body=lambda_ast, **_dummy_args)
+tests/test_expressions.py: 10 warnings
+  /work/src/fnexpr-0.1/fnexpr/__init__.py:283: DeprecationWarning: Expression.__init__ got an unexpected keyword argument 'end_lineno'. Support for arbitrary keyword arguments is deprecated and will be removed in Python 3.15.
+    expr_ast = ast.Expression(body=lambda_ast, **_dummy_args)
+tests/test_expressions.py: 10 warnings
+  /work/src/fnexpr-0.1/fnexpr/__init__.py:283: DeprecationWarning: Expression.__init__ got an unexpected keyword argument 'end_col_offset'. Support for arbitrary keyword arguments is deprecated and will be removed in Python 3.15.
+    expr_ast = ast.Expression(body=lambda_ast, **_dummy_args)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_expressions.py::test_ast[a+3] - assert <code object <lambda...
+FAILED tests/test_expressions.py::test_ast[(a/2)+7] - assert <code object <la...
+FAILED tests/test_expressions.py::test_ast[a < 9] - assert <code object <lamb...
+FAILED tests/test_expressions.py::test_ast[(~a) & (a|4)] - assert <code objec...
+FAILED tests/test_expressions.py::test_ast[a.foo] - assert <code object <lamb...
+FAILED tests/test_expressions.py::test_ast[a[12]] - assert <code object <lamb...
+FAILED tests/test_expressions.py::test_ast[a.foo + a.bar] - assert <code obje...
+FAILED tests/test_expressions.py::test_ast[a[1:2]] - assert <code object <lam...
+FAILED tests/test_expressions.py::test_ast[a[...,12:9]] - assert <code object...
+FAILED tests/test_expressions.py::test_ast[[1, 2, a] + a] - assert <code obje...
+10 failed, 40 warnings in 0.04s
+===RUNNER===pytest
+===DONE===

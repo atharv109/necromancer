@@ -1,0 +1,60 @@
+_____________________ ERROR collecting tests/test_soil.py ______________________
+ImportError while importing test module '/work/src/arborlife-0.1.4/tests/test_soil.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_soil.py:3: in <module>
+    from arborlife.soil import Soil
+arborlife/__init__.py:2: in <module>
+    from arborlife.tree import Tree             # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+arborlife/tree.py:1: in <module>
+    from arborlife.config import cfg
+arborlife/config.py:2: in <module>
+    from pkg_resources import resource_filename
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________________ ERROR collecting tests/test_tile.py ______________________
+ImportError while importing test module '/work/src/arborlife-0.1.4/tests/test_tile.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tile.py:1: in <module>
+    from arborlife import Tile, Soil, Tree
+arborlife/__init__.py:2: in <module>
+    from arborlife.tree import Tree             # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+arborlife/tree.py:1: in <module>
+    from arborlife.config import cfg
+arborlife/config.py:2: in <module>
+    from pkg_resources import resource_filename
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_____________________ ERROR collecting tests/test_tree.py ______________________
+ImportError while importing test module '/work/src/arborlife-0.1.4/tests/test_tree.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tree.py:4: in <module>
+    from arborlife.tree import Tree
+arborlife/__init__.py:2: in <module>
+    from arborlife.tree import Tree             # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+arborlife/tree.py:1: in <module>
+    from arborlife.config import cfg
+arborlife/config.py:2: in <module>
+    from pkg_resources import resource_filename
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/test_forest.py
+ERROR tests/test_soil.py
+ERROR tests/test_tile.py
+ERROR tests/test_tree.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.13s
+===RUNNER===pytest
+===DONE===

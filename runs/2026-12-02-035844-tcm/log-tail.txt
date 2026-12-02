@@ -1,0 +1,35 @@
+.................F.....                                                  [100%]
+=================================== FAILURES ===================================
+_ MetaclassTestCase.test_incompatible_test_method_signature_will_raise_upon_test_run _
+self = <test.test_metaclass.MetaclassTestCase testMethod=test_incompatible_test_method_signature_will_raise_upon_test_run>
+    def test_incompatible_test_method_signature_will_raise_upon_test_run(self):
+        class GeneratedTestCase(tcm.TestCase):
+            # Each tcm.values item must be a list, a tuple, or a dict because
+            # the test method takes two arguments (not a single test argument).
+            @tcm.values(
+                ['abc'],
+            )
+            def test_missing(self, x, y):
+                pass  # pragma: no cover
+            # Each tcm.values item must be a list, a tuple, or a dict because
+            # the test method takes no arguments (not a single test argument).
+            @tcm.values(
+                ['abc'],
+            )
+            def test_extra(self):
+                pass  # pragma: no cover
+        gtc = GeneratedTestCase()
+        with self.assertRaises(TypeError) as cm:
+            gtc.test_missing_1()
+>       self.assertEqual(
+            cm.exception.args[0],
+            "test_missing() missing 1 required positional argument: 'y'")
+E       AssertionError: "MetaclassTestCase.test_incompatible_test_[123 chars] 'y'" != "test_missing() missing 1 required positio[13 chars] 'y'"
+E       - MetaclassTestCase.test_incompatible_test_method_signature_will_raise_upon_test_run.<locals>.GeneratedTestCase.test_missing() missing 1 required positional argument: 'y'
+E       + test_missing() missing 1 required positional argument: 'y'
+test/test_metaclass.py:155: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_metaclass.py::MetaclassTestCase::test_incompatible_test_method_signature_will_raise_upon_test_run
+1 failed, 22 passed in 0.04s
+===RUNNER===pytest
+===DONE===

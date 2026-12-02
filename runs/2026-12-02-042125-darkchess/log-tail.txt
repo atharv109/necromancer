@@ -1,0 +1,60 @@
+  /work/src/darkchess-0.0.1/darkchess/src/pawn.py:141: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if board[x-1, y+1].team is "white":
+darkchess/src/pawn.py:149
+  /work/src/darkchess-0.0.1/darkchess/src/pawn.py:149: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if board[x-1, y-1].team is "white":
+darkchess/src/pawn.py:152
+  /work/src/darkchess-0.0.1/darkchess/src/pawn.py:152: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+    if board[x-1, y+1].team is "white":
+darkchess/src/knight.py:47
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:47: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x-2, y-1].team is not "white":
+darkchess/src/knight.py:51
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:51: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x-2, y+1].team is not "white":
+darkchess/src/knight.py:55
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:55: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x-1, y-2].team is not "white":
+darkchess/src/knight.py:59
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:59: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x+1, y-2].team is not "white":
+darkchess/src/knight.py:62
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:62: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x+2, y-1].team is not "white":
+darkchess/src/knight.py:66
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:66: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x+2, y+1].team is not "white":
+darkchess/src/knight.py:70
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:70: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x+1, y+2].team is not "white":
+darkchess/src/knight.py:73
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:73: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x-1, y+2].team is not "white":
+darkchess/src/knight.py:79
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:79: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x-2, y-1].team is not "black":
+darkchess/src/knight.py:83
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:83: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x-2, y+1].team is not "black":
+darkchess/src/knight.py:87
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:87: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x-1, y-2].team is not "black":
+darkchess/src/knight.py:91
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:91: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x+1, y-2].team is not "black":
+darkchess/src/knight.py:94
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:94: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x+2, y-1].team is not "black":
+darkchess/src/knight.py:98
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:98: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x+2, y+1].team is not "black":
+darkchess/src/knight.py:102
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:102: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x+1, y+2].team is not "black":
+darkchess/src/knight.py:105
+  /work/src/darkchess-0.0.1/darkchess/src/knight.py:105: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+    if board[x-1, y+2].team is not "black":
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 32 warnings in 39.13s
+===RUNNER===pytest
+===DONE===

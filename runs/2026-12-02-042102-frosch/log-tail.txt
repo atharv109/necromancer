@@ -1,0 +1,32 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: frosch (unittest.loader._FailedTest.frosch)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: frosch
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/frosch-0.1.9/frosch/__init__.py", line 13, in <module>
+    from .frosch import hook, print_exception
+  File "/work/src/frosch-0.1.9/frosch/frosch.py", line 18, in <module>
+    from .config_manager import ConfigManager
+  File "/work/src/frosch-0.1.9/frosch/config_manager.py", line 18, in <module>
+    from .type_hooks import HookLoader
+  File "/work/src/frosch-0.1.9/frosch/type_hooks.py", line 22, in <module>
+    from .parser import Variable
+  File "/work/src/frosch-0.1.9/frosch/parser.py", line 25, in <module>
+    from yapf.yapflib.yapf_api import FormatCode
+  File "/tmp/.local/lib/python3.13/site-packages/yapf/__init__.py", line 35, in <module>
+    from lib2to3.pgen2 import tokenize
+ModuleNotFoundError: No module named 'lib2to3'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

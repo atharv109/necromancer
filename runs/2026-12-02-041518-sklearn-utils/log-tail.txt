@@ -1,0 +1,60 @@
+ERROR: sklearn_utils.tests (unittest.loader._FailedTest.sklearn_utils.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: sklearn_utils.tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/tests.py", line 3, in <module>
+    from sklearn_utils.preprocessing.tests import *
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/preprocessing/__init__.py", line 2, in <module>
+    from .fold_change_preprocessing import FoldChangeScaler
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/preprocessing/fold_change_preprocessing.py", line 2, in <module>
+    from sklearn_utils.utils import average_by_label, map_dict_list
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/utils/__init__.py", line 1, in <module>
+    from .data_utils import *
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/utils/data_utils.py", line 4, in <module>
+    from statsmodels.sandbox.stats.multicomp import multipletests
+ImportError: cannot import name 'multipletests' from 'statsmodels.sandbox.stats.multicomp' (/tmp/.local/lib/python3.13/site-packages/statsmodels/sandbox/stats/multicomp.py)
+======================================================================
+ERROR: sklearn_utils.utils (unittest.loader._FailedTest.sklearn_utils.utils)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: sklearn_utils.utils
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/utils/__init__.py", line 1, in <module>
+    from .data_utils import *
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/utils/data_utils.py", line 4, in <module>
+    from statsmodels.sandbox.stats.multicomp import multipletests
+ImportError: cannot import name 'multipletests' from 'statsmodels.sandbox.stats.multicomp' (/tmp/.local/lib/python3.13/site-packages/statsmodels/sandbox/stats/multicomp.py)
+======================================================================
+ERROR: sklearn_utils.visualization (unittest.loader._FailedTest.sklearn_utils.visualization)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: sklearn_utils.visualization
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/visualization/__init__.py", line 1, in <module>
+    from .heatmap import *
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/visualization/heatmap.py", line 4, in <module>
+    from sklearn_utils.utils import feature_importance_report
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/utils/__init__.py", line 1, in <module>
+    from .data_utils import *
+  File "/work/src/sklearn_utils-0.0.15/sklearn_utils/utils/data_utils.py", line 4, in <module>
+    from statsmodels.sandbox.stats.multicomp import multipletests
+ImportError: cannot import name 'multipletests' from 'statsmodels.sandbox.stats.multicomp' (/tmp/.local/lib/python3.13/site-packages/statsmodels/sandbox/stats/multicomp.py)
+----------------------------------------------------------------------
+Ran 8 tests in 0.007s
+FAILED (errors=6)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

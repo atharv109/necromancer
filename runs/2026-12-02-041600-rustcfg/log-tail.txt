@@ -1,0 +1,18 @@
+...............................                                          [100%]
+=============================== warnings summary ===============================
+rustcfg/test/test_expressions.py::test_parsing[cfg(ok)-True]
+  /work/src/rustcfg-0.0.2/rustcfg/__init__.py:15: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    any_exp = paren_exp('any', pp.delimitedList(exp, delim=','))
+rustcfg/test/test_expressions.py::test_parsing[cfg(ok)-True]
+  /work/src/rustcfg-0.0.2/rustcfg/__init__.py:16: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    all_exp = paren_exp('all', pp.delimitedList(exp, delim=','))
+rustcfg/test/test_expressions.py: 21 warnings
+  /work/src/rustcfg-0.0.2/rustcfg/test/test_expressions.py:44: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    t = g.parseString(expression)
+rustcfg/test/test_expressions.py: 10 warnings
+  /work/src/rustcfg-0.0.2/rustcfg/__init__.py:100: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    t = g.parseString(string)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+31 passed, 33 warnings in 0.05s
+===RUNNER===pytest
+===DONE===

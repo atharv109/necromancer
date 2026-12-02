@@ -1,0 +1,60 @@
+    ent = getattr(Dist, method)(data, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+entropies/main.py:202: in renyi
+    dist = cls.shannon_dist(x, bins)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'entropies.main.Dist'>
+x = array([[ 1.53386288e+00,  5.72440686e-01, -9.26194404e-01,
+        -8.43441169e-01,  3.31082093e-01, -1.23209857e+00,
+... 1.33034406e-01, -1.20579975e-03,
+         1.38731571e-01, -8.55099659e-02,  1.35640503e-01,
+        -3.98071412e-01]])
+bins = 100
+    @classmethod
+    def shannon_dist(cls, x, bins=16):
+        """"""
+>       jointProbs, edges = np.histogramdd(x.T, bins=bins, normed=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: histogramdd() got an unexpected keyword argument 'normed'
+entropies/main.py:159: TypeError
+__________________________ TestEntropies.test_shannon __________________________
+self = <test_entropies.TestEntropies testMethod=test_shannon>
+    def test_shannon(self):
+        """"""
+>       ent = entropy(normal1, method='shannon', bins=1000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_entropies.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+entropies/main.py:39: in entropy
+    return joint_entropy(x, method=method, base=base, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+entropies/main.py:17: in joint_entropy
+    ent = getattr(Dist, method)(data, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+entropies/main.py:169: in shannon
+    non_zeros = cls.shannon_dist(x, bins)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cls = <class 'entropies.main.Dist'>
+x = array([[ 1.53386288e+00,  5.72440686e-01, -9.26194404e-01,
+        -8.43441169e-01,  3.31082093e-01, -1.23209857e+00,
+... 1.33034406e-01, -1.20579975e-03,
+         1.38731571e-01, -8.55099659e-02,  1.35640503e-01,
+        -3.98071412e-01]])
+bins = 1000
+    @classmethod
+    def shannon_dist(cls, x, bins=16):
+        """"""
+>       jointProbs, edges = np.histogramdd(x.T, bins=bins, normed=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: histogramdd() got an unexpected keyword argument 'normed'
+entropies/main.py:159: TypeError
+=========================== short test summary info ============================
+FAILED test/test_entropies.py::TestEntropies::test_conditional_shannon - Type...
+FAILED test/test_entropies.py::TestEntropies::test_join_shannon - TypeError: ...
+FAILED test/test_entropies.py::TestEntropies::test_renyi - TypeError: histogr...
+FAILED test/test_entropies.py::TestEntropies::test_shannon - TypeError: histo...
+4 failed in 1.31s
+===RUNNER===pytest
+===DONE===

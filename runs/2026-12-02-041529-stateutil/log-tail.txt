@@ -1,0 +1,9 @@
+.............                                                            [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/timingsutil/time_constants.py:5
+  /tmp/.local/lib/python3.13/site-packages/timingsutil/time_constants.py:5: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    TZ_ADJUST = (_dt.now() - _dt.utcnow()).seconds
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 0.06s
+===RUNNER===pytest
+===DONE===

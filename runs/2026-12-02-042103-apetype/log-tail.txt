@@ -1,0 +1,60 @@
+__________________________ test_Manager.test_manager ___________________________
+self = <apetype.tests.test_workers.test_Manager testMethod=test_manager>
+    def setUp(self):
+        from apetype.tasks import TaskBase, SKIP, SKIPCACHE, InjectCopy, InjectItems
+        from apetype.workers import Manager
+        class Task(TaskBase):
+            a: int = 5
+            def ar(_, a) -> list:
+                return [a*i for i in range(10)]
+            def aplus10(_, ar: InjectItems) -> list:
+                print('y', ar)
+                return ar+10
+            def amaal10(_, ar: InjectItems, aplus10: InjectItems) -> list:
+                return ar*aplus10
+>       task = Task(parse=True)
+               ^^^^^^^^^^^^^^^^
+apetype/tests/test_workers.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apetype/tasks.py:169: in __init__
+    super().__init__(parse=parse or bool(run), prefix=prefix)
+apetype/configs.py:58: in __init__
+    self._make_call()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <Uninitialised @ Task>
+    def _make_call(self):
+        from types import FunctionType
+        variables = ', '.join([
+            s[0] + ('' if s[1][1]['default'] is None else
+                                     '='+repr(s[1][1]['default'])
+            )
+            for s in sorted(
+                self._settings,
+                key=lambda x: x[1][1]['default'] is None,
+                reverse=True
+            )
+        ])
+        call_code = compile(f'''def set_variables(self, {variables}):
+            self._set_settings(locals())
+        ''', "<string>", "exec")
+        # Find code sub object:
+        #for i in range(len(call_code.co_consts)):
+        #    if type(call_code) is type(call_code.co_consts[i]):
+        #        code = call_code.co_consts[i]
+        #        break
+        code_pos = 0 if call_code.co_consts[-1] is None else -4
+>       call_func = FunctionType(
+            call_code.co_consts[code_pos], globals(), "set_variables",
+            argdefs = call_code.co_consts[-1] if '=' in variables else None
+        )
+E       TypeError: function() argument 'code' must be code, not int
+apetype/configs.py:257: TypeError
+=========================== short test summary info ============================
+FAILED apetype/tests/test_configs.py::test_ConfigBase::test_config_with_deps_with_prefix
+FAILED apetype/tests/test_configs.py::test_ConfigBase::test_config_with_deps_wo_prefix
+FAILED apetype/tests/test_tasks.py::test_TaskBase::test_task_with_deps_with_prefix
+FAILED apetype/tests/test_tasks.py::test_TaskBase::test_task_with_deps_wo_prefix
+FAILED apetype/tests/test_workers.py::test_Manager::test_manager - TypeError:...
+5 failed in 0.09s
+===RUNNER===pytest
+===DONE===

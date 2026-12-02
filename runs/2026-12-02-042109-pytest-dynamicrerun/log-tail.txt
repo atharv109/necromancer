@@ -1,0 +1,60 @@
+E       fnmatch: '*test_output_properly_shown.py::test_output'
+E          with: 'test_output_properly_shown.py::test_output'
+E       fnmatch: '*test_output_properly_shown.py::test_output'
+E          with: 'test_output_properly_shown.py::test_output'
+E       fnmatch: '*test_output_properly_shown.py::test_output'
+E          with: 'test_output_properly_shown.py::test_output'
+E       fnmatch: '=* short test summary info *='
+E          with: '=========================== short test summary info ============================'
+E       fnmatch: 'FAILED test_output_properly_shown.py::test_output - assert False*'
+E          with: 'FAILED test_output_properly_shown.py::test_output - assert False'
+E       nomatch: '=*1 failed, 3 dynamicrerun in *s *='
+E           and: '================ 1 failed, 27 warnings, 3 dynamicrerun in 2.97s ================'
+E       remains unmatched: '=*1 failed, 3 dynamicrerun in *s *='
+/work/src/repo/tests/test_dynamicrerun.py:407: Failed
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/pytest-of-unknown/pytest-0/test_output_properly_shown1
+configfile: tox.ini
+plugins: dynamicrerun-1.1.1
+collecting ... collected 1 item
+test_output_properly_shown.py::test_output DYNAMIC_RERUN                 [100%]
+test_output_properly_shown.py::test_output DYNAMIC_RERUN                 [100%]
+test_output_properly_shown.py::test_output DYNAMIC_RERUN                 [100%]
+test_output_properly_shown.py::test_output FAILED                        [100%]
+=================================== FAILURES ===================================
+_________________________________ test_output __________________________________
+>   def test_output(): assert False
+                       ^^^^^^^^^^^^
+E   assert False
+test_output_properly_shown.py:1: AssertionError
+=============================== warnings summary ===============================
+test_output_properly_shown.py: 27 warnings
+  /tmp/.local/lib/python3.13/site-packages/croniter/croniter.py:147: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    result = datetime.datetime.utcfromtimestamp(timestamp)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== Dynamically rerun tests ============================
+test_output_properly_shown.py::test_output
+test_output_properly_shown.py::test_output
+test_output_properly_shown.py::test_output
+=========================== short test summary info ============================
+FAILED test_output_properly_shown.py::test_output - assert False
+================ 1 failed, 27 warnings, 3 dynamicrerun in 2.97s ================
+=============================== warnings summary ===============================
+tests/test_dynamic_rerun_attempts_option.py: 11 warnings
+tests/test_dynamic_rerun_disabled_option.py: 23 warnings
+tests/test_dynamic_rerun_schedule_option.py: 10 warnings
+tests/test_dynamic_rerun_triggers_option.py: 30 warnings
+tests/test_dynamicrerun.py: 24 warnings
+  /work/src/repo/pytest_dynamicrerun.py:146: UserWarning: Rerun attempts must be a positive integer. Using default value '1'
+    warnings.warn(warnings_text)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== Dynamically rerun tests ============================
+=========================== short test summary info ============================
+FAILED tests/test_dynamicrerun.py::test_output_properly_shown[ini_text0-print('I will pass')-True]
+FAILED tests/test_dynamicrerun.py::test_output_properly_shown[ini_text1-assert False-False]
+2 failed, 96 passed, 98 warnings in 216.93s (0:03:36)
+===RUNNER===pytest
+===DONE===

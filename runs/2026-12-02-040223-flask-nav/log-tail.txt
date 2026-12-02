@@ -1,0 +1,23 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: flask_nav (unittest.loader._FailedTest.flask_nav)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: flask_nav
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/flask-nav-0.6/flask_nav/__init__.py", line 49, in <module>
+    class ElementRegistry(collections.MutableMapping):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collections' has no attribute 'MutableMapping'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

@@ -1,0 +1,36 @@
+........EE....................                                           [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of tests_uses_get_random_bit[Vartype.SPIN-random_bits0-expected_variables_values0] _
+file /work/src/dimodmock-1.0.0/tests/test_sampler_mock.py, line 46
+  @pytest.mark.parametrize(
+      "vartype,random_bits,expected_variables_values",
+      [
+          (dimod.Vartype.SPIN, [0, 1, 0], [-1, 1, -1]),
+          (dimod.Vartype.BINARY, [0, 1, 1, 1, 1, 0], [0, 1, 1, 1, 1, 0]),
+      ],
+  )
+  def tests_uses_get_random_bit(mocker, vartype, random_bits, expected_variables_values):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/dimodmock-1.0.0/tests/test_sampler_mock.py:46
+_ ERROR at setup of tests_uses_get_random_bit[Vartype.BINARY-random_bits1-expected_variables_values1] _
+file /work/src/dimodmock-1.0.0/tests/test_sampler_mock.py, line 46
+  @pytest.mark.parametrize(
+      "vartype,random_bits,expected_variables_values",
+      [
+          (dimod.Vartype.SPIN, [0, 1, 0], [-1, 1, -1]),
+          (dimod.Vartype.BINARY, [0, 1, 1, 1, 1, 0], [0, 1, 1, 1, 1, 0]),
+      ],
+  )
+  def tests_uses_get_random_bit(mocker, vartype, random_bits, expected_variables_values):
+E       fixture 'mocker' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+/work/src/dimodmock-1.0.0/tests/test_sampler_mock.py:46
+=========================== short test summary info ============================
+ERROR tests/test_sampler_mock.py::tests_uses_get_random_bit[Vartype.SPIN-random_bits0-expected_variables_values0]
+ERROR tests/test_sampler_mock.py::tests_uses_get_random_bit[Vartype.BINARY-random_bits1-expected_variables_values1]
+28 passed, 2 errors in 0.41s
+===RUNNER===pytest
+===DONE===

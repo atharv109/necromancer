@@ -1,0 +1,17 @@
+--- a/tests/test__readme_doctest.py
++++ b/tests/test__readme_doctest.py
+@@ -7,4 +7,4 @@
+         readme_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "README.md"))
+         self.assertTrue(os.path.exists(readme_path))
+         result = doctest.testfile(readme_path, module_relative=False)
+-        self.assertEquals(result.failed, 0, "%s tests failed!" % result.failed)
++        self.assertEqual(result.failed, 0, "%s tests failed!" % result.failed)
+--- a/tests/test__storage_interfaces.py
++++ b/tests/test__storage_interfaces.py
+@@ -3,5 +3,5 @@
+ 
+ class Storage_interfacesTest(TestCase):
+     #def test(self):
+-    #    self.assertEquals(storage_interfaces.something, something_else)
++    #    self.assertEqual(storage_interfaces.something, something_else)
+     pass

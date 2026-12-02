@@ -1,0 +1,18 @@
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+doc_utils/formats/xlsx.py:17
+  /work/src/doc-utils-0.0.2/doc_utils/formats/xlsx.py:17: SyntaxWarning: invalid escape sequence '\{'
+    VAR_RX = '\{\s*([a-zA-Z0-9_\-]+):?\s*_*\}'
+doc_utils/formats/xlsx.py:18
+  /work/src/doc-utils-0.0.2/doc_utils/formats/xlsx.py:18: SyntaxWarning: invalid escape sequence '\{'
+    LOOP_VAR_RX = '\{\s*([a-zA-Z0-9_\-]+)\.\s*([a-zA-Z0-9_\-]+):?\s*_*\}'
+doc_utils/formats/xlsx.py:19
+  /work/src/doc-utils-0.0.2/doc_utils/formats/xlsx.py:19: SyntaxWarning: invalid escape sequence '\{'
+    FOR_RX = '\{%\s*for\s*([a-zA-Z0-9_\-]+)\s*in\s*([a-zA-Z0-9_\-]+)\s*%\}'
+doc_utils/formats/xlsx.py:20
+  /work/src/doc-utils-0.0.2/doc_utils/formats/xlsx.py:20: SyntaxWarning: invalid escape sequence '\{'
+    FOR_RX_END = '\{%\s*endfor\s*([a-zA-Z0-9_\-]+)\s*%\}'
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+21 passed, 4 warnings in 0.30s
+===RUNNER===pytest
+===DONE===

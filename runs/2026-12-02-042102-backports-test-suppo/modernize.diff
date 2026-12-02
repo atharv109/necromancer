@@ -1,0 +1,56 @@
+--- a/src/backports/test/support/__init__.py
++++ b/src/backports/test/support/__init__.py
+@@ -293,7 +293,7 @@
+         except ImportError:
+             fresh_module = None
+         finally:
+-            for orig_name, module in orig_modules.items():
++            for orig_name, module in list(orig_modules.items()):
+                 sys.modules[orig_name] = module
+             for name_to_remove in names_to_remove:
+                 del sys.modules[name_to_remove]
+@@ -1284,7 +1284,7 @@
+             del self._environ[envvar]
+ 
+     def keys(self):
+-        return self._environ.keys()
++        return list(self._environ.keys())
+ 
+     def __iter__(self):
+         return iter(self._environ)
+@@ -1302,7 +1302,7 @@
+         return self
+ 
+     def __exit__(self, *ignore_exc):
+-        for (k, v) in self._changed.items():
++        for (k, v) in list(self._changed.items()):
+             if v is None:
+                 if k in self._environ:
+                     del self._environ[k]
+@@ -1353,7 +1353,7 @@
+         self.attrs, raise ResourceDenied.  Otherwise let the exception
+         propagate (if any)."""
+         if type_ is not None and issubclass(self.exc, type_):
+-            for attr, attr_value in self.attrs.items():
++            for attr, attr_value in list(self.attrs.items()):
+                 if not hasattr(value, attr):
+                     break
+                 if getattr(value, attr) != attr_value:
+@@ -1953,7 +1953,7 @@
+     # Encoders/decoders are registered permanently within the internal
+     # codec cache. If we destroy the corresponding modules their
+     # globals will be set to None which will trip up the cached functions.
+-    encodings = [(k, v) for k, v in sys.modules.items()
++    encodings = [(k, v) for k, v in list(sys.modules.items())
+                  if k.startswith('encodings.')]
+     sys.modules.clear()
+     sys.modules.update(encodings)
+@@ -2371,7 +2371,7 @@
+ 
+             if self.old_modes:
+                 import msvcrt
+-                for report_type, (old_mode, old_file) in self.old_modes.items():
++                for report_type, (old_mode, old_file) in list(self.old_modes.items()):
+                     msvcrt.CrtSetReportMode(report_type, old_mode)
+                     msvcrt.CrtSetReportFile(report_type, old_file)
+         else:

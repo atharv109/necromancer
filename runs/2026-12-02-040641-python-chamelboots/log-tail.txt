@@ -1,0 +1,27 @@
+...........FF                                                            [100%]
+=================================== FAILURES ===================================
+_______________________________ test_scale_image _______________________________
+tests/test_imageutils/test_imageutils.py:23: in test_scale_image
+    scale_image(input_image_path, output_image_path, width=height)
+/tmp/.local/lib/python3.13/site-packages/chamelboots/imageutils/__init__.py:49: in scale_image
+    original_image.thumbnail(max_size, PILImage.ANTIALIAS)
+                                       ^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'PIL.Image' has no attribute 'ANTIALIAS'
+____________________________ test_scaled_screenshot ____________________________
+tests/test_imageutils/test_imageutils.py:58: in test_scaled_screenshot
+    image = get_scaled_screenshot("http://example.com")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/chamelboots/imageutils/__init__.py:86: in get_scaled_screenshot
+    raise ValueError(
+E   ValueError: This function depends on the phantomjs. Install it and try again.
+=============================== warnings summary ===============================
+tests/test_html/test_elements.py::test_get_list_of_items
+  /work/src/python-chamelboots-0.0.28/tests/test_html/test_elements.py:25: FutureWarning: Truth-testing of elements was a source of confusion and will always return True in future versions. Use specific 'len(elem)' or 'elem is not None' test instead.
+    assert (tree := etree.fromstring(items_list, HTML_PARSER))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_imageutils/test_imageutils.py::test_scale_image - Attribute...
+FAILED tests/test_imageutils/test_imageutils.py::test_scaled_screenshot - Val...
+2 failed, 11 passed, 1 warning in 0.34s
+===RUNNER===pytest
+===DONE===

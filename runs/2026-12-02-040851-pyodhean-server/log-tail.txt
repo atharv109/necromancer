@@ -1,0 +1,21 @@
+ImportError while loading conftest '/work/src/pyodhean-server-1.0.0/tests/conftest.py'.
+tests/conftest.py:4: in <module>
+    from pyodhean_server.app import create_app
+pyodhean_server/app.py:5: in <module>
+    from pyodhean_server.api import Api
+pyodhean_server/api.py:7: in <module>
+    from flask_smorest import Api as FSApi, Blueprint as FSBlueprint, abort  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/flask_smorest/__init__.py:5: in <module>
+    from .spec import APISpecMixin
+/tmp/.local/lib/python3.13/site-packages/flask_smorest/spec/__init__.py:7: in <module>
+    import apispec
+/tmp/.local/lib/python3.13/site-packages/apispec/__init__.py:3: in <module>
+    from .core import APISpec
+/tmp/.local/lib/python3.13/site-packages/apispec/core.py:13: in <module>
+    from .utils import OpenAPIVersion, deepupdate, COMPONENT_SUBSECTIONS, build_reference
+/tmp/.local/lib/python3.13/site-packages/apispec/utils.py:7: in <module>
+    from distutils import version
+E   ModuleNotFoundError: No module named 'distutils'
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_flask_cdn.py ___________________
+ImportError while importing test module '/work/src/Flask-CDN-Auto-1.5.4/tests/test_flask_cdn.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_flask_cdn.py:7: in <module>
+    from flask_cdn import CDN
+flask_cdn.py:4: in <module>
+    from flask import _app_ctx_stack
+E   ImportError: cannot import name '_app_ctx_stack' from 'flask' (/tmp/.local/lib/python3.13/site-packages/flask/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_flask_cdn.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.20s
+===RUNNER===pytest
+===DONE===

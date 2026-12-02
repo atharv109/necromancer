@@ -1,0 +1,31 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/tmp/.local/lib/python3.13/site-packages/rx/internal/basic.py:17: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow()
+/tmp/.local/lib/python3.13/site-packages/rx/scheduler/scheduler.py:146: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  value = datetime.utcfromtimestamp(value)
+DEBUG:root:asyncTask is runnnig 0 time
+DEBUG:root:async task output
+DEBUG:root:asyncTask is runnnig 1 time
+DEBUG:root:async task output
+DEBUG:root:asyncTask is runnnig 2 time
+DEBUG:root:async task output
+DEBUG:root:asyncTask is runnnig 3 time
+DEBUG:root:async task output
+.DEBUG:asyncio:Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:root:syncTask is runnnig 0 time
+DEBUG:root:sync task output
+DEBUG:root:syncTask is runnnig 1 time
+DEBUG:root:sync task output
+DEBUG:root:syncTask is runnnig 2 time
+DEBUG:root:sync task output
+DEBUG:root:syncTask is runnnig 3 time
+DEBUG:root:sync task output
+.DEBUG:asyncio:Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+----------------------------------------------------------------------
+Ran 2 tests in 10.010s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

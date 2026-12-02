@@ -1,0 +1,50 @@
+.............FF.................                                         [100%]
+=================================== FAILURES ===================================
+___________________ test_each_data_under_dir[datadir0-exp0] ____________________
+datadir = PosixPath('/work/src/pytest-data-from-files-0.2.0/tests/data/40/input')
+exp = [('1', PosixPath('/work/src/pytest-data-from-files-0.2.0/tests/data/40/input/10.txt')), ('text', PosixPath('/work/src/pytest-data-from-files-0.2.0/tests/data/40/input/00.txt'))]
+    @pytest.mark.parametrize(
+        ('datadir', 'exp'),
+        (
+         TXT_DIR_DATA,
+         JSON_DIR_DATA,
+         )
+    )
+    def test_each_data_under_dir(datadir, exp):
+        res = list(TT.each_data_under_dir(datadir, constants.DATA_PATTERN))
+        assert len(res) == len(exp)
+        for data, (exp_data, path) in zip(res, exp):
+>           assert data.data == exp_data
+E           AssertionError: assert 'text' == '1'
+E             
+E             - 1
+E             + text
+tests/test_loader.py:130: AssertionError
+___________________ test_each_data_under_dir[datadir1-exp1] ____________________
+datadir = PosixPath('/work/src/pytest-data-from-files-0.2.0/tests/data/10/input')
+exp = [({'a': 1, 'b': {'b': [1, 2], 'c': 'C'}, 'name': 'aaa'}, PosixPath('/work/src/pytest-data-from-files-0.2.0/tests/data/.../data/10/input/20.json')), ({'a': 1}, PosixPath('/work/src/pytest-data-from-files-0.2.0/tests/data/10/input/00.json'))]
+    @pytest.mark.parametrize(
+        ('datadir', 'exp'),
+        (
+         TXT_DIR_DATA,
+         JSON_DIR_DATA,
+         )
+    )
+    def test_each_data_under_dir(datadir, exp):
+        res = list(TT.each_data_under_dir(datadir, constants.DATA_PATTERN))
+        assert len(res) == len(exp)
+        for data, (exp_data, path) in zip(res, exp):
+>           assert data.data == exp_data
+E           AssertionError: assert {'a': 1} == {'a': 1, 'b':...'name': 'aaa'}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 2 more items:
+E             {'b': {'b': [1, 2], 'c': 'C'}, 'name': 'aaa'}
+E             Use -v to get more diff
+tests/test_loader.py:130: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_loader.py::test_each_data_under_dir[datadir0-exp0] - Assert...
+FAILED tests/test_loader.py::test_each_data_under_dir[datadir1-exp1] - Assert...
+2 failed, 30 passed in 0.13s
+===RUNNER===pytest
+===DONE===

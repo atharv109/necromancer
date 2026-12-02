@@ -1,0 +1,896 @@
+--- a/tests/test_bot_follow.py
++++ b/tests/test_bot_follow.py
+@@ -488,18 +488,18 @@
+         self.bot.blocked_actions_sleep = blocked_actions_sleep
+         user_id = 1234567890
+         response_data = {
+-            u"status": u"fail",
+-            u"feedback_title": u"feedback_required",
+-            u"feedback_message": u"This action was blocked. Please"
+-            u" try again later. We restrict certain content and "
+-            u"actions to protect our community. Tell us if you think"
+-            u" we made a mistake.",
+-            u"spam": True,
+-            u"feedback_action": u"report_problem",
+-            u"feedback_appeal_label": u"Report problem",
+-            u"feedback_ignore_label": u"OK",
+-            u"message": u"feedback_required",
+-            u"feedback_url": u"repute/report_problem/instagram_like_add/",
++            "status": "fail",
++            "feedback_title": "feedback_required",
++            "feedback_message": "This action was blocked. Please"
++            " try again later. We restrict certain content and "
++            "actions to protect our community. Tell us if you think"
++            " we made a mistake.",
++            "spam": True,
++            "feedback_action": "report_problem",
++            "feedback_appeal_label": "Report problem",
++            "feedback_ignore_label": "OK",
++            "message": "feedback_required",
++            "feedback_url": "repute/report_problem/instagram_like_add/",
+         }
+         responses.add(
+             responses.POST,
+@@ -544,18 +544,18 @@
+         self.bot.blocked_actions_sleep = blocked_actions_sleep
+         user_id = 1234567890
+         response_data = {
+-            u"status": u"fail",
+-            u"feedback_title": u"feedback_required",
+-            u"feedback_message": u"This action was blocked. Please"
+-            u" try again later. We restrict certain content and "
+-            u"actions to protect our community. Tell us if you think"
+-            u" we made a mistake.",
+-            u"spam": True,
+-            u"feedback_action": u"report_problem",
+-            u"feedback_appeal_label": u"Report problem",
+-            u"feedback_ignore_label": u"OK",
+-            u"message": u"feedback_required",
+-            u"feedback_url": u"repute/report_problem/instagram_like_add/",
++            "status": "fail",
++            "feedback_title": "feedback_required",
++            "feedback_message": "This action was blocked. Please"
++            " try again later. We restrict certain content and "
++            "actions to protect our community. Tell us if you think"
++            " we made a mistake.",
++            "spam": True,
++            "feedback_action": "report_problem",
++            "feedback_appeal_label": "Report problem",
++            "feedback_ignore_label": "OK",
++            "message": "feedback_required",
++            "feedback_url": "repute/report_problem/instagram_like_add/",
+         }
+         responses.add(
+             responses.POST,
+--- a/tests/test_bot_get.py
++++ b/tests/test_bot_get.py
+@@ -1121,17 +1121,17 @@
+     def test_get_messages(self):
+         results = 5
+         response_data = {
+-            u"status": "ok",
+-            u"pending_requests_total": 2,
+-            u"seq_id": 182,
+-            u"snapshot_at_ms": 1547815538244,
+-            u"most_recent_inviter": TEST_MOST_RECENT_INVITER_ITEM,
+-            u"inbox": {
+-                u"blended_inbox_enabled": True,
+-                u"has_older": False,
+-                u"unseen_count": 1,
+-                u"unseen_count_ts": 1547815538242025,
+-                u"threads": [TEST_INBOX_THREAD_ITEM for _ in range(results)],
++            "status": "ok",
++            "pending_requests_total": 2,
++            "seq_id": 182,
++            "snapshot_at_ms": 1547815538244,
++            "most_recent_inviter": TEST_MOST_RECENT_INVITER_ITEM,
++            "inbox": {
++                "blended_inbox_enabled": True,
++                "has_older": False,
++                "unseen_count": 1,
++                "unseen_count_ts": 1547815538242025,
++                "threads": [TEST_INBOX_THREAD_ITEM for _ in range(results)],
+             },
+         }
+         responses.add(
+--- a/tests/test_bot_like.py
++++ b/tests/test_bot_like.py
+@@ -577,19 +577,19 @@
+         self.bot.blocked_actions_sleep = blocked_actions_sleep
+         media_id = 1234567890
+         response_data = {
+-            u"status": u"fail",
+-            u"feedback_title": u"You\u2019re Temporarily Blocked",
+-            u"feedback_message": u"It looks like you were misusing this "
+-            + u"feature by going too fast. You\u2019ve been temporarily "
+-            + u"blocked from using it. We restrict certain content and "
+-            + u"actions to protect our community. Tell us if you think we "
+-            + u"made a mistake.",
+-            u"spam": True,
+-            u"feedback_action": u"report_problem",
+-            u"feedback_appeal_label": u"Report problem",
+-            u"feedback_ignore_label": u"OK",
+-            u"message": u"feedback_required",
+-            u"feedback_url": u"repute/report_problem/instagram_like_add/",
++            "status": "fail",
++            "feedback_title": "You\u2019re Temporarily Blocked",
++            "feedback_message": "It looks like you were misusing this "
++            + "feature by going too fast. You\u2019ve been temporarily "
++            + "blocked from using it. We restrict certain content and "
++            + "actions to protect our community. Tell us if you think we "
++            + "made a mistake.",
++            "spam": True,
++            "feedback_action": "report_problem",
++            "feedback_appeal_label": "Report problem",
++            "feedback_ignore_label": "OK",
++            "message": "feedback_required",
++            "feedback_url": "repute/report_problem/instagram_like_add/",
+         }
+         # first like blocked
+         responses.add(
+@@ -637,19 +637,19 @@
+         self.bot.blocked_actions_sleep = blocked_actions_sleep
+         media_id = 1234567890
+         response_data = {
+-            u"status": u"fail",
+-            u"feedback_title": u"You\u2019re Temporarily Blocked",
+-            u"feedback_message": u"It looks like you were misusing this "
+-            + u"feature by going too fast. You\u2019ve been temporarily "
+-            + u"blocked from using it. We restrict certain content and "
+-            + u"actions to protect our community. Tell us if you think we "
+-            + u"made a mistake.",
+-            u"spam": True,
+-            u"feedback_action": u"report_problem",
+-            u"feedback_appeal_label": u"Report problem",
+-            u"feedback_ignore_label": u"OK",
+-            u"message": u"feedback_required",
+-            u"feedback_url": u"repute/report_problem/instagram_like_add/",
++            "status": "fail",
++            "feedback_title": "You\u2019re Temporarily Blocked",
++            "feedback_message": "It looks like you were misusing this "
++            + "feature by going too fast. You\u2019ve been temporarily "
++            + "blocked from using it. We restrict certain content and "
++            + "actions to protect our community. Tell us if you think we "
++            + "made a mistake.",
++            "spam": True,
++            "feedback_action": "report_problem",
++            "feedback_appeal_label": "Report problem",
++            "feedback_ignore_label": "OK",
++            "message": "feedback_required",
++            "feedback_url": "repute/report_problem/instagram_like_add/",
+         }
+         # both likes blocked
+         for x in range(1, 2):
+@@ -679,19 +679,19 @@
+         self.bot.blocked_actions["likes"] = blocked_actions
+         media_id = 1234567890
+         response_data = {
+-            u"status": u"fail",
+-            u"feedback_title": u"You\u2019re Temporarily Blocked",
+-            u"feedback_message": u"It looks like you were misusing this "
+-            + u"feature by going too fast. You\u2019ve been temporarily "
+-            + u"blocked from using it. We restrict certain content and "
+-            + u"actions to protect our community. Tell us if you think we "
+-            + u"made a mistake.",
+-            u"spam": True,
+-            u"feedback_action": u"report_problem",
+-            u"feedback_appeal_label": u"Report problem",
+-            u"feedback_ignore_label": u"OK",
+-            u"message": u"feedback_required",
+-            u"feedback_url": u"repute/report_problem/instagram_like_add/",
++            "status": "fail",
++            "feedback_title": "You\u2019re Temporarily Blocked",
++            "feedback_message": "It looks like you were misusing this "
++            + "feature by going too fast. You\u2019ve been temporarily "
++            + "blocked from using it. We restrict certain content and "
++            + "actions to protect our community. Tell us if you think we "
++            + "made a mistake.",
++            "spam": True,
++            "feedback_action": "report_problem",
++            "feedback_appeal_label": "Report problem",
++            "feedback_ignore_label": "OK",
++            "message": "feedback_required",
++            "feedback_url": "repute/report_problem/instagram_like_add/",
+         }
+         responses.add(
+             responses.POST,
+--- a/tests/test_variables.py
++++ b/tests/test_variables.py
+@@ -331,377 +331,377 @@
+ }
+ 
+ TEST_USER_TAG_ITEM = {
+-    u"code": u"BRv8jaDFbsJ",
+-    u"can_viewer_save": True,
+-    u"usertags": {
+-        u"in": [
++    "code": "BRv8jaDFbsJ",
++    "can_viewer_save": True,
++    "usertags": {
++        "in": [
+             {
+-                u"position": [0.8449074, 0.106481485],
+-                u"start_time_in_video_in_sec": None,
+-                u"user": {
+-                    u"username": u"iceprincezamani",
+-                    u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcd"
+-                    + u"n.net/vp/af79705613258faaa711b019f7ba7ac4/5CCEBDB3/t51"
+-                    + u".2885-19/s150x150/41606837_461088254381942_16250403987"
+-                    + u"30657792_n.jpg?_nc_ht=instagram.fmxp5-1.fna.fbcdn.net",
+-                    u"profile_pic_id": u"1869904537540938101_184565065",
+-                    u"full_name": u"Panshak Zamani :-)",
+-                    u"pk": 184565065,
+-                    u"is_verified": True,
+-                    u"is_private": False,
++                "position": [0.8449074, 0.106481485],
++                "start_time_in_video_in_sec": None,
++                "user": {
++                    "username": "iceprincezamani",
++                    "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcd"
++                    + "n.net/vp/af79705613258faaa711b019f7ba7ac4/5CCEBDB3/t51"
++                    + ".2885-19/s150x150/41606837_461088254381942_16250403987"
++                    + "30657792_n.jpg?_nc_ht=instagram.fmxp5-1.fna.fbcdn.net",
++                    "profile_pic_id": "1869904537540938101_184565065",
++                    "full_name": "Panshak Zamani :-)",
++                    "pk": 184565065,
++                    "is_verified": True,
++                    "is_private": False,
+                 },
+-                u"duration_in_video_in_sec": None,
++                "duration_in_video_in_sec": None,
+             },
+             {
+-                u"position": [0.6053240999999999, 0.9638888999999999],
+-                u"start_time_in_video_in_sec": None,
+-                u"user": {
+-                    u"username": u"xsproject",
+-                    u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcd"
+-                    + u"n.net/vp/ce16e991b80484564d2e9b8d6af70094/5CD13391/t51"
+-                    + u".2885-19/10570253_285800514958746_1157588212_a.jpg?_nc"
+-                    + u"_ht=instagram.fmxp5-1.fna.fbcdn.net",
+-                    u"full_name": u"XS PROJECT",
+-                    u"pk": 254488727,
+-                    u"is_verified": False,
+-                    u"is_private": False,
++                "position": [0.6053240999999999, 0.9638888999999999],
++                "start_time_in_video_in_sec": None,
++                "user": {
++                    "username": "xsproject",
++                    "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcd"
++                    + "n.net/vp/ce16e991b80484564d2e9b8d6af70094/5CD13391/t51"
++                    + ".2885-19/10570253_285800514958746_1157588212_a.jpg?_nc"
++                    + "_ht=instagram.fmxp5-1.fna.fbcdn.net",
++                    "full_name": "XS PROJECT",
++                    "pk": 254488727,
++                    "is_verified": False,
++                    "is_private": False,
+                 },
+-                u"duration_in_video_in_sec": None,
++                "duration_in_video_in_sec": None,
+             },
+             {
+-                u"position": [0.23263889999999998, 0.7046296],
+-                u"start_time_in_video_in_sec": None,
+-                u"user": {
+-                    u"username": u"maxdevblock",
+-                    u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcd"
+-                    + u"n.net/vp/ff25ff3b684dea00e1918081c93c20e2/5CBA9941/t51"
+-                    + u".2885-19/s150x150/15876423_379687975701910_40355514860"
+-                    + u"69964800_a.jpg?_nc_ht=instagram.fmxp5-1.fna.fbcdn.net",
+-                    u"profile_pic_id": u"1419754651084223374_3998456661",
+-                    u"full_name": u"\U0001f13c\U0001f130\U0001f147\U0001f173"
+-                    + u"\U0001f174\U0001f185\U0001f131\U0001f13b\U0001f13e"
+-                    + u"\U0001f132\U0001f13a",
+-                    u"pk": 3998456661,
+-                    u"is_verified": False,
+-                    u"is_private": False,
++                "position": [0.23263889999999998, 0.7046296],
++                "start_time_in_video_in_sec": None,
++                "user": {
++                    "username": "maxdevblock",
++                    "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcd"
++                    + "n.net/vp/ff25ff3b684dea00e1918081c93c20e2/5CBA9941/t51"
++                    + ".2885-19/s150x150/15876423_379687975701910_40355514860"
++                    + "69964800_a.jpg?_nc_ht=instagram.fmxp5-1.fna.fbcdn.net",
++                    "profile_pic_id": "1419754651084223374_3998456661",
++                    "full_name": "\U0001f13c\U0001f130\U0001f147\U0001f173"
++                    + "\U0001f174\U0001f185\U0001f131\U0001f13b\U0001f13e"
++                    + "\U0001f132\U0001f13a",
++                    "pk": 3998456661,
++                    "is_verified": False,
++                    "is_private": False,
+                 },
+-                u"duration_in_video_in_sec": None,
++                "duration_in_video_in_sec": None,
+             },
+         ]
+     },
+-    u"next_max_id": 17853655591136137,
+-    u"comment_likes_enabled": True,
+-    u"max_num_visible_preview_comments": 2,
+-    u"like_count": 52,
+-    u"image_versions2": {
+-        u"candidates": [
++    "next_max_id": 17853655591136137,
++    "comment_likes_enabled": True,
++    "max_num_visible_preview_comments": 2,
++    "like_count": 52,
++    "image_versions2": {
++        "candidates": [
+             {
+-                u"url": u"https://instagram.fmxp5-1.fna.fbcdn.net/vp/aa0920"
+-                + u"49c99e3ad1b6a4c862e347c261/5CD1FFFF/t51.2885-15/e35/172662"
+-                + u"07_160518517800958_3004377164544999424_n.jpg?_nc_ht=instag"
+-                + u"ram.fmxp5-1.fna.fbcdn.net&se=7&ig_cache_key=MTQ3MjY2MTkxOT"
+-                + u"ExNDgzNjc0NQ%3D%3D.2",
+-                u"width": 1080,
+-                u"height": 1350,
++                "url": "https://instagram.fmxp5-1.fna.fbcdn.net/vp/aa0920"
++                + "49c99e3ad1b6a4c862e347c261/5CD1FFFF/t51.2885-15/e35/172662"
++                + "07_160518517800958_3004377164544999424_n.jpg?_nc_ht=instag"
++                + "ram.fmxp5-1.fna.fbcdn.net&se=7&ig_cache_key=MTQ3MjY2MTkxOT"
++                + "ExNDgzNjc0NQ%3D%3D.2",
++                "width": 1080,
++                "height": 1350,
+             },
+             {
+-                u"url": u"https://instagram.fmxp5-1.fna.fbcdn.net/vp/9ba27b"
+-                + u"08ab8a035f0151d6b9a4e2f87e/5CCD7CE4/t51.2885-15/e35/p240x2"
+-                + u"40/17266207_160518517800958_3004377164544999424_n.jpg?_nc_"
+-                + u"ht=instagram.fmxp5-1.fna.fbcdn.net&ig_cache_key=MTQ3MjY2MT"
+-                + u"kxOTExNDgzNjc0NQ%3D%3D.2",
+-                u"width": 240,
+-                u"height": 300,
++                "url": "https://instagram.fmxp5-1.fna.fbcdn.net/vp/9ba27b"
++                + "08ab8a035f0151d6b9a4e2f87e/5CCD7CE4/t51.2885-15/e35/p240x2"
++                + "40/17266207_160518517800958_3004377164544999424_n.jpg?_nc_"
++                + "ht=instagram.fmxp5-1.fna.fbcdn.net&ig_cache_key=MTQ3MjY2MT"
++                + "kxOTExNDgzNjc0NQ%3D%3D.2",
++                "width": 240,
++                "height": 300,
+             },
+         ]
+     },
+-    u"comment_threading_enabled": True,
+-    u"id": u"1472661919114836745_2308259673",
+-    u"preview_comments": [
++    "comment_threading_enabled": True,
++    "id": "1472661919114836745_2308259673",
++    "preview_comments": [
+         {
+-            u"status": u"Active",
+-            u"user_id": 4556478952,
+-            u"created_at_utc": 1489818661,
+-            u"created_at": 1489818661,
+-            u"bit_flags": 0,
+-            u"share_enabled": False,
+-            u"did_report_as_spam": False,
+-            u"user": {
+-                u"username": u"webdeveloper_world",
+-                u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcdn"
+-                + u".net/vp/54a66674c1f1d5cd56b56c75e3d6ec1e/5CCA7BE8/t51.28"
+-                + u"85-19/s150x150/32233103_638476819831993_8407495672734941"
+-                + u"184_n.jpg?_nc_ht=instagram.fmxp5-1.fna.fbcdn.net",
+-                u"profile_pic_id": u"1442122589220544777_4556478952",
+-                u"full_name": u"Webdeveloper World",
+-                u"pk": 4556478952,
+-                u"is_verified": False,
+-                u"is_private": False,
+-            },
+-            u"content_type": u"comment",
+-            u"text": u"Brilliant! Best one so far!",
+-            u"media_id": 1472661919114836745,
+-            u"pk": 17862027220087150,
+-            u"type": 0,
++            "status": "Active",
++            "user_id": 4556478952,
++            "created_at_utc": 1489818661,
++            "created_at": 1489818661,
++            "bit_flags": 0,
++            "share_enabled": False,
++            "did_report_as_spam": False,
++            "user": {
++                "username": "webdeveloper_world",
++                "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcdn"
++                + ".net/vp/54a66674c1f1d5cd56b56c75e3d6ec1e/5CCA7BE8/t51.28"
++                + "85-19/s150x150/32233103_638476819831993_8407495672734941"
++                + "184_n.jpg?_nc_ht=instagram.fmxp5-1.fna.fbcdn.net",
++                "profile_pic_id": "1442122589220544777_4556478952",
++                "full_name": "Webdeveloper World",
++                "pk": 4556478952,
++                "is_verified": False,
++                "is_private": False,
++            },
++            "content_type": "comment",
++            "text": "Brilliant! Best one so far!",
++            "media_id": 1472661919114836745,
++            "pk": 17862027220087150,
++            "type": 0,
+         }
+     ],
+-    u"client_cache_key": u"MTQ3MjY2MTkxOTExNDgzNjc0NQ==.2",
+-    u"device_timestamp": 1489774722152,
+-    u"comment_count": 3,
+-    u"media_type": 1,
+-    u"organic_tracking_token": u"eyJ2ZXJzaW9uIjo1LCJwYXlsb2FkIjp7ImlzX2FuYW"
+-    + u"x5dGljc190cmFja2VkIjp0cnVlLCJ1dWlkIjoiZjBiNjg4NGY1Zjg4NDk3ZDlkYmUwZDE2"
+-    + u"OWJhNmFlZGUxNDcyNjYxOTE5MTE0ODM2NzQ1Iiwic2VydmVyX3Rva2VuIjoiMTU0NzYzMD"
+-    + u"UzNjc1N3wxNDcyNjYxOTE5MTE0ODM2NzQ1fDM5OTg0NTY2NjF8YjY0YzFmNjRmZjM2NjJh"
+-    + u"MWY0NjgzZWFiY2ZmNzUwN2U4ZDM1OGU3ZDRmOWUyODBkNTljNWYwZjdlNDZiZGFkMyJ9LC"
+-    + u"JzaWduYXR1cmUiOiIifQ==",
+-    u"caption_is_edited": False,
+-    u"inline_composer_display_condition": u"impression_trigger",
+-    u"original_height": 1350,
+-    u"filter_type": 112,
+-    u"user": {
+-        u"username": u"monsieurwinner",
+-        u"reel_auto_archive": u"unset",
+-        u"has_anonymous_profile_picture": False,
+-        u"is_unpublished": False,
+-        u"is_favorite": False,
+-        u"friendship_status": {
+-            u"following": False,
+-            u"outgoing_request": False,
+-            u"is_bestie": False,
++    "client_cache_key": "MTQ3MjY2MTkxOTExNDgzNjc0NQ==.2",
++    "device_timestamp": 1489774722152,
++    "comment_count": 3,
++    "media_type": 1,
++    "organic_tracking_token": "eyJ2ZXJzaW9uIjo1LCJwYXlsb2FkIjp7ImlzX2FuYW"
++    + "x5dGljc190cmFja2VkIjp0cnVlLCJ1dWlkIjoiZjBiNjg4NGY1Zjg4NDk3ZDlkYmUwZDE2"
++    + "OWJhNmFlZGUxNDcyNjYxOTE5MTE0ODM2NzQ1Iiwic2VydmVyX3Rva2VuIjoiMTU0NzYzMD"
++    + "UzNjc1N3wxNDcyNjYxOTE5MTE0ODM2NzQ1fDM5OTg0NTY2NjF8YjY0YzFmNjRmZjM2NjJh"
++    + "MWY0NjgzZWFiY2ZmNzUwN2U4ZDM1OGU3ZDRmOWUyODBkNTljNWYwZjdlNDZiZGFkMyJ9LC"
++    + "JzaWduYXR1cmUiOiIifQ==",
++    "caption_is_edited": False,
++    "inline_composer_display_condition": "impression_trigger",
++    "original_height": 1350,
++    "filter_type": 112,
++    "user": {
++        "username": "monsieurwinner",
++        "reel_auto_archive": "unset",
++        "has_anonymous_profile_picture": False,
++        "is_unpublished": False,
++        "is_favorite": False,
++        "friendship_status": {
++            "following": False,
++            "outgoing_request": False,
++            "is_bestie": False,
+         },
+-        u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcdn.net/"
+-        + u"vp/9f47c96e348c6eaaea7cf643ee626008/5CBCD374/t51.2885-19/s150x150"
+-        + u"/46915113_2288103657891057_3713770861216399360_n.jpg?_nc_ht="
+-        + u"instagram.fmxp5-1.fna.fbcdn.net",
+-        u"profile_pic_id": u"1942331692376923386_2308259673",
+-        u"full_name": u"MrWinner CEO Musiklibrary.com",
+-        u"pk": 2308259673,
+-        u"is_verified": False,
+-        u"is_private": False,
+-    },
+-    u"pk": 1472661919114836745,
+-    u"has_liked": True,
+-    u"has_more_comments": True,
+-    u"can_view_more_preview_comments": True,
+-    u"photo_of_you": True,
+-    u"caption": {
+-        u"status": u"Active",
+-        u"user_id": 2308259673,
+-        u"created_at_utc": 1489775003,
+-        u"created_at": 1489775003,
+-        u"bit_flags": 0,
+-        u"share_enabled": False,
+-        u"did_report_as_spam": False,
+-        u"user": {
+-            u"username": u"monsieurwinner",
+-            u"reel_auto_archive": u"unset",
+-            u"has_anonymous_profile_picture": False,
+-            u"is_unpublished": False,
+-            u"is_favorite": False,
+-            u"friendship_status": {
+-                u"following": False,
+-                u"outgoing_request": False,
+-                u"is_bestie": False,
+-            },
+-            u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcdn.net/vp"
+-            + u"/9f47c96e348c6eaaea7cf643ee626008/5CBCD374/t51.2885-19/s150x1"
+-            + u"50/46915113_2288103657891057_3713770861216399360_n.jpg?_nc_ht"
+-            + u"=instagram.fmxp5-1.fna.fbcdn.net",
+-            u"profile_pic_id": u"1942331692376923386_2308259673",
+-            u"full_name": u"MrWinner CEO Musiklibrary.com",
+-            u"pk": 2308259673,
+-            u"is_verified": False,
+-            u"is_private": False,
++        "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcdn.net/"
++        + "vp/9f47c96e348c6eaaea7cf643ee626008/5CBCD374/t51.2885-19/s150x150"
++        + "/46915113_2288103657891057_3713770861216399360_n.jpg?_nc_ht="
++        + "instagram.fmxp5-1.fna.fbcdn.net",
++        "profile_pic_id": "1942331692376923386_2308259673",
++        "full_name": "MrWinner CEO Musiklibrary.com",
++        "pk": 2308259673,
++        "is_verified": False,
++        "is_private": False,
++    },
++    "pk": 1472661919114836745,
++    "has_liked": True,
++    "has_more_comments": True,
++    "can_view_more_preview_comments": True,
++    "photo_of_you": True,
++    "caption": {
++        "status": "Active",
++        "user_id": 2308259673,
++        "created_at_utc": 1489775003,
++        "created_at": 1489775003,
++        "bit_flags": 0,
++        "share_enabled": False,
++        "did_report_as_spam": False,
++        "user": {
++            "username": "monsieurwinner",
++            "reel_auto_archive": "unset",
++            "has_anonymous_profile_picture": False,
++            "is_unpublished": False,
++            "is_favorite": False,
++            "friendship_status": {
++                "following": False,
++                "outgoing_request": False,
++                "is_bestie": False,
++            },
++            "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcdn.net/vp"
++            + "/9f47c96e348c6eaaea7cf643ee626008/5CBCD374/t51.2885-19/s150x1"
++            + "50/46915113_2288103657891057_3713770861216399360_n.jpg?_nc_ht"
++            + "=instagram.fmxp5-1.fna.fbcdn.net",
++            "profile_pic_id": "1942331692376923386_2308259673",
++            "full_name": "MrWinner CEO Musiklibrary.com",
++            "pk": 2308259673,
++            "is_verified": False,
++            "is_private": False,
+         },
+-        u"content_type": u"comment",
+-        u"text": u"#Classicman Programmers are not always busy to the point"
+-        + u"that, they don't care for themselves. Programmers are #cute"
+-        + u"#handsome #smart #classicman. We love #program, #code #think "
+-        + u"#build #test #debugg #run.\n#developer #winner #php #java "
+-        + u"#webdeveloper #webdesigner #femalecoder #femaleprogrammer "
+-        + u"#blackAndSmart #blackandclean",
+-        u"media_id": 1472661919114836745,
+-        u"pk": 17874973114042066,
+-        u"type": 1,
+-    },
+-    u"taken_at": 1489775002,
+-    u"original_width": 1080,
+-    u"can_viewer_reshare": True,
++        "content_type": "comment",
++        "text": "#Classicman Programmers are not always busy to the point"
++        + "that, they don't care for themselves. Programmers are #cute"
++        + "#handsome #smart #classicman. We love #program, #code #think "
++        + "#build #test #debugg #run.\n#developer #winner #php #java "
++        + "#webdeveloper #webdesigner #femalecoder #femaleprogrammer "
++        + "#blackAndSmart #blackandclean",
++        "media_id": 1472661919114836745,
++        "pk": 17874973114042066,
++        "type": 1,
++    },
++    "taken_at": 1489775002,
++    "original_width": 1080,
++    "can_viewer_reshare": True,
+ }
+ 
+ TEST_MEDIA_LIKER = {
+-    u"full_name": u"Instagrambot Instabot",
+-    u"is_private": False,
+-    u"is_verified": False,
+-    u"pk": 9876543210,
+-    u"profile_pic_id": u"1234567890123456789_123456789",
+-    u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
+-    + u"1234567890abcdef1234567890abcdef/ABCDEF12/t00.0000-00/s150x150/"
+-    + u"12345678_1234567890123456_1234567890123456789_n.jpg?_nc_ht=instagram"
+-    + u".fmxp5-1.fna.fbcdn.net",
+-    u"username": u"instabot",
++    "full_name": "Instagrambot Instabot",
++    "is_private": False,
++    "is_verified": False,
++    "pk": 9876543210,
++    "profile_pic_id": "1234567890123456789_123456789",
++    "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
++    + "1234567890abcdef1234567890abcdef/ABCDEF12/t00.0000-00/s150x150/"
++    + "12345678_1234567890123456_1234567890123456789_n.jpg?_nc_ht=instagram"
++    + ".fmxp5-1.fna.fbcdn.net",
++    "username": "instabot",
+ }
+ 
+ TEST_FOLLOWER_ITEM = {
+-    u"full_name": u"Follower Username",
+-    u"has_anonymous_profile_picture": False,
+-    u"is_private": False,
+-    u"is_verified": False,
+-    u"pk": 1234567890,
+-    u"profile_pic_id": u"1234567890123456789_1234567890",
+-    u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
+-    + u"1234567890abcdef1234567890abcdef/ABCDEF12/t00.0000-00/s150x150/"
+-    + u"12345678_1234567890123456_1234567890123456789_n.jpg?_nc_ht=instagram"
+-    + u".fmxp5-1.fna.fbcdn.net",
+-    u"reel_auto_archive": u"on",
+-    u"username": u"follower.username.",
++    "full_name": "Follower Username",
++    "has_anonymous_profile_picture": False,
++    "is_private": False,
++    "is_verified": False,
++    "pk": 1234567890,
++    "profile_pic_id": "1234567890123456789_1234567890",
++    "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
++    + "1234567890abcdef1234567890abcdef/ABCDEF12/t00.0000-00/s150x150/"
++    + "12345678_1234567890123456_1234567890123456789_n.jpg?_nc_ht=instagram"
++    + ".fmxp5-1.fna.fbcdn.net",
++    "reel_auto_archive": "on",
++    "username": "follower.username.",
+ }
+ 
+ TEST_FOLLOWING_ITEM = {
+-    u"full_name": u"Following Username",
+-    u"has_anonymous_profile_picture": False,
+-    u"is_favorite": False,
+-    u"is_private": False,
+-    u"is_verified": False,
+-    u"pk": 1234567890,
+-    u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
+-    + u"1234567890abcdef1234567890abcdef/ABCDEF12/t00.0000-00/s150x150/"
+-    + u"12345678_1234567890123456_1234567890123456789_n.jpg?_nc_ht=instagram"
+-    + u".fmxp5-1.fna.fbcdn.net",
+-    u"reel_auto_archive": u"unset",
+-    u"username": u"following.username",
++    "full_name": "Following Username",
++    "has_anonymous_profile_picture": False,
++    "is_favorite": False,
++    "is_private": False,
++    "is_verified": False,
++    "pk": 1234567890,
++    "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
++    + "1234567890abcdef1234567890abcdef/ABCDEF12/t00.0000-00/s150x150/"
++    + "12345678_1234567890123456_1234567890123456789_n.jpg?_nc_ht=instagram"
++    + ".fmxp5-1.fna.fbcdn.net",
++    "reel_auto_archive": "unset",
++    "username": "following.username",
+ }
+ 
+ TEST_COMMENT_LIKER_ITEM = {
+-    u"full_name": u"Instagrambot Instabot",
+-    u"is_private": False,
+-    u"is_verified": False,
+-    u"pk": 9876543210,
+-    u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
+-    + u"1234567890abcdef1234567890abcdef/ABCDEF12/t00.0000-00/s150x150/"
+-    + u"12345678_1234567890123456_1234567890123456789_n.jpg?_nc_ht=instagram."
+-    + u"fmxp5-1.fna.fbcdn.net",
+-    u"username": u"instabot",
++    "full_name": "Instagrambot Instabot",
++    "is_private": False,
++    "is_verified": False,
++    "pk": 9876543210,
++    "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
++    + "1234567890abcdef1234567890abcdef/ABCDEF12/t00.0000-00/s150x150/"
++    + "12345678_1234567890123456_1234567890123456789_n.jpg?_nc_ht=instagram."
++    + "fmxp5-1.fna.fbcdn.net",
++    "username": "instabot",
+ }
+ 
+ TEST_LOCATION_ITEM = {
+-    u"header_media": {},
+-    u"location": {
+-        u"address": u"",
+-        u"city": u"Location City Name",
+-        u"external_source": u"facebook_places",
+-        u"facebook_places_id": 123456789012345,
+-        u"lat": 1.2345,
+-        u"lng": 9.8765,
+-        u"name": u"City, State",
+-        u"pk": 123456789,
+-        u"short_name": u"City",
+-    },
+-    u"media_bundles": [],
+-    u"subtitle": u"",
+-    u"title": u"City, State",
++    "header_media": {},
++    "location": {
++        "address": "",
++        "city": "Location City Name",
++        "external_source": "facebook_places",
++        "facebook_places_id": 123456789012345,
++        "lat": 1.2345,
++        "lng": 9.8765,
++        "name": "City, State",
++        "pk": 123456789,
++        "short_name": "City",
++    },
++    "media_bundles": [],
++    "subtitle": "",
++    "title": "City, State",
+ }
+ 
+ TEST_MOST_RECENT_INVITER_ITEM = {
+-    u"full_name": u"Inbox User 1",
+-    u"has_anonymous_profile_picture": False,
+-    u"is_private": False,
+-    u"is_verified": False,
+-    u"pk": 12345678901,
+-    u"profile_pic_id": u"1952395551539983563_12345678901",
+-    u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
+-    + u"415ce786f601f6950cedaf19570ee0fd/5CC331E4/t51.2885-19/s150x150/"
+-    + u"49682915_326457101297245_1431392662795059200_n.jpg?_nc_ht=instagram."
+-    + u"fmxp5-1.fna.fbcdn.net",
+-    u"reel_auto_archive": u"on",
+-    u"username": u"inbox_user_1",
++    "full_name": "Inbox User 1",
++    "has_anonymous_profile_picture": False,
++    "is_private": False,
++    "is_verified": False,
++    "pk": 12345678901,
++    "profile_pic_id": "1952395551539983563_12345678901",
++    "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
++    + "415ce786f601f6950cedaf19570ee0fd/5CC331E4/t51.2885-19/s150x150/"
++    + "49682915_326457101297245_1431392662795059200_n.jpg?_nc_ht=instagram."
++    + "fmxp5-1.fna.fbcdn.net",
++    "reel_auto_archive": "on",
++    "username": "inbox_user_1",
+ }
+ 
+ TEST_INBOX_THREAD_ITEM = {
+-    u"canonical": True,
+-    u"has_newer": False,
+-    u"has_older": True,
+-    u"inviter": {
+-        u"full_name": u"Inbox User 2",
+-        u"has_anonymous_profile_picture": False,
+-        u"is_private": False,
+-        u"is_verified": False,
+-        u"pk": 1234567890,
+-        u"profile_pic_id": u"1234567890123456789_1234567890",
+-        u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
++    "canonical": True,
++    "has_newer": False,
++    "has_older": True,
++    "inviter": {
++        "full_name": "Inbox User 2",
++        "has_anonymous_profile_picture": False,
++        "is_private": False,
++        "is_verified": False,
++        "pk": 1234567890,
++        "profile_pic_id": "1234567890123456789_1234567890",
++        "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcdn.net/vp/"
+         + "e9c32c0f4591557f6beec9cb199a44b4/5CD22060/t51.2885-19/s150x150/"
+         + "12345678_293082444858234_5330756439625433088_n.jpg?_nc_ht=instagram"
+         + ".fmxp5-1.fna.fbcdn.net",
+-        u"reel_auto_archive": u"on",
+-        u"username": u"inbox.user.2",
+-    },
+-    u"is_group": False,
+-    u"is_pin": False,
+-    u"is_spam": False,
+-    u"items": [
++        "reel_auto_archive": "on",
++        "username": "inbox.user.2",
++    },
++    "is_group": False,
++    "is_pin": False,
++    "is_spam": False,
++    "items": [
+         {
+-            u"client_context": u"74a0440f-c5d1-441c-af16-d0e109fc6a3c",
+-            u"item_id": u"28544793378841687329460340129792000",
+-            u"item_type": u"text",
+-            u"text": u"AhHHHH cool",
+-            u"timestamp": 1547416349724500,
+-            u"user_id": 1098765432,
++            "client_context": "74a0440f-c5d1-441c-af16-d0e109fc6a3c",
++            "item_id": "28544793378841687329460340129792000",
++            "item_type": "text",
++            "text": "AhHHHH cool",
++            "timestamp": 1547416349724500,
++            "user_id": 1098765432,
+         }
+     ],
+-    u"last_activity_at": 1547416349724500,
+-    u"last_permanent_item": {
+-        u"client_context": u"74a0440f-c5d1-441c-af16-d0e109fc6a3c",
+-        u"item_id": u"28544793378841687329460340129792000",
+-        u"item_type": u"text",
+-        u"text": u"AhHHHH cool",
+-        u"timestamp": 1547416349724500,
+-        u"user_id": 1098765432,
+-    },
+-    u"last_seen_at": {
+-        u"1098765432": {
+-            u"item_id": u"28544793378841687329460340129792000",
+-            u"timestamp": u"1547416349724500",
++    "last_activity_at": 1547416349724500,
++    "last_permanent_item": {
++        "client_context": "74a0440f-c5d1-441c-af16-d0e109fc6a3c",
++        "item_id": "28544793378841687329460340129792000",
++        "item_type": "text",
++        "text": "AhHHHH cool",
++        "timestamp": 1547416349724500,
++        "user_id": 1098765432,
++    },
++    "last_seen_at": {
++        "1098765432": {
++            "item_id": "28544793378841687329460340129792000",
++            "timestamp": "1547416349724500",
+         }
+     },
+-    u"left_users": [],
+-    u"mentions_muted": False,
+-    u"muted": False,
+-    u"named": False,
+-    u"newest_cursor": u"28544793378841687329460340129792000",
+-    u"oldest_cursor": u"28544793378841687329460340129792000",
+-    u"pending": False,
+-    u"pending_score": 1547416349724500,
+-    u"thread_id": u"340282366841710300949128210682725503544",
+-    u"thread_title": u"inbox.user.2",
+-    u"thread_type": u"private",
+-    u"thread_v2_id": u"17940844501242424",
+-    u"users": [
++    "left_users": [],
++    "mentions_muted": False,
++    "muted": False,
++    "named": False,
++    "newest_cursor": "28544793378841687329460340129792000",
++    "oldest_cursor": "28544793378841687329460340129792000",
++    "pending": False,
++    "pending_score": 1547416349724500,
++    "thread_id": "340282366841710300949128210682725503544",
++    "thread_title": "inbox.user.2",
++    "thread_type": "private",
++    "thread_v2_id": "17940844501242424",
++    "users": [
+         {
+-            u"friendship_status": {
+-                u"blocking": False,
+-                u"following": True,
+-                u"incoming_request": False,
+-                u"is_bestie": False,
+-                u"is_private": False,
+-                u"outgoing_request": False,
+-            },
+-            u"full_name": u"Inbox User 2",
+-            u"has_anonymous_profile_picture": False,
+-            u"is_directapp_installed": False,
+-            u"is_private": False,
+-            u"is_verified": False,
+-            u"pk": 1234567890,
+-            u"profile_pic_id": u"1234567890123456789_1234567890",
+-            u"profile_pic_url": u"https://instagram.fmxp5-1.fna.fbcdn.net"
+-            + u"/vp/e9c32c0f4591557f6beec9cb199a44b4/5CD22060/t51.2885-19/"
+-            + u"s150x150/12345678_293082444858234_5330756439625433088_n.jpg?"
+-            + u"_nc_ht=instagram.fmxp5-1.fna.fbcdn.net",
+-            u"reel_auto_archive": u"on",
+-            u"username": u"inbox.user.2",
++            "friendship_status": {
++                "blocking": False,
++                "following": True,
++                "incoming_request": False,
++                "is_bestie": False,
++                "is_private": False,
++                "outgoing_request": False,
++            },
++            "full_name": "Inbox User 2",
++            "has_anonymous_profile_picture": False,
++            "is_directapp_installed": False,
++            "is_private": False,
++            "is_verified": False,
++            "pk": 1234567890,
++            "profile_pic_id": "1234567890123456789_1234567890",
++            "profile_pic_url": "https://instagram.fmxp5-1.fna.fbcdn.net"
++            + "/vp/e9c32c0f4591557f6beec9cb199a44b4/5CD22060/t51.2885-19/"
++            + "s150x150/12345678_293082444858234_5330756439625433088_n.jpg?"
++            + "_nc_ht=instagram.fmxp5-1.fna.fbcdn.net",
++            "reel_auto_archive": "on",
++            "username": "inbox.user.2",
+         }
+     ],
+-    u"valued_request": False,
+-    u"vc_muted": False,
+-    u"viewer_id": 1098765432,
+-}
++    "valued_request": False,
++    "vc_muted": False,
++    "viewer_id": 1098765432,
++}

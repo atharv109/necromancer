@@ -1,0 +1,57 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+EE
+======================================================================
+ERROR: aptly_ctl.subcommands (unittest.loader._FailedTest.aptly_ctl.subcommands)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: aptly_ctl.subcommands
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/aptly-ctl-0.10/aptly_ctl/subcommands/__init__.py", line 1, in <module>
+    from aptly_ctl.subcommands import (
+    ...<6 lines>...
+            )
+  File "/work/src/aptly-ctl-0.10/aptly_ctl/subcommands/put.py", line 3, in <module>
+    from aptly_api.base import AptlyAPIException
+  File "/tmp/.local/lib/python3.13/site-packages/aptly_api/__init__.py", line 9, in <module>
+    from aptly_api.client import Client as Client
+  File "/tmp/.local/lib/python3.13/site-packages/aptly_api/client.py", line 6, in <module>
+    from aptly_api.parts.misc import MiscAPISection
+  File "/tmp/.local/lib/python3.13/site-packages/aptly_api/parts/misc.py", line 8, in <module>
+    from aptly_api.base import AptlyAPIException, BaseAPIClient
+  File "/tmp/.local/lib/python3.13/site-packages/aptly_api/base.py", line 10, in <module>
+    from typing.io import IO, BinaryIO
+ModuleNotFoundError: No module named 'typing.io'; 'typing' is not a package
+======================================================================
+ERROR: aptly_ctl.utils (unittest.loader._FailedTest.aptly_ctl.utils)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: aptly_ctl.utils
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/aptly-ctl-0.10/aptly_ctl/utils/__init__.py", line 5, in <module>
+    from aptly_ctl.utils.ExtendedAptlyClient import ExtendedAptlyClient
+  File "/work/src/aptly-ctl-0.10/aptly_ctl/utils/ExtendedAptlyClient.py", line 2, in <module>
+    from aptly_api import Client
+  File "/tmp/.local/lib/python3.13/site-packages/aptly_api/__init__.py", line 9, in <module>
+    from aptly_api.client import Client as Client
+  File "/tmp/.local/lib/python3.13/site-packages/aptly_api/client.py", line 6, in <module>
+    from aptly_api.parts.misc import MiscAPISection
+  File "/tmp/.local/lib/python3.13/site-packages/aptly_api/parts/misc.py", line 8, in <module>
+    from aptly_api.base import AptlyAPIException, BaseAPIClient
+  File "/tmp/.local/lib/python3.13/site-packages/aptly_api/base.py", line 10, in <module>
+    from typing.io import IO, BinaryIO
+ModuleNotFoundError: No module named 'typing.io'; 'typing' is not a package
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+FAILED (errors=2)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

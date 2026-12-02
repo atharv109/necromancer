@@ -1,0 +1,56 @@
+....................................................s.FF................ [ 76%]
+......................                                                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_zero_noise[None-2] ____________________________
+nharmonics = 2, nguesses = None
+    @pytest.mark.parametrize('nharmonics', [1, 2, 3])
+    @pytest.mark.parametrize('nguesses', [None, 2])
+    def test_zero_noise(nharmonics, nguesses):
+        # in the zero-noise perfect template case, the true frequency should
+        # have power = 1
+        template = generate_template(nharmonics)
+        t, y, _ = generate_data(template, N=50, tmin=0, tmax=100, freq=0.1, dy=0)
+        dy = None
+        power = SlowTemplatePeriodogram(nguesses=nguesses, template=template).fit(t, y, dy).power(0.1)
+>       assert_allclose(power, 1)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.7001541
+E       Max relative difference among violations: 0.7001541
+E        ACTUAL: array(0.299846)
+E        DESIRED: array(1)
+ftperiodogram/tests/test_slow_template_modeler.py:54: AssertionError
+___________________________ test_zero_noise[None-3] ____________________________
+nharmonics = 3, nguesses = None
+    @pytest.mark.parametrize('nharmonics', [1, 2, 3])
+    @pytest.mark.parametrize('nguesses', [None, 2])
+    def test_zero_noise(nharmonics, nguesses):
+        # in the zero-noise perfect template case, the true frequency should
+        # have power = 1
+        template = generate_template(nharmonics)
+        t, y, _ = generate_data(template, N=50, tmin=0, tmax=100, freq=0.1, dy=0)
+        dy = None
+        power = SlowTemplatePeriodogram(nguesses=nguesses, template=template).fit(t, y, dy).power(0.1)
+>       assert_allclose(power, 1)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.33062926
+E       Max relative difference among violations: 0.33062926
+E        ACTUAL: array(0.669371)
+E        DESIRED: array(1)
+ftperiodogram/tests/test_slow_template_modeler.py:54: AssertionError
+=============================== warnings summary ===============================
+ftperiodogram/utils.py:16
+  /work/src/ftperiodogram-1.0.0/ftperiodogram/utils.py:16: SyntaxWarning: invalid escape sequence '\e'
+    """ converts sigma_i -> w_i \equiv (1/W) * (1/sigma_i^2) """
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ftperiodogram/tests/test_slow_template_modeler.py::test_zero_noise[None-2]
+FAILED ftperiodogram/tests/test_slow_template_modeler.py::test_zero_noise[None-3]
+2 failed, 91 passed, 1 skipped, 1 warning in 8.32s
+===RUNNER===pytest
+===DONE===

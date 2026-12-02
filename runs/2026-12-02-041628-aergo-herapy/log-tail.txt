@@ -1,0 +1,60 @@
+E    1. Downgrade the protobuf package to 3.20.x or lower.
+E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+E   
+E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+__________________ ERROR collecting tests/test_public_key.py ___________________
+tests/test_public_key.py:6: in <module>
+    from aergo.herapy.obj.address import Address
+aergo/herapy/__init__.py:7: in <module>
+    from .aergo import Aergo
+aergo/herapy/aergo.py:9: in <module>
+    from . import account as acc
+aergo/herapy/account.py:9: in <module>
+    from .grpc import blockchain_pb2
+aergo/herapy/grpc/blockchain_pb2.py:33: in <module>
+    _descriptor.EnumValueDescriptor(
+/tmp/.local/lib/python3.13/site-packages/google/protobuf/descriptor.py:1031: in __new__
+    _message.Message._CheckCalledFromGeneratedFile()
+E   TypeError: Descriptors cannot be created directly.
+E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
+E   If you cannot immediately regenerate your protos, some other possible workarounds are:
+E    1. Downgrade the protobuf package to 3.20.x or lower.
+E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+E   
+E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+___________________ ERROR collecting tests/test_signature.py ___________________
+tests/test_signature.py:4: in <module>
+    from aergo.herapy.obj.private_key import PrivateKey
+aergo/herapy/__init__.py:7: in <module>
+    from .aergo import Aergo
+aergo/herapy/aergo.py:9: in <module>
+    from . import account as acc
+aergo/herapy/account.py:9: in <module>
+    from .grpc import blockchain_pb2
+aergo/herapy/grpc/blockchain_pb2.py:33: in <module>
+    _descriptor.EnumValueDescriptor(
+/tmp/.local/lib/python3.13/site-packages/google/protobuf/descriptor.py:1031: in __new__
+    _message.Message._CheckCalledFromGeneratedFile()
+E   TypeError: Descriptors cannot be created directly.
+E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
+E   If you cannot immediately regenerate your protos, some other possible workarounds are:
+E    1. Downgrade the protobuf package to 3.20.x or lower.
+E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+E   
+E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
+=========================== short test summary info ============================
+ERROR tests/test_account.py - TypeError: Descriptors cannot be created directly.
+ERROR tests/test_encode.py - TypeError: Descriptors cannot be created directly.
+ERROR tests/test_encryption.py - TypeError: Descriptors cannot be created dir...
+ERROR tests/test_obj_address.py - TypeError: Descriptors cannot be created di...
+ERROR tests/test_obj_aer.py - TypeError: Descriptors cannot be created directly.
+ERROR tests/test_obj_aergo_conf.py - TypeError: Descriptors cannot be created...
+ERROR tests/test_obj_block.py - TypeError: Descriptors cannot be created dire...
+ERROR tests/test_obj_private_key.py - TypeError: Descriptors cannot be create...
+ERROR tests/test_obj_tx_result.py - TypeError: Descriptors cannot be created ...
+ERROR tests/test_public_key.py - TypeError: Descriptors cannot be created dir...
+ERROR tests/test_signature.py - TypeError: Descriptors cannot be created dire...
+!!!!!!!!!!!!!!!!!!! Interrupted: 11 errors during collection !!!!!!!!!!!!!!!!!!!
+11 errors in 0.96s
+===RUNNER===pytest
+===DONE===

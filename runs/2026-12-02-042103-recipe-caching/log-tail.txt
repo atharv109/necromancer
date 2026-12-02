@@ -1,0 +1,60 @@
+026 
+027 .. _`dogpile.cache`: https://dogpilecache.readthedocs.io/en/latest/
+028 
+029 .. code-block:: python
+030 
+031     >>> IN_MEMORY_CACHE = {}
+032     >>> SETTINGS.CACHE_REGIONS = {
+UNEXPECTED EXCEPTION: SyntaxError("'{' was never closed", ('<doctest index.rst[1]>', 1, 26, 'SETTINGS.CACHE_REGIONS = {\n', 1, 0))
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/doctest.py", line 1399, in __run
+    exec(compile(example.source, filename, "single",
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 compileflags, True), test.globs)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "<doctest index.rst[1]>", line 1
+    SETTINGS.CACHE_REGIONS = {
+                             ^
+SyntaxError: '{' was never closed
+/work/src/recipe_caching-0.6.0/docs/index.rst:32: UnexpectedException
+_____________________ TestRecipeIngredients.test_dimension _____________________
+tests/test_recipe.py:62: in test_dimension
+    recipe = self.recipe().metrics("age").dimensions("first")
+             ^^^^^^^^^^^^^
+tests/test_recipe.py:55: in recipe
+    shelf=self.shelf,
+          ^^^^^^^^^^
+E   AttributeError: 'TestRecipeIngredients' object has no attribute 'shelf'
+________________ TestRecipeIngredients.test_fetched_from_cache _________________
+tests/test_recipe.py:87: in test_fetched_from_cache
+    self.recipe().metrics("age").dimensions("first").filters(MyTable.age > -10)
+    ^^^^^^^^^^^^^
+tests/test_recipe.py:55: in recipe
+    shelf=self.shelf,
+          ^^^^^^^^^^
+E   AttributeError: 'TestRecipeIngredients' object has no attribute 'shelf'
+____________________ TestRecipeIngredients.test_dimension2 _____________________
+tests/test_recipe.py:121: in test_dimension2
+    recipe = self.recipe().metrics("age").dimensions("last").order_by("last")
+             ^^^^^^^^^^^^^
+tests/test_recipe.py:55: in recipe
+    shelf=self.shelf,
+          ^^^^^^^^^^
+E   AttributeError: 'TestRecipeIngredients' object has no attribute 'shelf'
+____________________ TestRecipeIngredients.test_recipe_init ____________________
+tests/test_recipe.py:146: in test_recipe_init
+    recipe = self.recipe(metrics=("age",), dimensions=("last",)).order_by("last")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_recipe.py:55: in recipe
+    shelf=self.shelf,
+          ^^^^^^^^^^
+E   AttributeError: 'TestRecipeIngredients' object has no attribute 'shelf'
+=========================== short test summary info ============================
+FAILED docs/index.rst::index.rst
+FAILED tests/test_recipe.py::TestRecipeIngredients::test_dimension - Attribut...
+FAILED tests/test_recipe.py::TestRecipeIngredients::test_fetched_from_cache
+FAILED tests/test_recipe.py::TestRecipeIngredients::test_dimension2 - Attribu...
+FAILED tests/test_recipe.py::TestRecipeIngredients::test_recipe_init - Attrib...
+5 failed, 2 passed in 0.51s
+===RUNNER===pytest
+===DONE===

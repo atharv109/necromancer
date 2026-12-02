@@ -1,0 +1,592 @@
+--- a/afkak/test/int/test_group_integration.py
++++ b/afkak/test/int/test_group_integration.py
+@@ -105,7 +105,7 @@
+         for partition in a:
+             partition_to_members[partition].append(repr(member))
+ 
+-    for partition, assignees in partition_to_members.items():
++    for partition, assignees in list(partition_to_members.items()):
+         if len(assignees) > 1:
+             failures.append('partition {} assignment collision: {}'.format(
+                 partition, ' '.join(assignees)))
+--- a/afkak/test/test_client.py
++++ b/afkak/test/test_client.py
+@@ -155,7 +155,7 @@
+             topic_map = {}
+         else:
+             topic_map = {}
+-            for topic, partition_count in topic_partitions.items():
++            for topic, partition_count in list(topic_partitions.items()):
+                 node_id = next(broker_id_seq)
+                 topic_map[topic] = TopicMetadata(topic, 0, {
+                     p: PartitionMetadata(
+@@ -673,7 +673,7 @@
+         self.assertEqual(0, client.metadata_error_for_topic("Topic1"))
+ 
+         # Reset the client's metadata for Topic2
+-        client.reset_topic_metadata(u'Topic2')
++        client.reset_topic_metadata('Topic2')
+ 
+         # No change to brokers...
+         # topics_to_brokers gets every (topic,partition) tuple removed
+@@ -751,10 +751,10 @@
+         log.debug('topic_errors = %s', pformat(client.topic_errors))
+ 
+         self.assertEqual({
+-            u'Topic2': 0,
+-            u'Topic3': UnknownTopicOrPartitionError.errno,
+-            u'Topic4': LeaderNotAvailableError.errno,
+-            u'Topic5': LeaderNotAvailableError.errno,
++            'Topic2': 0,
++            'Topic3': UnknownTopicOrPartitionError.errno,
++            'Topic4': LeaderNotAvailableError.errno,
++            'Topic5': LeaderNotAvailableError.errno,
+         }, client.topic_errors)
+ 
+         self.assertEqual(
+@@ -777,8 +777,8 @@
+                          UnknownTopicOrPartitionError.errno)
+ 
+         self.assertEqual({
+-            u'Topic2': 0,
+-            u'Topic3': UnknownTopicOrPartitionError.errno,
++            'Topic2': 0,
++            'Topic3': UnknownTopicOrPartitionError.errno,
+         }, client.topic_errors)
+ 
+         client.reset_all_metadata()
+@@ -807,7 +807,7 @@
+ 
+         # FIXME: Patch this in the client with the metadata we want start with
+         client._group_to_coordinator = {
+-            u'ConsumerGroup1': brokers[1],
++            'ConsumerGroup1': brokers[1],
+         }
+ 
+         self.assertTrue(client.has_metadata_for_topic('Topic1'))
+@@ -902,8 +902,8 @@
+         That once the request completes for 'Group1', that subsequent requests
+         will make a new request.
+         """
+-        G1 = u"ConsumerGroup1"
+-        G2 = u"ConsumerGroup2"
++        G1 = "ConsumerGroup1"
++        G2 = "ConsumerGroup2"
+         response = b"".join([  # FindCoordinator Response v0
+             struct.pack('>h', 0),                        # Error Code
+             struct.pack('>i', 1001),                     # Coordinator id
+@@ -932,7 +932,7 @@
+         self.assertNoResult(load2_d)
+         self.assertTrue(self.successResultOf(load3_d))
+         self.assertEqual({
+-            u'ConsumerGroup1': BrokerMetadata(node_id=1001, host='host1', port=9092),
++            'ConsumerGroup1': BrokerMetadata(node_id=1001, host='host1', port=9092),
+         }, client.consumer_group_to_brokers)
+ 
+         # Once a response has been received new calls trigger a fresh request.
+@@ -948,7 +948,7 @@
+         A network-level error when fetching consumer metadata is transformed
+         into a NoCoordinator failure.
+         """
+-        G1 = u"ConsumerGroup1"
++        G1 = "ConsumerGroup1"
+         response = b"".join([  # FindCoordinator Response v0
+             struct.pack('>h', 15),             # Error Code
+             struct.pack('>i', -1),             # Coordinator id
+@@ -975,7 +975,7 @@
+         A response that indicates no cooordinator is available causes the
+         metadata fetch to fail with CoordinatorNotAvailable.
+         """
+-        G1 = u"ConsumerGroup1"
++        G1 = "ConsumerGroup1"
+         response = b"".join([  # FindCoordinator Response v0
+             struct.pack('>h', CoordinatorNotAvailable.errno),
+             struct.pack('>i', -1),             # Coordinator id
+@@ -1016,8 +1016,8 @@
+ 
+         This should really be several separate tests.
+         """
+-        T1 = u"Topic1"
+-        T2 = u"Topic2"
++        T1 = "Topic1"
++        T2 = "Topic2"
+ 
+         connections = Connections()
+         client = KafkaClient(hosts='kafka31:9092,kafka32:9092',
+@@ -1162,8 +1162,8 @@
+         """
+         Test send_fetch_request
+         """
+-        T1 = u"Topic41"
+-        T2 = u"Topic42"
++        T1 = "Topic41"
++        T2 = "Topic42"
+ 
+         # Setup the client with the metadata we want it to have
+         brokers = [
+@@ -1249,7 +1249,7 @@
+ 
+     def test_send_fetch_request_bad_timeout(self):
+         client = KafkaClient(hosts='kafka41:9092,kafka42:9092')
+-        payload = [FetchRequest(u'T1', 0, 0, 1024)]
++        payload = [FetchRequest('T1', 0, 0, 1024)]
+         timeout = client.timeout * 1000  # client.timeout=secs, max_wait=msecs
+         d = client.send_fetch_request(payload, max_wait_time=timeout)
+         self.failureResultOf(d, ValueError)
+@@ -1555,7 +1555,7 @@
+         """
+         Test the _send_request_to_coordinator method and error handling
+         """
+-        G1 = u"group1"
++        G1 = "group1"
+         reactor, connections, client = self.client_with_metadata(brokers=[])
+ 
+         # Setup the payloads, encoder & decoder funcs
+@@ -1578,7 +1578,7 @@
+         connections.flush()
+ 
+         self.assertEqual({
+-            u'group1': BrokerMetadata(node_id=1001, host='host1', port=9092),
++            'group1': BrokerMetadata(node_id=1001, host='host1', port=9092),
+         }, client.consumer_group_to_brokers)
+ 
+         conn2 = connections.accept('host1')
+@@ -1673,7 +1673,7 @@
+         The default port is inferred when none is given.
+         """
+         self.assertEqual([('kafka', 9092)], _normalize_hosts('kafka'))
+-        self.assertEqual([('127.0.0.1', 9092)], _normalize_hosts(u'127.0.0.1'))
++        self.assertEqual([('127.0.0.1', 9092)], _normalize_hosts('127.0.0.1'))
+         self.assertEqual([('kafka.internal', 9092)], _normalize_hosts('kafka.internal'))
+         self.assertEqual([('kafka-1.internal', 9092), ('kafka-2.internal', 9092)],
+                          _normalize_hosts(b'kafka-1.internal, kafka-2.internal'))
+@@ -1682,8 +1682,8 @@
+         """
+         The string may specify ports.
+         """
+-        self.assertEqual([('kafka', 1234)], _normalize_hosts(u'kafka:1234 '))
+-        self.assertEqual([('kafka', 1234), ('kafka', 2345)], _normalize_hosts(u'kafka:1234 ,kafka:2345'))
++        self.assertEqual([('kafka', 1234)], _normalize_hosts('kafka:1234 '))
++        self.assertEqual([('kafka', 1234), ('kafka', 2345)], _normalize_hosts('kafka:1234 ,kafka:2345'))
+         self.assertEqual([('1.2.3.4', 5555)], _normalize_hosts(b' 1.2.3.4:5555 '))
+ 
+     def test_sequence(self):
+@@ -1693,7 +1693,7 @@
+         """
+         self.assertEqual(
+             [('kafka', 9092)],
+-            _normalize_hosts([u'kafka', b'kafka', ('kafka', 9092)]),
++            _normalize_hosts(['kafka', b'kafka', ('kafka', 9092)]),
+         )
+         self.assertEqual(
+             [('kafka1', 9092), ('kafka2', 9092)],
+@@ -1701,7 +1701,7 @@
+         )
+         self.assertEqual(
+             [('kafka1', 1234), ('kafka2', 2345)],
+-            _normalize_hosts([('kafka2', u'2345'), ('kafka1', b'1234')]),
++            _normalize_hosts([('kafka2', '2345'), ('kafka1', b'1234')]),
+         )
+ 
+     def test_ipv6(self):
+--- a/afkak/test/test_common.py
++++ b/afkak/test/test_common.py
+@@ -70,7 +70,7 @@
+         `BrokerResponseError.raise_for_errno()` raises an exception based on
+         the errnos mapping.
+         """
+-        for code, e in BrokerResponseError.errnos.items():
++        for code, e in list(BrokerResponseError.errnos.items()):
+             self.assertRaises(e, BrokerResponseError.raise_for_errno, code)
+ 
+     def test_raise_for_responses(self):
+--- a/afkak/test/test_consumer.py
++++ b/afkak/test/test_consumer.py
+@@ -143,7 +143,7 @@
+     def test_consumer_start_offset(self):
+         clock = MemoryReactorClock()
+         mockclient = Mock(reactor=clock)
+-        consumer = Consumer(mockclient, u'offset22Topic', 18, Mock())
++        consumer = Consumer(mockclient, 'offset22Topic', 18, Mock())
+         d = consumer.start(22)
+         request = FetchRequest('offset22Topic', 18, 22, consumer.buffer_size)
+         mockclient.send_fetch_request.assert_called_once_with(
+@@ -157,7 +157,7 @@
+         mockclient = Mock(reactor=clock)
+         consumer = Consumer(mockclient, 'earliestTopic', 9, Mock())
+         d = consumer.start(OFFSET_EARLIEST)
+-        request = OffsetRequest(u'earliestTopic', 9, OFFSET_EARLIEST, 1)
++        request = OffsetRequest('earliestTopic', 9, OFFSET_EARLIEST, 1)
+         mockclient.send_offset_request.assert_called_once_with([request])
+         self.assertIsNone(consumer.stop())
+         self.assertIsNone(self.successResultOf(d))
+@@ -192,7 +192,7 @@
+     def test_consumer_start_committed(self):
+         offset = 2996  # arbitrary, offset we're committing
+         fetch_offset = offset + 1  # fetch at next offset after committed
+-        topic = u'committedTopic'
++        topic = 'committedTopic'
+         part = 23
+         reqs_ds = [Deferred(), Deferred()]
+         clock = MemoryReactorClock()
+@@ -200,7 +200,7 @@
+         mockclient.send_offset_fetch_request.return_value = reqs_ds[0]
+         mockclient.send_fetch_request.return_value = reqs_ds[1]
+         consumer = Consumer(mockclient, topic, part, Mock(),
+-                            consumer_group=u"myGroup")
++                            consumer_group="myGroup")
+         d = consumer.start(OFFSET_COMMITTED)
+         # Make sure request was made
+         request = OffsetFetchRequest(topic, part)
+@@ -294,7 +294,7 @@
+         client_requests = [Deferred(), Deferred()]
+         mockclient.send_fetch_request.return_value = client_requests[0]
+         mockclient.send_offset_commit_request.return_value = client_requests[1]
+-        the_group = u'Horse with no name'
++        the_group = 'Horse with no name'
+         the_topic = 'test_consumer_auto_commit_by_msgs'
+         the_part = 1341
+         the_offset = 2694
+@@ -342,7 +342,7 @@
+         commit_ds = [fail(KafkaUnavailableError()), Deferred()]
+         mockclient.send_offset_commit_request.side_effect = commit_ds
+         the_group = 'Sade'
+-        the_topic = u'test_consumer_commit_retry'
++        the_topic = 'test_consumer_commit_retry'
+         the_part = 19
+         the_offset = 5431
+         the_request = OffsetCommitRequest(
+@@ -369,7 +369,7 @@
+         A failure to auto-commit is reported on the Deferred returned by `start()`.
+         """
+         mockclient = Mock(reactor=MemoryReactorClock())
+-        the_group = u'The Clash'
++        the_group = 'The Clash'
+         the_topic = 'test_consumer_auto_commit_fail_errbacks_start_d'
+         the_part = 20
+         the_offset = 989
+@@ -478,7 +478,7 @@
+ 
+         def make_response(s_id):
+             # Create a response to the fetch request
+-            messages = [create_message(u"msg{}".format(n).encode('ascii'))
++            messages = [create_message("msg{}".format(n).encode('ascii'))
+                         for n in range(s_id, s_id + 4)]
+             message_set = KafkaCodec._encode_message_set(messages, offset)
+             message_iter = KafkaCodec._decode_message_set_iter(message_set)
+@@ -599,7 +599,7 @@
+             consumer.stop()
+             return proc_d
+ 
+-        topic = u'proc_stop'
++        topic = 'proc_stop'
+         part = 33
+         offset = 67
+ 
+@@ -642,8 +642,8 @@
+             KafkaUnavailableError())
+         fetch_d = Deferred()
+         mockclient.send_fetch_request.return_value = fetch_d
+-        the_group = u'Duran Duran'
+-        the_topic = u'test_consumer_stop_during_commit_retry'
++        the_group = 'Duran Duran'
++        the_topic = 'test_consumer_stop_during_commit_retry'
+         the_part = 11
+         the_offset = 0
+         the_highwater = 5
+@@ -684,7 +684,7 @@
+         mockclient.send_offset_commit_request.return_value = Deferred()
+         mockclient.send_fetch_request.return_value = Deferred()
+         the_group = 'U2'
+-        the_topic = u'test_consumer_stop_during_commit'
++        the_topic = 'test_consumer_stop_during_commit'
+         the_part = 11
+         the_offset = 0
+         # Create a consumer and muck with the state a bit...
+@@ -714,7 +714,7 @@
+         mockclient = Mock(reactor=clock)
+         proc_d = Deferred()
+ 
+-        topic = u'proc_error'
++        topic = 'proc_error'
+         part = 30
+         offset = 38
+ 
+@@ -1197,7 +1197,7 @@
+         the looping call is restarted.
+         """
+         the_group = 'Alphaville'
+-        the_topic = u'test_consumer_commit_timer_failed'
++        the_topic = 'test_consumer_commit_timer_failed'
+         the_part = 5
+         the_offset = 5431
+         clock = MemoryReactorClock()
+@@ -1718,10 +1718,10 @@
+ 
+         https://github.com/ciena/afkak/issues/13
+         """
+-        topic = u'notCommittedTopic'
++        topic = 'notCommittedTopic'
+         part = 0
+         offset = 20170912
+-        group = u"aGroup"
++        group = "aGroup"
+         reqs_ds = [Deferred(), Deferred(), Deferred()]
+         clock = MemoryReactorClock()
+         mockclient = Mock(reactor=clock)
+@@ -1762,10 +1762,10 @@
+ 
+         https://github.com/ciena/afkak/issues/14
+         """
+-        topic = u'notCommittedTopic'
++        topic = 'notCommittedTopic'
+         part = 0
+         offset = 20200904
+-        group = u"aGroup1"
++        group = "aGroup1"
+         reqs_ds = [Deferred(), Deferred(), Deferred()]
+         clock = MemoryReactorClock()
+         mockclient = Mock(reactor=clock)
+--- a/afkak/test/test_group.py
++++ b/afkak/test/test_group.py
+@@ -524,7 +524,7 @@
+         # Phase 1: Join group. All members join the group.
+         joins = {
+             member_id: proto.join_group_protocols(topics)[0]
+-            for member_id, topics in member_subscriptions.items()
++            for member_id, topics in list(member_subscriptions.items())
+         }
+         # Phase 2: Sync group. Leader generates assignments.
+         sync_assignments = proto.generate_assignments(
+--- a/afkak/test/test_kafkacodec.py
++++ b/afkak/test/test_kafkacodec.py
+@@ -47,20 +47,20 @@
+ 
+ def create_encoded_metadata_response(broker_data, topic_data):
+     encoded = struct.pack('>ii', 3, len(broker_data))
+-    for node_id, broker in broker_data.items():
++    for node_id, broker in list(broker_data.items()):
+         assert isinstance(broker.host, (str, bytes)), "{!r} must be string".format(broker.host)
+         encoded += struct.pack('>ih', node_id, len(broker.host))
+         encoded += broker.host.encode('ascii')
+         encoded += struct.pack('>i', broker.port)
+ 
+     encoded += struct.pack('>i', len(topic_data))
+-    for topic, topic_metadata in topic_data.items():
++    for topic, topic_metadata in list(topic_data.items()):
+         assert isinstance(topic, (str, bytes)), "{!r} must be string".format(topic)
+         _, topic_err, partitions = topic_metadata
+         encoded += struct.pack('>hh',  topic_err, len(topic))
+         encoded += topic.encode('ascii')
+         encoded += struct.pack('>i', len(partitions))
+-        for partition, metadata in partitions.items():
++        for partition, metadata in list(partitions.items()):
+             encoded += struct.pack('>hiii',
+                                    metadata.partition_error_code,
+                                    partition, metadata.leader,
+@@ -380,7 +380,7 @@
+                 create_message(b"a"),
+                 create_message(b"b"),
+             ]),
+-            ProduceRequest(u"topic2", 1, [
++            ProduceRequest("topic2", 1, [
+                 create_message(b"c"),
+             ]),
+         ]
+@@ -432,7 +432,7 @@
+ 
+     def test_decode_produce_response(self):
+         t1 = "topic1"
+-        t2 = u"topic2"
++        t2 = "topic2"
+         encoded = struct.pack('>iih%dsiihqihqh%dsiihq' % (len(t1), len(t2)),
+                               2, 2, len(t1), t1.encode(), 2, 0, 0, 10, 1, 1, 20,
+                               len(t2), t2.encode(), 1, 0, 0, 30)
+@@ -445,7 +445,7 @@
+     def test_encode_fetch_request(self):
+         requests = [
+             FetchRequest("topic1", 0, 10, 1024),
+-            FetchRequest(u"topic2", 1, 20, 100),
++            FetchRequest("topic2", 1, 20, 100),
+         ]
+ 
+         header = b"".join([
+@@ -484,7 +484,7 @@
+ 
+     def test_decode_fetch_response(self):
+         t1 = "topic1"
+-        t2 = u"topic2"
++        t2 = "topic2"
+         msgs = [create_message(m) for m in [b"message1", b"hi", b"boo", b"foo", b"so fun!"]]
+         ms1 = KafkaCodec._encode_message_set([msgs[0], msgs[1]])
+         ms2 = KafkaCodec._encode_message_set([msgs[2]])
+@@ -535,7 +535,7 @@
+             struct.pack('>h2s', 2, b"t2"),   # Topic "t2"
+         ])
+ 
+-        encoded = KafkaCodec.encode_metadata_request(b"cid", 4, [u"t1", "t2"])
++        encoded = KafkaCodec.encode_metadata_request(b"cid", 4, ["t1", "t2"])
+ 
+         self.assertEqual(encoded, expected)
+ 
+@@ -549,13 +549,13 @@
+         topic_partitions = {
+             "topic1": TopicMetadata(
+                 'topic1', 0, {
+-                    0: PartitionMetadata(u"topic1", 0, 0, 1, (0, 2), (2,)),
++                    0: PartitionMetadata("topic1", 0, 0, 1, (0, 2), (2,)),
+                     1: PartitionMetadata("topic1", 1, 1, 3, (0, 1), (0, 1)),
+                 },
+             ),
+-            u"topic2": TopicMetadata(
+-                u'topic2', 1, {
+-                    0: PartitionMetadata(u"topic2", 0, 0, 0, (), ()),
++            "topic2": TopicMetadata(
++                'topic2', 1, {
++                    0: PartitionMetadata("topic2", 0, 0, 0, (), ()),
+                 },
+             ),
+         }
+@@ -610,7 +610,7 @@
+ 
+         encoded = KafkaCodec.encode_offset_request(b"cid", 4, [
+             OffsetRequest('topic1', 3, -1, 1),
+-            OffsetRequest(u'topic1', 4, -1, 1),
++            OffsetRequest('topic1', 4, -1, 1),
+         ])
+ 
+         self.assertEqual(encoded, expected)
+@@ -636,7 +636,7 @@
+         results = KafkaCodec.decode_offset_response(encoded)
+         self.assertEqual(set(results), set([
+             OffsetResponse(topic='topic1', partition=2, error=0, offsets=(4,)),
+-            OffsetResponse(topic=u'topic1', partition=4, error=0, offsets=(8,)),
++            OffsetResponse(topic='topic1', partition=4, error=0, offsets=(8,)),
+         ]))
+ 
+     def test_encode_offset_commit_request(self):
+@@ -678,11 +678,11 @@
+         expected2 = b"".join([header, topic2, topic1])
+ 
+         encoded = KafkaCodec.encode_offset_commit_request(
+-            b"client_id", 42, u"group_id", 996, u'consumer_id', [
++            b"client_id", 42, "group_id", 996, 'consumer_id', [
+                 OffsetCommitRequest("topic1", 0, 123, 1437585816816, None),
+-                OffsetCommitRequest(u"topic1", 1, 234, 1436981054199,
++                OffsetCommitRequest("topic1", 1, 234, 1436981054199,
+                                     b'My_Metadata'),
+-                OffsetCommitRequest(u"topic2", 2, 345, -1, None),
++                OffsetCommitRequest("topic2", 2, 345, -1, None),
+             ])
+ 
+         self.assertIn(encoded, [expected1, expected2])
+@@ -704,7 +704,7 @@
+         results = KafkaCodec.decode_offset_commit_response(encoded)
+         self.assertEqual(set(results), set([
+             OffsetCommitResponse(topic='topic1', partition=2, error=0),
+-            OffsetCommitResponse(topic=u'topic1', partition=4, error=0),
++            OffsetCommitResponse(topic='topic1', partition=4, error=0),
+         ]))
+ 
+     def test_encode_offset_fetch_request(self):
+@@ -734,9 +734,9 @@
+         expected2 = b"".join([header, topic2, topic1])
+ 
+         encoded = KafkaCodec.encode_offset_fetch_request(
+-            b"client_id", 42, u"group_id", [
++            b"client_id", 42, "group_id", [
+                 OffsetFetchRequest("topic1", 0),
+-                OffsetFetchRequest(u"topic1", 1),
++                OffsetFetchRequest("topic1", 1),
+                 OffsetFetchRequest("topic2", 2),
+             ])
+ 
+@@ -762,7 +762,7 @@
+ 
+         results = KafkaCodec.decode_offset_fetch_response(encoded)
+         self.assertEqual(set(results), set([
+-            OffsetFetchResponse(topic=u'topic1', partition=2, offset=4,
++            OffsetFetchResponse(topic='topic1', partition=2, offset=4,
+                                 error=0, metadata=b"meta"),
+             OffsetFetchResponse(topic='topic1', partition=4, offset=8,
+                                 error=0, metadata=b"meta"),
+@@ -820,7 +820,7 @@
+             struct.pack('>h6s', 6, b"group1"),   # Consumer group 'group1'
+         ])
+ 
+-        encoded = KafkaCodec.encode_consumermetadata_request(b"cID", 9, u"group1")
++        encoded = KafkaCodec.encode_consumermetadata_request(b"cID", 9, "group1")
+ 
+         self.assertEqual(encoded, expected)
+ 
+--- a/afkak/test/test_partitioner.py
++++ b/afkak/test/test_partitioner.py
+@@ -99,7 +99,7 @@
+             p1 = RoundRobinPartitioner(None, parts)
+             firstParts[p1.partition(None, parts)] += 1
+ 
+-        self.assertLess(std(firstParts.values()), trycount/100)
++        self.assertLess(std(list(firstParts.values())), trycount/100)
+ 
+         RoundRobinPartitioner.set_random_start(False)
+         self.assertFalse(RoundRobinPartitioner.randomStart)
+@@ -143,7 +143,7 @@
+         Text string keys are converted to UTF-8 and hashed to match the Java
+         implementation.
+         """
+-        key = u'슬듢芬'
++        key = '슬듢芬'
+         expected = (3978338664 & 0x7FFFFFFF) % 100000  # Int is from murmur2
+         p = HashedPartitioner(self.T1, self.parts)
+         part = p.partition(key, self.parts)
+@@ -173,7 +173,7 @@
+         """
+         The hashed partitioner does not limit key length.
+         """
+-        key = u''.join([u"Key:{} ".format(i) for i in range(4096)]).encode('ascii')
++        key = ''.join(["Key:{} ".format(i) for i in range(4096)]).encode('ascii')
+         expected = 1765856722 % 100000  # Int is from online hash tool
+         p = HashedPartitioner(self.T1, self.parts)
+         part = p.partition(key, self.parts)
+@@ -207,10 +207,10 @@
+             part_keycount[part] += 1
+             key_to_part[key] = part
+ 
+-        self.assertLess(std(part_keycount.values()), keycount / 100)
++        self.assertLess(std(list(part_keycount.values())), keycount / 100)
+ 
+         # Ensure we get the same partition for the same key
+-        for key in key_to_part.keys():
++        for key in list(key_to_part.keys()):
+             part = p.partition(key, parts)
+             self.assertEqual(part, key_to_part[key])
+ 
+--- a/afkak/test/test_producer.py
++++ b/afkak/test/test_producer.py
+@@ -77,7 +77,7 @@
+         `bytes` or ``None``.
+         """
+         self.failureResultOf(self.producer.send_messages('topic', msgs=[1, 2, 3]), TypeError)
+-        self.failureResultOf(self.producer.send_messages('topic', msgs=[u'asdf']), TypeError)
++        self.failureResultOf(self.producer.send_messages('topic', msgs=['asdf']), TypeError)
+ 
+     def test_none_message(self):
+         """
+@@ -93,7 +93,7 @@
+         """
+         The key must not be unicode, but bytes.
+         """
+-        self.failureResultOf(self.producer.send_messages('topic', key=u'key', msgs=[b'msg']), TypeError)
++        self.failureResultOf(self.producer.send_messages('topic', key='key', msgs=[b'msg']), TypeError)
+ 
+ 
+ class TestAfkakProducer(unittest.TestCase):
+@@ -436,7 +436,7 @@
+         """
+         clock = MemoryReactorClock()
+         client = Mock(reactor=clock)
+-        topic2 = u'tpsmbps_two'
++        topic2 = 'tpsmbps_two'
+         client.topic_partitions = {self.topic: [0, 1, 2, 3], topic2: [4, 5, 6]}
+         client.metadata_error_for_topic.return_value = False
+ 

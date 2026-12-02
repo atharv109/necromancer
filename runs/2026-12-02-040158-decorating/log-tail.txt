@@ -1,0 +1,12 @@
+@_with_args('banana', 'choque') -> ('banana', 'choque')
+.@_without_args('banana', 'choque') -> ('banana', 'choque')
+.@_decorated('banana', 'choque') -> ('banana', 'choque')
+.@_animation('banana', 'choque') -> None
+.@_with_args('banana', 'choque') -> ('banana', 'choque')
+@_with_args('banana', 'choque') -> ('banana', 'choque')
+.@_with_args('banana', 'choque') -> ('banana', 'choque')
+@_with_args('banana', 'choque') -> ('banana', 'choque')
+................                                                    [100%]
+21 passed in 32.91s
+===RUNNER===pytest
+===DONE===

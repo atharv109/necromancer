@@ -1,0 +1,35 @@
+............................FFFF........................................ [ 83%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+______________ TestQuoteCollectionDERECATEDOBJECT.test_add_quote _______________
+self = <tests.test_stockobjects_classes.TestQuoteCollectionDERECATEDOBJECT testMethod=test_add_quote>
+    def test_add_quote(self):
+>       self.assertEqual(True, False)
+E       AssertionError: True != False
+tests/test_stockobjects_classes.py:686: AssertionError
+____________ TestQuoteCollectionDERECATEDOBJECT.test_filter_by_date ____________
+self = <tests.test_stockobjects_classes.TestQuoteCollectionDERECATEDOBJECT testMethod=test_filter_by_date>
+    def test_filter_by_date(self):
+>       self.assertEqual(True, False)
+E       AssertionError: True != False
+tests/test_stockobjects_classes.py:689: AssertionError
+________ TestQuoteCollectionDERECATEDOBJECT.test_filter_by_sector_code _________
+self = <tests.test_stockobjects_classes.TestQuoteCollectionDERECATEDOBJECT testMethod=test_filter_by_sector_code>
+    def test_filter_by_sector_code(self):
+>       self.assertEqual(True, False)
+E       AssertionError: True != False
+tests/test_stockobjects_classes.py:692: AssertionError
+______________ TestQuoteCollectionDERECATEDOBJECT.test_get_quotes ______________
+self = <tests.test_stockobjects_classes.TestQuoteCollectionDERECATEDOBJECT testMethod=test_get_quotes>
+    def test_get_quotes(self):
+>       self.assertEqual(True, False)
+E       AssertionError: True != False
+tests/test_stockobjects_classes.py:695: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_stockobjects_classes.py::TestQuoteCollectionDERECATEDOBJECT::test_add_quote
+FAILED tests/test_stockobjects_classes.py::TestQuoteCollectionDERECATEDOBJECT::test_filter_by_date
+FAILED tests/test_stockobjects_classes.py::TestQuoteCollectionDERECATEDOBJECT::test_filter_by_sector_code
+FAILED tests/test_stockobjects_classes.py::TestQuoteCollectionDERECATEDOBJECT::test_get_quotes
+4 failed, 82 passed in 0.28s
+===RUNNER===pytest
+===DONE===

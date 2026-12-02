@@ -1,0 +1,54 @@
+--- a/tests/test_stockobjects_classes.py
++++ b/tests/test_stockobjects_classes.py
+@@ -308,7 +308,7 @@
+         )
+         test_company.add_quote_object(test_quote_object)
+ 
+-        self.assertEquals(test_company._quotes[CONST_QUOTE2_DATE], test_quote_object)
++        self.assertEqual(test_company._quotes[CONST_QUOTE2_DATE], test_quote_object)
+ 
+     def test_add_quote(self):
+         setup = SetupObject()
+@@ -322,14 +322,14 @@
+             volume=2000,
+         )
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             different_test_company._quotes[CONST_QUOTE1_DATE].date, CONST_QUOTE1_DATE
+         )
+-        self.assertEquals(different_test_company._quotes[CONST_QUOTE1_DATE].open, 10)
+-        self.assertEquals(different_test_company._quotes[CONST_QUOTE1_DATE].high, 12)
+-        self.assertEquals(different_test_company._quotes[CONST_QUOTE1_DATE].low, 8)
+-        self.assertEquals(different_test_company._quotes[CONST_QUOTE1_DATE].close, 11)
+-        self.assertEquals(
++        self.assertEqual(different_test_company._quotes[CONST_QUOTE1_DATE].open, 10)
++        self.assertEqual(different_test_company._quotes[CONST_QUOTE1_DATE].high, 12)
++        self.assertEqual(different_test_company._quotes[CONST_QUOTE1_DATE].low, 8)
++        self.assertEqual(different_test_company._quotes[CONST_QUOTE1_DATE].close, 11)
++        self.assertEqual(
+             different_test_company._quotes[CONST_QUOTE1_DATE].volume, 2000
+         )
+ 
+@@ -360,8 +360,8 @@
+ 
+         end_length = test_company.get_company_quote_length()
+ 
+-        self.assertEquals(start_length, 0)
+-        self.assertEquals(end_length, 5)
++        self.assertEqual(start_length, 0)
++        self.assertEqual(end_length, 5)
+ 
+     def test_attr_length(self):
+         setup = SetupObject()
+@@ -392,8 +392,8 @@
+ 
+         end_length = test_company.length
+ 
+-        self.assertEquals(start_length, 0)
+-        self.assertEquals(end_length, 5)
++        self.assertEqual(start_length, 0)
++        self.assertEqual(end_length, 5)
+ 
+     def test_get_quote_no_filter(self):
+         setup = SetupObject()

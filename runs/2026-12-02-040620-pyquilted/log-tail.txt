@@ -1,0 +1,60 @@
+E           and register any classes that you use, or check the tag attribute on the loaded data,
+E           instead of file "/work/src/pyquilted-0.7.4/pyquilted/yaml_loader.py", line 8
+E           
+E                   return ruamel.yaml.load(stream, Loader=ruamel.yaml.RoundTripLoader)
+/tmp/.local/lib/python3.13/site-packages/ruamel/yaml/main.py:1043: AttributeError
+_______________________ TestBuilderWork.test_mapper_work _______________________
+self = <test.test_builder_work.TestBuilderWork testMethod=test_mapper_work>
+    def test_mapper_work(self):
+        with open('test/validations/work.yml') as f:
+>           data = YamlLoader.ordered_load(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_builder_work.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pyquilted/yaml_loader.py:8: in ordered_load
+    return ruamel.yaml.load(stream, Loader=ruamel.yaml.RoundTripLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/ruamel/yaml/main.py:1089: in load
+    error_deprecation('load', 'load', arg=_error_dep_arg, comment=_error_dep_comment)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fun = 'load', method = 'load', arg = "typ='rt'"
+comment = 'and register any classes that you use, or check the tag attribute on the loaded data,\ninstead of'
+    def error_deprecation(fun: Any, method: Any, arg: str = '', comment: str = 'instead of') -> None:  # NOQA
+        import inspect
+        s = f'\n"{fun}()" has been removed, use\n\n  yaml = YAML({arg})\n  yaml.{method}(...)\n\n{comment}'  # NOQA
+        try:
+            info = inspect.getframeinfo(inspect.stack()[2][0])
+            context = '' if info.code_context is None else "".join(info.code_context)
+            s += f' file "{info.filename}", line {info.lineno}\n\n{context}'
+        except Exception as e:
+            _ = e
+        s += '\n'
+        if sys.version_info < (3, 10):
+            raise AttributeError(s)
+        else:
+>           raise AttributeError(s, name=None)
+E           AttributeError: 
+E           "load()" has been removed, use
+E           
+E             yaml = YAML(typ='rt')
+E             yaml.load(...)
+E           
+E           and register any classes that you use, or check the tag attribute on the loaded data,
+E           instead of file "/work/src/pyquilted-0.7.4/pyquilted/yaml_loader.py", line 8
+E           
+E                   return ruamel.yaml.load(stream, Loader=ruamel.yaml.RoundTripLoader)
+/tmp/.local/lib/python3.13/site-packages/ruamel/yaml/main.py:1043: AttributeError
+=========================== short test summary info ============================
+FAILED test/test_builder_contacts.py::TestBuilderContacts::test_mapper_contacts
+FAILED test/test_builder_details.py::TestBuilderHeadingDetails::test_details_complex
+FAILED test/test_builder_details.py::TestBuilderHeadingDetails::test_details_simple
+FAILED test/test_builder_education.py::TestBuilderEducation::test_builder_education
+FAILED test/test_builder_heading.py::TestBuilderHeading::test_heading - Attri...
+FAILED test/test_builder_heading.py::TestBuilderHeading::test_heading_complex
+FAILED test/test_builder_heading.py::TestBuilderHeading::test_heading_simple
+FAILED test/test_builder_heading.py::TestBuilderHeading::test_location - Attr...
+FAILED test/test_builder_projects.py::TestBuilderProjects::test_builder_projects
+FAILED test/test_builder_work.py::TestBuilderWork::test_mapper_work - Attribu...
+10 failed, 71 passed in 0.50s
+===RUNNER===pytest
+===DONE===

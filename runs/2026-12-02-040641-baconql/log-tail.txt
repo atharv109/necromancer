@@ -1,0 +1,38 @@
+==================================== ERRORS ====================================
+________________________ ERROR collecting test/compiler ________________________
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1404: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1369: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1340: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+/usr/local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+test/compiler/conftest.py:10: in <module>
+    from baconql import compiler
+baconql/compiler/__init__.py:9: in <module>
+    from . import render
+baconql/compiler/render.py:7: in <module>
+    __ENV = Environment(loader=PackageLoader('baconql.compiler', 'templates'), extensions=['jinja2.ext.with_'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/jinja2/environment.py:365: in __init__
+    self.extensions = load_extensions(self, extensions)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/jinja2/environment.py:119: in load_extensions
+    extension = t.cast(t.Type["Extension"], import_string(extension))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/jinja2/utils.py:158: in import_string
+    return getattr(__import__(module, None, None, [obj]), obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'jinja2.ext' has no attribute 'with_'
+=========================== short test summary info ============================
+ERROR test/compiler - AttributeError: module 'jinja2.ext' has no attribute 'w...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.45s
+===RUNNER===pytest
+===DONE===

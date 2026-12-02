@@ -1,0 +1,60 @@
+__________________________ test_get_event_details[1] ___________________________
+mode = <SportsMode.DAILY_A: 1>
+    @pytest.mark.parametrize(
+        "mode",
+        [
+            SportsMode.DAILY_A,
+            # SportsMode.DAILY_B,
+            # SportsMode.DAILY_C,
+            # SportsMode.NATIONS,
+            # SportsMode.MANUFACTURERS
+        ]
+    )
+    def test_get_event_details(mode):
+        """
+        Query the events/ endpoint for a specific race.
+        """
+>       result = api.get_event_details(mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/integrationtest/api/test_event.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/granturismo_stats/api/__init__.py:14: in get_event_details
+    event_id = get_event_id(sports_mode)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sports_mode = <SportsMode.DAILY_A: 1>
+    def get_event_id(sports_mode: SportsMode) -> int:
+        calendar = get_event_calendar()
+>       return calendar.races[sports_mode].event_id
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'event_id'
+/tmp/.local/lib/python3.13/site-packages/granturismo_stats/api/__init__.py:21: AttributeError
+_____________________________ test_get_leaderboard _____________________________
+    def test_get_leaderboard():
+>       result = api.get_event_leaderboard(SportsMode.DAILY_B)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/integrationtest/api/test_leaderboard.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/.local/lib/python3.13/site-packages/granturismo_stats/api/__init__.py:30: in get_event_leaderboard
+    event_details = get_event_details(sports_mode)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/granturismo_stats/api/__init__.py:14: in get_event_details
+    event_id = get_event_id(sports_mode)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sports_mode = <SportsMode.DAILY_B: 2>
+    def get_event_id(sports_mode: SportsMode) -> int:
+        calendar = get_event_calendar()
+>       return calendar.races[sports_mode].event_id
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'event_id'
+/tmp/.local/lib/python3.13/site-packages/granturismo_stats/api/__init__.py:21: AttributeError
+=========================== short test summary info ============================
+FAILED test/integrationtest/api/test_event.py::test_get_event_details[1] - At...
+FAILED test/integrationtest/api/test_leaderboard.py::test_get_leaderboard - A...
+ERROR test/unittest/api/test_event_endpoint.py::test_event_calendar_request
+ERROR test/unittest/api/test_event_endpoint.py::test_event_details_request
+ERROR test/unittest/api/test_event_endpoint.py::test_event_details_passes_correct_form_data
+2 failed, 46 passed, 3 errors in 2.16s
+===RUNNER===pytest
+===DONE===

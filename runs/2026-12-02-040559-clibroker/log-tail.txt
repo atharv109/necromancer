@@ -1,0 +1,60 @@
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_________________________________ test_standby _________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+__________________________________ test_wait ___________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+test/test_clibroker.py:74
+  /work/src/clibroker-2.0.3/test/test_clibroker.py:74: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_clibroker.py:81
+  /work/src/clibroker-2.0.3/test/test_clibroker.py:81: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_clibroker.py:88
+  /work/src/clibroker-2.0.3/test/test_clibroker.py:88: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_clibroker.py:97
+  /work/src/clibroker-2.0.3/test/test_clibroker.py:97: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_clibroker.py:110
+  /work/src/clibroker-2.0.3/test/test_clibroker.py:110: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_clibroker.py:129
+  /work/src/clibroker-2.0.3/test/test_clibroker.py:129: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_clibroker.py:138
+  /work/src/clibroker-2.0.3/test/test_clibroker.py:138: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_clibroker.py:162
+  /work/src/clibroker-2.0.3/test/test_clibroker.py:162: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+test/test_utils.py::test_has_running_loop
+  /work/src/clibroker-2.0.3/test/test_utils.py:10: DeprecationWarning: There is no current event loop
+    asyncio.get_event_loop()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_clibroker.py::test_write - Failed: async def functions are n...
+FAILED test/test_clibroker.py::test_writeline - Failed: async def functions a...
+FAILED test/test_clibroker.py::test_read - Failed: async def functions are no...
+FAILED test/test_clibroker.py::test_readline - Failed: async def functions ar...
+FAILED test/test_clibroker.py::test_session - Failed: async def functions are...
+FAILED test/test_clibroker.py::test_cancellation - Failed: async def function...
+FAILED test/test_clibroker.py::test_standby - Failed: async def functions are...
+FAILED test/test_clibroker.py::test_wait - Failed: async def functions are no...
+8 failed, 4 passed, 9 warnings in 0.21s
+===RUNNER===pytest
+===DONE===

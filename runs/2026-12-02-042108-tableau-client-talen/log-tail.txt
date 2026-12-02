@@ -1,0 +1,33 @@
+==================================== ERRORS ====================================
+____________________ ERROR collecting test/test_tableau.py _____________________
+ImportError while importing test module '/work/src/tableau-client-talenttech-oss-0.0.7/test/test_tableau.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tmp/.local/lib/python3.13/site-packages/tableauserverclient/server/endpoint/endpoint.py:8: in <module>
+    from distutils2.version import NormalizedVersion as Version
+E   ModuleNotFoundError: No module named 'distutils2'
+During handling of the above exception, another exception occurred:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/test_tableau.py:2: in <module>
+    from tableau.client import Client
+tableau/client.py:2: in <module>
+    import tableauserverclient as TSC
+/tmp/.local/lib/python3.13/site-packages/tableauserverclient/__init__.py:8: in <module>
+    from .server import RequestOptions, CSVRequestOptions, ImageRequestOptions, PDFRequestOptions, Filter, Sort, \
+/tmp/.local/lib/python3.13/site-packages/tableauserverclient/server/__init__.py:9: in <module>
+    from .endpoint import Auth, DataAlerts, Datasources, Endpoint, Groups, Projects, Schedules, \
+/tmp/.local/lib/python3.13/site-packages/tableauserverclient/server/endpoint/__init__.py:1: in <module>
+    from .auth_endpoint import Auth
+/tmp/.local/lib/python3.13/site-packages/tableauserverclient/server/endpoint/auth_endpoint.py:3: in <module>
+    from .endpoint import Endpoint, api
+/tmp/.local/lib/python3.13/site-packages/tableauserverclient/server/endpoint/endpoint.py:10: in <module>
+    from distutils.version import LooseVersion as Version
+E   ModuleNotFoundError: No module named 'distutils'
+=========================== short test summary info ============================
+ERROR test/test_tableau.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.15s
+===RUNNER===pytest
+===DONE===

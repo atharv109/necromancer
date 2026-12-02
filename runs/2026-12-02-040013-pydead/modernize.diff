@@ -1,0 +1,11 @@
+--- a/tests/test_base.py
++++ b/tests/test_base.py
+@@ -19,7 +19,7 @@
+ 
+     monkeypatch.setattr(base, 'PyFile', mock_file_create)
+ 
+-    init_imports, defined, used = base.parse_files('/basedir/', data.keys())
++    init_imports, defined, used = base.parse_files('/basedir/', list(data.keys()))
+     assert sorted(defined['class'], key=lambda x: x['path']) == exp_defined['class']
+     assert sorted(defined['function'], key=lambda x: x['path']) == exp_defined['function']
+     assert sorted(defined['name'], key=lambda x: x['path']) == exp_defined['name']

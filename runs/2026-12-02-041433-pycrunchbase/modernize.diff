@@ -1,0 +1,37 @@
+--- a/tests/test_pageitem.py
++++ b/tests/test_pageitem.py
+@@ -241,19 +241,19 @@
+             "type": "Person",
+             "uuid": "b189fb60acc9668402e4c2e83b0de3f4",
+             "properties": {
+-                "first_name": u"å",
++                "first_name": "å",
+                 "last_name": "Last",
+                 "permalink": "permalink",
+             }
+         }
+         page_item = PageItem.build(data)
+         try:
+-            _ = unicode('')  #py2
++            _ = str('')  #py2
+             import codecs
+-            self.assertEqual(codecs.encode(u'å Last (permalink)', 'utf8'), str(page_item))
++            self.assertEqual(codecs.encode('å Last (permalink)', 'utf8'), str(page_item))
+         except:
+             # py3
+-            self.assertEqual(u'å Last (permalink)', str(page_item))
++            self.assertEqual('å Last (permalink)', str(page_item))
+ 
+     def test_repr(self):
+         page_item = PageItem.build({'sample': 'data'})
+--- a/tests/test_pycrunchbase.py
++++ b/tests/test_pycrunchbase.py
+@@ -537,7 +537,7 @@
+ 
+         rs = self.cb.more(rs)
+         self.assertIsNotNone(rs)
+-        self.assertEquals(3, len(rs))
++        self.assertEqual(3, len(rs))
+ 
+         mock_get.assert_called_with(
+             'https://api.crunchbase.com/v3.1/organizations/example/past_team'

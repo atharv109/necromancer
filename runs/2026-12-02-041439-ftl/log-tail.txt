@@ -1,0 +1,29 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: ftl (unittest.loader._FailedTest.ftl)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: ftl
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/ftl-0.0.7/ftl/__init__.py", line 5, in <module>
+    from ftl.connection import HTTP2ClientConnection
+  File "/work/src/ftl-0.0.7/ftl/connection.py", line 49, in <module>
+    class HTTP2Connection(asyncio.Protocol):
+    ...<328 lines>...
+            stream.close()
+  File "/work/src/ftl-0.0.7/ftl/connection.py", line 201, in HTTP2Connection
+    def _ping_acknowledged(self, event: h2.events.PingAcknowledged):
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'h2.events' has no attribute 'PingAcknowledged'. Did you mean: 'SettingsAcknowledged'?
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

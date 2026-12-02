@@ -1,0 +1,31 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: htmllaundry (unittest.loader._FailedTest.htmllaundry)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: htmllaundry
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/htmllaundry-2.2/htmllaundry/__init__.py", line 1, in <module>
+    from htmllaundry.utils import sanitize
+  File "/work/src/htmllaundry-2.2/htmllaundry/utils.py", line 6, in <module>
+    from htmllaundry.cleaners import DocumentCleaner
+  File "/work/src/htmllaundry-2.2/htmllaundry/cleaners.py", line 1, in <module>
+    from lxml.html.clean import Cleaner
+  File "/tmp/.local/lib/python3.13/site-packages/lxml/html/clean.py", line 18, in <module>
+    raise ImportError(
+    ...<2 lines>...
+    ) from None
+ImportError: lxml.html.clean module is now a separate project lxml_html_clean.
+Install lxml[html-clean] or lxml_html_clean directly.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

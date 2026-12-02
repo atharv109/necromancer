@@ -1,0 +1,12 @@
+...........                                                              [100%]
+=============================== warnings summary ===============================
+test/test_tune.py::TestTune::test__cleanup_chord_string
+  /work/src/pyRealParser-0.1.0/pyRealParser/pyRealParser.py:151: SyntaxWarning: invalid escape sequence '\|'
+    if re.search('\|\s*N(\d)', new_chord_string) is None:
+test/test_tune.py::TestTune::test__cleanup_chord_string
+  /work/src/pyRealParser-0.1.0/pyRealParser/pyRealParser.py:153: SyntaxWarning: invalid escape sequence '\|'
+    new_chord_string = re.sub('\|\s*N(\d)', '|' + repeat, new_chord_string)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 2 warnings in 0.03s
+===RUNNER===pytest
+===DONE===

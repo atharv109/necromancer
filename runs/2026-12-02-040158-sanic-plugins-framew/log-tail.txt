@@ -1,0 +1,36 @@
+===INSTALLFAIL===
+              [^1]: For Python, any directory (with suitable naming) can be imported,
+                    even if it does not contain any `.py` files.
+                    On the other hand, currently there is no concept of package data
+                    directory, all directories are treated like packages.
+              ********************************************************************************
+      !!
+        check.warn(importable)
+      copying multidict/__init__.pyi -> build/lib.linux-x86_64-cpython-313/multidict
+      copying multidict/_multidict.c -> build/lib.linux-x86_64-cpython-313/multidict
+      copying multidict/py.typed -> build/lib.linux-x86_64-cpython-313/multidict
+      creating build/lib.linux-x86_64-cpython-313/multidict/_multilib
+      copying multidict/_multilib/defs.h -> build/lib.linux-x86_64-cpython-313/multidict/_multilib
+      copying multidict/_multilib/dict.h -> build/lib.linux-x86_64-cpython-313/multidict/_multilib
+      copying multidict/_multilib/istr.h -> build/lib.linux-x86_64-cpython-313/multidict/_multilib
+      copying multidict/_multilib/iter.h -> build/lib.linux-x86_64-cpython-313/multidict/_multilib
+      copying multidict/_multilib/pair_list.h -> build/lib.linux-x86_64-cpython-313/multidict/_multilib
+      copying multidict/_multilib/views.h -> build/lib.linux-x86_64-cpython-313/multidict/_multilib
+      running build_ext
+      building 'multidict._multidict' extension
+      gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -I/usr/local/include/python3.13 -c multidict/_multidict.c -o build/temp.linux-x86_64-cpython-313/multidict/_multidict.o -O2 -std=c99 -Wall -Wsign-compare -Wconversion -fno-strict-aliasing -pedantic
+      error: [Errno 2] No such file or directory: 'gcc'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for multidict
+  Building wheel for websockets (pyproject.toml): started
+  Building wheel for websockets (pyproject.toml): finished with status 'done'
+  Created wheel for websockets: filename=websockets-9.1-cp313-cp313-linux_x86_64.whl size=85957 sha256=bf0d566b1e01335aed9f1c632dfe34656febf1e95686d7c76dd36535cfe67edd
+  Stored in directory: /tmp/.cache/pip/wheels/37/cb/9d/607c67d85b0d0cc1e8d1e19235b6e6538eed8d250b7ea45dcc
+Successfully built Sanic-Plugins-Framework websockets
+Failed to build multidict
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> multidict

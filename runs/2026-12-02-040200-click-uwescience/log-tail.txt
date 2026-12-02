@@ -1,0 +1,60 @@
+        assert not result.exception
+>       assert called == [
+            'eager2',
+            'eager1',
+            'eager3',
+            'normal2',
+            'normal3',
+            'normal1',
+            'missing',
+        ]
+E       AssertionError: assert ['missing', '...normal2', ...] == ['eager2', 'e...normal1', ...]
+E         
+E         At index 0 diff: 'missing' != 'eager2'
+E         Use -v to get more diff
+tests/test_basic.py:424: AssertionError
+____________________________ test_legacy_callbacks _____________________________
+runner = <click.testing.CliRunner object at 0x7a9b30965310>
+    def test_legacy_callbacks(runner):
+        def legacy_callback(ctx, value):
+            return value.upper()
+        @click.command()
+        @click.option('--foo', callback=legacy_callback)
+        def cli(foo):
+            click.echo(foo)
+        result = runner.invoke(cli, ['--foo', 'wat'])
+        assert result.exit_code == 0
+        assert 'WAT' in result.output
+>       assert 'Invoked legacy parameter callback' in result.output
+E       AssertionError: assert 'Invoked legacy parameter callback' in 'WAT\n'
+E        +  where 'WAT\n' = <Result okay>.output
+tests/test_compat.py:17: AssertionError
+=============================== warnings summary ===============================
+click/core.py:1224
+  /work/src/click-uwescience-7.0.1/click/core.py:1224: SyntaxWarning: invalid escape sequence '\s'
+    :class:`Option`\s or :class:`Argument`\s.  Other subclasses are currently
+click/_compat.py:15
+  /work/src/click-uwescience-7.0.1/click/_compat.py:15: SyntaxWarning: invalid escape sequence '\['
+    _ansi_re = re.compile('\033\[((?:\d|;)*)([a-zA-Z])')
+click/decorators.py:95
+  /work/src/click-uwescience-7.0.1/click/decorators.py:95: SyntaxWarning: invalid escape sequence '\s'
+    :func:`option`\s and :func:`argument`\s as parameters to the command.
+tests/test_options.py:87
+  /work/src/click-uwescience-7.0.1/tests/test_options.py:87: SyntaxWarning: invalid escape sequence '\s'
+    assert re.search('-v\s+Verbosity', result.output) is not None
+tests/test_basic.py::test_evaluation_order
+  /work/src/click-uwescience-7.0.1/click/core.py:882: Warning: Invoked legacy parameter callback "<function test_evaluation_order.<locals>.memo at 0x7a9b30a19800>".  The new signature for such callbacks starting with click 2.0 is (ctx, param, value).
+    value, args = param.handle_parse_result(ctx, opts, args)
+tests/test_compat.py::test_legacy_callbacks
+  /work/src/click-uwescience-7.0.1/click/core.py:882: Warning: Invoked legacy parameter callback "<function test_legacy_callbacks.<locals>.legacy_callback at 0x7a9b30a54720>".  The new signature for such callbacks starting with click 2.0 is (ctx, param, value).
+    value, args = param.handle_parse_result(ctx, opts, args)
+tests/test_options.py::test_custom_validation
+  /work/src/click-uwescience-7.0.1/click/core.py:882: Warning: Invoked legacy parameter callback "<function test_custom_validation.<locals>.validate_pos_int at 0x7a9b30a03380>".  The new signature for such callbacks starting with click 2.0 is (ctx, param, value).
+    value, args = param.handle_parse_result(ctx, opts, args)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_basic.py::test_evaluation_order - AssertionError: assert ['...
+FAILED tests/test_compat.py::test_legacy_callbacks - AssertionError: assert '...
+2 failed, 133 passed, 1 xfailed, 7 warnings in 0.74s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,38 @@
+===INSTALLFAIL===
+      running build
+      installing to build/bdist.linux-x86_64/wheel
+      running install
+      running install_egg_info
+      running egg_info
+      writing pillowcase.egg-info/PKG-INFO
+      writing dependency_links to pillowcase.egg-info/dependency_links.txt
+      writing requirements to pillowcase.egg-info/requires.txt
+      writing top-level names to pillowcase.egg-info/top_level.txt
+      reading manifest file 'pillowcase.egg-info/SOURCES.txt'
+      writing manifest file 'pillowcase.egg-info/SOURCES.txt'
+      running egg_info
+      writing PIL.egg-info/PKG-INFO
+      writing dependency_links to PIL.egg-info/dependency_links.txt
+      writing top-level names to PIL.egg-info/top_level.txt
+      reading manifest file 'PIL.egg-info/SOURCES.txt'
+      writing manifest file 'PIL.egg-info/SOURCES.txt'
+      Copying pillowcase.egg-info to build/bdist.linux-x86_64/wheel/./pillowcase-2.0.0-py3.13.egg-info
+      running install_egg_info
+      running egg_info
+      writing PIL.egg-info/PKG-INFO
+      writing dependency_links to PIL.egg-info/dependency_links.txt
+      writing top-level names to PIL.egg-info/top_level.txt
+      reading manifest file 'PIL.egg-info/SOURCES.txt'
+      writing manifest file 'PIL.egg-info/SOURCES.txt'
+      Copying PIL.egg-info to /usr/local/lib/python3.13/site-packages/PIL-1.1.7-py3.13.egg-info
+      error: [Errno 13] Permission denied: '/usr/local/lib/python3.13/site-packages/PIL-1.1.7-py3.13.egg-info'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for PillowCase
+Successfully built Flask-Images
+Failed to build PillowCase
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> PillowCase

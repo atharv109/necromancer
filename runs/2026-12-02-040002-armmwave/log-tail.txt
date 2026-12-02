@@ -1,0 +1,60 @@
+>               raise AttributeError(
+                    f"Module 'scipy' has no attribute '{name}'"
+                )
+E               AttributeError: Module 'scipy' has no attribute 'seterr'
+/tmp/.local/lib/python3.13/site-packages/scipy/__init__.py:142: AttributeError
+__________________________________ test_save ___________________________________
+name = 'seterr'
+    def __getattr__(name):
+        if name in submodules:
+            return _importlib.import_module(f'scipy.{name}')
+        else:
+            try:
+>               return globals()[name]
+                       ^^^^^^^^^^^^^^^
+E               KeyError: 'seterr'
+/tmp/.local/lib/python3.13/site-packages/scipy/__init__.py:140: KeyError
+During handling of the above exception, another exception occurred:
+    def test_save():
+        """
+        Check that we can save the output of a model to a file
+        """
+        layers = [layer.Source(), layer.Layer(), layer.Terminator()]
+        test_m = model.Model()
+        test_m.set_up(layers)
+>       results = test_m.run()
+                  ^^^^^^^^^^^^
+test/test_model.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+armmwave/model.py:268: in run
+    results = armmwave.core.main(self._sim_params)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+armmwave/core.py:445: in main
+    delta = prop_wavenumber(ks, thick, theta)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+armmwave/core.py:348: in prop_wavenumber
+    olderr = sp.seterr(invalid='ignore')
+             ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+name = 'seterr'
+    def __getattr__(name):
+        if name in submodules:
+            return _importlib.import_module(f'scipy.{name}')
+        else:
+            try:
+                return globals()[name]
+            except KeyError:
+>               raise AttributeError(
+                    f"Module 'scipy' has no attribute '{name}'"
+                )
+E               AttributeError: Module 'scipy' has no attribute 'seterr'
+/tmp/.local/lib/python3.13/site-packages/scipy/__init__.py:142: AttributeError
+=========================== short test summary info ============================
+FAILED test/test_core.py::test_prop_wavenumber[test_k0-test_d0-0.0-expected0]
+FAILED test/test_core.py::test_prop_wavenumber[test_k1-test_d1-0.52359878-expected1]
+FAILED test/test_model.py::test_run - AttributeError: Module 'scipy' has no a...
+FAILED test/test_model.py::test_run_halpern - AttributeError: Module 'scipy' ...
+FAILED test/test_model.py::test_save - AttributeError: Module 'scipy' has no ...
+5 failed, 61 passed, 2 skipped in 0.47s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,56 @@
+--- a/tests/test_transformations.py
++++ b/tests/test_transformations.py
+@@ -30,7 +30,7 @@
+         rename_ks(d, {'a': 'A', 'b': 'b_'})
+         self.assertEqual(d, expected)
+ 
+-        with self.assertRaisesRegexp(AssertionError, 'not in'):
++        with self.assertRaisesRegex(AssertionError, 'not in'):
+             d = {'a': 10, 'b': 20}
+             rename_ks(d, {'a': 'A', 'b': 'b_', 'c': 'C'}, must_exist=True)
+ 
+@@ -50,7 +50,7 @@
+         dict_values_to_int(d, ['x', 'y', 'z'])
+         self.assertEqual(d, expected)
+ 
+-        with self.assertRaisesRegexp(AssertionError, 'not in'):
++        with self.assertRaisesRegex(AssertionError, 'not in'):
+             dict_values_to_int(d, ['x', 'y', 'z'], must_exist=True)
+ 
+     def test_dict_values_to_float(self):
+@@ -122,5 +122,5 @@
+         df_1 = reindex_columns_partial(df, ['z', 'x', 'y'])
+         self.assertTrue(all(df_1.columns == ['z', 'x', 'y']))
+         self.assertTrue(all(df.columns == ['x', 'y', 'z']))
+-        with self.assertRaisesRegexp(KeyError, "keys"):
++        with self.assertRaisesRegex(KeyError, "keys"):
+             reindex_columns_partial(df, ['w'])
+--- a/tests/test_vaquero.py
++++ b/tests/test_vaquero.py
+@@ -55,7 +55,7 @@
+                           'successes': 1})
+ 
+         # Raise another, but one too many!
+-        with self.assertRaisesRegexp(VaqueroException, "limit exceeded"):
++        with self.assertRaisesRegex(VaqueroException, "limit exceeded"):
+             doc = {'x': 10, 'y': -30}
+             with vaquero.on_input(doc):
+                 f(doc['x'], doc['y'])
+@@ -167,7 +167,7 @@
+         def non_issued():
+             pass
+ 
+-        with self.assertRaisesRegexp(VaqueroException, "has no issues"):
++        with self.assertRaisesRegex(VaqueroException, "has no issues"):
+             vaquero.execute_on_failure(non_issued, 0)
+ 
+ 
+@@ -203,7 +203,7 @@
+         def non_issued():
+             pass
+ 
+-        with self.assertRaisesRegexp(VaqueroException, "has no issues"):
++        with self.assertRaisesRegex(VaqueroException, "has no issues"):
+             vaquero.execute_over_failures(non_issued, 0)
+ 
+     def test_merge(self):

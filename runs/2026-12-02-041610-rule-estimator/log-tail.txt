@@ -1,0 +1,24 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: rule_estimator (unittest.loader._FailedTest.rule_estimator)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: rule_estimator
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/rule_estimator-0.4.1/rule_estimator/__init__.py", line 7, in <module>
+    from .dashboard import *
+  File "/work/src/rule_estimator-0.4.1/rule_estimator/dashboard.py", line 11, in <module>
+    import dash_core_components as dcc
+ModuleNotFoundError: No module named 'dash_core_components'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

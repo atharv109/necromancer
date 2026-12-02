@@ -1,0 +1,60 @@
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pywebhooks/app.py:66: in before_request
+    if request.headers['content-type'].lower().find('application/json'):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/werkzeug/datastructures/headers.py:651: in __getitem__
+    return self._get_key(key)
+           ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = EnvironHeaders([('Host', 'localhost')]), key = 'CONTENT_TYPE'
+    def _get_key(self, key: str) -> str:
+        if not isinstance(key, str):
+            raise BadRequestKeyError(key)
+        key = key.upper().replace("-", "_")
+        if key in {"CONTENT_TYPE", "CONTENT_LENGTH"}:
+>           return self.environ[key]  # type: ignore[no-any-return]
+                   ^^^^^^^^^^^^^^^^^
+E           KeyError: 'CONTENT_TYPE'
+/tmp/.local/lib/python3.13/site-packages/werkzeug/datastructures/headers.py:660: KeyError
+________________ WhenTestingRethinkDBHelper.test_get_connection ________________
+self = <tests.unit.utils.test_rethinkdb_helper.WhenTestingRethinkDBHelper testMethod=test_get_connection>
+    def test_get_connection(self):
+>       with patch.object(rethink, 'connect', return_value=None) as \
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                connect_method:
+tests/unit/utils/test_rethinkdb_helper.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/unittest/mock.py:1503: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <unittest.mock._patch object at 0x7f062c8c3070>
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+        original = DEFAULT
+        local = False
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <module 'rethinkdb' from '/tmp/.local/lib/python3.13/site-packages/rethinkdb/__init__.py'> does not have the attribute 'connect'
+/usr/local/lib/python3.13/unittest/mock.py:1473: AttributeError
+=========================== short test summary info ============================
+FAILED tests/unit/api/handlers/test_resources_handler.py::WhenTestingResourcesHandler::test_update_bad_request
+FAILED tests/unit/api/resources/v1/test_account_api.py::WhenTestingAccountAPI::test_get_should_return_unsupported_media_type
+FAILED tests/unit/database/rethinkdb/test_drop.py::WhenTestingDrop::test_drop_database
+FAILED tests/unit/database/rethinkdb/test_initialize.py::WhenTestingInitialize::test_create_database
+FAILED tests/unit/test_app.py::WhenTestingAppFunctions::test_before_request
+FAILED tests/unit/utils/test_rethinkdb_helper.py::WhenTestingRethinkDBHelper::test_get_connection
+6 failed, 87 passed in 2.15s
+===RUNNER===pytest
+===DONE===

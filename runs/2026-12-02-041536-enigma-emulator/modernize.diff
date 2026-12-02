@@ -1,0 +1,148 @@
+--- a/codebreaker/codebreaker_test.py
++++ b/codebreaker/codebreaker_test.py
+@@ -35,12 +35,12 @@
+ 
+         decoded = codebreaker.decode(True)
+ 
+-        self.assertEquals(decoded['msg'], 'ALEJANDRO')
+-        self.assertEquals(decoded['rotors'], ["I", "II", "III"])
+-        self.assertEquals(decoded['settings'], [1, 1, 1])
+-        self.assertEquals(decoded['positions'], ["A", "A", "Z"])
+-        self.assertEquals(decoded['reflector'], "B")
+-        self.assertEquals(decoded['plugboard'], "")
++        self.assertEqual(decoded['msg'], 'ALEJANDRO')
++        self.assertEqual(decoded['rotors'], ["I", "II", "III"])
++        self.assertEqual(decoded['settings'], [1, 1, 1])
++        self.assertEqual(decoded['positions'], ["A", "A", "Z"])
++        self.assertEqual(decoded['reflector'], "B")
++        self.assertEqual(decoded['plugboard'], "")
+ 
+     def test_code_1(self):
+         codebreaker = Codebreaker(
+@@ -63,15 +63,15 @@
+         codebreaker.add_possible_plugboard("KI XN FL")
+ 
+         decoded = codebreaker.decode(True)
+-        self.assertEquals(
++        self.assertEqual(
+             decoded['msg'],
+             'NICEWORKYOUVEMANAGEDTODECODETHEFIRSTSECRETSTRING'
+         )
+-        self.assertEquals(decoded['rotors'], ["Beta", "Gamma", "V"])
+-        self.assertEquals(decoded['settings'], [4, 2, 14])
+-        self.assertEquals(decoded['positions'], ["M", "J", "M"])
+-        self.assertEquals(decoded['reflector'], "C")
+-        self.assertEquals(decoded['plugboard'], "KI XN FL")
++        self.assertEqual(decoded['rotors'], ["Beta", "Gamma", "V"])
++        self.assertEqual(decoded['settings'], [4, 2, 14])
++        self.assertEqual(decoded['positions'], ["M", "J", "M"])
++        self.assertEqual(decoded['reflector'], "C")
++        self.assertEqual(decoded['plugboard'], "KI XN FL")
+ 
+     def test_code_2(self):
+         codebreaker = Codebreaker(
+@@ -94,15 +94,15 @@
+ 
+         decoded = codebreaker.decode(True)
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             decoded['msg'],
+             'IHOPEYOUAREENJOYINGTHEUNIVERSITYOFBATHEXPERIENCESOFAR'
+         )
+-        self.assertEquals(decoded['rotors'], ["Beta", "I", "III"])
+-        self.assertEquals(decoded['settings'], [23, 2, 10])
+-        self.assertEquals(decoded['positions'], ["I", "M", "G"])
+-        self.assertEquals(decoded['reflector'], "B")
+-        self.assertEquals(decoded['plugboard'], "VH PT ZG BJ EY FS")
++        self.assertEqual(decoded['rotors'], ["Beta", "I", "III"])
++        self.assertEqual(decoded['settings'], [23, 2, 10])
++        self.assertEqual(decoded['positions'], ["I", "M", "G"])
++        self.assertEqual(decoded['reflector'], "B")
++        self.assertEqual(decoded['plugboard'], "VH PT ZG BJ EY FS")
+ 
+     def test_code_3(self):
+         codebreaker = Codebreaker(
+@@ -138,15 +138,15 @@
+ 
+         decoded = codebreaker.decode(True)
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             decoded['msg'],
+             'SQUIRRELSPLANTTHOUSANDSOFNEWTREESEACHYEARBYMERELYFORGETTINGWHERETHEYPUTTHEIRACORNS'
+         )
+-        self.assertEquals(decoded['rotors'], ["II", "Gamma", "IV"])
+-        self.assertEquals(decoded['settings'], [24, 8, 20])
+-        self.assertEquals(decoded['positions'], ["E", "M", "Y"])
+-        self.assertEquals(decoded['reflector'], "C")
+-        self.assertEquals(decoded['plugboard'], "FH TS BE UQ KD AL")
++        self.assertEqual(decoded['rotors'], ["II", "Gamma", "IV"])
++        self.assertEqual(decoded['settings'], [24, 8, 20])
++        self.assertEqual(decoded['positions'], ["E", "M", "Y"])
++        self.assertEqual(decoded['reflector'], "C")
++        self.assertEqual(decoded['plugboard'], "FH TS BE UQ KD AL")
+ 
+     def test_code_4(self):
+         codebreaker = Codebreaker(
+@@ -191,15 +191,15 @@
+ 
+         decoded = codebreaker.decode()
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             decoded['msg'],
+             'NOTUTORSWEREHARMEDNORIMPLICATEDOFCRIMESDURINGTHEMAKINGOFTHESEEXAMPLES'
+         )
+-        self.assertEquals(decoded['rotors'], ["V", "III", "IV"])
+-        self.assertEquals(decoded['settings'], [24, 12, 10])
+-        self.assertEquals(decoded['positions'], ["S", "W", "U"])
+-        self.assertEquals(decoded['reflector'], "A")
+-        self.assertEquals(decoded['plugboard'], "WP RJ VF HN CG BS AT IK")
++        self.assertEqual(decoded['rotors'], ["V", "III", "IV"])
++        self.assertEqual(decoded['settings'], [24, 12, 10])
++        self.assertEqual(decoded['positions'], ["S", "W", "U"])
++        self.assertEqual(decoded['reflector'], "A")
++        self.assertEqual(decoded['plugboard'], "WP RJ VF HN CG BS AT IK")
+ 
+     def test_code_5(self):
+         codebreaker = Codebreaker(
+@@ -252,13 +252,13 @@
+         if decoded is None:
+             raise ValueError("Unable to decode message")
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             decoded['msg'],
+             'YOUCANFOLLOWMYDOGONINSTAGRAMATTALESOFHOFFMANN'
+         )
+-        self.assertEquals(decoded['rotors'], ["V", "II", "IV"])
+-        self.assertEquals(decoded['settings'], [6, 18, 7])
+-        self.assertEquals(decoded['positions'], ["A", "J", "L"])
+-        self.assertEquals(decoded['reflector'], "B")
+-        self.assertEquals(successful_variation, "PQUHRSLDYXNGOKMABEFZCWVJIT")
+-        self.assertEquals(decoded['plugboard'], "UG IE PO NX WT")
++        self.assertEqual(decoded['rotors'], ["V", "II", "IV"])
++        self.assertEqual(decoded['settings'], [6, 18, 7])
++        self.assertEqual(decoded['positions'], ["A", "J", "L"])
++        self.assertEqual(decoded['reflector'], "B")
++        self.assertEqual(successful_variation, "PQUHRSLDYXNGOKMABEFZCWVJIT")
++        self.assertEqual(decoded['plugboard'], "UG IE PO NX WT")
+--- a/codebreaker/util_test.py
++++ b/codebreaker/util_test.py
+@@ -9,7 +9,7 @@
+         pattern = 'EJMZALYXVBWFCRQUONTSPIKHGD'
+         swapped = 'JEMZBLYXVAWFCRQUONTSPIKHGD'
+ 
+-        self.assertEquals(swap_letter(alphabet, pattern, 'E', 'J'), swapped)
++        self.assertEqual(swap_letter(alphabet, pattern, 'E', 'J'), swapped)
+     
+     def test_likelihood_english_each_code(self):
+         codes = [
+@@ -61,5 +61,5 @@
+             valid_score = likelyhood_text_is_english(code['valid'])
+             for invalid in code['invalid']:
+                 invalid_score = likelyhood_text_is_english(invalid)
+-                print(code['valid'], invalid, invalid_score, valid_score)
++                print((code['valid'], invalid, invalid_score, valid_score))
+                 self.assertLess(invalid_score, valid_score)

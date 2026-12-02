@@ -1,0 +1,60 @@
+FAILED pyveu/tests/test_quantity.py::QuantityNegTestCase::test_neg_new - Attr...
+FAILED pyveu/tests/test_quantity.py::QuantityNegTestCase::test_neg_quantity_w_error
+FAILED pyveu/tests/test_quantity.py::QuantityNegTestCase::test_neg_quantity_w_unit
+FAILED pyveu/tests/test_quantity.py::QuantityNegTestCase::test_neg_quantity_w_unit_error
+FAILED pyveu/tests/test_quantity.py::QuantityNegTestCase::test_neg_scalar_quantity
+FAILED pyveu/tests/test_quantity.py::QuantityNegTestCase::test_neg_type - Att...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_0_pow_0_w_error
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_0_pow_0_wo_error
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_0_pow_x - ...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_dependent
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_dependent_diamond
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_dimensionless_pow_dimensionless
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_dimensionless_pow_nounit
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_error_pow_error
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_error_pow_noerror
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_float - At...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_int - Attr...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_neg_15_pow_int
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_neg_2_pow_error
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_new - Attr...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_noerror_pow_error
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_noerror_pow_noerror
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_nounit_pow_dimensionless
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_nounit_pow_nounit
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_prefix - A...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_quantity
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_type - Att...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_unit - Att...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_unit_pow_dimensionless
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_unit_pow_nounit
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_unit_pow_unit_object
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_pow_x_pow_0 - ...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_0_pow_0_w_error
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_0_pow_0_wo_error
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_0_pow_x
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_dependent
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_dependent_diamond
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_dimensionless_pow_dimensionless
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_dimensionless_pow_nounit
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_error_pow_error
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_error_pow_noerror
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_float - A...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_int - Att...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_neg_15_pow_int
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_neg_2_pow_error
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_new - Att...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_noerror_pow_error
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_noerror_pow_noerror
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_nounit_pow_dimensionless
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_nounit_pow_nounit
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_prefix - ...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_quantity
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_type - At...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_unit - At...
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_unit_pow_dimensionless
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_unit_pow_nounit
+FAILED pyveu/tests/test_quantity.py::QuantityPowTestCase::test_rpow_x_pow_0
+341 failed, 731 passed in 39.84s
+===RUNNER===pytest
+===DONE===

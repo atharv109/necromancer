@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/.local/lib/python3.13/site-packages/pytest.py", line 9, in <module>
+    from _pytest.config import (
+    ...<2 lines>...
+    )
+  File "/tmp/.local/lib/python3.13/site-packages/_pytest/config.py", line 15, in <module>
+    import _pytest.assertion
+  File "/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 7, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+                file_count = collections.Counter(
+                    p.suffix for p in TEST_TEMP_FILE_DIR.iterdir()
+                )
+>               assert result.exit_code == 0
+E               assert 1 == 0
+E                +  where 1 = <Result AttributeError("module 'collections' has no attribute 'Iterable'")>.exit_code
+tests/test_badx12.py:52: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    badx12.commands.parse:__init__.py:58 /work/src/badx12-0.2.2/tests/files/errors/segment_terminator.edi caused the following error. Exception: The segment terminator is not present in the Interchange Header, can't parse file.
+ERROR    badx12.commands.parse:__init__.py:43 /work/src/badx12-0.2.2/tests/files/errors/error_validation.edi contains the following errors. Issues: ['Field GS01 is too long. Found 3 characters, expected 2 characters.', 'Field GS02 is too short. Found 1 characters, expected 2 characters.', 'The Transaction Set Control Number in ST02 does not match Transaction Set Control Number in SE02', 'The Number of Included Segments in SE01 value of 30 does not match the parsed count of 25', 'The Group Control Number in GS06 does not match Group Control Number in GE02', 'The Number of Transaction Sets in GE01 value of 2  does not match the parsed count of 1', 'The Interchange Control Number  in ISA13 does not match Interchange Control Number in IEA02', 'The Number of Included Groups in IEA01 value of 2 does not match the parsed count of 1']
+ERROR    badx12.commands.parse:__init__.py:58 /work/src/badx12-0.2.2/tests/files/errors/bad_file.edi caused the following error. Exception: Expected Element Envelope: ISA but found Element Envelope: bad.
+ The length of the expected segment is: 3 the length of the segment found was: 3
+ERROR    badx12.commands.parse:__init__.py:43 /work/src/badx12-0.2.2/tests/files/errors/unknown_segment_error.edi contains the following errors. Issues: ['The Number of Included Segments in SE01 value of 13 does not match the parsed count of 8']
+______________________________ test_click_common _______________________________
+    def test_click_common():
+>       with pytest.raises(TypeError, message="Expected TypeError"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Unexpected keyword arguments passed to pytest.raises: message
+E       Use context-manager form instead?
+tests/test_badx12.py:76: TypeError
+________________________________ test_bad_file _________________________________
+test_files = {'edi': [PosixPath('/work/src/badx12-0.2.2/tests/files/edi/X222-home-infusion-therapy-pharmacy-(adjudicated-with-HCPCS.../edi/X221-dollars-and-data-sent-together.edi'), ...], 'errors': PosixPath('/work/src/badx12-0.2.2/tests/files/errors')}
+    def test_bad_file(test_files):
+>       with pytest.raises(
+            err.InvalidFileTypeError, message="Expecting InvalidFileTypeError"
+        ):
+E       TypeError: Unexpected keyword arguments passed to pytest.raises: message
+E       Use context-manager form instead?
+tests/test_badx12.py:103: TypeError
+___________________________ test_segment_terminator ____________________________
+test_files = {'edi': [PosixPath('/work/src/badx12-0.2.2/tests/files/edi/X222-home-infusion-therapy-pharmacy-(adjudicated-with-HCPCS.../edi/X221-dollars-and-data-sent-together.edi'), ...], 'errors': PosixPath('/work/src/badx12-0.2.2/tests/files/errors')}
+    def test_segment_terminator(test_files):
+>       with pytest.raises(
+            err.SegmentTerminatorNotFoundError,
+            message="Expected SegmentTerminatorNotFoundError",
+        ):
+E       TypeError: Unexpected keyword arguments passed to pytest.raises: message
+E       Use context-manager form instead?
+tests/test_badx12.py:110: TypeError
+_____________________________ test_bad_file_input ______________________________
+    def test_bad_file_input():
+>       with pytest.raises(TypeError, message="Expected TypeError"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Unexpected keyword arguments passed to pytest.raises: message
+E       Use context-manager form instead?
+tests/test_badx12.py:126: TypeError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_badx12.py::test_cli - assert 1 == 0
+FAILED tests/test_badx12.py::test_click_common - TypeError: Unexpected keywor...
+FAILED tests/test_badx12.py::test_bad_file - TypeError: Unexpected keyword ar...
+FAILED tests/test_badx12.py::test_segment_terminator - TypeError: Unexpected ...
+FAILED tests/test_badx12.py::test_bad_file_input - TypeError: Unexpected keyw...
+5 failed, 3 passed, 1 warning in 0.28s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,32 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: urdfpy (unittest.loader._FailedTest.urdfpy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: urdfpy
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/urdfpy-0.0.22/urdfpy/__init__.py", line 1, in <module>
+    from .urdf import (URDFType,
+    ...<5 lines>...
+                       Transmission, Joint, Link, URDF)
+  File "/work/src/urdfpy-0.0.22/urdfpy/urdf.py", line 7, in <module>
+    import networkx as nx
+  File "/tmp/.local/lib/python3.13/site-packages/networkx/__init__.py", line 100, in <module>
+    import networkx.classes.filters
+  File "/tmp/.local/lib/python3.13/site-packages/networkx/classes/__init__.py", line 1, in <module>
+    from .graph import Graph
+  File "/tmp/.local/lib/python3.13/site-packages/networkx/classes/graph.py", line 23, in <module>
+    from collections import Mapping
+ImportError: cannot import name 'Mapping' from 'collections' (/usr/local/lib/python3.13/collections/__init__.py)
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

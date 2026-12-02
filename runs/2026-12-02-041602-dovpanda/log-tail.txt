@@ -1,0 +1,33 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_hints.py _____________________
+tests/test_hints.py:14: in <module>
+    import dovpanda
+dovpanda/__init__.py:32: in <module>
+    start()
+dovpanda/__init__.py:16: in start
+    ledger.register_hints()
+dovpanda/base.py:145: in register_hints
+    self.replace(original, func_hooks)
+dovpanda/base.py:129: in replace
+    g = rgetattr(sys.modules['pandas'], original)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+dovpanda/base.py:239: in rgetattr
+    raise e
+dovpanda/base.py:237: in rgetattr
+    obj = getattr(obj, att)
+          ^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'DataFrame' has no attribute 'append'
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+tests/test_smoke.py:3
+  /work/src/dovpanda-0.0.5/tests/test_smoke.py:3: PytestUnknownMarkWarning: Unknown pytest.mark.smoke - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.smoke
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_hints.py - AttributeError: type object 'DataFrame' has no at...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 1 error in 1.10s
+===RUNNER===pytest
+===DONE===

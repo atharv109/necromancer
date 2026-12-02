@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /work/src/cas_client-1.0.0
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.9
+collecting ... collected 17 items
+tests/test.py::TestCase::test_acquire_auth_token_ticket_headers_call PASSED [  5%]
+tests/test.py::TestCase::test_acquire_auth_token_ticket_headers_init PASSED [ 11%]
+tests/test.py::TestCase::test_acquire_auth_token_ticket_no_headers PASSED [ 17%]
+tests/test.py::TestCase::test_failure PASSED                             [ 23%]
+tests/test.py::TestCase::test_get_api_url PASSED                         [ 29%]
+tests/test.py::TestCase::test_get_auth_token_login_url PASSED            [ 35%]
+tests/test.py::TestCase::test_get_destroy_other_sessions_url PASSED      [ 41%]
+tests/test.py::TestCase::test_get_login_url PASSED                       [ 47%]
+tests/test.py::TestCase::test_get_logout_url PASSED                      [ 52%]
+tests/test.py::TestCase::test_parse_logout_request PASSED                [ 58%]
+tests/test.py::TestCase::test_parse_logout_request_2 PASSED              [ 64%]
+tests/test.py::TestCase::test_perform_api_request PASSED                 [ 70%]
+tests/test.py::TestCase::test_perform_service_validate PASSED            [ 76%]
+tests/test.py::TestCase::test_perform_service_validate_headers_call PASSED [ 82%]
+tests/test.py::TestCase::test_perform_service_validate_headers_init PASSED [ 88%]
+tests/test.py::TestCase::test_perform_service_validate_separate_url PASSED [ 94%]
+tests/test.py::TestCase::test_success PASSED                             [100%]
+============================== 17 passed in 0.52s ==============================
+===RUNNER===pytest
+===DONE===

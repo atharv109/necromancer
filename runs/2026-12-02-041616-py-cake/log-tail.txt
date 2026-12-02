@@ -1,0 +1,60 @@
+>           assert result.exit_code == 0
+E           assert 1 == 0
+E            +  where 1 = <Result SystemExit(1)>.exit_code
+tests/test_prepare_project.py:101: AssertionError
+_______________________ test_prepare_with_specific_slug ________________________
+tmpdir = local('/tmp/pytest-of-unknown/pytest-0/test_prepare_with_specific_slu0')
+runner = <click.testing.CliRunner object at 0x70ed0d7de900>
+default_context = {'author_name': 'chuter', 'author_email': 'topgun.chuter@gmail.com', 'project_name': 'Project Prepared By PyCake', 'project_short_name': 'project_prepared_by_pycake', ...}
+    def test_prepare_with_specific_slug(tmpdir, runner, default_context):
+        target_slug = 'example'
+        with inside_dir(str(tmpdir)):
+            result = runner.invoke(
+                pycake.cli,
+                args='prepare',
+                input='\n\n{}\n'.format(target_slug)
+            )
+>           assert result.exit_code == 0
+E           assert 1 == 0
+E            +  where 1 = <Result SystemExit(1)>.exit_code
+tests/test_prepare_project.py:150: AssertionError
+_______________________ test_prepare_without_author_file _______________________
+tmpdir = local('/tmp/pytest-of-unknown/pytest-0/test_prepare_without_author_fi0')
+runner = <click.testing.CliRunner object at 0x70ed0d7de900>
+default_context = {'author_name': 'chuter', 'author_email': 'topgun.chuter@gmail.com', 'project_name': 'Project Prepared By PyCake', 'project_short_name': 'project_prepared_by_pycake', ...}
+    def test_prepare_without_author_file(tmpdir, runner, default_context):
+        default_project_slug = default_context['project_short_name']
+        with inside_dir(str(tmpdir)):
+            result = runner.invoke(
+                pycake.cli,
+                args='prepare',
+                input='\n\n\n\n\n\n\nn\n'
+            )
+>           assert result.exit_code == 0
+E           assert 1 == 0
+E            +  where 1 = <Result SystemExit(1)>.exit_code
+tests/test_prepare_project.py:168: AssertionError
+_________________________ test_prepare_not_opensource __________________________
+tmpdir = local('/tmp/pytest-of-unknown/pytest-0/test_prepare_not_opensource0')
+runner = <click.testing.CliRunner object at 0x70ed0d7de900>
+default_context = {'author_name': 'chuter', 'author_email': 'topgun.chuter@gmail.com', 'project_name': 'Project Prepared By PyCake', 'project_short_name': 'project_prepared_by_pycake', ...}
+    def test_prepare_not_opensource(tmpdir, runner, default_context):
+        default_project_slug = default_context['project_short_name']
+        with inside_dir(str(tmpdir)):
+            result = runner.invoke(
+                pycake.cli,
+                args='prepare',
+                input='\n\n\n\n\n\n\n\n6\n'
+            )
+>           assert result.exit_code == 0
+E           assert 1 == 0
+E            +  where 1 = <Result SystemExit(1)>.exit_code
+tests/test_prepare_project.py:183: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_prepare_project.py::test_prepare_with_default_context - ass...
+FAILED tests/test_prepare_project.py::test_prepare_with_specific_slug - asser...
+FAILED tests/test_prepare_project.py::test_prepare_without_author_file - asse...
+FAILED tests/test_prepare_project.py::test_prepare_not_opensource - assert 1 ...
+4 failed, 3 passed in 0.42s
+===RUNNER===pytest
+===DONE===

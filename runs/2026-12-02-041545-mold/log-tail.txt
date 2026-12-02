@@ -1,0 +1,60 @@
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+________________________ ERROR collecting tests/cli.py _________________________
+ImportError while importing test module '/work/src/mold-0.2.3/tests/cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/__init__.py:2: in <module>
+    from mold.cli import load_entry_points
+/tmp/.local/lib/python3.13/site-packages/mold/cli/__init__.py:2: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+_______________________ ERROR collecting tests/config.py _______________________
+ImportError while importing test module '/work/src/mold-0.2.3/tests/config.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/__init__.py:2: in <module>
+    from mold.cli import load_entry_points
+/tmp/.local/lib/python3.13/site-packages/mold/cli/__init__.py:2: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+________________________ ERROR collecting tests/doc.py _________________________
+ImportError while importing test module '/work/src/mold-0.2.3/tests/doc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/__init__.py:2: in <module>
+    from mold.cli import load_entry_points
+/tmp/.local/lib/python3.13/site-packages/mold/cli/__init__.py:2: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+______________________ ERROR collecting tests/template.py ______________________
+ImportError while importing test module '/work/src/mold-0.2.3/tests/template.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/__init__.py:2: in <module>
+    from mold.cli import load_entry_points
+/tmp/.local/lib/python3.13/site-packages/mold/cli/__init__.py:2: in <module>
+    import pkg_resources
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR tests/__init__.py
+ERROR tests/cli.py
+ERROR tests/config.py
+ERROR tests/doc.py
+ERROR tests/template.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+5 errors in 0.10s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,36 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+textmetrics/common.py:13
+  /work/src/textmetrics-0.0.2/textmetrics/common.py:13: DeprecationWarning: mypy_extensions.TypedDict is deprecated, and will be removed in a future version. Use typing.TypedDict or typing_extensions.TypedDict instead.
+    class BLEUResults(TypedDict):
+textmetrics/common.py:25
+  /work/src/textmetrics-0.0.2/textmetrics/common.py:25: DeprecationWarning: mypy_extensions.TypedDict is deprecated, and will be removed in a future version. Use typing.TypedDict or typing_extensions.TypedDict instead.
+    class PRF(TypedDict):
+textmetrics/common.py:31
+  /work/src/textmetrics-0.0.2/textmetrics/common.py:31: DeprecationWarning: mypy_extensions.TypedDict is deprecated, and will be removed in a future version. Use typing.TypedDict or typing_extensions.TypedDict instead.
+    class ROUGEResults(TypedDict):
+textmetrics/common.py:37
+  /work/src/textmetrics-0.0.2/textmetrics/common.py:37: DeprecationWarning: mypy_extensions.TypedDict is deprecated, and will be removed in a future version. Use typing.TypedDict or typing_extensions.TypedDict instead.
+    class METEORResults(TypedDict):
+textmetrics/common.py:43
+  /work/src/textmetrics-0.0.2/textmetrics/common.py:43: DeprecationWarning: mypy_extensions.TypedDict is deprecated, and will be removed in a future version. Use typing.TypedDict or typing_extensions.TypedDict instead.
+    class NgramResults(TypedDict):
+textmetrics/common.py:63
+  /work/src/textmetrics-0.0.2/textmetrics/common.py:63: DeprecationWarning: mypy_extensions.TypedDict is deprecated, and will be removed in a future version. Use typing.TypedDict or typing_extensions.TypedDict instead.
+    class Corpus(TypedDict):
+textmetrics/common.py:67
+  /work/src/textmetrics-0.0.2/textmetrics/common.py:67: DeprecationWarning: mypy_extensions.TypedDict is deprecated, and will be removed in a future version. Use typing.TypedDict or typing_extensions.TypedDict instead.
+    class ReferenceCorpus(Corpus, total=False):
+textmetrics/common.py:71
+  /work/src/textmetrics-0.0.2/textmetrics/common.py:71: DeprecationWarning: mypy_extensions.TypedDict is deprecated, and will be removed in a future version. Use typing.TypedDict or typing_extensions.TypedDict instead.
+    class CandidateCorpus(Corpus, total=False):
+textmetrics/common.py:82
+  /work/src/textmetrics-0.0.2/textmetrics/common.py:82: DeprecationWarning: mypy_extensions.TypedDict is deprecated, and will be removed in a future version. Use typing.TypedDict or typing_extensions.TypedDict instead.
+    class References(TypedDict):
+textmetrics/common.py:86
+  /work/src/textmetrics-0.0.2/textmetrics/common.py:86: DeprecationWarning: mypy_extensions.TypedDict is deprecated, and will be removed in a future version. Use typing.TypedDict or typing_extensions.TypedDict instead.
+    class Candidates(TypedDict):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 10 warnings in 0.01s
+===RUNNER===pytest
+===DONE===

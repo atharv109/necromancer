@@ -1,0 +1,60 @@
+        else:
+            # FIXME: Converting to str for now for py34 compatibility
+>           file = open(str(self.file_name), mode='r', encoding=self.encoding)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nirmapper-1.1.10/tests/resources/simple.obj'
+/tmp/.local/lib/python3.13/site-packages/pywavefront/parser.py:90: FileNotFoundError
+_________________________ TestWavefront.test_uv_coords _________________________
+self = <tests.test_wavefront.TestWavefront testMethod=test_uv_coords>
+    def setUp(self):
+>       self.wavefront = Wavefront(prepend_dir('resources/simple.obj'), cache=False)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_wavefront.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nirmapper/model.py:575: in __init__
+    self.scene = pywavefront.Wavefront(file_path, cache=cache, create_materials=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/pywavefront/wavefront.py:72: in __init__
+    self.parser = self.parser_cls(
+/tmp/.local/lib/python3.13/site-packages/pywavefront/obj.py:80: in __init__
+    self.parse()
+/tmp/.local/lib/python3.13/site-packages/pywavefront/obj.py:90: in parse
+    super(ObjParser, self).parse()
+/tmp/.local/lib/python3.13/site-packages/pywavefront/parser.py:123: in parse
+    self.next_line()
+/tmp/.local/lib/python3.13/site-packages/pywavefront/parser.py:99: in next_line
+    self.line = next(self.lines)  # Will raise StopIteration when there are no more lines
+                ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <pywavefront.obj.ObjParser object at 0x72b8033bfed0>
+    def create_line_generator(self):
+        """
+        Creates a generator function yielding lines in the file
+        Should only yield non-empty lines
+        """
+        if self.file_name.suffix == ".gz":
+            # FIXME: Converting to str for now for py34 compatibility
+            gz = gzip.open(str(self.file_name), mode='rt', encoding=self.encoding)
+            for line in gz.readlines():
+                yield line
+            gz.close()
+        else:
+            # FIXME: Converting to str for now for py34 compatibility
+>           file = open(str(self.file_name), mode='r', encoding=self.encoding)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/work/src/nirmapper-1.1.10/tests/resources/simple.obj'
+/tmp/.local/lib/python3.13/site-packages/pywavefront/parser.py:90: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_indicesFormatter.py::TestIndicesFormatter::test_get_normal_coords_by_format
+FAILED tests/test_indicesFormatter.py::TestIndicesFormatter::test_get_uv_coords_by_format
+FAILED tests/test_indicesFormatter.py::TestIndicesFormatter::test_get_vertices_coords_by_format
+FAILED tests/test_mapper.py::TestMapper::test_clean_duplicates - AttributeErr...
+FAILED tests/test_mapper.py::TestMapper::test_get_best_texture_for_id - Attri...
+FAILED tests/test_mapper.py::TestMapper::test_set_duplicates_for_textures - A...
+FAILED tests/test_wavefront.py::TestWavefront::test_indices - FileNotFoundErr...
+FAILED tests/test_wavefront.py::TestWavefront::test_obj_normals - FileNotFoun...
+FAILED tests/test_wavefront.py::TestWavefront::test_obj_vertices - FileNotFou...
+FAILED tests/test_wavefront.py::TestWavefront::test_uv_coords - FileNotFoundE...
+10 failed, 24 passed in 3.28s
+===RUNNER===pytest
+===DONE===

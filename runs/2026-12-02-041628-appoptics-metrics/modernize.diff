@@ -1,0 +1,95 @@
+--- a/tests/mock_connection.py
++++ b/tests/mock_connection.py
+@@ -29,7 +29,7 @@
+ 
+     def list_of_metrics(self):
+         answer = self.__an_empty_list_metrics()
+-        for gn, g in self.metrics['gauges'].items():
++        for gn, g in list(self.metrics['gauges'].items()):
+             answer['metrics'].append(g)
+         return json.dumps(answer).encode('utf-8')
+ 
+@@ -84,7 +84,7 @@
+         answer["query"] = {}
+         answer["instruments"] = []
+         ins = answer["instruments"]
+-        for _id, c_ins in self.instruments.items():
++        for _id, c_ins in list(self.instruments.items()):
+             c_ins["id"] = _id
+             ins.append(c_ins)
+         return json.dumps(answer).encode('utf-8')
+@@ -148,7 +148,7 @@
+         answer["query"] = {}
+         answer["alerts"] = []
+         alert = answer["alerts"]
+-        for _id, c_alert in self.alerts.items():
++        for _id, c_alert in list(self.alerts.items()):
+             c_alert["id"] = _id
+             if name is None:
+                 alert.append(c_alert)
+@@ -166,7 +166,7 @@
+         answer = {}
+         answer['query'] = {}
+         answer['services'] = []
+-        for _id, c_service in self.services.items():
++        for _id, c_service in list(self.services.items()):
+             c_service['id'] = _id
+             answer['services'].append(c_service)
+         return json.dumps(answer).encode('utf-8')
+@@ -193,7 +193,7 @@
+         answer["query"] = {}
+         answer["spaces"] = []
+         spcs = answer["spaces"]
+-        for _id, c_spcs in self.spaces.items():
++        for _id, c_spcs in list(self.spaces.items()):
+             c_spcs["id"] = _id
+             spcs.append(c_spcs)
+         return json.dumps(answer).encode('utf-8')
+@@ -205,7 +205,7 @@
+         answer["query"] = {}
+         answer["spaces"] = []
+         spcs = answer["spaces"]
+-        for _id, c_spcs in self.spaces.items():
++        for _id, c_spcs in list(self.spaces.items()):
+             c_spcs["id"] = _id
+             spcs.append(c_spcs)
+         return json.dumps(answer).encode('utf-8')
+@@ -366,7 +366,7 @@
+     def get_tagged_measurements(self, name, payload):
+         payload_type = 'invalid'
+         tag, value = None, None
+-        for k, v in payload.items():
++        for k, v in list(payload.items()):
+             for vk in ['tags[', 'tags_search']:
+                 if k[0:len(vk)] == vk:
+                     payload_type = vk
+--- a/tests/test_exceptions.py
++++ b/tests/test_exceptions.py
+@@ -74,8 +74,8 @@
+         }
+         ex = exceptions.ClientError(400, error_resp)
+         msg = ex._parse_error_message()
+-        self.assertRegexpMatches(msg, "params: time: too far in past")
+-        self.assertRegexpMatches(msg, "params: name: mymetricname")
++        self.assertRegex(msg, "params: time: too far in past")
++        self.assertRegex(msg, "params: name: mymetricname")
+ 
+     def test_parse_error_message_params_multiple_2nd_level(self):
+         error_resp = {
+--- a/tests/test_sanitization.py
++++ b/tests/test_sanitization.py
+@@ -6,7 +6,7 @@
+ class TestSanitization(unittest.TestCase):
+     def test_sanitize_no_op(self):
+         for name in ['323***', 'name1', 'name2']:
+-            self.assertEquals(name, sanitize_no_op(name))
++            self.assertEqual(name, sanitize_no_op(name))
+ 
+     def test_sanitize_metric_name(self):
+         valid_chars = 'abcdefghijklmnopqrstuvwxyz.:-_'
+@@ -17,4 +17,4 @@
+             ('   \t\nbat$$$*[]()m#@%^&=`~an', '-bat-m-an'),  # throw in a unicode char
+             ('Just*toBeSafe', 'Just-toBeSafe')
+         ]:
+-            self.assertEquals(sanitize_metric_name(name), expected)
++            self.assertEqual(sanitize_metric_name(name), expected)

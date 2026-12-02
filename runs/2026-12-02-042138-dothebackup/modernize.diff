@@ -1,0 +1,8 @@
+--- a/tests/test_plugins.py
++++ b/tests/test_plugins.py
+@@ -48,4 +48,4 @@
+     ('tar'),
+ ])
+ def test_load_plugins(input):
+-    assert input in load_plugins().keys()
++    assert input in list(load_plugins().keys())

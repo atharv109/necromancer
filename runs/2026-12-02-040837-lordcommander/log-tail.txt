@@ -1,0 +1,32 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+E
+======================================================================
+ERROR: lordcommander (unittest.loader._FailedTest.lordcommander)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: lordcommander
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/lordcommander-5.0.1/lordcommander/__init__.py", line 1, in <module>
+    from .commander import main
+  File "/work/src/lordcommander-5.0.1/lordcommander/commander.py", line 18, in <module>
+    from .controllers import CommandController, DirectoryController, ProjectController
+  File "/work/src/lordcommander-5.0.1/lordcommander/controllers.py", line 20, in <module>
+    from colr import color
+  File "/tmp/.local/lib/python3.13/site-packages/colr/__init__.py", line 34, in <module>
+    from .colr import (  # noqa
+    ...<28 lines>...
+    )
+  File "/tmp/.local/lib/python3.13/site-packages/colr/colr.py", line 52, in <module>
+    from typing.io import IO
+ModuleNotFoundError: No module named 'typing.io'; 'typing' is not a package
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

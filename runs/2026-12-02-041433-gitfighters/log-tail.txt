@@ -1,0 +1,24 @@
+............................................                             [100%]
+=============================== warnings summary ===============================
+gitfighters/parsing.py:175
+  /work/src/gitfighters-1.1.0/gitfighters/parsing.py:175: SyntaxWarning: invalid escape sequence '\d'
+    regex_vars += var + '\d+\.*\d*'
+gitfighters/parsing.py:180
+  /work/src/gitfighters-1.1.0/gitfighters/parsing.py:180: SyntaxWarning: invalid escape sequence '\d'
+    values = [i for i in re.findall('\d*\.*\d*', var_val_str) if i !='']
+gitfighters/parsing.py:273
+  /work/src/gitfighters-1.1.0/gitfighters/parsing.py:273: SyntaxWarning: invalid escape sequence '\/'
+    opstring = '+-\\|\\|*\/:\\^'
+../../../tmp/.local/lib/python3.13/site-packages/nltk/downloader.py:1554
+  /tmp/.local/lib/python3.13/site-packages/nltk/downloader.py:1554: UserWarning: NLTK will not authorize the non-private download directory '/tmp/nltk_data': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for msg in self.incr_download(
+../../../tmp/.local/lib/python3.13/site-packages/nltk/downloader.py:980
+  /tmp/.local/lib/python3.13/site-packages/nltk/downloader.py:980: UserWarning: NLTK will not authorize the non-private download directory '/tmp/nltk_data': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for msg in self.incr_download(info_or_id, download_dir, force, (), extract):
+gitfighters/latex.py:33
+  /work/src/gitfighters-1.1.0/gitfighters/latex.py:33: SyntaxWarning: invalid escape sequence '\ '
+    jacobian = "\ {} $".format(der)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+44 passed, 6 warnings in 2.36s
+===RUNNER===pytest
+===DONE===

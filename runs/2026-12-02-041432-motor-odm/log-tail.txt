@@ -1,0 +1,39 @@
+===INSTALLFAIL===
+          ~~^^^^^^
+        File "/tmp/pip-build-env-g9pzxr_z/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 810, in _finalize_setup_keywords
+          ep.load()(self, ep.name, value)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/contextlib.py", line 85, in inner
+          return func(*args, **kwds)
+        File "/tmp/pip-build-env-g9pzxr_z/overlay/lib/python3.13/site-packages/setuptools_scm/_integration/setuptools.py", line 234, in version_keyword
+          result.apply(dist)
+          ~~~~~~~~~~~~^^^^^^
+        File "/tmp/pip-build-env-g9pzxr_z/overlay/lib/python3.13/site-packages/setuptools_scm/_integration/version_inference.py", line 199, in apply
+          data = infer_version_with_config(
+              self.dist_name,
+          ...<2 lines>...
+              env=self.env,
+          )
+        File "/tmp/pip-build-env-g9pzxr_z/overlay/lib/python3.13/site-packages/setuptools_scm/_integration/version_inference.py", line 110, in infer_version_with_config
+          config = env.build_config(
+              dist_name=dist_name, pyproject_data=pyproject_data, **(overrides or {})
+          )
+        File "/tmp/pip-build-env-g9pzxr_z/overlay/lib/python3.13/site-packages/vcs_versioning/_environment.py", line 250, in build_config
+          config = Configuration.from_file(
+              tool_names=self.tool_names, env=self._env, _env=self, **kwargs
+          )
+        File "/tmp/pip-build-env-g9pzxr_z/overlay/lib/python3.13/site-packages/vcs_versioning/_config.py", line 543, in from_file
+          return cls.from_data(relative_to=relative_to, data=args, _env=_env)
+                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-g9pzxr_z/overlay/lib/python3.13/site-packages/vcs_versioning/_config.py", line 579, in from_data
+          return cls(
+              relative_to=relative_to,
+          ...<4 lines>...
+              **data,
+          )
+      TypeError: Configuration.__init__() got an unexpected keyword argument 'local_version'
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build 'file:///work/src/Motor-ODM-0.1.dev0' when getting requirements to build wheel

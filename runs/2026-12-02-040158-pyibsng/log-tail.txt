@@ -1,0 +1,12 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+ibsng/util/string.py:76
+  /work/src/pyibsng-1.2.7/ibsng/util/string.py:76: SyntaxWarning: invalid escape sequence '\.'
+    check_pattern = "^(http|https)://([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+|" + \
+ibsng/util/string.py:77
+  /work/src/pyibsng-1.2.7/ibsng/util/string.py:77: SyntaxWarning: invalid escape sequence '\-'
+    "[a-zA-Z0-9\-\.]+\.[a-zA-Z]+)(:[0-9]+)?$"
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 2 warnings in 0.15s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,12 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+codebreaker/codebreaker_test.py:128
+  /work/src/enigma-emulator-1.2.1/codebreaker/codebreaker_test.py:128: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    if (i % 10) % 2 is 0
+codebreaker/codebreaker_test.py:129
+  /work/src/enigma-emulator-1.2.1/codebreaker/codebreaker_test.py:129: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+    and int(i / 10) % 2 is 0
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 2 warnings in 8.96s
+===RUNNER===pytest
+===DONE===

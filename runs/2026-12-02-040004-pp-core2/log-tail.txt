@@ -1,0 +1,31 @@
+==================================== ERRORS ====================================
+_______________ ERROR collecting pp/core2/tests/test_resource.py _______________
+ImportError while importing test module '/work/src/pp.core2-0.5.3/pp/core2/tests/test_resource.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+pp/core2/tests/test_resource.py:13: in <module>
+    from fs.osfs import OSFS
+/tmp/.local/lib/python3.13/site-packages/fs/__init__.py:4: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+__________ ERROR collecting pp/core2/tests/test_resources_registry.py __________
+ImportError while importing test module '/work/src/pp.core2-0.5.3/pp/core2/tests/test_resources_registry.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+pp/core2/tests/test_resources_registry.py:7: in <module>
+    from pp.core2.resources_registry import _resources_registry
+pp/core2/resources_registry.py:10: in <module>
+    from fs.osfs import OSFS
+/tmp/.local/lib/python3.13/site-packages/fs/__init__.py:4: in <module>
+    __import__("pkg_resources").declare_namespace(__name__)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pkg_resources'
+=========================== short test summary info ============================
+ERROR pp/core2/tests/test_resource.py
+ERROR pp/core2/tests/test_resources_registry.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.13s
+===PYTEST_FLAGS===--import-mode=importlib
+===RUNNER===pytest
+===DONE===

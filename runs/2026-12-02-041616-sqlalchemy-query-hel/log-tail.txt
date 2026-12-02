@@ -1,0 +1,15 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+tests/model.py:6
+  /work/src/sqlalchemy-query-helper-0.0.5/tests/model.py:6: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+tests/test_query_generator.py::test_gte_with_datetime
+  /work/src/sqlalchemy-query-helper-0.0.5/tests/test_query_generator.py:58: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    timestamp=datetime.datetime.utcnow() + datetime.timedelta(days=1),
+tests/test_query_generator.py::test_gte_with_datetime
+  /work/src/sqlalchemy-query-helper-0.0.5/tests/test_query_generator.py:64: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    timestamp=datetime.datetime.utcnow() - datetime.timedelta(days=1),
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 3 warnings in 0.35s
+===RUNNER===pytest
+===DONE===

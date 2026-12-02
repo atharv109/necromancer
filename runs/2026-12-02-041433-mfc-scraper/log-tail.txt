@@ -1,0 +1,60 @@
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/config/__init__.py:1233
+  /tmp/.local/lib/python3.13/site-packages/_pytest/config/__init__.py:1233: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:689
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:689
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:689: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    and isinstance(item.value, ast.Str)
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:691
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:691: DeprecationWarning: Attribute s is deprecated and will be removed in Python 3.14; use value instead
+    doc = item.value.s
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:958
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:958
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:958: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    inlocs = ast.Compare(ast.Str(name.id), [ast.In()], [locs])
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:961
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:961
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:961: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    expr = ast.IfExp(test, self.display(name), ast.Str(name.id))
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:1071
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:1071
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:1071: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    syms.append(ast.Str(sym))
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:1073
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:1073
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:1073: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    expls.append(ast.Str(expl))
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:823
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:823
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:823
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:823
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:823
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:823
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:823
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:823
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:823: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    keys = [ast.Str(key) for key in current.keys()]
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:933
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:933
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:933: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    assertmsg = ast.Str("")
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:935
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:935
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:935: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    template = ast.BinOp(assertmsg, ast.Add(), ast.Str(explanation))
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:947
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:947
+../../../tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:947
+  /tmp/.local/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:947: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    clear = ast.Assign(variables, ast.NameConstant(None))
+mfc_scraper/parsers/figure.py:22
+  /work/src/mfc_scraper-0.2.0/mfc_scraper/parsers/figure.py:22: SyntaxWarning: invalid escape sequence '\d'
+    matcher = re.search("\d+\:(\d+)", id_str)
+mfc_scraper/parsers/figure_data.py:83
+  /work/src/mfc_scraper-0.2.0/mfc_scraper/parsers/figure_data.py:83: SyntaxWarning: invalid escape sequence '\d'
+    matcher = re.search("year=(\d+)&month=(\d+)", raw_date_str)
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+1 passed, 29 warnings in 0.17s
+===RUNNER===pytest
+===DONE===

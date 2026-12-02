@@ -1,0 +1,16 @@
+.............F......                                                     [100%]
+=================================== FAILURES ===================================
+_____________________ RWLockTestCase.test_deserialization ______________________
+self = <prwlock.tests.test_wrwlock.RWLockTestCase testMethod=test_deserialization>
+    def test_deserialization(self):
+        s = pickle.dumps(self.rwlock)
+        t = pickle.loads(s)
+>       self.assertEqual(t._mtag, self.rwlock._mtag)
+                         ^^^^^^^
+E       AttributeError: 'RWLockPosix' object has no attribute '_mtag'
+prwlock/tests/test_wrwlock.py:30: AttributeError
+=========================== short test summary info ============================
+FAILED prwlock/tests/test_wrwlock.py::RWLockTestCase::test_deserialization - ...
+1 failed, 19 passed in 9.40s
+===RUNNER===pytest
+===DONE===

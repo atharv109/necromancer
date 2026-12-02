@@ -1,0 +1,18 @@
+--- a/src/tests/pysome/test_SameState.py
++++ b/src/tests/pysome/test_SameState.py
+@@ -1,5 +1,5 @@
+ import unittest
+-from collections import Hashable
++from collections.abc import Hashable
+ 
+ from pysome import default_name, SameState, Same, SameOutsideExpect
+ 
+@@ -14,7 +14,7 @@
+     def test_basics(self):
+         self.assertTrue(set(SameState._state.keys()) == set(SameState._allow.keys()))
+ 
+-        for key in SameState._allow.keys():
++        for key in list(SameState._allow.keys()):
+             self.assertTrue(SameState._allow[key] is False)
+             self.assertTrue(SameState._state[key] == {})
+ 

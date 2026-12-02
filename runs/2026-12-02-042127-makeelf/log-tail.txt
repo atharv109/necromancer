@@ -1,0 +1,60 @@
+E           ?           ^^^^^^^^^^^^^^
+E           + Elf32_Dyn(32, 67305985, None)
+E           ?           ^^
+E            : error at element 0
+makeelf/test_elfsect.py:35: AssertionError
+___________________________ Elf32_DynTests.test_str ____________________________
+self = <makeelf.test_elfsect.Elf32_DynTests testMethod=test_str>
+    def test_str(self):
+        for i in range(len(Elf32_DynTests.tv_bytes)):
+            tv_bytes = Elf32_DynTests.tv_bytes[i]
+            tv_obj = Elf32_DynTests.tv_obj[i]
+            invector = tv_obj
+            expected = '{d_tag=DT.DT_ENCODING, d_val=67305985, d_ptr=None}'
+            actual = str(invector)
+>           self.assertEqual(expected, actual, 'error at element {}'.format(i))
+E           AssertionError: '{d_tag=DT.DT_ENCODING, d_val=67305985, d_ptr=None}' != '{d_tag=32, d_val=67305985, d_ptr=None}'
+E           - {d_tag=DT.DT_ENCODING, d_val=67305985, d_ptr=None}
+E           ?        ^^^^^^^^^^^^^^
+E           + {d_tag=32, d_val=67305985, d_ptr=None}
+E           ?        ^^
+E            : error at element 0
+makeelf/test_elfsect.py:24: AssertionError
+_________________________ Elf32_e_identTests.test_repr _________________________
+self = <makeelf.test_elfstruct.Elf32_e_identTests testMethod=test_repr>
+    def test_repr(self):
+        for i in range(len(Elf32_e_identTests.tv_obj)):
+            tv_obj = Elf32_e_identTests.tv_obj[i]
+            tv_repr = Elf32_e_identTests.tv_repr[i]
+            invector = tv_obj
+            expected = tv_repr
+            actual = repr(invector)
+>           self.assertEqual(expected, actual, 'error at element {}'.format(i))
+E           AssertionError: "Elf3[18 chars]LF', ELFCLASS.ELFCLASS32, ELFDATA.ELFDATA2MSB,[35 chars]ONE)" != "Elf3[18 chars]LF', 1, 2, 1, 0)"
+E           - Elf32_e_ident(b'\x7fELF', ELFCLASS.ELFCLASS32, ELFDATA.ELFDATA2MSB, EV.EV_CURRENT, ELFOSABI.ELFOSABI_NONE)
+E           + Elf32_e_ident(b'\x7fELF', 1, 2, 1, 0)
+E            : error at element 0
+makeelf/test_elfstruct.py:60: AssertionError
+_________________________ Elf32_e_identTests.test_str __________________________
+self = <makeelf.test_elfstruct.Elf32_e_identTests testMethod=test_str>
+    def test_str(self):
+        for i in range(len(Elf32_e_identTests.tv_obj)):
+            tv_obj = Elf32_e_identTests.tv_obj[i]
+            tv_str = Elf32_e_identTests.tv_str[i]
+            invector = tv_obj
+            expected = tv_str
+            actual = str(invector)
+>           self.assertEqual(expected, actual, 'error at element {}'.format(i))
+E           AssertionError: "{EI_[17 chars]LASS=ELFCLASS.ELFCLASS32, EI_DATA=ELFDATA.ELFD[63 chars]ONE}" != "{EI_[17 chars]LASS=1, EI_DATA=2, EI_VERSION=1, EI_OSABI=0}"
+E           - {EI_MAG='^?ELF', EI_CLASS=ELFCLASS.ELFCLASS32, EI_DATA=ELFDATA.ELFDATA2MSB, EI_VERSION=EV.EV_CURRENT, EI_OSABI=ELFOSABI.ELFOSABI_NONE}
+E           + {EI_MAG='^?ELF', EI_CLASS=1, EI_DATA=2, EI_VERSION=1, EI_OSABI=0}
+E            : error at element 0
+makeelf/test_elfstruct.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED makeelf/test_elfsect.py::Elf32_DynTests::test_repr - AssertionError: '...
+FAILED makeelf/test_elfsect.py::Elf32_DynTests::test_str - AssertionError: '{...
+FAILED makeelf/test_elfstruct.py::Elf32_e_identTests::test_repr - AssertionEr...
+FAILED makeelf/test_elfstruct.py::Elf32_e_identTests::test_str - AssertionErr...
+4 failed, 10 passed, 3 skipped in 0.06s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        """
+        if config.SHOW_HELP:
+            help_msg = errors.error_extras[issue_type]
+            e.patch_message('\n'.join((str(e).rstrip(), help_msg)))
+        if config.FULL_TRACEBACKS:
+            raise e
+        else:
+>           raise e.with_traceback(None)
+E           numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+E           non-precise type readonly array(pyobject, 1d, C)
+E           During: typing of argument at /work/src/spiralsort-0.3.1/spiralsort/core.py (95)
+E           
+E           File "spiralsort/core.py", line 95:
+E           def _prev_node_xy_gradient_numpy(prev_node_x, prev_node_y):
+E               <source elided>
+E           
+E           @njit(cache=True, nogil=True)
+E           ^
+E           
+E           During: Pass nopython_type_inference
+/tmp/.local/lib/python3.13/site-packages/numba/core/dispatcher.py:363: TypingError
+__________________________ TestIo.test_read_data_file __________________________
+self = <spiralsort.spiralsort_test.TestIo object at 0x732ee1123820>
+    def test_read_data_file(self):
+        data_path = os.path.join("examples", "data_examples",
+                                 "point_cloud_example.csv")
+>       dataset = io.read_data_file(data_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spiralsort/spiralsort_test.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+input_file = 'examples/data_examples/point_cloud_example.csv'
+    def read_data_file(input_file):
+        """reads the input file and stores it to a DataFrame
+        (suported formats: csv, json)
+        """
+        read_file = {
+            ".json": pd.read_json,
+            ".csv": pd.read_csv,
+        }
+        _, input_format = os.path.splitext(input_file)
+>       with open(input_file, 'r') as f:
+             ^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'examples/data_examples/point_cloud_example.csv'
+spiralsort/io.py:31: FileNotFoundError
+=============================== warnings summary ===============================
+spiralsort/spiralsort_test.py::TestCore::test_spiralsorted
+  /work/src/spiralsort-0.3.1/spiralsort/core.py:341: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    nodes.drop(start_node.index, inplace=True)
+spiralsort/spiralsort_test.py::TestCore::test_spiralsorted
+  /work/src/spiralsort-0.3.1/spiralsort/core.py:347: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    nodes.sort_values("|node - start|", inplace=True, kind="mergesort",
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED spiralsort/spiralsort_test.py::TestCore::test_spiralsorted - numba.cor...
+FAILED spiralsort/spiralsort_test.py::TestIo::test_read_data_file - FileNotFo...
+2 failed, 8 passed, 2 warnings in 1.99s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,60 @@
+        with pytest.raises(ValueError) as e:
+            @matches_section(bad_section_name)
+            class Hello(SectionSchema):
+                pass
+        expected = "ValueError: %r (expected: string, strings)" % bad_section_name
+>       assert expected in str(e)
+E       assert 'ValueError: 123 (expected: string, strings)' in "<ExceptionInfo ValueError('123 (expected: string, strings)') tblen=2>"
+E        +  where "<ExceptionInfo ValueError('123 (expected: string, strings)') tblen=2>" = str(<ExceptionInfo ValueError('123 (expected: string, strings)') tblen=2>)
+tests/unit/test_schema_description.py:166: AssertionError
+___________ TestDecorators.test_matches_section__with_bad_arg[False] ___________
+self = <tests.unit.test_schema_description.TestDecorators object at 0x72056a071f40>
+bad_section_name = False
+    @pytest.mark.parametrize("bad_section_name", [None, 123, False, 1.23])
+    def test_matches_section__with_bad_arg(self, bad_section_name):
+        with pytest.raises(ValueError) as e:
+            @matches_section(bad_section_name)
+            class Hello(SectionSchema):
+                pass
+        expected = "ValueError: %r (expected: string, strings)" % bad_section_name
+>       assert expected in str(e)
+E       assert 'ValueError: False (expected: string, strings)' in "<ExceptionInfo ValueError('False (expected: string, strings)') tblen=2>"
+E        +  where "<ExceptionInfo ValueError('False (expected: string, strings)') tblen=2>" = str(<ExceptionInfo ValueError('False (expected: string, strings)') tblen=2>)
+tests/unit/test_schema_description.py:166: AssertionError
+___________ TestDecorators.test_matches_section__with_bad_arg[1.23] ____________
+self = <tests.unit.test_schema_description.TestDecorators object at 0x720569fa2210>
+bad_section_name = 1.23
+    @pytest.mark.parametrize("bad_section_name", [None, 123, False, 1.23])
+    def test_matches_section__with_bad_arg(self, bad_section_name):
+        with pytest.raises(ValueError) as e:
+            @matches_section(bad_section_name)
+            class Hello(SectionSchema):
+                pass
+        expected = "ValueError: %r (expected: string, strings)" % bad_section_name
+>       assert expected in str(e)
+E       assert 'ValueError: 1.23 (expected: string, strings)' in "<ExceptionInfo ValueError('1.23 (expected: string, strings)') tblen=2>"
+E        +  where "<ExceptionInfo ValueError('1.23 (expected: string, strings)') tblen=2>" = str(<ExceptionInfo ValueError('1.23 (expected: string, strings)') tblen=2>)
+tests/unit/test_schema_description.py:166: AssertionError
+=============================== warnings summary ===============================
+tests/functional/test_basics.py: 10 warnings
+tests/functional/test_param.py: 3 warnings
+  /work/src/click-configfile-0.2.3/tests/conftest.py:23: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with cli_runner.isolated_filesystem():
+tests/unit/test_functions.py::TestFunction::test_generate_configfile_names__without_config_files
+tests/unit/test_functions.py::TestFunction::test_generate_configfile_names__provides_reversed_order
+tests/unit/test_functions.py::TestFunction::test_generate_configfile_names__provides_existing_variants_with_searchpath
+tests/unit/test_functions.py::TestFunction::test_generate_configfile_names__without_searchpath_uses_curdir
+tests/unit/test_functions.py::TestFunction::test_generate_configfile_names__missing_variants_are_removed
+tests/unit/test_functions.py::TestFunction::test_generate_configfile_names__when_searchpath_part_isfile
+  /work/src/click-configfile-0.2.3/tests/conftest.py:33: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with cli_runner.isolated_filesystem() as _isolated_filesystem:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/functional/test_basics.py::TestCandidate2B::test_configfile__with_unbound_section
+FAILED tests/unit/test_schema_description.py::TestDecorators::test_matches_section__with_bad_arg[None]
+FAILED tests/unit/test_schema_description.py::TestDecorators::test_matches_section__with_bad_arg[123]
+FAILED tests/unit/test_schema_description.py::TestDecorators::test_matches_section__with_bad_arg[False]
+FAILED tests/unit/test_schema_description.py::TestDecorators::test_matches_section__with_bad_arg[1.23]
+5 failed, 54 passed, 19 warnings in 0.18s
+===RUNNER===pytest
+===DONE===

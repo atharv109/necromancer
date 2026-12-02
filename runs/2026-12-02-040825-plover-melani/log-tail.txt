@@ -1,0 +1,34 @@
+===INSTALLFAIL===
+      copying src/evdev/input.c -> build/lib.linux-x86_64-cpython-313/evdev
+      copying src/evdev/py.typed -> build/lib.linux-x86_64-cpython-313/evdev
+      copying src/evdev/uinput.c -> build/lib.linux-x86_64-cpython-313/evdev
+      running build_ext
+      running build_ecodes
+      The 'linux/input.h' and 'linux/input-event-codes.h' include files
+      are missing. You will have to install the kernel header files in
+      order to continue:
+          dnf install kernel-headers-$(uname -r)
+          apt-get install linux-headers-$(uname -r)
+          emerge sys-kernel/linux-headers
+          pacman -S kernel-headers
+      In case they are installed in a non-standard location, you may use
+      the '--evdev-headers' option to specify one or more colon-separated
+      paths. For example:
+          python setup.py \
+            build \
+            build_ecodes --evdev-headers path/input.h:path/input-event-codes.h \
+            build_ext --include-dirs path/ \
+            install
+      If you want to avoid building this package from source, then please consider
+      installing the `evdev-binary` package instead. Keep in mind that it may not be
+      fully compatible with, or support all the features of your current kernel.
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for evdev
+Successfully built plover_melani
+Failed to build xkbcommon plover_stroke evdev
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> xkbcommon, plover_stroke, evdev

@@ -1,0 +1,44 @@
+.........................F                                               [100%]
+=================================== FAILURES ===================================
+_________________________ QuLibTest.test_ripple_carry __________________________
+self = <qudotpy.test_qudotpy.QuLibTest testMethod=test_ripple_carry>
+    def test_ripple_carry(self):
+        q2 = qudot.QuState.init_from_state_list(["10"])
+        q1 = qudot.QuState.init_from_state_list(["01"])
+        r1 = qudot.QuState.init_from_state_list(["011"])
+>       self.assertEqual(r1, qulib.ripple_adder(q2, q1))
+E       AssertionError: <qudotpy.qudot.QuState object at 0x73249b1ebf50> != <qudotpy.qudot.QuState object at 0x73249b02e6f0>
+qudotpy/test_qudotpy.py:456: AssertionError
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/qudotpy/qudot.py:166: 5 warnings
+qudotpy/test_qudotpy.py: 10 warnings
+  /tmp/.local/lib/python3.13/site-packages/qudotpy/qudot.py:166: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    matrix = np.matrix(str(matrix_str), dtype='complex128')
+../../../tmp/.local/lib/python3.13/site-packages/numpy/matrixlib/defmatrix.py:70: 9 warnings
+qudotpy/test_qudotpy.py: 230 warnings
+  /tmp/.local/lib/python3.13/site-packages/numpy/matrixlib/defmatrix.py:70: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    return matrix(data, dtype=dtype, copy=False)
+../../../tmp/.local/lib/python3.13/site-packages/qudotpy/qudot.py:279
+qudotpy/test_qudotpy.py::QuGateTest::test_init_phase_gate
+qudotpy/test_qudotpy.py::QuGateTest::test_init_phase_gate
+qudotpy/test_qudotpy.py::QuGateTest::test_init_phase_gate
+qudotpy/test_qudotpy.py::QuGateTest::test_init_phase_gate
+  /tmp/.local/lib/python3.13/site-packages/qudotpy/qudot.py:279: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    phase_matrix = np.matrix([[1, 0], [0, cmath.exp(phase)]], dtype="complex128")
+../../../tmp/.local/lib/python3.13/site-packages/qudotpy/qudot.py:381
+  /tmp/.local/lib/python3.13/site-packages/qudotpy/qudot.py:381: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    I = QuGate(np.matrix(np.eye(2)))
+../../../tmp/.local/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:1150: 1 warning
+qudotpy/test_qudotpy.py: 259 warnings
+  /tmp/.local/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:1150: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    return result if not is_any_mat else matrix(result, copy=False)
+qudotpy/test_qudotpy.py: 59 warnings
+  /tmp/.local/lib/python3.13/site-packages/qudotpy/qudot.py:213: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    matrix = np.matrix([1], dtype="complex128")
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED qudotpy/test_qudotpy.py::QuLibTest::test_ripple_carry - AssertionError...
+1 failed, 25 passed, 579 warnings in 16.33s
+===PYTEST_FLAGS===--import-mode=importlib
+===RUNNER===pytest
+===DONE===

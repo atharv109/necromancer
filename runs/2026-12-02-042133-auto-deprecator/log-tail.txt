@@ -1,0 +1,37 @@
+===INSTALLFAIL===
+        File "/usr/local/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 175, in prepare_metadata_for_build_wheel
+          return hook(metadata_directory, config_settings)
+        File "/tmp/pip-build-env-u6zlqjl_/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 380, in prepare_metadata_for_build_wheel
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-u6zlqjl_/overlay/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 23, in <module>
+        File "/tmp/pip-build-env-u6zlqjl_/overlay/lib/python3.13/site-packages/setuptools/__init__.py", line 117, in setup
+          return distutils.core.setup(**attrs)  # type: ignore[return-value]
+                 ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/tmp/pip-build-env-u6zlqjl_/overlay/lib/python3.13/site-packages/setuptools/_distutils/core.py", line 142, in setup
+          dist.parse_config_files()
+          ~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/tmp/pip-build-env-u6zlqjl_/overlay/lib/python3.13/site-packages/setuptools/dist.py", line 762, in parse_config_files
+          pyprojecttoml.apply_configuration(self, filename, ignore_option_errors)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-u6zlqjl_/overlay/lib/python3.13/site-packages/setuptools/config/pyprojecttoml.py", line 72, in apply_configuration
+          config = read_configuration(filepath, True, ignore_option_errors, dist)
+        File "/tmp/pip-build-env-u6zlqjl_/overlay/lib/python3.13/site-packages/setuptools/config/pyprojecttoml.py", line 149, in read_configuration
+          validate(subset, filepath)
+          ~~~~~~~~^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-u6zlqjl_/overlay/lib/python3.13/site-packages/setuptools/config/pyprojecttoml.py", line 61, in validate
+          raise ValueError(f"{error}\n{summary}") from None
+      ValueError: invalid pyproject.toml config: `project.authors[0]`.
+      configuration error: `project.authors[0]` must be object
+      [end of output]
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+× Encountered error while generating package metadata.
+╰─> from file:///work/src/auto_deprecator-2020.5.0
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

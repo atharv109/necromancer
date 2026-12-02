@@ -1,0 +1,17 @@
+==================================== ERRORS ====================================
+_____________ ERROR collecting blazeform/tests/test_processors.py ______________
+ImportError while importing test module '/work/src/BlazeForm-0.5.1/blazeform/tests/test_processors.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+blazeform/tests/test_processors.py:1: in <module>
+    from blazeutils.testing import raises
+E   ImportError: cannot import name 'raises' from 'blazeutils.testing' (/tmp/.local/lib/python3.13/site-packages/blazeutils/testing.py)
+=========================== short test summary info ============================
+ERROR blazeform/tests/test_processors.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.34s
+===RUNNER===pytest
+===DONE===

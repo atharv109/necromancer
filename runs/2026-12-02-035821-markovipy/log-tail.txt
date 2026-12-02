@@ -1,0 +1,9 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+markovipy/utils.py:39
+  /work/src/markovipy-0.3.0/markovipy/utils.py:39: SyntaxWarning: invalid escape sequence '\w'
+    \w matches any word character (equal to [a-zA-Z0-9_])
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 1 warning in 0.03s
+===RUNNER===pytest
+===DONE===

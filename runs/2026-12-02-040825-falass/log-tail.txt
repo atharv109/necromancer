@@ -1,0 +1,60 @@
+        elif attr == "typing":
+            import numpy.typing as typing
+            return typing
+        elif attr == "rec":
+            import numpy.rec as rec
+            return rec
+        elif attr == "char":
+            import numpy.char as char
+            return char
+        elif attr == "core":
+            import numpy.core as core
+            return core
+        elif attr == "strings":
+            import numpy.strings as strings
+            return strings
+        if attr in __future_scalars__:
+            # And future warnings for those that will change, but also give
+            # the AttributeError
+            warnings.warn(
+                f"In the future `np.{attr}` will be defined as the "
+                "corresponding NumPy scalar.", FutureWarning, stacklevel=2)
+        if attr in __former_attrs__:
+            raise AttributeError(__former_attrs__[attr], name=None)
+        if attr in __expired_attributes__:
+>           raise AttributeError(
+                f"`np.{attr}` was removed in the NumPy 2.0 release. "
+                f"{__expired_attributes__[attr]}",
+                name=None
+            )
+E           AttributeError: `np.asfarray` was removed in the NumPy 2.0 release. Use `np.asarray` with a proper dtype instead.
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:763: AttributeError
+=============================== warnings summary ===============================
+falass/compare.py:135
+  /work/src/falass-1.0.8/falass/compare.py:135: SyntaxWarning: invalid escape sequence '\A'
+    plt.xlabel('$q$ (\AA)')
+falass/reflect.py:100
+  /work/src/falass-1.0.8/falass/reflect.py:100: SyntaxWarning: invalid escape sequence '\A'
+    plt.xlabel('$q$ (\AA)')
+falass/reflect.py:101
+  /work/src/falass-1.0.8/falass/reflect.py:101: SyntaxWarning: invalid escape sequence '\A'
+    plt.ylabel('log($Rq^4$) (\AA$^4$)')
+falass/readwrite.py:227
+  /work/src/falass-1.0.8/falass/readwrite.py:227: SyntaxWarning: invalid escape sequence '\A'
+    plt.ylabel('log($Rq^4$) (\AA$^4$)')
+falass/readwrite.py:238
+  /work/src/falass-1.0.8/falass/readwrite.py:238: SyntaxWarning: invalid escape sequence '\A'
+    plt.xlabel('$q$ (\AA)')
+falass/sld.py:138
+  /work/src/falass-1.0.8/falass/sld.py:138: SyntaxWarning: invalid escape sequence '\A'
+    plt.ylabel('SLD (10$^{-6}$ \AA$^{-2}$)')
+falass/sld.py:139
+  /work/src/falass-1.0.8/falass/sld.py:139: SyntaxWarning: invalid escape sequence '\A'
+    plt.xlabel('$z$ (\AA)')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED falass/test/test_reflect.py::TestReflect::test_calc_ref_basic - Attrib...
+FAILED falass/test/test_reflect.py::TestReflect::test_make_kn - AttributeErro...
+2 failed, 53 passed, 7 warnings in 1.42s
+===RUNNER===pytest
+===DONE===

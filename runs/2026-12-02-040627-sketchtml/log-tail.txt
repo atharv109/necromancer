@@ -1,0 +1,9 @@
+...................                                                      [100%]
+=============================== warnings summary ===============================
+sketchtml/tree.py:8
+  /work/src/sketchtml-0.0.2/sketchtml/tree.py:8: SyntaxWarning: invalid escape sequence '\['
+    _re_xpath_positional = re.compile('\[\d+\]')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+19 passed, 1 warning in 0.09s
+===RUNNER===pytest
+===DONE===

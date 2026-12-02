@@ -1,0 +1,60 @@
+afkak/test/test_client.py::TestKafkaClient::test_load_consumer_metadata_for_group
+afkak/test/test_client.py::TestKafkaClient::test_load_consumer_metadata_for_group
+afkak/test/test_client.py::TestKafkaClient::test_load_consumer_metadata_for_group
+afkak/test/test_client.py::TestKafkaClient::test_load_consumer_metadata_for_group_failure
+afkak/test/test_client.py::TestKafkaClient::test_load_consumer_metadata_for_group_unavailable
+afkak/test/test_client.py::TestKafkaClient::test_load_consumer_metadata_for_group_unavailable
+  /work/src/afkak-21.5.0.post0/afkak/client.py:532: DeprecationWarning: load_consumer_metadata_for_group() has been renamed load_coordinator_for_group()
+    warnings.warn(
+afkak/test/test_client.py: 12 warnings
+  /work/src/afkak-21.5.0.post0/afkak/client.py:1212: DeprecationWarning: twisted.internet.defer.returnValue was deprecated in Twisted 24.7.0; please use standard return statement instead
+    returnValue(responses)
+afkak/test/test_client.py::TestKafkaClient::test_send_fetch_request
+afkak/test/test_client.py::TestKafkaClient::test_send_fetch_request
+  /work/src/afkak-21.5.0.post0/afkak/client.py:688: DeprecationWarning: twisted.internet.defer.returnValue was deprecated in Twisted 24.7.0; please use standard return statement instead
+    returnValue(self._handle_responses(resps, fail_on_error, callback))
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_commit_request
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_commit_request
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_fetch_request
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_fetch_request
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_fetch_request
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_fetch_request
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_fetch_request_failure
+afkak/test/test_client.py::TestKafkaClient::test_send_request_to_coordinator
+  /work/src/afkak-21.5.0.post0/afkak/client.py:898: DeprecationWarning: twisted.internet.defer.returnValue was deprecated in Twisted 24.7.0; please use standard return statement instead
+    returnValue(self._group_to_coordinator.get(consumer_group))
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_commit_request
+  /work/src/afkak-21.5.0.post0/afkak/client.py:746: DeprecationWarning: twisted.internet.defer.returnValue was deprecated in Twisted 24.7.0; please use standard return statement instead
+    returnValue(self._handle_responses(resps, fail_on_error, callback, group))
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_fetch_request
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_fetch_request
+  /work/src/afkak-21.5.0.post0/afkak/client.py:713: DeprecationWarning: twisted.internet.defer.returnValue was deprecated in Twisted 24.7.0; please use standard return statement instead
+    returnValue(self._handle_responses(
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_request
+afkak/test/test_client.py::TestKafkaClient::test_send_offset_request
+  /work/src/afkak-21.5.0.post0/afkak/client.py:698: DeprecationWarning: twisted.internet.defer.returnValue was deprecated in Twisted 24.7.0; please use standard return statement instead
+    returnValue(self._handle_responses(resps, fail_on_error, callback))
+afkak/test/test_client.py::TestKafkaClient::test_send_produce_request
+afkak/test/test_client.py::TestKafkaClient::test_send_produce_request
+afkak/test/test_client.py::TestKafkaClient::test_send_produce_request
+  /work/src/afkak-21.5.0.post0/afkak/client.py:656: DeprecationWarning: twisted.internet.defer.returnValue was deprecated in Twisted 24.7.0; please use standard return statement instead
+    returnValue(self._handle_responses(resps, fail_on_error, callback))
+afkak/test/test_client.py::TestKafkaClient::test_send_request_to_coordinator
+  /work/src/afkak-21.5.0.post0/afkak/client.py:1244: DeprecationWarning: twisted.internet.defer.returnValue was deprecated in Twisted 24.7.0; please use standard return statement instead
+    returnValue(decoded)
+afkak/test/test_group.py::TestCoordinator::test_get_coordinator_retry
+  /work/src/afkak-21.5.0.post0/afkak/_group.py:145: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    log.warn(
+afkak/test/test_group.py::TestCoordinator::test_rejoin_after_error
+afkak/test/test_group.py::TestConsumerGroup::test_consumer_cancel_during_shutdown
+  /work/src/afkak-21.5.0.post0/afkak/_group.py:408: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    log.warn(
+afkak/test/test_producer.py: 25 warnings
+  /work/src/afkak-21.5.0.post0/afkak/producer.py:328: DeprecationWarning: twisted.internet.defer.returnValue was deprecated in Twisted 24.7.0; please use standard return statement instead
+    returnValue(partition)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED afkak/test/test_consumer.py::TestAfkakConsumer::test_consumer_stop_during_initial_proc_call
+1 failed, 309 passed, 45 skipped, 275 warnings in 1.44s
+===RUNNER===pytest
+===DONE===

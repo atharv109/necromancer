@@ -1,0 +1,60 @@
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_____________________________ test_message_invalid _____________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+________________________________ test_resolver _________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+__________________________ test_resolver_with_promise __________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+______________________ test_resolver_with_nested_promise _______________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=============================== warnings summary ===============================
+tests/test_aiohttp.py:35
+  /work/src/graphql-ws-0.4.4/tests/test_aiohttp.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+tests/test_base_async.py:10
+  /work/src/graphql-ws-0.4.4/tests/test_base_async.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.asyncio
+tests/test_base_async.py:76
+  /work/src/graphql-ws-0.4.4/tests/test_base_async.py:76: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_base_async.py::test_terminate - Failed: async def functions...
+FAILED tests/test_base_async.py::test_send_error - Failed: async def function...
+FAILED tests/test_base_async.py::test_message - Failed: async def functions a...
+FAILED tests/test_base_async.py::test_message_str - Failed: async def functio...
+FAILED tests/test_base_async.py::test_message_invalid - Failed: async def fun...
+FAILED tests/test_base_async.py::test_resolver - Failed: async def functions ...
+FAILED tests/test_base_async.py::test_resolver_with_promise - Failed: async d...
+FAILED tests/test_base_async.py::test_resolver_with_nested_promise - Failed: ...
+8 failed, 39 passed, 8 skipped, 3 warnings in 0.58s
+===RUNNER===pytest
+===DONE===

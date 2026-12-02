@@ -1,0 +1,60 @@
+            import numpy.char as char
+            return char
+        elif attr == "core":
+            import numpy.core as core
+            return core
+        elif attr == "strings":
+            import numpy.strings as strings
+            return strings
+        if attr in __future_scalars__:
+            # And future warnings for those that will change, but also give
+            # the AttributeError
+            warnings.warn(
+                f"In the future `np.{attr}` will be defined as the "
+                "corresponding NumPy scalar.", FutureWarning, stacklevel=2)
+        if attr in __former_attrs__:
+            raise AttributeError(__former_attrs__[attr], name=None)
+        if attr in __expired_attributes__:
+>           raise AttributeError(
+                f"`np.{attr}` was removed in the NumPy 2.0 release. "
+                f"{__expired_attributes__[attr]}",
+                name=None
+            )
+E           AttributeError: `np.NaN` was removed in the NumPy 2.0 release. Use `np.nan` instead.
+/tmp/.local/lib/python3.13/site-packages/numpy/__init__.py:763: AttributeError
+_______________________ TestUtil.test_pd_print_entirely ________________________
+self = <tests.test_util.TestUtil testMethod=test_pd_print_entirely>
+    def test_pd_print_entirely(self):
+        if not hasattr(sys.stdout, "getvalue"):
+>           self.fail("need to run in buffered mode")
+E           AssertionError: need to run in buffered mode
+tests/test_util.py:65: AssertionError
+_____________________________ TestUtil.test_slurp ______________________________
+self = <tests.test_util.TestUtil testMethod=test_slurp>
+    def test_slurp(self):
+>       s = slurp(os.path.join(THIS_DIR, "fixtures", "files_processor",
+                               "hello.txt"))
+tests/test_util.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+file_path = '/work/src/vaquero-0.0.5/tests/fixtures/files_processor/hello.txt'
+    def slurp(file_path):
+        """
+        Open, read, and close a file.
+        :param file_path: the file to process
+        :return: the result of calling `read`
+        """
+>       with open(file_path) as fp:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/src/vaquero-0.0.5/tests/fixtures/files_processor/hello.txt'
+vaquero/util.py:76: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_pipeline.py::TestModulePipeline::test_call - NameError: nam...
+FAILED tests/test_pipeline.py::TestModulePipeline::test_init - NameError: nam...
+FAILED tests/test_util.py::TestUtil::test_files_processor - FileNotFoundError...
+FAILED tests/test_util.py::TestUtil::test_jsonlines_reader - FileNotFoundErro...
+FAILED tests/test_util.py::TestUtil::test_not_null - AttributeError: `np.NaN`...
+FAILED tests/test_util.py::TestUtil::test_pd_print_entirely - AssertionError:...
+FAILED tests/test_util.py::TestUtil::test_slurp - FileNotFoundError: [Errno 2...
+7 failed, 44 passed in 0.54s
+===RUNNER===pytest
+===DONE===

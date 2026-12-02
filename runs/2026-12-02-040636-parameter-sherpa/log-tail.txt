@@ -1,0 +1,40 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+/work/src/parameter-sherpa-1.0.6/sherpa/database.py:98: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+  cmd += [str(item) for keyvalue in args.items() for item in keyvalue if item is not '']
+E
+======================================================================
+ERROR: sherpa (unittest.loader._FailedTest.sherpa)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: sherpa
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 436, in _find_test_path
+    package = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/work/src/parameter-sherpa-1.0.6/sherpa/__init__.py", line 24, in <module>
+    from . import algorithms
+  File "/work/src/parameter-sherpa-1.0.6/sherpa/algorithms/__init__.py", line 22, in <module>
+    from .bayesian_optimization import GPyOpt
+  File "/work/src/parameter-sherpa-1.0.6/sherpa/algorithms/bayesian_optimization.py", line 8, in <module>
+    import GPyOpt as gpyopt_package
+  File "/tmp/.local/lib/python3.13/site-packages/GPyOpt/__init__.py", line 7, in <module>
+    from GPyOpt.core.task.space import Design_space
+  File "/tmp/.local/lib/python3.13/site-packages/GPyOpt/core/__init__.py", line 4, in <module>
+    from .bo import BO
+  File "/tmp/.local/lib/python3.13/site-packages/GPyOpt/core/bo.py", line 11, in <module>
+    from ..util.duplicate_manager import DuplicateManager
+  File "/tmp/.local/lib/python3.13/site-packages/GPyOpt/util/duplicate_manager.py", line 5, in <module>
+    from ..core.task.space import Design_space
+  File "/tmp/.local/lib/python3.13/site-packages/GPyOpt/core/task/__init__.py", line 4, in <module>
+    from .objective import SingleObjective
+  File "/tmp/.local/lib/python3.13/site-packages/GPyOpt/core/task/objective.py", line 8, in <module>
+    import GPy
+ModuleNotFoundError: No module named 'GPy'
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+FAILED (errors=1)
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

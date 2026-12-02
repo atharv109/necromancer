@@ -1,0 +1,19 @@
+==================================== ERRORS ====================================
+______________________ ERROR collecting pyinotify_test.py ______________________
+ImportError while importing test module '/work/src/pyinotify-smarkets-1.0.0/pyinotify_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyinotify_test.py:3: in <module>
+    import pyinotify
+pyinotify.py:78: in <module>
+    import asyncore
+E   ModuleNotFoundError: No module named 'asyncore'
+=========================== short test summary info ============================
+ERROR pyinotify_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.10s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,14 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+test/test_pipdate.py::test_pipdate
+test/test_pipdate.py::test_pipdate
+  /work/src/pipdatedd-0.3.3/pipdate/main.py:106: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    iv = LooseVersion(installed_version)
+test/test_pipdate.py::test_pipdate
+test/test_pipdate.py::test_pipdate
+  /work/src/pipdatedd-0.3.3/pipdate/main.py:107: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    uv = LooseVersion(upstream_version)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 4 warnings in 0.61s
+===RUNNER===pytest
+===DONE===

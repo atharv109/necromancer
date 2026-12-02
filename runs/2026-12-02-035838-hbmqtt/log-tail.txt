@@ -1,0 +1,60 @@
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_broker.py:9: in <module>
+    from hbmqtt.adapters import StreamReaderAdapter, StreamWriterAdapter
+hbmqtt/adapters.py:6: in <module>
+    from websockets.protocol import WebSocketCommonProtocol
+E   ImportError: cannot import name 'WebSocketCommonProtocol' from 'websockets.protocol' (/tmp/.local/lib/python3.13/site-packages/websockets/protocol.py). Did you mean: 'WebSocketClientProtocol'?
+____________________ ERROR collecting tests/test_client.py _____________________
+tests/test_client.py:8: in <module>
+    from hbmqtt.client import MQTTClient, ConnectException
+hbmqtt/client.py:13: in <module>
+    from hbmqtt.session import Session
+hbmqtt/session.py:8: in <module>
+    from hbmqtt.mqtt.publish import PublishPacket
+hbmqtt/mqtt/__init__.py:5: in <module>
+    from hbmqtt.mqtt.packet import (
+hbmqtt/mqtt/packet.py:6: in <module>
+    from hbmqtt.codecs import bytes_to_hex_str, decode_packet_id, int_to_bytes, read_or_raise
+hbmqtt/codecs.py:44: in <module>
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+____________________ ERROR collecting tests/test_codecs.py _____________________
+tests/test_codecs.py:7: in <module>
+    from hbmqtt.codecs import (
+hbmqtt/codecs.py:44: in <module>
+    @asyncio.coroutine
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'asyncio' has no attribute 'coroutine'. Did you mean: 'coroutines'?
+=============================== warnings summary ===============================
+hbmqtt/plugins/manager.py:7
+  /work/src/hbmqtt-0.9.6/hbmqtt/plugins/manager.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/mqtt/protocol/test_handler.py - AttributeError: module 'asyncio' ...
+ERROR tests/mqtt/test_connect.py - AttributeError: module 'asyncio' has no at...
+ERROR tests/mqtt/test_packet.py - AttributeError: module 'asyncio' has no att...
+ERROR tests/mqtt/test_puback.py - AttributeError: module 'asyncio' has no att...
+ERROR tests/mqtt/test_pubcomp.py - AttributeError: module 'asyncio' has no at...
+ERROR tests/mqtt/test_publish.py - AttributeError: module 'asyncio' has no at...
+ERROR tests/mqtt/test_pubrec.py - AttributeError: module 'asyncio' has no att...
+ERROR tests/mqtt/test_pubrel.py - AttributeError: module 'asyncio' has no att...
+ERROR tests/mqtt/test_suback.py - AttributeError: module 'asyncio' has no att...
+ERROR tests/mqtt/test_subscribe.py - AttributeError: module 'asyncio' has no ...
+ERROR tests/mqtt/test_unsuback.py - AttributeError: module 'asyncio' has no a...
+ERROR tests/mqtt/test_unsubscribe.py - AttributeError: module 'asyncio' has n...
+ERROR tests/plugins/test_authentication.py - AttributeError: module 'asyncio'...
+ERROR tests/plugins/test_manager.py - AttributeError: module 'asyncio' has no...
+ERROR tests/plugins/test_persistence.py - AttributeError: module 'asyncio' ha...
+ERROR tests/test_broker.py
+ERROR tests/test_client.py - AttributeError: module 'asyncio' has no attribut...
+ERROR tests/test_codecs.py - AttributeError: module 'asyncio' has no attribut...
+!!!!!!!!!!!!!!!!!!! Interrupted: 18 errors during collection !!!!!!!!!!!!!!!!!!!
+1 warning, 18 errors in 0.46s
+===RUNNER===pytest
+===DONE===

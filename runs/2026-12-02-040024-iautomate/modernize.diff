@@ -1,0 +1,187 @@
+--- a/tests/test_abstract_resource.py
++++ b/tests/test_abstract_resource.py
+@@ -15,33 +15,33 @@
+ 
+     def test_properties(self):
+         package = PackageResource(self.properties)
+-        self.assertEquals(package.properties, self.properties)
++        self.assertEqual(package.properties, self.properties)
+ 
+     def test_name(self):
+         package = PackageResource(self.properties)
+-        self.assertEquals(package.name, 'apache2')
++        self.assertEqual(package.name, 'apache2')
+ 
+     def test_action(self):
+         package = PackageResource(self.properties)
+-        self.assertEquals(package.action, 'install')
++        self.assertEqual(package.action, 'install')
+ 
+     def test_after_tasks(self):
+         package = PackageResource(self.properties)
+-        self.assertEquals(package.after_tasks, 'dummy')
++        self.assertEqual(package.after_tasks, 'dummy')
+ 
+     def test_sudo(self):
+         package = PackageResource(self.properties)
+-        self.assertEquals(package.sudo, None)
++        self.assertEqual(package.sudo, None)
+ 
+         package = PackageResource(self.properties_with_sudo_true)
+-        self.assertEquals(package.sudo, True)
++        self.assertEqual(package.sudo, True)
+ 
+     def test_global_variables(self):
+         package = PackageResource(self.properties)
+-        self.assertEquals(package.global_variables, None)
++        self.assertEqual(package.global_variables, None)
+ 
+         package = PackageResource(self.properties, self.global_variables_sudo_true)
+-        self.assertEquals(package.global_variables, self.global_variables_sudo_true)
++        self.assertEqual(package.global_variables, self.global_variables_sudo_true)
+ 
+     def test_is_sudo_enabled(self):
+         package = PackageResource(self.properties)
+--- a/tests/test_directory_resource.py
++++ b/tests/test_directory_resource.py
+@@ -9,19 +9,19 @@
+         properties = OrderedDict([('name', '{$doc_root}'), ('action', 'create')])
+         global_variables = GlobalVariables(OrderedDict([('doc_root', '/var/www/html')]))
+         directory_resource = DirectoryResource(properties, global_variables)
+-        self.assertEquals('/var/www/html', directory_resource.name)
++        self.assertEqual('/var/www/html', directory_resource.name)
+ 
+     def test_owner(self):
+         properties = OrderedDict([('name', '{$doc_root}'), ('owner', 'www-data')])
+         directory_resource = DirectoryResource(properties)
+-        self.assertEquals('www-data', directory_resource.owner)
++        self.assertEqual('www-data', directory_resource.owner)
+ 
+     def test_group(self):
+         properties = OrderedDict([('name', '{$doc_root}'), ('group', 'www-data')])
+         directory_resource = DirectoryResource(properties)
+-        self.assertEquals('www-data', directory_resource.group)
++        self.assertEqual('www-data', directory_resource.group)
+ 
+     def test_mode(self):
+         properties = OrderedDict([('name', '{$doc_root}'), ('mode', 644)])
+         directory_resource = DirectoryResource(properties)
+-        self.assertEquals('644', directory_resource.mode)
++        self.assertEqual('644', directory_resource.mode)
+--- a/tests/test_file_resource.py
++++ b/tests/test_file_resource.py
+@@ -9,28 +9,28 @@
+         properties = OrderedDict([('name', '{$doc_root}/index.php'), ('action', 'create')])
+         global_variables = GlobalVariables(OrderedDict([('doc_root', '/var/www/html')]))
+         file_resource = FileResource(properties, global_variables)
+-        self.assertEquals('/var/www/html/index.php', file_resource.name)
++        self.assertEqual('/var/www/html/index.php', file_resource.name)
+ 
+         properties = OrderedDict([('name', '/home/ubuntu/index.php'), ('action', 'create')])
+         file_resource = FileResource(properties)
+-        self.assertEquals('/home/ubuntu/index.php', file_resource.name)
++        self.assertEqual('/home/ubuntu/index.php', file_resource.name)
+ 
+     def test_owner(self):
+         properties = OrderedDict([('name', '{$doc_root}/index.php'), ('owner', 'www-data')])
+         file_resource = FileResource(properties)
+-        self.assertEquals('www-data', file_resource.owner)
++        self.assertEqual('www-data', file_resource.owner)
+ 
+     def test_group(self):
+         properties = OrderedDict([('name', '{$doc_root}/index.php'), ('group', 'www-data')])
+         file_resource = FileResource(properties)
+-        self.assertEquals('www-data', file_resource.group)
++        self.assertEqual('www-data', file_resource.group)
+ 
+     def test_mode(self):
+         properties = OrderedDict([('name', '{$doc_root}/index.php'), ('mode', 644)])
+         file_resource = FileResource(properties)
+-        self.assertEquals('644', file_resource.mode)
++        self.assertEqual('644', file_resource.mode)
+ 
+     def test_source(self):
+         properties = OrderedDict([('name', '{$doc_root}/index.php'), ('source', '/var/www/index.php')])
+         file_resource = FileResource(properties)
+-        self.assertEquals('/var/www/index.php', file_resource.source)
++        self.assertEqual('/var/www/index.php', file_resource.source)
+--- a/tests/test_global_variables.py
++++ b/tests/test_global_variables.py
+@@ -62,7 +62,7 @@
+ 
+     def test_doc_root(self):
+         global_variables = GlobalVariables(self.properties)
+-        self.assertEquals('/var/www/html', global_variables.doc_root)
++        self.assertEqual('/var/www/html', global_variables.doc_root)
+ 
+         global_variables = GlobalVariables(self.properties3)
+         self.assertIsNone(global_variables.doc_root)
+--- a/tests/test_iautomate.py
++++ b/tests/test_iautomate.py
+@@ -9,17 +9,17 @@
+         self.iautomate = IAutomate(self.config_file)
+ 
+     def test_config_file(self):
+-        self.assertEquals(self.iautomate.config_file, self.config_file)
++        self.assertEqual(self.iautomate.config_file, self.config_file)
+ 
+         # check the setter directly too
+         self.iautomate.config_file = self.config_file
+-        self.assertEquals(self.iautomate.config_file, self.config_file)
++        self.assertEqual(self.iautomate.config_file, self.config_file)
+ 
+     def test_config_file_invalid_file(self):
+         try:
+             IAutomate('invalid-config')
+         except OSError as e:
+-            self.assertEquals('Config file does not exist: invalid-config', str(e))
++            self.assertEqual('Config file does not exist: invalid-config', str(e))
+ 
+     def test_config(self):
+         self.assertIsNotNone(self.iautomate.config)
+@@ -28,4 +28,4 @@
+         try:
+             self.iautomate.config = ''
+         except OSError as e:
+-            self.assertEquals('Config cannot be empty', str(e))
++            self.assertEqual('Config cannot be empty', str(e))
+--- a/tests/test_package_resource.py
++++ b/tests/test_package_resource.py
+@@ -7,4 +7,4 @@
+     def test_name(self):
+         properties = OrderedDict([('name', 'apache2'), ('version', 'latest')])
+         package_resource = PackageResource(properties)
+-        self.assertEquals('latest', package_resource.version)
++        self.assertEqual('latest', package_resource.version)
+--- a/tests/test_service_resource.py
++++ b/tests/test_service_resource.py
+@@ -7,4 +7,4 @@
+     def test_name(self):
+         properties = OrderedDict([('name', 'apache2'), ('ensure', 'running')])
+         service_resource = ServiceResource(properties)
+-        self.assertEquals('running', service_resource.ensure)
++        self.assertEqual('running', service_resource.ensure)
+--- a/tests/test_shell_helper.py
++++ b/tests/test_shell_helper.py
+@@ -16,4 +16,4 @@
+         result = ShellHelper.run_command('pwd')
+ 
+         self.assertTrue(mock_subproc_popen.called)
+-        self.assertEquals(result, '/to/dummy/dir')
++        self.assertEqual(result, '/to/dummy/dir')
+--- a/tests/test_string_helper.py
++++ b/tests/test_string_helper.py
+@@ -7,10 +7,10 @@
+ class TestStringHelper(unittest.TestCase):
+     def test_replace_placeholder(self):
+         helper = StringHelper.replace_placeholder('{$doc_root}/index.php', '{$doc_root}', '/var/www/html')
+-        self.assertEquals('/var/www/html/index.php', helper)
++        self.assertEqual('/var/www/html/index.php', helper)
+ 
+         helper = StringHelper.replace_placeholder('{doc_root}/index.php', '{$doc_root}', '/var/www/html')
+-        self.assertEquals('{doc_root}/index.php', helper)
++        self.assertEqual('{doc_root}/index.php', helper)
+ 
+         helper = StringHelper.replace_placeholder('doc_root/index.php', '{$doc_root}', '/var/www/html')
+-        self.assertEquals('doc_root/index.php', helper)
++        self.assertEqual('doc_root/index.php', helper)

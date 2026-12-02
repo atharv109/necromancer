@@ -1,0 +1,9 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../tmp/.local/lib/python3.13/site-packages/influxdb/line_protocol.py:16
+  /tmp/.local/lib/python3.13/site-packages/influxdb/line_protocol.py:16: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = UTC.localize(datetime.utcfromtimestamp(0))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.11s
+===RUNNER===pytest
+===DONE===

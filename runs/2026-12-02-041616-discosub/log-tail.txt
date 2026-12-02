@@ -1,0 +1,16 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ TestDiscosub.test_command_line_interface ___________________
+self = <tests.test_discosub.TestDiscosub testMethod=test_command_line_interface>
+    def test_command_line_interface(self):
+        runner = CliRunner()
+        result = runner.invoke(main)
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+tests/test_discosub.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_discosub.py::TestDiscosub::test_command_line_interface - as...
+1 failed, 1 passed in 0.04s
+===RUNNER===pytest
+===DONE===

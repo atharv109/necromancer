@@ -1,0 +1,20 @@
+--- a/tests/test_chamelboots.py
++++ b/tests/test_chamelboots.py
+@@ -32,7 +32,7 @@
+         TalStatement(name, value)
+         for name, value in zip(("condition", "content"), ("request.message",) * 2)
+     ]
+-    print(
++    print((
+         etree.tostring(
+             etree.fromstring(
+                 ChameleonTemplate(tag="p", tal_statements=tal_statements).render(
+@@ -42,7 +42,7 @@
+             ),
+             method="html",
+         )
+-    )
++    ))
+     request = type("Request", (), {"message": False})()
+     assert not ChameleonTemplate(tag="p", tal_statements=tal_statements).render(
+         request=request

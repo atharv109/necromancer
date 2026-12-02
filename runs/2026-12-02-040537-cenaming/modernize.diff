@@ -1,0 +1,8 @@
+--- a/tests/test_name_shortener.py
++++ b/tests/test_name_shortener.py
+@@ -35,4 +35,4 @@
+         self.check_name(remove_org_descriptors(company_name))
+ 
+     def check_name(self, result):
+-        self.assertEquals('Some Company', result)
++        self.assertEqual('Some Company', result)

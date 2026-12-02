@@ -1,0 +1,95 @@
+--- a/blazeform/tests/test_elements.py
++++ b/blazeform/tests/test_elements.py
+@@ -468,9 +468,9 @@
+         form.add_text('f9', 'Field', 'string', if_empty='1.25')
+         self.assertEqual(form.elements.f9.value, '1.25')
+         form.add_text('f10', 'Field', 'uni', if_empty='1.25')
+-        self.assertEqual(form.elements.f10.value, u'1.25')
++        self.assertEqual(form.elements.f10.value, '1.25')
+         form.add_text('f11', 'Field', 'unicode', if_empty='1.25')
+-        self.assertEqual(form.elements.f11.value, u'1.25')
++        self.assertEqual(form.elements.f11.value, '1.25')
+         form.add_text('f12', 'Field', 'bool', if_empty='false')
+         self.assertEqual(form.elements.f12.value, False)
+         form.add_text('f13', 'Field', 'decimal', if_empty='1.25')
+@@ -489,7 +489,7 @@
+         try:
+             form.add_text('f2', 'Field', ())
+         except TypeError as e:
+-            self.assertRegexpMatches(
++            self.assertRegex(
+                 str(e), r'vtype should have been a string, got <(type|class) \'tuple\'> instead'
+             )
+     #
+@@ -928,7 +928,7 @@
+         self.assertEqual(str(el()), html)
+         el = Form('f').add_select('f', o, defaultval='1', choose=None)
+         self.assertEqual(str(el()), html)
+-        el = Form('f').add_select('f', o, defaultval=u'1', choose=None)
++        el = Form('f').add_select('f', o, defaultval='1', choose=None)
+         self.assertEqual(str(el()), html)
+         el = Form('f').add_select('f', o, defaultval=decimal.Decimal('1'), choose=None)
+         self.assertEqual(str(el()), html)
+@@ -1157,7 +1157,7 @@
+         self.assertEqual(el.value, [])
+         el.submittedval = -2
+         self.assertEqual(el.value, [])
+-        el.submittedval = [u'-2']
++        el.submittedval = ['-2']
+         self.assertEqual(el.value, [])
+         el.submittedval = ['-2']
+         self.assertEqual(el.value, [])
+--- a/blazeform/tests/test_elements_static.py
++++ b/blazeform/tests/test_elements_static.py
+@@ -146,7 +146,7 @@
+     assert el() == html, el()
+     el = Form('f', static=True).add_select('f', o, defaultval='1')
+     assert el() == html, el()
+-    el = Form('f', static=True).add_select('f', o, defaultval=u'1')
++    el = Form('f', static=True).add_select('f', o, defaultval='1')
+     assert el() == html, el()
+ 
+ 
+@@ -159,7 +159,7 @@
+     html = '<span class="select" id="f-f">foo</span>'
+     el = Form('f', static=True).add_select('f', o, defaultval='foo')
+     assert el() == html, el()
+-    el = Form('f', static=True).add_select('f', o, defaultval=u'foo')
++    el = Form('f', static=True).add_select('f', o, defaultval='foo')
+     assert el() == html, el()
+ 
+     html = '<span class="select" id="f-f">bar</span>'
+@@ -178,7 +178,7 @@
+     assert el() == html, el()
+     el = Form('f', static=True).add_select('f', o, multiple=True, defaultval='1')
+     assert el() == html, el()
+-    el = Form('f', static=True).add_select('f', o, multiple=True, defaultval=u'1')
++    el = Form('f', static=True).add_select('f', o, multiple=True, defaultval='1')
+     assert el() == html, el()
+     el = Form('f', static=True).add_select('f', o, multiple=True, defaultval=[1, 3])
+     assert el() == html, el()
+--- a/blazeform/tests/test_utils.py
++++ b/blazeform/tests/test_utils.py
+@@ -24,11 +24,11 @@
+         assert not NotGiven
+         assert NotGiven != False  # noqa
+         assert NotGiven == ''
+-        assert NotGiven == u''
++        assert NotGiven == ''
+         assert NotGiven is NotGiven
+         assert NotGiven == NotGiven
+         assert str(NotGiven) == ''
+-        assert str(NotGiven) == u''
++        assert str(NotGiven) == ''
+ 
+     def test_notgiveniter(self):
+         assert not NotGivenIter
+@@ -40,7 +40,7 @@
+         assert not [] != NotGivenIter
+         assert NotGivenIter == []
+         assert str(NotGivenIter) == '[]'
+-        assert str(NotGivenIter) == u'[]'
++        assert str(NotGivenIter) == '[]'
+         assert is_iterable(NotGivenIter)
+         assert len(NotGivenIter) == 0
+ 
