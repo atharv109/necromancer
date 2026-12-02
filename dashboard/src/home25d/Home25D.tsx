@@ -6,6 +6,7 @@ import { useData } from '../catalog'
 import { GATE } from './geometry'
 import './home25d.css'
 import Ch6Kiro from './chapters/Ch6Kiro'
+import Ch7Explore from './chapters/Ch7Explore'
 
 type IndexData = {
   stages: { label: string; count: number }[]
@@ -202,6 +203,9 @@ export default function Home25D() {
 
       {/* 6 · BUILT WITH KIRO */}
       <Ch6Kiro />
+
+      {/* 7 · EXPLORE + LINKS (dawn ending) */}
+      <Ch7Explore />
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
     </div>
