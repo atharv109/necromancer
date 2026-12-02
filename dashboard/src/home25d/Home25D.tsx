@@ -49,6 +49,8 @@ export default function Home25D() {
         gsap.ticker.lagSmoothing(0)
       }
       ;(root as HTMLDivElement & { _lenis?: Lenis })._lenis = lenis
+      // debug hook for the integration probe scripts (harmless in prod)
+      ;(window as unknown as { __ST?: unknown }).__ST = ScrollTrigger
 
       // rail: the active chapter follows the section under screen centre
       ScrollTrigger.create({
@@ -56,12 +58,14 @@ export default function Home25D() {
         start: 0,
         end: 'max',
         onUpdate: () => {
-          const mid = window.scrollY + window.innerHeight * 0.5
+          const mid = window.innerHeight * 0.5
           document.querySelectorAll<HTMLElement>('.home25d .ch').forEach((section) => {
-            const id = section.id.replace('ch-', '')
-            const inView = mid >= section.offsetTop && mid < section.offsetTop + section.offsetHeight
+            const r = section.getBoundingClientRect()
+            // viewport-space test: correct for pinned (fixed) and unpinned sections alike,
+            // offsetTop breaks for pinned sections (relative to the pin-spacer)
+            const inView = r.top <= mid && r.bottom > mid
             document.querySelectorAll<HTMLButtonElement>('.home25d .rail button').forEach((b) => {
-              b.classList.toggle('active', b.dataset.ch === id && inView)
+              b.classList.toggle('active', b.dataset.ch === section.id.replace('ch-', '') && inView)
             })
           })
         },
