@@ -1,0 +1,11 @@
+no tests ran in 0.01s
+===RUNNER===pytest
+........................./work/src/libkeepass-0.3.1.post1/tests/tests_merge.py:263: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  do.DeletionTime = "{:%Y-%m-%dT%H:%M:%S}Z".format(datetime.datetime.utcnow())
+................
+----------------------------------------------------------------------
+Ran 41 tests in 1.060s
+OK
+===PTN==test*.py
+===RUNNER===unittest
+===DONE===

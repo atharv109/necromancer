@@ -1,0 +1,60 @@
+ep/tests/test_main.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ep/main.py:40: in __init__
+    self.spec = yaml.load(f)
+                ^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/yaml/__init__.py:72: in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/yaml/constructor.py:37: in get_single_data
+    return self.construct_document(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/yaml/constructor.py:46: in construct_document
+    for dummy in generator:
+                 ^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/yaml/constructor.py:398: in construct_yaml_map
+    value = self.construct_mapping(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/.local/lib/python3.13/site-packages/yaml/constructor.py:204: in construct_mapping
+    return super().construct_mapping(node, deep=deep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = <yaml.loader.Loader object at 0x7dc355d5ad50>
+node = MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='ep'), ScalarNode(tag='...larNode(tag='tag:yaml.org,2002:str', value='sleep 3'), ScalarNode(tag='tag:yaml.org,2002:str', value='git status')]))])
+deep = False
+    def construct_mapping(self, node, deep=False):
+        if not isinstance(node, MappingNode):
+            raise ConstructorError(None, None,
+                    "expected a mapping node, but found %s" % node.id,
+                    node.start_mark)
+        mapping = {}
+        for key_node, value_node in node.value:
+            key = self.construct_object(key_node, deep=deep)
+>           if not isinstance(key, collections.Hashable):
+                                   ^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'collections' has no attribute 'Hashable'
+/tmp/.local/lib/python3.13/site-packages/yaml/constructor.py:126: AttributeError
+___________________ TestPython.test_version_and_requirements ___________________
+self = <ep.tests.test_python.TestPython testMethod=test_version_and_requirements>
+    def test_version_and_requirements(self):
+        spec = {
+            'version': '>=2.3.4',
+            'file': 'requirements/test.txt'
+        }
+        py = Python(spec)
+>       self.assertTrue(py.check())
+E       AssertionError: False is not true
+ep/tests/test_python.py:14: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[1;31mError (return code 127) while executing '.ep/python/bin/python --version'[0m
+[1;31mOutdated Python requirements, need to run setup[0m
+=========================== short test summary info ============================
+FAILED ep/tests/test_main.py::TestParsing::test_arbitrary_entrypoints - Attri...
+FAILED ep/tests/test_main.py::TestParsing::test_self_ep_yml - AttributeError:...
+FAILED ep/tests/test_main.py::TestParsing::test_yaml_parsing - AttributeError...
+FAILED ep/tests/test_main.py::TestParsing::test_yaml_parsing_defaults - Attri...
+FAILED ep/tests/test_main.py::TestParsing::test_yaml_parsing_multiple_run_commands
+FAILED ep/tests/test_python.py::TestPython::test_version_and_requirements - A...
+6 failed, 12 passed in 0.14s
+===RUNNER===pytest
+===DONE===

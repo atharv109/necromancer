@@ -1,0 +1,15 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+test/test_convert.py::TestBlock::test_double_conversion
+test/test_convert.py::TestBlock::test_double_conversion
+  DeprecationWarning: The attribute 'value' is deprecated and will be removed, use 'values' instead.
+test/test_convert.py::TestBlock::test_double_conversion
+  UserWarning: The saved Document contains unresolved issues. Run the Documents 'validate' method to access them.
+  Validation found 0 errors and 1 warnings in 0 Sections and 1 Properties.
+test/test_convert.py::TestBlock::test_double_conversion
+  UserWarning: The loaded Document contains unresolved issues. Run the Documents 'validate' method to access them.
+  Validation found 0 errors and 1 warnings in 0 Sections and 1 Properties.
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 4 warnings in 0.43s
+===RUNNER===pytest
+===DONE===

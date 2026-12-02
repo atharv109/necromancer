@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/src/email-report-checker-0.0.1
+configfile: pyproject.toml
+collected 15 items
+tests/test_dmarc.py .....                                                [ 33%]
+tests/test_tls.py .....                                                  [ 66%]
+tests/test_util.py .....                                                 [100%]
+============================== 15 passed in 0.14s ==============================
+===RUNNER===pytest
+===DONE===

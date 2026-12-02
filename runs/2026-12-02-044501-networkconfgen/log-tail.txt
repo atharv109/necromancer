@@ -1,0 +1,16 @@
+no tests ran in 0.00s
+===RUNNER===pytest
+/work/src/networkconfgen-0.2.0/networkconfgen/custom_filters.py:154: SyntaxWarning: invalid escape sequence '\d'
+  :param vlan_list: string in the format `(\d+-\d+)`
+/work/src/networkconfgen-0.2.0/networkconfgen/custom_filters.py:158: SyntaxWarning: invalid escape sequence '\d'
+  list_regex = "(\d+-\d+)"
+/work/src/networkconfgen-0.2.0/networkconfgen/custom_filters.py:184: SyntaxWarning: invalid escape sequence '\d'
+  regex: .*(?P<chassis>\d+)\/(?P<module>\d+)\/(?P<port>\d+).*
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+NO TESTS RAN
+===UTEMPTY==
+===DONE===

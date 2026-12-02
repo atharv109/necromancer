@@ -1,0 +1,20 @@
+--- a/ep/tests/test_cli.py
++++ b/ep/tests/test_cli.py
+@@ -39,7 +39,7 @@
+ 
+         Commands.process(ep, ARGS_EP_SHELL)
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             ep.calls,
+             [('shell', {'command': 'coverage run --help'})]
+         )
+@@ -49,7 +49,7 @@
+ 
+         Commands.process(ep, ARGS_EP_RUN)
+ 
+-        self.assertEquals(
++        self.assertEqual(
+             ep.calls,
+             [('run', {})]
+         )

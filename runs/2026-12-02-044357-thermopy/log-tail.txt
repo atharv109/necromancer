@@ -1,0 +1,9 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+thermopy/units.py:394
+  /work/src/thermopy-0.5.4/thermopy/units.py:394: SyntaxWarning: invalid escape sequence '\ '
+    * :math:`\\frac{kg}{s\ m^2}` (default)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 0.92s
+===RUNNER===pytest
+===DONE===

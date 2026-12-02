@@ -1,0 +1,9 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+bbprc/comment.py:14
+  /work/src/bbprc-0.5.3/bbprc/comment.py:14: SyntaxWarning: invalid escape sequence '\/'
+    PR_PATTERN = compile('(pull-requests)?\/?([0-9]+)\/?(from)?')
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 0.08s
+===RUNNER===pytest
+===DONE===

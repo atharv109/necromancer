@@ -1,0 +1,13 @@
+test/test_azure_storage_queue.py::test_azure_storage_queue_config_validation 
+-------------------------------- live log call ---------------------------------
+2026-12-02 04:44:05 [    INFO] [Factory.get_sink|in] ({'class': 'AzureStorageQueue', 'module': 'tgedr.pipeline.sink.azure_storage_queue', 'config': {'dummy': 7}}) (factory.py:36)
+2026-12-02 04:44:05 [    INFO] [Factory.__get|in] ({'class': 'AzureStorageQueue', 'module': 'tgedr.pipeline.sink.azure_storage_queue', 'config': {'dummy': 7}}, <class 'tgedr.pipeline.common.sink.PipelineSink'>) (factory.py:16)
+2026-12-02 04:44:05 [    INFO] [Factory.__get] loading PipelineComponent tgedr.pipeline.sink.azure_storage_queue.AzureStorageQueue (factory.py:29)
+2026-12-02 04:44:05 [    INFO] [__init__|in] ({'dummy': 7}) (common.py:35)
+2026-12-02 04:44:05 [    INFO] [_validate_config|in]{'dummy': 7} (azure_storage_queue.py:17)
+PASSED                                                                   [ 33%]
+test/test_azure_storage_queue.py::test_assert_azure_storage_queue SKIPPED [ 66%]
+test/test_azure_storage_queue.py::test_insert_in_azure_storage_queue SKIPPED [100%]
+========================= 1 passed, 2 skipped in 0.22s =========================
+===RUNNER===pytest
+===DONE===

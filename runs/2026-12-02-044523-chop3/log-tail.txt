@@ -1,0 +1,12 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: collect_ignore
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+chop/chop.py:203
+  /work/src/chop3-0.1.0/chop/chop.py:203: SyntaxWarning: invalid escape sequence '\A'
+    [plt.plot(self.tof(distance, i) + 0 * pulse_period, distance, ':', label="%s $\AA$" % i) for i in wavelengths2]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 2 warnings in 0.61s
+===RUNNER===pytest
+===DONE===

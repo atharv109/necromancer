@@ -1,0 +1,9 @@
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+uterm/tests/test_menu.py:14
+  /work/src/uterm-0.8/uterm/tests/test_menu.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(0.1)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+23 passed, 1 warning in 0.18s
+===RUNNER===pytest
+===DONE===

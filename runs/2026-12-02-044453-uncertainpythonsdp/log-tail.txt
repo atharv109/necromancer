@@ -1,0 +1,22 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_sample
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_mean
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_bnn_sample
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_bnn_mean
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_bernoulli_mean
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_bernoulli_conditional
+  /work/src/UncertainPythonSDP-1.1.3/UncertainPythonSDP/Uncertain/MarkovChainMonteCarloSampler.py:49: RuntimeWarning: invalid value encountered in log
+    return np.sum(-np.log(x[1] * np.sqrt(2 * np.pi)) -
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_sample
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_mean
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_bnn_sample
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_bnn_mean
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_bernoulli_mean
+UncertainPythonSDP/UncertainTests/test_GaussianTests.py::test_gaussian_bernoulli_conditional
+  /work/src/UncertainPythonSDP-1.1.3/UncertainPythonSDP/Uncertain/MarkovChainMonteCarloSampler.py:83: RuntimeWarning: divide by zero encountered in log
+    newtrace = x_new_lik + np.log(self.prior(x_new))
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 12 warnings in 2.99s
+===RUNNER===pytest
+===DONE===

@@ -1,0 +1,15 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+bad_otzyvy_net/bad_otzyvy_net.py:71
+  /work/src/bad_otzyvy_net-0.1.2/bad_otzyvy_net/bad_otzyvy_net.py:71: SyntaxWarning: invalid escape sequence '\d'
+    'div', id=re.compile('comm-id-\d+')).text
+bad_otzyvy_net/bad_otzyvy_net.py:100
+  /work/src/bad_otzyvy_net-0.1.2/bad_otzyvy_net/bad_otzyvy_net.py:100: SyntaxWarning: invalid escape sequence '\d'
+    return int(re.findall("\d+", text)[0])
+bad_otzyvy_net/bad_otzyvy_net.py:108
+  /work/src/bad_otzyvy_net-0.1.2/bad_otzyvy_net/bad_otzyvy_net.py:108: SyntaxWarning: invalid escape sequence '\d'
+    return float(re.findall("\d+\.\d+", text)[0])
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 3 warnings in 0.12s
+===RUNNER===pytest
+===DONE===

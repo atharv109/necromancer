@@ -1,0 +1,60 @@
+  "levelname": "INFO",
+  "levelno": 20,
+  "pathname": "/work/src/logjson-2020.3.1/tests/test_main.py",
+  "filename": "test_main.py",
+  "module": "test_main",
+  "exc_text": null,
+  "stack_info": null,
+  "lineno": 19,
+  "funcName": "test_main",
+  "created": 1796186607.3328338,
+  "msecs": 332.0,
+  "relativeCreated": 101.144967,
+  "thread": 134125148779392,
+  "threadName": "MainThread",
+  "processName": "MainProcess",
+  "process": 20,
+  "taskName": null,
+  "message": "hi you there!",
+  "created_iso": "2026-12-02T04:43:27.332834+00:00"
+}
+.INFO:ls:logstash test
+{
+  "@message": "logstash test",
+  "@source_host": "a9b8f5b2a6c1",
+  "@timestamp": "2026-12-02T04:43:27.333419+00:00",
+  "@fields": {
+    "name": "ls",
+    "msg": "logstash test",
+    "args": [],
+    "levelname": "INFO",
+    "levelno": 20,
+    "pathname": "/work/src/logjson-2020.3.1/tests/test_main.py",
+    "filename": "test_main.py",
+    "module": "test_main",
+    "exc_text": null,
+    "stack_info": null,
+    "lineno": 42,
+    "funcName": "test_logstash",
+    "created": 1796186607.3334188,
+    "msecs": 333.0,
+    "relativeCreated": 101.729861,
+    "thread": 134125148779392,
+    "threadName": "MainThread",
+    "processName": "MainProcess",
+    "process": 20,
+    "taskName": null
+  }
+}
+.ERROR:blah:Something went wrong:
+Traceback (most recent call last):
+  File "/work/src/logjson-2020.3.1/tests/test_main.py", line 66, in test_exc
+    raise Exception('error')
+Exception: error
+['{"name": "blah", "msg": "Something went wrong:", "args": [], "levelname": "ERROR", "levelno": 40, "pathname": "/work/src/logjson-2020.3.1/tests/test_main.py", "filename": "test_main.py", "module": "test_main", "exc_text": "Traceback (most recent call last):\\n  File \\"/work/src/logjson-2020.3.1/tests/test_main.py\\", line 66, in test_exc\\n    raise Exception(\'error\')\\nException: error\\n", "stack_info": null, "lineno": 68, "funcName": "test_exc", "created": 1796186607.333881, "msecs": 333.0, "relativeCreated": 102.192015, "thread": 134125148779392, "threadName": "MainThread", "processName": "MainProcess", "process": 20, "taskName": null, "message": "Something went wrong:\\nTraceback (most recent call last):\\n  File \\"/work/src/logjson-2020.3.1/tests/test_main.py\\", line 66, in test_exc\\n    raise Exception(\'error\')\\nException: error\\n", "created_iso": "2026-12-02T04:43:27.333881+00:00"}\n']
+.
+============================== slowest durations ===============================
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+============================== 3 passed in 0.02s ===============================
+===RUNNER===pytest
+===DONE===

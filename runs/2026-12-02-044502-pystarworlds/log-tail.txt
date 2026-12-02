@@ -1,0 +1,9 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+pystarworlds/test/test_Identifiable.py:3
+  /work/src/pystarworlds-0.0.3/pystarworlds/test/test_Identifiable.py:3: PytestCollectionWarning: cannot collect test class 'TestI' because it has a __new__ constructor (from: pystarworlds/test/test_Identifiable.py)
+    class TestI(Identifiable):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 0.01s
+===RUNNER===pytest
+===DONE===

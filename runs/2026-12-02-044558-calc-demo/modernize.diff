@@ -1,0 +1,8 @@
+--- a/test/test_div.py
++++ b/test/test_div.py
+@@ -5,4 +5,4 @@
+     def test_div(self):
+         
+         n1 = Calc(2,2)
+-        self.assertEquals(n1.div_call(),1)
++        self.assertEqual(n1.div_call(),1)

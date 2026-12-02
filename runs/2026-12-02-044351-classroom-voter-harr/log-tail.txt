@@ -1,0 +1,10 @@
+......................                                                   [100%]
+=============================== warnings summary ===============================
+classroom_voter/tests/test_server.py::ServerTests::test_Announce_poll
+classroom_voter/tests/test_server.py::ServerTests::test_Poll_response
+  /work/src/classroom-voter-harrismcc-0.0.3b1/classroom_voter/shared/locks.py:50: DeprecationWarning: notifyAll() is deprecated, use notify_all() instead
+    self.database_readers_ok.notifyAll()
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 2 warnings in 0.14s
+===RUNNER===pytest
+===DONE===

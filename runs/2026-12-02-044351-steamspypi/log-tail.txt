@@ -1,0 +1,24 @@
+.............F...............                                            [100%]
+=================================== FAILURES ===================================
+___________________ TestDownloadMethods.test_download_genre ____________________
+self = <steamspypi.tests.test_download.TestDownloadMethods testMethod=test_download_genre>
+genre = 'Early Access'
+    def test_download_genre(self, genre="Early Access"):
+        data_request = dict()
+        data_request["request"] = "genre"
+        data_request["genre"] = genre
+        try:
+            data = steamspypi.download(data_request)
+        except json.decoder.JSONDecodeError:
+            data = {"name": self.get_api_error_message()}
+        print("[genre = {}] #games = {}".format(genre, len(data)))
+>       self.assertGreater(len(data), 0)
+E       AssertionError: 0 not greater than 0
+steamspypi/tests/test_download.py:65: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[genre = Early Access] #games = 0
+=========================== short test summary info ============================
+FAILED steamspypi/tests/test_download.py::TestDownloadMethods::test_download_genre
+1 failed, 28 passed in 1.58s
+===RUNNER===pytest
+===DONE===

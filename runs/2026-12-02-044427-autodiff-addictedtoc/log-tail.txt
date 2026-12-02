@@ -1,0 +1,19 @@
+........................................................................ [ 83%]
+..............                                                           [100%]
+=============================== warnings summary ===============================
+autodiff/function.py:378
+  /work/src/autodiff-ADdictedtoCS-2.2/autodiff/function.py:378: UserWarning: Using the element-wise composition. Beta version. Not entirely tested.
+    warnings.warn(
+autodiff/function.py:391
+  /work/src/autodiff-ADdictedtoCS-2.2/autodiff/function.py:391: UserWarning: Using the element-wise composition. Beta version. Not entirely tested.
+    warnings.warn(
+autodiff/function.py:404
+  /work/src/autodiff-ADdictedtoCS-2.2/autodiff/function.py:404: UserWarning: Using the element-wise composition. Beta version. Not entirely tested.
+    warnings.warn(
+autodiff/function.py:417
+  /work/src/autodiff-ADdictedtoCS-2.2/autodiff/function.py:417: UserWarning: Using the element-wise composition. Beta version. Not entirely tested.
+    warnings.warn(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+86 passed, 4 warnings in 0.79s
+===RUNNER===pytest
+===DONE===
