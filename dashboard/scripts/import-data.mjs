@@ -299,7 +299,8 @@ const stages = [
   ['Brought back', Object.values(broughtBack).reduce((sum, count) => sum + count, 0), 'revive.jsonl + rerun.jsonl + final-rerun.jsonl + runs events', 'run_id, tier', 'Brought back by tier counts latest results with a run ID and a BROUGHT_BACK tier'],
 ].map(([label, count, source, field, definition]) => ({ label, count, source, field, definition }))
 const funnelCommit = execFileSync('git', ['rev-parse', ref], { encoding: 'utf8' }).trim()
-write('index.json', { stages, broughtBack, alive, verdicts, ran, funnelRef: ref, funnelCommit })
+const indexData = { stages, broughtBack, alive, verdicts, ran, funnelRef: ref, funnelCommit }
+write('index.json', indexData)
 
 const repo = 'https://github.com/atharv109/necromancer'
 const tree = (path) => lines(show(path, 'main')).slice(1)
@@ -425,6 +426,31 @@ for (const [key, record] of [...packages].sort(([a], [b]) => a < b ? -1 : a > b 
   search.push([record.name, record.era?.version ?? record.revive?.version ?? record.checked?.version ?? record.behavior?.version ?? '', group])
 }
 for (const [shard, records] of shards.entries()) write(`packages/${shard}.json`, records)
+
+// Test-integrity coverage over the brought-back packages, computed from the run records:
+// what each tier's own reason string actually proves, so the site never overclaims.
+const VERIFIER_CLAUSE =
+  'a verifier re-applied the same transforms to the pristine tests and got byte-identical files with the same test and assertion counts'
+const integrity = {
+  revived: { total: 0, checksumVerified: 0 },
+  modernized: { total: 0, verifierByteIdentical: 0 },
+  era: { total: 0, anyEvidence: 0 },
+}
+for (const record of packages.values()) {
+  if (!broughtTiers.includes(record.runTier)) continue
+  const reason = record.revive?.reason ?? record.rerun?.reason ?? record.preFunnel?.reason ?? ''
+  if (record.runTier === 'revived') {
+    integrity.revived.total++
+    if (reason.includes('checksum-verified unchanged')) integrity.revived.checksumVerified++
+  } else if (record.runTier === 'revived (tests modernized)') {
+    integrity.modernized.total++
+    if (reason.includes(VERIFIER_CLAUSE)) integrity.modernized.verifierByteIdentical++
+  } else if (record.runTier === 'restored to era') {
+    integrity.era.total++
+    if (reason.includes('checksum-verified unchanged') || reason.includes('byte-identical files')) integrity.era.anyEvidence++
+  }
+}
+write('index.json', { ...indexData, integrity })
 
 const DISTRICT_LABEL = {
   'pkg_resources': 'pkg_resources Quarter',
