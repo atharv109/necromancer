@@ -12,15 +12,50 @@ const OUT = join(ROOT, '..', 'public', 'art')
 const WORK = join(ROOT, '..', '.tmp-art')
 const FF = 'ffmpeg'
 
-const KEY = 'colorkey=0xFF00FF:0.30:0.12,despill=type=blue:mix=0.25'
+// Key only; magenta spill is neutralized in JS below. The old despill=type=blue
+// was built for blue-screen spill: it crushed GREEN, which turned the grey stone
+// purple everywhere instead of killing the magenta fringe.
+const KEY = 'colorkey=0xFF00FF:0.30:0.12'
 
 mkdirSync(OUT, { recursive: true })
 mkdirSync(WORK, { recursive: true })
 
-function ff(args) {
-  const res = spawnSync(FF, ['-hide_banner', '-loglevel', 'error', ...args], { maxBuffer: 1 << 28 })
+function ff(args, input) {
+  const res = input
+    ? spawnSync(FF, ['-hide_banner', '-loglevel', 'error', ...args], { maxBuffer: 1 << 28, input })
+    : spawnSync(FF, ['-hide_banner', '-loglevel', 'error', ...args], { maxBuffer: 1 << 28 })
   if (res.status !== 0) throw new Error(`ffmpeg failed: ${args.join(' ')}\n${res.stderr?.toString()}`)
   return res.stdout
+}
+
+function probeDims(input) {
+  const res = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v',
+    '-show_entries', 'stream=width,height', '-of', 'csv=p=0', input], { encoding: 'utf8' })
+  if (res.status !== 0) throw new Error(`ffprobe failed: ${input}\n${res.stderr}`)
+  const [w, h] = res.stdout.trim().split(',').map(Number)
+  return { w, h }
+}
+
+// Magenta spill goes NEUTRAL, not purple: where min(r,b) exceeds green (the
+// signature of magenta contamination), r and b come down to green. Cool-grey
+// stone, blue-grey iron, warm lantern highlights and green ivy are untouched.
+function despillMag(buf) {
+  for (let i = 0; i < buf.length; i += 4) {
+    const g = buf[i + 1]
+    const m = Math.min(buf[i], buf[i + 2]) - g
+    if (m > 0) {
+      buf[i] = buf[i] - m
+      buf[i + 2] = buf[i + 2] - m
+    }
+  }
+  return buf
+}
+
+function keySource(file, slot) {
+  const { w, h } = probeDims(src(file))
+  const keyed = despillMag(rawRGBA(src(file), KEY))
+  ff(['-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${w}x${h}`, '-i', 'pipe:0',
+    join(WORK, slot + '-keyed.png')], keyed)
 }
 
 function rawRGBA(input, filter = 'null') {
@@ -53,7 +88,7 @@ const keyMap = {
 }
 for (const [file, slot] of Object.entries(keyMap)) {
   if (!existsSync(src(file))) throw new Error('missing source: ' + file)
-  ff(['-y', '-i', src(file), '-vf', KEY, join(WORK, slot + '-keyed.png')])
+  keySource(file, slot)
 }
 // dawn sky is opaque: no key, scale to 2880x1800
 encodeWebP(src('Ruined Chapel in Dawn Mist'),

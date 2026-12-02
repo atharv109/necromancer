@@ -76,7 +76,6 @@ export default function Home25D() {
         .fromTo('.gate-wrap', { scale: 1 }, { scale: 2.3, ease: 'power1.in' }, 0)
         .fromTo('.layer-silh', { scale: 1, yPercent: 0 }, { scale: 1.28, yPercent: 8, ease: 'power1.in' }, 0)
         .fromTo('.layer-sky', { scale: 1.02 }, { scale: 1.14, ease: 'none' }, 0)
-        .fromTo('.layer-branches', { scale: 1.05, yPercent: 0 }, { scale: 1.85, yPercent: -16, opacity: 0.25, ease: 'power1.in' }, 0)
         // text leaves before the threshold
         .to('.hero-text', { opacity: 0, yPercent: -14, ease: 'power2.out' }, 0.05)
         .to('.scroll-cue', { opacity: 0, ease: 'none' }, 0.02)
@@ -97,16 +96,13 @@ export default function Home25D() {
       gsap.to(light, { y: '-=14', duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' })
       return
     }
-    const pos = { x: 0, y: 0 }
-    const target = { x: 0, y: 0 }
-    let shown = false
+    const pos = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.58 }
+    const target = { x: pos.x, y: pos.y }
+    // visible near the gate from first paint; from then on it follows the mouse
+    gsap.set([ghost, light], { opacity: 1 })
     const onMove = (e: MouseEvent) => {
       target.x = e.clientX
       target.y = e.clientY
-      if (!shown) {
-        shown = true
-        gsap.to([ghost, light], { opacity: 1, duration: 0.6 })
-      }
     }
     window.addEventListener('mousemove', onMove, { passive: true })
     const tick = () => {
@@ -152,7 +148,7 @@ export default function Home25D() {
       <section className="ch ch-hero" id="ch-hero">
         <div className="hero-pin">
           <div className="hero-stage">
-            <div className="layer layer-sky"><img src="/art/sky.webp" alt="" fetchPriority="high" /></div>
+            <div className="layer layer-sky"><img src="/art/sky-hero.webp" alt="" fetchPriority="high" /></div>
             <div className="layer layer-silh"><img src="/art/silhouettes.webp" alt="" /></div>
             <div className="gate-wrap">
               <div className="gate-glow" aria-hidden="true" />
@@ -183,7 +179,7 @@ export default function Home25D() {
                 <img src="/art/gate-frame.webp" alt="" />
               </div>
             </div>
-            <div className="layer layer-branches"><img src="/art/branches.webp" alt="" /></div>
+            {/* foreground-branches placeholder hidden until the real art exists */}
             <div className="hero-text">
               <h1 className="hero-title">Necromancer</h1>
               <p className="hero-tag">Brings abandoned Python packages back to life.</p>
