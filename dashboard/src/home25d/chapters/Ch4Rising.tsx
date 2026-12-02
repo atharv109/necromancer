@@ -95,6 +95,24 @@ export default function Ch4Rising() {
         0,
       )
       tl.to('.rising-chip', { opacity: 1, y: 0, stagger: 0.18, ease: 'power2.out', duration: 0.6 }, 3.1)
+
+      // child layout effects run before Home25D's hero pin-spacer exists, so the
+      // pin start measures one hero-pin early; a global refresh does not fix it
+      // in dev — refresh THIS instance (raf² + fonts.ready + resize)
+      const st = tl.scrollTrigger
+      if (st) {
+        let reTimer: ReturnType<typeof setTimeout> | undefined
+        const onResize = () => { clearTimeout(reTimer); reTimer = setTimeout(() => st.refresh(), 150) }
+        const raf = requestAnimationFrame(() => requestAnimationFrame(() => st.refresh()))
+        reTimer = setTimeout(() => st.refresh(), 0)
+        document.fonts?.ready?.then(() => st.refresh()).catch(() => {})
+        window.addEventListener('resize', onResize)
+        return () => {
+          cancelAnimationFrame(raf)
+          if (reTimer) clearTimeout(reTimer)
+          window.removeEventListener('resize', onResize)
+        }
+      }
     }, section)
     return () => ctx.revert()
   }, [total])

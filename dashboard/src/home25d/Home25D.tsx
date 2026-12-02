@@ -8,6 +8,7 @@ import './home25d.css' // before chapter imports: chapter css must be able to ov
 import Ch2How from './chapters/Ch2How'
 import Ch3Ezodf from './chapters/Ch3Ezodf'
 import Ch4Rising from './chapters/Ch4Rising'
+import Ch5Spellbook from './chapters/Ch5Spellbook'
 import Ch6Kiro from './chapters/Ch6Kiro'
 import Ch7Explore from './chapters/Ch7Explore'
 
@@ -270,6 +271,9 @@ export default function Home25D() {
 
       {/* 7 · EXPLORE + LINKS (dawn ending) */}
       {chaptersIn && <Ch7Explore />}
+
+      {/* 5 · SPELLBOOK */}
+      <Ch5Spellbook />
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
 
