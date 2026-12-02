@@ -6,10 +6,7 @@
   position: relative;
   overflow: hidden;
   padding: clamp(4.5rem, 9vh, 7rem) 1.5rem clamp(5rem, 12vh, 9rem);
-  background:
-    radial-gradient(ellipse 120% 90% at 50% 118%,
-      color-mix(in srgb, var(--h-ember) 22%, var(--h-night)) 0%, transparent 62%),
-    var(--h-night);
+  /* the fixed world stage is the backdrop (review round 2 A) */
   min-height: 100vh;
 }
 
@@ -139,17 +136,8 @@
 }
 .home25d .ch-kiro .page-link:hover { text-decoration: underline; }
 
-/* ---------- mascot: the ghost reads the open spec ---------- */
-.home25d .ch-kiro .kiro-ghost {
-  bottom: 4vh; left: clamp(1rem, 6vw, 7rem);
-  width: clamp(108px, 12vw, 168px);
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--h-lantern) 25%, transparent));
-}
-.home25d .ch-kiro .kiro-ghost img { width: 100%; height: auto; display: block; }
-
 /* keep the rail's diamonds clear of the pages on phones */
 @media (max-width: 720px) {
   .home25d .ch-kiro .kiro-stage { padding-left: 2.9rem; padding-right: 2.2rem; }
-  .home25d .ch-kiro .kiro-ghost { left: auto; right: 3vw; width: 92px; opacity: .9; }
   .home25d .ch-kiro .grimoire-page { max-width: 100%; }
 }

@@ -6,17 +6,10 @@
 
 .home25d .ch-explore .explore-stage {
   position: relative; height: 100vh; overflow: hidden;
-  background: var(--h-night);
+  /* dawn sky + risen graves come from the world stage's progress crossfades */
 }
 
-/* dawn plate: the horizon sits low, the plate is oversized so the
-   scrubbed settle has room to move */
-.home25d .ch-explore .explore-sky { inset: -12% 0 0 0; }
-.home25d .ch-explore .explore-sky > img {
-  width: 100%; height: 112%; object-fit: cover; object-position: center 72%;
-}
-
-/* the sun's own light, pooled on the painted sun (left horizon of the plate) */
+/* the sun's own light, pooled on the world's painted sun */
 .home25d .ch-explore .explore-glow {
   position: absolute; left: 24%; top: 58%;
   width: 68vw; height: 60vh; translate: -50% -50%;
@@ -25,13 +18,6 @@
     color-mix(in srgb, var(--h-lantern) 34%, transparent) 0%,
     color-mix(in srgb, var(--h-lantern) 10%, transparent) 48%, transparent 74%);
   mix-blend-mode: screen;
-}
-
-/* risen graves along the bottom, standing in the light */
-.home25d .ch-explore .explore-graves { inset: auto 0 0 0; height: 34vh; }
-.home25d .ch-explore .explore-graves > img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center bottom;
-  filter: var(--n-stone-filter);
 }
 
 /* readable dawn text: the shadow scrim from the hero, plus a soft warm veil */
@@ -155,20 +141,11 @@
   cursor: default;
 }
 
-/* ---------- mascot: the ghost waves goodbye ---------- */
-.home25d .ch-explore .explore-ghost {
-  bottom: 5vh; right: clamp(1rem, 6vw, 6rem);
-  width: clamp(104px, 11vw, 168px);
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--h-lantern) 25%, transparent));
-}
-.home25d .ch-explore .explore-ghost img { width: 100%; height: auto; display: block; }
-
-/* phones: plaque full-width, ghost tucked behind the links */
+/* phones: plaque full-width */
 @media (max-width: 720px) {
   .home25d .ch-explore .explore-plaque { width: min(96vw, 44rem); }
   .home25d .ch-explore .plaque-inside { padding: 1.9rem 1.1rem 1.2rem; }
   .home25d .ch-explore .hit-meta { display: none; }
-  .home25d .ch-explore .explore-ghost { width: 84px; opacity: .85; bottom: 3vh; }
   .home25d .ch-explore .explore-links { padding: 0 2.4rem; }
 }
 

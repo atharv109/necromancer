@@ -30,15 +30,17 @@ html:has(.home25d) { overflow-x: clip; }
 }
 
 /* ---------- chapter shell ---------- */
-.home25d .ch { position: relative; }
+/* z-index 1 keeps every chapter's content above the fixed world stage */
+.home25d .ch { position: relative; z-index: 1; }
 .home25d .pin-wrap { position: relative; height: 100vh; overflow: hidden; }
 
 /* ---------- generic layered stage ---------- */
 .home25d .layer { position: absolute; inset: 0; pointer-events: none; }
 .home25d .layer > img { width: 100%; height: 100%; object-fit: cover; }
 
-/* grain over everything */
-.home25d .grain { position: fixed; inset: -100px; z-index: 85; pointer-events: none; opacity: .5; mix-blend-mode: overlay; }
+/* film grain + the fixed painted stage are shared world components now
+   (src/world/*): there are no per-chapter skies, grounds or panel bridges —
+   the world is continuous and never cuts (review round 2 A) */
 
 /* ---------- HERO ---------- */
 .home25d .ch-hero { height: 100vh; }
@@ -90,61 +92,6 @@ html:has(.home25d) { overflow-x: clip; }
   .home25d .scroll-cue { bottom: calc(2.2vh + 126px); }
 }
 
-/* ---------- ghost + lantern light (cursor follower) ---------- */
-/* the hero keeps its reviewed look for the whole pin; its bridge to the rite
-   fades in only over the last ~6% of the pass, so the exit dissolves into
-   night instead of slicing the gate against the rite's sky */
-.home25d .hero-bridge {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 14vh;
-  background: linear-gradient(0deg, #0e0c0b 0%, rgba(14, 12, 11, 0) 100%);
-  opacity: 0; pointer-events: none; z-index: 6;
-}
-.home25d.reduced .hero-bridge { opacity: 1; }
-
-/* one visual system: scenery bridges. Every chapter edge dissolves into the
-   shared night tone instead of meeting the next panel in a hard cut (the brief:
-   transitions are scenery changes, never cuts). ~11vh feathers top and bottom.
-   The hero is exempt - its gate pass was reviewed as its own piece. */
-.home25d .ch-how::before, .home25d .ch-demo::before, .home25d .ch-rising::before,
-.home25d .ch-spellbook::before, .home25d .ch-kiro::before, .home25d .ch-explore::before,
-.home25d .ch-how::after, .home25d .ch-demo::after, .home25d .ch-rising::after,
-.home25d .ch-spellbook::after, .home25d .ch-kiro::after, .home25d .ch-explore::after {
-  content: ''; position: absolute; left: 0; right: 0; height: 11vh;
-  pointer-events: none; z-index: 5;
-}
-.home25d .ch-how::before, .home25d .ch-demo::before, .home25d .ch-rising::before,
-.home25d .ch-spellbook::before, .home25d .ch-kiro::before, .home25d .ch-explore::before {
-  top: 0; background: linear-gradient(180deg, #0e0c0b 0%, rgba(14, 12, 11, 0) 100%);
-}
-.home25d .ch-how::after, .home25d .ch-demo::after, .home25d .ch-rising::after,
-.home25d .ch-spellbook::after, .home25d .ch-kiro::after, .home25d .ch-explore::after {
-  bottom: 0; background: linear-gradient(0deg, #0e0c0b 0%, rgba(14, 12, 11, 0) 100%);
-}
-
-/* the cursor ghost crossfades between per-chapter poses (ghost.webp lantern,
-   ghost-point, ghost-sit, ghost-wave); the pose signal is the same one the
-   chapter rail uses */
-.home25d .ghost {
-  position: fixed; z-index: 60; width: 84px; left: 0; top: 0; pointer-events: none;
-  filter: drop-shadow(0 0 18px rgba(232,169,92,.25)); opacity: 0;
-  transition: opacity .6s;
-}
-/* one-ghost rule: chapters that show their own ghost pose hide the cursor ghost */
-.home25d .ghost.solo-hidden { opacity: 0 !important; }
-.home25d .ghost img { position: absolute; inset: 0; width: 100%; display: block; transition: opacity .5s; }
-.home25d .lantern-light {
-  position: fixed; z-index: 59; width: 520px; height: 520px; pointer-events: none; opacity: .35;
-  background: radial-gradient(circle, rgba(232,169,92,.5) 0%, rgba(232,169,92,.18) 35%, transparent 68%);
-  mix-blend-mode: screen;
-}
-@media (hover: none) {
-  .home25d .ghost, .home25d .lantern-light { right: 4vw; left: auto; top: auto; bottom: 12vh; }
-}
-
-/* ---------- section mascots: the ghost appears in every chapter ---------- */
-.home25d .mascot { position: absolute; pointer-events: none; z-index: 6; height: auto; animation: h-bob 3.4s ease-in-out infinite alternate; }
-@keyframes h-bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
-
 /* ---------- chapter heading ---------- */
 .home25d .ch-heading {
   font-family: var(--fraktur); font-weight: 400; margin: 0 0 2rem;
@@ -195,8 +142,5 @@ html:has(.home25d) { overflow-x: clip; }
 }
 
 /* ---------- reduced motion: instant states, fully readable ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .home25d .ghost, .home25d .lantern-light { display: none; animation: none; }
-}
 .home25d.reduced .hero-title, .home25d.reduced .hero-tag, .home25d.reduced .hero-meta { opacity: 1 !important; }
 .home25d.reduced .scroll-cue { display: none; }

@@ -4,6 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { useData } from '../catalog'
 import { GATE } from './geometry'
+import WorldStage from '../world/WorldStage'
+import Grain from '../world/Grain'
+import { setActiveChapter } from '../world/activeChapter'
 import './home25d.css' // before chapter imports: chapter css must be able to override shell primitives
 import Ch2How from './chapters/Ch2How'
 import Ch3Ezodf from './chapters/Ch3Ezodf'
@@ -37,21 +40,8 @@ const CHAPTERS = [
   { id: 'explore', name: 'Explore' },
 ]
 
-// cursor ghost pose per chapter, keyed by the rail's chapter id
-const GHOST_POSES: Record<string, string> = {
-  hero: '/art/ghost.webp',
-  how: '/art/ghost.webp',
-  demo: '/art/ghost-point.webp',
-  rising: '/art/ghost.webp',
-  spellbook: '/art/ghost-sit.webp',
-  kiro: '/art/ghost.webp',
-  explore: '/art/ghost-wave.webp',
-}
-
 export default function Home25D() {
   const rootRef = useRef<HTMLDivElement | null>(null)
-  const ghostRef = useRef<HTMLDivElement | null>(null)
-  const lightRef = useRef<HTMLDivElement | null>(null)
   // children first create their ScrollTriggers, then this component inserts the
   // hero pin-spacer — measured that way round, every chapter start lands short
   // by the spacer heights above it and ScrollTrigger.refresh() does not repair
@@ -87,24 +77,6 @@ export default function Home25D() {
       // Driven from the gsap ticker, not a ScrollTrigger trigger — update
       // events proved unreliable here, and 42 viewport-rect reads per frame
       // is cheap insurance for a control that must never go dark.
-      let ghostSlot = 0
-      const poseGhost = (chapter: string) => {
-        const g = ghostRef.current
-        if (!g) return
-        // one-ghost rule: every chapter stages its own ghost sprite, so the
-        // cursor ghost only stays on during the hero and retires elsewhere
-        g.classList.toggle('solo-hidden', chapter !== 'hero')
-        const next = GHOST_POSES[chapter] ?? GHOST_POSES.hero
-        if (g.dataset.pose === next) return
-        g.dataset.pose = next
-        const imgs = g.querySelectorAll('img')
-        const hide = imgs[ghostSlot]
-        ghostSlot = 1 - ghostSlot
-        const show = imgs[ghostSlot]
-        hide.style.opacity = '0'
-        show.setAttribute('src', next)
-        show.style.opacity = '1'
-      }
       const railUpdate = () => {
         const mid = window.innerHeight * 0.5
         let activeId = ''
@@ -117,7 +89,7 @@ export default function Home25D() {
         document.querySelectorAll<HTMLButtonElement>('.home25d .rail button').forEach((b) => {
           b.classList.toggle('active', b.dataset.ch === activeId)
         })
-        poseGhost(activeId)
+        if (activeId) setActiveChapter(activeId)
       }
       gsap.ticker.add(railUpdate)
 
@@ -144,13 +116,11 @@ export default function Home25D() {
         .to('.door-r', { rotationY: 105, ease: 'power2.in', duration: 0.79 }, 0.04)
         .to('.gate-glow', { opacity: 0.55, ease: 'power1.in', duration: 0.9 }, 0.1)
         .fromTo('.gate-wrap', { scale: 1 }, { scale: 2.3, ease: 'power1.in', duration: 0.833 }, 0)
-        .fromTo('.layer-silh', { scale: 1, yPercent: 0 }, { scale: 1.28, yPercent: 8, ease: 'power1.in', duration: 0.833 }, 0)
-        .fromTo('.layer-sky', { scale: 1.02 }, { scale: 1.14, ease: 'none', duration: 0.833 }, 0)
+        // the sky, hills and ground live on the one fixed world stage now
+        // (review round 2 A); the gate pass zooms the gate itself only
         // hero copy leaves within the first ~25% of the pass (t76 tweak)
         .to('.hero-text', { opacity: 0, yPercent: -14, ease: 'power2.out', duration: 0.25 }, 0)
         .to('.scroll-cue', { opacity: 0, ease: 'none', duration: 0.12 }, 0)
-        // the exit bridge: night rises over the gate's bottom edge just before release
-        .to('.hero-bridge', { opacity: 1, ease: 'power1.in', duration: 0.06 }, 0.93)
     }, rootRef)
     // refresh once all chapter components have mounted their ScrollTriggers
     ScrollTrigger.refresh()
@@ -204,45 +174,6 @@ export default function Home25D() {
     return () => clearTimeout(t)
   }, [total, chaptersIn])
 
-  // ---------- cursor ghost + lantern (hero + everywhere) ----------
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const touch = !window.matchMedia('(hover: hover)').matches
-    const ghost = ghostRef.current
-    const light = lightRef.current
-    if (!ghost || !light || reduced) return
-    // warm every pose sprite so the first crossfade never pops on a slow load
-    Object.values(GHOST_POSES).forEach((src) => {
-      const img = new Image()
-      img.src = src
-    })
-    if (touch) {
-      gsap.set([ghost, light], { left: 'auto', right: '4vw', bottom: '12vh', top: 'auto', opacity: 1 })
-      gsap.to(ghost, { y: '-=14', duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' })
-      gsap.to(light, { y: '-=14', duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' })
-      return
-    }
-    const pos = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.58 }
-    const target = { x: pos.x, y: pos.y }
-    gsap.set([ghost, light], { opacity: 1 })
-    const onMove = (e: MouseEvent) => {
-      target.x = e.clientX
-      target.y = e.clientY
-    }
-    window.addEventListener('mousemove', onMove, { passive: true })
-    const tick = () => {
-      pos.x += (target.x - pos.x) * 0.12
-      pos.y += (target.y - pos.y) * 0.12
-      gsap.set(ghost, { x: pos.x - 42 + 40, y: pos.y - 96 })
-      gsap.set(light, { x: pos.x - 260 + 40, y: pos.y - 260 })
-    }
-    gsap.ticker.add(tick)
-    return () => {
-      window.removeEventListener('mousemove', onMove)
-      gsap.ticker.remove(tick)
-    }
-  }, [])
-
   const scrollTo = (id: string) => {
     const lenis = (rootRef.current as (HTMLDivElement & { _lenis?: Lenis }) | null)?._lenis
     const el = document.getElementById(`ch-${id}`)
@@ -253,6 +184,10 @@ export default function Home25D() {
 
   return (
     <div className="home25d" ref={rootRef}>
+      {/* ONE CONTINUOUS WORLD: the fixed painted stage every chapter plays
+          against; the sky crossfades night-dawn on total scroll progress */}
+      <WorldStage />
+
       {/* chapter rail */}
       <nav className="rail" aria-label="Chapters">
         {CHAPTERS.map((c) => (
@@ -263,20 +198,12 @@ export default function Home25D() {
         ))}
       </nav>
 
-      {/* cursor ghost + lantern light; two stacked sprites so the pose
-          crossfades per chapter instead of popping */}
-      <div className="lantern-light" ref={lightRef} aria-hidden="true" />
-      <div className="ghost" ref={ghostRef} aria-hidden="true">
-        <img src="/art/ghost.webp" alt="" width="84" height="96" />
-        <img alt="" width="84" height="96" aria-hidden="true" />
-      </div>
-
       {/* 1 · HERO */}
       <section className="ch ch-hero" id="ch-hero">
         <div className="hero-pin">
           <div className="hero-stage">
-            <div className="layer layer-sky"><img src="/art/sky-hero.webp" alt="" fetchPriority="high" /></div>
-            <div className="layer layer-silh"><img src="/art/silhouettes.webp" alt="" /></div>
+            {/* sky + hills live on the fixed world stage now; the gate is this
+                chapter's content inside the world */}
             <div className="gate-wrap">
               <div className="gate-glow" aria-hidden="true" />
               <div
@@ -314,7 +241,6 @@ export default function Home25D() {
               </p>
             </div>
             <p className="scroll-cue">Scroll to enter</p>
-            <div className="hero-bridge" aria-hidden="true" />
           </div>
         </div>
       </section>
@@ -335,14 +261,8 @@ export default function Home25D() {
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
 
-      {/* grain over everything */}
-      <svg className="grain" aria-hidden="true">
-        <filter id="n25d">
-          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#n25d)" />
-      </svg>
+      {/* film grain over everything (shared world component) */}
+      <Grain id="n25d" />
     </div>
   )
 }

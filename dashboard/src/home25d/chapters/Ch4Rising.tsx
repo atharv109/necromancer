@@ -114,7 +114,8 @@ export default function Ch4Rising() {
   return (
     <section className="ch ch-rising" id="ch-rising" data-chapter="rising" ref={sectionRef}>
       <div className="pin-wrap rising-stage">
-        <div className="layer rising-sky"><img src="/art/sky-hero.webp" alt="" /></div>
+        {/* the night sky is the world stage's backdrop; the grave waves are
+            this chapter's content inside the world */}
 
         <div className="rising-field">
           <div className="grave-row row-4 flip">
@@ -161,8 +162,6 @@ export default function Ch4Rising() {
             ))}
           </ul>
         </header>
-
-        <img className="mascot rising-mascot" src="/art/ghost-wave.webp" alt="" width="96" />
 
         {tip && (
           <div className="grave-tip" style={{ left: tip.x, top: tip.y }} role="status">

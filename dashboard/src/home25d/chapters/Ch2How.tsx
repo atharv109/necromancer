@@ -57,12 +57,10 @@ export default function Ch2How() {
     <section className="ch ch-how" id="ch-how" ref={section}>
       <div className="pin-wrap">
         <div className="how-stage">
-          <div className="layer how-sky"><img src="/art/sky-hero.webp" alt="" loading="lazy" /></div>
-          <div className="layer how-ground"><img src="/art/graves-dark-1.webp" alt="" loading="lazy" /></div>
+          {/* sky + ground live on the fixed world stage; no chapter backdrops */}
           <div className="how-fog" aria-hidden="true" />
           <img className="how-rune" src="/art/rune-ring.webp" alt="" aria-hidden="true" loading="lazy" />
           <div className="how-medium" aria-hidden="true">
-            <img className="how-ghost" src="/art/ghost-point.webp" alt="" />
             <div className="how-beam" />
           </div>
           <img className="how-crack" src="/art/crack.webp" alt="" aria-hidden="true" loading="lazy" />

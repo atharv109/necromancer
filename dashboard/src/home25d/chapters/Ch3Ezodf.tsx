@@ -88,7 +88,6 @@ export default function Ch3Ezodf() {
     <section className="ch ch-demo" id="ch-demo" ref={section}>
       <div className="demo-scene">
         <img className="demo-ring" src="/art/rune-ring.webp" alt="" aria-hidden="true" loading="lazy" />
-        <img className="demo-ghost" src="/art/ghost-point.webp" alt="" aria-hidden="true" loading="lazy" />
         <div className="demo-stone">
           <img className="demo-stone-bg" src="/art/stone-gothic.webp" alt="" aria-hidden="true" loading="lazy" />
           <div className="demo-face">
