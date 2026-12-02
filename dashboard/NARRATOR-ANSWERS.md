@@ -109,33 +109,39 @@ verdict is on GitHub.
 ## 7. How was ezodf fixed?
 
 **Template:** ezodf imported lxml but never declared it, so its tests couldn't even collect:
-{ezodf.before} passed. One spell — Summoning the Forgotten Dependency — declared the missing
-test-only dependency, and its {ezodf.after} original tests, with the record reading "test
-files checksum-verified unchanged", pass on Python 3.13. Full record: {pkgUrl(ezodf)}.
+{ezodf.before} passed. One spell — Summoning the Forgotten Dependency — made the
+missing dependency available, and its {ezodf.after} original tests, with the record
+reading "test files checksum-verified unchanged", pass on Python 3.13. Full record: {pkgUrl(ezodf)}.
 
 **Resolved:** 0 → 730.
 
 ## 8. What are the twelve spells?
 
 **Template:** {spells.count} closed rules, each spec'd before it was cast. The heavy lifters:
-the versioneer spell ({spells.versioneerSouls} packages raised — one stale versioneer.py
-file alone), the pkg_resources rite, the forgotten-dependency summoning and the
-collections.abc translocation. Each spell mends exactly one kind of break. The full book is
-at /score and on GitHub.
+the versioneer spell — one stale versioneer.py file broke {versioneer.rows} packages; the
+spell raised {spells.versioneerSouls} in all ({versioneer.otherFiles} of them fixed in files
+other than versioneer.py) — plus the pkg_resources rite, the forgotten-dependency summoning
+and the collections.abc translocation. Each spell mends exactly one kind of break. The full
+book is at /score and on GitHub.
 
-**Resolved:** 12 rules; versioneer spell raised 63.
+**Resolved:** 12 rules; one stale versioneer.py file broke 61 packages; the spell raised 63
+in all (2 of them fixed in files other than versioneer.py).
 
 ## 9. Can't you save the rest?
 
-**Template:** {causes.total} packages break on 3.13 with tests, and {causes.unsaved} of them
-remain below ground. Most refusals are the honest kind: no spell in the book matches the
-break ({refusals.noSpell}), some breaks live inside a test file we never rewrite
-({refusals.testFile}), and some fixes would reach outside the package's own source, so we
-stood down ({refusals.outsideSource}). {causes.unknown} more have no record explaining their
-death. Every reason is itemised on /ledger.
+**Template:** The register keeps the honest ledger: {refusals.total} of the {causes.total}
+packages that break with their tests remain below ground. The refusal reasons, itemised from
+the record: {refusals.noSpell} — no spell in the book matches the break it still suffers on
+Python 3.13; {refusals.testFile} — its break lives inside a test file, and we never rewrite
+tests; {refusals.outsideSource} — its fix would reach outside the package's own source, so we
+stood down. {refusals.other} fall into smaller refusal categories. Separately:
+{causes.unknown} of those deaths have no cause named on record — a different ledger again,
+not a part of the refusal counts.
 
-**Resolved:** 3,438 break with tests; 3,158 remain unsaved: no matching spell 2,450, break
-inside a test file 327, fix outside source 176; 1,106 unexplained.
+**Resolved:** 3,158 of the 3,438 packages that break with their tests remain below ground:
+no matching spell 2,450, break inside a test file 327, fix outside source 176, 205 in smaller
+refusal categories; 1,106 deaths have no cause named on record (a different dimension of the
+ledger, not a part of the refusal counts — the numbers above do not add to it).
 
 ## 10. What did Kiro do?
 

@@ -11,6 +11,7 @@ import Ch4Rising from './chapters/Ch4Rising'
 import Ch5Spellbook from './chapters/Ch5Spellbook'
 import Ch6Kiro from './chapters/Ch6Kiro'
 import Ch7Explore from './chapters/Ch7Explore'
+import Narrator from './Narrator'
 
 type IndexData = {
   stages: { label: string; count: number }[]
@@ -288,6 +289,8 @@ export default function Home25D() {
 
       {/* 7 · EXPLORE + LINKS (dawn ending) */}
       {chaptersIn && <Ch7Explore />}
+
+      <Narrator />
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
 
