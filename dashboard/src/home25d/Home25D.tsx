@@ -5,6 +5,7 @@ import Lenis from 'lenis'
 import { useData } from '../catalog'
 import { GATE } from './geometry'
 import './home25d.css'
+import Ch6Kiro from './chapters/Ch6Kiro'
 
 type IndexData = {
   stages: { label: string; count: number }[]
@@ -198,6 +199,9 @@ export default function Home25D() {
           </div>
         </div>
       </section>
+
+      {/* 6 · BUILT WITH KIRO */}
+      <Ch6Kiro />
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
     </div>

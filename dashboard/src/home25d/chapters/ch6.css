@@ -1,0 +1,160 @@
+/* Chapter 6 · BUILT WITH KIRO — the grimoire alcove.
+   Matches chapter 1's tokens: night #0E0C0B, lantern #e8a95c, bone ink,
+   Fraktur display + serif body, scrim radials, grain. */
+.home25d .ch-kiro {
+  /* transition from the crypt: the same night, a warmer reading lamp */
+  --parchment: #e6d9ba;
+  --parchment-shade: #d3c29c;
+  --ink-dark: #241c12;
+}
+
+.home25d .kiro-stage {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4.5rem, 9vh, 7rem) 1.5rem clamp(5rem, 12vh, 9rem);
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 118%, rgba(46, 32, 20, 0.9) 0%, rgba(14, 12, 11, 0) 62%),
+    radial-gradient(ellipse 70% 46% at 50% -8%, rgba(38, 30, 26, 0.85) 0%, rgba(14, 12, 11, 0) 70%),
+    var(--h-night);
+  min-height: 100vh;
+}
+
+/* alcove walls fading up out of the dark; painted with light, not a flat block */
+.home25d .kiro-backdrop {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(14, 12, 11, 0) 0%, rgba(20, 16, 13, 0.55) 55%, rgba(26, 20, 15, 0.8) 100%),
+    repeating-linear-gradient(90deg, rgba(232, 169, 92, 0.028) 0 2px, transparent 2px 141px);
+}
+/* lantern light pooling behind the title block, like the hero's gate glow */
+.home25d .kiro-lanternlight {
+  position: absolute; left: 50%; top: 0;
+  width: min(70vw, 900px); height: 60vh; translate: -50% 0;
+  pointer-events: none; opacity: 0.5;
+  background: radial-gradient(ellipse at 50% 0%, rgba(232, 169, 92, 0.28) 0%, rgba(232, 169, 92, 0.08) 45%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- header: kicker / title / the plain-words answer ---------- */
+.home25d .kiro-kicker {
+  position: relative; z-index: 10;
+  max-width: 62rem; margin: 0 auto;
+  font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--h-lantern);
+}
+.home25d .kiro-title {
+  position: relative; z-index: 10;
+  max-width: 62rem; margin: 0 auto;
+  font-family: var(--fraktur); font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 4.4rem); line-height: 1.05; letter-spacing: 0.01em;
+  color: var(--bone);
+  text-shadow: 0 2px 24px rgba(10, 8, 6, 0.9);
+}
+.home25d .kiro-answer {
+  position: relative; z-index: 10;
+  max-width: 58rem; margin: 0.9rem auto 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem); line-height: 1.5;
+  color: #f3ecdc;
+  text-shadow: 0 2px 18px rgba(10, 8, 6, 0.85);
+}
+
+/* ---------- three grimoire pages ---------- */
+.home25d .grimoire-row {
+  position: relative; z-index: 10;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: clamp(1rem, 2.4vw, 1.9rem);
+  max-width: 68rem; margin: clamp(2.2rem, 5vh, 3.6rem) auto 0;
+}
+.home25d .grimoire-page {
+  --tilt: 0deg;
+  position: relative;
+  flex: 1 1 17rem; max-width: 21rem;
+  padding: 2.4rem 1.6rem 1.5rem;
+  rotate: var(--tilt);
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 0%, var(--parchment) 55%, var(--parchment-shade) 100%);
+  color: var(--ink-dark);
+  border: 1px solid rgba(10, 8, 6, 0.55);
+  box-shadow:
+    inset 0 0 0 1px rgba(10, 8, 6, 0.12),
+    inset 0 0 44px rgba(90, 66, 34, 0.22),
+    0 20px 44px rgba(0, 0, 0, 0.55);
+}
+.home25d .grimoire-page:nth-child(1) { --tilt: -1.1deg; }
+.home25d .grimoire-page:nth-child(2) { --tilt: 0.7deg; }
+.home25d .grimoire-page:nth-child(3) { --tilt: -0.5deg; }
+
+/* worn page edge: a darker deckle along the top, like moss over the tombstones */
+.home25d .grimoire-page::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 7px;
+  background: linear-gradient(180deg, rgba(58, 46, 24, 0.5), rgba(58, 46, 24, 0));
+}
+/* iron corner brackets, echoing the gate's ironwork */
+.home25d .grimoire-page::after {
+  content: ''; position: absolute; inset: 5px; pointer-events: none;
+  border: 1px solid rgba(36, 28, 18, 0.35);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    conic-gradient(from 90deg at 50% 50%, #000 0 25%, transparent 0 50%, #000 0 75%, transparent 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 5px;
+}
+
+.home25d .page-seal {
+  position: absolute; right: 1rem; top: 0.9rem;
+  font-family: var(--fraktur); font-size: 1.5rem; line-height: 1;
+  color: rgba(120, 36, 28, 0.85);
+}
+.home25d .page-title {
+  margin: 0; font-family: var(--fraktur); font-weight: 400;
+  font-size: 1.45rem; line-height: 1.15;
+}
+.home25d .page-big {
+  margin-top: 0.7rem;
+  font-family: var(--fraktur); font-size: clamp(2.6rem, 4vw, 3.4rem); line-height: 1;
+  color: rgba(120, 36, 28, 0.9);
+}
+.home25d .page-bigsub {
+  margin-top: 0.15rem;
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(36, 28, 18, 0.75);
+}
+.home25d .page-quote {
+  margin: 0.8rem 0 0;
+  font-style: italic; font-size: 1.02rem; line-height: 1.45;
+}
+.home25d .page-body {
+  margin: 0.7rem 0 0; font-size: 0.95rem; line-height: 1.5;
+  color: rgba(36, 28, 18, 0.92);
+}
+.home25d .page-links {
+  display: flex; flex-direction: column; gap: 0.35rem;
+  margin-top: 1.1rem; padding-top: 0.8rem;
+  border-top: 1px solid rgba(36, 28, 18, 0.3);
+}
+.home25d .page-link {
+  font-size: 0.8rem; letter-spacing: 0.06em;
+  color: #6e2a20; text-decoration: none;
+}
+.home25d .page-link:hover { text-decoration: underline; }
+
+/* ---------- ghost reading the open spec ---------- */
+.home25d .kiro-ghost {
+  position: absolute; z-index: 5; bottom: 4vh; left: clamp(1rem, 6vw, 7rem);
+  width: clamp(108px, 12vw, 168px); pointer-events: none;
+  filter: drop-shadow(0 0 18px rgba(232, 169, 92, 0.25));
+}
+.home25d .kiro-ghost img { width: 100%; height: auto; display: block; }
+
+/* keep the rail's diamonds clear of the pages on phones */
+@media (max-width: 720px) {
+  .home25d .kiro-ghost { left: auto; right: 3vw; width: 92px; opacity: 0.9; }
+  .home25d .grimoire-page { max-width: 100%; }
+}
+
+/* ---------- grain over everything, same recipe as the hero ---------- */
+.home25d .ch-kiro .grain {
+  position: absolute; inset: -100px; z-index: 30; pointer-events: none;
+  opacity: 0.5; mix-blend-mode: overlay;
+}
