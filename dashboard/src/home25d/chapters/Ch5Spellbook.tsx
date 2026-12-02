@@ -97,7 +97,6 @@ export default function Ch5Spellbook() {
                 </span>
               )}
             </div>
-            <img className="mascot sb-mascot" src="/art/ghost-sit.webp" alt="" width="96" />
           </div>
 
           {/* the spell card: what broke -> the fix -> packages raised */}

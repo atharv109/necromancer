@@ -100,11 +100,8 @@
 }
 @keyframes sb-tag-in { from { opacity: 0; translate: -50% -30%; } }
 
-/* ghost sits at the wheel centre, over the ring's lantern */
-.home25d .ch-spellbook .sb-mascot {
-  position: absolute; left: 50%; top: 50%; translate: -50% -58%;
-  width: 12%; min-width: 56px; z-index: 3; height: auto;
-}
+/* wheel centre: the ring's own lantern art is the light source; no in-chapter
+   ghost sprite — per review F the narrator is the ONLY ghost on the page */
 
 /* the spell card aside (right column): what broke -> the fix -> packages */
 .home25d .ch-spellbook .sb-aside {
@@ -164,7 +161,6 @@
   .home25d .ch-spellbook .sb-wheel { width: min(84vw, 46vh); }
   .home25d .ch-spellbook .sb-aside { width: 100%; max-width: 34rem; }
   .home25d .ch-spellbook .sb-card { padding: 1rem; }
-  .home25d .ch-spellbook .sb-mascot { width: 14%; min-width: 48px; }
   .home25d .ch-spellbook .sb-rune-tag { font-size: .9rem; }
 }
 
@@ -172,5 +168,4 @@
   .home25d .ch-spellbook .sb-ring-art { animation: none; }
   .home25d .ch-spellbook .sb-card-inner { animation: none; }
   .home25d .ch-spellbook .sb-rune-tag { animation: none; }
-  .home25d .ch-spellbook .sb-mascot { animation: none; }
 }
