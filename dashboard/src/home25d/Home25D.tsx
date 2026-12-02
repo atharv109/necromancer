@@ -19,6 +19,14 @@ type IndexData = {
 
 gsap.registerPlugin(ScrollTrigger)
 
+// sort must precede refresh: the triggers' cached order predates the
+// pin-spacers, and refresh() only accumulates spacer heights in sort
+// order — an unsorted pass leaves later starts short by the surpluses
+const refreshAll = () => {
+  ScrollTrigger.sort()
+  ScrollTrigger.refresh()
+}
+
 const CHAPTERS = [
   { id: 'hero', name: 'The Gate' },
   { id: 'how', name: 'The Rite' },
@@ -64,24 +72,24 @@ export default function Home25D() {
       // debug hook for the integration probe scripts (harmless in prod)
       ;(window as unknown as { __ST?: unknown }).__ST = ScrollTrigger
 
-      // rail: the active chapter follows the section under screen centre
-      ScrollTrigger.create({
-        trigger: root,
-        start: 0,
-        end: 'max',
-        onUpdate: () => {
-          const mid = window.innerHeight * 0.5
-          document.querySelectorAll<HTMLElement>('.home25d .ch').forEach((section) => {
-            const r = section.getBoundingClientRect()
-            // viewport-space test: correct for pinned (fixed) and unpinned sections alike,
-            // offsetTop breaks for pinned sections (relative to the pin-spacer)
-            const inView = r.top <= mid && r.bottom > mid
-            document.querySelectorAll<HTMLButtonElement>('.home25d .rail button').forEach((b) => {
-              b.classList.toggle('active', b.dataset.ch === section.id.replace('ch-', '') && inView)
-            })
-          })
-        },
-      })
+      // rail: the active chapter follows the section under screen centre.
+      // Driven from the gsap ticker, not a ScrollTrigger trigger — update
+      // events proved unreliable here, and 42 viewport-rect reads per frame
+      // is cheap insurance for a control that must never go dark.
+      const railUpdate = () => {
+        const mid = window.innerHeight * 0.5
+        let activeId = ''
+        document.querySelectorAll<HTMLElement>('.home25d .ch').forEach((section) => {
+          const r = section.getBoundingClientRect()
+          // viewport-space test: correct for pinned (fixed) and unpinned sections alike,
+          // offsetTop breaks for pinned sections (relative to the pin-spacer)
+          if (r.top <= mid && r.bottom > mid) activeId = section.id.replace('ch-', '')
+        })
+        document.querySelectorAll<HTMLButtonElement>('.home25d .rail button').forEach((b) => {
+          b.classList.toggle('active', b.dataset.ch === activeId)
+        })
+      }
+      gsap.ticker.add(railUpdate)
 
       if (reduced) {
         gsap.set('.door-l', { rotationY: -108 })
@@ -132,7 +140,7 @@ export default function Home25D() {
     let cancelled = false
     let timer: number | undefined
     const refresh = () => {
-      if (!cancelled) ScrollTrigger.refresh()
+      if (!cancelled) refreshAll()
     }
     const debounced = () => {
       window.clearTimeout(timer)
@@ -152,6 +160,13 @@ export default function Home25D() {
       window.removeEventListener('resize', debounced)
     }
   }, [])
+
+  // when an import lands (ch4's pin is created then), recompute once
+  useEffect(() => {
+    if (total == null) return
+    const t = setTimeout(refreshAll, 80)
+    return () => clearTimeout(t)
+  }, [total])
 
   // ---------- cursor ghost + lantern (hero + everywhere) ----------
   useEffect(() => {
@@ -266,14 +281,13 @@ export default function Home25D() {
       {chaptersIn && <Ch3Ezodf />}
       {/* 4 · THE RISING */}
       {chaptersIn && <Ch4Rising />}
+      {/* 5 · SPELLBOOK */}
+      {chaptersIn && <Ch5Spellbook />}
       {/* 6 · BUILT WITH KIRO */}
       {chaptersIn && <Ch6Kiro />}
 
       {/* 7 · EXPLORE + LINKS (dawn ending) */}
       {chaptersIn && <Ch7Explore />}
-
-      {/* 5 · SPELLBOOK */}
-      <Ch5Spellbook />
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
 
