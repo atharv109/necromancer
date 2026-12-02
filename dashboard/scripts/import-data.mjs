@@ -25,9 +25,13 @@ const checked = jsonl(funnel('has-tests.jsonl'))
 const era = jsonl(funnel('era.jsonl'))
 const revive = jsonl(funnel('revive.jsonl'))
 const rerun = jsonl(funnel('rerun.jsonl'))
+// Final one-engine pass (engine tree 01d5171c): supersedes revive + rerun rows.
+// Its 'pre' rows are ezodf/phonetics, whose run IDs are listed in preRuns below.
+const final = jsonl(funnel('final-rerun.jsonl')).filter((row) => row.group !== 'pre')
 const behavior = jsonl(funnel('behavior.jsonl'))
-const behaviorRevive = jsonl(funnel('behavior-revive.jsonl'))
-const broughtTiers = ['revived', 'revived (tests modernized)', 'revived (behavior-matched)', 'restored to era']
+// behavior-revive.jsonl is not read: its verdicts came from an older engine tree and
+// the 01d5171c re-run could not run, so the behavior-match tiers are not published.
+const broughtTiers = ['revived', 'revived (tests modernized)', 'restored to era']
 const stems = ['has-tests', 'era', 'behavior', 'revive']
 const transient = Object.fromEntries(stems.map((stem) => {
   const done = new Set(jsonl(funnel(stem + '.jsonl')).map(({ name }) => name))
@@ -35,8 +39,10 @@ const transient = Object.fromEntries(stems.map((stem) => {
   return [stem, { events: retries.length, unresolved: new Set(retries.filter(({ name }) => !done.has(name)).map(({ name }) => name)).size }]
 }))
 const preRuns = {
-  ezodf: ['2026-11-26-122614', '2026-11-27-031117', '2026-11-27-055104'],
-  phonetics: ['2026-11-26-003601', '2026-11-26-194115', '2026-11-26-194828', '2026-11-26-195016', '2026-11-27-060350'],
+  // the latest (2026-12-02) run is the verdict, on engine tree 01d5171c; older runs are history
+  ezodf: ['2026-11-26-122614', '2026-11-27-031117', '2026-11-27-055104', '2026-12-02-044217'],
+  phonetics: ['2026-11-26-003601', '2026-11-26-194115', '2026-11-26-194828', '2026-11-26-195016', '2026-11-27-060350',
+    '2026-12-02-044224'],
 }
 const normalize = (name) => name.toLowerCase().replace(/[-_.]+/g, '-')
 const packages = new Map()
@@ -45,13 +51,13 @@ const runIds = new Set()
 const output = new Map()
 const write = (path, value) => output.set(path, JSON.stringify(value) + '\n')
 
-for (const [source, rows] of Object.entries({ checked, era, revive, rerun, behavior, behaviorRevive })) {
+for (const [source, rows] of Object.entries({ checked, era, revive, rerun, final, behavior })) {
   for (const row of rows) {
     const key = normalize(row.name)
     const record = packages.get(key) ?? { name: row.name }
     record[source] = row
     packages.set(key, record)
-    if (source === 'revive' || source === 'rerun') {
+    if (source === 'revive' || source === 'rerun' || source === 'final') {
       latest.set(row.name, { ...latest.get(row.name), ...row })
     }
     if (row.run_id) runIds.add(row.run_id)
@@ -289,8 +295,8 @@ const stages = [
   ['Checked', checked.length, 'has-tests.jsonl', 'rows', 'funnel_rows counts all result rows'],
   ['With tests', withTests, 'has-tests.jsonl', 'has_tests', 'funnel_rows counts sdist + repo'],
   ['Worked on 3.8', worked, 'era.jsonl', 'worked', 'funnel_rows counts truthy worked'],
-  ['Broke on 3.13', broke, 'revive.jsonl + rerun.jsonl + pre-funnel events', 'run_id, status', 'latest_results overlays reruns; funnel_rows counts run IDs with status other than already_works'],
-  ['Brought back', Object.values(broughtBack).reduce((sum, count) => sum + count, 0), 'revive.jsonl + rerun.jsonl + runs events', 'run_id, tier', 'Brought back by tier counts latest results with a run ID and a BROUGHT_BACK tier'],
+  ['Broke on 3.13', broke, 'revive.jsonl + rerun.jsonl + final-rerun.jsonl + pre-funnel events', 'run_id, status', 'latest_results overlays reruns; funnel_rows counts run IDs with status other than already_works'],
+  ['Brought back', Object.values(broughtBack).reduce((sum, count) => sum + count, 0), 'revive.jsonl + rerun.jsonl + final-rerun.jsonl + runs events', 'run_id, tier', 'Brought back by tier counts latest results with a run ID and a BROUGHT_BACK tier'],
 ].map(([label, count, source, field, definition]) => ({ label, count, source, field, definition }))
 const funnelCommit = execFileSync('git', ['rev-parse', ref], { encoding: 'utf8' }).trim()
 write('index.json', { stages, broughtBack, alive, verdicts, ran, funnelRef: ref, funnelCommit })
@@ -310,7 +316,7 @@ const specs = tree('.kiro/specs').map((entry) => {
 })
 const links = (path) => tree(path).map((name) => ({ name, url: `${repo}/blob/main/${path}/${name}` }))
 const ruleIds = new Set()
-for (const row of [...revive, ...rerun, ...behaviorRevive]) {
+for (const row of [...revive, ...rerun, ...final]) {
   for (const rule of row.rules ?? []) ruleIds.add(rule)
 }
 for (const run of eventsByRun.values()) for (const rule of run.rules) ruleIds.add(rule.rule_id)
@@ -391,14 +397,14 @@ const shards = Array.from({ length: 64 }, () => Object.create(null))
 const search = []
 for (const [key, record] of [...packages].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
   const shard = [...key].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0, 0) % shards.length
-  const result = record.rerun ?? record.revive ?? record.preFunnel ?? record.behaviorRevive
+  const result = record.final ?? record.rerun ?? record.revive ?? record.preFunnel
   const run = eventsByRun.get(result?.run_id)
   const runTier = result?.run_id ? verdictTier(result, run, record.era) : result?.status
   const group = runTier ?? (record.era ? (record.era.worked ? 'worked on 3.8' : 'failed on 3.8') :
     ['repo', 'sdist'].includes(record.checked?.has_tests) ? 'with tests' :
       record.checked?.has_tests === 'none' ? 'no tests' : 'checked')
   record.runTier = runTier
-  record.eventRuns = [record.revive, record.rerun, record.behaviorRevive]
+  record.eventRuns = [record.revive, record.rerun, record.final]
     .map((row) => row?.run_id).concat(record.preRuns ?? []).filter((id) => eventsByRun.has(id))
   record.diffRuns = record.eventRuns.filter((id) => output.has(`runs/${id}/modernize.diff`))
   const original = eventsByRun.get(record.revive?.run_id) ?? run
@@ -455,7 +461,7 @@ const districtByKiller = new Map(districts.map((district) => [district.killer, d
 const plain = graveTally()
 let graves = 0
 for (const record of packages.values()) {
-  if (!record.era && !record.revive && !record.rerun && !record.behaviorRevive && !record.preFunnel) continue
+  if (!record.era && !record.revive && !record.rerun && !record.final && !record.preFunnel) continue
   const state = graveState(record)
   if (!state) continue
   graves++
@@ -501,11 +507,11 @@ const counts = (rows, field) => rows.reduce((counts, row) => {
 }, {})
 console.log(JSON.stringify({
   pool, checked: checked.length, with_tests: withTests, era: era.length, worked, engine: ran, broke,
-  verdicts, broughtBack, alive, packages: packages.size, behavior: [behavior.length, behaviorRevive.length],
+  verdicts, broughtBack, alive, packages: packages.size, behavior: behavior.length, final: final.length,
   versioneer: { events: versioneerEvents, packages: versioneerPackages.size, broughtBack: versioneer.length, excluded: versioneerExcluded },
   districts: { total: graves, named: districts.reduce((sum, district) => sum + district.saved, 0),
     unknown: causes['unknown']?.died + causes['unknown']?.broughtBack, plain },
-  raw: { discovery: counts(checked, 'has_tests'), revive: counts(revive, 'status'), rerun: counts(rerun, 'status') },
+  raw: { discovery: counts(checked, 'has_tests'), revive: counts(revive, 'status'), rerun: counts(rerun, 'status'), final: counts(final, 'status') },
   transient,
   missingRuns, statusFallbacks, unmappedRules, files: output.size, bytes,
 }, null, 2))
