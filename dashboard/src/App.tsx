@@ -1,7 +1,7 @@
 import { lazy, Suspense, useLayoutEffect } from 'react'
 import { BrowserRouter, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import Graveyard from './pages/Graveyard'
-import Necropolis from './necropolis/Necropolis'
+import Home25D from './home25d/Home25D'
 
 const Scoreboard = lazy(() => import('./pages/Scoreboard'))
 const PackagePage = lazy(() => import('./pages/PackagePage'))
@@ -33,7 +33,7 @@ export default function App() {
       </nav>
       <Suspense fallback={<main className="ledger" id="content">Loading page…</main>}>
         <Routes>
-          <Route path="/" element={<Necropolis />} />
+          <Route path="/" element={<Home25D />} />
           <Route path="/ledger" element={<Graveyard />} />
           <Route path="/score" element={<Scoreboard />} />
           <Route path="/pkg/:name" element={<PackagePage />} />

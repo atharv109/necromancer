@@ -16,3 +16,4 @@ runs/**/logs/
 # funnel: bulky state (the pool is committed gzipped)
 probe/funnel/pool.jsonl
 probe/funnel/*.log
+art-src/
