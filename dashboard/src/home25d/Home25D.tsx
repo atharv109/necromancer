@@ -37,6 +37,17 @@ const CHAPTERS = [
   { id: 'explore', name: 'Explore' },
 ]
 
+// cursor ghost pose per chapter, keyed by the rail's chapter id
+const GHOST_POSES: Record<string, string> = {
+  hero: '/art/ghost.webp',
+  how: '/art/ghost.webp',
+  demo: '/art/ghost-point.webp',
+  rising: '/art/ghost.webp',
+  spellbook: '/art/ghost-sit.webp',
+  kiro: '/art/ghost.webp',
+  explore: '/art/ghost-wave.webp',
+}
+
 export default function Home25D() {
   const rootRef = useRef<HTMLDivElement | null>(null)
   const ghostRef = useRef<HTMLDivElement | null>(null)
@@ -76,6 +87,24 @@ export default function Home25D() {
       // Driven from the gsap ticker, not a ScrollTrigger trigger — update
       // events proved unreliable here, and 42 viewport-rect reads per frame
       // is cheap insurance for a control that must never go dark.
+      let ghostSlot = 0
+      const poseGhost = (chapter: string) => {
+        const g = ghostRef.current
+        if (!g) return
+        // one-ghost rule: every chapter stages its own ghost sprite, so the
+        // cursor ghost only stays on during the hero and retires elsewhere
+        g.classList.toggle('solo-hidden', chapter !== 'hero')
+        const next = GHOST_POSES[chapter] ?? GHOST_POSES.hero
+        if (g.dataset.pose === next) return
+        g.dataset.pose = next
+        const imgs = g.querySelectorAll('img')
+        const hide = imgs[ghostSlot]
+        ghostSlot = 1 - ghostSlot
+        const show = imgs[ghostSlot]
+        hide.style.opacity = '0'
+        show.setAttribute('src', next)
+        show.style.opacity = '1'
+      }
       const railUpdate = () => {
         const mid = window.innerHeight * 0.5
         let activeId = ''
@@ -88,6 +117,7 @@ export default function Home25D() {
         document.querySelectorAll<HTMLButtonElement>('.home25d .rail button').forEach((b) => {
           b.classList.toggle('active', b.dataset.ch === activeId)
         })
+        poseGhost(activeId)
       }
       gsap.ticker.add(railUpdate)
 
@@ -119,6 +149,8 @@ export default function Home25D() {
         // hero copy leaves within the first ~25% of the pass (t76 tweak)
         .to('.hero-text', { opacity: 0, yPercent: -14, ease: 'power2.out', duration: 0.25 }, 0)
         .to('.scroll-cue', { opacity: 0, ease: 'none', duration: 0.12 }, 0)
+        // the exit bridge: night rises over the gate's bottom edge just before release
+        .to('.hero-bridge', { opacity: 1, ease: 'power1.in', duration: 0.06 }, 0.93)
     }, rootRef)
     // refresh once all chapter components have mounted their ScrollTriggers
     ScrollTrigger.refresh()
@@ -161,12 +193,16 @@ export default function Home25D() {
     }
   }, [])
 
-  // when an import lands (ch4's pin is created then), recompute once
+  // when an import lands (ch4's pin is created then), recompute once — but only
+  // once the chapters are mounted: index.json can resolve during the double-rAF
+  // mount-gate window, while ch4's pin doesn't exist yet, and a refresh fired
+  // then leaves everything below the rising pin short by its 3456px spacer
+  // surplus for the whole session (verified by scripts/walk-bug.mjs)
   useEffect(() => {
-    if (total == null) return
+    if (total == null || !chaptersIn) return
     const t = setTimeout(refreshAll, 80)
     return () => clearTimeout(t)
-  }, [total])
+  }, [total, chaptersIn])
 
   // ---------- cursor ghost + lantern (hero + everywhere) ----------
   useEffect(() => {
@@ -175,6 +211,11 @@ export default function Home25D() {
     const ghost = ghostRef.current
     const light = lightRef.current
     if (!ghost || !light || reduced) return
+    // warm every pose sprite so the first crossfade never pops on a slow load
+    Object.values(GHOST_POSES).forEach((src) => {
+      const img = new Image()
+      img.src = src
+    })
     if (touch) {
       gsap.set([ghost, light], { left: 'auto', right: '4vw', bottom: '12vh', top: 'auto', opacity: 1 })
       gsap.to(ghost, { y: '-=14', duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' })
@@ -222,10 +263,12 @@ export default function Home25D() {
         ))}
       </nav>
 
-      {/* cursor ghost + lantern light */}
+      {/* cursor ghost + lantern light; two stacked sprites so the pose
+          crossfades per chapter instead of popping */}
       <div className="lantern-light" ref={lightRef} aria-hidden="true" />
       <div className="ghost" ref={ghostRef} aria-hidden="true">
         <img src="/art/ghost.webp" alt="" width="84" height="96" />
+        <img alt="" width="84" height="96" aria-hidden="true" />
       </div>
 
       {/* 1 · HERO */}
@@ -271,6 +314,7 @@ export default function Home25D() {
               </p>
             </div>
             <p className="scroll-cue">Scroll to enter</p>
+            <div className="hero-bridge" aria-hidden="true" />
           </div>
         </div>
       </section>

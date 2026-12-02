@@ -16,6 +16,11 @@ html:has(.home25d) { overflow-x: clip; }
   --n-body-size: clamp(1rem, 1.6vw, 1.25rem);      /* body copy */
   --n-label-size: .82rem;                          /* letterspaced small caps */
   --n-label-track: .12em;
+  /* shared gold/bone stroke + soft glow: rune wheel, ezodf ring and any other
+     glowing dial in the painted world (helper worker's ch4/5 restyle reads these) */
+  --n-gold: #e0b25a;
+  --n-bone: #efe4c8;
+  --n-glow: 0 0 14px rgba(224, 178, 90, .38), 0 0 36px rgba(224, 178, 90, .16);
   --n-scrim: radial-gradient(ellipse 62% 78% at 50% 55%,
     rgba(10,8,6,.86) 0%, rgba(10,8,6,.55) 55%, rgba(10,8,6,0) 78%);
   --n-text-shadow: 0 2px 24px rgba(10,8,6,.9), 0 0 60px rgba(10,8,6,.7);
@@ -86,11 +91,47 @@ html:has(.home25d) { overflow-x: clip; }
 }
 
 /* ---------- ghost + lantern light (cursor follower) ---------- */
+/* the hero keeps its reviewed look for the whole pin; its bridge to the rite
+   fades in only over the last ~6% of the pass, so the exit dissolves into
+   night instead of slicing the gate against the rite's sky */
+.home25d .hero-bridge {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 14vh;
+  background: linear-gradient(0deg, #0e0c0b 0%, rgba(14, 12, 11, 0) 100%);
+  opacity: 0; pointer-events: none; z-index: 6;
+}
+.home25d.reduced .hero-bridge { opacity: 1; }
+
+/* one visual system: scenery bridges. Every chapter edge dissolves into the
+   shared night tone instead of meeting the next panel in a hard cut (the brief:
+   transitions are scenery changes, never cuts). ~11vh feathers top and bottom.
+   The hero is exempt - its gate pass was reviewed as its own piece. */
+.home25d .ch-how::before, .home25d .ch-demo::before, .home25d .ch-rising::before,
+.home25d .ch-spellbook::before, .home25d .ch-kiro::before, .home25d .ch-explore::before,
+.home25d .ch-how::after, .home25d .ch-demo::after, .home25d .ch-rising::after,
+.home25d .ch-spellbook::after, .home25d .ch-kiro::after, .home25d .ch-explore::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 11vh;
+  pointer-events: none; z-index: 5;
+}
+.home25d .ch-how::before, .home25d .ch-demo::before, .home25d .ch-rising::before,
+.home25d .ch-spellbook::before, .home25d .ch-kiro::before, .home25d .ch-explore::before {
+  top: 0; background: linear-gradient(180deg, #0e0c0b 0%, rgba(14, 12, 11, 0) 100%);
+}
+.home25d .ch-how::after, .home25d .ch-demo::after, .home25d .ch-rising::after,
+.home25d .ch-spellbook::after, .home25d .ch-kiro::after, .home25d .ch-explore::after {
+  bottom: 0; background: linear-gradient(0deg, #0e0c0b 0%, rgba(14, 12, 11, 0) 100%);
+}
+
+/* the cursor ghost crossfades between per-chapter poses (ghost.webp lantern,
+   ghost-point, ghost-sit, ghost-wave); the pose signal is the same one the
+   chapter rail uses */
 .home25d .ghost {
   position: fixed; z-index: 60; width: 84px; left: 0; top: 0; pointer-events: none;
   filter: drop-shadow(0 0 18px rgba(232,169,92,.25)); opacity: 0;
+  transition: opacity .6s;
 }
-.home25d .ghost img { width: 100%; display: block; }
+/* one-ghost rule: chapters that show their own ghost pose hide the cursor ghost */
+.home25d .ghost.solo-hidden { opacity: 0 !important; }
+.home25d .ghost img { position: absolute; inset: 0; width: 100%; display: block; transition: opacity .5s; }
 .home25d .lantern-light {
   position: fixed; z-index: 59; width: 520px; height: 520px; pointer-events: none; opacity: .35;
   background: radial-gradient(circle, rgba(232,169,92,.5) 0%, rgba(232,169,92,.18) 35%, transparent 68%);
