@@ -10,6 +10,7 @@ export function StatNumber({ value, className, go }: { value: number; className?
   const [armed, setArmed] = useState(false)
   const shown = useRef(0)
   const [text, setText] = useState(0)
+  const [live, setLive] = useState(false)
 
   useEffect(() => { if (go || still) setArmed(true) }, [go, still])
 
@@ -23,11 +24,17 @@ export function StatNumber({ value, className, go }: { value: number; className?
     return () => observer.disconnect()
   }, [armed, still])
 
+  // A value that arrives after arming (the import loading late) must restart the count-up;
+  // otherwise the loop converged to the old value and nothing would ever move it again.
+  useEffect(() => { setLive(true) }, [armed, value])
+
   useLoop((dt, calm) => {
     shown.current = follow(shown.current, value, dt, 0.9, calm)
     setText(Math.round(shown.current))
-    return shown.current !== value
-  }, armed && !still)
+    const more = shown.current !== value
+    if (!more) setLive(false)
+    return more
+  }, armed && !still && live)
 
   return <span ref={holder} className={className}>{format.format(still ? value : text)}</span>
 }

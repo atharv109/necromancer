@@ -41,6 +41,22 @@ export function DeathCertificate({
   release?: string | null
   runTier?: string
 }) {
+  const eraCountsKnown = Boolean(eraCounts && Object.values(eraCounts).some((value) => value !== undefined))
+  // Present-only rows: a row the record cannot support never renders, instead of reading “not recorded”.
+  const rows = [
+    { key: 'package', dt: 'Package', dd: <>{name}{version && <span className="pkg-version mono"> v{version}</span>}</> },
+    eraVersion
+      ? {
+          key: 'era', dt: 'Last known alive',
+          dd: <span>Python 3.8, <span className="mono">v{eraVersion}</span>{eraYear ? `, ${eraYear}` : null}</span>,
+        }
+      : null,
+    killedBy ? { key: 'killer', dt: 'Killed by', dd: killedBy } : null,
+    release ? { key: 'release', dt: 'Release responsible', dd: release } : null,
+    (eraLedger || eraCountsKnown)
+      ? { key: 'eraTests', dt: 'Era tests', dd: eraLedger ?? <EraLedger counts={eraCounts} /> }
+      : null,
+  ].filter(Boolean) as { key: string; dt: string; dd: ReactNode }[]
   return (
     <article className="certificate grain">
       <div className="doc-stamp">
@@ -50,15 +66,7 @@ export function DeathCertificate({
         </div>
       </div>
       <dl>
-        <div className="res-line"><dt>Package</dt><dd>{name}{version && <span className="pkg-version mono"> v{version}</span>}</dd></div>
-        <div className="res-line"><dt>Last known alive</dt><dd>
-          {eraVersion
-            ? <span>Python 3.8, <span className="mono">v{eraVersion}</span>{eraYear ? `, ${eraYear}` : ' — release year not recorded'}</span>
-            : 'not recorded'}
-        </dd></div>
-        <div className="res-line"><dt>Killed by</dt><dd>{killedBy ?? 'not recorded'}</dd></div>
-        <div className="res-line"><dt>Release responsible</dt><dd>{release ?? 'not recorded'}</dd></div>
-        <div className="res-line"><dt>Era tests</dt><dd>{eraLedger ?? <EraLedger counts={eraCounts} />}</dd></div>
+        {rows.map((row) => <div className="res-line" key={row.key}><dt>{row.dt}</dt><dd>{row.dd}</dd></div>)}
       </dl>
       {runTier && <p className="package-meta">Tier: {runTier}</p>}
     </article>

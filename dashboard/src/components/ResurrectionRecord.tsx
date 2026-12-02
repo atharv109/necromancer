@@ -32,29 +32,36 @@ export function ResurrectionRecord({
   extra?: ReactNode
 }) {
   const seal = sealOf(tier)
+  // Present-only rows: a row without evidence never renders, instead of reading “not recorded”.
+  const rows = [
+    tier ? { key: 'tier', dt: 'Tier', dd: SEAL_STORY[seal] } : null,
+    (spellName || ruleId)
+      ? {
+          key: 'spell', dt: 'Spell',
+          dd: <><span>{spellName}</span>{ruleId && <span className="mono"> ({ruleId})</span>}</>,
+        }
+      : null,
+    specUrl ? { key: 'spec', dt: 'Kiro spec', dd: <a href={specUrl}>{ruleId ?? 'spec'}</a> } : null,
+    (before !== undefined && after !== undefined)
+      ? {
+          key: 'tests', dt: 'Tests passed',
+          dd: <strong className="mono" style={{ fontWeight: 600 }}>{before} → {after}</strong>,
+        }
+      : soulsNote ? { key: 'souls', dt: 'Packages raised', dd: <span>{soulsNote}</span> } : null,
+    diff ? { key: 'amendment', dt: 'Amendment', dd: diff } : null,
+  ].filter(Boolean) as { key: string; dt: string; dd: ReactNode }[]
   return (
     <article className="resurrection grain">
       <div className="doc-title">
         <h2>Resurrection record</h2>
-        <WaxSeal kind={seal} label={`${name}: ${tier ?? 'not recorded'}`} size={72} />
+        <WaxSeal kind={seal} label={tier ? `${name}: ${tier}` : name} size={72} />
       </div>
       <dl>
-        <div className="res-line"><dt>Tier</dt><dd>{tier ? SEAL_STORY[seal] : 'not recorded'}</dd></div>
-        <div className="res-line"><dt>Spell</dt><dd>
-          {spellName ? <><span>{spellName}</span>{ruleId && <span className="mono"> ({ruleId})</span>}</> : 'not recorded'}
-        </dd></div>
-        <div className="res-line"><dt>Kiro spec</dt><dd>
-          {specUrl ? <a href={specUrl}>{ruleId ?? 'spec'}</a> : 'not recorded'}
-        </dd></div>
-        <div className="res-line"><dt>Tests passed</dt><dd>
-          {before !== undefined && after !== undefined
-            ? <strong className="mono" style={{ fontWeight: 600 }}>{before} → {after}</strong>
-            : soulsNote ? <span>{soulsNote}</span> : 'not recorded'}
-        </dd></div>
-        <div className="res-line"><dt>Amendment</dt><dd>{diff ?? 'not recorded'}</dd></div>
+        {rows.map((row) => <div className="res-line" key={row.key}><dt>{row.dt}</dt><dd>{row.dd}</dd></div>)}
       </dl>
       {beforeTotal !== undefined && after !== undefined && (
-        <p className="package-meta">{beforeTotal} collected on 3.8 · {after} pass on 3.13</p>
+        // beforeTotal is the final run's collected count, straight from the record; both numbers are the 3.13 run.
+        <p className="package-meta">{beforeTotal} tests collected · {after} pass on Python 3.13</p>
       )}
       {extra}
     </article>

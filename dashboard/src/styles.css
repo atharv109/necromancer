@@ -231,6 +231,20 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .tier-list { list-style: none; padding: 0; }
 .tier-list div { display: flex; justify-content: space-between; gap: var(--sp-1); border-bottom: 1px solid var(--line); padding: .2rem 0; }
 
+/*═════════════ package pages ═════════════*/
+/* The verdict banner leads every /pkg page: seal, tier, what it means, before → after, integrity. */
+.pkg-verdict { display: flex; gap: var(--sp-3); align-items: flex-start; border: 1px solid var(--line); background: var(--soot); padding: var(--sp-3) var(--sp-4); margin-block: var(--sp-3); }
+.pkg-verdict .wax-seal { width: 64px; flex: none; }
+.pkg-tier { color: var(--brass); letter-spacing: .06em; text-transform: uppercase; font-size: var(--fs-s, .8rem); }
+.pkg-story { color: var(--bone); max-width: 60ch; }
+.pkg-result { margin-top: var(--sp-1); }
+.pkg-result strong { font-size: clamp(1.6rem, .6rem + 2.2vw, 2.6rem); letter-spacing: .02em; }
+.pkg-result span { color: var(--ash); }
+.pkg-integrity { color: var(--verdigris); }
+.pkg-rules { border: 1px solid var(--line); background: var(--soot); padding: var(--sp-3) var(--sp-4); margin-block: var(--sp-3); }
+.pkg-rules h2 { font-family: var(--fraktur); font-weight: 400; font-size: var(--fs-lg, 1.3rem); color: var(--bone); margin-bottom: var(--sp-2); }
+.pkg-rules ul { list-style: none; padding: 0; display: grid; gap: .35rem; }
+
 /*═════════════ misc pages ═════════════*/
 .kiro-layout { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
 .kiro-layout section + section { margin-top: var(--sp-4); }
