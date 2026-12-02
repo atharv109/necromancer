@@ -1,0 +1,155 @@
+/* Chapter 6 · BUILT WITH KIRO — the grimoire alcove.
+   Built ONLY on the shared chapter tokens in home25d.css (--n-*), plus the
+   pre-existing base tokens (--bone, --ink, --h-night, --h-lantern, --h-ember).
+   Grain is global now; text scrims reuse var(--n-scrim). */
+.home25d .ch-kiro .kiro-stage {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4.5rem, 9vh, 7rem) 1.5rem clamp(5rem, 12vh, 9rem);
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 118%,
+      color-mix(in srgb, var(--h-ember) 22%, var(--h-night)) 0%, transparent 62%),
+    var(--h-night);
+  min-height: 100vh;
+}
+
+/* faint stone tablet behind the pages, on the shared stone filter */
+.home25d .ch-kiro .kiro-stone {
+  inset: auto 0 -26% 0; height: 130%;
+  opacity: .3; filter: var(--n-stone-filter);
+}
+.home25d .ch-kiro .kiro-stone > img {
+  width: 100%; height: 100%; object-fit: contain; object-position: center 70%;
+}
+
+/* lantern light pooling behind the heading, like the hero's gate glow */
+.home25d .ch-kiro .kiro-lanternlight {
+  position: absolute; left: 50%; top: 0;
+  width: min(70vw, 900px); height: 60vh; translate: -50% 0;
+  pointer-events: none; opacity: .5;
+  background: radial-gradient(ellipse at 50% 0%,
+    color-mix(in srgb, var(--h-lantern) 28%, transparent) 0%,
+    color-mix(in srgb, var(--h-lantern) 8%, transparent) 45%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- header: kicker / heading / the plain-words answer ---------- */
+.home25d .ch-kiro .kiro-head { position: relative; z-index: 10; }
+.home25d .ch-kiro .kiro-kicker,
+.home25d .ch-kiro .kiro-answer {
+  max-width: 62rem; margin-left: auto; margin-right: auto; text-align: center;
+  text-shadow: var(--n-text-shadow);
+}
+.home25d .ch-kiro .kiro-answer-title::before {
+  content: ''; position: absolute; z-index: -1; inset: -3rem -14vw -4.5rem;
+  background: var(--n-scrim);
+}
+.home25d .ch-kiro .kiro-kicker {
+  font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
+  color: var(--n-label);
+}
+.home25d .ch-kiro .kiro-answer {
+  max-width: 58rem;
+  margin-top: .5rem;
+  font-size: var(--n-tagline-size); line-height: 1.45;
+  color: var(--n-text);
+}
+
+/* ---------- three grimoire pages (diegetic, aged-bone parchment) ---------- */
+.home25d .ch-kiro .grimoire-row {
+  position: relative; z-index: 10;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: clamp(1rem, 2.4vw, 1.9rem);
+  max-width: 68rem; margin: clamp(2.2rem, 5vh, 3.6rem) auto 0;
+}
+.home25d .ch-kiro .grimoire-page {
+  --tilt: 0deg; display: flex; flex-direction: column;
+  position: relative;
+  flex: 1 1 17rem; max-width: 21rem;
+  padding: 2.4rem 1.6rem 1.5rem;
+  rotate: var(--tilt);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--bone) 88%, var(--ink)) 0%, var(--bone) 100%);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent),
+    inset 0 0 44px color-mix(in srgb, var(--h-ember) 14%, transparent),
+    0 20px 44px color-mix(in srgb, var(--h-night) 82%, transparent);
+}
+.home25d .ch-kiro .grimoire-page:nth-child(1) { --tilt: -1.1deg; }
+.home25d .ch-kiro .grimoire-page:nth-child(2) { --tilt: .7deg; }
+.home25d .ch-kiro .grimoire-page:nth-child(3) { --tilt: -.5deg; }
+
+/* worn page edge + iron corner brackets, echoing the gate's ironwork */
+.home25d .ch-kiro .grimoire-page::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 7px;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--ink) 50%, transparent), transparent);
+}
+.home25d .ch-kiro .grimoire-page::after {
+  content: ''; position: absolute; inset: 5px; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    conic-gradient(from 90deg at 50% 50%, #000 0 25%, transparent 0 50%, #000 0 75%, transparent 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 5px;
+}
+
+.home25d .ch-kiro .page-seal {
+  position: absolute; right: 1rem; top: .9rem;
+  font-family: var(--fraktur); font-size: 1.5rem; line-height: 1;
+  color: color-mix(in srgb, var(--h-ember) 85%, transparent);
+}
+.home25d .ch-kiro .page-title {
+  margin: 0;
+  font-family: var(--fraktur); font-weight: 400;
+  font-size: calc(var(--n-body-size) + .2rem); line-height: 1.15;
+}
+.home25d .ch-kiro .page-big {
+  margin-top: .7rem;
+  font-family: var(--fraktur); font-size: var(--n-heading-size); line-height: 1;
+  color: color-mix(in srgb, var(--h-ember) 90%, transparent);
+}
+.home25d .ch-kiro .page-bigsub {
+  margin-top: .15rem;
+  font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+.home25d .ch-kiro .page-quote {
+  margin: .8rem 0 0;
+  font-style: italic; font-size: var(--n-body-size); line-height: 1.45;
+  color: var(--ink);
+}
+.home25d .ch-kiro .page-body {
+  margin: .7rem 0 0; font-size: var(--n-body-size); line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+.home25d .ch-kiro .page-links {
+  display: flex; flex-direction: column; gap: .35rem;
+  margin-top: auto; padding-top: .8rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.home25d .ch-kiro .page-link {
+  font-size: var(--n-label-size); letter-spacing: .06em;
+  color: color-mix(in srgb, var(--h-ember) 88%, var(--ink));
+  text-decoration: none;
+}
+.home25d .ch-kiro .page-link:hover { text-decoration: underline; }
+
+/* ---------- mascot: the ghost reads the open spec ---------- */
+.home25d .ch-kiro .kiro-ghost {
+  bottom: 4vh; left: clamp(1rem, 6vw, 7rem);
+  width: clamp(108px, 12vw, 168px);
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--h-lantern) 25%, transparent));
+}
+.home25d .ch-kiro .kiro-ghost img { width: 100%; height: auto; display: block; }
+
+/* keep the rail's diamonds clear of the pages on phones */
+@media (max-width: 720px) {
+  .home25d .ch-kiro .kiro-stage { padding-left: 2.9rem; padding-right: 2.2rem; }
+  .home25d .ch-kiro .kiro-ghost { left: auto; right: 3vw; width: 92px; opacity: .9; }
+  .home25d .ch-kiro .grimoire-page { max-width: 100%; }
+}
