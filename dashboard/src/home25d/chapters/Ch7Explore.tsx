@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useData, packageUrl } from '../../catalog'
 import './ch7.css'
 
@@ -18,7 +17,6 @@ const MAX_RESULTS = 8
  */
 export default function Ch7Explore() {
   const rootRef = useRef<HTMLElement>(null)
-  const stRef = useRef<ScrollTrigger | null>(null)
   const [searchOn, setSearchOn] = useState(false)
   const [query, setQuery] = useState('')
   // search.json is ~4.8 MB; only fetch it once the chapter is actually entered
@@ -56,7 +54,6 @@ export default function Ch7Explore() {
           invalidateOnRefresh: true,
         },
       })
-      stRef.current = tl.scrollTrigger ?? null
       tl
         // the sun climbs: the plate drifts into place until the horizon sits
         .fromTo('.explore-sky', { yPercent: 6, scale: 1.08 }, { yPercent: 0, scale: 1, ease: 'none' }, 0)
@@ -69,34 +66,7 @@ export default function Ch7Explore() {
     }, rootRef)
     return () => ctx.revert()
   }, [])
-
-  // This chapter's effects run BEFORE Home25D's (child-first), so the hero's
-  // pin-spacer lands after our trigger computed its start, and every late
-  // layout shift (fonts, sibling data) moves it again. A global
-  // ScrollTrigger.refresh() left our start stale in dev; recompute our own
-  // instances: one tick after mount, then once fonts and the full load are in.
-  useLayoutEffect(() => {
-    let cancelled = false
-    let timer: number | undefined
-    const refresh = () => {
-      if (!cancelled) stRef.current?.refresh()
-    }
-    const debounced = () => {
-      window.clearTimeout(timer)
-      timer = window.setTimeout(refresh, 250)
-    }
-    const raf = requestAnimationFrame(() => requestAnimationFrame(refresh))
-    document.fonts?.ready?.then(refresh)
-    window.addEventListener('load', refresh)
-    window.addEventListener('resize', debounced)
-    return () => {
-      cancelled = true
-      cancelAnimationFrame(raf)
-      window.clearTimeout(timer)
-      window.removeEventListener('load', refresh)
-      window.removeEventListener('resize', debounced)
-    }
-  }, [])
+  // reveal/pin starts are recomputed by Home25D's single deferred refresh
   const results = rows && query.trim().length > 0
     ? rows.filter((r) => r[0].toLowerCase().includes(query.trim().toLowerCase())).slice(0, MAX_RESULTS)
     : []

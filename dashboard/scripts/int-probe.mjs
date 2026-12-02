@@ -15,6 +15,39 @@ try {
   await page.waitForFunction(() => !!document.querySelector('.ch-kiro'), null, { timeout: 30000 })
   await page.waitForTimeout(1200)
 
+  const dumpStarts = () => page.evaluate(() => {
+    const ST = window.__ST
+    if (!ST) return 'none'
+    return JSON.stringify(ST.getAll().map((t) => {
+      const el = t.trigger
+      const docTop = el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : -1
+      return {
+        t: el ? (el.className || '').toString().slice(0, 22) : String(t.vars.trigger).slice(0, 22),
+        docTop,
+        s: Math.round(typeof t.start === 'number' ? t.start : -1),
+        e: Math.round(typeof t.end === 'number' ? t.end : -1),
+        p: !!t.vars.pin,
+      }
+    }))
+  })
+  console.log('BEFORE:', await dumpStarts())
+  await page.evaluate(() => window.__ST.refresh())
+  await page.waitForTimeout(300)
+  const after1 = await dumpStarts()
+  console.log('AFTER1:', after1)
+  await page.evaluate(() => { window.__ST.sort(); window.__ST.refresh() })
+  await page.waitForTimeout(300)
+  console.log('AFTER2:', await dumpStarts())
+  const layout = await page.evaluate(() => ({
+    doc: document.documentElement.scrollHeight,
+    kids: [...document.querySelector('.home25d').children].map((el) => ({
+      c: el.className.toString().slice(0, 30),
+      top: Math.round(el.getBoundingClientRect().top + window.scrollY),
+      h: Math.round(el.getBoundingClientRect().height),
+    })),
+  }))
+  console.log('LAYOUT:', JSON.stringify(layout))
+
   for (const y of [299, 2000, 5273, 8200]) {
     await page.evaluate((yy) => {
       window.lenisProbe?.stop?.()

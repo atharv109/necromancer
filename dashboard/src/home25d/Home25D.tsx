@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -32,6 +32,15 @@ export default function Home25D() {
   const rootRef = useRef<HTMLDivElement | null>(null)
   const ghostRef = useRef<HTMLDivElement | null>(null)
   const lightRef = useRef<HTMLDivElement | null>(null)
+  // children first create their ScrollTriggers, then this component inserts the
+  // hero pin-spacer — measured that way round, every chapter start lands short
+  // by the spacer heights above it and ScrollTrigger.refresh() does not repair
+  // them. Gate the chapters behind a double-rAF instead: this component's
+  // layout effect (hero pin-spacer + rail) runs first, then chapters mount with
+  // the final layout already in place and their starts are born correct.
+  const [chaptersIn, setChaptersIn] = useState(
+    () => typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
 
   const data = useData<IndexData>('index.json')?.data
   const total = data?.stages?.find((s) => s.label === 'Brought back')?.count
@@ -105,11 +114,42 @@ export default function Home25D() {
     // refresh once all chapter components have mounted their ScrollTriggers
     ScrollTrigger.refresh()
     return () => ctx.revert()
-  }, [total])
+    // deps intentionally empty: reverting/recreating this context when index.json
+    // lands (total changes undefined -> 280) rips the hero pin-spacer out and
+    // reinserts it, which desyncs every chapter trigger's stored start; `total`
+    // is only read during render for the hero meta line
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
-    const t = setTimeout(() => ScrollTrigger.refresh(), 400)
-    return () => clearTimeout(t)
+    if (chaptersIn) return
+    const raf = requestAnimationFrame(() => requestAnimationFrame(() => setChaptersIn(true)))
+    return () => cancelAnimationFrame(raf)
+  }, [chaptersIn])
+
+  useEffect(() => {
+    let cancelled = false
+    let timer: number | undefined
+    const refresh = () => {
+      if (!cancelled) ScrollTrigger.refresh()
+    }
+    const debounced = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(refresh, 250)
+    }
+    // child-first mount: chapter triggers compute their starts before this
+    // component's hero pin-spacer lands, so recompute everything once layout
+    // has settled — one double-rAF tick, then fonts, full load, and resizes
+    requestAnimationFrame(() => requestAnimationFrame(refresh))
+    document.fonts?.ready?.then(refresh)
+    window.addEventListener('load', refresh)
+    window.addEventListener('resize', debounced)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+      window.removeEventListener('load', refresh)
+      window.removeEventListener('resize', debounced)
+    }
   }, [])
 
   // ---------- cursor ghost + lantern (hero + everywhere) ----------
@@ -220,16 +260,16 @@ export default function Home25D() {
       </section>
 
       {/* 2 · THE RITE */}
-      <Ch2How />
+      {chaptersIn && <Ch2How />}
       {/* 3 · THE CLEARING */}
-      <Ch3Ezodf />
+      {chaptersIn && <Ch3Ezodf />}
       {/* 4 · THE RISING */}
-      <Ch4Rising />
+      {chaptersIn && <Ch4Rising />}
       {/* 6 · BUILT WITH KIRO */}
-      <Ch6Kiro />
+      {chaptersIn && <Ch6Kiro />}
 
       {/* 7 · EXPLORE + LINKS (dawn ending) */}
-      <Ch7Explore />
+      {chaptersIn && <Ch7Explore />}
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
 

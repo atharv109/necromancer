@@ -1,9 +1,24 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { readdirSync } from 'node:fs'
+import { readdirSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
+// node_modules is a junction to the main checkout on this machine; without this
+// allowance the dev server 403s @fontsource woff2 files served through it
+const nodeModules = fileURLToPath(new URL('./node_modules/', import.meta.url))
+let realNodeModules = nodeModules
+try {
+  realNodeModules = realpathSync(nodeModules)
+} catch {
+  /* junction missing: the dev server will surface it */
+}
+
 export default defineConfig({
+  server: {
+    fs: {
+      allow: [nodeModules, realNodeModules],
+    },
+  },
   plugins: [
     react(),
     {

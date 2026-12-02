@@ -144,7 +144,14 @@ html:has(.home25d) { overflow-x: clip; }
 @media (max-width: 720px) { .home25d .rail button span { display: none; } }
 
 /* ---------- footer note ---------- */
-.home25d .main-foot { display: none; } /* the home page carries its own links section */
+/* home-route footer: keeps its links but continues the dawn scene — transparent
+   where it overlaps the risen-graves strip, deepening into the ink black below */
+.main-foot.on-dawn {
+  border-top: 0; margin-top: 0;
+  margin-top: calc(var(--sp-5) * -1);
+  background: linear-gradient(180deg, rgba(20, 20, 41, 0) 0%, rgba(20, 20, 41, 0.55) 30%, #0e0c0b 72%);
+  padding-top: calc(var(--sp-5) + var(--sp-4));
+}
 
 /* ---------- reduced motion: instant states, fully readable ---------- */
 @media (prefers-reduced-motion: reduce) {

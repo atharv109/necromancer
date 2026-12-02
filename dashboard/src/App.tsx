@@ -19,6 +19,19 @@ function RestoreScroll() {
   return null
 }
 
+// the footer must outlive route changes but blend into the home route's dawn
+// ending; .on-dawn is styled from home25d.css
+function HomeFoot() {
+  const { pathname } = useLocation()
+  return (
+    <footer className={'main-foot' + (pathname === '/' ? ' on-dawn' : '')}>
+      <NavLink to="/ledger">The full ledger</NavLink>
+      <a href={REPO}>GitHub repo</a>
+      <a href={`${REPO}/blob/main/DEVLOG.md`}>Devlog</a>
+    </footer>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -41,11 +54,7 @@ export default function App() {
           <Route path="/kiro" element={<Kiro />} />
           <Route path="*" element={<main className="ledger" id="content"><h1>Page not found</h1></main>} />
         </Routes>
-        <footer className="main-foot">
-          <NavLink to="/ledger">The full ledger</NavLink>
-          <a href={REPO}>GitHub repo</a>
-          <a href={`${REPO}/blob/main/DEVLOG.md`}>Devlog</a>
-        </footer>
+        <HomeFoot />
       </Suspense>
     </BrowserRouter>
   )
