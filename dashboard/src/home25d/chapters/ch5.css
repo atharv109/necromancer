@@ -1,0 +1,141 @@
+/* Chapter 5 — SPELLBOOK. Tokens only: --n-* (on .home25d), shell primitives
+   (.pin-wrap, .layer, .ch-heading, .mascot), styles.css root tokens. */
+
+/* scene: the crypt interior — the gothic stone wall, dimmed */
+.home25d .ch-spellbook .sb-sky img { filter: brightness(.42) saturate(.85); }
+
+/* the wheel: square, centred left. Ring art drifts slowly; rune markers stay
+   put so hover targets never move under the cursor */
+.home25d .ch-spellbook .sb-wheel {
+  position: absolute; left: 31%; top: 57%; translate: -50% -50%; z-index: 2;
+  width: min(64vh, 42vw); aspect-ratio: 1;
+}
+.home25d .ch-spellbook .sb-ring { position: absolute; inset: 0; }
+.home25d .ch-spellbook .sb-ring-art {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  animation: sb-spin 90s linear infinite;
+}
+@keyframes sb-spin { to { transform: rotate(360deg); } }
+
+/* rune markers: stone diamonds on the outer ring, placed by trig on --a */
+.home25d .ch-spellbook .sb-rune {
+  position: absolute;
+  left: calc(50% + 41% * cos(var(--a)) - 4.6%);
+  top: calc(50% + 41% * sin(var(--a)) - 4.6%);
+  width: 9.2%; aspect-ratio: 1; margin: 0; padding: 0;
+  border: 1px solid color-mix(in srgb, var(--bone) 35%, transparent);
+  background: color-mix(in srgb, var(--h-night) 78%, transparent);
+  rotate: 45deg; cursor: pointer;
+  transition: background .25s, border-color .25s;
+}
+.home25d .ch-spellbook .sb-rune.active {
+  background: color-mix(in srgb, var(--h-lantern) 26%, transparent);
+  border-color: var(--h-lantern);
+}
+/* glyph and count stay upright inside the rotated diamond */
+.home25d .ch-spellbook .sb-rune-glyph {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  rotate: -45deg; font-size: clamp(1rem, 2.2vw, 1.5rem); color: var(--n-text);
+  text-shadow: var(--n-text-shadow);
+}
+.home25d .ch-spellbook .sb-rune-count {
+  position: absolute; left: 50%; bottom: -1.9em; translate: -50% 0;
+  rotate: -45deg; font-family: var(--fraktur);
+  font-size: clamp(.95rem, 1.8vw, 1.25rem); color: var(--n-label);
+}
+.home25d .ch-spellbook .sb-rune-name {
+  position: absolute; left: 50%; bottom: -3.4em; translate: -50% 0; rotate: -45deg;
+  width: max-content; max-width: 13em; text-align: center;
+  font-size: var(--n-label-size); letter-spacing: var(--n-label-track);
+  text-transform: uppercase; color: var(--n-label); opacity: 0;
+  transition: opacity .25s;
+}
+.home25d .ch-spellbook .sb-rune:where(:hover, :focus-visible, [data-active='true']) .sb-rune-name { opacity: 1; }
+
+/* ghost sits at the wheel centre, over the ring's lantern */
+.home25d .ch-spellbook .sb-mascot {
+  position: absolute; left: 50%; top: 50%; translate: -50% -58%;
+  width: 12%; min-width: 56px; z-index: 3; height: auto;
+}
+
+/* the spell card aside (right column) */
+.home25d .ch-spellbook .sb-aside {
+  position: absolute; right: 5vw; top: 50%; translate: 0 -50%; z-index: 10;
+  width: min(34ch, 30vw);
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.home25d .ch-spellbook .sb-card {
+  border: 1px solid color-mix(in srgb, var(--bone) 26%, transparent);
+  background: color-mix(in srgb, var(--h-night) 80%, transparent);
+  box-shadow: 0 10px 40px rgba(10, 8, 6, .55);
+  padding: 1.2rem 1.3rem;
+}
+.home25d .ch-spellbook .sb-card-inner {
+  display: flex; flex-direction: column; gap: .28rem;
+  animation: sb-card-in .3s ease;
+}
+@keyframes sb-card-in { from { opacity: 0; transform: translateY(8px); } }
+.home25d .ch-spellbook .sb-card-name {
+  margin: 0 0 .3rem; font-family: var(--fraktur); font-weight: 400;
+  font-size: var(--n-tagline-size); line-height: 1.1; color: var(--n-text);
+}
+.home25d .ch-spellbook .sb-label {
+  margin: .35rem 0 0; font-size: var(--n-label-size);
+  letter-spacing: var(--n-label-track); text-transform: uppercase; color: var(--n-label);
+}
+.home25d .ch-spellbook .sb-card-row { margin: 0; font-size: var(--n-body-size); color: var(--n-text-dim); }
+.home25d .ch-spellbook .sb-card-souls {
+  margin: 0; font-family: var(--fraktur); font-weight: 400; line-height: 1;
+  font-size: clamp(2.2rem, 4vw, 3.4rem); color: var(--n-text);
+}
+.home25d .ch-spellbook .sb-card-sub { margin: 0; font-size: var(--n-label-size); color: var(--n-text-dim); }
+.home25d .ch-spellbook .sb-card-link {
+  margin-top: .5rem; font-size: var(--n-label-size); letter-spacing: var(--n-label-track);
+  text-transform: uppercase; color: var(--h-lantern);
+}
+/* versioneer highlight plaque */
+.home25d .ch-spellbook .sb-plaque {
+  margin: 0; padding: .8rem 1rem; border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--h-lantern) 45%, transparent);
+  background: color-mix(in srgb, var(--h-night) 78%, transparent);
+  font-size: var(--n-body-size); color: var(--n-text-dim);
+  box-shadow: 0 8px 30px rgba(10, 8, 6, .5);
+}
+
+/* head: the chapter's one question, answered in plain words */
+.home25d .ch-spellbook .sb-head {
+  position: absolute; left: 0; right: 0; top: calc(2.5vh + 108px); z-index: 10;
+  text-align: center; pointer-events: none; text-shadow: var(--n-text-shadow);
+}
+@media (min-width: 1001px) {
+  .home25d .ch-spellbook .sb-head { top: calc(2.5vh + 126px); }
+}
+@media (max-width: 720px) {
+  .home25d .ch-spellbook .sb-head { top: calc(2.5vh + 150px); }
+}
+.home25d .ch-spellbook .sb-head::before {
+  content: ''; position: absolute; z-index: -1; inset: -2rem -12vw -1.5rem;
+  background: var(--n-scrim);
+}
+
+/* phone: flow layout — head, wheel, then card; the section grows (not pinned) */
+@media (max-width: 720px) {
+  .home25d .ch-spellbook .pin-wrap {
+    height: auto; min-height: 100vh;
+    padding: calc(2vh + 150px) 4vw 3.5vh;
+    display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
+  }
+  .home25d .ch-spellbook .sb-head,
+  .home25d .ch-spellbook .sb-wheel,
+  .home25d .ch-spellbook .sb-aside { position: static; translate: 0 0; width: auto; }
+  .home25d .ch-spellbook .sb-wheel { width: min(80vw, 40vh); }
+  .home25d .ch-spellbook .sb-card { padding: 1rem; }
+  .home25d .ch-spellbook .sb-mascot { width: 14%; min-width: 48px; }
+  .home25d .ch-spellbook .sb-rune-name { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home25d .ch-spellbook .sb-ring-art { animation: none; }
+  .home25d .ch-spellbook .sb-card-inner { animation: none; }
+  .home25d .ch-spellbook .sb-mascot { animation: none; }
+}

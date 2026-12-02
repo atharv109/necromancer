@@ -5,6 +5,7 @@ import Lenis from 'lenis'
 import { useData } from '../catalog'
 import { GATE } from './geometry'
 import Ch4Rising from './chapters/Ch4Rising'
+import Ch5Spellbook from './chapters/Ch5Spellbook'
 import './home25d.css'
 
 type IndexData = {
@@ -202,6 +203,9 @@ export default function Home25D() {
 
       {/* 4 · THE RISING */}
       <Ch4Rising />
+
+      {/* 5 · SPELLBOOK */}
+      <Ch5Spellbook />
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
     </div>
