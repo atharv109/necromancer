@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useData } from '../catalog'
+import { useData } from '../../catalog'
+import './ch6.css'
 
 type KiroData = {
   specs: { folder: string; shortId: string; url: string; tasks: number; completed: number }[]
@@ -46,8 +47,7 @@ export default function Ch6Kiro() {
         scrollTrigger: { trigger: '.grimoire-row', start: 'top 82%', once: true },
         opacity: 0, y: 56, duration: 0.8, ease: 'power2.out', stagger: 0.16,
       })
-      // ghost bobs while it reads the open spec
-      gsap.to('.kiro-ghost', { y: -12, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' })
+      // the .mascot class carries the reading bob
     }, rootRef)
     return () => ctx.revert()
   }, [])
@@ -100,11 +100,14 @@ export default function Ch6Kiro() {
     <section className="ch ch-kiro" id="ch-kiro" data-chapter="kiro" ref={rootRef}>
       <div className="kiro-stage">
         {/* stone alcove backdrop, lit from below by the desk lantern */}
+        <div className="layer kiro-stone" aria-hidden="true">
+          <img src="/art/stone-gothic.webp" alt="" loading="lazy" />
+        </div>
         <div className="kiro-backdrop" aria-hidden="true" />
         <div className="kiro-lanternlight" aria-hidden="true" />
 
         <header className="kiro-head kiro-kicker">Chapter six · Built with Kiro</header>
-        <h2 className="kiro-head kiro-title">Built with Kiro</h2>
+        <h2 className="kiro-head ch-heading kiro-answer-title">Built with Kiro</h2>
         <p className="kiro-head kiro-answer">
           Kiro actually wrote it — every rule, every fix — and also wrote the rules that stopped itself from cheating.
         </p>
@@ -132,17 +135,9 @@ export default function Ch6Kiro() {
         </div>
 
         {/* the ghost sits at the edge of the alcove, reading the open spec */}
-        <div className="kiro-ghost" aria-hidden="true">
+        <div className="mascot kiro-ghost" aria-hidden="true">
           <img src="/art/ghost-sit.webp" alt="" width="168" height="192" loading="lazy" />
         </div>
-
-        <svg className="grain" aria-hidden="true">
-          <filter id="n25d-kiro">
-            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#n25d-kiro)" />
-        </svg>
       </div>
     </section>
   )
