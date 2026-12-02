@@ -1,0 +1,50 @@
+/* 3 · THE CLEARING — chapter styles. Tokens come from .home25d (home25d.css); invent none. */
+.home25d .ch-demo { min-height: 100vh; display: grid; place-items: center; padding: 14vh 1.5rem 10vh; }
+.home25d .demo-scene { position: relative; width: min(860px, 94vw); }
+.home25d .demo-ring {
+  position: absolute; z-index: 0; left: 50%; top: 54%; translate: -50% -50%;
+  width: 135%; opacity: .16; will-change: transform, opacity;
+}
+.home25d .ch-demo.raised .demo-ring { opacity: .5; }
+.home25d .demo-ghost {
+  position: absolute; z-index: 6; left: -9%; bottom: 4%; width: clamp(110px, 13vw, 190px);
+  animation: ch3-bob 3.4s ease-in-out infinite alternate;
+}
+@keyframes ch3-bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+.home25d .demo-stone { position: relative; z-index: 2; }
+.home25d .demo-stone-bg { width: 100%; display: block; filter: var(--n-stone-filter); }
+.home25d .demo-face { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; padding: 8% 6%; }
+.home25d .demo-label {
+  margin: 0; font-size: var(--n-body-size); letter-spacing: .04em; text-align: center;
+  color: var(--n-label); text-shadow: 0 1px 10px rgba(10,8,6,.8);
+}
+.home25d .demo-tally { margin: 1rem 0 0; text-align: center; line-height: 1; }
+.home25d .demo-tally-num {
+  font-family: var(--fraktur); font-size: clamp(4rem, 9vw, 7.5rem); color: var(--h-ember);
+  text-shadow: 0 2px 26px rgba(10,8,6,.8);
+}
+.home25d .demo-tally-cap { display: block; margin-top: .45rem; font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase; color: var(--ash); }
+.home25d .demo-crack { position: absolute; z-index: 3; left: 50%; top: 54%; translate: -50% -50%; width: 62%; opacity: .9; mix-blend-mode: screen; will-change: opacity, transform; }
+.home25d .demo-seal { position: absolute; z-index: 4; right: 12%; top: 8%; width: clamp(86px, 11vw, 150px); opacity: 0; will-change: transform, opacity; }
+.home25d .ch-demo.raised .demo-seal { opacity: 1; }
+.home25d .raise-btn {
+  margin-top: 1.6rem; padding: .85rem 2.2rem; font: inherit; font-size: var(--n-body-size); letter-spacing: .1em;
+  text-transform: uppercase; color: var(--h-night);
+  background: linear-gradient(180deg, #d8a35c, #b9813e);
+  border: 0; border-radius: 2px; cursor: pointer;
+  box-shadow: 0 4px 22px rgba(232,169,92,.35), inset 0 1px 0 rgba(255,236,200,.5);
+  transition: transform .2s;
+}
+.home25d .raise-btn:hover { transform: translateY(-2px); }
+.home25d .raise-btn:disabled { opacity: .45; cursor: default; transform: none; }
+.home25d .demo-caption {
+  margin: 3rem auto 0; max-width: 46ch; text-align: center; opacity: 0;
+  font-size: var(--n-body-size); line-height: 1.55; color: var(--n-text-dim);
+}
+.home25d .demo-caption.shown { opacity: 1; }
+.home25d .ch-demo.raised .demo-caption { opacity: 1; }
+
+/* reduced motion: end state readable immediately */
+@media (prefers-reduced-motion: reduce) {
+  .home25d .demo-ghost { animation: none; }
+}

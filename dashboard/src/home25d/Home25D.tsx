@@ -4,7 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { useData } from '../catalog'
 import { GATE } from './geometry'
-import './home25d.css'
+import './home25d.css' // before chapter imports: chapter css must be able to override shell primitives
+import Ch2How from './chapters/Ch2How'
+import Ch3Ezodf from './chapters/Ch3Ezodf'
 
 type IndexData = {
   stages: { label: string; count: number }[]
@@ -24,12 +26,11 @@ const CHAPTERS = [
 ]
 
 export default function Home25D() {
-  const rootRef = useRef<HTMLDivElement>(null)
-  const useDataResult = useData<IndexData>('index.json')
-  const data = useDataResult?.data
-  const ghostRef = useRef<HTMLDivElement>(null)
-  const lightRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const ghostRef = useRef<HTMLDivElement | null>(null)
+  const lightRef = useRef<HTMLDivElement | null>(null)
 
+  const data = useData<IndexData>('index.json')?.data
   const total = data?.stages?.find((s) => s.label === 'Brought back')?.count
 
   useLayoutEffect(() => {
@@ -48,8 +49,24 @@ export default function Home25D() {
       }
       ;(root as HTMLDivElement & { _lenis?: Lenis })._lenis = lenis
 
+      // rail: the active chapter follows the section under screen centre
+      ScrollTrigger.create({
+        trigger: root,
+        start: 0,
+        end: 'max',
+        onUpdate: () => {
+          const mid = window.scrollY + window.innerHeight * 0.5
+          document.querySelectorAll<HTMLElement>('.home25d .ch').forEach((section) => {
+            const id = section.id.replace('ch-', '')
+            const inView = mid >= section.offsetTop && mid < section.offsetTop + section.offsetHeight
+            document.querySelectorAll<HTMLButtonElement>('.home25d .rail button').forEach((b) => {
+              b.classList.toggle('active', b.dataset.ch === id && inView)
+            })
+          })
+        },
+      })
+
       if (reduced) {
-        // instant states: doors open, text visible
         gsap.set('.door-l', { rotationY: -108 })
         gsap.set('.door-r', { rotationY: 108 })
         gsap.set('.gate-glow', { opacity: 0.5 })
@@ -68,22 +85,27 @@ export default function Home25D() {
         },
       })
       heroTl
-        // doors swing open on their pillar hinges
-        .to('.door-l', { rotationY: -105, ease: 'power2.in' }, 0.04)
-        .to('.door-r', { rotationY: 105, ease: 'power2.in' }, 0.04)
-        .to('.gate-glow', { opacity: 0.55, ease: 'power1.in' }, 0.1)
-        // different layers move at different rates: the pass-through
-        .fromTo('.gate-wrap', { scale: 1 }, { scale: 2.3, ease: 'power1.in' }, 0)
-        .fromTo('.layer-silh', { scale: 1, yPercent: 0 }, { scale: 1.28, yPercent: 8, ease: 'power1.in' }, 0)
-        .fromTo('.layer-sky', { scale: 1.02 }, { scale: 1.14, ease: 'none' }, 0)
-        // text leaves before the threshold
-        .to('.hero-text', { opacity: 0, yPercent: -14, ease: 'power2.out' }, 0.05)
-        .to('.scroll-cue', { opacity: 0, ease: 'none' }, 0.02)
+        .to('.door-l', { rotationY: -105, ease: 'power2.in', duration: 0.79 }, 0.04)
+        .to('.door-r', { rotationY: 105, ease: 'power2.in', duration: 0.79 }, 0.04)
+        .to('.gate-glow', { opacity: 0.55, ease: 'power1.in', duration: 0.9 }, 0.1)
+        .fromTo('.gate-wrap', { scale: 1 }, { scale: 2.3, ease: 'power1.in', duration: 0.833 }, 0)
+        .fromTo('.layer-silh', { scale: 1, yPercent: 0 }, { scale: 1.28, yPercent: 8, ease: 'power1.in', duration: 0.833 }, 0)
+        .fromTo('.layer-sky', { scale: 1.02 }, { scale: 1.14, ease: 'none', duration: 0.833 }, 0)
+        // hero copy leaves within the first ~25% of the pass (t76 tweak)
+        .to('.hero-text', { opacity: 0, yPercent: -14, ease: 'power2.out', duration: 0.25 }, 0)
+        .to('.scroll-cue', { opacity: 0, ease: 'none', duration: 0.12 }, 0)
     }, rootRef)
+    // refresh once all chapter components have mounted their ScrollTriggers
+    ScrollTrigger.refresh()
     return () => ctx.revert()
+  }, [total])
+
+  useEffect(() => {
+    const t = setTimeout(() => ScrollTrigger.refresh(), 400)
+    return () => clearTimeout(t)
   }, [])
 
-  // ---------- cursor ghost + lantern ----------
+  // ---------- cursor ghost + lantern (hero + everywhere) ----------
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const touch = !window.matchMedia('(hover: hover)').matches
@@ -98,7 +120,6 @@ export default function Home25D() {
     }
     const pos = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.58 }
     const target = { x: pos.x, y: pos.y }
-    // visible near the gate from first paint; from then on it follows the mouse
     gsap.set([ghost, light], { opacity: 1 })
     const onMove = (e: MouseEvent) => {
       target.x = e.clientX
@@ -152,7 +173,6 @@ export default function Home25D() {
             <div className="layer layer-silh"><img src="/art/silhouettes.webp" alt="" /></div>
             <div className="gate-wrap">
               <div className="gate-glow" aria-hidden="true" />
-              {/* doors first: the gate-frame layer draws above them and hides the top corners */}
               <div
                 className="door door-l"
                 style={{
@@ -188,18 +208,25 @@ export default function Home25D() {
               </p>
             </div>
             <p className="scroll-cue">Scroll to enter</p>
-            <svg className="grain" aria-hidden="true">
-              <filter id="n25d">
-                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
-                <feColorMatrix type="saturate" values="0" />
-              </filter>
-              <rect width="100%" height="100%" filter="url(#n25d)" />
-            </svg>
           </div>
         </div>
       </section>
 
+      {/* 2 · THE RITE */}
+      <Ch2How />
+      {/* 3 · THE CLEARING */}
+      <Ch3Ezodf />
+
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
+
+      {/* grain over everything */}
+      <svg className="grain" aria-hidden="true">
+        <filter id="n25d">
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#n25d)" />
+      </svg>
     </div>
   )
 }
