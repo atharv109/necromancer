@@ -25,6 +25,7 @@ export default function Scoreboard() {
   return (
     <main className="ledger" id="content">
       <h1 className="ledger-title">The Register</h1>
+      <p>Every verdict was produced by engine tree <span className="mono">01d5171c</span>, with tiers assigned by report.py <span className="mono">31046ec954</span> and import-data.mjs <span className="mono">25cbb62035</span></p>
       {funnel?.error && <p role="alert">Could not load the register. {funnel.error}</p>}
       {!funnel && <p role="status">Loading register…</p>}
       {funnel?.data && (

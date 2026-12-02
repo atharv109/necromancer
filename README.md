@@ -18,3 +18,5 @@ See `.kiro/steering/migration-policy.md` — the one policy that governs everyth
 - Fix only source.
 - One migration rule per change.
 - A package counts as **revived** only if its original tests pass unchanged.
+
+Every verdict was produced by engine tree 01d5171c, with tiers assigned by report.py 31046ec954 and import-data.mjs 25cbb62035
