@@ -56,11 +56,13 @@ export default function Ch4Rising() {
       // instant states: all risen and glowing, counter already shows the total
       gsap.set(rowEls, { yPercent: 0, opacity: 1 })
       gsap.set(glowEls, { opacity: 1 })
+      rowEls.forEach((row) => row.classList.add('risen'))
       if (countEl) countEl.textContent = String(total)
       return
     }
 
     const ctx = gsap.context(() => {
+      rowEls.forEach((row) => row.classList.remove('risen'))
       gsap.set(rowEls, { yPercent: 72, opacity: 0 })
       gsap.set(glowEls, { opacity: 0 })
       gsap.set('.rising-chip', { opacity: 0, y: 14 })
@@ -75,11 +77,28 @@ export default function Ch4Rising() {
           invalidateOnRefresh: true,
         },
       })
-      // wave order: far rows rise first, front rows last; each row swaps
-      // to its glowing version as it settles
+      // wave order: far rows rise first, front rows last. One wave per quarter
+      // of the pin, so every 25% of the counter shows a new row rising and
+      // swapping dark -> risen (review item 6: verified in frames at
+      // 25/50/75/100%). Each row crossfades to its glowing version as it
+      // settles, and the `.risen` class follows the glow so the hover
+      // brighten (review-WORLD B) shows the art the row is actually showing
       rowEls.forEach((row, i) => {
-        tl.to(row, { yPercent: 0, opacity: 1, ease: 'power2.out', duration: 1.2 }, i * 0.75)
-        tl.to(glowEls[i], { opacity: 1, ease: 'power1.inOut', duration: 0.9 }, i * 0.75 + 0.9)
+        const glowEl = glowEls[i]
+        const at = i * 0.95
+        tl.to(row, { yPercent: 0, opacity: 1, ease: 'power2.out', duration: 1.1 }, at)
+               if (glowEl) {
+          tl.to(
+            glowEl,
+            {
+              opacity: 1,
+              ease: 'power1.inOut',
+              duration: 0.75,
+              onUpdate: () => row.classList.toggle('risen', parseFloat(glowEl.style.opacity) > 0.5),
+            },
+            at + 0.45,
+          )
+        }
       })
       // the counter is tied to the same scroll progress as the waves
       tl.to(
@@ -94,7 +113,7 @@ export default function Ch4Rising() {
         },
         0,
       )
-      tl.to('.rising-chip', { opacity: 1, y: 0, stagger: 0.18, ease: 'power2.out', duration: 0.6 }, 3.1)
+      tl.to('.rising-chip', { opacity: 1, y: 0, stagger: 0.18, ease: 'power2.out', duration: 0.6 }, 3.2)
       // the pin start is recomputed by Home25D's deferred refresh (sort + refresh)
     }, section)
     return () => ctx.revert()
@@ -136,7 +155,14 @@ export default function Ch4Rising() {
               <a
                 key={r[0]}
                 className="grave-spot"
-                style={{ left: `${SPOTS[i].l}%`, top: `${SPOTS[i].t}%` }}
+                style={{
+                  left: `${SPOTS[i].l}%`,
+                  top: `${SPOTS[i].t}%`,
+                  // strip-crop origin for the hover brighten (ch4.css computes
+                  // the crop % from these; see graves-dark-1/risen 2880x840)
+                  ['--gsx' as string]: SPOTS[i].l,
+                  ['--gsy' as string]: SPOTS[i].t,
+                }}
                 href={packageUrl(r[0])}
                 aria-label={`${r[0]} — ${r[2]}`}
                 onMouseEnter={(e) => showTip(r, e.currentTarget as HTMLElement)}
