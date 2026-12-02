@@ -1,0 +1,179 @@
+/* Chapter 7 · EXPLORE + LINKS — the DAWN ending.
+   Built ONLY on the shared chapter tokens (--n-*), the shell primitives
+   (.layer, .pin-wrap, .ch-heading.on-dawn) and base tokens. Text scrims use
+   var(--n-scrim); no new label/colour values. The dawn plate carries the
+   chapter: warm light, but type stays on the same ink system. */
+
+.home25d .ch-explore .explore-stage {
+  position: relative; height: 100vh; overflow: hidden;
+  background: var(--h-night);
+}
+
+/* dawn plate: the horizon sits low, the plate is oversized so the
+   scrubbed settle has room to move */
+.home25d .ch-explore .explore-sky { inset: -12% 0 0 0; }
+.home25d .ch-explore .explore-sky > img {
+  width: 100%; height: 112%; object-fit: cover; object-position: center 72%;
+}
+
+/* the sun's own light, pooled on the painted sun (left horizon of the plate) */
+.home25d .ch-explore .explore-glow {
+  position: absolute; left: 24%; top: 58%;
+  width: 68vw; height: 60vh; translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 42% at 50% 50%,
+    color-mix(in srgb, var(--h-lantern) 34%, transparent) 0%,
+    color-mix(in srgb, var(--h-lantern) 10%, transparent) 48%, transparent 74%);
+  mix-blend-mode: screen;
+}
+
+/* risen graves along the bottom, standing in the light */
+.home25d .ch-explore .explore-graves { inset: auto 0 0 0; height: 34vh; }
+.home25d .ch-explore .explore-graves > img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center bottom;
+  filter: var(--n-stone-filter);
+}
+
+/* readable dawn text: the shadow scrim from the hero, plus a soft warm veil */
+.home25d .ch-explore .explore-scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--h-night) 72%, transparent) 0%,
+      color-mix(in srgb, var(--h-night) 18%, transparent) 46%,
+      color-mix(in srgb, var(--h-night) 55%, transparent) 100%);
+}
+
+/* ---------- heading + the plain-words answer ---------- */
+.home25d .ch-explore .explore-head {
+  position: relative; z-index: 10;
+  max-width: 62rem; margin-left: auto; margin-right: auto; text-align: center;
+}
+/* the heading carries .explore-head too: top margin + auto side margins */
+.home25d .ch-explore .ch-heading { margin: calc(70px + 4vh) auto 0; }
+.home25d .ch-explore .explore-answer {
+  margin-top: .55rem;
+  font-size: var(--n-tagline-size); line-height: 1.4;
+  color: var(--n-text);
+  text-shadow: var(--n-text-shadow);
+}
+@media (min-width: 1001px) {
+  .home25d .ch-explore .explore-head { margin-top: calc(126px + 3vh); }
+}
+
+/* ---------- the ledger plaque (search) ---------- */
+.home25d .ch-explore .explore-plaque {
+  position: relative; z-index: 12;
+  width: min(92vw, 44rem); margin: clamp(1rem, 2.6vh, 2rem) auto 0;
+}
+/* plaque art frames it; the panel content sits inside the carved field */
+.home25d .ch-explore .plaque-art {
+  position: absolute; inset: -3.2% -2.4%; width: 104.8%; height: 106.4%;
+  pointer-events: none;
+  filter: var(--n-stone-filter);
+}
+.home25d .ch-explore .plaque-inside { position: relative; padding: 2.4rem 2rem 1.6rem; }
+.home25d .ch-explore .plaque-label {
+  display: block; text-align: center;
+  font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
+  color: var(--n-label);
+}
+/* the carved slot */
+.home25d .ch-explore .explore-search {
+  display: block; width: 100%; box-sizing: border-box;
+  margin: .7rem auto 0;
+  padding: .72rem 1rem;
+  background: color-mix(in srgb, var(--h-night) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bone) 40%, transparent);
+  border-radius: 3px;
+  font: inherit; font-size: var(--n-body-size);
+  color: var(--n-text);
+  caret-color: var(--h-lantern);
+  outline: none;
+}
+.home25d .ch-explore .explore-search::placeholder { color: color-mix(in srgb, var(--n-text-dim) 60%, transparent); }
+.home25d .ch-explore .explore-search:focus {
+  border-color: color-mix(in srgb, var(--h-lantern) 65%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--h-lantern) 40%, transparent);
+}
+.home25d .ch-explore .explore-results { margin-top: .55rem; }
+.home25d .ch-explore .explore-hit {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  padding: .32rem .6rem;
+  text-decoration: none;
+  color: var(--n-text);
+}
+.home25d .ch-explore .explore-hit:hover { background: color-mix(in srgb, var(--h-lantern) 12%, transparent); }
+.home25d .ch-explore .hit-name {
+  font-size: var(--n-body-size);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.home25d .ch-explore .hit-meta {
+  flex: none; font-size: var(--n-label-size); letter-spacing: var(--n-label-track);
+  text-transform: uppercase; color: var(--n-text-dim);
+}
+.home25d .ch-explore .explore-count {
+  margin: .45rem 0 0; text-align: center;
+  font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
+  color: var(--n-text-dim);
+}
+
+/* ---------- the three doors out ---------- */
+.home25d .ch-explore .explore-links {
+  position: relative; z-index: 12;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: clamp(.8rem, 1.6vw, 1.4rem);
+  margin: clamp(1.2rem, 3vh, 2.2rem) auto 0;
+  padding: 0 1.5rem;
+  max-width: 60rem;
+}
+.home25d .ch-explore .explore-door {
+  display: flex; flex-direction: column; align-items: center; gap: .18rem;
+  flex: 1 1 12rem; max-width: 17rem;
+  padding: .95rem 1.2rem;
+  text-decoration: none; text-align: center;
+  background: color-mix(in srgb, var(--h-night) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bone) 34%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--h-night) 45%, transparent);
+}
+.home25d .ch-explore .explore-door:hover {
+  border-color: color-mix(in srgb, var(--h-lantern) 55%, transparent);
+}
+.home25d .ch-explore .door-title {
+  font-family: var(--fraktur);
+  font-size: calc(var(--n-body-size) + .2rem); line-height: 1.2;
+  color: var(--n-text);
+}
+.home25d .ch-explore .door-sub {
+  font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
+  color: var(--n-text-dim);
+}
+/* the video door is an until-Dec-3 placeholder: keep it visibly not-a-link */
+.home25d .ch-explore .explore-door[data-placeholder="true"] {
+  border-style: dashed;
+  opacity: .78;
+  cursor: default;
+}
+
+/* ---------- mascot: the ghost waves goodbye ---------- */
+.home25d .ch-explore .explore-ghost {
+  bottom: 5vh; right: clamp(1rem, 6vw, 6rem);
+  width: clamp(104px, 11vw, 168px);
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--h-lantern) 25%, transparent));
+}
+.home25d .ch-explore .explore-ghost img { width: 100%; height: auto; display: block; }
+
+/* phones: plaque full-width, ghost tucked behind the links */
+@media (max-width: 720px) {
+  .home25d .ch-explore .explore-plaque { width: min(96vw, 44rem); }
+  .home25d .ch-explore .plaque-inside { padding: 1.9rem 1.1rem 1.2rem; }
+  .home25d .ch-explore .hit-meta { display: none; }
+  .home25d .ch-explore .explore-ghost { width: 84px; opacity: .85; bottom: 3vh; }
+  .home25d .ch-explore .explore-links { padding: 0 2.4rem; }
+}
+
+/* reduced motion: no pin means the stage is a normal 100vh scroll stop */
+@media (prefers-reduced-motion: reduce) {
+  .home25d .ch-explore .pin-wrap { height: auto; min-height: 100vh; }
+  .home25d .ch-explore .explore-stage { height: auto; min-height: 100vh; padding-bottom: 4vh; }
+}

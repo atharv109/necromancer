@@ -9,6 +9,7 @@ import Ch2How from './chapters/Ch2How'
 import Ch3Ezodf from './chapters/Ch3Ezodf'
 import Ch4Rising from './chapters/Ch4Rising'
 import Ch6Kiro from './chapters/Ch6Kiro'
+import Ch7Explore from './chapters/Ch7Explore'
 
 type IndexData = {
   stages: { label: string; count: number }[]
@@ -226,6 +227,9 @@ export default function Home25D() {
       <Ch4Rising />
       {/* 6 · BUILT WITH KIRO */}
       <Ch6Kiro />
+
+      {/* 7 · EXPLORE + LINKS (dawn ending) */}
+      <Ch7Explore />
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
 

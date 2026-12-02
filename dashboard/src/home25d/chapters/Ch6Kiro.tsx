@@ -21,6 +21,9 @@ const REPO = 'https://github.com/atharv109/necromancer'
  */
 export default function Ch6Kiro() {
   const rootRef = useRef<HTMLElement>(null)
+  // ScrollTriggers for the reveal (starts recompute after late layout shifts;
+  // see Ch7Explore for why a global refresh is not enough)
+  const stRef = useRef<ScrollTrigger[]>([])
   const kiroResult = useData<KiroData>('kiro.json')
   const kiro = kiroResult?.data
 
@@ -38,17 +41,43 @@ export default function Ch6Kiro() {
 
     const ctx = gsap.context(() => {
       // title answers first; the grimoire pages rise in as you reach them
-      gsap.from('.kiro-head', {
+      const heads = gsap.from('.kiro-head', {
         scrollTrigger: { trigger: root, start: 'top 70%', once: true },
         opacity: 0, y: 32, duration: 0.9, ease: 'power2.out', stagger: 0.12,
       })
-      gsap.from('.grimoire-page', {
+      const pages = gsap.from('.grimoire-page', {
         scrollTrigger: { trigger: '.grimoire-row', start: 'top 82%', once: true },
         opacity: 0, y: 56, duration: 0.8, ease: 'power2.out', stagger: 0.16,
       })
-      // the .mascot class carries the reading bob
+      // remember the triggers so late layout shifts can recompute their starts
+      stRef.current = [heads.scrollTrigger, pages.scrollTrigger].filter(Boolean) as ScrollTrigger[]
     }, rootRef)
     return () => ctx.revert()
+  }, [])
+
+  // child-first mount: our starts were computed before the hero's pin-spacer;
+  // recompute our own triggers after fonts and the full load settle in
+  useLayoutEffect(() => {
+    let cancelled = false
+    let timer: number | undefined
+    const refresh = () => {
+      if (!cancelled) for (const st of stRef.current) st.refresh()
+    }
+    const debounced = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(refresh, 250)
+    }
+    const raf = requestAnimationFrame(() => requestAnimationFrame(refresh))
+    document.fonts?.ready?.then(refresh)
+    window.addEventListener('load', refresh)
+    window.addEventListener('resize', debounced)
+    return () => {
+      cancelled = true
+      cancelAnimationFrame(raf)
+      window.clearTimeout(timer)
+      window.removeEventListener('load', refresh)
+      window.removeEventListener('resize', debounced)
+    }
   }, [])
 
   const pages = [
