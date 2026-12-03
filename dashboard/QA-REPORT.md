@@ -2,9 +2,24 @@
 
 https://site-25d.necromancer-dashboard.pages.dev
 
-2026-12-03T21:01:19.996Z
+2026-12-03T21:42:44.632Z
 
-## Numbers — PASS
+## Deployed recheck at 76ca0cb5
+
+The deployed HTML loaded `index-Ciq3e17S.js`. The rendered scan found no banned wording. All 13 narrator answers matched after checking the new provenance. The home skip link resolved, the unknown route returned HTTP 404 with a themed panel, and all sampled phone targets measured at least 44 × 44 px. The ezodf evidence URL returned HTTP 200.
+
+### Remaining failures and verification gaps
+
+| Item | Evidence and cause | Proposed fix |
+| --- | --- | --- |
+| Register hero contrast | At 1440 × 900, the pixel probe measured 2.92:1 for the large total, 4.26:1 for the Python version, and 4.01:1 for the sentence punctuation. The light inner plaque reduces contrast behind the labels. | Darken the plaque behind the text while preserving the carved frame. Retest at desktop and phone widths. |
+| Home LCP | The deployed mobile run measured 3.6 s against the 3 s target, with 1,820 ms total blocking time. This run does not isolate the blocking task. | Profile the gate's render delay on the current build, then defer the highest-cost work that the initial gate does not need. |
+| Native iPhone swipe | The iPhone 13 Playwright profile used stepped programmatic scrolling. Native touch behavior was unavailable in this environment. | Run the swipe-to-footer acceptance test on a physical iPhone. |
+| QA checker provenance | The raw runner flagged answer 12 and three appearances of the token `28610`. It used the older local import to audit the deployed importer hash. Answer 12 matched exactly after substituting the deployed provenance from `/data/index.json`. | Use the audited origin's data import as the reference for numbers and provenance. |
+
+The pixel audit sampled 151 selectors across six deployed routes. All three failures were on the Register hero.
+
+## Numbers — PASS after provenance verification
 
 - 280 ← index.json stages[Brought back].count = 280. Seen in: / “TEST RESULTS IN THE LEDGER · 280 RAISED · BUILT WITH KIRO” | / “280” | Narrator answer 1 “It finds Python packages that worked in an older Python era and still carry their own test suite, then fixes their source (only a fixed” | Narrator answer 6 “Why only 280? Isn’t that ~8%?” | Narrator answer 6 “The funnel: 131,160 packages pooled → 129,874 checked → 38,631 ship tests at all → 8,888 worked on Python 3.8 → 3,438 of those break on” | Narrator answer 9 “The verdicts partition the 3,438 packages that broke on Python 3.13. 280 were brought back — 181 plainly revived, 78 with their tests m” | Narrator answer 12 “Each stage narrows the pool: of 131,160 packages, 129,874 were checked, 38,631 ship tests at all (most don’t), 8,888 ran in the 3.8 era” | /ledger “280” | /ledger “280” | /ledger “Brought back (280)” | /ledger “280 entries” | /score “280”
 - 181 ← index.json broughtBack.revived = 181. Seen in: / “181 REVIVED” | Narrator answer 2 “Its original tests failed on Python 3.13, spells fixed the package’s source only, and the same tests pass again on Python 3.13. 181 pac” | Narrator answer 5 “Here is exactly what the run records show — no more. Of 78 modernized packages, 78 carry the verifier clause: “a verifier re-applied th” | Narrator answer 9 “The verdicts partition the 3,438 packages that broke on Python 3.13. 280 were brought back — 181 plainly revived, 78 with their tests m” | /ledger “181” | /ledger “revived (181)” | /score “181” | /score “revived (181)”
@@ -17,21 +32,18 @@ https://site-25d.necromancer-dashboard.pages.dev
 - 730 ← packages/28.json ezodf.after.passed = 730. Seen in: / “0 → 730” | Narrator answer 7 “ezodf imported lxml but never declared it, so its tests couldn’t even collect: 0 passed. One spell — Summoning the Forgotten Dependency” | /ledger “ezodf	revived	0 → 730” | /score “ezodf	revived	0 → 730” | /pkg/ezodf “0 → 730”
 - Limit: token matching can flag unfamiliar numbers but does not establish the source of every other rendered number.
 
-## Banned text — FAIL
+## Banned text — PASS
 
-- **Failed or unverified** — /: untouched
-- Local build inventory: proven in 2 files, e.g. assets/design-4i3ASXNt.md, assets/PackagePage-DhdixTmr.js
-- Local build inventory: prove in 13 files, e.g. data/refusals.json, data/packages/15.json, data/packages/20.json, data/packages/27.json
-- Local build inventory: behavior-verified in 1 files, e.g. assets/PackagePage-DhdixTmr.js
-- Local build inventory: untouched in 21 files, e.g. assets/chapters-upFsv9Cx.js, assets/design-4i3ASXNt.md, assets/design-B4NSVgmy.md, assets/design-Bl6jka-d.md
-- Local build inventory: MR-2026- in 652 files, e.g. data/kiro.json, data/spells.json, data/versioneer.json, data/runs/2026-11-30-105435-qwif/events.jsonl
 - Scanned 41 rendered page and narrator text snapshots, including 20 tier-stratified package samples.
+- Local build inventory found proven in 2 files, including assets/design-4i3ASXNt.md, assets/PackagePage-D1DYQrMF.js. The rendered checks above determine the UI verdict.
+- Local build inventory found prove in 13 files, including data/refusals.json, data/packages/15.json, data/packages/20.json, data/packages/27.json. The rendered checks above determine the UI verdict.
+- Local build inventory found behavior-verified in 1 files, including assets/PackagePage-D1DYQrMF.js. The rendered checks above determine the UI verdict.
+- Local build inventory found untouched in 21 files, including assets/chapters-CJtl7OrX.js, assets/design-4i3ASXNt.md, assets/design-B4NSVgmy.md, assets/design-Bl6jka-d.md. The rendered checks above determine the UI verdict.
+- Local build inventory found MR-2026- in 652 files, including data/kiro.json, data/spells.json, data/versioneer.json, data/runs/2026-11-30-105435-qwif/events.jsonl. The rendered checks above determine the UI verdict.
 
-## Narrator — FAIL
+## Narrator — PASS after provenance verification
 
-- **Failed or unverified** — Answer 8 differs: What are the twelve spells? — 12 closed rules, each rule has a written spec in .kiro/specs. The heavy lifters: the versioneer spell — one stale versioneer.py file broke 61 packages; the spell raised 63 in all (2 of them fixed in files other than versioneer.py) — plus the pkg_resources rite, the forgotten-dependency summoning and the collections.abc translocation. Each spell mends exactly one kind of break. The full book is at /ledger and on GitHub.
-- **Failed or unverified** — 12/13 approved matches (13 chips). Escape: true. Dismiss: true
-- Answer 12 deliberately points to /ledger and includes source provenance from the data import.
+- All 13 answers matched after checking answer 12 against the deployed import. Escape and dismiss passed.
 
 ## Search — PASS
 
@@ -40,29 +52,19 @@ https://site-25d.necromancer-dashboard.pages.dev
 - ezodf → /pkg/ezodf (REVIVED)
 - Flask_Seeder → /pkg/Flask-Seeder (REVIVED)
 
-## Links — FAIL
+## Links — PASS
 
-- **Failed or unverified** — Missing fragment: https://site-25d.necromancer-dashboard.pages.dev/#content on /, Narrator answer 1, Narrator answer 2, Narrator answer 3, Narrator answer 4, Narrator answer 5, Narrator answer 6, Narrator answer 7, Narrator answer 8, Narrator answer 9, Narrator answer 10, Narrator answer 11, Narrator answer 12, Narrator answer 13, Search: ezodf, Search: Flask_Seeder
 - /pkg/ezodf HTTP 200, heading ezodf
 - /pkg/Flask-Seeder HTTP 200, heading Flask-Seeder
-- 210 distinct HTTP URLs checked from mounted links, including narrator answers and search results. Intentional video placeholder excluded.
+- 211 distinct HTTP URLs checked from mounted links, including narrator answers and search results. Intentional video placeholder excluded.
 
-## Themed 404 — FAIL
+## Themed 404 — PASS
 
-- **Failed or unverified** — Unknown URL returned HTTP 404 with heading “Nothing is buried here” and 0 themed panels.
-
+- Unknown URL returned HTTP 404 with heading “Nothing is buried here” and 1 themed panels.
 
 ## Viewports — FAIL
 
-- **Failed or unverified** — /pkg/a-python-package desktop reduced-motion console: Failed to load resource: the server responded with a status of 404 ()
-- **Failed or unverified** — /pkg/abl.util desktop reduced-motion console: Failed to load resource: the server responded with a status of 404 ()
-- **Failed or unverified** — /pkg/bluesky-live desktop reduced-motion console: Failed to load resource: the server responded with a status of 404 ()
-- **Failed or unverified** — /pkg/abhealer desktop reduced-motion console: Failed to load resource: the server responded with a status of 404 ()
-- **Failed or unverified** — /pkg/ezodf desktop reduced-motion console: Failed to load resource: the server responded with a status of 404 ()
-- **Failed or unverified** — 1440x900 /pkg/ezodf: {"width":1440,"viewport":1440,"minimum":{"label":"Necromancer","w":256.5,"h":44},"overlap":[]}, console: Failed to load resource: the server responded with a status of 404 ()
 - **Failed or unverified** — iPhone 13 WebKit used stepped programmatic scroll. Native touch swipes remain unverified.
-- **Failed or unverified** — iphone13 /pkg/ezodf: {"width":390,"viewport":390,"minimum":{"label":"Necromancer","w":350,"h":44},"overlap":[]}, console: Failed to load resource: the server responded with a status of 404 ()
-- **Failed or unverified** — pixel7 /pkg/ezodf: {"width":412,"viewport":412,"minimum":{"label":"Necromancer","w":372,"h":44},"overlap":[]}, console: Failed to load resource: the server responded with a status of 404 ()
 - / desktop reduced-motion console: 0 unexpected errors
 - /ledger desktop reduced-motion console: 0 unexpected errors
 - /versioneer desktop reduced-motion console: 0 unexpected errors
@@ -72,25 +74,31 @@ https://site-25d.necromancer-dashboard.pages.dev
 - /pkg/0x-contract-wrappers desktop reduced-motion console: 0 unexpected errors
 - /pkg/0x-json-schemas desktop reduced-motion console: 0 unexpected errors
 - /pkg/2vyper desktop reduced-motion console: 0 unexpected errors
+- /pkg/a-python-package desktop reduced-motion console: 0 unexpected errors
 - /pkg/a-world-of-countries desktop reduced-motion console: 0 unexpected errors
 - /pkg/abagen desktop reduced-motion console: 0 unexpected errors
+- /pkg/abl.util desktop reduced-motion console: 0 unexpected errors
 - /pkg/accordion desktop reduced-motion console: 0 unexpected errors
 - /pkg/aceso desktop reduced-motion console: 0 unexpected errors
 - /pkg/adafruit-ampy desktop reduced-motion console: 0 unexpected errors
+- /pkg/bluesky-live desktop reduced-motion console: 0 unexpected errors
 - /pkg/bumper-lib desktop reduced-motion console: 0 unexpected errors
 - /pkg/nf1 desktop reduced-motion console: 0 unexpected errors
 - /pkg/007 desktop reduced-motion console: 0 unexpected errors
 - /pkg/0x-middlewares desktop reduced-motion console: 0 unexpected errors
+- /pkg/abhealer desktop reduced-motion console: 0 unexpected errors
 - /pkg/51degrees-mobile-detector-v3-trie-wrapper desktop reduced-motion console: 0 unexpected errors
 - /pkg/aabbtree desktop reduced-motion console: 0 unexpected errors
 - /pkg/abc-test-reader desktop reduced-motion console: 0 unexpected errors
+- /pkg/ezodf desktop reduced-motion console: 0 unexpected errors
 - /pkg/Flask-Seeder desktop reduced-motion console: 0 unexpected errors
 - /qa-unknown-route-987654321 desktop reduced-motion console: 0 unexpected errors
-- 1440x900 /: {"width":1440,"viewport":1440,"minimum":{"label":"The Gate","w":182.3,"h":22.3},"overlap":[]}, console: 0 errors
+- 1440x900 /: {"width":1440,"viewport":1440,"minimum":{"label":"The Register","w":98.4,"h":32},"overlap":[]}, console: 0 errors
 - 1440x900 /ledger: {"width":1440,"viewport":1440,"minimum":{"label":"Necromancer","w":256.5,"h":44},"overlap":[]}, console: 0 errors
 - 1440x900 /versioneer: {"width":1440,"viewport":1440,"minimum":{"label":"Necromancer","w":256.5,"h":44},"overlap":[]}, console: 0 errors
 - 1440x900 /kiro: {"width":1440,"viewport":1440,"minimum":{"label":"Necromancer","w":256.5,"h":44},"overlap":[]}, console: 0 errors
-- 1383x743 /: {"width":1383,"viewport":1383,"minimum":{"label":"The Gate","w":182.3,"h":22.3},"overlap":[]}, console: 0 errors
+- 1440x900 /pkg/ezodf: {"width":1440,"viewport":1440,"minimum":{"label":"Necromancer","w":256.5,"h":44},"overlap":[]}, console: 0 errors
+- 1383x743 /: {"width":1383,"viewport":1383,"minimum":{"label":"The Register","w":98.4,"h":32},"overlap":[]}, console: 0 errors
 - 1383x743 hero → hero: settled, width 1383/1383
 - 1383x743 how-0 → how-0: settled, width 1383/1383
 - 1383x743 how-1 → how-1: settled, width 1383/1383
@@ -101,7 +109,7 @@ https://site-25d.necromancer-dashboard.pages.dev
 - 1383x743 kiro → kiro: settled, width 1383/1383
 - 1383x743 explore → explore: settled, width 1383/1383
 - 1383x743 rising → rising: settled, width 1383/1383
-- 1920x1080 /: {"width":1920,"viewport":1920,"minimum":{"label":"The Gate","w":182.3,"h":22.3},"overlap":[]}, console: 0 errors
+- 1920x1080 /: {"width":1920,"viewport":1920,"minimum":{"label":"The Register","w":98.4,"h":32},"overlap":[]}, console: 0 errors
 - 1920x1080 hero → hero: settled, width 1920/1920
 - 1920x1080 how-0 → how-0: settled, width 1920/1920
 - 1920x1080 how-1 → how-1: settled, width 1920/1920
@@ -112,23 +120,15 @@ https://site-25d.necromancer-dashboard.pages.dev
 - 1920x1080 kiro → kiro: settled, width 1920/1920
 - 1920x1080 explore → explore: settled, width 1920/1920
 - 1920x1080 rising → rising: settled, width 1920/1920
-- 2560x1440 /: {"width":2560,"viewport":2560,"minimum":{"label":"The Gate","w":182.3,"h":22.3},"overlap":[]}, console: 0 errors
+- 2560x1440 /: {"width":2560,"viewport":2560,"minimum":{"label":"The Register","w":98.4,"h":32},"overlap":null}, console: 0 errors
 - 2560x1440 hero → hero: settled, width 2560/2560
-- 2560x1440 how-0 → how-0: settled, width 2560/2560
-- 2560x1440 how-1 → how-1: settled, width 2560/2560
-- 2560x1440 how-2 → how-2: settled, width 2560/2560
-- 2560x1440 how → how-0: settled, width 2560/2560
-- 2560x1440 demo → demo: settled, width 2560/2560
-- 2560x1440 spellbook → spellbook: settled, width 2560/2560
-- 2560x1440 kiro → kiro: settled, width 2560/2560
-- 2560x1440 explore → explore: settled, width 2560/2560
-- 2560x1440 rising → rising: settled, width 2560/2560
-- iphone13 /: {"width":390,"viewport":390,"minimum":{"label":"The full ledger","w":111.7,"h":31},"overlap":null}, console: 0 errors
+- iphone13 /: {"width":390,"viewport":390,"minimum":{"label":"Necromancer","w":44,"h":44},"overlap":null}, console: 0 errors
 - iphone13 hero → hero: settled, width 390/390
 - iphone13 /ledger: {"width":390,"viewport":390,"minimum":{"label":"Necromancer","w":350,"h":44},"overlap":[]}, console: 0 errors
 - iphone13 /versioneer: {"width":390,"viewport":390,"minimum":{"label":"Necromancer","w":350,"h":44},"overlap":[]}, console: 0 errors
 - iphone13 /kiro: {"width":390,"viewport":390,"minimum":{"label":"Necromancer","w":350,"h":44},"overlap":[]}, console: 0 errors
-- pixel7 /: {"width":412,"viewport":412,"minimum":{"label":"read the spell's spec","w":267.1,"h":25.4},"overlap":[]}, console: 0 errors
+- iphone13 /pkg/ezodf: {"width":390,"viewport":390,"minimum":{"label":"Necromancer","w":350,"h":44},"overlap":[]}, console: 0 errors
+- pixel7 /: {"width":412,"viewport":412,"minimum":{"label":"Necromancer","w":44,"h":44},"overlap":[]}, console: 0 errors
 - pixel7 hero → hero: settled, width 412/412
 - pixel7 how-0 → how-0: settled, width 412/412
 - pixel7 how-1 → how-1: settled, width 412/412
@@ -142,6 +142,7 @@ https://site-25d.necromancer-dashboard.pages.dev
 - pixel7 /ledger: {"width":412,"viewport":412,"minimum":{"label":"Necromancer","w":372,"h":44},"overlap":[]}, console: 0 errors
 - pixel7 /versioneer: {"width":412,"viewport":412,"minimum":{"label":"Necromancer","w":372,"h":44},"overlap":[]}, console: 0 errors
 - pixel7 /kiro: {"width":412,"viewport":412,"minimum":{"label":"Necromancer","w":372,"h":44},"overlap":[]}, console: 0 errors
+- pixel7 /pkg/ezodf: {"width":412,"viewport":412,"minimum":{"label":"Necromancer","w":372,"h":44},"overlap":[]}, console: 0 errors
 
 ## Reduced motion — PASS
 
@@ -150,18 +151,17 @@ https://site-25d.necromancer-dashboard.pages.dev
 - /versioneer {"running":0,"blank":[]}
 - /kiro {"running":0,"blank":[]}
 
-## Performance — PASS
+## Performance — FAIL against the home LCP target
 
-- First-load image response bodies: 2,493,609 bytes. image/webp 2,477,847, image/png 15,762
-- Lighthouse mobile score 66/100, largest-contentful-paint 3.4 s, cumulative-layout-shift 0.002, total-blocking-time 780 ms
+- First-load image response bodies: 2,493,407 bytes. image/webp 2,477,679, image/png 15,728
+- Lighthouse mobile score 55/100, largest-contentful-paint 3.6 s, cumulative-layout-shift 0.002, total-blocking-time 1,820 ms
 
 ## Accessibility — FAIL
 
-- **Failed or unverified** — / region: .skip-link, .hero-text, .how-beat-1 > .beat-line, .how-beat-2 > .beat-line, .how-beat-3 > .beat-line, .demo-label, .demo-why-beat, #ch-rising, .sb-head, aside, .kiro-kicker, .kiro-answer-title, .kiro-answer, article:nth-child(1) > .page-title, .page-big, .page-bigsub, article:nth-child(1) > .page-body, article:nth-child(1) > .page-links, article:nth-child(2) > .page-title, .page-quote, article:nth-child(2) > .page-body, article:nth-child(2) > .page-links, article:nth-child(3) > .page-title, article:nth-child(3) > .page-body, article:nth-child(3) > .page-links, .explore-head.on-dawn, .explore-answer
-- **Failed or unverified** — / contrast needs manual measurement: .brand > span, a[href$="ledger"][data-discover="true"] > span, a[href$="ledger"][data-discover="true"] > span > .nav-the, a[href$="versioneer"] > span, a[href$="versioneer"] > span > .nav-the, a[href$="kiro"][data-discover="true"] > span, a[href$="kiro"][data-discover="true"] > span > .nav-the, #home-nav-links > a:nth-child(4), button[data-ch="hero"] > span, h1, .hero-tag, .hero-meta, .how-beat-1 > .beat-line, .how-beat-2 > .beat-line, .how-beat-3 > .beat-line, .demo-label, .demo-tally-num, .raise-btn, .demo-why-beat, .rising-head > h2, .rising-q, .rising-count > span, .rising-sub, .rising-chip:nth-child(1), .rising-chip:nth-child(1) > strong, .rising-chip:nth-child(2), .rising-chip:nth-child(2) > strong, .rising-chip:nth-child(3), .rising-chip:nth-child(3) > strong, .sb-head > h2, .sb-q, .sb-a, button[title="The Unbinding of versioneer"] > .sb-rune-glyph, button[title="The pkg_resources Rite"] > .sb-rune-glyph, .sb-rune[data-active="false"][type="button"]:nth-child(4) > .sb-rune-glyph, button[title="The ABC Translocation"] > .sb-rune-glyph, button[title="The PEP 594 Exhumation"] > .sb-rune-glyph, button[title="The distutils Rebirth"] > .sb-rune-glyph, button[title="The imp Exorcism"] > .sb-rune-glyph, button[title="The Open-U Unsealing"] > .sb-rune-glyph, button[title="The Version Consecration"] > .sb-rune-glyph, button[title="The Author’s 2to3"] > .sb-rune-glyph, button[title="The flask.ext Severance"] > .sb-rune-glyph, button[title="The Modernizing Quill"] > .sb-rune-glyph, .kiro-kicker, .kiro-answer-title, .kiro-answer, article:nth-child(1) > .page-seal, article:nth-child(1) > .page-title, .page-big, .page-bigsub, article:nth-child(1) > .page-body, .page-link[href$="kiro"], article:nth-child(1) > .page-links > .page-link[target="_blank"][rel="noopener noreferrer"], article:nth-child(2) > .page-title, .page-quote, article:nth-child(2) > .page-body, article:nth-child(2) > .page-links > .page-link[target="_blank"][rel="noopener noreferrer"], article:nth-child(3) > .page-seal, article:nth-child(3) > .page-title, article:nth-child(3) > .page-body, article:nth-child(3) > .page-links > .page-link[target="_blank"][rel="noopener noreferrer"]:nth-child(1), article:nth-child(3) > .page-links > .page-link[target="_blank"][rel="noopener noreferrer"]:nth-child(2), .explore-head.on-dawn, .explore-answer, label, #explore-search, .explore-featured > p, .explore-command, code, .explore-door[target="_blank"][rel="noopener noreferrer"] > .door-title, .explore-door[target="_blank"][rel="noopener noreferrer"] > .door-sub, .explore-door[href$="ledger"] > .door-title, .explore-door[href$="ledger"] > .door-sub, a[data-placeholder="true"] > .door-title, a[data-placeholder="true"] > .door-sub, .narrator-speech, footer > a[href$="ledger"][data-discover="true"], footer > a:nth-child(2), footer > a:nth-child(3)
-- **Failed or unverified** — /ledger contrast needs manual measurement: h1, header > p:nth-child(2), .register-total, header > p:nth-child(3), p:nth-child(3) > .mono:nth-child(1), .mono:nth-child(2), section:nth-child(3) > h2, .register-stage:nth-child(1) > .stage-trigger > span:nth-child(2), .register-stage:nth-child(1) > .stage-trigger > strong, .register-stage:nth-child(1) > .stage-def, .register-stage:nth-child(2) > .stage-trigger > span:nth-child(2), .register-stage:nth-child(2) > .stage-trigger > strong, .register-stage:nth-child(2) > .stage-def, .register-stage:nth-child(3) > .stage-trigger > span:nth-child(2), .register-stage:nth-child(3) > .stage-def, .register-stage:nth-child(4) > .stage-trigger > span:nth-child(2), .register-stage:nth-child(4) > .stage-def, .register-stage:nth-child(5) > .stage-trigger > span:nth-child(2), .register-stage:nth-child(5) > .stage-def, li[data-life="true"] > .stage-trigger > span:nth-child(2), li[data-life="true"] > .stage-def, section:nth-child(4) > h2, .verdict-total, .verdict-total > strong, section:nth-child(5) > h2, .cause-key > li:nth-child(1), .cause-key > li:nth-child(2), li:nth-child(1) > h3, li:nth-child(1) > .killers > li > .bar-row > .bar-label > .cause-text, li:nth-child(1) > .killers > li > .bar-row > .bar-label > .bar-count, li:nth-child(2) > h3, li:nth-child(2) > .killers > li:nth-child(1) > .bar-row > .bar-label > .cause-text, li:nth-child(2) > .killers > li:nth-child(1) > .bar-row > .bar-label > .bar-count, li:nth-child(2) > .killers > li:nth-child(2) > .bar-row > .bar-label > .cause-text, li:nth-child(2) > .killers > li:nth-child(2) > .bar-row > .bar-label > .bar-count, li:nth-child(2) > .killers > li:nth-child(3) > .bar-row > .bar-label > .cause-text, li:nth-child(2) > .killers > li:nth-child(3) > .bar-row > .bar-label > .bar-count, li:nth-child(3) > h3, li:nth-child(3) > .killers > li > .bar-row > .bar-label > .cause-text, li:nth-child(3) > .killers > li > .bar-row > .bar-label > .bar-count, li:nth-child(4) > h3, li:nth-child(4) > .killers > li > .bar-row > .bar-label > .cause-text, li:nth-child(4) > .killers > li > .bar-row > .bar-label > .bar-count, li:nth-child(5) > h3, li:nth-child(5) > .killers > li:nth-child(1) > .bar-row > .bar-label > .cause-text, li:nth-child(5) > .killers > li:nth-child(1) > .bar-row > .bar-label > .bar-count, li:nth-child(5) > .killers > li:nth-child(2) > .bar-row > .bar-label > .cause-text, li:nth-child(5) > .killers > li:nth-child(2) > .bar-row > .bar-label > .bar-count, li:nth-child(5) > .killers > li:nth-child(3) > .bar-row > .bar-label > .cause-text, li:nth-child(5) > .killers > li:nth-child(3) > .bar-row > .bar-label > .bar-count, li:nth-child(4) > .bar-row > .bar-label > .cause-text, li:nth-child(4) > .bar-row > .bar-label > .bar-count, .saved-note, .saved-note > .mono, .register-provenance, code:nth-child(1), code:nth-child(2), code:nth-child(3), #package-entries-title, label:nth-child(1), label:nth-child(2), .pkg-count, .pkg-count > .mono, th[scope="col"]:nth-child(1), th[scope="col"]:nth-child(2), th[scope="col"]:nth-child(3), th[scope="col"]:nth-child(4), a[href$="ezodf"][data-discover="true"], tr[role="row"]:nth-child(1) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(1) > td[data-label="Rule"] > span > .register-rule, a[href$="SimpleAudioIndexer"], tr[role="row"]:nth-child(2) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(2) > td[data-label="Rule"] > span > .register-rule, a[href$="pandevice"], tr[role="row"]:nth-child(3) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(3) > td[data-label="Rule"] > span > .register-rule, a[href$="cybox"], tr[role="row"]:nth-child(4) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(4) > td[data-label="Rule"] > span > .register-rule, a[href$="sep10"], tr[role="row"]:nth-child(5) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(5) > td[data-label="Rule"] > span > .register-rule, a[href$="jsonschema_serialize_fork"], tr[role="row"]:nth-child(6) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(6) > td[data-label="Rule"] > span > .register-rule, a[href$="sparsedlist"], tr[role="row"]:nth-child(7) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(7) > td[data-label="Rule"] > span > .register-rule, a[href$="fluent"], tr[role="row"]:nth-child(8) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(8) > td[data-label="Rule"] > span > .register-rule:nth-child(1), tr[role="row"]:nth-child(8) > td[data-label="Rule"] > span > .register-rule:nth-child(2), a[href$="nlglib"], tr[role="row"]:nth-child(9) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(9) > td[data-label="Rule"] > span > .register-rule, a[href$="youtube-title-parse"], tr[role="row"]:nth-child(10) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(10) > td[data-label="Rule"] > span > .register-rule, a[href$="rl-musician"], tr[role="row"]:nth-child(11) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(11) > td[data-label="Rule"] > span > .register-rule, a[href$="variants"], tr[role="row"]:nth-child(12) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(12) > td[data-label="Rule"] > span > .register-rule, a[href$="smpppdu"], tr[role="row"]:nth-child(13) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(13) > td[data-label="Rule"] > span > .register-rule, a[href$="Flask-Seeder"], tr[role="row"]:nth-child(14) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(14) > td[data-label="Rule"] > span > .register-rule, a[href$="version-filter"], tr[role="row"]:nth-child(15) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(15) > td[data-label="Rule"] > span > .register-rule, a[href$="cdl_convert"], tr[role="row"]:nth-child(16) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(16) > td[data-label="Rule"] > span > .register-rule, a[href$="wadebug"], tr[role="row"]:nth-child(17) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(17) > td[data-label="Rule"] > span > .register-rule, a[href$="chainlet"], tr[role="row"]:nth-child(18) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(18) > td[data-label="Rule"] > span > .register-rule, a[href$="peewee-validates-updated"], tr[role="row"]:nth-child(19) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(19) > td[data-label="Rule"] > span > .register-rule, a[href$="dictparse"], tr[role="row"]:nth-child(20) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(20) > td[data-label="Rule"] > span > .register-rule, a[href$="infinity"], tr[role="row"]:nth-child(21) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(21) > td[data-label="Rule"] > span > .register-rule, a[href$="stackl-client"], tr[role="row"]:nth-child(22) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(22) > td[data-label="Rule"] > span > .register-rule, a[href$="gns3-net-converter"], tr[role="row"]:nth-child(23) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(23) > td[data-label="Rule"] > span > .register-rule, a[href$="training-noodles"], tr[role="row"]:nth-child(24) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(24) > td[data-label="Rule"] > span > .register-rule, a[href$="greendns"], tr[role="row"]:nth-child(25) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(25) > td[data-label="Rule"] > span > .register-rule, a[href$="lambda_tools"], tr[role="row"]:nth-child(26) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(26) > td[data-label="Rule"] > span > .register-rule, a[href$="configyaml"], tr[role="row"]:nth-child(27) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(27) > td[data-label="Rule"] > span > .register-rule, a[href$="pihat"], tr[role="row"]:nth-child(28) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(28) > td[data-label="Rule"] > span > .register-rule, a[href$="energydram"], tr[role="row"]:nth-child(29) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(29) > td[data-label="Rule"] > span > .register-rule, a[href$="SayTeX"], tr[role="row"]:nth-child(30) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(30) > td[data-label="Rule"] > span > .register-rule, a[href$="geniartor"], tr[role="row"]:nth-child(31) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(31) > td[data-label="Rule"] > span > .register-rule, a[href$="pysome"], tr[role="row"]:nth-child(32) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(32) > td[data-label="Rule"] > span > .register-rule:nth-child(1), tr[role="row"]:nth-child(32) > td[data-label="Rule"] > span > .register-rule:nth-child(2), a[href$="ttree"], tr[role="row"]:nth-child(33) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(33) > td[data-label="Rule"] > span > .register-rule, a[href$="case-style-changer"], tr[role="row"]:nth-child(34) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(34) > td[data-label="Rule"] > span > .register-rule, a[href$="guildwars2api"], tr[role="row"]:nth-child(35) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(35) > td[data-label="Rule"] > span > .register-rule, a[href$="httpsig"], tr[role="row"]:nth-child(36) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(36) > td[data-label="Rule"] > span > .register-rule, a[href$="dhivehi-nlp"], tr[role="row"]:nth-child(37) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(37) > td[data-label="Rule"] > span > .register-rule, a[href$="autoargparse"], tr[role="row"]:nth-child(38) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(38) > td[data-label="Rule"] > span > .register-rule, a[href$="marmot-agents"], tr[role="row"]:nth-child(39) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(39) > td[data-label="Rule"] > span > .register-rule, a[href$="msz-svr-conn"], tr[role="row"]:nth-child(40) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(40) > td[data-label="Rule"] > span > .register-rule, a[href$="gtin-validator"], tr[role="row"]:nth-child(41) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(41) > td[data-label="Rule"] > span > .register-rule:nth-child(1), tr[role="row"]:nth-child(41) > td[data-label="Rule"] > span > .register-rule:nth-child(2), a[href$="cmdlet"], tr[role="row"]:nth-child(42) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(42) > td[data-label="Rule"] > span > .register-rule, a[href$="confetti"], tr[role="row"]:nth-child(43) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(43) > td[data-label="Rule"] > span > .register-rule, a[href$="freelancersdk"], tr[role="row"]:nth-child(44) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(44) > td[data-label="Rule"] > span > .register-rule, a[href$="benten"], tr[role="row"]:nth-child(45) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(45) > td[data-label="Rule"] > span > .register-rule, a[href$="filewave-extra-metrics"], tr[role="row"]:nth-child(46) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(46) > td[data-label="Rule"] > span > .register-rule, a[href$="bluesky-live"], tr[role="row"]:nth-child(47) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(47) > td[data-label="Rule"] > span > .register-rule, a[href$="gmdata-webinterface"], tr[role="row"]:nth-child(48) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(48) > td[data-label="Rule"] > span > .register-rule, a[href$="morejson"], tr[role="row"]:nth-child(49) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(49) > td[data-label="Rule"] > span > .register-rule, a[href$="deprecation-factory"], tr[role="row"]:nth-child(50) > td[data-label="Before → after"] > .mono, tr[role="row"]:nth-child(50) > td[data-label="Rule"] > span > .register-rule:nth-child(1), tr[role="row"]:nth-child(50) > td[data-label="Rule"] > span > .register-rule:nth-child(2), section:nth-child(7) > .provenance-line, .provenance-line > a[href$="ezodf"], a[href$="phonetics"]
-- **Failed or unverified** — /versioneer contrast needs manual measurement: .crypt-story > p:nth-child(1), p:nth-child(1) > code, .crypt-story > p:nth-child(2), p:nth-child(2) > code:nth-child(1), p:nth-child(2) > code:nth-child(2), p:nth-child(2) > .mono, p:nth-child(3), .mono:nth-child(1), .mono:nth-child(2), .tap, div:nth-child(1) > p, div:nth-child(1) > code, div:nth-child(2) > p, div:nth-child(2) > code, a[title="marmot-agents"] > .crypt-stone-name, a[title="marmot-agents"] > .crypt-stone-tally, a[title="marmot-agents"] > .crypt-stone-tally > b, a[title="bluesky-live"] > .crypt-stone-name, a[title="bluesky-live"] > .crypt-stone-tally, a[title="bluesky-live"] > .crypt-stone-tally > b, a[title="morejson"] > .crypt-stone-name, a[title="morejson"] > .crypt-stone-tally, a[title="morejson"] > .crypt-stone-tally > b, a[title="deprecation-factory"] > .crypt-stone-name, a[title="deprecation-factory"] > .crypt-stone-tally, a[title="deprecation-factory"] > .crypt-stone-tally > b, a[title="doorbell"] > .crypt-stone-name, a[title="doorbell"] > .crypt-stone-tally, a[title="doorbell"] > .crypt-stone-tally > b, a[title="jinjalint"] > .crypt-stone-name, a[title="jinjalint"] > .crypt-stone-tally, a[title="jinjalint"] > .crypt-stone-tally > b, a[title="tag-spy"] > .crypt-stone-name, a[title="tag-spy"] > .crypt-stone-tally, a[title="tag-spy"] > .crypt-stone-tally > b, a[title="mdtcollections"] > .crypt-stone-name, a[title="mdtcollections"] > .crypt-stone-tally, a[title="mdtcollections"] > .crypt-stone-tally > b, a[title="atdict"] > .crypt-stone-name, a[title="atdict"] > .crypt-stone-tally, a[title="atdict"] > .crypt-stone-tally > b, a[title="interpol"] > .crypt-stone-name, a[title="interpol"] > .crypt-stone-tally, a[title="interpol"] > .crypt-stone-tally > b, a[title="yail"] > .crypt-stone-name, a[title="yail"] > .crypt-stone-tally, a[title="yail"] > .crypt-stone-tally > b, a[title="rixs"] > .crypt-stone-name, a[title="rixs"] > .crypt-stone-tally, a[title="rixs"] > .crypt-stone-tally > b, li:nth-child(13) > .crypt-stone[data-stone="scallop"][data-discover="true"] > .crypt-stone-name, li:nth-child(13) > .crypt-stone[data-stone="scallop"][data-discover="true"] > .crypt-stone-tally, li:nth-child(13) > .crypt-stone[data-stone="scallop"][data-discover="true"] > .crypt-stone-tally > b, a[title="licensify"] > .crypt-stone-name, a[title="licensify"] > .crypt-stone-tally, a[title="licensify"] > .crypt-stone-tally > b, a[title="pyhomogeneity"] > .crypt-stone-name, a[title="pyhomogeneity"] > .crypt-stone-tally, a[title="pyhomogeneity"] > .crypt-stone-tally > b, a[title="polygonation"] > .crypt-stone-name, a[title="polygonation"] > .crypt-stone-tally, a[title="polygonation"] > .crypt-stone-tally > b, a[title="pymodeler"] > .crypt-stone-name, a[title="pymodeler"] > .crypt-stone-tally, a[title="pymodeler"] > .crypt-stone-tally > b, a[title="stringtopy"] > .crypt-stone-name, a[title="stringtopy"] > .crypt-stone-tally, a[title="stringtopy"] > .crypt-stone-tally > b, a[title="gmtmodernize"] > .crypt-stone-name, a[title="gmtmodernize"] > .crypt-stone-tally, a[title="gmtmodernize"] > .crypt-stone-tally > b, a[title="npctypes"] > .crypt-stone-name, a[title="npctypes"] > .crypt-stone-tally, a[title="npctypes"] > .crypt-stone-tally > b, a[title="pdutil"] > .crypt-stone-name, a[title="pdutil"] > .crypt-stone-tally, a[title="pdutil"] > .crypt-stone-tally > b, a[title="py-calc"] > .crypt-stone-name, a[title="py-calc"] > .crypt-stone-tally, a[title="py-calc"] > .crypt-stone-tally > b, a[title="chemical-formula"] > .crypt-stone-name, a[title="chemical-formula"] > .crypt-stone-tally, a[title="chemical-formula"] > .crypt-stone-tally > b, a[title="decotools"] > .crypt-stone-name, a[title="decotools"] > .crypt-stone-tally, a[title="decotools"] > .crypt-stone-tally > b, a[title="keyedlist"] > .crypt-stone-name, a[title="keyedlist"] > .crypt-stone-tally, a[title="keyedlist"] > .crypt-stone-tally > b, a[title="ktpl"] > .crypt-stone-name, a[title="ktpl"] > .crypt-stone-tally, a[title="ktpl"] > .crypt-stone-tally > b, a[title="ndjsonTosvg"] > .crypt-stone-name, a[title="ndjsonTosvg"] > .crypt-stone-tally, a[title="ndjsonTosvg"] > .crypt-stone-tally > b, a[title="oboyo"] > .crypt-stone-name, a[title="oboyo"] > .crypt-stone-tally, a[title="oboyo"] > .crypt-stone-tally > b, a[title="pytest-info-collector"] > .crypt-stone-name, a[title="pytest-info-collector"] > .crypt-stone-tally, a[title="pytest-info-collector"] > .crypt-stone-tally > b, a[title="test-pkg1"] > .crypt-stone-name, a[title="test-pkg1"] > .crypt-stone-tally, a[title="test-pkg1"] > .crypt-stone-tally > b, a[title="gglsbl"] > .crypt-stone-name, a[title="gglsbl"] > .crypt-stone-tally, a[title="gglsbl"] > .crypt-stone-tally > b, a[title="projectile"] > .crypt-stone-name, a[title="projectile"] > .crypt-stone-tally, a[title="projectile"] > .crypt-stone-tally > b, a[title="unavailable-object"] > .crypt-stone-name, a[title="unavailable-object"] > .crypt-stone-tally, a[title="unavailable-object"] > .crypt-stone-tally > b, a[title="aggnf"] > .crypt-stone-name, a[title="aggnf"] > .crypt-stone-tally, a[title="aggnf"] > .crypt-stone-tally > b, a[title="ambush"] > .crypt-stone-name, a[title="ambush"] > .crypt-stone-tally, a[title="ambush"] > .crypt-stone-tally > b, a[title="Boiler-Plate"] > .crypt-stone-name, a[title="Boiler-Plate"] > .crypt-stone-tally, a[title="Boiler-Plate"] > .crypt-stone-tally > b, a[title="caproto-sandbox"] > .crypt-stone-name, a[title="caproto-sandbox"] > .crypt-stone-tally, a[title="caproto-sandbox"] > .crypt-stone-tally > b, a[title="chronqc"] > .crypt-stone-name, a[title="chronqc"] > .crypt-stone-tally, a[title="chronqc"] > .crypt-stone-tally > b, a[title="cmdfor"] > .crypt-stone-name, a[title="cmdfor"] > .crypt-stone-tally, a[title="cmdfor"] > .crypt-stone-tally > b, a[title="dataq-di-2008"] > .crypt-stone-name, a[title="dataq-di-2008"] > .crypt-stone-tally, a[title="dataq-di-2008"] > .crypt-stone-tally > b, a[title="dataq-di-4108"] > .crypt-stone-name, a[title="dataq-di-4108"] > .crypt-stone-tally, a[title="dataq-di-4108"] > .crypt-stone-tally > b, a[title="dataq-di-usb"] > .crypt-stone-name, a[title="dataq-di-usb"] > .crypt-stone-tally, a[title="dataq-di-usb"] > .crypt-stone-tally > b, a[title="dataq-instruments"] > .crypt-stone-name, a[title="dataq-instruments"] > .crypt-stone-tally, a[title="dataq-instruments"] > .crypt-stone-tally > b, a[title="futu"] > .crypt-stone-name, a[title="futu"] > .crypt-stone-tally, a[title="futu"] > .crypt-stone-tally > b, a[title="git-workout"] > .crypt-stone-name, a[title="git-workout"] > .crypt-stone-tally, a[title="git-workout"] > .crypt-stone-tally > b, a[title="Hello-World-Package"] > .crypt-stone-name, a[title="Hello-World-Package"] > .crypt-stone-tally, a[title="Hello-World-Package"] > .crypt-stone-tally > b, a[title="idptools-pipit"] > .crypt-stone-name, a[title="idptools-pipit"] > .crypt-stone-tally, a[title="idptools-pipit"] > .crypt-stone-tally > b, a[title="jupyterhub-share-link"] > .crypt-stone-name, a[title="jupyterhub-share-link"] > .crypt-stone-tally, a[title="jupyterhub-share-link"] > .crypt-stone-tally > b, a[title="lab-data-logger"] > .crypt-stone-name, a[title="lab-data-logger"] > .crypt-stone-tally, a[title="lab-data-logger"] > .crypt-stone-tally > b, a[title="ltadatamallcrawler"] > .crypt-stone-name, a[title="ltadatamallcrawler"] > .crypt-stone-tally, a[title="ltadatamallcrawler"] > .crypt-stone-tally > b, a[title="mock-pyserial"] > .crypt-stone-name, a[title="mock-pyserial"] > .crypt-stone-tally, a[title="mock-pyserial"] > .crypt-stone-tally > b, a[title="productdb"] > .crypt-stone-name, a[title="productdb"] > .crypt-stone-tally, a[title="productdb"] > .crypt-stone-tally > b, a[title="pysagereader"] > .crypt-stone-name, a[title="pysagereader"] > .crypt-stone-tally, a[title="pysagereader"] > .crypt-stone-tally > b, a[title="pySCM"] > .crypt-stone-name, a[title="pySCM"] > .crypt-stone-tally, a[title="pySCM"] > .crypt-stone-tally > b, a[title="qt-epics"] > .crypt-stone-name, a[title="qt-epics"] > .crypt-stone-tally, a[title="qt-epics"] > .crypt-stone-tally > b, a[title="rs-fsl"] > .crypt-stone-name, a[title="rs-fsl"] > .crypt-stone-tally, a[title="rs-fsl"] > .crypt-stone-tally > b, a[title="sixtools"] > .crypt-stone-name, a[title="sixtools"] > .crypt-stone-tally, a[title="sixtools"] > .crypt-stone-tally > b, a[title="tqdl"] > .crypt-stone-name, a[title="tqdl"] > .crypt-stone-tally, a[title="tqdl"] > .crypt-stone-tally > b, a[title="unitree"] > .crypt-stone-name, a[title="unitree"] > .crypt-stone-tally, a[title="unitree"] > .crypt-stone-tally > b, a[title="weilan"] > .crypt-stone-name, a[title="weilan"] > .crypt-stone-tally, a[title="weilan"] > .crypt-stone-tally > b, a[title="wg-gesucht-crawler-cli"] > .crypt-stone-name, a[title="wg-gesucht-crawler-cli"] > .crypt-stone-tally, a[title="wg-gesucht-crawler-cli"] > .crypt-stone-tally > b
-- **Failed or unverified** — /kiro contrast needs manual measurement: .grimoire-lede, .spec-card:nth-child(1) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(1) > h3, .spec-card:nth-child(1) > .spec-folder, .spec-card:nth-child(1) > .spec-tally, .spec-card:nth-child(1) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(1) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(1) > .spec-note, .spec-card:nth-child(1) > .file-links > .tap:nth-child(1), a[href$="design-Dbo7RG-s.md"], a[href$="tasks-DHS9uMvN.md"], .spec-card:nth-child(2) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(2) > h3, .spec-card:nth-child(2) > .spec-folder, .spec-card:nth-child(2) > .spec-tally, .spec-card:nth-child(2) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(2) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(2) > .spec-note, .spec-card:nth-child(2) > .file-links > .tap:nth-child(1), a[href$="design-CgRIKo8v.md"], a[href$="tasks-qaWDy87F.md"], .spec-card:nth-child(3) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(3) > h3, .spec-card:nth-child(3) > .spec-folder, .spec-card:nth-child(3) > .spec-tally, .spec-card:nth-child(3) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(3) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(3) > .spec-note, .spec-card:nth-child(3) > .file-links > .tap:nth-child(1), a[href$="design-Udr1mmaz.md"], a[href$="tasks-HCHa5PkP.md"], .spec-card:nth-child(4) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(4) > h3, .spec-card:nth-child(4) > .spec-folder, .spec-card:nth-child(4) > .spec-tally, .spec-card:nth-child(4) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(4) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(4) > .spec-note, .spec-card:nth-child(4) > .file-links > .tap:nth-child(1), a[href$="design-B2hxgE-e.md"], a[href$="tasks-_mRC7C17.md"], .spec-card:nth-child(5) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(5) > h3, .spec-card:nth-child(5) > .spec-folder, .spec-card:nth-child(5) > .spec-tally, .spec-card:nth-child(5) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(5) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(5) > .spec-note, .spec-card:nth-child(5) > .file-links > .tap:nth-child(1), a[href$="design-C-ejp6DL.md"], a[href$="tasks-BRqezxEs.md"], .spec-card:nth-child(6) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(6) > h3, .spec-card:nth-child(6) > .spec-folder, .spec-card:nth-child(6) > .spec-tally, .spec-card:nth-child(6) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(6) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(6) > .file-links > .tap:nth-child(1), a[href$="design-I-xwSz1A.md"], a[href$="tasks-fHPms7np.md"], .spec-card:nth-child(7) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(7) > h3, .spec-card:nth-child(7) > .spec-folder, .spec-card:nth-child(7) > .spec-tally, .spec-card:nth-child(7) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(7) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(7) > .file-links > .tap:nth-child(1), a[href$="design-RBiVQP4d.md"], a[href$="tasks-BSFfsxi_.md"], .spec-card:nth-child(8) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(8) > h3, .spec-card:nth-child(8) > .spec-folder, .spec-card:nth-child(8) > .spec-tally, .spec-card:nth-child(8) > .spec-tally > .mono, .spec-card:nth-child(8) > .spec-note, .spec-card:nth-child(8) > .file-links > .tap:nth-child(1), .tap[href$="tasks-B_SY1GJM.md"]:nth-child(2), .tap[href$="tasks-B_SY1GJM.md"]:nth-child(3), .spec-card:nth-child(9) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(9) > h3, .spec-card:nth-child(9) > .spec-folder, .spec-card:nth-child(9) > .spec-tally, .spec-card:nth-child(9) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(9) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(9) > .file-links > .tap:nth-child(1), a[href$="design-Bl6jka-d.md"], a[href$="tasks-BzDiX5Ej.md"], .spec-card:nth-child(10) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(10) > h3, .spec-card:nth-child(10) > .spec-folder, .spec-card:nth-child(10) > .spec-tally, .spec-card:nth-child(10) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(10) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(10) > .file-links > .tap:nth-child(1), a[href$="design-Bz1O31UY.md"], a[href$="tasks-CcZ_4nZq.md"], .spec-card:nth-child(11) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(11) > h3, .spec-card:nth-child(11) > .spec-folder, .spec-card:nth-child(11) > .spec-tally, .spec-card:nth-child(11) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(11) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(11) > .file-links > .tap:nth-child(1), a[href$="design-B4NSVgmy.md"], a[href$="tasks-BSgvPsb2.md"], .spec-card:nth-child(12) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(12) > h3, .spec-card:nth-child(12) > .spec-folder, .spec-card:nth-child(12) > .spec-tally, .spec-card:nth-child(12) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(12) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(12) > .file-links > .tap:nth-child(1), a[href$="design-BmpukrOc.md"], a[href$="tasks-B6vFtUG3.md"], .spec-card:nth-child(13) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(13) > h3, .spec-card:nth-child(13) > .spec-folder, .spec-card:nth-child(13) > .spec-tally, .spec-card:nth-child(13) > .spec-tally > .mono:nth-child(1), .spec-card:nth-child(13) > .spec-tally > .mono:nth-child(2), .spec-card:nth-child(13) > .file-links > .tap:nth-child(1), a[href$="design-4i3ASXNt.md"], a[href$="tasks-BaP9Wv0f.md"], .spec-card:nth-child(14) > .spec-rune[aria-hidden="true"], .spec-card:nth-child(14) > h3, .spec-card:nth-child(14) > .spec-folder, .spec-card:nth-child(14) > .spec-tally, .spec-card:nth-child(14) > .spec-tally > .mono, .spec-card:nth-child(14) > .spec-note, .spec-card:nth-child(14) > .file-links > .tap:nth-child(1), a[href$="design-CxZplt3M.md"], a[href$="tasks-BtYCJTqw.md"], .sealed-note:nth-child(1) > div > p, .sealed-note:nth-child(1) > div > .file-links > .tap, .sealed-note:nth-child(2) > div > p, .sealed-note:nth-child(2) > div > .file-links > .tap:nth-child(1), div > .file-links > .tap:nth-child(2), .sealed-note:nth-child(3) > div > p, .sealed-note:nth-child(3) > div > .file-links > .tap
+- Axe could not determine contrast over the artwork. See deployed pixel measurements below.
+- Axe could not determine contrast over the artwork. See deployed pixel measurements below.
+- Axe could not determine contrast over the artwork. See deployed pixel measurements below.
+- Axe could not determine contrast over the artwork. See deployed pixel measurements below.
 - Nav keyboard traversal: 5/5
 - Narrator keyboard activation and focus return
 - Tab from search to /pkg/Flask-Seeder
@@ -171,13 +171,12 @@ https://site-25d.necromancer-dashboard.pages.dev
 
 - The videoPlaceholder — the real link arrives Dec 3
 
-## Sub-pages — FAIL
+## Sub-pages — PASS
 
-- **Failed or unverified** — iphone13 / smallest target: {"label":"The full ledger","w":111.7,"h":31}
-- **Failed or unverified** — pixel7 / smallest target: {"label":"read the spell's spec","w":267.1,"h":25.4}
 - 1440x900 nav to Ledger fog element count: 1
+- iphone13 / smallest target: {"label":"Necromancer","w":44,"h":44}
 - iphone13 /ledger smallest target: {"label":"Necromancer","w":350,"h":44}
-- iphone13 /ledger responsive containers: []
+- iphone13 /ledger responsive containers: [{"class":"register-table","display":"block","columns":"none","width":300}]
 - iphone13 /versioneer smallest target: {"label":"Necromancer","w":350,"h":44}
 - iphone13 /versioneer responsive containers: [{"class":"crypt-stones","display":"grid","columns":"167px 167px","width":350}]
 - iphone13 /kiro smallest target: {"label":"Necromancer","w":350,"h":44}
@@ -185,6 +184,7 @@ https://site-25d.necromancer-dashboard.pages.dev
 - iphone13 /pkg/ezodf smallest target: {"label":"Necromancer","w":350,"h":44}
 - iphone13 /pkg/ezodf responsive containers: [{"class":"record-stone","display":"block","columns":"none","width":350}]
 - iphone13 nav to Ledger fog element count: 1
+- pixel7 / smallest target: {"label":"Necromancer","w":44,"h":44}
 - pixel7 /ledger smallest target: {"label":"Necromancer","w":372,"h":44}
 - pixel7 /ledger responsive containers: [{"class":"register-table","display":"block","columns":"none","width":322}]
 - pixel7 /versioneer smallest target: {"label":"Necromancer","w":372,"h":44}
@@ -205,16 +205,12 @@ https://site-25d.necromancer-dashboard.pages.dev
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/22.json from /pkg/0x-contract-wrappers
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/27.json from /pkg/bumper-lib
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/28.json from /pkg/0x-middlewares
-- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/36.json from /pkg/abl.util
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/48.json from /pkg/abagen
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/5.json from /pkg/a-world-of-countries
-- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/50.json from /pkg/bluesky-live, /pkg/51degrees-mobile-detector-v3-trie-wrapper
+- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/50.json from /pkg/51degrees-mobile-detector-v3-trie-wrapper
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/51.json from /pkg/abc-test-reader
-- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/54.json from /pkg/abhealer
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/55.json from /pkg/0.0.1, /pkg/007
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/packages/8.json from /pkg/2vyper
-- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-11-27-055104-ezodf/events.jsonl from /pkg/ezodf
-- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-11-28-121443-a-python-package/events.jsonl from /pkg/a-python-package
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-11-28-211207-flask-seeder/events.jsonl from /pkg/Flask-Seeder
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-11-29-045202-nf1/events.jsonl from /pkg/nf1
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-11-29-162856-0x-json-schemas/events.jsonl from /pkg/0x-json-schemas
@@ -222,6 +218,11 @@ https://site-25d.necromancer-dashboard.pages.dev
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-11-29-220622-aceso/events.jsonl from /pkg/aceso
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-11-30-100250-accordion/events.jsonl from /pkg/accordion
 - https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-11-30-104936-adafruit-ampy/events.jsonl from /pkg/adafruit-ampy
+- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-11-30-152321-bluesky-live/events.jsonl from /pkg/bluesky-live
+- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-11-30-212108-abl-util/events.jsonl from /pkg/abl.util
+- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-12-01-023449-abhealer/events.jsonl from /pkg/abhealer
+- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-12-02-044217-ezodf/events.jsonl from /pkg/ezodf
+- https://github.com/atharv109/necromancer/blob/site-25d/dashboard/public/data/runs/2026-12-02-044454-a-python-package/events.jsonl from /pkg/a-python-package
 - https://github.com/atharv109/necromancer/tree/main/.kiro/specs from /, Narrator answer 1, Narrator answer 2, Narrator answer 3, Narrator answer 4, Narrator answer 5, Narrator answer 6, Narrator answer 7, Narrator answer 8, Narrator answer 9, Narrator answer 10, Narrator answer 11, Narrator answer 12, Narrator answer 13, Search: ezodf, Search: Flask_Seeder
 - https://github.com/atharv109/necromancer/tree/main/.kiro/specs/r004-author-2to3 from /pkg/nf1
 - https://github.com/atharv109/necromancer/tree/main/.kiro/specs/r005-collections-abc from /pkg/accordion
@@ -247,58 +248,3 @@ https://site-25d.necromancer-dashboard.pages.dev
 - screenshots/final/versioneer/pixel7.png
 - screenshots/final/kiro/pixel7.png
 - screenshots/final/pkg-ezodf/pixel7.png
-
-## Repeated mobile Lighthouse measurements
-
-These runs used the deployed preview. LCP is in seconds. Lighthouse reported incomplete runs for all three Register scores.
-
-| Route | Scores | LCP by run | Median LCP | CLS by run |
-| --- | --- | --- | --- | --- |
-| Home | 32, 59, 38 | 6.421, 3.532, 5.188 | 5.188 | 0.002, 0.002, 0.002 |
-| Register | Unavailable | 43.261, 5.074, 4.868 | 5.074 | 0.498, 0.498, 0.498 |
-| Crypt | 61, 59, 59 | 4.920, 4.972, 5.044 | 4.972 | 0.198, 0.198, 0.198 |
-| Grimoire | 61, 61, 59 | 4.887, 4.867, 4.986 | 4.887 | 0.269, 0.269, 0.269 |
-| ezodf | 61, 34, 23 | 5.107, 5.726, 6.526 | 5.726 | 0.239, 0.239, 0.239 |
-
-- **FAIL** — Home LCP remains over 3 seconds. Locally, commit f4103004 lowered LCP from 4.841 seconds to 3.335 and 3.243 seconds with CLS at 0.002. The deployed audit does not include this commit.
-- **PASS locally** — In a Pixel 7 replay with delayed index data, commit 67a23d5f lowered total observed Register layout shift from about 0.508 to 0.0024. The finished heading remained at y330. The deployed audit does not include this commit.
-- The other three sub-pages also show consistent layout shifts. Lighthouse identified the Crypt plaque heading, Grimoire footer, and an ezodf parchment section as the main moving elements.
-
-## iPhone swipe acceptance — FAIL
-
-| Device and seed | Merged build with lag smoothing disabled | Merged build with default lag smoothing | Portrait ground fix with lag smoothing disabled |
-| --- | ---: | ---: | ---: |
-| iPhone 13 WebKit, 7 | 11/30 | 8/30 | 14/30 |
-| iPhone 13 WebKit, 1 | 14/30 | 18/30 | 24/30 |
-| Desktop Chromium, 7 | 30/30 | | 30/30 |
-| Pixel 7 Chromium, 7 | 30/30 | | 30/30 |
-
-- Five seed 7 stops with default lag smoothing stayed unsettled for the checker's 4.2-second observation window. All stops with lag smoothing disabled settled within that window.
-- In the focused frame probe, disabling the backdrop masks lowered the 95th-percentile frame gap to 332 ms from 705–906 ms in the two baseline passes. The portrait assets in commit 057dda1b retained the fade with measured gaps at 675–772 ms in two device-profile runs.
-- The synthetic swipe journey reached the footer with zero browser errors. Three stops settled after 2, 2.5 and 3.5 seconds, so the one-second condition failed. Sampled frames were extracted with FFmpeg and visually checked. Native iPhone swipe could not be tested.
-- [Swipe video](screenshots/final/home/iphone-swipe/page@95ee87a68a40e7843e92fb5de3c7027a.webm) and [sampled frames](screenshots/final/home/iphone-swipe/contact.png).
-
-## Deployed follow-up checks
-
-- The unknown URL returned HTTP 404. Its painted backdrop, heading, and recovery links rendered. The heading sat directly on the backdrop, so the stone or parchment requirement failed. [Desktop capture](screenshots/final/404/1440x900.png).
-- The ezodf document returned HTTP 200. The console 404 came from /data/runs/2026-12-02-044217-ezodf/events.jsonl. That file is also absent from the workspace import. The package summary still rendered.
-- The deployed home lacks the #content fragment. The local branch has it on the main landmark.
-- Desktop and both phone profiles recorded the page fog transition. Both phones fit the viewport on every sampled route. On the deployed home, the smallest iPhone and Pixel tap targets were 31 and 25.4 px tall, respectively.
-
-## Local branch verification
-
-- **PASS** — Numbers, search, links, reduced motion, and the Dec 3 video card passed the local audit. All 13 narrator answers matched the checker, including the deliberate Register and source-provenance wording in answer 12. The home page's skip link resolved locally.
-- **PASS for sampled UI** — The local rendered text scan found no banned wording. The build inventory includes words in source files, data, and filtering code. The deployed home copy still failed its rendered check.
-- **PASS for sampled desktop contrast** — Pixel measurements across the home, Register, Crypt, Grimoire, ezodf, and 404 pages covered 151 selectors. All sampled selectors met 4.5:1. This is a separate measurement from the deployed axe results above.
-- **PASS for local phone tap targets** — After enlarging the home brand and footer links, the smallest visible target measured 44 × 44 px on both profiles. The document and viewport widths were 390/390 px on iPhone 13 WebKit and 412/412 px on Pixel 7 Chromium. Both recorded zero console errors. [iPhone 13](screenshots/final/home/local-final-iphone13.png) and [Pixel 7](screenshots/final/home/local-final-pixel7.png).
-- **FAIL for local HTTP status** — Vite preview showed the branch's stone-panel 404 with HTTP 200. The deployed middleware correctly returns HTTP 404, and its deployed visual variant lacks the panel.
-- **FAIL for full swipe acceptance** — The local QA reached the intended chapters, with a spellbook transition still reported running during the iPhone profile check. The device-profile run cannot establish native iPhone behavior.
-
-## Merged branch recheck
-
-Merged upstream `4b2e3107` at `df750dd6` and rebuilt. The Register uses the Gothic grave, its 1800:1200 aspect ratio, and the upstream sizing. The Crypt uses the painted headstone set without the old card stone.
-
-- **PASS — Register CLS probe.** With the index response delayed by 1.2 seconds, the Pixel 7 profile recorded 0.0033 total layout shift and no Register heading movement. The finished heading was at y277.64. [Settled Gothic grave](screenshots/final/ledger/merged-gothic-hero.png).
-- **PASS — Merged local QA.** Numbers, rendered banned text, narrator, search, links, reduced motion, video placeholder, and sub-page checks passed. Both phone profiles reported 44 × 44 px minimum home targets. Lighthouse recorded 56/100, 3.5 seconds LCP, 0.002 CLS, and 1,880 ms total blocking time. The 3-second LCP target remains open.
-- **FAIL — Merged local QA.** Vite preview returned HTTP 200 for the themed 404. Native iPhone swipe remains unverified. Automated contrast still requires manual assessment with the new artwork.
-- **ezodf evidence 404.** The ID appears in `ezodf.preFunnel.run_id` and `ezodf.eventRuns` in `public/data/packages/28.json` from `b596fa4e`. The URL is built in `src/pages/PackagePage.tsx` at line 104, introduced by `14fa4114`. The matching directory is absent from `public/data/runs`, which is ignored by Git. Regenerate package shards and genuine evidence from the same import snapshot, publish both, and validate every `eventRuns` reference. If the evidence cannot be recovered, remove the missing ID from `eventRuns` and retain the package summary and provenance.
