@@ -1,3 +1,6 @@
+## Dec 3
+
+- The Ledger import uses engine tree `01d5171c`, report.py `31046ec954`, and import-data.mjs `97ee3e026e`. The importer records Git provenance and test integrity evidence. Replaying the previous importer on the same funnel commit produced identical tier assignments.
 
 ## Nov 25
 
