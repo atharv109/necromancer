@@ -62,3 +62,13 @@
 
 /* no room for the speech bubble beside full-width content on a phone */
 @media (max-width: 720px) { main.sub ~ .narrator .narrator-speech { display: none; } }
+
+.sub.missing-page .record { width: min(29rem, 100%); }
+.missing-page .missing-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+}
+.missing-page .missing-links a { color: inherit; }
+.missing-page ~ .narrator .narrator-speech { display: none; }
