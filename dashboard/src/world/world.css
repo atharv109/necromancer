@@ -26,6 +26,7 @@
 }
 @media (max-aspect-ratio: 1/1) {
   .world-sky img { object-position: 36% top; }
+  .home25d .world-moon { top: 13svh; }
 }
 @media (min-aspect-ratio: 2/1) {
   .world-sky img { object-position: center 12%; }
