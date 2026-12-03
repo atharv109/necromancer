@@ -10,6 +10,9 @@ import { fileURLToPath } from 'node:url'
 // implicit workspace root issue t7r saw in worktrees of this repo).
 const projectRoot = fileURLToPath(new URL('./', import.meta.url))
 const nodeModules = fileURLToPath(new URL('./node_modules/', import.meta.url))
+const kiroDocuments = ['specs', 'hooks', 'steering'].map((folder) =>
+  fileURLToPath(new URL('../.kiro/' + folder + '/', import.meta.url)),
+)
 let realNodeModules = nodeModules
 try {
   realNodeModules = realpathSync(nodeModules)
@@ -20,7 +23,7 @@ try {
 export default defineConfig({
   server: {
     fs: {
-      allow: [projectRoot, nodeModules, realNodeModules],
+      allow: [projectRoot, nodeModules, realNodeModules, ...kiroDocuments],
     },
   },
   plugins: [
