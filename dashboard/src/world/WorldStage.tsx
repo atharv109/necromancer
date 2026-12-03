@@ -22,6 +22,7 @@ const band = (p: number, [a, b]: [number, number]) =>
 
 export default function WorldStage({ journey = false }: { journey?: boolean }) {
   const skyRef = useRef<HTMLDivElement>(null)
+  const moonRef = useRef<HTMLDivElement>(null)
   const dawnRef = useRef<HTMLDivElement>(null)
   const risenRef = useRef<HTMLDivElement>(null)
   const gravesRef = useRef<HTMLDivElement>(null)
@@ -47,6 +48,8 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
         gravesRef.current.style.opacity = (1 - band(p, [0.72, 0.83])).toFixed(3)
       }
       st.drift = Math.min(0, -window.scrollY * 0.018)
+      if (!reduced && moonRef.current)
+        moonRef.current.style.transform = `translateY(${Math.max(-36, st.drift)}px)`
       // the composed hills transform has two writers (parallax ticker + this);
       // on reduced devices the ticker is off, so this one composes the final
       if (reduced && hillsRef.current)
@@ -106,6 +109,7 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
   return (
     <div className="world-stage" aria-hidden="true">
       <div className="world-layer world-sky" ref={skyRef}><LayerImage art="sky-hero" alt="" fetchPriority="high" /></div>
+      <div className="world-moon" ref={moonRef}><LayerImage art="moon-hero" alt="" /></div>
       <div className="world-layer world-dawn" ref={dawnRef}><LayerImage art="sky-dawn" alt="" /></div>
       {!journey && <div className="world-layer world-hills" ref={hillsRef}><LayerImage art="silhouettes" alt="" /></div>}
       <div className="world-graves" ref={gravesRef}>

@@ -14,6 +14,22 @@
 .world-graves { position: absolute; inset: 0; }
 /* dawn crossfades in on total scroll progress; starts under the night plate */
 .home25d .world-sky { left: -8px; right: -8px; }
+.world-sky img { object-position: center top; }
+.world-moon {
+  position: absolute; top: 22%; left: max(2.5rem, 14%);
+  width: clamp(4.5rem, 12dvmin, 11rem); aspect-ratio: 1;
+  translate: -50% -50%; pointer-events: none;
+}
+.world-moon img { width: 100%; height: 100%; display: block; }
+@media (3/4 < aspect-ratio < 3/2) {
+  .home25d .world-moon { left: calc(50% - 24dvh); }
+}
+@media (max-aspect-ratio: 1/1) {
+  .world-sky img { object-position: 36% top; }
+}
+@media (min-aspect-ratio: 2/1) {
+  .world-sky img { object-position: center 12%; }
+}
 .world-dawn { opacity: 0; }
 .world-dawn img { height: 112%; object-position: center 72%; }
 /* the ground line: dark graves until the rising chapter's region, then risen.
