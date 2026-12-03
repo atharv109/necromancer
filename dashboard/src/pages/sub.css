@@ -58,3 +58,6 @@
   .sub .world-grain rect { display: none; }
   .sub-section { margin-block: var(--sp-5); }
 }
+
+/* no room for the speech bubble beside full-width content on a phone */
+@media (max-width: 720px) { main.sub ~ .narrator .narrator-speech { display: none; } }
