@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom'
 import { packageUrl, useData } from '../catalog'
 import { SubPage } from './SubPage'
+import configparserDesign from '../../../.kiro/specs/r012-configparser/design.md?url'
 import './crypt.css'
 
 type Result = { name: string; before?: number; after?: number }
+type RuleTotal = { shortId: string; souls: number }
 
-/** The Crypt — every package entombed by one stale versioneer.py, ranked by tests recovered. */
 export default function Versioneer() {
-  const result = useData<{ url?: string; rule: string; rows: Result[] }>('versioneer.json')
+  const result = useData<{ rows: Result[] }>('versioneer.json')
+  const ruleTotal = useData<RuleTotal[]>('spells.json')
+  const raised = ruleTotal?.data?.find(({ shortId }) => shortId === 'r012')?.souls
   const data = result?.data
   const rows = (data?.rows ?? [])
     .slice()
@@ -18,26 +21,39 @@ export default function Versioneer() {
         <h1>{data ? `One stale versioneer.py file broke ${data.rows.length} packages` : 'The Crypt'}</h1>
       </header>
       {result?.error && <p role="alert">Could not load the crypt. {result.error}</p>}
+      {ruleTotal?.error && <p role="alert">Could not load the rule totals. {ruleTotal.error}</p>}
       {!result && <p role="status">Opening the crypt…</p>}
       {data && <>
-        <p className="crypt-lede">
-          Each stone shows tests passing before → after.
-          {data.url && <> <a className="tap" href={data.url} title={data.rule}>Read the rule’s spec</a></>}
-        </p>
-        <ul className="crypt-stones sub-section">
-          {rows.map(({ name, before, after }) => (
-            <li key={name}>
-              <Link className="crypt-stone" to={packageUrl(name)}>
-                <span className="crypt-stone-name">{name}</span>
-                {before !== undefined && after !== undefined && (
-                  <span className="crypt-stone-tally" aria-label={`${before} tests passing before, ${after} after`}>
-                    {before} → <b>{after}</b>
-                  </span>
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="crypt-story parch-panel">
+          <p>Many packages bundled an old copy of <code>versioneer.py</code>.</p>
+          <p>It called <code>SafeConfigParser</code> and <code>readfp</code>, which Python <span className="mono">3.12</span> removed.</p>
+          <p>One rule rewrites those two calls.{raised !== undefined && <> <span className="mono">{data.rows.length}</span> packages rose; <span className="mono">{raised - data.rows.length}</span> more had the same fix in other files.</>}</p>
+        </div>
+        <figure className="crypt-rewrite stone-panel">
+          <figcaption><a className="tap" href={configparserDesign}>Read the rule’s design</a></figcaption>
+          <div className="crypt-code">
+            <div><p>Before</p><code>configparser.SafeConfigParser<br />.readfp(</code></div>
+            <div><p>After</p><code>configparser.ConfigParser<br />.read_file(</code></div>
+          </div>
+        </figure>
+        <section className="crypt-rankings sub-section" aria-labelledby="crypt-ranking-title">
+          <h2 id="crypt-ranking-title">The tombstones</h2>
+          <p>Sorted by how many tests came back.</p>
+          <ul className="crypt-stones">
+            {rows.map(({ name, before, after }) => (
+              <li key={name}>
+                <Link className="crypt-stone" to={packageUrl(name)} title={name}>
+                  <span className="crypt-stone-name">{name}</span>
+                  {before !== undefined && after !== undefined && (
+                    <span className="crypt-stone-tally" aria-label={`${before} tests passing before, ${after} after`}>
+                      {before} → <b>{after}</b>
+                    </span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </>}
     </SubPage>
   )
