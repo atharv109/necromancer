@@ -48,6 +48,7 @@
   display: inline-flex; align-items: center; min-width: 44px;
 }
 .site-nav a, .main-foot a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.site-nav a:not(.brand) { flex-direction: column; justify-content: center; align-items: stretch; }
 
 @media (max-width: 720px) {
   .sub .world-grain {

@@ -393,7 +393,9 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   .res-line { grid-template-columns: 1fr; gap: 0; }
 }
 @media (max-width: 600px) {
-  .site-nav { gap: var(--sp-1) var(--sp-3); }
+  .site-nav { gap: 0 var(--sp-2); justify-content: space-between; }
+  .site-nav a:not(.brand) { font-size: 1.05rem; padding-block: .7rem; }
+  .nav-the { display: none; }
   .brand { flex-basis: 100%; }
   .brand-icon { width: 28px; height: 28px; }
   .necro-hero { gap: var(--sp-4); }

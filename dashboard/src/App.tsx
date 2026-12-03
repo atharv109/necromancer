@@ -40,9 +40,9 @@ export default function App() {
       <a className="skip-link" href="#content">Skip to content</a>
       <nav className="site-nav" aria-label="Necropolis">
         <NavLink className="brand" to="/" end><img className="brand-icon" src="/brand/logo-128.png" alt="" width="36" height="36" /><span>Necromancer</span></NavLink>
-        <NavLink to="/ledger">The Register</NavLink>
-        <NavLink to="/versioneer">The Crypt</NavLink>
-        <NavLink to="/kiro">The Grimoire</NavLink>
+        <NavLink to="/ledger"><span><span className="nav-the">The </span>Register</span></NavLink>
+        <NavLink to="/versioneer"><span><span className="nav-the">The </span>Crypt</span></NavLink>
+        <NavLink to="/kiro"><span><span className="nav-the">The </span>Grimoire</span></NavLink>
         <a href={`${REPO}/blob/main/DEVLOG.md`}>Devlog</a>
       </nav>
       <Suspense fallback={<main className="ledger" id="content">Loading page…</main>}>
