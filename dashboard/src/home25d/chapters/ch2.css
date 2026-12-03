@@ -30,6 +30,13 @@
 }
 .home25d .how-seal { position: absolute; right: 15%; top: 12%; width: clamp(120px, 16vw, 230px); opacity: 0; will-change: transform, opacity; }
 
+@media (max-width: 720px) {
+  .home25d .ch-how { height: 100svh; }
+  .home25d .how-beat { width: min(88vw, 24rem); }
+  .home25d .beat-stone { min-height: 9rem; }
+  .home25d .beat-line { inset: 22% 12%; font-size: clamp(1rem, 5vw, 1.45rem); }
+}
+
 /* reduced motion: beats stacked, fully readable, no pin art */
 @media (prefers-reduced-motion: reduce) {
   .home25d .ch-how { height: auto; }

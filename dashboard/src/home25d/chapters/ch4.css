@@ -116,6 +116,8 @@
   .home25d .ch-rising .rising-head { top: calc(2.5vh + 126px); }
 }
 @media (max-width: 720px) {
+  .home25d .ch-rising .grave-spot::before { background-image: url('/art/mobile/graves-dark-1.webp'); }
+  .home25d .ch-rising .grave-spot::after { background-image: url('/art/mobile/graves-risen.webp'); }
   .home25d .ch-rising .rising-head { top: calc(2.5vh + 150px); }
 }
 .home25d .ch-rising .rising-head::before {
@@ -160,6 +162,9 @@
 
 @media (max-width: 720px) {
   .home25d .ch-rising .grave-spot { height: 40%; }
+  .home25d .ch-rising .rising-head { top: 12svh; }
+  .home25d .ch-rising .rising-chips { gap: .35rem; }
+  .home25d .ch-rising .rising-chip { max-width: 100%; }
   /* phone spot height changes the strip-crop factors (see hover note above) */
   .home25d .ch-rising .grave-spot::before,
   .home25d .ch-rising .grave-spot::after {

@@ -83,7 +83,7 @@ export default function Ch5Spellbook() {
           {/* the rune wheel: like the TreeHacks tracks wheel, ghost at the centre */}
           <div className="sb-wheel">
             <div className="sb-ring">
-              <img className="sb-ring-art" src="/art/rune-ring.webp" alt="" aria-hidden="true" />
+              <img className="sb-ring-art" src="/art/rune-ring.webp" alt="" aria-hidden="true" loading="lazy" />
               {spells.map((s, i) => (
                 <button
                   key={s.shortId}

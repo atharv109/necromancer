@@ -144,6 +144,8 @@
 
 /* phones: plaque full-width */
 @media (max-width: 720px) {
+  .home25d .ch-explore .explore-pin { height: auto; min-height: 100svh; }
+  .home25d .ch-explore .explore-stage { height: auto; min-height: 100svh; padding-bottom: 5rem; }
   .home25d .ch-explore .explore-plaque { width: min(96vw, 44rem); }
   .home25d .ch-explore .plaque-inside { padding: 1.9rem 1.1rem 1.2rem; }
   .home25d .ch-explore .hit-meta { display: none; }

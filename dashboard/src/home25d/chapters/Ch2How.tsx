@@ -1,3 +1,4 @@
+import LayerImage from '../../world/LayerImage'
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 
@@ -61,23 +62,23 @@ export default function Ch2How() {
         <div className="how-stage">
           {/* sky + ground live on the fixed world stage; no chapter backdrops */}
           <div className="how-fog" aria-hidden="true" />
-          <img className="how-rune" src="/art/rune-ring.webp" alt="" aria-hidden="true" loading="lazy" />
+          <LayerImage className="how-rune" art="rune-ring" alt="" aria-hidden="true" loading="lazy" />
           <div className="how-medium" aria-hidden="true">
             <div className="how-beam" />
           </div>
-          <img className="how-crack" src="/art/crack.webp" alt="" aria-hidden="true" loading="lazy" />
-          <img className="how-seal" src="/art/wax-seal.webp" alt="" aria-hidden="true" loading="lazy" />
+          <LayerImage className="how-crack" art="crack" alt="" aria-hidden="true" loading="lazy" />
+          <LayerImage className="how-seal" art="wax-seal" alt="" aria-hidden="true" loading="lazy" />
           <div className="how-beats">
             <div className="how-beat how-beat-1">
-              <img className="beat-stone" src="/art/stone-gothic.webp" alt="" aria-hidden="true" loading="lazy" />
+              <LayerImage className="beat-stone" art="stone-gothic" alt="" aria-hidden="true" loading="lazy" />
               <p className="beat-line">Python keeps changing. Packages that worked start to break.</p>
             </div>
             <div className="how-beat how-beat-2">
-              <img className="beat-stone" src="/art/stone-gothic.webp" alt="" aria-hidden="true" loading="lazy" />
+              <LayerImage className="beat-stone" art="stone-gothic" alt="" aria-hidden="true" loading="lazy" />
               <p className="beat-line">Necromancer finds exactly what broke and applies one small, known fix.</p>
             </div>
             <div className="how-beat how-beat-3">
-              <img className="beat-stone" src="/art/stone-gothic.webp" alt="" aria-hidden="true" loading="lazy" />
+              <LayerImage className="beat-stone" art="stone-gothic" alt="" aria-hidden="true" loading="lazy" />
               <p className="beat-line">It only counts if the package&rsquo;s own original tests pass.</p>
             </div>
           </div>

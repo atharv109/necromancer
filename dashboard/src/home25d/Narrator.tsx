@@ -53,12 +53,12 @@ export default function Narrator() {
   }
 
   // Which chapter is active: Home25D's rail ticker publishes the section under
-  // screen centre to the shared activeChapter store — subscribe instead of
-  // polling the rail DOM (the rail is display:none on phone <=720px).
+  // screen centre to the shared activeChapter store (the rail is hidden on phone).
   useEffect(() => {
-    const init = getActiveChapter()
-    if (init) setChapter(init as ChapterKey)
-    return subscribeActiveChapter((id) => { if (id) setChapter(id as ChapterKey) })
+    const update = (id: string) => { if (id) setChapter(id as ChapterKey) }
+    update(getActiveChapter())
+    const unsubscribe = subscribeActiveChapter(update)
+    return () => { unsubscribe() }
   }, [])
 
   const panelRef = useRef<HTMLDivElement>(null)
