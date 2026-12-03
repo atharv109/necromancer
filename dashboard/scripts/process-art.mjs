@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 
 const ROOT = dirname(fileURLToPath(import.meta.url))
 const SRC = join(ROOT, '..', '..', 'art-src')
@@ -66,6 +67,19 @@ function encodeWebP(input, filter, out, { lossy = false, q = 90 } = {}) {
   ff(['-y', '-i', input, '-vf', filter, '-c:v', 'libwebp',
     '-quality', String(q), ...(lossy ? [] : ['-lossless', '1']),
     '-pix_fmt', 'bgra', out])
+}
+
+// Derive phone layers from the already keyed and despilled desktop art.
+if (process.argv[2] === '--mobile') {
+  const output = resolve(OUT, 'mobile')
+  mkdirSync(output, { recursive: true })
+  for (const name of ['sky-hero', 'sky-dawn', 'silhouettes', 'gate-frame',
+    'gate-door-left', 'gate-door-right', 'graves-dark-1', 'graves-risen',
+    'stone-gothic', 'rune-ring', 'plaque-crypt', 'wax-seal', 'crack']) {
+    encodeWebP(join(OUT, `${name}.webp`), "scale='min(1080,iw)':-1:flags=lanczos",
+      join(output, `${name}.webp`), { lossy: true, q: 84 })
+  }
+  process.exit(0)
 }
 
 const src = (name) => join(SRC, name + '.png')
