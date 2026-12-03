@@ -42,11 +42,20 @@
 .narrator-dismiss { margin-top: .7rem; color: var(--ash); background: none; border: 1px solid var(--line); padding: .25rem .55rem; cursor: pointer; font-size: .8rem; }
 .narrator-dismiss:hover { color: var(--bone); border-color: var(--brass); }
 
-@media (max-width: 640px) {
-  .narrator { inset: auto 10px 10px auto; }
-  .narrator-speech { max-width: min(15rem, 68vw); font-size: .9rem; }
-  .narrator-ghost img { width: 56px; }
-  .narrator-panel { right: 10px; left: 10px; bottom: 86px; width: auto; }
+@media (max-width: 720px) {
+  .narrator { inset: auto .5rem max(.5rem, env(safe-area-inset-bottom)) auto; gap: .25rem; }
+  .narrator-speech { max-width: min(11rem, 55vw); padding: .25rem .45rem; font-size: .875rem; line-height: 1.2; }
+  .narrator-speech::after { display: none; }
+  .narrator-ghost, .narrator-close, .narrator-chip { min-width: 44px; min-height: 44px; }
+  .narrator-ghost img { width: 44px; }
+  .narrator-panel {
+    inset: 0; width: auto; max-height: none;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .narrator-panel h2 { padding-right: 44px; min-height: 44px; }
+  .narrator-answer { overflow-wrap: anywhere; }
+  .home25d:has(.explore-search:focus) .narrator { visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {

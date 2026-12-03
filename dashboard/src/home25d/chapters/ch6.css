@@ -15,7 +15,7 @@
   inset: auto 0 -26% 0; height: 130%;
   opacity: .3; filter: var(--n-stone-filter);
 }
-.home25d .ch-kiro .kiro-stone > img {
+.home25d .ch-kiro .kiro-stone img {
   width: 100%; height: 100%; object-fit: contain; object-position: center 70%;
 }
 
@@ -138,6 +138,7 @@
 
 /* keep the rail's diamonds clear of the pages on phones */
 @media (max-width: 720px) {
-  .home25d .ch-kiro .kiro-stage { padding-left: 2.9rem; padding-right: 2.2rem; }
+  .home25d .ch-kiro .kiro-stage { padding-inline: 1.25rem; min-height: 100svh; }
+  .home25d .ch-kiro .grimoire-row { display: grid; grid-template-columns: minmax(0, 1fr); }
   .home25d .ch-kiro .grimoire-page { max-width: 100%; }
 }

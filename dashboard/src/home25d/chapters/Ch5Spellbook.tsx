@@ -1,3 +1,4 @@
+import LayerImage from '../../world/LayerImage'
 import { useState } from 'react'
 import { useData } from '../../catalog'
 import './ch5.css'
@@ -67,7 +68,7 @@ export default function Ch5Spellbook() {
           {/* the rune wheel: like the TreeHacks tracks wheel, ghost at the centre */}
           <div className="sb-wheel">
             <div className="sb-ring">
-              <img className="sb-ring-art" src="/art/rune-ring.webp" alt="" aria-hidden="true" />
+              <LayerImage className="sb-ring-art" art="rune-ring" alt="" aria-hidden="true" loading="lazy" />
               {spells.map((s, i) => (
                 <button
                   key={s.shortId}
@@ -95,7 +96,6 @@ export default function Ch5Spellbook() {
                 >
                   {tagRune.souls} raised
                 </span>
-              )}
               )}
             </div>
           </div>

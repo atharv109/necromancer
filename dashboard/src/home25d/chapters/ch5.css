@@ -150,18 +150,23 @@
 /* phone: stacked flow — intro, wheel, then card; the section grows (not pinned) */
 @media (max-width: 720px) {
   .home25d .ch-spellbook .pin-wrap {
-    height: auto; min-height: 100vh;
-    padding: calc(2vh + 150px) 4vw 3.5vh;
+    height: auto; min-height: 100svh;
+    padding: 3rem 4vw;
   }
   .home25d .ch-spellbook .sb-grid {
     position: static; padding: 0;
     display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
   }
   .home25d .ch-spellbook .sb-a { margin-left: 0; margin-right: 0; }
-  .home25d .ch-spellbook .sb-wheel { width: min(84vw, 46vh); }
+  .home25d .ch-spellbook .sb-wheel { width: min(76vw, 20rem); }
+  .home25d .ch-spellbook .sb-rune { min-width: 44px; min-height: 44px; }
   .home25d .ch-spellbook .sb-aside { width: 100%; max-width: 34rem; }
   .home25d .ch-spellbook .sb-card { padding: 1rem; }
   .home25d .ch-spellbook .sb-rune-tag { font-size: .9rem; }
+}
+
+@media (hover: none) {
+  .home25d .ch-spellbook .sb-rune-tag { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

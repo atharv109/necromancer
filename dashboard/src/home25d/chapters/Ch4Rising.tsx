@@ -1,3 +1,4 @@
+import LayerImage from '../../world/LayerImage'
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useData, packageUrl } from '../../catalog'
@@ -143,20 +144,20 @@ export default function Ch4Rising() {
 
         <div className="rising-field">
           <div className="grave-row row-4 flip">
-            <img src="/art/graves-dark-1.webp" alt="" loading="lazy" />
-            <img className="glow" src="/art/graves-risen.webp" alt="" loading="lazy" />
+            <LayerImage art="graves-dark-1" alt="" loading="lazy" />
+            <LayerImage className="glow" art="graves-risen" alt="" loading="lazy" />
           </div>
           <div className="grave-row row-3">
-            <img src="/art/graves-dark-1.webp" alt="" loading="lazy" />
-            <img className="glow" src="/art/graves-risen.webp" alt="" loading="lazy" />
+            <LayerImage art="graves-dark-1" alt="" loading="lazy" />
+            <LayerImage className="glow" art="graves-risen" alt="" loading="lazy" />
           </div>
           <div className="grave-row row-2 flip">
-            <img src="/art/graves-dark-1.webp" alt="" loading="lazy" />
-            <img className="glow" src="/art/graves-risen.webp" alt="" loading="lazy" />
+            <LayerImage art="graves-dark-1" alt="" loading="lazy" />
+            <LayerImage className="glow" art="graves-risen" alt="" loading="lazy" />
           </div>
           <div className="grave-row row-1">
-            <img src="/art/graves-dark-1.webp" alt="" loading="lazy" />
-            <img className="glow" src="/art/graves-risen.webp" alt="" loading="lazy" />
+            <LayerImage art="graves-dark-1" alt="" loading="lazy" />
+            <LayerImage className="glow" art="graves-risen" alt="" loading="lazy" />
             {spots.map((r, i) => (
               <a
                 key={r[0]}

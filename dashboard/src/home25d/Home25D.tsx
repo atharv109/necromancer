@@ -1,3 +1,4 @@
+import LayerImage from '../world/LayerImage'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -58,16 +59,20 @@ export default function Home25D() {
 
   useLayoutEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const touch = window.matchMedia('(pointer: coarse)').matches
     const root = rootRef.current
     if (!root) return
     if (reduced) root.classList.add('reduced')
 
+    let lenis: Lenis | undefined
+    let lenisTick: ((time: number) => void) | undefined
+    let railUpdate: (() => void) | undefined
     const ctx = gsap.context(() => {
-      let lenis: Lenis | undefined
-      if (!reduced) {
+      if (!reduced && !touch) {
         lenis = new Lenis({ lerp: 0.11 })
         lenis.on('scroll', ScrollTrigger.update)
-        gsap.ticker.add((time) => lenis?.raf(time * 1000))
+        lenisTick = (time) => lenis?.raf(time * 1000)
+        gsap.ticker.add(lenisTick)
         gsap.ticker.lagSmoothing(0)
       }
       ;(root as HTMLDivElement & { _lenis?: Lenis })._lenis = lenis
@@ -78,7 +83,7 @@ export default function Home25D() {
       // Driven from the gsap ticker, not a ScrollTrigger trigger — update
       // events proved unreliable here, and 42 viewport-rect reads per frame
       // is cheap insurance for a control that must never go dark.
-      const railUpdate = () => {
+      railUpdate = () => {
         const mid = window.innerHeight * 0.5
         let activeId = ''
         document.querySelectorAll<HTMLElement>('.home25d .ch').forEach((section) => {
@@ -125,7 +130,12 @@ export default function Home25D() {
     }, rootRef)
     // refresh once all chapter components have mounted their ScrollTriggers
     ScrollTrigger.refresh()
-    return () => ctx.revert()
+    return () => {
+      if (railUpdate) gsap.ticker.remove(railUpdate)
+      if (lenisTick) gsap.ticker.remove(lenisTick)
+      lenis?.destroy()
+      ctx.revert()
+    }
     // deps intentionally empty: reverting/recreating this context when index.json
     // lands (total changes undefined -> 280) rips the hero pin-spacer out and
     // reinserts it, which desyncs every chapter trigger's stored start; `total`
@@ -142,10 +152,15 @@ export default function Home25D() {
   useEffect(() => {
     let cancelled = false
     let timer: number | undefined
+    const touch = window.matchMedia('(pointer: coarse)').matches
+    let viewportWidth = window.innerWidth
+    if (touch) ScrollTrigger.config({ ignoreMobileResize: true })
     const refresh = () => {
       if (!cancelled) refreshAll()
     }
     const debounced = () => {
+      if (touch && viewportWidth === window.innerWidth) return
+      viewportWidth = window.innerWidth
       window.clearTimeout(timer)
       timer = window.setTimeout(refresh, 250)
     }
@@ -161,6 +176,7 @@ export default function Home25D() {
       window.clearTimeout(timer)
       window.removeEventListener('load', refresh)
       window.removeEventListener('resize', debounced)
+      if (touch) ScrollTrigger.config({ ignoreMobileResize: false })
     }
   }, [])
 
@@ -178,7 +194,8 @@ export default function Home25D() {
     const check = () => {
       tries += 1
       const pins = ScrollTrigger.getAll().filter((t) => t.vars.pin).length
-      if (pins >= 4 || tries >= 20) refreshAll()
+      const mobile = window.matchMedia('(max-width: 720px)').matches
+      if (pins >= (mobile ? 3 : 4) || tries >= 20) refreshAll()
       else timer = window.setTimeout(check, 150)
     }
     check()
@@ -226,7 +243,7 @@ export default function Home25D() {
                   height: `${GATE.door.heightPct}%`,
                 }}
               >
-                <img src="/art/gate-door-left.webp" alt="" />
+                <LayerImage art="gate-door-left" alt="" />
               </div>
               <div
                 className="door door-r"
@@ -237,10 +254,10 @@ export default function Home25D() {
                   height: `${GATE.door.heightPct}%`,
                 }}
               >
-                <img src="/art/gate-door-right.webp" alt="" />
+                <LayerImage art="gate-door-right" alt="" />
               </div>
               <div className="layer gate-frame" style={{ inset: 0 }}>
-                <img src="/art/gate-frame.webp" alt="" />
+                <LayerImage art="gate-frame" alt="" />
               </div>
             </div>
             {/* foreground-branches placeholder hidden until the real art exists */}

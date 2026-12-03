@@ -1,3 +1,4 @@
+import LayerImage from './LayerImage'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import './world.css'
@@ -43,6 +44,8 @@ export default function WorldStage() {
       // the composed hills transform has two writers (parallax ticker + this);
       // on reduced devices the ticker is off, so this one composes the final
       if (reduced && hillsRef.current)
+        hillsRef.current.style.transform = ''
+      if (!reduced && !hoverFine && hillsRef.current)
         hillsRef.current.style.transform = `translate3d(0, ${st.drift.toFixed(1)}px, 0)`
       // touch devices: the light follows the scroll position instead of the
       // pointer — it drifts along the horizon as the story moves
@@ -61,11 +64,11 @@ export default function WorldStage() {
     apply()
 
     let tick: (() => void) | undefined
-    if (!reduced) {
-      const onMove = (e: PointerEvent) => {
-        st.tx = e.clientX / window.innerWidth - 0.5
-        st.ty = e.clientY / window.innerHeight - 0.5
-      }
+    const onMove = (e: PointerEvent) => {
+      st.tx = e.clientX / window.innerWidth - 0.5
+      st.ty = e.clientY / window.innerHeight - 0.5
+    }
+    if (!reduced && hoverFine) {
       window.addEventListener('pointermove', onMove, { passive: true })
       // parallax is eased here, the light tracks at once: a few px on the
       // backdrop layers, light position as plain CSS vars (cheap repaint)
@@ -86,6 +89,7 @@ export default function WorldStage() {
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('pointermove', onMove)
       if (tick) gsap.ticker.remove(tick)
       if (raf) cancelAnimationFrame(raf)
     }
@@ -93,11 +97,11 @@ export default function WorldStage() {
 
   return (
     <div className="world-stage" aria-hidden="true">
-      <div className="world-layer world-sky"><img src="/art/sky-hero.webp" alt="" fetchPriority="high" /></div>
-      <div className="world-layer world-dawn" ref={dawnRef}><img src="/art/sky-dawn.webp" alt="" /></div>
-      <div className="world-layer world-hills" ref={hillsRef}><img src="/art/silhouettes.webp" alt="" /></div>
-      <div className="world-layer world-ground"><img src="/art/graves-dark-1.webp" alt="" /></div>
-      <div className="world-layer world-ground-risen" ref={risenRef}><img src="/art/graves-risen.webp" alt="" /></div>
+      <div className="world-layer world-sky"><LayerImage art="sky-hero" alt="" fetchPriority="high" /></div>
+      <div className="world-layer world-dawn" ref={dawnRef}><LayerImage art="sky-dawn" alt="" /></div>
+      <div className="world-layer world-hills" ref={hillsRef}><LayerImage art="silhouettes" alt="" /></div>
+      <div className="world-layer world-ground"><LayerImage art="graves-dark-1" alt="" /></div>
+      <div className="world-layer world-ground-risen" ref={risenRef}><LayerImage art="graves-risen" alt="" /></div>
       {/* review B: light under the content (stage is z 0, .ch is z 1) */}
       <div className="world-light" ref={lightRef} />
       <div className="world-vignette" />

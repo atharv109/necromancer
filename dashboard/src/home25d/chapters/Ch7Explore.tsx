@@ -1,3 +1,4 @@
+import LayerImage from '../../world/LayerImage'
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useData, packageUrl } from '../../catalog'
@@ -30,22 +31,23 @@ export default function Ch7Explore() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const root = rootRef.current
     if (!root) return
-    if (!reduced) {
-      // arm the dawn search the first time the chapter nears the viewport
-      const io = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            setSearchOn(true)
-            io.disconnect()
-          }
-        },
-        { rootMargin: '50% 0px' },
-      )
-      io.observe(root)
-    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setSearchOn(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '50% 0px' })
+    observer.observe(root)
 
     const ctx = gsap.context(() => {
       if (reduced) return // instant dawn: everything visible, no pin
+      if (window.matchMedia('(max-width: 720px)').matches) {
+        gsap.fromTo('.explore-glow', { opacity: 0.25 }, {
+          opacity: 0.6,
+          scrollTrigger: { trigger: root, start: 'top bottom', end: 'top top', scrub: true },
+        })
+        return
+      }
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -65,7 +67,10 @@ export default function Ch7Explore() {
         .from('.explore-plaque', { opacity: 0, y: 48, ease: 'power2.out' }, 0.3)
         .from('.explore-links a', { opacity: 0, y: 30, ease: 'power2.out', stagger: 0.08 }, 0.46)
     }, rootRef)
-    return () => ctx.revert()
+    return () => {
+      observer.disconnect()
+      ctx.revert()
+    }
   }, [])
   // reveal/pin starts are recomputed by Home25D's single deferred refresh
   const results = rows && query.trim().length > 0
@@ -92,7 +97,7 @@ export default function Ch7Explore() {
 
           {/* the ledger plaque: search every package */}
           <div className="explore-plaque">
-            <img className="plaque-art" src="/art/plaque-crypt.webp" alt="" loading="lazy" aria-hidden="true" />
+            <LayerImage className="plaque-art" art="plaque-crypt" alt="" loading="lazy" aria-hidden="true" />
             <div className="plaque-inside">
               <label className="plaque-label" htmlFor="explore-search">Look up any package</label>
               <input
@@ -122,7 +127,7 @@ export default function Ch7Explore() {
                   )}
                 </div>
               ) : (
-                <p className="explore-count">The ledger is walking over…</p>
+                <p className="explore-count">{searchResult?.error ? 'The ledger could not load.' : 'The ledger is walking over…'}</p>
               )}
             </div>
           </div>

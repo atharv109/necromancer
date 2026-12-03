@@ -1,3 +1,4 @@
+import LayerImage from '../../world/LayerImage'
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useData } from '../../catalog'
@@ -100,7 +101,7 @@ export default function Ch6Kiro() {
       <div className="kiro-stage">
         {/* stone alcove backdrop, lit from below by the desk lantern */}
         <div className="layer kiro-stone" aria-hidden="true">
-          <img src="/art/stone-gothic.webp" alt="" loading="lazy" />
+          <LayerImage art="stone-gothic" alt="" loading="lazy" />
         </div>
         <div className="kiro-backdrop" aria-hidden="true" />
         <div className="kiro-lanternlight" aria-hidden="true" />
