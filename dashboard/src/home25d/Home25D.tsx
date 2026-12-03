@@ -215,6 +215,17 @@ export default function Home25D() {
     }
   }, [later])
 
+  // index.html paints a static gate on phones before the bundle runs; drop it
+  // once this component's own gate frame has decoded underneath.
+  useEffect(() => {
+    const shell = document.getElementById('gate-shell')
+    if (!shell) return
+    const drop = () => requestAnimationFrame(() => requestAnimationFrame(() => shell.remove()))
+    const frame = rootRef.current?.querySelector<HTMLImageElement>('.gate-frame img')
+    if (frame) frame.decode().then(drop, drop)
+    else drop()
+  }, [])
+
   // Rising registers its pin after the import lands. Wait for it and the
   // hero and How pins before recomputing chapter positions.
   useEffect(() => {

@@ -39,6 +39,32 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // home on a portrait phone: paint the gate from plain HTML with the app's own
+      // classes and art, so it shows before the bundle runs. Home25D removes it once
+      // its own gate frame has decoded.
+      if (location.pathname === '/' && matchMedia('(max-width: 720px) and (orientation: portrait)').matches
+          && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var art = function (name) {
+          return '<picture style="display:contents"><source media="(max-width: 720px)" type="image/avif" srcset="/art/mobile/' + name + '.avif">'
+            + '<source media="(max-width: 720px)" srcset="/art/mobile/' + name + '.webp"><img src="/art/' + name + '.webp" alt=""></picture>'
+        }
+        // keep in step with GATE in src/home25d/geometry.ts
+        var door = 'width:16.49%;bottom:0.11%;height:81.72%;'
+        document.getElementById('root').insertAdjacentHTML('afterend',
+          '<div id="gate-shell" aria-hidden="true" style="position:fixed;inset:0;z-index:50;overflow:hidden;pointer-events:none">'
+          + '<div class="home25d"><div class="world-stage"><div class="world-layer world-sky">' + art('sky-hero') + '</div><div class="world-vignette"></div></div>'
+          + '<section class="ch ch-hero"><div class="hero-pin"><div class="hero-stage"><div class="gate-wrap">'
+          + '<div class="door door-l" style="left:34.24%;' + door + '">' + art('gate-door-left') + '</div>'
+          + '<div class="door door-r" style="right:34.48%;' + door + '">' + art('gate-door-right') + '</div>'
+          + '<div class="layer gate-frame" style="inset:0">' + art('gate-frame') + '</div></div>'
+          + '<div class="hero-text"><p class="hero-title">Necromancer</p><p class="hero-tag">Brings abandoned Python packages back to life.</p>'
+          + '<p class="hero-meta">Test results in the ledger · … raised · Built with Kiro</p></div>'
+          + '</div></div></section></div></div>')
+        // never strand it if the app fails to start
+        setTimeout(function () { var s = document.getElementById('gate-shell'); if (s) s.remove() }, 10000)
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
