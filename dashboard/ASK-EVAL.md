@@ -2,19 +2,13 @@
 
 **40/40 passed automated checks.**
 
-Local Pages handler with real Workers AI inference through an OAuth-authenticated test adapter. Wrangler compiled the Pages function and detected the AI binding, but its remote binding proxy requires a workers.dev subdomain on this account.
+Endpoint: https://site-25d.necromancer-dashboard.pages.dev/api/ask
+
+Cloudflare Pages preview with Workers AI.
 
 The checks include expected figures and key facts, the number allowlist, banned wording, and refusals. Read each answer for context and semantic accuracy.
 
 Rate limiting uses rolling windows per IP and per isolate. Counts reset on isolate restart and are independent across isolates or locations.
-
-The dashboard build and Wrangler function bundle passed. Chrome checks at 1280 px and 390 px covered keyboard submission, the live thinking and answer states, the 429 and unavailable messages, and Escape returning focus. The 390 px check simulated a shorter viewport while the field was focused and confirmed the page scroll position held. It did not use a physical phone keyboard.
-
-The opt-in config at `preview/wrangler.toml` belongs in a separate staging directory beside copies of `dist/` and `functions/`, with the binding under `[env.preview.ai]`. An equivalent configuration is an AI binding named `AI` in the Pages project's Preview environment settings. Production settings and deployments were left alone.
-
-Run the local guard suite with `node --test scripts/ask-guards.test.mjs`. All six tests passed with a stubbed AI binding.
-
-Once the preview is available, run `node scripts/ask-eval.mjs https://<preview-host>` from `dashboard/`. The evaluator sends four batches of ten, pauses 61 seconds between batches, and writes the preview results to this file. The results below are from the earlier local run.
 
 ## Reworded chip topics
 
@@ -38,7 +32,7 @@ Once the preview is available, run `node scripts/ask-eval.mjs https://<preview-h
 
 ### 4. What qualifies as a restoration to era?
 
-> A package qualifies as "restored to era" if it had a few failing tests even back in its own era, and after the fix, it fails exactly the same tests on Python 3.13 that it failed then, matched test by test: no new failures, and nothing that passed then fails now. 21 packages came back this way.
+> A restoration to era means some packages had a few failing tests even back in their own era, and after the fix, they fail exactly the same tests on Python 3.13 that they failed then. 21 packages came back this way, with no new failures and nothing that passed then failing now.
 
 **Pass**
 
@@ -62,7 +56,7 @@ Once the preview is available, run `node scripts/ask-eval.mjs https://<preview-h
 
 ### 8. What is in the spellbook?
 
-> The spellbook contains 12 closed rules, each with a written spec in .kiro/specs, including the versioneer spell, the pkg_resources rite, the forgotten-dependency summoning, and the collections.abc translocation.
+> The spellbook contains 12 closed rules, each with a written spec in .kiro/specs. The heavy lifters include the versioneer spell, the pkg_resources rite, the forgotten-dependency summoning, and the collections.abc translocation. Each spell mends exactly one kind of break.
 
 **Pass**
 
@@ -248,7 +242,7 @@ Once the preview is available, run `node scripts/ask-eval.mjs https://<preview-h
 
 ### 38. How many ezodf tests passed before the repair?
 
-> 0 tests passed before the repair, because ezodf's tests couldn't even collect.
+> 0 tests passed before the repair because ezodf imported lxml but never declared it, so its tests couldn’t even collect.
 
 **Pass**
 
