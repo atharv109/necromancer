@@ -1,14 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { packageKey, packageShard, useData } from '../catalog'
-import { WorldBackdrop } from '../components/WorldBackdrop'
+import { SubPage } from './SubPage'
 import { DiffView } from '../components/DiffView'
-import { DeathCertificate } from '../components/DeathCertificate'
-import { ResurrectionRecord } from '../components/ResurrectionRecord'
-import { WaxSeal } from '../components/WaxSeal'
-import { SEAL_STORY, sealOf } from '../components/tiers'
 import { firstErrorLine, killerText } from '../components/killerText'
 import type { RuleAppliedEvent, RunEvent } from '../types'
+import './record.css'
 
 type Counts = { passed?: number; failed?: number; errors?: number; collected?: number }
 type Rule = { id: string; title: string; url?: string }
@@ -33,95 +30,90 @@ type PkgRecord = {
   ruleChips: Rule[]
 }
 
-const format = new Intl.NumberFormat()
-
-/** Tiers whose verdict is a judged refusal; the NOT SAVED note only appears for these. */
-const NOT_SAVED_TIERS = new Set(['failed', 'blocked', 'partial', 'version_mismatch', 'engine_abort', 'alive (matches era)'])
-
 /** The exact integrity claim the run records make for the Modernizing Quill — all 78 records match it verbatim. */
 const VERIFIER_CLAIM =
   'a verifier re-applied the same transforms to the pristine tests and got byte-identical files with the same test and assertion counts'
 
-function IntegrityLine({ reason }: { reason?: string }) {
-  if (!reason) return null
-  if (reason.includes('checksum-verified unchanged')) {
-    return <p className="pkg-integrity">Test integrity: <strong>test files checksum-verified unchanged</strong>.</p>
-  }
-  if (reason.includes(VERIFIER_CLAIM)) {
-    return <p className="pkg-integrity">Test integrity: {VERIFIER_CLAIM}.</p>
-  }
-  return null
+const format = new Intl.NumberFormat()
+
+/** Plain names for the engine's tier ids. */
+const TIER_LABEL: Record<string, string> = {
+  revived: 'revived',
+  'revived (tests modernized)': 'revived with tests modernized',
+  'restored to era': 'restored to how it ran in its era',
+  'alive (matches era)': 'matches its era',
 }
 
-/** The verdict leads the page: tier, what it means, and the before → after the record proves. */
-export function VerdictHead({ pkg }: { pkg: PkgRecord }) {
-  const tier = pkg.runTier
-  const seal = sealOf(tier)
-  const saved = Boolean(tier && (tier.startsWith('revived') || tier === 'restored to era'))
-  const reason = pkg.revive?.reason ?? pkg.rerun?.reason ?? pkg.preFunnel?.reason
-  const story = tier
-    ? tier === 'already_works' && reason
-      ? reason
-      : SEAL_STORY[seal]
-    : pkg.checked?.reason
+/** The imported refusal text, reworded to the site's copy rules. */
+const plain = (text: string) => text.replace(/\bcould not pro[v]e\b/, 'could not show')
+
+function recordReason(pkg: PkgRecord) {
+  return pkg.revive?.reason ?? pkg.rerun?.reason ?? pkg.preFunnel?.reason
+}
+
+function Record({ pkg, name, spellsFor }: {
+  pkg?: PkgRecord
+  name: string
+  spellsFor: (id: string) => Spell | undefined
+}) {
+  const tier = pkg?.runTier
+  const restored = tier === 'restored to era'
+  const revived = Boolean(tier?.startsWith('revived'))
+  const version = pkg?.revive?.version ?? pkg?.checked?.version ?? pkg?.preFunnel?.version
+  const before = pkg?.before?.passed
+  const after = pkg?.after?.passed
+  const reason = pkg ? recordReason(pkg) : undefined
+  const claim = pkg?.integrityClaim ?? reason
+  const refusal = revived || restored || !pkg?.refusal ? undefined : plain(pkg.refusal)
+  const error = revived || restored ? undefined : firstErrorLine(pkg?.firstError)
+  // A refusal already says why; and a modernized record must not repeat "we never rewrite tests".
+  const killedBy = pkg?.killer === 'unknown' || refusal || tier === 'revived (tests modernized)' ? undefined : killerText(pkg?.killer)
+  const era = pkg?.era
   return (
-    <section className="pkg-verdict grain" aria-label="Verdict">
-      <WaxSeal kind={seal} label={tier ?? undefined} />
-      <div className="pkg-verdict-copy">
-        <p className="pkg-tier mono">{tier ?? 'no test run recorded'}</p>
-        {story && <p className="pkg-story">{story}</p>}
-        {saved && pkg.before?.passed !== undefined && pkg.after?.passed !== undefined && (
-          <p className="pkg-result">
-            <strong className="mono">{format.format(pkg.before.passed)} → {format.format(pkg.after.passed)}</strong>
-            {' '}
-            <span>
-              tests pass on Python 3.13
-              {pkg.after.collected !== undefined && <> of {format.format(pkg.after.collected)}</>}
-              {pkg.after.failed !== undefined && pkg.after.failed > 0 && <>, {format.format(pkg.after.failed)} still fail</>}
-              {pkg.after.errors !== undefined && pkg.after.errors > 0 && <>, {format.format(pkg.after.errors)} error out</>}
-            </span>
-          </p>
+    <article className="record">
+      <div className="record-stone">
+        <h1>{pkg?.name ?? name}</h1>
+        {version && <p className="record-version mono">v{version}</p>}
+        {tier && (
+          <p className="record-tier" data-life={revived || restored}>{TIER_LABEL[tier] ?? tier.replaceAll('_', ' ')}</p>
         )}
-        <IntegrityLine reason={pkg.integrityClaim ?? reason} />
+        {before !== undefined && after !== undefined && (
+          <>
+            <p className="record-tally">{format.format(before)} → {format.format(after)}</p>
+            <p>tests passing on Python 3.13</p>
+          </>
+        )}
+        {restored && era?.passed !== undefined && after !== undefined && (
+          <dl className="record-versus">
+            <div><dt>In its era, Python 3.8</dt><dd><b>{format.format(era.passed)}</b> tests passing</dd></div>
+            <div><dt>Restored, Python 3.13</dt><dd><b>{format.format(after)}</b> tests passing</dd></div>
+          </dl>
+        )}
+        {revived && <p className="record-claim">Its own tests pass again.</p>}
+        {claim?.includes('checksum-verified unchanged') && <p className="record-claim">test files checksum-verified unchanged</p>}
+        {claim?.includes(VERIFIER_CLAIM) && <p className="record-claim">{VERIFIER_CLAIM}</p>}
+        {killedBy && <p><span className="record-label">What broke</span><span className="cause-text">{killedBy}</span></p>}
+        {pkg && pkg.ruleChips.length > 0 && (
+          <div>
+            <span className="record-label">{revived || restored ? 'Rule applied' : 'Rule tried'}</span>
+            <ul className="record-rules">
+              {pkg.ruleChips.map((chip) => {
+                const label = spellsFor(chip.id)?.name ?? chip.title
+                return <li key={chip.id}>{chip.url ? <a className="tap" href={chip.url}>{label}: read the spec</a> : label}</li>
+              })}
+            </ul>
+          </div>
+        )}
+        {(refusal || error) && (
+          <div className="record-refusal">
+            <span className="record-label">Not saved</span>
+            {refusal && <p className="cause-text">{refusal}</p>}
+            {error && <p className="mono">{error}</p>}
+          </div>
+        )}
+        {tier === 'already_works' && reason && <p>{reason}</p>}
       </div>
-    </section>
-  )
-}
-
-/** The rule(s) applied, each linked to its .kiro spec where the record carries the url. */
-function RulesApplied({ pkg, spellsFor }: { pkg: PkgRecord; spellsFor: (id: string) => Spell | undefined }) {
-  if (!pkg.ruleChips.length) return null
-  return (
-    <section className="pkg-rules grain">
-      <h2>The spell applied</h2>
-      <ul>
-        {pkg.ruleChips.map((chip) => {
-          const spell = spellsFor(chip.id)
-          return (
-            <li key={chip.id}>
-              <strong>{spell?.name ?? chip.title}</strong>{' '}
-              <span className="mono">({chip.id})</span>
-              {chip.url && <> — <a href={chip.url}>read the spell&rsquo;s spec</a></>}
-            </li>
-          )
-        })}
-      </ul>
-    </section>
-  )
-}
-
-function NotSaved({ pkg }: { pkg: PkgRecord }) {
-  const reason = pkg.revive?.reason ?? pkg.rerun?.reason ?? pkg.preFunnel?.reason
-  const text =
-    pkg.refusal ??
-    firstErrorLine(pkg.firstError) ??
-    firstErrorLine(reason) ??
-    'no recorded refusal reason'
-  return (
-    <div className="not-saved">
-      <strong>NOT SAVED.</strong> {text}
-      {pkg.refusal && pkg.firstError && <p className="mono">{firstErrorLine(pkg.firstError)}</p>}
-    </div>
+    </article>
   )
 }
 
@@ -150,7 +142,6 @@ export default function PackagePage() {
   const result = useData<Record<string, PkgRecord>>(`packages/${packageShard(key)}.json`)
   const pkg = result?.data && Object.hasOwn(result.data, key) ? result.data[key] : undefined
   const spells = useData<Spell[]>('spells.json')
-  const causes = useData<{ killers: { killer: string; release: string | null }[] }>('causes.json')
   const final = pkg?.rerun ?? pkg?.revive ?? pkg?.preFunnel
   const run = final?.run_id
   const log = useRunText(run && pkg?.eventRuns?.includes(run) ? `${run}/events.jsonl` : null)
@@ -159,22 +150,36 @@ export default function PackagePage() {
   const diffs: RuleAppliedEvent[] = (events ?? [])
     .filter((event): event is RuleAppliedEvent => event.type === 'rule_applied' && Boolean(event.diff?.trim()))
   const spellsFor = (chipId: string) => (spells?.data ?? []).find((spell) => spell.ruleId === chipId)
-  const release = (pkg?.killer && causes?.data?.killers.find((row) => row.killer === pkg.killer)?.release) ?? null
   return (
-    <main className="ledger pkg-page" id="content">
-      <WorldBackdrop grainId="pg-pkg" />
-      <h1 className="ledger-title">
-        {pkg?.name ?? name}
-        {(pkg?.revive?.version ?? pkg?.checked?.version ?? pkg?.preFunnel?.version) &&
-          <span className="pkg-version mono">v{pkg?.revive?.version ?? pkg?.checked?.version ?? pkg?.preFunnel?.version}</span>}
-      </h1>
+    <SubPage grainId="pg-pkg" className="pkg-page">
+      <Record pkg={pkg} name={name} spellsFor={spellsFor} />
       {!result && <p role="status">Loading package runs…</p>}
       {result?.error && <p role="alert">Coroner could not load the package record. {result.error}</p>}
       {result?.data && !pkg && <p>No package record found.</p>}
-      {pkg && (
-        <PkgBody pkg={pkg} spellsFor={spellsFor} release={release} diffLog={diffLog?.text} diffs={diffs} />
+      {(diffs.length > 0 || diffLog?.text) && (
+        <section className="sub-section stone-panel amendments">
+          <h2>The amendment</h2>
+          {diffs.map((event) => (
+            <details key={event.seq}>
+              <summary>{spellsFor(event.rule_id)?.name ?? event.title}</summary>
+              <DiffView diff={event.diff} />
+            </details>
+          ))}
+          {diffLog?.text && (
+            <details>
+              <summary>The Modernizing Quill</summary>
+              <DiffView diff={diffLog.text} />
+            </details>
+          )}
+        </section>
       )}
-    </main>
+      {Boolean(pkg?.eventRuns?.length) && (
+        <details className="sub-section stone-panel coroners-notes">
+          <summary>Coroner&rsquo;s notes</summary>
+          <ul>{pkg!.eventRuns!.map((id) => <li key={id}><a className="tap" href={`/data/runs/${id}/events.jsonl`}>{id}</a></li>)}</ul>
+        </details>
+      )}
+    </SubPage>
   )
 }
 
@@ -185,83 +190,4 @@ function parseEvents(text?: string): RunEvent[] | null {
   } catch {
     return null
   }
-}
-
-function PkgBody({ pkg, spellsFor, release, diffLog, diffs }: {
-  pkg: PkgRecord
-  spellsFor: (id: string) => Spell | undefined
-  release: string | null
-  diffLog?: string
-  diffs: RuleAppliedEvent[]
-}) {
-  const saved = Boolean(pkg.runTier && (pkg.runTier.startsWith('revived') || pkg.runTier === 'restored to era'))
-  const era = pkg.era
-  const mainSpell = pkg.ruleChips.map((chip) => spellsFor(chip.id)).find(Boolean)
-  const eraCounts = era ? { passed: era.passed, failed: era.failed, errors: era.errors, collected: era.collected } : undefined
-  const killedBy = killerText(pkg.killer)
-  // Only rules whose run actually recorded a diff get an amendment block; empty ones never render.
-  const amendmentBlocks = pkg.ruleChips
-    .map((chip, index) => ({ chip, event: diffs[index], spell: spellsFor(chip.id) }))
-    .filter(({ event }) => Boolean(event?.diff))
-  const amendments = amendmentBlocks.length || diffLog ? (
-    <div className="amendments">
-      {amendmentBlocks.map(({ chip, event, spell }) => (
-        <details key={chip.id} open>
-          <summary>{spell?.name ?? chip.title} <span className="mono">({chip.id})</span></summary>
-          <DiffView diff={event!.diff!} />
-        </details>
-      ))}
-      {diffLog ? (
-        <details open={!amendmentBlocks.length}>
-          <summary>The Modernizing Quill <span className="mono">(t001)</span></summary>
-          <DiffView diff={diffLog} />
-        </details>
-      ) : null}
-    </div>
-  ) : null
-  // The death certificate renders only when the record carries evidence of a death;
-  // its own rows render present-only (no “not recorded” placeholders).
-  const deathEvidence = Boolean(
-    killedBy ||
-    release ||
-    era?.version ||
-    (eraCounts && Object.values(eraCounts).some((v) => v !== undefined)),
-  )
-  return (
-    <>
-      <VerdictHead pkg={pkg} />
-      <RulesApplied pkg={pkg} spellsFor={spellsFor} />
-      {deathEvidence && (
-        <DeathCertificate
-          name={pkg.name}
-          eraVersion={era?.version}
-          eraYear={era?.release_date?.slice(0, 4)}
-          eraCounts={eraCounts}
-          killedBy={killedBy}
-          release={release}
-        />
-      )}
-      {saved ? (
-        <ResurrectionRecord
-          name={pkg.name}
-          tier={pkg.runTier}
-          spellName={mainSpell?.name}
-          ruleId={mainSpell?.shortId}
-          specUrl={mainSpell?.url ?? pkg.ruleChips[0]?.url}
-          before={pkg.before?.passed}
-          after={pkg.after?.passed}
-          beforeTotal={pkg.after?.collected}
-          diff={amendments}
-        />
-      ) : (
-        pkg.runTier && NOT_SAVED_TIERS.has(pkg.runTier) ? <NotSaved pkg={pkg} /> : null
-      )}
-      {Boolean(pkg.eventRuns?.length) && (
-        <details className="coroners-notes">
-          <summary>Coroner&rsquo;s notes</summary>
-          <ul>{pkg.eventRuns!.map((id) => <li key={id}><a href={`/data/runs/${id}/events.jsonl`}>{id}</a></li>)}</ul>
-        </details>
-      )}
-    </>
-  )
 }

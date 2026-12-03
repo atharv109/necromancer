@@ -1,6 +1,9 @@
 /** The Grimoire — every Kiro spec, hook and steering file, with its spell from the import. */
 import { useData } from '../catalog'
-import { WorldBackdrop } from '../components/WorldBackdrop'
+import { SubPage } from './SubPage'
+import LayerImage from '../world/LayerImage'
+import { GLYPHS } from '../home25d/chapters/Ch5Spellbook'
+import './grimoire.css'
 import { CausesSection } from '../components/CausesSection'
 
 type FileLink = { name: string; url: string }
@@ -18,62 +21,76 @@ type KiroData = {
   hookStory: string[]
   totals: { specs: number; tasks: number }
 }
-type Spell = { shortId: string; name: string; fixes: string; souls: string | number; ruleId: string; url?: string }
+type Spell = { shortId: string; name: string; souls: number }
 
 export default function Kiro() {
   const result = useData<KiroData>('kiro.json')
-  const spells = useData<Spell[]>('spells.json')
-  const spellFor = (shortId: string) => (spells?.data ?? []).find((spell) => spell.ruleId === shortId)
+  const spells = useData<Spell[]>('spells.json')?.data ?? []
+  const data = result?.data
   return (
-    <main className="ledger" id="content">
-      <WorldBackdrop grainId="pg-grimoire" />
+    <SubPage grainId="pg-grimoire" className="grimoire-page">
       <h1 className="ledger-title">The Grimoire</h1>
-      <p className="saved-note">Every ward the necromancer works with, sealed to its spell.</p>
+      <p className="grimoire-lede">Every ward the necromancer works with, sealed to its spell.</p>
       {result?.error && <p role="alert">Could not load the grimoire. {result.error}</p>}
       {!result && <p role="status">Opening the grimoire…</p>}
-      {result?.data && (
+      {data && (
         <>
-          <p className="saved-note">{result.data.totals.specs} specs · {result.data.totals.tasks} tasks</p>
-          <div className="kiro-layout">
-            <ul className="plaques" aria-label="Kiro specification files">
-              {result.data.specs.map((spec) => {
+          <section className="sub-section">
+            <h2>{data.totals.specs} specs · {data.totals.tasks} tasks</h2>
+            <ul className="spec-cards" aria-label="Kiro specification files">
+              {data.specs.map((spec) => {
                 const auditLike = /^r00[1-5]$/.test(spec.shortId)
-                const spell = spellFor(spec.shortId)
+                // same order as the home Spellbook wheel, so each rune matches
+                const at = spells.findIndex((row) => row.shortId === spec.shortId)
+                const spell = spells[at]
+                const tally = auditLike
+                  ? `${spec.tasks} findings`
+                  : spec.tasks > 0 ? `${spec.completed} / ${spec.tasks} tasks` : undefined
                 return (
-                  <li className="plaque" key={spec.folder}>
-                    <h3><a href={spec.url}>{spec.folder}</a></h3>
-                    <p className="plaque-tally">{auditLike
-                      ? `${spec.tasks} findings`
-                      : [
-                          spec.completed >= 0 ? `${spec.completed} / ${spec.tasks}` : undefined,
-                          spell ? `“${spell.name}” · ${spell.souls} souls` : undefined,
-                        ].filter(Boolean).join(' · ') || `${spec.tasks} tasks`}</p>
-                    {auditLike && <p className="crypt-note">spec written after implementation; tasks are audit findings</p>}
-                    {spec.shortId === 'r008' && <p className="crypt-note">superseded by The Modernizing Quill (t001)</p>}
-                    <div className="file-links">{spec.files.map((file) => <a href={file.url} key={file.name}>{file.name}</a>)}</div>
+                  <li className="spec-card parch-panel" key={spec.folder}>
+                    {spell && <span className="spec-rune" aria-hidden="true">{GLYPHS[at] ?? '᚛'}</span>}
+                    <h3><a href={spec.url}>{spell?.name ?? spec.folder}</a></h3>
+                    {spell && <p className="spec-folder mono">{spec.folder}</p>}
+                    {(tally || (spell && spell.souls > 0)) && (
+                      <p className="spec-tally mono">
+                        {[tally, spell && spell.souls > 0 ? `${spell.souls} raised` : undefined].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
+                    {auditLike && <p className="spec-note">spec written after implementation; tasks are audit findings</p>}
+                    {spec.shortId === 'r008' && <p className="spec-note">superseded by The Modernizing Quill (t001)</p>}
+                    <div className="file-links">{spec.files.map((file) => <a className="tap" href={file.url} key={file.name}>{file.name}</a>)}</div>
                   </li>
                 )
               })}
             </ul>
-            <aside>
-              <section className="plaque">
-                <h2>Wards ({result.data.hooks.length} hooks)</h2>
-                {result.data.hookStory.map((line) => <p key={line}>{line}</p>)}
-                <FileList files={result.data.hooks} />
-              </section>
-              <section className="plaque">
-                <h2>Steering ({result.data.steering.length})</h2>
-                <FileList files={result.data.steering} />
-              </section>
-            </aside>
-          </div>
-          <CausesSection />
+          </section>
+          <section className="sub-section">
+            <h2>Wards ({data.hooks.length} hooks)</h2>
+            <div className="ward-story">{data.hookStory.map((line) => <p key={line}>{line}</p>)}</div>
+            <Notes files={data.hooks} />
+          </section>
+          <section className="sub-section">
+            <h2>Steering ({data.steering.length})</h2>
+            <Notes files={data.steering} />
+          </section>
+          <div className="sub-section stone-panel"><CausesSection /></div>
         </>
       )}
-    </main>
+    </SubPage>
   )
 }
 
-function FileList({ files }: { files: FileLink[] }) {
-  return <ul>{files.map((file) => <li key={file.name}><a href={file.url}>{file.name}</a></li>)}</ul>
+function Notes({ files }: { files: FileLink[] }) {
+  return (
+    <ul className="sealed-notes">
+      {files.map((file) => (
+        <li key={file.name}>
+          <a className="sealed-note parch-panel" href={file.url}>
+            <LayerImage art="wax-seal" alt="" width="56" height="56" loading="lazy" />
+            <span className="mono">{file.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
 }

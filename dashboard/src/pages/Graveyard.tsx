@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { useData } from '../catalog'
-import { WorldBackdrop } from '../components/WorldBackdrop'
+import { SubPage } from './SubPage'
 import { StatNumber } from '../components/StatNumber'
 import { killerText } from '../components/killerText'
 import { PackageSearch } from '../components/PackageSearch'
@@ -36,9 +36,8 @@ export default function Graveyard() {
   const provenance = data?.provenance
 
   return (
-    <main className="ledger register-page" id="content">
-      <WorldBackdrop grainId="pg-ledger" />
-      <header className="register-hero grain">
+    <SubPage grainId="pg-ledger" className="register-page">
+      <header className="register-hero stone-panel">
         <h1 className="ledger-title">The Register</h1>
         {broughtBack !== undefined && <p><StatNumber value={broughtBack} className="register-total" /> packages brought back.</p>}
       </header>
@@ -46,17 +45,17 @@ export default function Graveyard() {
       {!index && <p role="status">Loading register…</p>}
       {data && (
         <>
-          <section className="register-panel plaque">
+          <section className="register-panel sub-section stone-panel">
             <h2>From pool to revival</h2>
             <Funnel stages={data.stages} />
           </section>
-          <section className="register-panel plaque">
+          <section className="register-panel sub-section parch-panel">
             <h2>Where the broken went</h2>
             <VerdictSplit broughtBack={data.broughtBack} verdicts={data.verdicts} />
           </section>
         </>
       )}
-      <section className="register-panel plaque">
+      <section className="register-panel sub-section stone-panel">
         <h2>What killed them</h2>
         {causes?.error && <p role="alert">Could not load causes. {causes.error}</p>}
         {!causes && <p role="status">Loading causes…</p>}
@@ -69,7 +68,7 @@ export default function Graveyard() {
           {' · '}import-data.mjs <code>{provenance.importDataMjs.slice(0, 10)}</code>
         </p>
       )}
-      <section className="register-panel plaque">
+      <section className="register-panel sub-section parch-panel">
         <h2>Package entries</h2>
         <PackageSearch />
         <p className="provenance-line">
@@ -77,7 +76,7 @@ export default function Graveyard() {
           These packages were run before the funnel and are additional to its checked count.
         </p>
       </section>
-    </main>
+    </SubPage>
   )
 }
 
@@ -176,7 +175,7 @@ function Autopsy({ causes }: { causes: CausesData }) {
                       )}
                     </span>
                     <span className="bar-label">
-                      <span>Death by {killerText(row.killer) ?? row.killer}</span>
+                      <span className="cause-text">{killerText(row.killer) ?? `Death by ${row.killer}`}</span>
                       <span className="bar-count">{format.format(row.saved)}</span>
                     </span>
                   </div>

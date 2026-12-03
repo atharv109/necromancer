@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect } from 'react'
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import Graveyard from './pages/Graveyard'
 import Home25D from './home25d/Home25D'
+import FogWipe from './world/FogWipe'
 
 const PackagePage = lazy(() => import('./pages/PackagePage'))
 const Kiro = lazy(() => import('./pages/Kiro'))
@@ -35,6 +36,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <RestoreScroll />
+      <FogWipe />
       <a className="skip-link" href="#content">Skip to content</a>
       <nav className="site-nav" aria-label="Necropolis">
         <NavLink className="brand" to="/" end><img className="brand-icon" src="/brand/logo-128.png" alt="" width="36" height="36" /><span>Necromancer</span></NavLink>

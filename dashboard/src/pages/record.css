@@ -1,0 +1,40 @@
+/* The resurrection record: carved onto the tombstone art, 9-sliced so the stone
+   grows with its text. Border widths follow the art's slice at the card's width. */
+.record { width: min(34rem, 100%); margin-inline: auto; container-type: inline-size; }
+.record-stone {
+  border-style: solid; border-color: transparent;
+  border-width: 52cqi 17cqi 24cqi;
+  border-image: url('/art/card-tombstone-tight.webp') 390 128 180 fill / 1 stretch;
+  color: #1c1a19; text-align: center;
+}
+.record-stone > :first-child { margin-top: -34cqi; }
+.record-stone > :last-child { margin-bottom: -2cqi; }
+.record-stone > * { margin-inline: -6cqi; text-wrap: balance; }
+.record-stone > * + * { margin-top: var(--sp-3); }
+.sub .record-stone h1 { font: 400 clamp(1.9rem, 11cqi, 3.6rem)/1.05 var(--fraktur); overflow-wrap: anywhere; }
+.sub .record-stone > .record-version { margin-top: .3rem; font-size: .85rem; }
+.record-tier {
+  display: inline-block; width: fit-content; padding: .3rem .9rem;
+  border: 2px solid currentColor; border-radius: 999px;
+  font-weight: 600; font-size: 1rem; line-height: 1.25; text-transform: uppercase; letter-spacing: .03em;
+}
+.record-stone > .record-tier { margin-inline: auto; }
+.record-tier[data-life="true"] { color: #1f4234; }
+.record-tally { font: 700 clamp(2.4rem, 15cqi, 4.8rem)/1.1 var(--mono); }
+.record-tally + p { margin-top: .2rem; }
+.record-versus { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.record-versus b { display: block; font: 700 clamp(1.8rem, 9cqi, 2.8rem)/1.1 var(--mono); }
+.record-versus dt, .record-label {
+  display: block; font-size: var(--n-label-size); font-weight: 600;
+  letter-spacing: var(--n-label-track); text-transform: uppercase;
+}
+.record-claim { font-style: italic; font-weight: 600; }
+.record-rules { list-style: none; padding: 0; margin: 0; }
+.record-stone a { color: #3d2605; }
+.record-stone a:hover { color: #000; }
+.record-refusal .mono { font-size: .85rem; overflow-wrap: anywhere; }
+.pkg-page details summary { display: flex; align-items: center; margin: 0; }
+.pkg-page .coroners-notes ul { list-style: none; padding: 0; }
+.pkg-page .amendments { min-width: 0; overflow: hidden; }
+.record .cause-text { display: block; }
+.record .cause-text::first-letter { text-transform: uppercase; }

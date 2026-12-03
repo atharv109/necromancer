@@ -13,7 +13,7 @@ type Spell = {
 }
 
 // decorative rune diamond order matches spells.json order (biggest souls first)
-const GLYPHS = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ']
+export const GLYPHS = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ']
 
 // "what broke" from the imported rule registry id ("MR-2026-012-configparser"
 // -> "configparser"); the tests-modernizing spell is not an MR rule, so it gets

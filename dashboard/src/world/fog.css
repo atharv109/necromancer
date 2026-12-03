@@ -1,0 +1,13 @@
+.fog-wipe {
+  position: fixed; inset: 0 -40vw; z-index: 90; pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 30% 60%, rgba(199, 194, 180, .55), transparent 70%),
+    radial-gradient(55% 60% at 72% 40%, rgba(199, 194, 180, .45), transparent 70%),
+    #3a3835;
+  animation: fog-wipe .4s ease-in forwards;
+}
+@keyframes fog-wipe {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(30vw); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .fog-wipe { display: none; } }

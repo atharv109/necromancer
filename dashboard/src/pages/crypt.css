@@ -1,0 +1,33 @@
+/* plaque art 9-sliced: corner bosses stay round at any width or headline height */
+.crypt-plaque {
+  display: grid; place-items: center; text-align: center;
+  min-height: clamp(14rem, 34vw, 24rem);
+  border-style: solid; border-color: transparent;
+  border-width: clamp(34px, 7vw, 100px) clamp(30px, 6vw, 92px);
+  border-image: url('/art/plaque-crypt.webp') 190 175 fill / 1 stretch;
+}
+.sub .crypt-plaque h1 {
+  font: 400 clamp(1.9rem, 5vw, 4rem)/1.12 var(--fraktur);
+  color: #f1e2bd; max-width: 18ch; text-wrap: balance;
+  text-shadow: 0 2px 0 #1c120a, 0 -1px 0 rgba(255, 235, 190, .25);
+}
+.crypt-lede { text-align: center; margin-top: var(--sp-3); text-shadow: var(--n-text-shadow); }
+.crypt-lede a { margin-left: .4rem; }
+.crypt-stones {
+  list-style: none; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 45%), 1fr)); gap: var(--sp-2);
+}
+.crypt-stones li { display: grid; }
+.crypt-stone {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .3rem;
+  min-height: 8.5rem; padding: 1.8rem .5rem .8rem; text-align: center; text-decoration: none;
+  color: #1d1b1a;
+  background: radial-gradient(130% 90% at 50% 0%, #b4b1ab, #77736e 70%);
+  border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px;
+  border-bottom: 6px solid #4c5a38;
+  box-shadow: inset 0 0 0 4px rgba(40, 36, 33, .18), 0 10px 22px rgba(0, 0, 0, .5);
+}
+.crypt-stone:hover { color: #1d1b1a; filter: brightness(1.12); }
+.crypt-stone-name, .crypt-stone-tally { text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
+.crypt-stone-name { font-weight: 600; font-size: 1rem; line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; }
+.crypt-stone-tally { font-family: var(--mono); font-size: .95rem; }
