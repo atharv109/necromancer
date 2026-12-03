@@ -53,8 +53,15 @@ const SPEC_TIMING = {
   answer: 'r001 to r005 shipped with short specs in the same commits as their code. Their full spec folders were written later that same day (Nov 25), after implementation. /kiro',
   sources: [{ label: 'Kiro', url: '/kiro' }],
 }
-const asksSpecTiming = (question: string) =>
-  /spec/i.test(question) && /r00[1-5]/i.test(question) && /before|after|first|written|when/i.test(question)
+const SPEC_HISTORY = {
+  answer: 'Not every rule was spec’d first. r001 to r005 shipped with short specs and got full spec folders later that day (Nov 25), after implementation; r006 and r007 had requirements before implementation; r009 to r012 and t001 landed with their specs in the same commits. /kiro',
+  sources: SPEC_TIMING.sources,
+}
+function specAnswer(question: string) {
+  if (!/spec/i.test(question) || !/before|after|first|written|when|began/i.test(question)) return
+  if (/r00[1-5]/i.test(question)) return SPEC_TIMING
+  if (/\b(every|all|each)\b.*\brules?\b/i.test(question)) return SPEC_HISTORY
+}
 
 const chunkList = chunks as Chunk[]
 const byId = new Map(chunkList.map((chunk) => [chunk.id, chunk]))
@@ -70,12 +77,14 @@ async function rateLimited(env: Env, ip: string, now: number) {
   // The key is a daily-salted hash, so KV never holds an address.
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${day}:${ip}`))
   const key = `rl:${[...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('')}`
-  let stored: Tally | undefined = memory.get(key)
-  try { stored = (await env.GHOST_KV?.get(key, 'json')) ?? stored } catch { /* fall back to memory */ }
+  let shared: Tally | undefined
+  try { shared = await env.GHOST_KV?.get(key, 'json') } catch { /* fall back to memory */ }
+  // KV lags behind writes, so the higher count wins. No await from here until memory is updated.
+  const seen = [memory.get(key), shared]
   const tally = {
     minute, day,
-    inMinute: stored?.minute === minute ? stored.inMinute : 0,
-    inDay: stored?.day === day ? stored.inDay : 0,
+    inMinute: Math.max(0, ...seen.map((t) => (t?.minute === minute ? t.inMinute : 0))),
+    inDay: Math.max(0, ...seen.map((t) => (t?.day === day ? t.inDay : 0))),
   }
   if (tally.inMinute >= PER_MINUTE || tally.inDay >= PER_DAY) return true
   tally.inMinute++
@@ -151,7 +160,8 @@ async function lookup(context: Context, question: string): Promise<Package[]> {
 // ---------- the answer ----------
 async function answerFor(context: Context, question: string) {
   const { env } = context
-  if (asksSpecTiming(question)) return { ...SPEC_TIMING, via: 'fixed answer', usage: undefined }
+  const fixed = specAnswer(question)
+  if (fixed) return { ...fixed, via: 'fixed answer', usage: undefined }
   const [records, hits] = await Promise.all([
     lookup(context, question).catch((error) => { console.error('lookup failed', error?.message); return [] as Package[] }),
     search(env, question).catch((error) => { console.error('retrieval failed', error?.message); return [] as Chunk[] }),

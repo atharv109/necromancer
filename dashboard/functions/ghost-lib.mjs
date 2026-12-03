@@ -68,6 +68,10 @@ const tokens = (text) => new Set((text.toLowerCase().match(/[a-z0-9]+/g) ?? []).
 /** No model: a package record, else the closest approved answer, else an honest pointer. */
 export function matcher(question, chips, records) {
   const reply = (answer, label, url) => ({ answer, sources: [{ label, url }] })
+  // One of the approved questions, asked as written: its approved answer.
+  const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, '')
+  const approved = chips.find((chip) => plain(chip.q) === plain(question))
+  if (approved) return reply(approved.a, 'Register', '/ledger')
   if (/full list|all (the )?packages|search.*packages/i.test(question)) {
     return reply('Every name the run drew on can be searched in the Register at /ledger', 'Register', '/ledger')
   }
@@ -105,6 +109,8 @@ export function rejection(answer, context, records) {
   if (!answer) return 'empty'
   if (containsBannedWords(answer) || /\bprove[sd]?\b|\bproving\b|Kenney|not recorded|MR-2026-/i.test(answer)) return 'banned wording'
   if (hasUnexpectedNumber(answer, new Set(numbers(context)))) return 'unexpected number'
+  // The git history does not support this, though some site copy reads that way.
+  if (/every rule (began|started|was spec)|spec(['’]d|ced)? (in Kiro )?first/i.test(answer) && !/\bnot\b/i.test(answer)) return 'spec-first claim'
   const restored = records.some((record) => record.tier === 'restored to era')
   if (answer.split(/(?<=[.!?])\s+/).some((s) => /pass(es|ed)? again/i.test(s) && (restored || /restor/i.test(s)))) {
     return 'restored described as passing again'

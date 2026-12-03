@@ -106,6 +106,20 @@ test('limits each address to 10 a minute and 100 a day', async (t) => {
   assert.equal(await status(), 200)
 })
 
+test('a lagging KV cannot widen the limit, even for simultaneous requests', async () => {
+  const stale = { get: async () => null, put: async () => {} }
+  const ip = nextIp()
+  const responses = await Promise.all(Array.from({ length: 15 }, () => post({ question: 'Hello?' }, { GHOST_KV: stale }, ip)))
+  await Promise.all(responses.map((r) => r.text()))
+  assert.equal(responses.filter((r) => r.status === 200).length, 10)
+})
+
+test('approved questions and spec history have fixed wording', async () => {
+  assert.doesNotMatch((await ask('How was ezodf fixed?', {})).answer, /^ezodf: Tier/)
+  assert.match((await ask("Was every rule spec'd in Kiro first?", {})).answer, /^Not every rule/)
+  assert.ok(rejection('Every rule began as a spec.', '', []))
+})
+
 test('logs only the question and answer; rate keys hold no address', async () => {
   const store = new Map()
   const GHOST_KV = { get: async () => null, put: async (key, value) => void store.set(key, value) }
