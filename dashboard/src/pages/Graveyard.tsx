@@ -72,6 +72,10 @@ export default function Graveyard() {
       <section className="register-panel plaque">
         <h2>Package entries</h2>
         <PackageSearch />
+        <p className="provenance-line">
+          The register also includes <a href="/pkg/ezodf">ezodf</a> and <a href="/pkg/phonetics">phonetics</a>.
+          These packages were run before the funnel and are additional to its checked count.
+        </p>
       </section>
     </main>
   )

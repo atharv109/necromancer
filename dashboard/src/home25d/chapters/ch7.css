@@ -5,7 +5,7 @@
    chapter: warm light, but type stays on the same ink system. */
 
 .home25d .ch-explore .explore-stage {
-  position: relative; height: 100vh; overflow: hidden;
+  position: relative; min-height: 100vh; padding-bottom: 2rem;
   /* dawn sky + risen graves come from the world stage's progress crossfades */
 }
 
@@ -45,7 +45,7 @@
   text-shadow: var(--n-text-shadow);
 }
 @media (min-width: 1001px) {
-  .home25d .ch-explore .explore-head { margin-top: calc(126px + 3vh); }
+  .home25d .ch-explore .ch-heading { margin-top: calc(126px + 3vh); }
 }
 
 /* ---------- the ledger plaque (search) ---------- */
@@ -59,7 +59,7 @@
   pointer-events: none;
   filter: var(--n-stone-filter);
 }
-.home25d .ch-explore .plaque-inside { position: relative; padding: 2.4rem 2rem 1.6rem; }
+.home25d .ch-explore .plaque-inside { display: block; position: relative; padding: 2.4rem 2rem 1.6rem; }
 .home25d .ch-explore .plaque-label {
   display: block; text-align: center;
   font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
@@ -83,9 +83,9 @@
   border-color: color-mix(in srgb, var(--h-lantern) 65%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--h-lantern) 40%, transparent);
 }
-.home25d .ch-explore .explore-results { margin-top: .55rem; }
+.home25d .ch-explore :is(.explore-results, .explore-featured ul) { margin: .45rem 0 0; padding: 0; list-style: none; }
 .home25d .ch-explore .explore-hit {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .2rem .6rem; min-height: 44px;
   padding: .32rem .6rem;
   text-decoration: none;
   color: var(--n-text);
@@ -93,17 +93,37 @@
 .home25d .ch-explore .explore-hit:hover { background: color-mix(in srgb, var(--h-lantern) 12%, transparent); }
 .home25d .ch-explore .hit-name {
   font-size: var(--n-body-size);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .home25d .ch-explore .hit-meta {
   flex: none; font-size: var(--n-label-size); letter-spacing: var(--n-label-track);
   text-transform: uppercase; color: var(--n-text-dim);
 }
-.home25d .ch-explore .explore-count {
-  margin: .45rem 0 0; text-align: center;
-  font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
-  color: var(--n-text-dim);
+.home25d .ch-explore .hit-meta[data-revived="true"] {
+  border: 1px solid currentColor;
+  padding: .15rem .4rem;
+  color: var(--h-lantern);
 }
+.home25d .ch-explore :is(.explore-featured, .explore-message) { margin-top: .6rem; }
+.home25d .ch-explore .explore-message { line-height: 1.3; overflow-wrap: anywhere; }
+.home25d .ch-explore .explore-featured p { margin: 0; }
+.home25d .ch-explore .explore-featured ul { display: flex; flex-wrap: wrap; gap: .3rem; }
+.home25d .ch-explore :is(.explore-featured a, .explore-command) {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.home25d .ch-explore .explore-featured a {
+  border: 1px solid var(--line);
+  background: var(--stone);
+  padding-inline: .55rem;
+}
+.home25d .ch-explore .explore-featured a span { color: var(--h-lantern); }
+.home25d .ch-explore .explore-command { margin-top: .4rem; }
+.home25d .ch-explore .explore-command code { white-space: normal; }
 
 /* ---------- the three doors out ---------- */
 .home25d .ch-explore .explore-links {
@@ -148,7 +168,6 @@
   .home25d .ch-explore .explore-stage { height: auto; min-height: 100svh; padding-bottom: 5rem; }
   .home25d .ch-explore .explore-plaque { width: min(96vw, 44rem); }
   .home25d .ch-explore .plaque-inside { padding: 1.9rem 1.1rem 1.2rem; }
-  .home25d .ch-explore .hit-meta { display: none; }
   .home25d .ch-explore .explore-links { padding: 0 2.4rem; }
 }
 

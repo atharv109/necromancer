@@ -1,14 +1,51 @@
 import LayerImage from '../../world/LayerImage'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { useData, packageUrl } from '../../catalog'
+import { useData, packageKey, packageUrl } from '../../catalog'
 import './ch7.css'
 
 type SearchRow = [name: string, version: string, verdict: string]
 type IndexData = { stages: { label: string; count: number }[] }
 
 const REPO = 'https://github.com/atharv109/necromancer'
-const MAX_RESULTS = 8
+const MAX_RESULTS = 4
+const TIERS: Record<string, string> = {
+  revived: 'revived',
+  'revived (tests modernized)': 'tests modernized',
+  'restored to era': 'restored to era',
+}
+type Featured = { name: string; tier: string; before?: number; after?: number }
+type NameIndex = { names: string[]; reasons: string[]; unshipped: Record<string, number> }
+
+const poolCriteria = 'Latest final PyPI release (or latest release if there was no final) first uploaded from 2016 through 2021, with a source distribution, no platform-specific wheels, and a Python 3 classifier or Requires-Python admitting a sampled Python 3.0–3.13 version (patch 0 or 99). Previously run packages were excluded.'
+
+function oneEdit(query: string, prefix: string) {
+  let i = 0
+  while (i < query.length && query[i] === prefix[i]) i++
+  if (Math.abs(query.length - prefix.length) === 1) {
+    const [short, long] = query.length < prefix.length ? [query, prefix] : [prefix, query]
+    return short.slice(i) === long.slice(i + 1)
+  }
+  return query.slice(i + 1) === prefix.slice(i + 1)
+    || (query[i] === prefix[i + 1] && query[i + 1] === prefix[i] && query.slice(i + 2) === prefix.slice(i + 2))
+}
+
+function matchRows(rows: { key: string; row: SearchRow }[], query: string) {
+  const exact = rows.find(({ key }) => key === query)?.row
+  const suggestions: SearchRow[] = []
+  const fuzzy: SearchRow[] = []
+  for (const { key, row } of rows) {
+    if (key === query) continue
+    if (key.startsWith(query)) {
+      suggestions.push(row)
+      if (suggestions.length === MAX_RESULTS) break
+    } else if (query.length >= 3 && key.length >= query.length - 1 && fuzzy.length < MAX_RESULTS
+      && [-1, 0, 1].some((offset) => oneEdit(query, key.slice(0, query.length + offset)))) {
+      fuzzy.push(row)
+    }
+  }
+  return { exact, suggestions: [...suggestions, ...fuzzy].slice(0, MAX_RESULTS - Number(Boolean(exact))) }
+}
 
 /**
  * Chapter 7 · EXPLORE + LINKS — pinned DAWN ending.
@@ -22,23 +59,26 @@ export default function Ch7Explore() {
   const [searchOn, setSearchOn] = useState(false)
   const [query, setQuery] = useState('')
   const idx = useData<IndexData>('index.json')
-  // search.json is ~4.8 MB; only fetch it once the chapter is actually entered
   const searchResult = useData<SearchRow[]>(searchOn ? 'search.json' : null)
-  const rows = searchResult?.data
-  const checked = idx?.data?.stages?.find((s) => s.label === 'Checked')?.count
+  const pool = useData<NameIndex>(searchOn ? 'name-index.json' : null)
+  const featured = useData<Featured[]>('explore-featured.json')
+  const checked = idx?.data?.stages.find((stage) => stage.label === 'Checked')?.count
+  const rows = useMemo(() => (searchResult?.data ?? [])
+    .map((row) => ({ key: packageKey(row[0]), row }))
+    .sort((a, b) => Number(Object.hasOwn(TIERS, b.row[2])) - Number(Object.hasOwn(TIERS, a.row[2]))), [searchResult?.data])
+  const names = useMemo(() => new Set(pool?.data?.names), [pool?.data])
+  const name = query.trim()
+  const key = packageKey(name)
+  const { exact, suggestions } = useMemo(() => key && rows.length
+    ? matchRows(rows, key) : { exact: undefined, suggestions: [] }, [rows, key])
+  const reason = pool?.data && Object.hasOwn(pool.data.unshipped, key)
+    ? pool.data.reasons[pool.data.unshipped[key]] : 'no completed check recorded'
+  const showFeatured = !exact
 
   useLayoutEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const root = rootRef.current
     if (!root) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setSearchOn(true)
-        observer.disconnect()
-      }
-    }, { rootMargin: '50% 0px' })
-    observer.observe(root)
-
     const ctx = gsap.context(() => {
       if (reduced) return // instant dawn: everything visible, no pin
       if (window.matchMedia('(max-width: 720px)').matches) {
@@ -67,19 +107,8 @@ export default function Ch7Explore() {
         .from('.explore-plaque', { opacity: 0, y: 48, ease: 'power2.out' }, 0.3)
         .from('.explore-links a', { opacity: 0, y: 30, ease: 'power2.out', stagger: 0.08 }, 0.46)
     }, rootRef)
-    return () => {
-      observer.disconnect()
-      ctx.revert()
-    }
+    return () => ctx.revert()
   }, [])
-  // reveal/pin starts are recomputed by Home25D's single deferred refresh
-  const results = rows && query.trim().length > 0
-    ? rows.filter((r) => r[0].toLowerCase().includes(query.trim().toLowerCase())).slice(0, MAX_RESULTS)
-    : []
-  const foundCount = rows && query.trim().length > 0
-    ? rows.reduce((n, r) => n + (r[0].toLowerCase().includes(query.trim().toLowerCase()) ? 1 : 0), 0)
-    : 0
-
   return (
     <section className="ch ch-explore" id="ch-explore" data-chapter="explore" ref={rootRef}>
       <div className="pin-wrap explore-pin">
@@ -98,38 +127,61 @@ export default function Ch7Explore() {
           {/* the ledger plaque: search every package */}
           <div className="explore-plaque">
             <LayerImage className="plaque-art" art="plaque-crypt" alt="" loading="lazy" aria-hidden="true" />
-            <div className="plaque-inside">
+            <search className="plaque-inside" aria-label="Package lookup">
               <label className="plaque-label" htmlFor="explore-search">Look up any package</label>
               <input
                 id="explore-search"
                 className="explore-search"
                 type="search"
+                name="package"
+                autoCapitalize="none"
+                spellCheck={false}
                 placeholder="Type a package name…"
                 autoComplete="off"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onFocus={() => setSearchOn(true)}
               />
-              {rows ? (
-                <div className="explore-results" role="list">
-                  {results.map(([name, version, verdict]) => (
-                    <a key={name} className="explore-hit" role="listitem" href={packageUrl(name)}>
-                      <span className="hit-name">{name}</span>
-                      <span className="hit-meta">{version} · {verdict}</span>
-                    </a>
-                  ))}
-                  {query.trim() && (
-                    <p className="explore-count">
-                      {foundCount === 0
-                        ? 'No package by that name in the ledger.'
-                        : `${foundCount} package${foundCount === 1 ? '' : 's'} in the ledger${foundCount > MAX_RESULTS ? ` — showing ${MAX_RESULTS}` : ''}`}
-                    </p>
-                  )}
-                </div>
-              ) : (
-                <p className="explore-count">{searchResult?.error ? 'The ledger could not load.' : 'The ledger is walking over…'}</p>
+              {name && !exact && (
+                <p className="explore-message" role="status">
+                  {searchResult?.error || pool?.error ? 'The package index could not load.'
+                    : !searchResult?.data || !pool?.data ? 'Loading package index…'
+                    : names.has(key) ? <>{name} was in our pool but couldn’t be checked ({reason}).</>
+                    : <>{name} isn’t in the necropolis. {poolCriteria}</>}
+                </p>
               )}
-            </div>
+              {(exact || suggestions.length > 0) && (
+                <ul className="explore-results" aria-label="Matching packages">
+                  {[...(exact ? [exact] : []), ...suggestions].map(([resultName, , verdict]) => (
+                    <li key={resultName}>
+                      <a className="explore-hit" href={packageUrl(resultName)}>
+                        <span className="hit-name">{resultName}</span>
+                        <span className="hit-meta" data-revived={Object.hasOwn(TIERS, verdict)}>
+                          {TIERS[verdict] ?? verdict.replaceAll('_', ' ')}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {showFeatured && featured?.data && (
+                <div className="explore-featured">
+                  <p>Try one that rose:</p>
+                  <ul>
+                    {featured.data.map(({ name, before, after }) => (
+                      <li key={name}>
+                        <a href={packageUrl(name)}>
+                          {name}{before != null && after != null && <> <span>{before} → {after}</span></>}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <a className="explore-command" href={REPO}>
+                Run it yourself: <code>uv run necro revive {/^[a-z0-9][a-z0-9-]*$/i.test(key) ? key : '<package>'}</code>
+              </a>
+            </search>
           </div>
 
           {/* the three doors out of the story */}
@@ -141,9 +193,7 @@ export default function Ch7Explore() {
             <a className="explore-door" href="/ledger">
               <span className="door-title">The full ledger</span>
               <span className="door-sub">
-                {rows && checked != null
-                  ? `${rows.length.toLocaleString()} packages: the ${checked.toLocaleString()} the funnel checked, plus ${(rows.length - checked).toLocaleString()} revived before it`
-                  : 'Every package, one by one'}
+                {checked != null ? `${checked.toLocaleString()} packages, one by one` : 'Packages, one by one'}
               </span>
             </a>
             <a className="explore-door" href="https://example.org/necromancer-video-placeholder" data-placeholder="true" onClick={(e) => e.preventDefault()}>
