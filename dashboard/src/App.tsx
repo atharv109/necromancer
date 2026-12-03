@@ -25,7 +25,7 @@ function HomeFoot() {
   const { pathname } = useLocation()
   return (
     <footer className={'main-foot' + (pathname === '/' ? ' on-dawn' : '')}>
-      <NavLink to="/ledger">The full ledger</NavLink>
+      {pathname !== '/ledger' && <NavLink to="/ledger">The full ledger</NavLink>}
       <a href={REPO}>GitHub repo</a>
       <a href={`${REPO}/blob/main/DEVLOG.md`}>Devlog</a>
     </footer>
