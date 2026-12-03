@@ -67,6 +67,14 @@ export default function Home25D() {
     let lenis: Lenis | undefined
     let lenisTick: ((time: number) => void) | undefined
     let railUpdate: (() => void) | undefined
+    let railTimer: number | undefined
+    const queueRailUpdate = () => {
+      if (railTimer != null) return
+      railTimer = window.setTimeout(() => {
+        railTimer = undefined
+        railUpdate?.()
+      }, 100)
+    }
     const ctx = gsap.context(() => {
       if (!reduced && !touch) {
         lenis = new Lenis({ lerp: 0.11 })
@@ -97,7 +105,13 @@ export default function Home25D() {
         })
         if (activeId) setActiveChapter(activeId)
       }
-      gsap.ticker.add(railUpdate)
+      if (touch) {
+        railUpdate()
+        window.addEventListener('scroll', queueRailUpdate, { passive: true })
+        ScrollTrigger.addEventListener('refresh', queueRailUpdate)
+      } else {
+        gsap.ticker.add(railUpdate)
+      }
 
       if (reduced) {
         gsap.set('.door-l', { rotationY: -108 })
@@ -132,6 +146,9 @@ export default function Home25D() {
     ScrollTrigger.refresh()
     return () => {
       if (railUpdate) gsap.ticker.remove(railUpdate)
+      window.removeEventListener('scroll', queueRailUpdate)
+      ScrollTrigger.removeEventListener('refresh', queueRailUpdate)
+      window.clearTimeout(railTimer)
       if (lenisTick) gsap.ticker.remove(lenisTick)
       lenis?.destroy()
       ctx.revert()

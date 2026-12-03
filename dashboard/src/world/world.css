@@ -55,5 +55,11 @@
 
 @media (max-width: 720px) {
   .home25d .world-ground, .home25d .world-ground-risen { height: 34svh; }
-  .home25d .world-grain { opacity: .24; }
+  .home25d .world-grain {
+    inset: 0; width: 100%; height: 100%;
+    background: url('/art/mobile/grain.png') repeat;
+    opacity: .18; mix-blend-mode: normal;
+  }
+  .home25d .world-grain rect { display: none; }
+  .home25d .world-light { mix-blend-mode: normal; }
 }

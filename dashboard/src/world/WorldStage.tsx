@@ -50,8 +50,9 @@ export default function WorldStage() {
       // touch devices: the light follows the scroll position instead of the
       // pointer — it drifts along the horizon as the story moves
       if (!reduced && !hoverFine && lightRef.current) {
-        lightRef.current.style.setProperty('--lx', `${(20 + 60 * p).toFixed(1)}%`)
-        lightRef.current.style.setProperty('--ly', `${(62 + 6 * Math.sin(p * Math.PI * 2)).toFixed(1)}%`)
+        const x = 60 * p - 30
+        const y = 6 * Math.sin(p * Math.PI * 2)
+        lightRef.current.style.transform = `translate3d(${x.toFixed(1)}%, ${y.toFixed(1)}%, 0)`
       }
     }
     const onScroll = () => {
