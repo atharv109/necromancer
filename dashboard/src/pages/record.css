@@ -1,40 +1,90 @@
-/* The resurrection record: carved onto the tombstone art, 9-sliced so the stone
-   grows with its text. Border widths follow the art's slice at the card's width. */
-.record { width: min(34rem, 100%); margin-inline: auto; container-type: inline-size; }
-.record-stone {
-  border-style: solid; border-color: transparent;
+﻿/* Keep the tombstone art’s proportions as the inscription grows. */
+.pkg-page .record {
+  width: min(34rem, 100%);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.pkg-page .record-stone {
+  border: solid transparent;
   border-width: 52cqi 17cqi 24cqi;
   border-image: url('/art/card-tombstone-tight.webp') 390 128 180 fill / 1 stretch;
-  color: #1c1a19; text-align: center;
+  color: #1c1a19;
+  text-align: center;
 }
-.record-stone > :first-child { margin-top: -34cqi; }
-.record-stone > :last-child { margin-bottom: -2cqi; }
-.record-stone > * { margin-inline: -6cqi; text-wrap: balance; }
-.record-stone > * + * { margin-top: var(--sp-3); }
-.sub .record-stone h1 { font: 400 clamp(1.9rem, 11cqi, 3.6rem)/1.05 var(--fraktur); overflow-wrap: anywhere; }
-.sub .record-stone > .record-version { margin-top: .3rem; font-size: .85rem; }
-.record-tier {
-  display: inline-block; width: fit-content; padding: .3rem .9rem;
-  border: 2px solid currentColor; border-radius: 999px;
-  font-weight: 600; font-size: 1rem; line-height: 1.25; text-transform: uppercase; letter-spacing: .03em;
+.pkg-page .record-stone[data-life="false"] { filter: grayscale(.85) brightness(.87); }
+.pkg-page .record-stone > * {
+  margin-inline: -6cqi;
+  overflow-wrap: anywhere;
 }
-.record-stone > .record-tier { margin-inline: auto; }
-.record-tier[data-life="true"] { color: #1f4234; }
-.record-tally { font: 700 clamp(2.4rem, 15cqi, 4.8rem)/1.1 var(--mono); }
-.record-tally + p { margin-top: .2rem; }
-.record-versus { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
-.record-versus b { display: block; font: 700 clamp(1.8rem, 9cqi, 2.8rem)/1.1 var(--mono); }
-.record-versus dt, .record-label {
-  display: block; font-size: var(--n-label-size); font-weight: 600;
-  letter-spacing: var(--n-label-track); text-transform: uppercase;
+.pkg-page .record-stone > :first-child { margin-top: -34cqi; }
+.pkg-page .record-stone > :last-child { margin-bottom: -2cqi; }
+.pkg-page .record-stone > * + * { margin-top: var(--sp-3); }
+.pkg-page .record-stone h1 {
+  font: 400 clamp(1.9rem, 11cqi, 3.6rem)/1.05 var(--fraktur);
+  text-wrap: balance;
 }
-.record-claim { font-style: italic; font-weight: 600; }
-.record-rules { list-style: none; padding: 0; margin: 0; }
-.record-stone a { color: #3d2605; }
-.record-stone a:hover { color: #000; }
-.record-refusal .mono { font-size: .85rem; overflow-wrap: anywhere; }
-.pkg-page details summary { display: flex; align-items: center; margin: 0; }
-.pkg-page .coroners-notes ul { list-style: none; padding: 0; }
-.pkg-page .amendments { min-width: 0; overflow: hidden; }
-.record .cause-text { display: block; }
-.record .cause-text::first-letter { text-transform: uppercase; }
+.pkg-page .record-stone > .record-version { margin-top: .3rem; font-size: .9rem; }
+.pkg-page .record-stone > .record-tier {
+  display: inline-block;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: .3rem .7rem;
+  border: 1px solid currentColor;
+  border-radius: .2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.pkg-page .record-stone[data-life="true"] .record-tier { color: #1f4234; }
+.pkg-page .record-tally { font: 700 clamp(1.5rem, 11cqi, 4rem)/1.1 var(--mono); }
+.pkg-page .record-stone > .record-tally-caption { margin-top: .2rem; }
+.pkg-page .record-claim { font-style: italic; font-weight: 600; }
+.pkg-page .record-rules h2, .pkg-page .coroners-notes h3 {
+  font: 400 1.55rem/1.1 var(--fraktur);
+  margin: 0;
+}
+.pkg-page :is(.record-rules ul, .record-links) { list-style: none; padding: 0; margin: 0; }
+.pkg-page .record-stone a { color: #3d2605; }
+.pkg-page .record-stone a:hover { color: #000; }
+
+.pkg-page .record-paper {
+  width: min(34rem, 100%);
+  margin: var(--sp-5) auto 0;
+}
+.pkg-page .record-paper :is(a, code) { overflow-wrap: anywhere; }
+.pkg-page .record-paper .diff {
+  padding: .75rem 0;
+  margin-block: .5rem 1rem;
+  background: transparent;
+  border-block: 1px solid #8a744a;
+  font-size: .84em;
+}
+.pkg-page .record-paper .dl-add { color: #214635; }
+.pkg-page .record-paper .dl-del { color: #742c24; }
+.pkg-page .record-paper .dl-hunk { color: #62441e; }
+.pkg-page .record-paper .dl-hunk .dl-g { visibility: hidden; }
+.pkg-page .record-paper .dl-t { overflow-wrap: anywhere; }
+.pkg-page .record-paper summary {
+  padding-block: .7rem;
+  cursor: pointer;
+}
+.pkg-page .record-paper > p > code { display: block; }
+.pkg-page .record-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.pkg-page .coroners-notes { border-top: 1px solid #8a744a; padding-top: 1rem; margin-top: .75rem; }
+.pkg-page .coroners-notes p { margin-top: .5rem; }
+
+/* Leave a side gutter for the narrator while there is room for speech. */
+main.pkg-page ~ .narrator :is(button, a, input),
+body:has(main.pkg-page) .skip-link {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+main.pkg-page ~ .narrator .narrator-speech {
+  width: max-content;
+  max-width: calc((100vw - 34rem) / 2 - 2rem);
+  background: #d9c9a3;
+  color: #241c12;
+  border-color: #8a744a;
+}
+@media (max-width: 60rem) {
+  main.pkg-page ~ .narrator .narrator-speech { display: none; }
+}

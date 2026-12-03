@@ -127,7 +127,7 @@
     },
     {
       "question": "What do the funnel numbers mean?",
-      "answer": "Each stage narrows the pool: of 131,160 packages, 129,874 were checked, 38,631 ship tests at all (most don’t), 8,888 ran in the 3.8 era, 3,438 of those break on 3.13 — the ones that needed reviving — and 280 brought back. Hover or tap any stage on /ledger for its exact source and definition."
+      "answer": "Each stage narrows the pool: of 131,160 packages, 129,874 were checked, 38,631 ship tests at all (most don’t), 8,888 ran in the 3.8 era, 3,438 of those break on 3.13 — the ones that needed reviving — and 280 brought back. See /ledger for each stage definition. The results come from engine tree 01d5171c, report.py 31046ec954, and import-data.mjs 97ee3e026e."
     },
     {
       "question": "What’s next?",

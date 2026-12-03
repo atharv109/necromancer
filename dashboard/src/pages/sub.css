@@ -62,3 +62,46 @@
 
 /* no room for the speech bubble beside full-width content on a phone */
 @media (max-width: 720px) { main.sub ~ .narrator .narrator-speech { display: none; } }
+
+/* Give the Crypt and Grimoire narrator a place in the page flow. */
+.sub:is(.crypt-page, .grimoire-page) { padding-bottom: var(--sp-3); }
+.sub:is(.crypt-page, .grimoire-page) ~ .narrator {
+  position: relative;
+  inset: auto;
+  align-items: flex-end;
+  margin: 0 auto var(--sp-4);
+  padding-inline: var(--safe);
+  max-width: 76rem;
+}
+.sub:is(.crypt-page, .grimoire-page) ~ .narrator .narrator-speech {
+  position: static;
+  border-radius: 1rem 1rem .2rem .2rem;
+  background: #302b24 url('/art/card-tombstone.webp') center / cover;
+  background-blend-mode: multiply;
+}
+.sub:is(.crypt-page, .grimoire-page) ~ .narrator .narrator-panel {
+  position: relative;
+  inset: auto;
+  height: auto;
+  width: min(26rem, 100%);
+  max-height: none;
+  background: #302b24 url('/art/card-tombstone.webp') center / cover;
+  background-blend-mode: multiply;
+}
+.sub:is(.crypt-page, .grimoire-page) ~ .narrator :is(a, button, input) {
+  min-width: 44px;
+  min-height: 44px;
+}
+.sub:is(.crypt-page, .grimoire-page) ~ .narrator .narrator-answer a {
+  display: inline-flex;
+  align-items: center;
+}
+.sub.missing-page .record { width: min(29rem, 100%); }
+.missing-page .missing-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+}
+.missing-page .missing-links a { color: inherit; }
+.missing-page ~ .narrator .narrator-speech { display: none; }

@@ -1,28 +1,61 @@
-.grimoire-lede, .grimoire-page h2, .ward-story { text-align: center; text-shadow: var(--n-text-shadow); }
-.ward-story { max-width: 46rem; margin: 0 auto var(--sp-4); }
-.ward-story p + p { margin-top: var(--sp-2); }
+.grimoire-page h2 { text-align: center; text-shadow: var(--n-text-shadow); }
+.grimoire-page h2 .mono { font-size: .75em; }
+.grimoire-lede {
+  max-width: 54rem;
+  margin: 0 auto var(--sp-4);
+  text-align: center;
+}
 .spec-cards, .sealed-notes {
-  list-style: none; padding: 0; margin: 0;
-  display: grid; gap: var(--sp-3);
-  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
 }
-.spec-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem; }
+.spec-cards { grid-auto-rows: 1fr; }
+.grimoire-page .spec-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem .8rem .35rem;
+  gap: .15rem;
+}
 .spec-rune {
-  display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%;
-  border: 2px solid #6b4a1c; color: #4a2f08; font-size: 2rem;
-  box-shadow: inset 0 0 0 4px rgba(107, 74, 28, .18);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid #6b4a1c;
+  color: #4a2f08;
+  font: 1.5rem/1 serif;
+  box-shadow: inset 0 0 0 3px rgba(107, 74, 28, .18);
 }
-.sub .spec-card h3 { font: 400 1.7rem/1.15 var(--fraktur); }
-.spec-card h3 a { color: #241c12; text-decoration: none; overflow-wrap: anywhere; }
-.spec-folder, .spec-tally { font-size: .85rem; color: #5a3a0e; }
-.spec-note { font-style: italic; font-size: 1rem; }
+.sub .spec-card h3 { font: 400 1.6rem/1.15 var(--fraktur); }
+.spec-folder, .spec-tally { font-size: .95rem; color: #5a3a0e; }
+.spec-note {
+  padding-inline: .5rem;
+  border: 1px solid #93764c;
+  color: #4f330e;
+  font-size: .875rem;
+}
 .spec-card .file-links { margin-top: auto; justify-content: center; }
-.sealed-notes li { display: grid; }
-.sub .sealed-note {
-  display: flex; align-items: center; gap: var(--sp-3); padding: 1rem 1.2rem;
-  text-decoration: none; color: #241c12; overflow-wrap: anywhere; font-size: .95rem;
+.grimoire-page .file-links { font-size: .95rem; gap: 0 .7rem; }
+.grimoire-page .file-links a { justify-content: center; }
+.grimoire-page .sealed-note {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: 1rem;
 }
-.sealed-note img { width: 56px; height: 56px; flex: none; }
-.sealed-note span { min-width: 0; }
-.grimoire-page .stone-panel > .reveal { margin: 0; }
-.grimoire-page .stone-panel :is(.reveal, .bar) { animation: none; }
+.sealed-note img { width: 44px; height: 44px; flex: none; }
+.sealed-note div { min-width: 0; }
+
+@media (max-width: 950px) {
+  .spec-cards, .sealed-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .spec-cards, .sealed-notes { grid-template-columns: minmax(0, 1fr); }
+}

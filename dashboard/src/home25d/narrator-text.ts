@@ -27,6 +27,7 @@ export type NarratorData = {
     stages: { label: string; count: number }[]
     broughtBack?: Record<string, number>
     verdicts?: Record<string, number>
+    provenance?: { engineTree: string; reportPy: string; importDataMjs: string }
     integrity?: {
       revived: { total: number; checksumVerified: number }
       modernized: { total: number; verifierByteIdentical: number }
@@ -104,6 +105,9 @@ export function resolveTemplate(text: string, data: NarratorData): string {
       ? spell('r012')!.souls - data.versioneer.rows.length : undefined,
     // spec count (12 rule specs + c001 behavior-match), same figure /kiro shows
     'specs': data.kiro?.totals?.specs,
+    'provenance.engine': data.index?.provenance?.engineTree.slice(0, 8),
+    'provenance.report': data.index?.provenance?.reportPy.slice(0, 10),
+    'provenance.importer': data.index?.provenance?.importDataMjs.slice(0, 10),
     // ezodf
     'ezodf.before': data.ezodf?.before?.passed,
     'ezodf.after': data.ezodf?.after?.passed,
@@ -214,8 +218,8 @@ export const QUESTIONS: { q: string; a: string }[] = [
     a: 'Each stage narrows the pool: of {stages.pool} packages, {stages.checked} were checked, '
       + '{stages.withTests} ship tests at all (most don’t), {stages.workedOn38} ran in the 3.8 '
       + 'era, {stages.brokeOn313} of those break on 3.13 — the ones that needed reviving — and '
-      + '{broughtBack.total} brought back. Hover or tap any stage on /ledger for its '
-      + 'exact source and definition.',
+      + '{broughtBack.total} brought back. See /ledger for each stage definition. The results come from '
+      + 'engine tree {provenance.engine}, report.py {provenance.report}, and import-data.mjs {provenance.importer}.',
   },
   {
     q: 'What’s next?',
