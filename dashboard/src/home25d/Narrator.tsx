@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { packageKey, packageShard, useData } from '../catalog'
 import LayerImage from '../world/LayerImage'
 import { getActiveChapter, subscribeActiveChapter } from '../world/activeChapter'
-import { POSE, QUESTIONS, type ChapterKey, type NarratorData } from './narrator-text'
+import { POSE, QUESTIONS, resolveTemplate, type ChapterKey, type NarratorData } from './narrator-text'
 import './narrator.css'
 
 type Shard = Record<string, NarratorData['ezodf']>
