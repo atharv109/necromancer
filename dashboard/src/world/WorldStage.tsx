@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
 import './world.css'
 
 /*
@@ -7,6 +8,10 @@ import './world.css'
  * TOTAL scroll progress (never per chapter), the ground's graves rise over the
  * rising chapter's region, and the hills drift a few px with scroll for camera
  * feel. Nothing here is per-section: there is no point where the backdrop cuts.
+ *
+ * Review B: a soft warm cursor light INSIDE the stage (it can never cover
+ * text), eased mouse parallax on the hills, and — on touch — the light follows
+ * scroll instead. Reduced motion: no parallax, no moving light, static vignette.
  */
 const DAWN_BAND: [number, number] = [0.6, 0.88]
 const RISEN_BAND: [number, number] = [0.5, 0.62]
@@ -18,9 +23,15 @@ export default function WorldStage() {
   const dawnRef = useRef<HTMLDivElement>(null)
   const risenRef = useRef<HTMLDivElement>(null)
   const hillsRef = useRef<HTMLDivElement>(null)
+  const lightRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    let raf = 0
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const hoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    // eased parallax state: current vs target mouse position, -0.5..0.5
+    const st = { mx: 0, my: 0, tx: 0, ty: 0, drift: 0 }
+    if (reduced) hillsRef.current?.closest('.world-stage')?.classList.add('reduced')
+
     const apply = () => {
       raf = 0
       const doc = document.documentElement
@@ -28,18 +39,54 @@ export default function WorldStage() {
       const p = range > 0 ? window.scrollY / range : 1
       if (dawnRef.current) dawnRef.current.style.opacity = band(p, DAWN_BAND).toFixed(3)
       if (risenRef.current) risenRef.current.style.opacity = band(p, RISEN_BAND).toFixed(3)
-      if (hillsRef.current)
-        hillsRef.current.style.transform = `translate3d(0, ${(Math.min(0, -window.scrollY * 0.018)).toFixed(1)}px, 0)`
+      st.drift = Math.min(0, -window.scrollY * 0.018)
+      // the composed hills transform has two writers (parallax ticker + this);
+      // on reduced devices the ticker is off, so this one composes the final
+      if (reduced && hillsRef.current)
+        hillsRef.current.style.transform = `translate3d(0, ${st.drift.toFixed(1)}px, 0)`
+      // touch devices: the light follows the scroll position instead of the
+      // pointer — it drifts along the horizon as the story moves
+      if (!reduced && !hoverFine && lightRef.current) {
+        lightRef.current.style.setProperty('--lx', `${(20 + 60 * p).toFixed(1)}%`)
+        lightRef.current.style.setProperty('--ly', `${(62 + 6 * Math.sin(p * Math.PI * 2)).toFixed(1)}%`)
+      }
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(apply)
     }
+    let raf = 0
+    const onResize = onScroll
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+    window.addEventListener('resize', onResize)
     apply()
+
+    let tick: (() => void) | undefined
+    if (!reduced) {
+      const onMove = (e: PointerEvent) => {
+        st.tx = e.clientX / window.innerWidth - 0.5
+        st.ty = e.clientY / window.innerHeight - 0.5
+      }
+      window.addEventListener('pointermove', onMove, { passive: true })
+      // parallax is eased here, the light tracks at once: a few px on the
+      // backdrop layers, light position as plain CSS vars (cheap repaint)
+      tick = () => {
+        st.mx += (st.tx - st.mx) * 0.06
+        st.my += (st.ty - st.my) * 0.06
+        if (hillsRef.current)
+          hillsRef.current.style.transform =
+            `translate3d(${(st.mx * 12).toFixed(1)}px, ${(st.drift + st.my * 6).toFixed(1)}px, 0)`
+        if (hoverFine && lightRef.current) {
+          lightRef.current.style.setProperty('--lx', `${((st.tx + 0.5) * 100).toFixed(1)}%`)
+          lightRef.current.style.setProperty('--ly', `${((st.ty + 0.5) * 100).toFixed(1)}%`)
+        }
+      }
+      gsap.ticker.add(tick)
+    }
+
     return () => {
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', onResize)
+      if (tick) gsap.ticker.remove(tick)
       if (raf) cancelAnimationFrame(raf)
     }
   }, [])
@@ -51,6 +98,9 @@ export default function WorldStage() {
       <div className="world-layer world-hills" ref={hillsRef}><img src="/art/silhouettes.webp" alt="" /></div>
       <div className="world-layer world-ground"><img src="/art/graves-dark-1.webp" alt="" /></div>
       <div className="world-layer world-ground-risen" ref={risenRef}><img src="/art/graves-risen.webp" alt="" /></div>
+      {/* review B: light under the content (stage is z 0, .ch is z 1) */}
+      <div className="world-light" ref={lightRef} />
+      <div className="world-vignette" />
     </div>
   )
 }

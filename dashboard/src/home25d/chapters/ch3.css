@@ -12,6 +12,11 @@
    turns it gold over the night scenery (shared --n-gold tokens) */
 .home25d .demo-ring { filter: sepia(.62) saturate(2.1) hue-rotate(-14deg) brightness(.94); }
 .home25d .demo-stone { position: relative; z-index: 2; }
+/* review B: the tablet reacts on hover — a slow lean toward the visitor's hand
+   (raised or not; it stays subtle) */
+.home25d .demo-stone { transition: transform .5s cubic-bezier(.2, .7, .3, 1), filter .5s; }
+.home25d .demo-scene:hover .demo-stone { transform: translateY(-4px); filter: brightness(1.05); }
+@media (prefers-reduced-motion: reduce) { .home25d .demo-stone { transition: none; } }
 .home25d .demo-stone-bg { width: 100%; display: block; filter: var(--n-stone-filter); }
 .home25d .demo-face { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; padding: 8% 6%; }
 .home25d .demo-label {

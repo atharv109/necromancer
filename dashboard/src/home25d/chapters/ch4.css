@@ -47,6 +47,22 @@
 }
 .home25d .grave-tip-hint { font-size: .78rem; color: var(--n-text-dim); }
 
+/* review B: the hovered grave brightens and lifts a few px. The grave art is
+   one painted strip, so per-grave lighting is a warm halo at the spot that
+   eases up as it lights (the tooltip name/verdict is the existing spot hover). */
+.home25d .ch-rising .grave-spot::before {
+  content: ''; position: absolute; left: 50%; bottom: 6%; translate: -50% 0;
+  width: clamp(34px, 3.5vw, 64px); aspect-ratio: 1; border-radius: 50%;
+  opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(232, 169, 92, .5), rgba(232, 169, 92, .14) 55%, transparent);
+  transition: opacity .25s, translate .25s;
+}
+.home25d .ch-rising .grave-spot:hover::before,
+.home25d .ch-rising .grave-spot:focus-visible::before { opacity: 1; translate: -50% -4px; }
+@media (prefers-reduced-motion: reduce) {
+  .home25d .ch-rising .grave-spot::before { transition: none; }
+}
+
 /* text block: the chapter's one question, answered in plain words */
 .home25d .ch-rising .rising-head {
   position: absolute; left: 0; right: 0; top: calc(2.5vh + 108px); z-index: 10;
