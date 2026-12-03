@@ -61,6 +61,8 @@
   .narrator-panel h2 { padding-right: 44px; min-height: 44px; }
   .narrator-answer { overflow-wrap: anywhere; }
   .home25d:has(.explore-search:focus) .narrator { visibility: hidden; }
+  /* no room for the bubble beside the full-width spell card on a phone */
+  .narrator[data-chapter="spellbook"] .narrator-speech { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
