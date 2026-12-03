@@ -91,7 +91,7 @@ function HomeNav() {
 function SiteHeader() {
   const home = useLocation().pathname === '/'
   const skip = <a className="skip-link" href="#content">Skip to content</a>
-  return home ? <><HomeNav />{skip}</> : (
+  return home ? <>{skip}<HomeNav /></> : (
     <>
       {skip}
       <nav className="site-nav" aria-label="Necropolis">

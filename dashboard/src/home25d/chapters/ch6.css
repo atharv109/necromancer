@@ -131,6 +131,7 @@
   border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
 }
 .home25d .ch-kiro .page-link {
+  display: inline-flex; align-items: center; min-height: 44px;
   font-size: var(--n-label-size); letter-spacing: .06em;
   color: color-mix(in srgb, var(--h-ember) 88%, var(--ink));
   text-decoration: none;

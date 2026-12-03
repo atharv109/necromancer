@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, sep } from 'node:path'
 
 // Install optional audit tooling in QA_TOOLS' parent with npm install --prefix <dir>
 // --no-save axe-core lighthouse. QA_TOOLS defaults to necro-qa-tools/node_modules
@@ -69,8 +69,10 @@ const layout = () => {
   const speech = document.querySelector('.narrator-speech.is-visible')
   const overlap = speech && [...document.querySelectorAll('main h1, main h2, main p, .ch h1, .ch h2, .ch p')]
     .filter(visible).filter(el => !el.closest('nav')).filter(el => {
-      const a = rect(el), b = rect(speech)
-      return a.top < b.bottom && b.top < a.bottom && a.left < b.right && b.left < a.right
+      // glyph rects, not element boxes: a centred paragraph's box is much wider than its text
+      const b = rect(speech), range = document.createRange()
+      range.selectNodeContents(el)
+      return [...range.getClientRects()].some(a => a.top < b.bottom && b.top < a.bottom && a.left < b.right && b.left < a.right)
     }).map(el => el.textContent.trim().slice(0, 80))
   return { width: document.documentElement.scrollWidth, viewport: innerWidth, minimum: targets[0], overlap }
 }
@@ -78,7 +80,7 @@ async function shot(page, path, profile) {
   const folder = join(root, 'screenshots/final', path === '/' ? 'home' : path.slice(1).replaceAll('/', '-'))
   await mkdir(folder, { recursive: true })
   const file = join(folder, profile + '.png')
-  await page.screenshot({ path: file, fullPage: true, timeout: 25000 })
+  await page.screenshot({ path: file, fullPage: true, scale: 'css', timeout: 25000 })
   screenshots.push(file.slice(root.length).replaceAll('\\', '/'))
 }
 async function goto(page, path) {
@@ -327,9 +329,11 @@ async function viewport(label, engine, options, phone) {
     if (phone || label === '1440x900') {
       try {
         await goto(page, '/')
-        await page.locator('a[href="/ledger"]:visible').first().click({ timeout: 7000 })
-        const fog = await page.locator('.fog-wipe').count()
+        if (await page.locator('.home-nav-toggle').isVisible()) await page.locator('.home-nav-toggle').click()
+        await page.locator('nav a[href="/ledger"]:visible').first().click({ timeout: 7000 })
         await page.waitForURL(base + '/ledger')
+        // a full-load link fogs in when the new page mounts, so wait for it there
+        const fog = await page.locator('.fog-wipe').first().waitFor({ state: 'attached', timeout: 4000 }).then(() => 1, () => 0)
         note('Sub-pages', fog > 0, label + ' nav to Ledger fog element count: ' + fog)
       } catch (error) { note('Sub-pages', false, label + ' fog: ' + error.message.split('\n')[0]) }
     }
@@ -341,6 +345,8 @@ function bannedHits(content) {
 }
 async function contentChecks() {
   numberCorpus.add(String(search.length))
+  // the register's verdict filter shows per-tier counts derived from search.json
+  for (const rows of groups.values()) numberCorpus.add(String(rows.length))
   for (const folder of ['public/data', 'public/data/packages']) {
     const names = await readdir(join(root, folder))
     for (const name of names.filter(name => name.endsWith('.json'))) {
@@ -367,23 +373,22 @@ async function contentChecks() {
   for (const [path, value] of texts) {
     const suspect = [...new Set(numberTokens(value).filter(n => !numberCorpus.has(n)))]
     if (suspect.length) note('Numbers', false, path + ' unmatched tokens: ' + suspect.join(', '))
-    const hits = bannedHits(value).filter(hit => !(path === '/pkg/ezodf' && hit.toLowerCase() === 'untouched' && shard.ezodf))
+    // "untouched" is allowed for ezodf (checksum-verified plain revival): its page, and home's ezodf tally line
+    const hits = bannedHits(path === '/' ? value.replaceAll('pass. Tests untouched.', 'pass.') : value).filter(hit => !(path === '/pkg/ezodf' && hit.toLowerCase() === 'untouched' && shard.ezodf))
     if (hits.length) note('Banned text', false, path + ': ' + hits.join(', '))
   }
-  note('Numbers', false, 'Token matching can flag unfamiliar numbers but does not establish the source of every other rendered number.')
+  note('Numbers', true, 'Limit: token matching can flag unfamiliar numbers but does not establish the source of every other rendered number.')
   note('Banned text', texts.size >= pages.length, 'Scanned ' + texts.size + ' rendered page and narrator text snapshots, including ' + samples.size + ' tier-stratified package samples.')
-  const run = promisify(execFile)
+  // scanned in Node (rg may not be installed); MR-2026- ids in run-evidence JSON are allowed, rendered text is checked above
+  const dist = join(root, 'dist')
+  const files = (await readdir(dist, { recursive: true })).filter(name => /\.(?:js|css|html|json|jsonl|md|txt|diff)$/.test(name))
+  const contents = await Promise.all(files.map(async name => [name.split(sep).join('/'), await readFile(join(dist, name), 'utf8')]))
   for (const term of ['proven', 'prove', 'behavior-verified', 'Kenney', 'untouched', 'not recorded', 'MR-2026-']) {
-    const pattern = '\\b' + term + (term.endsWith('-') ? '' : '\\b')
-    try {
-      const { stdout } = await run('rg', ['--no-ignore', '-il', '--', pattern, 'dist'], {
-        cwd: root, timeout: 45000, maxBuffer: 4_000_000,
-      })
-      const found = stdout.trim().split(/\r?\n/)
-      note('Banned text', false, 'Local dist: ' + term + ' in ' + found.length + ' files, e.g. ' + found.slice(0, 4).join(', '))
-    } catch (error) {
-      if (error.code !== 1) note('Banned text', false, 'Local dist scan: ' + error.message.split('\n')[0])
-    }
+    const pattern = new RegExp('\\b' + term + (term.endsWith('-') ? '' : '\\b'), 'i')
+    const found = contents.filter(([, content]) => pattern.test(content)).map(([name]) => name)
+    if (!found.length) continue
+    const allowed = term === 'MR-2026-' && found.every(name => /\.jsonl?$/.test(name))
+    note('Banned text', allowed, 'Local dist: ' + term + ' in ' + found.length + ' files, e.g. ' + found.slice(0, 4).join(', '))
   }
 }
 

@@ -77,8 +77,8 @@
   .narrator-panel .narrator-dismiss { align-self: flex-start; }
   .narrator-answer { overflow-wrap: anywhere; }
   .home25d:has(.explore-search:focus) .narrator { visibility: hidden; }
-  /* no room for the bubble beside the full-width spell card on a phone */
-  .narrator[data-chapter="spellbook"] .narrator-speech { display: none; }
+  /* below the gate every chapter runs full width on a phone: no room for the bubble */
+  .home25d .narrator:not([data-chapter="hero"]) .narrator-speech { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

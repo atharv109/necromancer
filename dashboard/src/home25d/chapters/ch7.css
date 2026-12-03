@@ -63,7 +63,7 @@
 .home25d .ch-explore .plaque-label {
   display: block; text-align: center;
   font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
-  color: var(--n-label);
+  color: color-mix(in srgb, var(--n-label) 85%, white);
 }
 /* the carved slot */
 .home25d .ch-explore .explore-search {

@@ -178,9 +178,9 @@ html:has(.home25d) { overflow-x: clip; }
 .home25d .ch-heading.on-dawn { color: var(--bone); }
 
 /* ---------- chapter rail ---------- */
-.home25d .rail { position: fixed; left: 1.1rem; top: 50%; translate: 0 -50%; z-index: 70; display: flex; flex-direction: column; gap: 1.15rem; }
+.home25d .rail { position: fixed; left: 1.1rem; top: 50%; translate: 0 -50%; z-index: 70; display: flex; flex-direction: column; }
 .home25d .rail button {
-  display: flex; align-items: center; gap: .55rem;
+  display: flex; align-items: center; gap: .55rem; min-width: 44px; min-height: 44px;
   background: none; border: 0; padding: 0; cursor: pointer;
   color: color-mix(in srgb, var(--bone) 45%, transparent); font: inherit; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
 }
@@ -215,3 +215,19 @@ html:has(.home25d) { overflow-x: clip; }
 .home25d :is(.sb-ring-art, .kiro-stone, .kiro-lanternlight, .explore-glow, .plaque-art) {
   mask-image: var(--scene-feather);
 }
+
+/* contrast over the painting (measured by scripts/qa/contrast.mjs) */
+.home-nav .home-nav-links a:not(.brand):not([aria-current], :hover) { color: var(--bone); }
+.home-nav .home-nav-links a, main.home25d .rail button span { text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 12px #000; }
+main.home25d .ch-how .beat-line, main.home25d .ch-explore .explore-answer, main.home25d .ch-explore .explore-command {
+  text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 10px #000, 0 0 18px #000;
+}
+main.home25d .ch-kiro .page-big { color: color-mix(in srgb, var(--h-ember) 60%, var(--ink)); }
+main.home25d .ch-kiro .page-link { color: color-mix(in srgb, var(--h-ember) 65%, var(--ink)); }
+main.home25d .ch-explore .explore-door[data-placeholder="true"] { opacity: 1; }
+main.home25d .rail button span { padding: .15rem .4rem; background: rgba(10, 8, 6, .82); border-radius: 3px; }
+main.home25d .ch-explore .explore-featured a { color: var(--bone); text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 12px #000; }
+main.home25d .ch-how .beat-line, main.home25d .ch-explore .explore-answer {
+  background: radial-gradient(ellipse farthest-side, rgba(10, 8, 6, .78) 68%, transparent 108%);
+}
+main.home25d .ch-explore .explore-command { padding-inline: .6rem; border-radius: 4px; background: rgba(10, 8, 6, .82); }

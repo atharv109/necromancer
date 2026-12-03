@@ -158,7 +158,7 @@ html:has(.home25d) .site-nav.home-nav {
   box-shadow: none;
 }
 .home-nav-toggle { display: none; }
-.home-nav + .skip-link:focus { position: fixed; z-index: 51; }
+.skip-link:has(+ .home-nav):focus { position: fixed; z-index: 51; }
 @media (max-width: 600px) {
   body:has(.home-nav) { overflow-x: clip; }
   .home-nav ~ .home25d .narrator[data-chapter="hero"] {

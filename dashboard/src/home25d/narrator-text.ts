@@ -187,7 +187,7 @@ export const QUESTIONS: { q: string; a: string }[] = [
       + 'spell raised {spells.versioneerSouls} in all ({versioneer.otherFiles} of them fixed in '
       + 'files other than versioneer.py) — plus the pkg_resources rite, the forgotten-dependency '
       + 'summoning and the collections.abc translocation. Each spell mends exactly one kind of '
-      + 'break. The full book is at /ledger and on GitHub.',
+      + 'break. The full book is at /score and on GitHub.',
   },
   {
     q: 'Can’t you save the rest?',

@@ -75,7 +75,7 @@ export default function Ch6Kiro() {
       seal: '§',
       title: 'Steering refused to edit a test',
       quote: '“Never modify a package’s tests.”',
-      body: 'migration-policy.md, rule 1. A package only counts as revived when its original tests pass untouched.',
+      body: 'migration-policy.md, rule 1. A package only counts as plainly revived when its original test files, unchanged, pass.',
       links: [
         {
           label: 'Read migration-policy.md',
