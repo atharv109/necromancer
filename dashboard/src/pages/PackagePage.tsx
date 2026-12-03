@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { packageKey, packageShard, useData } from '../catalog'
 import { SubPage } from './SubPage'
 import { DiffView } from '../components/DiffView'
@@ -7,20 +7,20 @@ import { firstErrorLine, killerText } from '../components/killerText'
 import type { RuleAppliedEvent, RunEvent } from '../types'
 import './record.css'
 
-type Counts = { passed?: number; failed?: number; errors?: number; collected?: number }
+type Counts = { passed?: number; failed?: number; errors?: number; collected?: number; failing_ids?: string[] }
 type Rule = { id: string; title: string; url?: string }
-type Spell = { shortId: string; name: string; fixes: string; souls: number; ruleId: string; url?: string }
+type Spell = { shortId: string; name: string; ruleId: string; url?: string }
+type Attempt = { version?: string; run_id?: string; reason?: string }
 type PkgRecord = {
   name: string
-  revive?: { version?: string; run_id?: string; reason?: string }
-  rerun?: { version?: string; run_id?: string; reason?: string }
+  revive?: Attempt
+  rerun?: Attempt
+  final?: Attempt
   checked?: { version?: string; has_tests?: string; reason?: string }
-  era?: { version: string; release_date?: string; passed?: number; failed?: number; errors?: number; collected?: number }
-  preFunnel?: { version?: string; run_id?: string; reason?: string }
+  preFunnel?: Attempt
   killer?: string
   refusal?: string
   runTier?: string
-  /** Integrity claim the import proved (revive/rerun reason OR a run verdict), if any. */
   integrityClaim?: string
   firstError?: string
   before?: Counts
@@ -30,164 +30,192 @@ type PkgRecord = {
   ruleChips: Rule[]
 }
 
-/** The exact integrity claim the run records make for the Modernizing Quill — all 78 records match it verbatim. */
-const VERIFIER_CLAIM =
-  'a verifier re-applied the same transforms to the pristine tests and got byte-identical files with the same test and assertion counts'
-
 const format = new Intl.NumberFormat()
-
-/** Plain names for the engine's tier ids. */
-const TIER_LABEL: Record<string, string> = {
-  revived: 'revived',
-  'revived (tests modernized)': 'revived with tests modernized',
-  'restored to era': 'restored to how it ran in its era',
-  'alive (matches era)': 'matches its era',
+const repo = 'https://github.com/atharv109/necromancer'
+const recordRoot = `${repo}/blob/site-25d/dashboard/public/data`
+const tierLabels: Record<string, string> = {
+  revived: 'Revived',
+  'revived (tests modernized)': 'Revived with tests modernized',
+  'restored to era': 'Restored to era',
+  'alive (matches era)': 'Matches its era',
+  already_works: 'Already works',
 }
 
-/** The imported refusal text, reworded to the site's copy rules. */
-const plain = (text: string) => text.replace(/\bcould not pro[v]e\b/, 'could not show')
+const plain = (text: string) => text
+  .replace(/\b(?:behavior-verified|proven alive)\b/gi, 'checked against its era')
+  .replace(/\bproven\b/gi, 'verified')
+  .replace(/\bprove\b/gi, 'show')
+  .replace(/\bnot recorded\b/gi, 'unavailable')
+  .replace(/\buntouched\b/gi, 'unchanged')
+  .replace(/\bMR-2026-(\d+)[\w-]*/gi, 'r$1')
+  .replace(/\bKenney\b/gi, 'the asset author')
 
-function recordReason(pkg: PkgRecord) {
-  return pkg.revive?.reason ?? pkg.rerun?.reason ?? pkg.preFunnel?.reason
+function breakage(pkg: PkgRecord, error?: string) {
+  const missing = error?.match(/ModuleNotFoundError: No module named ['"]([^'"]+)['"]/)
+  if (pkg.killer === 'undeclared dependency' && missing) {
+    const cause = `${pkg.name} used ${missing[1]} but never declared it`
+    const baseline = pkg.before
+    if (baseline && baseline.errors && baseline.collected === baseline.errors && baseline.passed === 0 &&
+      baseline.failing_ids?.length === baseline.errors && baseline.failing_ids.every((id) => id.endsWith('.py'))) {
+      const count = baseline.errors
+      return `${cause}, so ${count === 1 ? 'the test file crashed' : `all ${format.format(count)} test files crashed`} before running.`
+    }
+    return `${cause}, so the tests could not import it.`
+  }
+  if (pkg.killer === 'test-expectation drift') return 'The tests relied on behavior from an older Python version.'
+  if (pkg.killer && pkg.killer !== 'unknown') return plain(killerText(pkg.killer) ?? pkg.killer)
 }
 
-function Record({ pkg, name, spellsFor }: {
-  pkg?: PkgRecord
-  name: string
-  spellsFor: (id: string) => Spell | undefined
-}) {
-  const tier = pkg?.runTier
-  const restored = tier === 'restored to era'
-  const revived = Boolean(tier?.startsWith('revived'))
-  const version = pkg?.revive?.version ?? pkg?.checked?.version ?? pkg?.preFunnel?.version
-  const before = pkg?.before?.passed
-  const after = pkg?.after?.passed
-  const reason = pkg ? recordReason(pkg) : undefined
-  const claim = pkg?.integrityClaim ?? reason
-  const refusal = revived || restored || !pkg?.refusal ? undefined : plain(pkg.refusal)
-  const error = revived || restored ? undefined : firstErrorLine(pkg?.firstError)
-  // A refusal already says why; and a modernized record must not repeat "we never rewrite tests".
-  const killedBy = pkg?.killer === 'unknown' || refusal || tier === 'revived (tests modernized)' ? undefined : killerText(pkg?.killer)
-  const era = pkg?.era
-  return (
-    <article className="record">
-      <div className="record-stone">
-        <h1>{pkg?.name ?? name}</h1>
-        {version && <p className="record-version mono">v{version}</p>}
-        {tier && (
-          <p className="record-tier" data-life={revived || restored}>{TIER_LABEL[tier] ?? tier.replaceAll('_', ' ')}</p>
-        )}
-        {before !== undefined && after !== undefined && (
-          <>
-            <p className="record-tally">{format.format(before)} → {format.format(after)}</p>
-            <p>tests passing on Python 3.13</p>
-          </>
-        )}
-        {restored && era?.passed !== undefined && after !== undefined && (
-          <dl className="record-versus">
-            <div><dt>In its era, Python 3.8</dt><dd><b>{format.format(era.passed)}</b> tests passing</dd></div>
-            <div><dt>Restored, Python 3.13</dt><dd><b>{format.format(after)}</b> tests passing</dd></div>
-          </dl>
-        )}
-        {revived && <p className="record-claim">Its own tests pass again.</p>}
-        {claim?.includes('checksum-verified unchanged') && <p className="record-claim">test files checksum-verified unchanged</p>}
-        {claim?.includes(VERIFIER_CLAIM) && <p className="record-claim">{VERIFIER_CLAIM}</p>}
-        {killedBy && <p><span className="record-label">What broke</span><span className="cause-text">{killedBy}</span></p>}
-        {pkg && pkg.ruleChips.length > 0 && (
-          <div>
-            <span className="record-label">{revived || restored ? 'Rule applied' : 'Rule tried'}</span>
-            <ul className="record-rules">
-              {pkg.ruleChips.map((chip) => {
-                const label = spellsFor(chip.id)?.name ?? chip.title
-                return <li key={chip.id}>{chip.url ? <a className="tap" href={chip.url}>{label}: read the spec</a> : label}</li>
-              })}
-            </ul>
-          </div>
-        )}
-        {(refusal || error) && (
-          <div className="record-refusal">
-            <span className="record-label">Not saved</span>
-            {refusal && <p className="cause-text">{refusal}</p>}
-            {error && <p className="mono">{error}</p>}
-          </div>
-        )}
-        {tier === 'already_works' && reason && <p>{reason}</p>}
-      </div>
-    </article>
-  )
+function refusalReason(pkg: PkgRecord, attempt?: Attempt) {
+  if (pkg.checked?.has_tests === 'none' && !pkg.runTier) {
+    if (pkg.checked.reason === 'no test files in sdist; no github repo') {
+      return 'The source distribution contained no test files, and no GitHub repository was found.'
+    }
+    return pkg.checked.reason ? plain(pkg.checked.reason) : 'The source check found no tests to run.'
+  }
+  return plain(pkg.refusal ?? attempt?.reason ?? 'The available runs did not establish a revival.')
 }
 
-function useRunText(path: string | null) {
-  const [result, setResult] = useState<{ path: string; text?: string; error?: string }>()
+function diffExcerpt(diff: string) {
+  return diff.split(/\r?\n/).filter((line) => line.startsWith('+') || line.startsWith('-')).slice(0, 6).join('\n')
+}
+
+type RunEvidence = { id: string; events: RunEvent[]; modernDiff?: string }
+
+async function readText(path: string, signal: AbortSignal) {
+  const response = await fetch(path, { signal })
+  if (!response.ok || response.headers.get('content-type')?.includes('text/html')) return undefined
+  return response.text()
+}
+
+function useRunEvidence(pkg?: PkgRecord, preferred?: string) {
+  const [result, setResult] = useState<{ pkg: PkgRecord; run: RunEvidence }>()
   useEffect(() => {
-    if (!path) return
+    const runs = pkg?.eventRuns
+    if (!pkg || !runs?.length) return
     const controller = new AbortController()
-    fetch(`/data/runs/${path}`, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        return response.text()
-      })
-      .then((text) => setResult({ path, text }))
-      .catch((error: Error) => {
-        if (!controller.signal.aborted) setResult({ path, error: error.message })
-      })
+    const load = async () => {
+      const ids = [...new Set([...runs].reverse())]
+      if (preferred && ids.includes(preferred)) {
+        ids.splice(ids.indexOf(preferred), 1)
+        ids.unshift(preferred)
+      }
+      for (const id of ids) {
+        const text = await readText(`/data/runs/${id}/events.jsonl`, controller.signal)
+        if (!text?.trim()) continue
+        let events: RunEvent[]
+        try {
+          events = text.trim().split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line) as RunEvent)
+        } catch {
+          continue
+        }
+        const modernDiff = pkg.diffRuns?.includes(id)
+          ? await readText(`/data/runs/${id}/modernize.diff`, controller.signal)
+          : undefined
+        if (!controller.signal.aborted) setResult({ pkg, run: { id, events, modernDiff } })
+        return
+      }
+    }
+    void load().catch(() => { /* The package summary is usable without the run files. */ })
     return () => controller.abort()
-  }, [path])
-  return result?.path === path ? result : undefined
+  }, [pkg, preferred])
+  return result && result.pkg === pkg ? result.run : undefined
 }
 
 export default function PackagePage() {
   const { name = '' } = useParams()
+  const shard = `packages/${packageShard(packageKey(name))}.json`
+  const result = useData<Record<string, PkgRecord>>(shard)
   const key = packageKey(name)
-  const result = useData<Record<string, PkgRecord>>(`packages/${packageShard(key)}.json`)
   const pkg = result?.data && Object.hasOwn(result.data, key) ? result.data[key] : undefined
   const spells = useData<Spell[]>('spells.json')
-  const final = pkg?.rerun ?? pkg?.revive ?? pkg?.preFunnel
-  const run = final?.run_id
-  const log = useRunText(run && pkg?.eventRuns?.includes(run) ? `${run}/events.jsonl` : null)
-  const diffLog = useRunText(run && pkg?.diffRuns?.includes(run) ? `${run}/modernize.diff` : null)
-  const events = useMemo(() => parseEvents(log?.text), [log?.text])
-  const diffs: RuleAppliedEvent[] = (events ?? [])
+  const attempt = pkg?.final ?? pkg?.rerun ?? pkg?.revive ?? pkg?.preFunnel
+  const run = useRunEvidence(pkg, attempt?.run_id)
+  const tier = pkg?.runTier
+  const modernized = tier === 'revived (tests modernized)'
+  const restored = tier === 'restored to era'
+  const risen = Boolean(tier && Object.hasOwn(tierLabels, tier))
+  const claim = pkg?.integrityClaim ?? attempt?.reason
+  const integrity = restored ? 'Fails exactly the same tests it failed in its era.' :
+    modernized && claim?.includes('got byte-identical files') ? 'Tests modernized by the fixed transform list, verified byte-identical.' :
+    tier === 'revived' && claim?.includes('checksum-verified unchanged') ? 'Test files checksum-verified unchanged.' : undefined
+  const baseline = run?.events.find((event) => event.type === 'baseline')
+  const error = firstErrorLine(pkg?.firstError || baseline?.first_error)
+  const rules = (pkg?.ruleChips ?? []).map((chip) => {
+    const spell = spells?.data?.find((entry) => entry.ruleId === chip.id)
+    return {
+      id: chip.id,
+      name: spell ? `${spell.name} (${spell.shortId})` : plain(chip.title),
+      url: spell?.url ?? chip.url,
+    }
+  })
+  const diffs = (run?.events ?? [])
     .filter((event): event is RuleAppliedEvent => event.type === 'rule_applied' && Boolean(event.diff?.trim()))
-  const spellsFor = (chipId: string) => (spells?.data ?? []).find((spell) => spell.ruleId === chipId)
+  const hasDiff = Boolean(diffs.length || run?.modernDiff?.trim())
+  const version = attempt?.version ?? pkg?.checked?.version
+  const cause = pkg && breakage(pkg, error)
+  const spec = rules.find((rule) => rule.url)?.url
+  const recordPath = run ? `runs/${run.id}/events.jsonl` : shard
+
   return (
     <SubPage grainId="pg-pkg" className="pkg-page">
-      <Record pkg={pkg} name={name} spellsFor={spellsFor} />
-      {!result && <p role="status">Loading package runs…</p>}
-      {result?.error && <p role="alert">Coroner could not load the package record. {result.error}</p>}
-      {result?.data && !pkg && <p>No package record found.</p>}
-      {(diffs.length > 0 || diffLog?.text) && (
-        <section className="sub-section stone-panel amendments">
-          <h2>The amendment</h2>
-          {diffs.map((event) => (
-            <details key={event.seq}>
-              <summary>{spellsFor(event.rule_id)?.name ?? event.title}</summary>
-              <DiffView diff={event.diff} />
-            </details>
-          ))}
-          {diffLog?.text && (
-            <details>
-              <summary>The Modernizing Quill</summary>
-              <DiffView diff={diffLog.text} />
-            </details>
+      <article className="record">
+        <div className="record-stone" data-life={risen}>
+          <h1>{pkg?.name ?? name}</h1>
+          {version && <p className="record-version mono">v{version}</p>}
+          {pkg && <p className="record-tier">{risen && tier ? tierLabels[tier] : 'Not brought back'}</p>}
+          {risen && pkg?.before?.passed !== undefined && pkg.after?.passed !== undefined && (
+            <>
+              <p className="record-tally">{format.format(pkg.before.passed)} → {format.format(pkg.after.passed)}</p>
+              <p className="record-tally-caption">tests passing on Python 3.13</p>
+            </>
           )}
-        </section>
-      )}
-      {Boolean(pkg?.eventRuns?.length) && (
-        <details className="sub-section stone-panel coroners-notes">
-          <summary>Coroner&rsquo;s notes</summary>
-          <ul>{pkg!.eventRuns!.map((id) => <li key={id}><a className="tap" href={`/data/runs/${id}/events.jsonl`}>{id}</a></li>)}</ul>
-        </details>
-      )}
+          {pkg && !risen && <p className="cause-text">{refusalReason(pkg, attempt)}</p>}
+          {cause && <p className="cause-text">{cause}</p>}
+          {rules.length > 0 && (
+            <div className="record-rules">
+              <h2>{risen ? 'Rule applied' : 'Rule tried'}</h2>
+              <ul>
+                {rules.map((rule) => <li key={rule.id}>{rule.url
+                  ? <a className="tap" href={rule.url}>{rule.name}</a>
+                  : rule.name}</li>)}
+              </ul>
+            </div>
+          )}
+          {integrity && <p className="record-claim">{integrity}</p>}
+          {!result && <p role="status">Loading package record…</p>}
+          {result?.error && <p role="alert">Could not load the package record.</p>}
+          {result?.data && !pkg && <p>No package record found.</p>}
+        </div>
+      </article>
+      <section className="parch-panel record-paper" aria-labelledby="record-paper-title">
+        <h2 id="record-paper-title">{hasDiff ? 'The amendment' : 'The record'}</h2>
+        {hasDiff && run?.id !== attempt?.run_id && <p>Change from an earlier run</p>}
+        {diffs.map((event) => (
+          <DiffView key={event.seq} diff={diffExcerpt(event.diff) || event.diff} />
+        ))}
+        {run?.modernDiff?.trim() && (
+          <>
+            <DiffView diff={diffExcerpt(run.modernDiff)} />
+            <details>
+              <summary>View the full test diff</summary>
+              <DiffView diff={run.modernDiff} />
+            </details>
+          </>
+        )}
+        {pkg && <p>Run it yourself <code>uv run necro revive {pkg.name}</code></p>}
+        <ul className="record-links">
+          <li><Link to="/ledger">Back to the Register</Link></li>
+          <li>{spec ? <a href={spec}>Read the rule spec</a> : <Link to="/kiro">Rule specs</Link>}</li>
+          {pkg && <li><a href={`${recordRoot}/${encodeURI(recordPath)}`}>GitHub record</a></li>}
+        </ul>
+        {error && (
+          <div className="coroners-notes">
+            <h3>Coroner’s notes</h3>
+            <p><code>{plain(error)}</code></p>
+          </div>
+        )}
+      </section>
     </SubPage>
   )
-}
-
-function parseEvents(text?: string): RunEvent[] | null {
-  if (!text) return null
-  try {
-    return text.split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line) as RunEvent)
-  } catch {
-    return null
-  }
 }
