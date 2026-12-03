@@ -1,8 +1,6 @@
 /* Chapter 4 — THE RISING. Tokens only: --n-* on .home25d, shell primitives
    (.pin-wrap, .layer, .ch-heading, .mascot) and styles.css root tokens. */
 
-/* scene: the night sky comes from the fixed world stage (review round 2 A);
-
 /* four parallax terrace rows of graves; all rows use the dark-1/risen pair so
    the glow swap is real art, alternating a horizontal mirror for variety */
 .home25d .ch-rising .rising-field { position: absolute; inset: 0; pointer-events: none; }
@@ -17,7 +15,7 @@
      so the only straight line left is the landscape horizon itself */
   mask-image:
     linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 3%, #000 84%, transparent 100%);
+    linear-gradient(to bottom, transparent 0, #000 19%, #000 79%, transparent 100%);
   mask-composite: intersect;
 }
 .home25d .ch-rising .grave-row .glow {
@@ -122,7 +120,7 @@
 }
 .home25d .ch-rising .rising-head::before {
   content: ''; position: absolute; z-index: -1; inset: -9rem -12vw -7rem;
-  background: var(--n-scrim);
+  background: radial-gradient(ellipse closest-side, rgba(14, 12, 11, .85) 32%, rgba(14, 12, 11, .48) 72%, transparent 100%);
 }
 .home25d .ch-rising .rising-q {
   margin: 0; font-size: var(--n-tagline-size); color: var(--n-text);
@@ -143,11 +141,7 @@
 .home25d .ch-rising .rising-sub::before {
   content: ''; position: absolute; z-index: -1; pointer-events: none;
   inset: -4rem -7rem;
-  background: color-mix(in srgb, var(--h-night) 86%, transparent);
-  mask-image:
-    linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%);
-  mask-composite: intersect;
+  background: radial-gradient(ellipse closest-side, rgba(14, 12, 11, .9) 35%, transparent 100%);
 }
 /* breakdown chips: carved-stone labels with plain words */
 .home25d .ch-rising .rising-chips {

@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
 import { useData } from '../../catalog'
 import './ch5.css'
 
@@ -36,6 +37,21 @@ type Versioneer = {
 }
 
 export default function Ch5Spellbook() {
+  const section = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    const root = section.current
+    if (!root) return
+    const media = gsap.matchMedia()
+    media.add('(min-width: 721px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.to('.sb-grid', {
+        autoAlpha: 0, ease: 'none',
+        scrollTrigger: { trigger: root, start: 'bottom 92%', end: 'bottom 73%', scrub: true },
+      })
+    }, root)
+    return () => media.revert()
+  }, [])
+
   const spells = useData<Spell[]>('spells.json')?.data ?? []
   // the versioneer plaque counts rows of versioneer.json = packages whose fix
   // touched versioneer.py; it shows only while the versioneer rune is selected
@@ -52,7 +68,7 @@ export default function Ch5Spellbook() {
   const tagRune = hover != null ? spells[hover] : null
 
   return (
-    <section className="ch ch-spellbook" id="ch-spellbook" data-chapter="spellbook">
+    <section className="ch ch-spellbook" id="ch-spellbook" data-chapter="spellbook" ref={section}>
       <div className="pin-wrap sb-stage">
         {/* the world stage is the backdrop; the wheel + stone cards are content */}
 

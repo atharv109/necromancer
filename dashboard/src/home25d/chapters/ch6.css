@@ -12,11 +12,12 @@
 
 /* faint stone tablet behind the pages, on the shared stone filter */
 .home25d .ch-kiro .kiro-stone {
-  inset: auto 0 -26% 0; height: 130%;
+  inset: 0;
   opacity: .3; filter: var(--n-stone-filter);
 }
 .home25d .ch-kiro .kiro-stone > img {
   width: 100%; height: 100%; object-fit: contain; object-position: center 70%;
+  mask-image: linear-gradient(transparent, #000 20%, #000 72%, transparent);
 }
 
 /* lantern light pooling behind the heading, like the hero's gate glow */

@@ -37,6 +37,10 @@ export default function Ch6Kiro() {
     if (reduced) return // instant readable state
 
     const ctx = gsap.context(() => {
+      gsap.fromTo('.kiro-stone', { autoAlpha: 0 }, {
+        autoAlpha: 0.3, ease: 'none',
+        scrollTrigger: { trigger: root, start: 'top 45%', end: 'top 8%', scrub: true },
+      })
       // title answers first; the grimoire pages rise in as you reach them
       gsap.from('.kiro-head', {
         scrollTrigger: { trigger: root, start: 'top 70%', once: true },

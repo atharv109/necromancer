@@ -49,6 +49,8 @@ export default function Ch2How() {
         .to({}, { duration: 0.05 }) // hold the last beat before the pin releases
       // fog drifts across the whole rite
       tl.fromTo('.how-fog', { xPercent: -16 }, { xPercent: 10, duration: 1, ease: 'none' }, 0)
+      tl.fromTo('.how-stage', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, 0)
+      tl.to('.how-stage', { autoAlpha: 0, duration: 0.09 }, 0.91)
     }, sec)
     return () => ctx.revert()
   }, [])

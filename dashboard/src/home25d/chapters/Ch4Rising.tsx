@@ -119,6 +119,7 @@ export default function Ch4Rising() {
         0,
       )
       tl.to('.rising-chip', { opacity: 1, y: 0, stagger: 0.18, ease: 'power2.out', duration: 0.6 }, 3.2)
+      tl.to('.rising-field', { autoAlpha: 0, duration: 0.23, ease: 'none' }, 4.22)
       // the pin start is recomputed by Home25D's deferred refresh (sort + refresh)
     }, section)
     return () => ctx.revert()

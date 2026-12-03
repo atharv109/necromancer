@@ -21,8 +21,9 @@ html:has(.home25d) { overflow-x: clip; }
   --n-gold: #e0b25a;
   --n-bone: #efe4c8;
   --n-glow: 0 0 14px rgba(224, 178, 90, .38), 0 0 36px rgba(224, 178, 90, .16);
-  --n-scrim: radial-gradient(ellipse 62% 78% at 50% 55%,
-    rgba(10,8,6,.86) 0%, rgba(10,8,6,.55) 55%, rgba(10,8,6,0) 78%);
+  --n-scrim: radial-gradient(ellipse closest-side,
+    rgba(10, 8, 6, .88) 25%, rgba(10, 8, 6, .55) 68%, transparent 100%);
+  --scene-feather: linear-gradient(transparent, #000 5%, #000 94%, transparent);
   --n-text-shadow: 0 2px 24px rgba(10,8,6,.9), 0 0 60px rgba(10,8,6,.7);
   --n-stone-filter: brightness(.92) saturate(.92); /* stone art in the type context */
   background: var(--h-night);
@@ -46,6 +47,10 @@ html:has(.home25d) { overflow-x: clip; }
 .home25d .ch-hero { height: 100vh; }
 .home25d .hero-pin { position: absolute; inset: 0; overflow: hidden; }
 .home25d .hero-stage { position: absolute; inset: 0; perspective: 1400px; overflow: hidden; }
+.home25d .hero-reveal { opacity: .65; }
+.home25d .hero-reveal, .home25d .gate-frame, .home25d .door img {
+  mask-image: var(--scene-feather);
+}
 .home25d .gate-wrap {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%;
   width: max(100vw, 177.78vh); height: max(100vh, 56.25vw);
@@ -147,3 +152,8 @@ html:has(.home25d) { overflow-x: clip; }
 /* ---------- reduced motion: instant states, fully readable ---------- */
 .home25d.reduced .hero-title, .home25d.reduced .hero-tag, .home25d.reduced .hero-meta { opacity: 1 !important; }
 .home25d.reduced .scroll-cue { display: none; }
+
+/* Feather the chapter artwork while leaving interactive text and controls crisp. */
+.home25d :is(.sb-ring-art, .kiro-stone, .kiro-lanternlight, .explore-glow, .plaque-art) {
+  mask-image: var(--scene-feather);
+}

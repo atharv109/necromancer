@@ -1,4 +1,4 @@
-﻿import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useData, packageKey, packageShard } from '../../catalog'
@@ -46,6 +46,16 @@ export default function Ch3Ezodf() {
     let played = false
 
     const ctx = gsap.context((context) => {
+      if (!reduced) {
+        gsap.fromTo('.demo-scene', { autoAlpha: 0 }, {
+          autoAlpha: 1, ease: 'none',
+          scrollTrigger: { trigger: sec, start: 'top 75%', end: 'top 25%', scrub: true },
+        })
+        gsap.to('.demo-scene', {
+          autoAlpha: 0, ease: 'none',
+          scrollTrigger: { trigger: sec, start: 'bottom bottom', end: 'bottom 84%', scrub: true },
+        })
+      }
       context.add('raise', () => {
         if (played) return
         played = true

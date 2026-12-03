@@ -125,6 +125,8 @@ export default function Home25D() {
         // hero copy leaves within the first ~25% of the pass (t76 tweak)
         .to('.hero-text', { opacity: 0, yPercent: -14, ease: 'power2.out', duration: 0.25 }, 0)
         .to('.scroll-cue', { opacity: 0, ease: 'none', duration: 0.12 }, 0)
+        .to('.hero-reveal', { autoAlpha: 1, duration: 0.24, ease: 'none' }, 0.12)
+        .to('.hero-reveal, .gate-wrap', { autoAlpha: 0, duration: 0.2, ease: 'none' }, 0.8)
     }, rootRef)
     // refresh once all chapter components have mounted their ScrollTriggers
     ScrollTrigger.refresh()
@@ -200,7 +202,7 @@ export default function Home25D() {
     <div className="home25d" ref={rootRef}>
       {/* ONE CONTINUOUS WORLD: the fixed painted stage every chapter plays
           against; the sky crossfades night-dawn on total scroll progress */}
-      <WorldStage />
+      <WorldStage journey />
 
       {/* chapter rail */}
       <nav className="rail" aria-label="Chapters">
@@ -216,6 +218,9 @@ export default function Home25D() {
       <section className="ch ch-hero" id="ch-hero">
         <div className="hero-pin">
           <div className="hero-stage">
+            <div className="layer hero-reveal" aria-hidden="true">
+              <img src="/art/silhouettes.webp" alt="" />
+            </div>
             {/* sky + hills live on the fixed world stage now; the gate is this
                 chapter's content inside the world */}
             <div className="gate-wrap">
@@ -251,7 +256,7 @@ export default function Home25D() {
               <h1 className="hero-title">Necromancer</h1>
               <p className="hero-tag">Brings abandoned Python packages back to life.</p>
               <p className="hero-meta">
-                Proven by their own tests · {total ?? '…'} raised · Built with Kiro
+                Test results in the ledger · {total ?? '…'} raised · Built with Kiro
               </p>
             </div>
             <p className="scroll-cue">Scroll to enter</p>

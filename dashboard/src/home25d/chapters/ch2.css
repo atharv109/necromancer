@@ -1,6 +1,7 @@
 /* 2 · THE RITE — chapter styles. Tokens come from .home25d (home25d.css); invent none. */
 .home25d .ch-how { height: 100vh; }
 .home25d .how-stage { position: absolute; inset: 0; overflow: hidden; }
+.home25d :is(.how-fog, .how-rune, .how-crack, .how-seal, .beat-stone) { mask-image: var(--scene-feather); }
 .home25d .how-fog {
   position: absolute; left: -20%; right: -20%; top: 42%; height: 34%;
   background:
@@ -19,7 +20,7 @@
   color: var(--n-text); text-align: center; text-shadow: var(--n-text-shadow);
 }
 .home25d .how-crack { position: absolute; left: 26%; bottom: 16%; width: min(30vw, 420px); opacity: 0; mix-blend-mode: screen; will-change: opacity, transform; }
-.home25d .how-rune { position: absolute; left: 4%; bottom: 10%; width: clamp(180px, 24vw, 340px); opacity: 0; will-change: transform, opacity; }
+.home25d .how-rune { filter: grayscale(1) sepia(1) saturate(1.35); position: absolute; left: 4%; bottom: 10%; width: clamp(180px, 24vw, 340px); opacity: 0; will-change: transform, opacity; }
 .home25d .how-medium { position: absolute; left: 6%; bottom: 16%; opacity: 0; }
 .home25d .how-beam {
   position: absolute; left: 66%; top: 4%; width: 36vw; height: 52vh;

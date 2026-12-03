@@ -23,6 +23,7 @@
 /* readable dawn text: the shadow scrim from the hero, plus a soft warm veil */
 .home25d .ch-explore .explore-scrim {
   position: absolute; inset: 0; pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 16%, #000 79%, transparent);
   background:
     linear-gradient(180deg,
       color-mix(in srgb, var(--h-night) 72%, transparent) 0%,
