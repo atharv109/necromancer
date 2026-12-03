@@ -13,6 +13,7 @@
 .world-layer { mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent); }
 .world-graves { position: absolute; inset: 0; }
 /* dawn crossfades in on total scroll progress; starts under the night plate */
+.home25d .world-sky { left: -8px; right: -8px; }
 .world-dawn { opacity: 0; }
 .world-dawn > img { height: 112%; object-position: center 72%; }
 /* the ground line: dark graves until the rising chapter's region, then risen.

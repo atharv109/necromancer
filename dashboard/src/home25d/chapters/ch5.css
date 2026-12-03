@@ -81,14 +81,11 @@
   text-shadow: var(--n-text-shadow);
 }
 
-/* hover tally: one small tag outside the ring along the rune's angle, with its
-   y clamped into the wheel box so near-vertical runes can never poke it into
-   the intro above or off the viewport below (review D) */
+/* The count sits below the wheel, clear of the rune and the intro. */
 .home25d .ch-spellbook .sb-rune-tag {
   position: absolute; z-index: 4; pointer-events: none;
-  left: calc(50% + 58% * cos(var(--a)));
-  top: clamp(3%, calc(50% + 58% * sin(var(--a))), 95%);
-  translate: -50% -50%; width: max-content;
+  left: 50%; top: calc(100% + .2rem);
+  translate: -50% 0; width: max-content;
   padding: .25rem .55rem;
   font-size: var(--n-label-size); letter-spacing: var(--n-label-track);
   text-transform: uppercase; color: var(--n-label);
@@ -98,7 +95,7 @@
   box-shadow: 0 6px 20px rgba(10, 8, 6, .55);
   animation: sb-tag-in .18s ease;
 }
-@keyframes sb-tag-in { from { opacity: 0; translate: -50% -30%; } }
+@keyframes sb-tag-in { from { opacity: 0; translate: -50% .2rem; } }
 
 /* wheel centre: the ring's own lantern art is the light source; no in-chapter
    ghost sprite — per review F the narrator is the ONLY ghost on the page */
@@ -158,7 +155,7 @@
     display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
   }
   .home25d .ch-spellbook .sb-a { margin-left: 0; margin-right: 0; }
-  .home25d .ch-spellbook .sb-wheel { width: min(84vw, 46vh); }
+  .home25d .ch-spellbook .sb-wheel { width: min(84vw, 46vh); margin-block-end: .75rem; }
   .home25d .ch-spellbook .sb-aside { width: 100%; max-width: 34rem; }
   .home25d .ch-spellbook .sb-card { padding: 1rem; }
   .home25d .ch-spellbook .sb-rune-tag { font-size: .9rem; }

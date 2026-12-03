@@ -92,27 +92,29 @@ export default function Ch5Spellbook() {
                   style={{ ['--a' as string]: `${i * step - 90}deg` }}
                   aria-label={`${s.name} — ${s.souls} packages raised`}
                   title={s.name}
-                  onMouseEnter={() => { setActive(i); setHover(i) }}
-                  onMouseLeave={() => setHover(null)}
-                  onFocus={() => { setActive(i); setHover(i) }}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== 'touch') { setActive(i); setHover(i) }
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType !== 'touch') setHover(null)
+                  }}
+                  onFocus={(event) => {
+                    if (event.currentTarget.matches(':focus-visible')) { setActive(i); setHover(i) }
+                  }}
                   onBlur={() => setHover(null)}
-                  onClick={() => setActive(i)}
+                  onClick={() => { setActive(i); setHover(null) }}
+                  aria-pressed={i === active}
                   data-active={i === active}
                 >
                   <span className="sb-rune-glyph" aria-hidden="true">{GLYPHS[i] ?? '᚛'}</span>
                 </button>
               ))}
-              {tagRune && (
-                <span
-                  key={tagRune.shortId}
-                  className="sb-rune-tag"
-                  style={{ ['--a' as string]: `${hover! * step - 90}deg` }}
-                  aria-hidden="true"
-                >
-                  {tagRune.souls} raised
-                </span>
-              )}
             </div>
+            {tagRune && (
+              <span key={tagRune.shortId} className="sb-rune-tag" aria-hidden="true">
+                {tagRune.souls} raised
+              </span>
+            )}
           </div>
 
           {/* the spell card: what broke -> the fix -> packages raised */}

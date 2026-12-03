@@ -20,6 +20,7 @@ const band = (p: number, [a, b]: [number, number]) =>
   Math.min(1, Math.max(0, (p - a) / (b - a)))
 
 export default function WorldStage({ journey = false }: { journey?: boolean }) {
+  const skyRef = useRef<HTMLDivElement>(null)
   const dawnRef = useRef<HTMLDivElement>(null)
   const risenRef = useRef<HTMLDivElement>(null)
   const gravesRef = useRef<HTMLDivElement>(null)
@@ -29,6 +30,7 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const hoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const parallaxLayer = journey ? skyRef.current : hillsRef.current
     // eased parallax state: current vs target mouse position, -0.5..0.5
     const st = { mx: 0, my: 0, tx: 0, ty: 0, drift: 0 }
     if (reduced) dawnRef.current?.closest('.world-stage')?.classList.add('reduced')
@@ -44,13 +46,9 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
         gravesRef.current.style.opacity = (1 - band(p, [0.72, 0.83])).toFixed(3)
       }
       st.drift = Math.min(0, -window.scrollY * 0.018)
-      // the composed hills transform has two writers (parallax ticker + this);
-      // on reduced devices the ticker is off, so this one composes the final
-      if (reduced && hillsRef.current)
-        hillsRef.current.style.transform = `translate3d(0, ${st.drift.toFixed(1)}px, 0)`
       // touch devices: the light follows the scroll position instead of the
       // pointer — it drifts along the horizon as the story moves
-      if (!reduced && !hoverFine && lightRef.current) {
+      if (!journey && !reduced && !hoverFine && lightRef.current) {
         lightRef.current.style.setProperty('--lx', `${(20 + 60 * p).toFixed(1)}%`)
         lightRef.current.style.setProperty('--ly', `${(62 + 6 * Math.sin(p * Math.PI * 2)).toFixed(1)}%`)
       }
@@ -65,20 +63,22 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
     apply()
 
     let tick: (() => void) | undefined
-    if (!reduced) {
-      const onMove = (e: PointerEvent) => {
-        st.tx = e.clientX / window.innerWidth - 0.5
-        st.ty = e.clientY / window.innerHeight - 0.5
-      }
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return
+      st.tx = event.clientX / window.innerWidth - 0.5
+      st.ty = event.clientY / window.innerHeight - 0.5
+    }
+    if (!reduced && (!journey || hoverFine)) {
       window.addEventListener('pointermove', onMove, { passive: true })
       // parallax is eased here, the light tracks at once: a few px on the
       // backdrop layers, light position as plain CSS vars (cheap repaint)
       tick = () => {
         st.mx += (st.tx - st.mx) * 0.06
         st.my += (st.ty - st.my) * 0.06
-        if (hillsRef.current)
-          hillsRef.current.style.transform =
-            `translate3d(${(st.mx * 12).toFixed(1)}px, ${(st.drift + st.my * 6).toFixed(1)}px, 0)`
+        if (parallaxLayer) {
+          const y = (journey ? 0 : st.drift) + st.my * 6
+          parallaxLayer.style.transform = `translate3d(${(st.mx * 12).toFixed(1)}px, ${y.toFixed(1)}px, 0)`
+        }
         if (hoverFine && lightRef.current) {
           lightRef.current.style.setProperty('--lx', `${((st.tx + 0.5) * 100).toFixed(1)}%`)
           lightRef.current.style.setProperty('--ly', `${((st.ty + 0.5) * 100).toFixed(1)}%`)
@@ -90,6 +90,7 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('pointermove', onMove)
       if (tick) gsap.ticker.remove(tick)
       if (raf) cancelAnimationFrame(raf)
     }
@@ -97,7 +98,7 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
 
   return (
     <div className="world-stage" aria-hidden="true">
-      <div className="world-layer world-sky"><img src="/art/sky-hero.webp" alt="" fetchPriority="high" /></div>
+      <div className="world-layer world-sky" ref={skyRef}><img src="/art/sky-hero.webp" alt="" fetchPriority="high" /></div>
       <div className="world-layer world-dawn" ref={dawnRef}><img src="/art/sky-dawn.webp" alt="" /></div>
       {!journey && <div className="world-layer world-hills" ref={hillsRef}><img src="/art/silhouettes.webp" alt="" /></div>}
       <div className="world-graves" ref={gravesRef}>
@@ -105,7 +106,7 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
         <div className="world-layer world-ground-risen" ref={risenRef}><img src="/art/graves-risen.webp" alt="" /></div>
       </div>
       {/* review B: light under the content (stage is z 0, .ch is z 1) */}
-      <div className="world-light" ref={lightRef} />
+      {!journey && <div className="world-light" ref={lightRef} />}
       <div className="world-vignette" />
     </div>
   )
