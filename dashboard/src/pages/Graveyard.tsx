@@ -40,7 +40,7 @@ export default function Graveyard() {
 
   return (
     <SubPage grainId="pg-ledger" className="register-page">
-      <header className="register-hero stone-panel">
+      <header className="register-hero">
         <h1 className="ledger-title">The Register</h1>
         {broughtBack !== undefined && <p><StatNumber value={broughtBack} className="register-total" /> packages brought back</p>}
         {broke !== undefined && <p>Of <span className="mono">{format.format(broke)}</span> that broke on Python <span className="mono">3.13</span>.</p>}

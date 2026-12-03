@@ -1,14 +1,23 @@
 .register-page { max-width: 76rem; }
 .register-page .register-hero {
-  max-width: 43rem;
+  /* an actual grave: the painted tombstone, no box around it */
+  position: relative; isolation: isolate;
+  width: var(--w); aspect-ratio: 1040 / 1280;
   margin-inline: auto;
-  padding: clamp(2.8rem, 8vw, 6rem) clamp(1.25rem, 7vw, 6rem) clamp(2rem, 6vw, 4rem);
+  --w: min(27rem, 88vw);
+  padding: calc(var(--w) * .25) calc(var(--w) * .17) calc(var(--w) * .2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center;
-  border: 2px solid #696256;
-  border-radius: 48% 48% 5px 5px / 24% 24% 5px 5px;
-  background: linear-gradient(#19171379, #161411b3), url('/art/stone-gothic.webp') center / cover, #38342d;
-  box-shadow: inset 0 0 0 5px #27241f, inset 0 0 0 7px #7c746365, 0 18px 50px #0a0807b3;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
 }
+.register-page .register-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: url('/art/card-tombstone.webp') center / contain no-repeat;
+  /* darkened so bone text and the gold count read on the stone */
+  filter: brightness(.42) saturate(.85) drop-shadow(0 18px 30px rgba(0, 0, 0, .6));
+}
+.register-page .register-hero .ledger-title { font-size: clamp(1.9rem, 6.4vw, 2.9rem); margin: 0; }
+.register-page .register-hero .register-total { font-size: clamp(3.4rem, 13vw, 5.6rem); }
 .register-hero p { margin: .65rem 0 0; }
 .register-total {
   display: block;
