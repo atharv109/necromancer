@@ -22,8 +22,8 @@
 .record-tier[data-life="true"] { color: #1f4234; }
 .record-tally { font: 700 clamp(2.4rem, 15cqi, 4.8rem)/1.1 var(--mono); }
 .record-tally + p { margin-top: .2rem; }
-.record-versus { display: grid; gap: var(--sp-2); }
-.record-versus b { display: block; font: 700 clamp(2.2rem, 12cqi, 3.8rem)/1.1 var(--mono); }
+.record-versus { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.record-versus b { display: block; font: 700 clamp(1.8rem, 9cqi, 2.8rem)/1.1 var(--mono); }
 .record-versus dt, .record-label {
   display: block; font-size: var(--n-label-size); font-weight: 600;
   letter-spacing: var(--n-label-track); text-transform: uppercase;

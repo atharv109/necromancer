@@ -77,16 +77,17 @@ function Record({ pkg, name, spellsFor }: {
         {tier && (
           <p className="record-tier" data-life={revived || restored}>{TIER_LABEL[tier] ?? tier.replaceAll('_', ' ')}</p>
         )}
-        {restored && era?.passed !== undefined && after !== undefined ? (
-          <dl className="record-versus">
-            <div><dt>In its era, Python 3.8</dt><dd><b>{format.format(era.passed)}</b> tests passing</dd></div>
-            <div><dt>Restored, Python 3.13</dt><dd><b>{format.format(after)}</b> tests passing</dd></div>
-          </dl>
-        ) : before !== undefined && after !== undefined && (
+        {before !== undefined && after !== undefined && (
           <>
             <p className="record-tally">{format.format(before)} → {format.format(after)}</p>
             <p>tests passing on Python 3.13</p>
           </>
+        )}
+        {restored && era?.passed !== undefined && after !== undefined && (
+          <dl className="record-versus">
+            <div><dt>In its era, Python 3.8</dt><dd><b>{format.format(era.passed)}</b> tests passing</dd></div>
+            <div><dt>Restored, Python 3.13</dt><dd><b>{format.format(after)}</b> tests passing</dd></div>
+          </dl>
         )}
         {revived && <p className="record-claim">Its own tests pass again.</p>}
         {claim?.includes('checksum-verified unchanged') && <p className="record-claim">test files checksum-verified unchanged</p>}
