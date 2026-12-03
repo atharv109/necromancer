@@ -41,7 +41,7 @@ export default function Graveyard() {
   return (
     <SubPage grainId="pg-ledger" className="register-page">
       <header className="register-hero">
-        <h1 className="ledger-title">The Register</h1>
+        {index && <h1 className="ledger-title">The Register</h1>}
         {broughtBack !== undefined && <p><StatNumber value={broughtBack} className="register-total" /> packages brought back</p>}
         {broke !== undefined && <p>Of <span className="mono">{format.format(broke)}</span> that broke on Python <span className="mono">3.13</span>.</p>}
       </header>
@@ -62,12 +62,12 @@ export default function Graveyard() {
           </section>
         </>
       )}
-      <section className="register-panel sub-section parch-panel">
+      {index && <section className="register-panel sub-section parch-panel">
         <h2>What killed them</h2>
         {causes?.error && <p role="alert">Could not load causes. {causes.error}</p>}
         {!causes && <p role="status">Loading causes…</p>}
         {causes?.data && <Autopsy causes={causes.data} />}
-      </section>
+      </section>}
       {provenance && (
         <p className="provenance-line parch-panel register-provenance">
           Engine tree <code>{provenance.engineTree.slice(0, 8)}</code>
@@ -75,7 +75,7 @@ export default function Graveyard() {
           {' · '}import-data.mjs <code>{provenance.importDataMjs.slice(0, 10)}</code>
         </p>
       )}
-      <section className="register-panel sub-section parch-panel">
+      {index && <section className="register-panel sub-section parch-panel">
         <h2 id="package-entries-title" tabIndex={-1}>Package entries</h2>
         {data && <PackageEntries verdict={verdict} onVerdict={filterEntries} broughtBack={data.broughtBack}
           limit={limit} setLimit={setLimit} />}
@@ -83,7 +83,7 @@ export default function Graveyard() {
           The register also includes <a href="/pkg/ezodf">ezodf</a> and <a href="/pkg/phonetics">phonetics</a>.
           These packages were run before the funnel and are additional to its checked count.
         </p>
-      </section>
+      </section>}
     </SubPage>
   )
 }

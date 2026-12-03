@@ -1,4 +1,4 @@
-.register-page { max-width: 76rem; }
+.register-page { max-width: 76rem; min-height: 100svh; }
 .register-page .register-hero {
   /* an actual grave: the painted tombstone, no box around it */
   position: relative; isolation: isolate;
