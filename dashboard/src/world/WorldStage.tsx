@@ -32,21 +32,23 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const hoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const parallaxLayer = journey ? skyRef.current : hillsRef.current
+    const doc = document.documentElement
+    const scrollRange = () => doc.scrollHeight - window.innerHeight
+    let range = scrollRange()
     // eased parallax state: current vs target mouse position, -0.5..0.5
     const st = { mx: 0, my: 0, tx: 0, ty: 0, drift: 0 }
     if (reduced) dawnRef.current?.closest('.world-stage')?.classList.add('reduced')
 
     const apply = () => {
       raf = 0
-      const doc = document.documentElement
-      const range = doc.scrollHeight - window.innerHeight
-      const p = range > 0 ? window.scrollY / range : 1
+      const scrollY = window.scrollY
+      const p = range > 0 ? scrollY / range : 1
       if (dawnRef.current) dawnRef.current.style.opacity = band(p, DAWN_BAND).toFixed(3)
       if (risenRef.current) risenRef.current.style.opacity = band(p, RISEN_BAND).toFixed(3)
       if (journey && gravesRef.current) {
         gravesRef.current.style.opacity = (1 - band(p, [0.72, 0.83])).toFixed(3)
       }
-      st.drift = Math.min(0, -window.scrollY * 0.018)
+      st.drift = Math.min(0, -scrollY * 0.018)
       // the composed hills transform has two writers (parallax ticker + this);
       // on reduced devices the ticker is off, so this one composes the final
       if (reduced && hillsRef.current)
@@ -64,7 +66,13 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
       if (!raf) raf = requestAnimationFrame(apply)
     }
     let raf = 0
-    const onResize = onScroll
+    const onResize = () => {
+      range = scrollRange()
+      onScroll()
+    }
+    // Pin spacers and chapter content can change the journey length without a viewport resize.
+    const observer = new ResizeObserver(onResize)
+    observer.observe(document.body)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize)
     apply()
@@ -97,6 +105,7 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      observer.disconnect()
       window.removeEventListener('pointermove', onMove)
       if (tick) gsap.ticker.remove(tick)
       if (raf) cancelAnimationFrame(raf)
