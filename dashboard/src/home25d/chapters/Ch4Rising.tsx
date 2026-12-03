@@ -183,7 +183,7 @@ export default function Ch4Rising() {
           <h2 className="ch-heading">The Rising</h2>
           <p className="rising-q">How many came back?</p>
           <p className="rising-count" ref={countRef}>{total ?? '…'}</p>
-          <p className="rising-sub">packages rose — and every one still passes its own tests.</p>
+          <p className="rising-sub">packages came back — each one works on Python 3.13 the way it did in its era.</p>
           <ul className="rising-chips">
             {chips.map((c) => (
               <li key={c.label} className="rising-chip">

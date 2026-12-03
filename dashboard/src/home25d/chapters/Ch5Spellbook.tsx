@@ -61,7 +61,7 @@ export default function Ch5Spellbook() {
           <header className="sb-head">
             <h2 className="ch-heading">The Spellbook</h2>
             <p className="sb-q">Which spells raised them?</p>
-            <p className="sb-a">{spells.length ? numWord(spells.length) : '…'} spells — each one fixes exactly one kind of break, proven by the packages' own tests.</p>
+            <p className="sb-a">{spells.length ? numWord(spells.length) : '…'} spells — each one fixes exactly one kind of break, and the packages raised run on Python 3.13 the way they did in their era.</p>
           </header>
 
           {/* the rune wheel: like the TreeHacks tracks wheel, ghost at the centre */}

@@ -120,12 +120,20 @@
 .home25d .ch-rising .rising-sub {
   margin: .4rem auto 0; max-width: 30ch; font-size: var(--n-body-size);
   color: var(--n-text-dim); text-shadow: var(--n-text-shadow);
-  padding: .5rem 1.1rem; border-radius: 4px;
-  /* the subline straddles the graves mid-scrub: its own soft scrim under the
-     text (t76) so it holds >=4.5:1 against the stones at every quarter */
-  background:
-    var(--n-scrim),
-    color-mix(in srgb, var(--h-night) 72%, transparent);
+  position: relative; padding: .5rem 1.1rem;
+  /* the subline straddles the graves mid-scrub (t76): a soft scrim pseudo that
+     extends well beyond the text and is feathered on all four sides with
+     intersecting linear-gradient masks, so it fades out over the painted
+     backdrop with NO visible box edge; holds >=4.5:1 at every quarter */
+}
+.home25d .ch-rising .rising-sub::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: -4rem -7rem;
+  background: color-mix(in srgb, var(--h-night) 86%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%);
+  mask-composite: intersect;
 }
 /* breakdown chips: carved-stone labels with plain words */
 .home25d .ch-rising .rising-chips {
