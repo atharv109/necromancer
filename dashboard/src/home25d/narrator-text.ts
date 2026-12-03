@@ -10,17 +10,6 @@
 
 export type ChapterKey = 'hero' | 'how' | 'demo' | 'rising' | 'spellbook' | 'kiro' | 'explore'
 
-/** One plain-words line per chapter, shown while that chapter is in view. */
-export const SPEECH: Record<ChapterKey, string> = {
-  hero: 'Welcome. {stages.brokeOn313} packages broke when Python grew up. I bring back the ones I can prove.',
-  how: 'Find what broke. One spell. Then the package’s own tests judge the result.',
-  demo: 'Watch: ezodf died of a dependency it never declared. {ezodf.before} tests passing… the spell… {ezodf.after}.',
-  rising: '{broughtBack.total} graves glow tonight. Each one works on Python 3.13 the way it did in its era.',
-  spellbook: 'Every spell mends exactly one kind of break. {spells.count} runes — pick one.',
-  kiro: 'Kiro holds my rules as specs, and guards the tests while I work.',
-  explore: 'Sunrise. Search any package — every verdict is on the record.',
-}
-
 /** Pose per chapter, from public/art/ghost-{point,sit,wave}.webp. */
 export const POSE: Record<ChapterKey, 'point' | 'sit' | 'wave'> = {
   hero: 'wave', how: 'point', demo: 'point', rising: 'wave', spellbook: 'sit', kiro: 'point', explore: 'wave',

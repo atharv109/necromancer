@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { packageKey, packageShard, useData } from '../catalog'
 import LayerImage from '../world/LayerImage'
 import { getActiveChapter, subscribeActiveChapter } from '../world/activeChapter'
-import { POSE, QUESTIONS, SPEECH, resolveTemplate, type ChapterKey, type NarratorData } from './narrator-text'
+import { POSE, QUESTIONS, type ChapterKey, type NarratorData } from './narrator-text'
 import './narrator.css'
 
 type Shard = Record<string, NarratorData['ezodf']>
@@ -32,6 +32,7 @@ export default function Narrator() {
   const [chapter, setChapter] = useState<ChapterKey>('hero')
   const [open, setOpen] = useState(false)
   const [selected, setSelected] = useState<number | null>(null)
+  const [speechVisible, setSpeechVisible] = useState(true)
 
   const index = useData<NarratorData['index']>('index.json')
   const spells = useData<NarratorData['spells']>('spells.json')
@@ -56,11 +57,23 @@ export default function Narrator() {
   // Which chapter is active: Home25D's rail ticker publishes the section under
   // screen centre to the shared activeChapter store (the rail is hidden on phone).
   useEffect(() => {
-    const update = (id: string) => { if (id) setChapter(id as ChapterKey) }
+    const update = (id: string) => {
+      if (!id) return
+      setChapter((current) => {
+        if (current !== id) setSpeechVisible(true)
+        return id as ChapterKey
+      })
+    }
     update(getActiveChapter())
     const unsubscribe = subscribeActiveChapter(update)
     return () => { unsubscribe() }
   }, [])
+
+  useEffect(() => {
+    if (!speechVisible) return
+    const timer = window.setTimeout(() => setSpeechVisible(false), 4000)
+    return () => window.clearTimeout(timer)
+  }, [chapter, speechVisible])
 
   const panelRef = useRef<HTMLDivElement>(null)
   const ghostRef = useRef<HTMLButtonElement>(null)
@@ -84,10 +97,9 @@ export default function Narrator() {
 
   if (dismissed) return null
 
-  const speech = resolveTemplate(SPEECH[chapter], data)
   return (
     <div className="narrator" data-chapter={chapter}>
-      <div className="narrator-speech" role="status">{speech}</div>
+      <div className={`narrator-speech${speechVisible ? ' is-visible' : ''}`} role="status" aria-hidden={!speechVisible}>Ask me anything.</div>
       <button
         ref={ghostRef}
         className="narrator-ghost"

@@ -1,4 +1,4 @@
-﻿import LayerImage from './LayerImage'
+import LayerImage from './LayerImage'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import './world.css'
@@ -49,13 +49,9 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
       if (journey && gravesRef.current) {
         gravesRef.current.style.opacity = (1 - band(p, [0.72, 0.83])).toFixed(3)
       }
-<<<<<<< HEAD
       st.drift = Math.min(0, -scrollY * 0.018)
-=======
-      st.drift = Math.min(0, -window.scrollY * 0.018)
       if (!reduced && moonRef.current)
         moonRef.current.style.transform = `translateY(${Math.max(-36, st.drift)}px)`
->>>>>>> 5d88b0a5
       // the composed hills transform has two writers (parallax ticker + this);
       // on reduced devices the ticker is off, so this one composes the final
       if (reduced && hillsRef.current)

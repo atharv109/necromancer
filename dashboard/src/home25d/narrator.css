@@ -4,12 +4,17 @@
 
 .narrator-speech {
   max-width: min(19rem, 62vw); padding: .55rem .8rem;
+  position: absolute; right: 0; bottom: calc(100% + .5rem); opacity: 0; visibility: hidden;
+  transition: opacity .25s ease, visibility 0s linear .25s;
+
   border: 1px solid var(--line); background: color-mix(in srgb, var(--soot) 92%, transparent);
   color: var(--bone);
   border-radius: .6rem .6rem .15rem .6rem;
   font-style: italic;
 }
+.narrator-speech.is-visible { opacity: 1; visibility: visible; transition-delay: 0s; }
 .narrator-speech::after {
+  display: none;
   content: ''; position: absolute; right: 34px; bottom: 96px;
   border: 7px solid transparent; border-top-color: var(--line); border-bottom: 0;
 }
