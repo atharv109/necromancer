@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import Graveyard from './pages/Graveyard'
 import Home25D from './home25d/Home25D'
@@ -29,6 +29,7 @@ function SiteLinks() {
 function HomeNav() {
   const [hidden, setHidden] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const nav = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
 
   useLayoutEffect(() => {
@@ -45,14 +46,24 @@ function HomeNav() {
     return () => window.removeEventListener('scroll', update)
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const dismiss = (event: PointerEvent) => {
+      if (event.target instanceof Node && !nav.current?.contains(event.target)) setMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    return () => document.removeEventListener('pointerdown', dismiss)
+  }, [menuOpen])
+
   return (
     <nav
+      ref={nav}
       className="site-nav home-nav"
       aria-label="Necropolis"
       data-hidden={hidden}
       data-open={menuOpen}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false)
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false)
       }}
       onKeyDown={(event) => {
         if (event.key !== 'Escape' || !menuOpen) return

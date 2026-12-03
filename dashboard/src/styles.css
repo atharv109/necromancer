@@ -167,7 +167,7 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
     display: block;
     min-height: 44px;
     min-width: 44px;
-    padding-inline: .65rem;
+    padding: 0 .65rem;
     border: 1px solid var(--line);
     border-radius: 4px;
     background: #211e1c;
