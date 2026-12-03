@@ -151,8 +151,8 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
       <div className="world-layer world-dawn" ref={dawnRef}><LayerImage art="sky-dawn" alt="" hold={wait} /></div>
       {!journey && <div className="world-layer world-hills" ref={hillsRef}><LayerImage art="silhouettes" alt="" /></div>}
       <div className="world-graves" ref={gravesRef}>
-        <div className="world-layer world-ground"><LayerImage art="graves-dark-1" alt="" fetchPriority="low" /></div>
-        <div className="world-layer world-ground-risen" ref={risenRef}><LayerImage art="graves-risen" alt="" hold={wait} /></div>
+        <div className="world-layer world-ground"><LayerImage art="graves-dark-1" feathered={journey} alt="" fetchPriority="low" /></div>
+        <div className="world-layer world-ground-risen" ref={risenRef}><LayerImage art="graves-risen" feathered={journey} alt="" hold={wait} /></div>
       </div>
       {/* review B: light under the content (stage is z 0, .ch is z 1) */}
       {!journey && <div className="world-light" ref={lightRef} />}

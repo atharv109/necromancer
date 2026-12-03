@@ -88,3 +88,4 @@ main.pkg-page ~ .narrator .narrator-speech {
 @media (max-width: 60rem) {
   main.pkg-page ~ .narrator .narrator-speech { display: none; }
 }
+.pkg-page .record-stone[data-life="true"] .record-tier { color: #122a1e; text-shadow: 0 0 6px #e9e2d2; }

@@ -72,3 +72,8 @@
 }
 .missing-page .missing-links a { color: inherit; }
 .missing-page ~ .narrator .narrator-speech { display: none; }
+
+/* phone: nav and footer links sit on bright paint (scripts/qa/contrast.mjs, 390px) */
+@media (max-width: 720px) {
+  html:not(:has(.home25d)) :is(.site-nav, .main-foot) a:not([aria-current]) { color: var(--bone); text-shadow: 0 0 4px #0a0806, 0 0 8px #0a0806; }
+}

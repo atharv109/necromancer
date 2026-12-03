@@ -43,7 +43,7 @@ const CHAPTERS = [
 ]
 
 export default function Home25D() {
-  const rootRef = useRef<HTMLDivElement | null>(null)
+  const rootRef = useRef<HTMLElement | null>(null)
   // children first create their ScrollTriggers, then this component inserts the
   // hero pin-spacer — measured that way round, every chapter start lands short
   // by the spacer heights above it and ScrollTrigger.refresh() does not repair
@@ -203,21 +203,17 @@ export default function Home25D() {
       window.clearTimeout(timer)
       timer = window.setTimeout(refresh, 250)
     }
-    // child-first mount: chapter triggers compute their starts before this
-    // component's hero pin-spacer lands, so recompute everything once layout
-    // has settled — one double-rAF tick, then fonts, full load, and resizes
-    requestAnimationFrame(() => requestAnimationFrame(refresh))
-    document.fonts?.ready?.then(refresh)
-    window.addEventListener('load', refresh)
+    // The initial hero pin is measured synchronously. Recheck its layout
+    // after the gate paints, before the deferred chapters mount.
+    if (later) refresh()
     window.addEventListener('resize', debounced)
     return () => {
       cancelled = true
       window.clearTimeout(timer)
-      window.removeEventListener('load', refresh)
       window.removeEventListener('resize', debounced)
       if (touch) ScrollTrigger.config({ ignoreMobileResize: false })
     }
-  }, [])
+  }, [later])
 
   // Rising registers its pin after the import lands. Wait for it and the
   // hero and How pins before recomputing chapter positions.
@@ -247,7 +243,7 @@ export default function Home25D() {
   }
 
   return (
-    <div className="home25d" ref={rootRef}>
+    <main className="home25d" id="content" ref={rootRef}>
       {/* ONE CONTINUOUS WORLD: the fixed painted stage every chapter plays
           against; the sky crossfades night-dawn on total scroll progress */}
       <WorldStage journey />
@@ -321,6 +317,6 @@ export default function Home25D() {
 
       {/* film grain over everything (shared world component) */}
       <Grain id="n25d" />
-    </div>
+    </main>
   )
 }

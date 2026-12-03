@@ -1,4 +1,4 @@
-.register-page { max-width: 76rem; }
+.register-page { max-width: 76rem; min-height: 100svh; }
 .register-page .register-hero {
   /* the home page's gothic grave (Ch2 beats), no box around it */
   position: relative; isolation: isolate;
@@ -164,3 +164,4 @@
   .crypt-grid { grid-template-columns: minmax(0, 1fr); }
   .crypt-card .crypt-name { white-space: normal; }
 }
+.register-page .parch-panel .provenance-line, .register-page .parch-panel .provenance-line a, .register-page .register-table th a { color: #3d2808; }

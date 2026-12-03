@@ -85,6 +85,12 @@ if (process.argv[2] === '--mobile') {
     encodeWebP(join(OUT, `${name}.webp`), `scale='min(${widthCaps[name] ?? 1080},iw)':-1:flags=lanczos`,
       join(output, `${name}.webp`), { lossy: true, q: 72 })
   }
+  // Portrait cover scales these strips by height. Bake the world ground's
+  // 0% / 30% / 84% / 100% mask into their alpha before WebKit composites them.
+  for (const name of ['graves-dark-1', 'graves-risen']) {
+    const feather = "format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*min(1,min(Y/(0.30*(H-1)),(H-1-Y)/(0.16*(H-1))))'"
+    encodeWebP(join(output, `${name}.webp`), feather, join(output, `${name}-feathered.webp`), { lossy: true, q: 72 })
+  }
   // AVIF for the layers the phone hero waits on (about half the WebP bytes)
   for (const name of ['sky-hero', 'gate-frame', 'gate-door-left', 'gate-door-right']) {
     const alpha = name !== 'sky-hero'

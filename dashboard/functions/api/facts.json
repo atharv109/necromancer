@@ -111,7 +111,7 @@
     },
     {
       "question": "What are the twelve spells?",
-      "answer": "12 closed rules, each rule has a written spec in .kiro/specs. The heavy lifters: the versioneer spell — one stale versioneer.py file broke 61 packages; the spell raised 63 in all (2 of them fixed in files other than versioneer.py) — plus the pkg_resources rite, the forgotten-dependency summoning and the collections.abc translocation. Each spell mends exactly one kind of break. The full book is at /ledger and on GitHub."
+      "answer": "12 closed rules, each rule has a written spec in .kiro/specs. The heavy lifters: the versioneer spell — one stale versioneer.py file broke 61 packages; the spell raised 63 in all (2 of them fixed in files other than versioneer.py) — plus the pkg_resources rite, the forgotten-dependency summoning and the collections.abc translocation. Each spell mends exactly one kind of break. The full book is at /score and on GitHub."
     },
     {
       "question": "Can’t you save the rest?",
