@@ -75,6 +75,22 @@
 }
 .crypt-stone-tally { font: 600 clamp(.7rem, 10cqi, 1rem)/1.2 var(--mono); }
 
+/* painted headstones cut from the graves strips; padding = each stone's face, measured on the art */
+.crypt-page .crypt-stone:not([data-stone="card"]) {
+  justify-content: center;
+  color: #ece4d0;
+  background: center bottom / contain no-repeat;
+}
+.crypt-page .crypt-stone:not([data-stone="card"]):hover { color: #fff6e0; }
+.crypt-stone:not([data-stone="card"]) :is(.crypt-stone-name, .crypt-stone-tally) { text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, .8); }
+.crypt-page .crypt-stone[data-stone="arched"] { background-image: url('/art/stones/arched.webp'); padding: 39.8cqi 18cqi 22.5cqi; }
+.crypt-page .crypt-stone[data-stone="slab"] { background-image: url('/art/stones/slab.webp'); padding: 33.2cqi 12.5cqi 19.7cqi; }
+.crypt-page .crypt-stone[data-stone="scallop"] { background-image: url('/art/stones/scallop.webp'); padding: 73.5cqi 14cqi 12.7cqi; }
+.crypt-page .crypt-stone[data-stone="arched-wide"] { background-image: url('/art/stones/arched-wide.webp'); padding: 59.2cqi 16cqi 15.7cqi; }
+.crypt-page .crypt-stone[data-stone="risen-arched"] { background-image: url('/art/stones/risen-arched.webp'); padding: 38.8cqi 18cqi 22.8cqi; }
+.crypt-page .crypt-stone[data-stone="risen-slab"] { background-image: url('/art/stones/risen-slab.webp'); padding: 33.2cqi 12.4cqi 19.7cqi; }
+.crypt-page .crypt-stone[data-stone="risen-scallop"] { background-image: url('/art/stones/risen-scallop.webp'); padding: 73.3cqi 14cqi 12.8cqi; }
+
 @media (max-width: 1050px) {
   .crypt-stones { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .crypt-stones li, .crypt-stones li:nth-child(-n+6) { grid-column: span 1; }
