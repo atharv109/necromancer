@@ -118,7 +118,7 @@ export default function Ch3Ezodf() {
             </div>
           </div>
           <p className="demo-why-beat" aria-live={raisedByTap ? 'polite' : 'off'}>
-            {beats[raisedByTap ? beats.length - 1 : activeBeat]}
+            {beats[raised ? beats.length - 1 : activeBeat]}
           </p>
         </div>
       </div>
