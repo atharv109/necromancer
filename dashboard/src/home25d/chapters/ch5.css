@@ -1,23 +1,64 @@
 /* Chapter 5 — SPELLBOOK. Tokens only: --n-* (on .home25d), shell primitives
-   (.pin-wrap, .layer, .ch-heading, .mascot), styles.css root tokens. */
+   (.pin-wrap, .layer, .ch-heading, .mascot), styles.css root tokens.
+   Review D (2026-12-02): intro ABOVE the wheel, wheel left, card right,
+   stacked on phone; rune name + tally ONLY in the card, the count appears on
+   hover as one small tag outside the ring; versioneer box only while r012 is
+   selected. The ring art is re-inked from neon green to lantern gold with a
+   soft glow, so it sits in the painted world. */
 
-/* scene: the crypt interior — the gothic stone wall, dimmed */
+/* scene: the crypt interior — the gothic stone wall, dimmed. (Backdrop is
+   owned by the world shell from part A; left untouched here.) */
 .home25d .ch-spellbook .sb-sky img { filter: brightness(.42) saturate(.85); }
 
-/* the wheel: square, centred left. Ring art drifts slowly; rune markers stay
-   put so hover targets never move under the cursor */
+/* layout grid: head above, wheel left, card right — nothing overlaps */
+.home25d .ch-spellbook .sb-grid {
+  position: absolute; inset: 0; z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    'head head'
+    'wheel aside';
+  column-gap: 3vw;
+  row-gap: 1.4rem;
+  padding: calc(2.5vh + 118px) 5vw 4vh;
+}
+.home25d .ch-spellbook .sb-head {
+  grid-area: head; position: relative;
+  text-align: center; pointer-events: none; text-shadow: var(--n-text-shadow);
+}
+.home25d .ch-spellbook .sb-head::before {
+  content: ''; position: absolute; z-index: -1; inset: -1.2rem -12vw -1rem;
+  background: var(--n-scrim);
+}
+.home25d .ch-spellbook .sb-q {
+  margin: 0; font-size: var(--n-tagline-size); color: var(--n-text);
+}
+.home25d .ch-spellbook .sb-a {
+  margin: .4rem auto 0; max-width: 58ch; font-size: var(--n-body-size);
+  color: var(--n-text-dim);
+}
+
+/* the wheel: square, left cell, sized to its row so it can never collide */
 .home25d .ch-spellbook .sb-wheel {
-  position: absolute; left: 31%; top: 57%; translate: -50% -50%; z-index: 2;
-  width: min(64vh, 42vw); aspect-ratio: 1;
+  grid-area: wheel; position: relative; z-index: 2;
+  justify-self: center; align-self: center;
+  width: min(100%, 56vh); aspect-ratio: 1;
 }
 .home25d .ch-spellbook .sb-ring { position: absolute; inset: 0; }
+/* the ring art, re-inked in place: neon green -> lantern gold, softened, with
+   a warm glow so it reads as painted lantern light, not neon on black */
 .home25d .ch-spellbook .sb-ring-art {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  filter: hue-rotate(-110deg) saturate(.72) brightness(.96)
+    drop-shadow(0 0 26px color-mix(in srgb, var(--h-lantern) 24%, transparent));
   animation: sb-spin 90s linear infinite;
 }
 @keyframes sb-spin { to { transform: rotate(360deg); } }
 
-/* rune markers: stone diamonds on the outer ring, placed by trig on --a */
+/* rune markers: stone diamonds on the outer ring, placed by trig on --a.
+   Glyphs only — the name and tally live in the card (review D). Hover or
+   select lights the rune up. */
 .home25d .ch-spellbook .sb-rune {
   position: absolute;
   left: calc(50% + 41% * cos(var(--a)) - 4.6%);
@@ -26,42 +67,46 @@
   border: 1px solid color-mix(in srgb, var(--bone) 35%, transparent);
   background: color-mix(in srgb, var(--h-night) 78%, transparent);
   rotate: 45deg; cursor: pointer;
-  transition: background .25s, border-color .25s;
+  transition: background .25s, border-color .25s, box-shadow .25s;
 }
-.home25d .ch-spellbook .sb-rune.active {
+.home25d .ch-spellbook .sb-rune:where(:hover, :focus-visible, [data-active='true']) {
   background: color-mix(in srgb, var(--h-lantern) 26%, transparent);
   border-color: var(--h-lantern);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--h-lantern) 40%, transparent);
 }
-/* glyph and count stay upright inside the rotated diamond */
+/* glyph stays upright inside the rotated diamond */
 .home25d .ch-spellbook .sb-rune-glyph {
   position: absolute; inset: 0; display: grid; place-items: center;
   rotate: -45deg; font-size: clamp(1rem, 2.2vw, 1.5rem); color: var(--n-text);
   text-shadow: var(--n-text-shadow);
 }
-.home25d .ch-spellbook .sb-rune-count {
-  position: absolute; left: 50%; bottom: -1.9em; translate: -50% 0;
-  rotate: -45deg; font-family: var(--fraktur);
-  font-size: clamp(.95rem, 1.8vw, 1.25rem); color: var(--n-label);
-}
-.home25d .ch-spellbook .sb-rune-name {
-  position: absolute; left: 50%; bottom: -3.4em; translate: -50% 0; rotate: -45deg;
-  width: max-content; max-width: 13em; text-align: center;
+
+/* hover tally: one small tag outside the ring along the rune's angle, with its
+   y clamped into the wheel box so near-vertical runes can never poke it into
+   the intro above or off the viewport below (review D) */
+.home25d .ch-spellbook .sb-rune-tag {
+  position: absolute; z-index: 4; pointer-events: none;
+  left: calc(50% + 58% * cos(var(--a)));
+  top: clamp(3%, calc(50% + 58% * sin(var(--a))), 95%);
+  translate: -50% -50%; width: max-content;
+  padding: .25rem .55rem;
   font-size: var(--n-label-size); letter-spacing: var(--n-label-track);
-  text-transform: uppercase; color: var(--n-label); opacity: 0;
-  transition: opacity .25s;
+  text-transform: uppercase; color: var(--n-label);
+  text-shadow: 0 1px 12px rgba(10, 8, 6, .95);
+  border: 1px solid color-mix(in srgb, var(--bone) 30%, transparent);
+  background: color-mix(in srgb, var(--h-night) 84%, transparent);
+  box-shadow: 0 6px 20px rgba(10, 8, 6, .55);
+  animation: sb-tag-in .18s ease;
 }
-.home25d .ch-spellbook .sb-rune:where(:hover, :focus-visible, [data-active='true']) .sb-rune-name { opacity: 1; }
+@keyframes sb-tag-in { from { opacity: 0; translate: -50% -30%; } }
 
-/* ghost sits at the wheel centre, over the ring's lantern */
-.home25d .ch-spellbook .sb-mascot {
-  position: absolute; left: 50%; top: 50%; translate: -50% -58%;
-  width: 12%; min-width: 56px; z-index: 3; height: auto;
-}
+/* wheel centre: the ring's own lantern art is the light source; no in-chapter
+   ghost sprite — per review F the narrator is the ONLY ghost on the page */
 
-/* the spell card aside (right column) */
+/* the spell card aside (right column): what broke -> the fix -> packages */
 .home25d .ch-spellbook .sb-aside {
-  position: absolute; right: 5vw; top: 50%; translate: 0 -50%; z-index: 10;
-  width: min(34ch, 30vw);
+  grid-area: aside; align-self: center; justify-self: start;
+  width: 100%; max-width: 34rem;
   display: flex; flex-direction: column; gap: 1rem;
 }
 .home25d .ch-spellbook .sb-card {
@@ -93,7 +138,7 @@
   margin-top: .5rem; font-size: var(--n-label-size); letter-spacing: var(--n-label-track);
   text-transform: uppercase; color: var(--h-lantern);
 }
-/* versioneer highlight plaque */
+/* versioneer highlight plaque — only while the r012 rune is selected */
 .home25d .ch-spellbook .sb-plaque {
   margin: 0; padding: .8rem 1rem; border-radius: 2px;
   border: 1px solid color-mix(in srgb, var(--h-lantern) 45%, transparent);
@@ -102,40 +147,25 @@
   box-shadow: 0 8px 30px rgba(10, 8, 6, .5);
 }
 
-/* head: the chapter's one question, answered in plain words */
-.home25d .ch-spellbook .sb-head {
-  position: absolute; left: 0; right: 0; top: calc(2.5vh + 108px); z-index: 10;
-  text-align: center; pointer-events: none; text-shadow: var(--n-text-shadow);
-}
-@media (min-width: 1001px) {
-  .home25d .ch-spellbook .sb-head { top: calc(2.5vh + 126px); }
-}
-@media (max-width: 720px) {
-  .home25d .ch-spellbook .sb-head { top: calc(2.5vh + 150px); }
-}
-.home25d .ch-spellbook .sb-head::before {
-  content: ''; position: absolute; z-index: -1; inset: -2rem -12vw -1.5rem;
-  background: var(--n-scrim);
-}
-
-/* phone: flow layout — head, wheel, then card; the section grows (not pinned) */
+/* phone: stacked flow — intro, wheel, then card; the section grows (not pinned) */
 @media (max-width: 720px) {
   .home25d .ch-spellbook .pin-wrap {
     height: auto; min-height: 100vh;
     padding: calc(2vh + 150px) 4vw 3.5vh;
+  }
+  .home25d .ch-spellbook .sb-grid {
+    position: static; padding: 0;
     display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
   }
-  .home25d .ch-spellbook .sb-head,
-  .home25d .ch-spellbook .sb-wheel,
-  .home25d .ch-spellbook .sb-aside { position: static; translate: 0 0; width: auto; }
-  .home25d .ch-spellbook .sb-wheel { width: min(80vw, 40vh); }
+  .home25d .ch-spellbook .sb-a { margin-left: 0; margin-right: 0; }
+  .home25d .ch-spellbook .sb-wheel { width: min(84vw, 46vh); }
+  .home25d .ch-spellbook .sb-aside { width: 100%; max-width: 34rem; }
   .home25d .ch-spellbook .sb-card { padding: 1rem; }
-  .home25d .ch-spellbook .sb-mascot { width: 14%; min-width: 48px; }
-  .home25d .ch-spellbook .sb-rune-name { display: none; }
+  .home25d .ch-spellbook .sb-rune-tag { font-size: .9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home25d .ch-spellbook .sb-ring-art { animation: none; }
   .home25d .ch-spellbook .sb-card-inner { animation: none; }
-  .home25d .ch-spellbook .sb-mascot { animation: none; }
+  .home25d .ch-spellbook .sb-rune-tag { animation: none; }
 }

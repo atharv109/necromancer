@@ -37,78 +37,98 @@ type Versioneer = {
 
 export default function Ch5Spellbook() {
   const spells = useData<Spell[]>('spells.json')?.data ?? []
-  // two counts on purpose (both from the import): a rune card's "packages
-  // raised" is the rule's souls from spells.json; the versioneer plaque counts
-  // rows of versioneer.json = packages whose fix touched versioneer.py
+  // the versioneer plaque counts rows of versioneer.json = packages whose fix
+  // touched versioneer.py; it shows only while the versioneer rune is selected
   const versioneer = useData<Versioneer>('versioneer.json')?.data
   const [active, setActive] = useState(0)
+  const [hover, setHover] = useState<number | null>(null)
   const current = spells[active]
-  const versioneerCount = versioneer?.rows.length
   // superlative stays honest: computed, only rendered if r012 really is the max
   const r012 = spells.find((s) => s.shortId === 'r012')
   const biggest = !!r012 && spells.length > 0 && spells.every((s) => s.souls <= r012.souls)
+  // the hover tally lives on one small tag outside the ring — never a number
+  // resting on the wheel itself
+  const step = 360 / Math.max(spells.length, 1)
+  const tagRune = hover != null ? spells[hover] : null
 
   return (
     <section className="ch ch-spellbook" id="ch-spellbook" data-chapter="spellbook">
       <div className="pin-wrap sb-stage">
         {/* the world stage is the backdrop; the wheel + stone cards are content */}
 
-        <header className="sb-head">
-          <h2 className="ch-heading">The Spellbook</h2>
-          <p className="sb-q">Which spells raised them?</p>
-          <p className="sb-a">{spells.length ? numWord(spells.length) : '…'} spells — each one fixes exactly one kind of break, proven by the packages' own tests.</p>
-        </header>
+        {/* intro above, wheel left, card right — nothing overlaps (review D) */}
+        <div className="sb-grid">
+          <header className="sb-head">
+            <h2 className="ch-heading">The Spellbook</h2>
+            <p className="sb-q">Which spells raised them?</p>
+            <p className="sb-a">{spells.length ? numWord(spells.length) : '…'} spells — each one fixes exactly one kind of break, and the packages raised run on Python 3.13 the way they did in their era.</p>
+          </header>
 
-        {/* the rune wheel: like the TreeHacks tracks wheel */}
-        <div className="sb-wheel">
-          <div className="sb-ring">
-            <img className="sb-ring-art" src="/art/rune-ring.webp" alt="" aria-hidden="true" />
-            {spells.map((s, i) => (
-              <button
-                key={s.shortId}
-                type="button"
-                className={`sb-rune${i === active ? ' active' : ''}`}
-                style={{ ['--a' as string]: `${i * (360 / Math.max(spells.length, 1)) - 90}deg` }}
-                aria-label={`${s.name} — ${s.souls} packages raised`}
-                title={s.name}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                onClick={() => setActive(i)}
-                data-active={i === active}
-              >
-                <span className="sb-rune-glyph" aria-hidden="true">{GLYPHS[i] ?? '᚛'}</span>
-                <span className="sb-rune-count" aria-hidden="true">{s.souls}</span>
-                <span className="sb-rune-name" aria-hidden="true">{s.name}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* the spell card: what broke -> the fix -> packages raised */}
-        <aside className="sb-aside">
-          <div className="sb-card" key={current?.shortId ?? 'empty'}>
-            <div className="sb-card-inner">
-              <h3 className="sb-card-name">{current?.name ?? '…'}</h3>
-              <p className="sb-label">What broke</p>
-              <p className="sb-card-row">{current ? whatBroke(current.ruleId) : '…'}</p>
-              <p className="sb-label">The fix</p>
-              <p className="sb-card-row">{current?.fixes ?? '…'}</p>
-              <p className="sb-card-souls">{current ? `Raised ${current.souls} packages` : '…'}</p>
-              {current?.shortId === 'r012' && versioneer && (
-                <p className="sb-card-sub">
-                  {versioneer.rows.length} in versioneer.py, {current.souls - versioneer.rows.length} in other files
-                </p>
+          {/* the rune wheel: like the TreeHacks tracks wheel, ghost at the centre */}
+          <div className="sb-wheel">
+            <div className="sb-ring">
+              <img className="sb-ring-art" src="/art/rune-ring.webp" alt="" aria-hidden="true" />
+              {spells.map((s, i) => (
+                <button
+                  key={s.shortId}
+                  type="button"
+                  className={`sb-rune${i === active ? ' active' : ''}`}
+                  style={{ ['--a' as string]: `${i * step - 90}deg` }}
+                  aria-label={`${s.name} — ${s.souls} packages raised`}
+                  title={s.name}
+                  onMouseEnter={() => { setActive(i); setHover(i) }}
+                  onMouseLeave={() => setHover(null)}
+                  onFocus={() => { setActive(i); setHover(i) }}
+                  onBlur={() => setHover(null)}
+                  onClick={() => setActive(i)}
+                  data-active={i === active}
+                >
+                  <span className="sb-rune-glyph" aria-hidden="true">{GLYPHS[i] ?? '᚛'}</span>
+                </button>
+              ))}
+              {tagRune && (
+                <span
+                  key={tagRune.shortId}
+                  className="sb-rune-tag"
+                  style={{ ['--a' as string]: `${hover! * step - 90}deg` }}
+                  aria-hidden="true"
+                >
+                  {tagRune.souls} raised
+                </span>
               )}
-              <a className="sb-card-link" href={current?.url ?? '#'} onClick={(e) => !current && e.preventDefault()}>
-                read the spell's spec
-              </a>
+              )}
             </div>
           </div>
-          <p className="sb-plaque">
-            One stale versioneer.py file broke <strong>{versioneerCount ?? '…'}</strong> packages
-            {biggest ? ' — the biggest spell in the book' : ''}.
-          </p>
-        </aside>
+
+          {/* the spell card: what broke -> the fix -> packages raised */}
+          <aside className="sb-aside">
+            <div className="sb-card" key={current?.shortId ?? 'empty'}>
+              <div className="sb-card-inner">
+                <h3 className="sb-card-name">{current?.name ?? '…'}</h3>
+                <p className="sb-label">What broke</p>
+                <p className="sb-card-row">{current ? whatBroke(current.ruleId) : '…'}</p>
+                <p className="sb-label">The fix</p>
+                <p className="sb-card-row">{current?.fixes ?? '…'}</p>
+                <p className="sb-card-souls">{current ? `Raised ${current.souls} packages` : '…'}</p>
+                {current?.shortId === 'r012' && versioneer && (
+                  <p className="sb-card-sub">
+                    {versioneer.rows.length} in versioneer.py, {current.souls - versioneer.rows.length} in other files
+                  </p>
+                )}
+                <a className="sb-card-link" href={current?.url ?? '#'} onClick={(e) => !current && e.preventDefault()}>
+                  read the spell's spec
+                </a>
+              </div>
+            </div>
+            {/* versioneer highlight only while its own rune is selected (review D) */}
+            {current?.shortId === 'r012' && versioneer && (
+              <p className="sb-plaque">
+                One stale versioneer.py file broke <strong>{versioneer.rows.length}</strong> packages
+                {biggest ? ' — the biggest spell in the book' : ''}.
+              </p>
+            )}
+          </aside>
+        </div>
       </div>
     </section>
   )

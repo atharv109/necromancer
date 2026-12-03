@@ -10,21 +10,66 @@
   position: absolute; left: 50%; translate: -50% 0; z-index: 2;
   will-change: transform, opacity;
 }
-.home25d .ch-rising .grave-row img { width: 100%; height: auto; display: block; }
-.home25d .ch-rising .grave-row .glow { position: absolute; left: 0; top: 0; }
+.home25d .ch-rising .grave-row img {
+  width: 100%; height: auto; display: block;
+  /* feather EVERY edge of the strip (t76: the grass bands read as hard
+     rectangles): sides and bottom dissolve into the world's ground behind,
+     so the only straight line left is the landscape horizon itself */
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 3%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+.home25d .ch-rising .grave-row .glow {
+  position: absolute; left: 0; top: 0;
+  /* the risen art must READ as a change: brighter stone plus a warm lantern
+     halo, so the dark -> risen swap is visible in real frames at each quarter */
+  filter: brightness(1.3) saturate(1.12)
+    drop-shadow(0 0 18px color-mix(in srgb, var(--h-lantern) 24%, transparent));
+}
 .home25d .ch-rising .grave-row.flip img { transform: scaleX(-1); }
 .home25d .ch-rising .row-4 { width: 78%; bottom: 40%; }
-.home25d .ch-rising .row-4 img { filter: brightness(.6); }
+.home25d .ch-rising .row-4 img:not(.glow) { filter: brightness(.6); }
 .home25d .ch-rising .row-3 { width: 92%; bottom: 24%; }
-.home25d .ch-rising .row-3 img { filter: brightness(.8); }
+.home25d .ch-rising .row-3 img:not(.glow) { filter: brightness(.8); }
 .home25d .ch-rising .row-2 { width: 106%; bottom: 10%; }
 .home25d .ch-rising .row-1 { width: 124%; bottom: -2%; z-index: 3; }
 
-/* hover targets live inside the un-flipped front row so they track its transform */
+/* Hover (review-WORLD B): the grave under the cursor brightens and lifts a few
+   px, and the shared tooltip shows name + verdict. The brightened copy is the
+   row's own strip art (dark or risen, whichever the row currently shows —
+   `.risen` set from the scrubbed timeline) cropped to this one stone, so only
+   that stone lights up. A soft mask fades the crop edges. Crop math from the
+   art (2880x840): x-size 1/0.055, x-pos l*18.18/17.18 of the strip; y-size
+   1/spot-height, y-pos t/(1 - spot-height); phone has a different spot
+   height, so it gets its own factors below. */
+.home25d .ch-rising .grave-spot::before,
+.home25d .ch-rising .grave-spot::after {
+  content: ''; position: absolute; inset: 0; display: block;
+  background-repeat: no-repeat; opacity: 0; pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, filter .25s ease;
+  background-size: 1818.2% 181.8%;
+  background-position: calc(var(--gsx, 0) * 1.0582%) calc(var(--gsy, 0) * 2.2222%);
+  mask-image: radial-gradient(ellipse 72% 58% at 50% 42%, #000 52%, transparent 80%);
+}
+.home25d .ch-rising .grave-spot::before { background-image: url('/art/graves-dark-1.webp'); }
+.home25d .ch-rising .grave-spot::after { background-image: url('/art/graves-risen.webp'); }
+.home25d .ch-rising .grave-spot:where(:hover, :focus-visible)::before {
+  opacity: 1; transform: translateY(-4px); filter: brightness(1.75) saturate(1.05);
+}
+.home25d .ch-rising .grave-row.risen .grave-spot:where(:hover, :focus-visible)::before { opacity: 0; }
+.home25d .ch-rising .grave-row.risen .grave-spot:where(:hover, :focus-visible)::after {
+  opacity: 1; transform: translateY(-4px); filter: brightness(1.5);
+}
+
+/* hover targets live inside the un-flipped front row so they track its transform,
+   but they stay inert until the row has stones on screen (`shown`, set by the
+   scrubbed rise tween, or `risen`) -- never a tooltip over empty ground */
 .home25d .ch-rising .grave-spot {
-  position: absolute; width: 5.5%; height: 55%; pointer-events: auto; z-index: 5;
+  position: absolute; width: 5.5%; height: 55%; pointer-events: none; z-index: 5;
   display: block; background: none; border: 0; padding: 0; cursor: pointer;
 }
+.home25d .ch-rising .grave-row:where(.risen, .shown) .grave-spot { pointer-events: auto; }
 .home25d .ch-rising .grave-spot:focus-visible {
   outline: 1px dashed color-mix(in srgb, var(--bone) 60%, transparent);
 }
@@ -87,7 +132,22 @@
   font-size: clamp(3.6rem, 1rem + 8vw, 9.5rem); line-height: 1; color: var(--n-text);
 }
 .home25d .ch-rising .rising-sub {
-  margin: .4rem auto 0; max-width: 30ch; font-size: var(--n-body-size); color: var(--n-text-dim);
+  margin: .4rem auto 0; max-width: 30ch; font-size: var(--n-body-size);
+  color: var(--n-text-dim); text-shadow: var(--n-text-shadow);
+  position: relative; padding: .5rem 1.1rem;
+  /* the subline straddles the graves mid-scrub (t76): a soft scrim pseudo that
+     extends well beyond the text and is feathered on all four sides with
+     intersecting linear-gradient masks, so it fades out over the painted
+     backdrop with NO visible box edge; holds >=4.5:1 at every quarter */
+}
+.home25d .ch-rising .rising-sub::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: -4rem -7rem;
+  background: color-mix(in srgb, var(--h-night) 86%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%);
+  mask-composite: intersect;
 }
 /* breakdown chips: carved-stone labels with plain words */
 .home25d .ch-rising .rising-chips {
@@ -102,14 +162,14 @@
 }
 .home25d .ch-rising .rising-chip strong { color: var(--n-text); font-weight: 600; margin-right: .2em; }
 
-/* the site mascot waves over the field (ghost in every section) */
-.home25d .ch-rising .rising-mascot { right: 7vw; bottom: 42%; width: 96px; }
+/* no in-chapter ghost sprite here (review F): the narrator is the only ghost */
 
 @media (max-width: 720px) {
-  .home25d .ch-rising .rising-mascot { width: 64px; right: 4vw; bottom: 46%; }
   .home25d .ch-rising .grave-spot { height: 40%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home25d .ch-rising .rising-mascot { animation: none; }
+  /* phone spot height changes the strip-crop factors (see hover note above) */
+  .home25d .ch-rising .grave-spot::before,
+  .home25d .ch-rising .grave-spot::after {
+    background-size: 1818.2% 250%;
+    background-position: calc(var(--gsx, 0) * 1.0582%) calc(var(--gsy, 0) * 1.6667%);
+  }
 }
