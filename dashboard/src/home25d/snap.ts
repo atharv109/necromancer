@@ -67,6 +67,11 @@ export function initSnap(lenis?: Lenis) {
   // debug hook for scripts/snap-check.mjs (harmless in prod)
   ;(window as unknown as { __holds?: unknown }).__holds = () => [...sources].map(([id, source]) => [id, source()])
 
+  // Scrubs and reveals must follow the clock. By default gsap counts a frame
+  // gap over 500ms as 33ms, so on a phone dropping frames a 0.6s scrub takes
+  // many seconds and looks stopped half way. (Home25D does this with Lenis.)
+  gsap.ticker.lagSmoothing(0)
+
   // Our own idle detector rather than ScrollTrigger's `snap`: in WebKit that
   // left the page stranded between holds and used a stale direction. Desktop
   // decides on input idle (Lenis keeps emitting scroll long after the wheel
