@@ -48,7 +48,7 @@ function matchRows(rows: { key: string; row: SearchRow }[], query: string) {
 }
 
 /**
- * Chapter 7 · EXPLORE + LINKS — pinned DAWN ending.
+ * Chapter 7 · EXPLORE + LINKS — DAWN ending.
  * One question on the first screen: "Where can you chase this yourself?"
  * Search box over every package (lazy-loaded /data/search.json, links to
  * /pkg/<name>), buttons for the GitHub repo, the full ledger, and the video
@@ -75,132 +75,107 @@ export default function Ch7Explore() {
   const showFeatured = !exact
 
   useLayoutEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const root = rootRef.current
-    if (!root) return
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
-      if (reduced) return // instant dawn: everything visible, no pin
-      if (window.matchMedia('(max-width: 720px)').matches) {
-        gsap.fromTo('.explore-glow', { opacity: 0.25 }, {
-          opacity: 0.6,
-          scrollTrigger: { trigger: root, start: 'top bottom', end: 'top top', scrub: true },
-        })
-        return
-      }
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: '.explore-pin',
-          start: 'top top',
-          end: '+=140%',
-          pin: true,
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-        },
+      gsap.fromTo('.explore-glow', { opacity: 0.25 }, {
+        opacity: 0.6,
+        scrollTrigger: { trigger: root, start: 'top bottom', end: 'top top', scrub: true },
       })
-      tl
-        // the dawn light pools on the world's sun position as the sky opens
-        .fromTo('.explore-glow', { opacity: 0.25, scale: 0.9 }, { opacity: 0.6, scale: 1, ease: 'power1.in' }, 0)
-        // the end cards arrive with the light
-        .from('.explore-head', { opacity: 0, y: 36, ease: 'power2.out', stagger: 0.1 }, 0.08)
-        .from('.explore-plaque', { opacity: 0, y: 48, ease: 'power2.out' }, 0.3)
-        .from('.explore-links a', { opacity: 0, y: 30, ease: 'power2.out', stagger: 0.08 }, 0.46)
     }, rootRef)
     return () => ctx.revert()
   }, [])
   return (
     <section className="ch ch-explore" id="ch-explore" data-chapter="explore" ref={rootRef}>
-      <div className="pin-wrap explore-pin">
-        <div className="explore-stage">
-          {/* dawn sky + risen ground graves come from the world stage's
-              progress crossfades; only the chapter's light remains here */}
-          <div className="explore-glow" aria-hidden="true" />
-          {/* warm scrim so the type stays readable at dawn */}
-          <div className="explore-scrim" aria-hidden="true" />
+      <div className="explore-stage">
+        {/* dawn sky + risen ground graves come from the world stage's
+            progress crossfades; only the chapter's light remains here */}
+        <div className="explore-glow" aria-hidden="true" />
+        {/* warm scrim so the type stays readable at dawn */}
+        <div className="explore-scrim" aria-hidden="true" />
 
-          <header className="explore-head ch-heading on-dawn">Dawn. Everything is open.</header>
-          <p className="explore-head explore-answer">
-            Every package, every verdict, the full method — go and see for yourself.
-          </p>
+        <header className="explore-head ch-heading on-dawn">Dawn. Everything is open.</header>
+        <p className="explore-head explore-answer">
+          Every package, every verdict, the full method — go and see for yourself.
+        </p>
 
-          {/* the ledger plaque: search every package */}
-          <div className="explore-plaque">
-            <LayerImage className="plaque-art" art="plaque-crypt" alt="" loading="lazy" aria-hidden="true" />
-            <search className="plaque-inside" aria-label="Package lookup">
-              <label className="plaque-label" htmlFor="explore-search">Look up any package</label>
-              <input
-                id="explore-search"
-                className="explore-search"
-                type="search"
-                name="package"
-                autoCapitalize="none"
-                spellCheck={false}
-                placeholder="Type a package name…"
-                autoComplete="off"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onFocus={() => setSearchOn(true)}
-              />
-              {name && !exact && (
-                <p className="explore-message" role="status">
-                  {searchResult?.error || pool?.error ? 'The package index could not load.'
-                    : !searchResult?.data || !pool?.data ? 'Loading package index…'
-                    : reason !== undefined ? <>{name} was in our pool but couldn’t be checked ({reason}).</>
-                    : OUTSIDE_POOL_COPY.replaceAll('{name}', () => name)}
-                </p>
-              )}
-              {showFeatured && featured?.data && (
-                <div className="explore-featured">
-                  <p>Try one that rose:</p>
-                  <ul>
-                    {featured.data.map(({ name, before, after }) => (
-                      <li key={name}>
-                        <a href={packageUrl(name)}>
-                          {name}{before != null && after != null && <> <span>{before} → {after}</span></>}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {(exact || suggestions.length > 0) && (
-                <ul className="explore-results" aria-label="Matching packages">
-                  {[...(exact ? [exact] : []), ...suggestions].map(([resultName, , verdict]) => (
-                    <li key={resultName}>
-                      <a className="explore-hit" href={packageUrl(resultName)}>
-                        <span className="hit-name">{resultName}</span>
-                        <span className="hit-meta" data-revived={Object.hasOwn(TIERS, verdict)}>
-                          {TIERS[verdict] ?? verdict.replaceAll('_', ' ')}
-                        </span>
+        {/* the ledger plaque: search every package */}
+        <div className="explore-plaque">
+          <LayerImage className="plaque-art" art="plaque-crypt" alt="" loading="lazy" aria-hidden="true" />
+          <search className="plaque-inside" aria-label="Package lookup">
+            <label className="plaque-label" htmlFor="explore-search">Look up any package</label>
+            <input
+              id="explore-search"
+              className="explore-search"
+              type="search"
+              name="package"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder="Type a package name…"
+              autoComplete="off"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onFocus={() => setSearchOn(true)}
+            />
+            {name && !exact && (
+              <p className="explore-message" role="status">
+                {searchResult?.error || pool?.error ? 'The package index could not load.'
+                  : !searchResult?.data || !pool?.data ? 'Loading package index…'
+                  : reason !== undefined ? <>{name} was in our pool but couldn’t be checked ({reason}).</>
+                  : OUTSIDE_POOL_COPY.replaceAll('{name}', () => name)}
+              </p>
+            )}
+            {showFeatured && featured?.data && (
+              <div className="explore-featured">
+                <p>Try one that rose:</p>
+                <ul>
+                  {featured.data.map(({ name, before, after }) => (
+                    <li key={name}>
+                      <a href={packageUrl(name)}>
+                        {name}{before != null && after != null && <> <span>{before} → {after}</span></>}
                       </a>
                     </li>
                   ))}
                 </ul>
-              )}
-              <a className="explore-command" href={REPO}>
-                Run it yourself: <code>uv run necro revive {/^[a-z0-9][a-z0-9-]*$/i.test(key) ? key : '<package>'}</code>
-              </a>
-            </search>
-          </div>
-
-          {/* the three doors out of the story */}
-          <nav className="explore-links" aria-label="Explore further">
-            <a className="explore-door" href={REPO} target="_blank" rel="noopener noreferrer">
-              <span className="door-title">GitHub repo</span>
-              <span className="door-sub">Every rule, hook and run</span>
+              </div>
+            )}
+            {(exact || suggestions.length > 0) && (
+              <ul className="explore-results" aria-label="Matching packages">
+                {[...(exact ? [exact] : []), ...suggestions].map(([resultName, , verdict]) => (
+                  <li key={resultName}>
+                    <a className="explore-hit" href={packageUrl(resultName)}>
+                      <span className="hit-name">{resultName}</span>
+                      <span className="hit-meta" data-revived={Object.hasOwn(TIERS, verdict)}>
+                        {TIERS[verdict] ?? verdict.replaceAll('_', ' ')}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <a className="explore-command" href={REPO}>
+              Run it yourself: <code>uv run necro revive {/^[a-z0-9][a-z0-9-]*$/i.test(key) ? key : '<package>'}</code>
             </a>
-            <a className="explore-door" href="/ledger">
-              <span className="door-title">The full ledger</span>
-              <span className="door-sub">
-                {checked != null ? `${checked.toLocaleString()} packages, one by one` : 'Packages, one by one'}
-              </span>
-            </a>
-            <a className="explore-door" href="https://example.org/necromancer-video-placeholder" data-placeholder="true" onClick={(e) => e.preventDefault()}>
-              <span className="door-title">The video</span>
-              <span className="door-sub">Placeholder — the real link arrives Dec 3</span>
-            </a>
-          </nav>
+          </search>
         </div>
+
+        {/* the three doors out of the story */}
+        <nav className="explore-links" aria-label="Explore further">
+          <a className="explore-door" href={REPO} target="_blank" rel="noopener noreferrer">
+            <span className="door-title">GitHub repo</span>
+            <span className="door-sub">Every rule, hook and run</span>
+          </a>
+          <a className="explore-door" href="/ledger">
+            <span className="door-title">The full ledger</span>
+            <span className="door-sub">
+              {checked != null ? `${checked.toLocaleString()} packages, one by one` : 'Packages, one by one'}
+            </span>
+          </a>
+          <a className="explore-door" href="https://example.org/necromancer-video-placeholder" data-placeholder="true" onClick={(e) => e.preventDefault()}>
+            <span className="door-title">The video</span>
+            <span className="door-sub">Placeholder — the real link arrives Dec 3</span>
+          </a>
+        </nav>
       </div>
     </section>
   )
