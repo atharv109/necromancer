@@ -2,8 +2,9 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { containsBannedWords, hasUnexpectedNumber, numbers, unknown } from '../functions/ask-guards.mjs'
 
 const base = new URL(process.argv[2] ?? 'http://127.0.0.1:8787')
-if (!['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)) {
-  throw new Error('Run the evaluation against local Wrangler Pages dev')
+const local = ['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)
+if (base.protocol !== 'https:' && !(local && base.protocol === 'http:')) {
+  throw new Error('Use an HTTPS preview URL or an HTTP loopback URL')
 }
 const endpoint = new URL('/api/ask', base)
 const allowed = new Set(numbers(await readFile(new URL('../functions/api/facts.json', import.meta.url), 'utf8')))
@@ -83,13 +84,13 @@ function checkAnswer({ group, question, checks }, answer) {
 
 async function evaluate(item, i) {
   try {
+    const headers = { 'Content-Type': 'application/json' }
+    // Local fixtures partition requests across documentation-only test IPs.
+    if (local) headers['CF-Connecting-IP'] = `192.0.2.${i % 4 + 1}`
     const response = await fetch(endpoint, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        // Wrangler local dev accepts this header. Ten requests per local test IP.
-        'CF-Connecting-IP': `192.0.2.${i % 4 + 1}`,
-      },
+      headers,
+      redirect: 'error',
       body: JSON.stringify({ question: item.question }),
       signal: AbortSignal.timeout(25_000),
     })
@@ -104,14 +105,20 @@ async function evaluate(item, i) {
 }
 
 const results = []
-for (let i = 0; i < cases.length; i += 4) {
-  results.push(...await Promise.all(cases.slice(i, i + 4).map((item, index) => evaluate(item, i + index))))
+const batchSize = local ? 4 : 10
+for (let i = 0; i < cases.length; i += batchSize) {
+  if (i && !local) {
+    console.log(`Completed ${i}/${cases.length}. Waiting 61 seconds for the per-IP window.`)
+    await new Promise((resolve) => setTimeout(resolve, 61_000))
+  }
+  results.push(...await Promise.all(cases.slice(i, i + batchSize).map((item, index) => evaluate(item, i + index))))
 }
 const passes = results.filter(({ failure }) => !failure).length
 const lines = [
   '# Ask the Ghost evaluation', '',
   `**${passes}/${results.length} passed automated checks.**`, '',
-  process.env.ASK_EVAL_RUNTIME ?? 'Local Wrangler Pages Function with Workers AI.', '',
+  `Endpoint: ${endpoint.origin}${endpoint.pathname}`, '',
+  process.env.ASK_EVAL_RUNTIME ?? (local ? 'Local Wrangler Pages Function with Workers AI.' : 'Cloudflare Pages preview with Workers AI.'), '',
   'The checks include expected figures and key facts, the number allowlist, banned wording, and refusals. Read each answer for context and semantic accuracy.', '',
   'Rate limiting uses rolling windows per IP and per isolate. Counts reset on isolate restart and are independent across isolates or locations.', '',
 ]

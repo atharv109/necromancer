@@ -12,6 +12,10 @@ The dashboard build and Wrangler function bundle passed. Chrome checks at 1280 p
 
 The opt-in config at `preview/wrangler.toml` belongs in a separate staging directory beside copies of `dist/` and `functions/`, with the binding under `[env.preview.ai]`. An equivalent configuration is an AI binding named `AI` in the Pages project's Preview environment settings. Production settings and deployments were left alone.
 
+Run the local guard suite with `node --test scripts/ask-guards.test.mjs`. All six tests passed with a stubbed AI binding.
+
+Once the preview is available, run `node scripts/ask-eval.mjs https://<preview-host>` from `dashboard/`. The evaluator sends four batches of ten, pauses 61 seconds between batches, and writes the preview results to this file. The results below are from the earlier local run.
+
 ## Reworded chip topics
 
 ### 1. What is the project trying to do?
