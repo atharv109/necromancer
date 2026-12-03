@@ -1,5 +1,9 @@
 /* 2.5D painted scroll home (site-25d). Layers + transforms only; tokens come from styles.css */
 html:has(.home25d) { overflow-x: clip; }
+@media (max-width: 720px) {
+  /* Keep the Demo beat's painted scrim inside the portrait stage gutter. */
+  .home25d .ch-demo .demo-why-beat::before { inset-inline: -1rem; }
+}
 .home25d {
   --h-night: #0E0C0B;
   --h-lantern: #e8a95c;
