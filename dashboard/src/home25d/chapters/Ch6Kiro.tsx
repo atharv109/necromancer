@@ -65,7 +65,7 @@ export default function Ch6Kiro() {
       title: 'Every rule has a written spec',
       big: specCount != null ? String(specCount) : '…',
       bigSub: taskCount != null ? `specs · ${taskCount} tasks` : 'specs',
-      body: 'Every rule has a written spec. Kiro wrote and built r009, r010, r011, the test modernizer and behavior matching from its own specs.',
+      body: 'Every rule has a written spec. Kiro wrote and built r006, r007, r009, r010 and the test modernizer from its own specs.',
       links: [
         { label: 'Open the grimoire', href: '/kiro', internal: true },
         { label: '.kiro/specs', href: `${REPO}/tree/main/.kiro/specs`, internal: false },
