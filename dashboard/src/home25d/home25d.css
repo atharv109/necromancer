@@ -118,7 +118,11 @@ html:has(.home25d) { overflow-x: clip; }
   .home25d .hero-stage {
     width: 100svw;
     display: flex; flex-direction: column; align-items: center; gap: .65rem;
+    justify-content: flex-end; padding-bottom: 2.4rem;
   }
+  /* the (visually covered) site nav wraps to ~176px on phones and pushed the
+     whole hero below the fold; keep it out of the flow on the home page */
+  html:has(.home25d) .site-nav { position: absolute; inset: 0 0 auto; }
   .home25d .hero-text {
     position: relative; inset: auto; order: -1;
     width: calc(100% - 2rem);
@@ -132,7 +136,9 @@ html:has(.home25d) { overflow-x: clip; }
   /* The painted gate occupies about 58% of its transparent 8:5 canvas. */
   .home25d .gate-wrap {
     position: relative; inset: auto; translate: none; flex: none;
-    width: min(160svw, 65svh); height: auto; aspect-ratio: 8 / 5;
+    /* as wide as the screen allows (gate art is ~58% of the canvas width),
+       capped by the height left under the title block */
+    width: min(168svw, 1.6 * (100svh - 13rem)); height: auto; aspect-ratio: 8 / 5;
   }
   .home25d .gate-frame img { object-fit: contain; }
   .home25d :is(.gate-frame, .door img) { mask-image: none; }
