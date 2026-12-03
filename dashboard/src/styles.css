@@ -125,7 +125,7 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .brand { display: inline-flex; align-items: center; gap: .55rem; line-height: 1; }
 .brand::after { position: absolute; inset: auto 0 -4px; }
 .brand-icon { width: 36px; height: 36px; flex: none; }
-.site-nav.home-nav {
+html:has(.home25d) .site-nav.home-nav {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
@@ -160,6 +160,11 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .home-nav-toggle { display: none; }
 .home-nav + .skip-link:focus { position: fixed; z-index: 51; }
 @media (max-width: 600px) {
+  body:has(.home-nav) { overflow-x: clip; }
+  .home-nav ~ .home25d .narrator[data-chapter="hero"] {
+    top: auto;
+    bottom: max(.5rem, env(safe-area-inset-bottom));
+  }
   .home-nav .brand span { display: none; }
   .home-nav .brand { justify-content: center; }
   .home-nav .nav-the { display: inline; }
