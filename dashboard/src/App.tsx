@@ -3,6 +3,7 @@ import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNaviga
 import Graveyard from './pages/Graveyard'
 import Home25D from './home25d/Home25D'
 import FogWipe from './world/FogWipe'
+import { NOT_FOUND, pageMeta } from './pageMeta'
 
 const PackagePage = lazy(() => import('./pages/PackagePage'))
 const Kiro = lazy(() => import('./pages/Kiro'))
@@ -13,6 +14,12 @@ const REPO = 'https://github.com/atharv109/necromancer'
 
 function Brand() {
   return <NavLink className="brand" to="/" end aria-label="Necromancer"><img className="brand-icon" src="/brand/logo-128.png" alt="" width="36" height="36" /><span>Necromancer</span></NavLink>
+}
+
+function PageTitle() {
+  const { pathname } = useLocation()
+  useEffect(() => { document.title = (pageMeta(pathname) ?? NOT_FOUND).title }, [pathname])
+  return null
 }
 
 function SiteLinks() {
@@ -131,6 +138,7 @@ export default function App() {
       <FogWipe />
       <SiteHeader />
       <Suspense fallback={<main className="ledger" id="content">Loading page…</main>}>
+        <PageTitle />
         <Routes>
           <Route path="/" element={<Home25D />} />
           <Route path="/ledger" element={<Graveyard />} />
