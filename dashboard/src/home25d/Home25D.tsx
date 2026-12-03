@@ -293,10 +293,10 @@ export default function Home25D() {
                 Test results in the ledger · {total ?? '…'} raised · Built with Kiro
               </p>
             </div>
-            <p className="scroll-cue">Scroll to enter</p>
           </div>
         </div>
       </section>
+      <p className="scroll-cue">Scroll to enter</p>
 
       {/* 2 · THE RITE */}
       {chaptersIn && <Ch2How />}
