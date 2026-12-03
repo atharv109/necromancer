@@ -1,56 +1,50 @@
-/* 3 · THE CLEARING — chapter styles. Tokens come from .home25d (home25d.css); invent none. */
-/* clip at the section: the ring is wider than the scene on purpose, but it
-   must never widen the page (t7r saw scrollWidth 461 at 390px) */
-.home25d .ch-demo { min-height: 100vh; display: grid; place-items: center; padding: 14vh 1.5rem 10vh; overflow: clip; }
-.home25d .demo-scene { position: relative; width: min(860px, 94vw); }
-.home25d .demo-ring {
-  position: absolute; z-index: 0; left: 50%; top: 54%; translate: -50% -50%;
-  width: 135%; opacity: .16; will-change: transform, opacity;
+/* The clearing keeps its tablet in view as the five beats advance. */
+.home25d .ch-demo { min-height: 240svh; }
+.home25d .demo-stage {
+  position: sticky; top: 0; min-height: 100svh;
+  display: grid; place-items: center; padding: 3.5rem 1rem 0;
 }
-.home25d .ch-demo.raised .demo-ring { opacity: .5; }
-/* the ring joins the painted world, re-inked in place with t7r's ch5 recipe:
-   neon green -> lantern gold, softened, warm drop-shadow so it reads as
-   painted lantern light, not neon on black (t76 review c-a) */
+.home25d .demo-scene { position: relative; width: min(100%, 790px, 82.5svh); }
 .home25d .demo-ring {
-  filter: hue-rotate(-110deg) saturate(.72) brightness(.96)
-    drop-shadow(0 0 26px color-mix(in srgb, var(--h-lantern) 24%, transparent));
+  position: absolute; left: 50%; top: 44%; translate: -50% -50%;
+  width: min(70svh, calc(100dvw - 2rem)); opacity: .27; pointer-events: none;
+  filter: grayscale(1) sepia(1) saturate(1.35)
+    drop-shadow(0 0 24px color-mix(in srgb, var(--n-gold) 36%, transparent));
 }
-.home25d .demo-stone { position: relative; z-index: 2; }
-/* review B: the tablet reacts on hover — a slow lean toward the visitor's hand
-   (raised or not; it stays subtle) */
-.home25d .demo-stone { transition: transform .5s cubic-bezier(.2, .7, .3, 1), filter .5s; }
-.home25d .demo-scene:hover .demo-stone { transform: translateY(-4px); filter: brightness(1.05); }
-@media (prefers-reduced-motion: reduce) { .home25d .demo-stone { transition: none; } }
-.home25d .demo-stone-bg { width: 100%; display: block; filter: var(--n-stone-filter); }
-.home25d .demo-face { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; padding: 8% 6%; }
+.home25d .demo-stone { position: relative; z-index: 1; aspect-ratio: 3 / 2; }
+.home25d .demo-stone-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
+  filter: var(--n-stone-filter);
+}
+.home25d .demo-face {
+  position: absolute; inset: 18% 10% 9%;
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center;
+}
 .home25d .demo-label {
-  margin: 0; font-size: var(--n-body-size); letter-spacing: .04em; text-align: center;
-  /* the title sat on the tablet's tracery and vanished (t76 review c-b): a
-     night scrim pill lifts it clear of any carving; bone ink on it */
-  align-self: center; padding: .45rem 1.2rem; border-radius: 4px;
-  background: color-mix(in srgb, var(--h-night) 85%, transparent);
-  border: 1px solid color-mix(in srgb, var(--n-bone) 22%, transparent);
-  color: var(--n-bone); text-shadow: 0 1px 2px rgba(10, 8, 6, .8);
+  position: relative; z-index: 2; margin: 0; padding: .2rem .5rem;
+  text-align: center; font-size: var(--n-body-size); line-height: 1.15;
+  border-radius: 4px; background: color-mix(in srgb, var(--h-night) 85%, transparent);
+  color: var(--n-bone);
 }
-.home25d .demo-tally { margin: 1rem 0 0; text-align: center; line-height: 1; }
+.home25d .demo-tally { margin: 0; text-align: center; line-height: 1; }
 .home25d .demo-tally-num {
-  font-family: var(--fraktur); font-size: clamp(4rem, 9vw, 7.5rem); color: var(--h-ember);
-  text-shadow: 0 2px 26px rgba(10,8,6,.8);
+  position: relative; z-index: 2; font-family: var(--fraktur);
+  font-size: clamp(2.5rem, min(9dvw, 13svh), 7.5rem); color: var(--h-ember);
+  text-shadow: 0 2px 18px rgba(10, 8, 6, .8);
 }
-/* label under the counter must read (review item 5, 4.5:1 measured): the
-   counter sits on the light stone tablet, so the caption is dark ink */
-.home25d .demo-tally-cap { display: block; margin-top: .45rem; font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase; color: var(--h-night); }
-.home25d .demo-crack { position: absolute; z-index: 3; left: 50%; top: 54%; translate: -50% -50%; width: 62%; opacity: .9; mix-blend-mode: screen; will-change: opacity, transform; }
-/* the wax seal stamps the tablet's foot, away from the title (review item 5) */
-.home25d .demo-seal { position: absolute; z-index: 4; right: 9%; bottom: 3%; top: auto; width: clamp(86px, 11vw, 150px); opacity: 0; will-change: transform, opacity; }
+.home25d .ch-demo.raised .demo-tally-num { color: var(--h-lantern); }
+.home25d .demo-crack, .home25d .demo-seal { position: absolute; pointer-events: none; }
+.home25d .demo-crack {
+  left: 50%; top: 53%; translate: -50% -50%; width: 62%; mix-blend-mode: screen;
+}
+.home25d .demo-seal { right: 0; bottom: 0; width: 18%; opacity: 0; }
 .home25d .ch-demo.raised .demo-seal { opacity: 1; }
-/* RAISE IT as a well chiselled INTO the tablet, not a flat web button
-   (t76 review c-d): recessed cavity (deep top shadow, light bevel ledge at the
-   bottom), a fine inner chisel hairline, engraved letters (dark crest + gold
-   under-light reads pressed-in), a pick texture across the surface, and a
-   faint gold heat that rises inside the well on hover */
+@media (prefers-reduced-motion: reduce) {
+  .home25d .ch-demo.raised .demo-crack { opacity: 0; }
+}
+
 .home25d .raise-btn {
-  margin-top: 1.6rem; padding: .8rem 2.2rem; font: inherit; font-size: var(--n-body-size); letter-spacing: .14em;
+  min-inline-size: 44px; min-block-size: 44px; padding: .35rem 1.1rem; font: inherit; font-size: var(--n-body-size); letter-spacing: .14em;
   text-transform: uppercase; cursor: pointer;
   color: var(--n-gold);
   text-shadow: 0 -1px 0 rgba(10, 8, 6, .9), 0 1px 0 rgba(232, 178, 90, .35);
@@ -86,33 +80,11 @@
     inset 0 0 0 1px color-mix(in srgb, var(--n-bone) 12%, transparent),
     0 1px 0 color-mix(in srgb, var(--n-bone) 26%, transparent);
 }
-.home25d .demo-caption {
-  margin: 3rem auto 0; max-width: 46ch; text-align: center; opacity: 0;
-  font-size: var(--n-body-size); line-height: 1.55; color: var(--n-text-dim);
-}
-.home25d .demo-caption.shown { opacity: 1; }
-.home25d .ch-demo.raised .demo-caption { opacity: 1; }
-
-/* the WHY (t76 review c-c): ONE beat at a time, in order. The beats stack in
-   ONE grid cell (same slot), so each replaces the last; a night scrim pill
-   lifts each line clear of the ring/graves behind it. Bone ink on it. */
-.home25d .demo-why { margin: 2.2rem auto 0; max-width: 52ch; display: grid; text-align: center; }
 .home25d .demo-why-beat {
-  grid-area: 1 / 1;
-  opacity: 0; translate: 0 10px; transition: opacity .6s, translate .6s;
-  padding: .55rem 1.1rem; border-radius: 4px;
-  background: color-mix(in srgb, var(--h-night) 85%, transparent);
-  border: 1px solid color-mix(in srgb, var(--n-bone) 20%, transparent);
-  font-size: var(--n-body-size); line-height: 1.5; color: var(--n-bone);
-  text-shadow: 0 1px 2px rgba(10, 8, 6, .8);
-  pointer-events: none;
-}
-.home25d .demo-why-beat.shown { opacity: 1; translate: 0 0; }
-.home25d .demo-rule-chip {
-  display: inline-block; padding: .1rem .6rem; border: 1px solid color-mix(in srgb, var(--n-gold) 45%, transparent);
-  border-radius: 3px; font-size: var(--n-label-size); letter-spacing: .06em; color: var(--n-gold);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home25d .demo-why-beat { transition: none; translate: 0 0; }
+  position: relative; z-index: 1;
+  display: grid; place-items: center; min-height: 3lh;
+  margin: .5rem auto 0; max-width: 42ch; padding: .5rem 1rem;
+  text-align: center; font-size: var(--n-body-size); line-height: 1.3;
+  color: var(--n-bone); text-shadow: var(--n-text-shadow);
+  background: radial-gradient(ellipse at center, rgba(14, 12, 11, .94) 55%, transparent 100%);
 }
