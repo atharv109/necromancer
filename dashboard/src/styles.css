@@ -106,7 +106,6 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .ledger-table { border-collapse: collapse; text-align: left; width: 100%; align-self: start; }
 .ledger-table td, .ledger-table th { padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .ledger-table th { font-weight: 600; }
-.ledger-table thead { position: sticky; top: 0; background: var(--ink); }
 .site-nav, .ledger { max-width: 1920px; margin-inline: auto; padding-inline: var(--safe); }
 .site-nav {
   min-height: 108px; display: flex; align-items: center; flex-wrap: wrap;
@@ -261,6 +260,7 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 }
 .plaque > h2, .plaque > h3 { font-family: var(--fraktur); font-weight: 400; color: var(--bone); margin: 0 0 var(--sp-2); }
 .plaque .file-links { margin-top: var(--sp-2); }
+.plaque .plaque-tally { font-family: var(--mono); color: var(--life-text); }
 .crypt-grid { list-style: none; margin-block: var(--sp-3); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--sp-3); }
 /* Tombstone-shaped crypt cards ("The Crypt") use the same arch-top shape the catalog uses. */
 .crypt-card {
@@ -288,9 +288,6 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .package-story { max-width: 80ch; }
 .chip { display: inline-block; padding: 0 .35em; color: var(--brass); }
 .chip:hover { color: var(--bone); }
-.versioneer-list { list-style: none; padding: 0; }
-.versioneer-list li { display: grid; grid-template-columns: 1fr .5fr 1.3fr; gap: var(--sp-1) var(--sp-3); border-top: 1px solid var(--line); padding: .6rem .3rem; }
-.versioneer-list strong { color: var(--life-text); font-weight: 600; }
 .catalog-scroll { overflow-anchor: none; }
 .catalog-search { display: grid; gap: .3rem; max-width: 32rem; margin-bottom: var(--sp-2); }
 .catalog-search input { background: var(--stone); border: 1px solid var(--line); border-radius: 0; padding: var(--sp-1) var(--sp-2); width: 100%; }
@@ -387,19 +384,11 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   .site-nav { gap: var(--sp-1) var(--sp-3); }
   .brand { flex-basis: 100%; }
   .necro-hero { gap: var(--sp-4); }
-  .catalog-stones, .spell-grid, .test-columns, .versioneer-list li { grid-template-columns: 1fr; }
+  .catalog-stones, .spell-grid, .test-columns { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: var(--sp-1); }
   .killers .bar-row { min-height: 3.4em; }
-  .ledger-table td, .ledger-table th { padding: .35rem .2rem; }
   .machine-heading { flex-wrap: wrap; }
   .station-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.table-frame { container-type: inline-size; min-width: 0; }
-@container (width < 560px) {
-  .ledger-table, .ledger-table tbody, .ledger-table tr, .ledger-table td, .ledger-table th { display: block; }
-  .ledger-table thead { display: none; }
-  .ledger-table tr { border: 1px solid var(--line); padding: .4rem; margin-bottom: .45rem; }
-  .ledger-table td, .ledger-table th { border: 0; padding: .2rem; }
 }
 @media (min-width: 1001px) {
   .site-nav { min-height: 126px; padding-top: var(--sp-4); }

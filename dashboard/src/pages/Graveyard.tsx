@@ -117,6 +117,7 @@ export default function Graveyard() {
 
   return (
     <main className="ledger" id="content">
+      <div className="world-slot" aria-hidden="true" />
       <section ref={heroRef} className="necro-hero grain" aria-label="Necromancer's tally">
         <div className="hero-copy">
           <h1>

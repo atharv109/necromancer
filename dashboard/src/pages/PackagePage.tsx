@@ -161,6 +161,7 @@ export default function PackagePage() {
   const release = (pkg?.killer && causes?.data?.killers.find((row) => row.killer === pkg.killer)?.release) ?? null
   return (
     <main className="ledger pkg-page" id="content">
+      <div className="world-slot" aria-hidden="true" />
       <h1 className="ledger-title">
         {pkg?.name ?? name}
         {(pkg?.revive?.version ?? pkg?.checked?.version ?? pkg?.preFunnel?.version) &&
