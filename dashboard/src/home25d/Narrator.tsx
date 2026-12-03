@@ -3,7 +3,7 @@
  * Pose + one speech line per chapter; clicking him opens a panel of question chips whose
  * answers resolve every number from the data import (narrator-text.ts holds ALL wording).
  */
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { packageKey, packageShard, useData } from '../catalog'
 import { getActiveChapter, subscribeActiveChapter } from '../world/activeChapter'
 import { POSE, QUESTIONS, SPEECH, resolveTemplate, type ChapterKey, type NarratorData } from './narrator-text'
@@ -25,6 +25,59 @@ function linkify(text: string): ReactNode[] {
   }
   if (last < text.length) parts.push(text.slice(last))
   return parts
+}
+
+function AskGhost() {
+  const [question, setQuestion] = useState('')
+  const [answer, setAnswer] = useState('')
+  const [pending, setPending] = useState(false)
+  const requestRef = useRef<AbortController | null>(null)
+
+  useEffect(() => () => requestRef.current?.abort(), [])
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (requestRef.current || !question.trim()) return
+    const controller = new AbortController()
+    requestRef.current = controller
+    setPending(true)
+    setAnswer('Thinking…')
+    try {
+      const response = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: question.trim() }),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(25_000)]),
+      })
+      if (response.status === 429) {
+        setAnswer('The ghost needs a rest — try the questions above.')
+        return
+      }
+      if (!response.ok) throw new Error('Answer unavailable')
+      const result: { answer?: unknown } = await response.json()
+      if (typeof result.answer !== 'string' || !result.answer.trim()) throw new Error('Empty answer')
+      setAnswer(result.answer)
+    } catch {
+      if (!controller.signal.aborted) setAnswer('The ghost is quiet — try the questions above.')
+    } finally {
+      requestRef.current = null
+      if (!controller.signal.aborted) setPending(false)
+    }
+  }
+
+  const record = 'https://github.com/atharv109/necromancer'
+  return (
+    <form className="narrator-ask" onSubmit={submit}>
+      <div className="narrator-ask-row">
+        <input aria-label="Ask the ghost" placeholder="Ask the ghost…" maxLength={300}
+          enterKeyHint="send" value={question} onChange={(event) => setQuestion(event.target.value)} />
+        <button className="narrator-chip" type="submit" disabled={pending || !question.trim()}>Ask</button>
+      </div>
+      <div className={answer ? 'narrator-answer' : undefined} aria-live="polite">
+        {answer.endsWith(record) ? <>{answer.slice(0, -record.length)}<a href={record}>{record}</a></> : answer}
+      </div>
+    </form>
+  )
 }
 
 export default function Narrator() {
@@ -67,12 +120,33 @@ export default function Narrator() {
   // Esc closes the panel; focus returns to the ghost so keyboard users are not stranded.
   useEffect(() => {
     if (!open) return
-    panelRef.current?.focus()
+    const panel = panelRef.current
+    panel?.focus({ preventScroll: true })
+    const viewport = window.visualViewport
+    const fitViewport = () => {
+      if (!viewport || viewport.scale !== 1) {
+        panel?.style.removeProperty('--narrator-viewport-height')
+        panel?.style.removeProperty('--narrator-viewport-top')
+        return
+      }
+      panel?.style.setProperty('--narrator-viewport-height', `${viewport.height}px`)
+      panel?.style.setProperty('--narrator-viewport-top', `${viewport.offsetTop}px`)
+    }
+    fitViewport()
+    viewport?.addEventListener('resize', fitViewport)
+    viewport?.addEventListener('scroll', fitViewport)
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { setOpen(false); ghostRef.current?.focus() }
+      if (event.key === 'Escape' && !event.isComposing) {
+        setOpen(false)
+        ghostRef.current?.focus({ preventScroll: true })
+      }
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      viewport?.removeEventListener('resize', fitViewport)
+      viewport?.removeEventListener('scroll', fitViewport)
+      window.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
   // A dismissed ghost stays hidden for the browser view (session), best effort.
@@ -97,7 +171,7 @@ export default function Narrator() {
         <img src={`/art/ghost-${POSE[chapter]}.webp`} alt="" width="72" height="80" />
       </button>
       {open && (
-        <div ref={panelRef} tabIndex={-1} className="narrator-panel" role="dialog" aria-label="Ask the narrator">
+        <div ref={panelRef} tabIndex={-1} className="narrator-panel" role="dialog" aria-label="Ask the narrator" data-lenis-prevent>
           <button className="narrator-close" aria-label="Close the panel" onClick={() => { setOpen(false); ghostRef.current?.focus() }}>×</button>
           <h2>Ask the narrator</h2>
           <ul className="narrator-chips">
@@ -112,6 +186,7 @@ export default function Narrator() {
               </li>
             ))}
           </ul>
+          <AskGhost />
           <button className="narrator-dismiss" onClick={() => {
             setOpen(false)
             try { sessionStorage.setItem('narrator-hidden', '1') } catch { /* private mode */ }

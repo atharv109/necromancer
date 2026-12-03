@@ -1,0 +1,8 @@
+# Configuration for a standalone preview staging directory containing dist/
+# and functions/. The production project root does not discover this file.
+name = "necromancer-dashboard"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-11-29"
+
+[env.preview.ai]
+binding = "AI"

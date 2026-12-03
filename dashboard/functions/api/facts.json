@@ -1,0 +1,137 @@
+{
+  "readme": "# Necromancer\r\n\r\nKiroween 2026 hackathon project: **revives abandoned Python packages** until their\r\nown original test suite passes on **Python 3.13** — without ever editing the tests.\r\n\r\n## How it works\r\n\r\n- `probe/` — measures each candidate package's current 3.13 status inside a throwaway\r\n  Docker container (`python:3.13-slim`), never on the host. Writes `probe/results.jsonl`.\r\n- `engine/` — the revive loop (fix source, rerun the package's own tests, repeat).\r\n- `dashboard/` — live view of revive runs.",
+  "import": {
+    "stages": [
+      {
+        "label": "Pool",
+        "count": 131160,
+        "source": "pool-stats.json",
+        "field": "pool",
+        "definition": "main reads stats[\"pool\"]"
+      },
+      {
+        "label": "Checked",
+        "count": 129874,
+        "source": "has-tests.jsonl",
+        "field": "rows",
+        "definition": "funnel_rows counts all result rows"
+      },
+      {
+        "label": "With tests",
+        "count": 38631,
+        "source": "has-tests.jsonl",
+        "field": "has_tests",
+        "definition": "funnel_rows counts sdist + repo"
+      },
+      {
+        "label": "Worked on 3.8",
+        "count": 8888,
+        "source": "era.jsonl",
+        "field": "worked",
+        "definition": "funnel_rows counts truthy worked"
+      },
+      {
+        "label": "Broke on 3.13",
+        "count": 3438,
+        "source": "revive.jsonl + rerun.jsonl + final-rerun.jsonl + pre-funnel events",
+        "field": "run_id, status",
+        "definition": "latest_results overlays reruns; funnel_rows counts run IDs with status other than already_works"
+      },
+      {
+        "label": "Brought back",
+        "count": 280,
+        "source": "revive.jsonl + rerun.jsonl + final-rerun.jsonl + runs events",
+        "field": "run_id, tier",
+        "definition": "Brought back by tier counts latest results with a run ID and a BROUGHT_BACK tier"
+      }
+    ],
+    "broughtBack": {
+      "revived": 181,
+      "revived (tests modernized)": 78,
+      "restored to era": 21
+    },
+    "verdicts": {
+      "failed": 2474,
+      "already_works": 4715,
+      "blocked": 328,
+      "revived (tests modernized)": 78,
+      "restored to era": 21,
+      "alive (matches era)": 355,
+      "revived": 181,
+      "partial": 1
+    },
+    "integrity": {
+      "revived": {
+        "total": 181,
+        "checksumVerified": 181
+      },
+      "modernized": {
+        "total": 78,
+        "verifierByteIdentical": 78
+      },
+      "era": {
+        "total": 21,
+        "anyEvidence": 0
+      }
+    },
+    "provenance": {
+      "engineTree": "01d5171c5c080a3830f03be23dcbc2ed1a27a132",
+      "reportPy": "31046ec9543a2c630dfa1f37c5e4e0dcf891faaf",
+      "importDataMjs": "97ee3e026e0549a3fc9be60737ffb2af98d59c4b"
+    }
+  },
+  "chips": [
+    {
+      "question": "What does Necromancer do?",
+      "answer": "It finds Python packages that worked in an older Python era and still carry their own test suite, then fixes their source (only a fixed list of old-idiom rewrites ever touches a test) until that same original test suite behaves on Python 3.13 the way it did in its era. 280 packages came back."
+    },
+    {
+      "question": "What does “revived” mean?",
+      "answer": "Its original tests failed on Python 3.13, spells fixed the package’s source only, and the same tests pass again on Python 3.13. 181 packages are plain revived."
+    },
+    {
+      "question": "What does “tests modernized” mean?",
+      "answer": "Its tests failed only because they were written in old Python idiom (for example assertEquals). A short, fixed list of old-idiom rewrites — the Modernizing Quill — rewrote the tests’ wording, never an expected value, never a removed or loosened assertion, and a verifier re-applied the same transforms to the pristine tests and got byte-identical files with the same test and assertion counts. 78 packages came back this way."
+    },
+    {
+      "question": "What does “restored to era” mean?",
+      "answer": "Some packages had a few failing tests even back in their own era. After the fix, they fail exactly the same tests on Python 3.13 that they failed then, matched test by test: no new failures, and nothing that passed then fails now. 21 packages came back this way."
+    },
+    {
+      "question": "Are the tests changed?",
+      "answer": "Here is exactly what the run records show — no more. Of 78 modernized packages, 78 carry the verifier clause: “a verifier re-applied the same transforms to the pristine tests and got byte-identical files with the same test and assertion counts”. The 181 plain revivals — all 181 of them — carry “test files checksum-verified unchanged” in their run records. The 21 restored-to-era records carry no integrity evidence. The rule behind it all — “Never modify a package’s tests… frozen byte-for-byte” — is .kiro/steering/migration-policy.md, and the hook .kiro/hooks/block-test-writes.py blocks test-file writes at edit time."
+    },
+    {
+      "question": "Why only 280? Isn’t that ~8%?",
+      "answer": "The funnel: 131,160 packages pooled → 129,874 checked → 38,631 ship tests at all → 8,888 worked on Python 3.8 → 3,438 of those break on Python 3.13 → 280 brought back. That is 280 of 3,438. Another 4,715 never died at all. Every verdict is on GitHub: https://github.com/atharv109/necromancer"
+    },
+    {
+      "question": "How was ezodf fixed?",
+      "answer": "ezodf imported lxml but never declared it, so its tests couldn’t even collect: 0 passed. One spell — Summoning the Forgotten Dependency — made the missing dependency available, and its 730 original tests, with the record reading “test files checksum-verified unchanged”, pass on Python 3.13. Full record: /pkg/ezodf."
+    },
+    {
+      "question": "What are the twelve spells?",
+      "answer": "12 closed rules, each rule has a written spec in .kiro/specs. The heavy lifters: the versioneer spell — one stale versioneer.py file broke 61 packages; the spell raised 63 in all (2 of them fixed in files other than versioneer.py) — plus the pkg_resources rite, the forgotten-dependency summoning and the collections.abc translocation. Each spell mends exactly one kind of break. The full book is at /ledger and on GitHub."
+    },
+    {
+      "question": "Can’t you save the rest?",
+      "answer": "The verdicts partition the 3,438 packages that broke on Python 3.13. 280 were brought back — 181 plainly revived, 78 with their tests modernized, 21 restored to their era. 355 already behave exactly as they did in their era — they fail on Python 3.13 the same way they failed then, so there was nothing new to fix. Of the rest, 2,474 failed, 328 were blocked, and 1 was partly fixed. Every refusal reason is itemised on /ledger."
+    },
+    {
+      "question": "What did Kiro do?",
+      "answer": "Kiro steered the build: one binding migration policy that refuses to edit a test, a written spec in .kiro/specs for each of the 12 rules, the test modernizer and the behavior-match study (14 in all), and hooks that block test-file writes. /kiro shows the real files."
+    },
+    {
+      "question": "How do I run it?",
+      "answer": "uv run necro revive <package> revives one package end to end: probe it in a throwaway Python 3.13 container, apply one rule at a time, rerun its own tests. The engine and dashboard live on GitHub: https://github.com/atharv109/necromancer"
+    },
+    {
+      "question": "What do the funnel numbers mean?",
+      "answer": "Each stage narrows the pool: of 131,160 packages, 129,874 were checked, 38,631 ship tests at all (most don’t), 8,888 ran in the 3.8 era, 3,438 of those break on 3.13 — the ones that needed reviving — and 280 brought back. Hover or tap any stage on /ledger for its exact source and definition."
+    },
+    {
+      "question": "What’s next?",
+      "answer": "Next: a one-line install so anyone can run necro revive, fixes sent back to the original projects as pull requests with their proof attached, new rules mined from the failures, and a fresh run every time Python releases a new version."
+    }
+  ]
+}
