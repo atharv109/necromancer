@@ -36,7 +36,10 @@ function PackageEntry({ name, tier }: { name: string; tier: string }) {
       <Link to={packageUrl(name)}>{name}</Link>
       <span>{pretty(tier)}</span>
       <span className="mono pkg-tally">
-        {hasRun && !shard ? '…' : <>{tally?.before?.passed ?? '—'} → {tally?.after?.passed ?? '—'} passed</>}
+        {hasRun && !shard
+          ? '…'
+          : tally?.before?.passed !== undefined && tally.after?.passed !== undefined
+            && <>{tally.before.passed} → {tally.after.passed} passed</>}
       </span>
     </li>
   )

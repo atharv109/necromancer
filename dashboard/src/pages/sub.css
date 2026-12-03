@@ -1,0 +1,60 @@
+/* Shared sub-page layer. The type measures mirror the --n-* tokens in
+   home25d.css (scoped to .home25d there, so they cannot be inherited). */
+.sub {
+  --n-title-size: clamp(2.4rem, 6vw, 5.2rem);
+  --n-heading-size: clamp(2rem, 4.4vw, 3.6rem);
+  --n-body-size: clamp(1rem, 1.6vw, 1.25rem);
+  --n-label-size: .82rem;
+  --n-label-track: .12em;
+  --n-text-shadow: 0 2px 24px rgba(10,8,6,.9), 0 0 60px rgba(10,8,6,.7);
+  --gold: #e0b25a;
+  max-width: 76rem;
+  font-size: var(--n-body-size);
+  padding-bottom: 7rem; /* the narrator's corner */
+}
+.sub .ledger-title {
+  font-size: var(--n-title-size); line-height: 1; text-align: center;
+  text-shadow: var(--n-text-shadow);
+}
+.sub h2 {
+  font-family: var(--fraktur); font-weight: 400;
+  font-size: var(--n-heading-size); line-height: 1.05; margin-bottom: var(--sp-3);
+}
+.sub-section { margin-block: var(--sp-6); }
+
+/* slabs: dark carved stone, and light parchment */
+.stone-panel, .parch-panel {
+  padding: clamp(1.2rem, 4vw, 2.8rem);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+}
+.stone-panel {
+  background: radial-gradient(120% 80% at 50% 0%, #3b3836, #211e1c 75%);
+  border: 1px solid #5a544b; border-radius: 28px 28px 6px 6px;
+  box-shadow: inset 0 0 0 5px rgba(14, 12, 11, .55), 0 18px 50px rgba(0, 0, 0, .45);
+}
+.parch-panel {
+  color: #241c12;
+  background:
+    radial-gradient(90% 70% at 50% 40%, transparent 55%, rgba(110, 78, 36, .35)),
+    #d9c9a3;
+  border: 1px solid #8a744a; border-radius: 4px;
+}
+.parch-panel a { color: #5a3a0e; }
+.parch-panel a:hover { color: #241c12; }
+.parch-panel :focus-visible { outline-color: #5a3a0e; }
+
+.sub a, .sub button, .sub summary { min-height: 44px; }
+.sub :is(p, li) > a, .sub :is(h1, h2, h3) > a, .sub .tap {
+  display: inline-flex; align-items: center; min-width: 44px;
+}
+.site-nav a, .main-foot a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+
+@media (max-width: 720px) {
+  .sub .world-grain {
+    inset: 0; width: 100%; height: 100%;
+    background: url('/art/mobile/grain.png') repeat;
+    opacity: .18; mix-blend-mode: normal;
+  }
+  .sub .world-grain rect { display: none; }
+  .sub-section { margin-block: var(--sp-5); }
+}
