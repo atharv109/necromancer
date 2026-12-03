@@ -47,18 +47,19 @@ export default function Ch4Rising() {
   useLayoutEffect(() => {
     const section = sectionRef.current
     const countEl = countRef.current
-    if (!section || !total) return // final painted state until the import arrives
+    if (!section || !countEl || !total) return // final painted state until the import arrives
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const rowEls = Array.from(section.querySelectorAll<HTMLElement>('.grave-row'))
     const glowEls = rowEls.map((r) => r.querySelector<HTMLElement>('.glow'))
     const countObj = { v: 0 }
+    let displayedCount = countEl.textContent
 
     if (reduced) {
       // instant states: all risen and glowing, counter already shows the total
       gsap.set(rowEls, { yPercent: 0, opacity: 1 })
       gsap.set(glowEls, { opacity: 1 })
       rowEls.forEach((row) => row.classList.add('risen', 'shown'))
-      if (countEl) countEl.textContent = String(total)
+      countEl.textContent = String(total)
       return
     }
 
@@ -114,7 +115,10 @@ export default function Ch4Rising() {
           ease: 'none',
           duration: 4,
           onUpdate: () => {
-            if (countEl) countEl.textContent = String(Math.round(countObj.v))
+            const nextCount = String(Math.round(countObj.v))
+            if (nextCount === displayedCount) return
+            countEl.textContent = nextCount
+            displayedCount = nextCount
           },
         },
         0,
@@ -185,7 +189,7 @@ export default function Ch4Rising() {
         <header className="rising-head">
           <h2 className="ch-heading">The Rising</h2>
           <p className="rising-q">How many came back?</p>
-          <p className="rising-count" ref={countRef}>{total ?? '…'}</p>
+          <p className="rising-count"><span ref={countRef}>{total ?? '…'}</span></p>
           <p className="rising-sub">packages rose. Each one works on Python 3.13 the way it did in its era.</p>
           <ul className="rising-chips">
             {chips.map((c) => (
