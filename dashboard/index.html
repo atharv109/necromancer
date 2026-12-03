@@ -7,8 +7,20 @@
     <meta name="theme-color" content="#0E0C0B" />
     <link rel="preload" href="/node_modules/@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // home only: ask for the hero's own paint before the bundle runs
+      if (location.pathname === '/') {
+        var phone = matchMedia('(max-width: 720px)').matches
+        ;['gate-frame', 'gate-door-left', 'gate-door-right', 'sky-hero'].forEach(function (art) {
+          var l = document.createElement('link')
+          l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'
+          // a browser without AVIF skips a preload of that type
+          if (phone) l.type = 'image/avif'
+          l.href = (phone ? '/art/mobile/' + art + '.avif' : '/art/' + art + '.webp')
+          document.head.appendChild(l)
+        })
+      }
+    </script>
     <title>Necromancer — the Python necropolis</title>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />

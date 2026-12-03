@@ -1,4 +1,5 @@
 import LayerImage from './LayerImage'
+import { useAfterLoad } from './defer'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -30,6 +31,10 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
   const gravesRef = useRef<HTMLDivElement>(null)
   const hillsRef = useRef<HTMLDivElement>(null)
   const lightRef = useRef<HTMLDivElement>(null)
+
+  // on the journey the dawn and risen layers start transparent: fetch them later
+  const later = useAfterLoad()
+  const wait = journey && !later
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -141,13 +146,13 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
 
   return (
     <div className="world-stage" aria-hidden="true">
-      <div className="world-layer world-sky" ref={skyRef}><LayerImage art="sky-hero" alt="" fetchPriority="high" /></div>
-      <div className="world-moon" ref={moonRef}><LayerImage art="moon-hero" alt="" /></div>
-      <div className="world-layer world-dawn" ref={dawnRef}><LayerImage art="sky-dawn" alt="" /></div>
+      <div className="world-layer world-sky" ref={skyRef}><LayerImage art="sky-hero" avif alt="" fetchPriority="high" /></div>
+      <div className="world-moon" ref={moonRef}><LayerImage art="moon-hero" alt="" fetchPriority="low" /></div>
+      <div className="world-layer world-dawn" ref={dawnRef}><LayerImage art="sky-dawn" alt="" hold={wait} /></div>
       {!journey && <div className="world-layer world-hills" ref={hillsRef}><LayerImage art="silhouettes" alt="" /></div>}
       <div className="world-graves" ref={gravesRef}>
-        <div className="world-layer world-ground"><LayerImage art="graves-dark-1" alt="" /></div>
-        <div className="world-layer world-ground-risen" ref={risenRef}><LayerImage art="graves-risen" alt="" /></div>
+        <div className="world-layer world-ground"><LayerImage art="graves-dark-1" alt="" fetchPriority="low" /></div>
+        <div className="world-layer world-ground-risen" ref={risenRef}><LayerImage art="graves-risen" alt="" hold={wait} /></div>
       </div>
       {/* review B: light under the content (stage is z 0, .ch is z 1) */}
       {!journey && <div className="world-light" ref={lightRef} />}

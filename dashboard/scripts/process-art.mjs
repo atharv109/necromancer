@@ -75,6 +75,7 @@ if (process.argv[2] === '--mobile') {
   mkdirSync(output, { recursive: true })
   const widthCaps = {
     'ghost-wave': 220, 'ghost-point': 220, 'ghost-sit': 220,
+    'gate-door-left': 320, 'gate-door-right': 320,
     'rune-ring': 540, 'wax-seal': 540, crack: 720,
   }
   for (const name of ['sky-hero', 'sky-dawn', 'silhouettes', 'gate-frame',
@@ -82,7 +83,16 @@ if (process.argv[2] === '--mobile') {
     'stone-gothic', 'rune-ring', 'plaque-crypt', 'wax-seal', 'crack',
     'ghost-wave', 'ghost-point', 'ghost-sit']) {
     encodeWebP(join(OUT, `${name}.webp`), `scale='min(${widthCaps[name] ?? 1080},iw)':-1:flags=lanczos`,
-      join(output, `${name}.webp`), { lossy: true, q: 84 })
+      join(output, `${name}.webp`), { lossy: true, q: 72 })
+  }
+  // AVIF for the layers the phone hero waits on (about half the WebP bytes)
+  for (const name of ['sky-hero', 'gate-frame', 'gate-door-left', 'gate-door-right']) {
+    const alpha = name !== 'sky-hero'
+    const scale = `scale='min(${widthCaps[name] ?? 1080},iw)':-2:flags=lanczos`
+    ff(['-y', '-i', join(OUT, `${name}.webp`), ...(alpha
+      ? ['-filter_complex', `[0]${scale},format=yuva444p,split[a][b];[a]format=yuv420p[c];[b]alphaextract[al]`, '-map', '[c]', '-map', '[al]']
+      : ['-vf', `${scale},format=yuv420p`]),
+      '-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '40', '-cpu-used', '4', join(output, `${name}.avif`)])
   }
   process.exit(0)
 }

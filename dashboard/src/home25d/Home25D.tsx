@@ -1,5 +1,5 @@
 import LayerImage from '../world/LayerImage'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -9,14 +9,10 @@ import WorldStage from '../world/WorldStage'
 import Grain from '../world/Grain'
 import { setActiveChapter } from '../world/activeChapter'
 import './home25d.css' // before chapter imports: chapter css must be able to override shell primitives
-import Ch2How from './chapters/Ch2How'
-import Ch3Ezodf from './chapters/Ch3Ezodf'
-import Ch4Rising from './chapters/Ch4Rising'
-import Ch5Spellbook from './chapters/Ch5Spellbook'
-import Ch6Kiro from './chapters/Ch6Kiro'
-import Ch7Explore from './chapters/Ch7Explore'
-import Narrator from './Narrator'
+import { useAfterLoad } from '../world/defer'
 import { addHold, aim, hold, initSnap, pinHold } from './snap'
+
+const Narrator = lazy(() => import('./Narrator'))
 
 type IndexData = {
   stages: { label: string; count: number }[]
@@ -54,9 +50,10 @@ export default function Home25D() {
   // them. Gate the chapters behind a double-rAF instead: this component's
   // layout effect (hero pin-spacer + rail) runs first, then chapters mount with
   // the final layout already in place and their starts are born correct.
-  const [chaptersIn, setChaptersIn] = useState(
-    () => typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
+  // The chapter code is imported after first paint (see chapters/index.tsx).
+  const [Chapters, setChapters] = useState<ComponentType | null>(null)
+  const chaptersIn = Chapters != null
+  const later = useAfterLoad()
 
   const data = useData<IndexData>('index.json')?.data
   const total = data?.stages?.find((s) => s.label === 'Brought back')?.count
@@ -185,10 +182,11 @@ export default function Home25D() {
   }, [])
 
   useEffect(() => {
-    if (chaptersIn) return
-    const raf = requestAnimationFrame(() => requestAnimationFrame(() => setChaptersIn(true)))
-    return () => cancelAnimationFrame(raf)
-  }, [chaptersIn])
+    if (!later) return
+    let cancelled = false
+    void import('./chapters').then((m) => { if (!cancelled) setChapters(() => m.default) })
+    return () => { cancelled = true }
+  }, [later])
 
   useEffect(() => {
     let cancelled = false
@@ -269,7 +267,7 @@ export default function Home25D() {
         <div className="hero-pin">
           <div className="hero-stage">
             <div className="layer hero-reveal" aria-hidden="true">
-              <LayerImage art="silhouettes" alt="" />
+              <LayerImage art="silhouettes" alt="" hold={!later} />
             </div>
             {/* sky + hills live on the fixed world stage now; the gate is this
                 chapter's content inside the world */}
@@ -284,7 +282,7 @@ export default function Home25D() {
                   height: `${GATE.door.heightPct}%`,
                 }}
               >
-                <LayerImage art="gate-door-left" alt="" />
+                <LayerImage art="gate-door-left" avif alt="" fetchPriority="high" />
               </div>
               <div
                 className="door door-r"
@@ -295,10 +293,10 @@ export default function Home25D() {
                   height: `${GATE.door.heightPct}%`,
                 }}
               >
-                <LayerImage art="gate-door-right" alt="" />
+                <LayerImage art="gate-door-right" avif alt="" fetchPriority="high" />
               </div>
               <div className="layer gate-frame" style={{ inset: 0 }}>
-                <LayerImage art="gate-frame" alt="" />
+                <LayerImage art="gate-frame" avif alt="" fetchPriority="high" />
               </div>
             </div>
             {/* foreground-branches placeholder hidden until the real art exists */}
@@ -314,21 +312,10 @@ export default function Home25D() {
       </section>
       <p className="scroll-cue">Scroll to enter</p>
 
-      {/* 2 · THE RITE */}
-      {chaptersIn && <Ch2How />}
-      {/* 3 · THE CLEARING */}
-      {chaptersIn && <Ch3Ezodf />}
-      {/* 4 · THE RISING */}
-      {chaptersIn && <Ch4Rising />}
-      {/* 5 · SPELLBOOK */}
-      {chaptersIn && <Ch5Spellbook />}
-      {/* 6 · BUILT WITH KIRO */}
-      {chaptersIn && <Ch6Kiro />}
+      {/* chapters 2-7 */}
+      {Chapters && <Chapters />}
 
-      {/* 7 · EXPLORE + LINKS (dawn ending) */}
-      {chaptersIn && <Ch7Explore />}
-
-      <Narrator />
+      {later && <Suspense fallback={null}><Narrator /></Suspense>}
 
       <noscript>This page scrolls through a painted graveyard story. Enable JavaScript to enter.</noscript>
 

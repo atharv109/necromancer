@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { useData } from '../../catalog'
 import { addHold, sectionHold } from '../snap'
 import { refreshAll } from '../Home25D'
+import LayerImage from '../../world/LayerImage'
 import './ch5.css'
 
 type Spell = {
@@ -101,7 +102,7 @@ export default function Ch5Spellbook() {
           {/* the rune wheel: like the TreeHacks tracks wheel, ghost at the centre */}
           <div className="sb-wheel">
             <div className="sb-ring">
-              <img className="sb-ring-art" src="/art/rune-ring.webp" alt="" aria-hidden="true" loading="lazy" />
+              <LayerImage className="sb-ring-art" art="rune-ring" alt="" aria-hidden="true" loading="lazy" />
               {spells.map((s, i) => (
                 <button
                   key={s.shortId}

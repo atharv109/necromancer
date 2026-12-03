@@ -1,12 +1,26 @@
-import type { ComponentPropsWithoutRef } from 'react'
+import { useRef, type ComponentPropsWithoutRef } from 'react'
+import { useNear } from './defer'
 
-type Props = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'srcSet'> & { art: string }
+type Props = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'srcSet'> & {
+  art: string
+  /** hold the request back (no src) while true */
+  hold?: boolean
+  /** a phone AVIF exists beside the WebP */
+  avif?: boolean
+}
 
-export default function LayerImage({ art, ...props }: Props) {
+// loading="lazy" also waits until the image's chapter is within one screen:
+// the browser's own lazy margin is several screens wide.
+export default function LayerImage({ art, hold, loading, avif, ...props }: Props) {
+  const ref = useRef<HTMLImageElement>(null)
+  const lazy = loading === 'lazy'
+  const near = useNear(ref, lazy)
+  const show = !hold && (!lazy || near)
   return (
     <picture style={{ display: 'contents' }}>
-      <source media="(max-width: 720px)" srcSet={`/art/mobile/${art}.webp`} />
-      <img src={`/art/${art}.webp`} {...props} />
+      {show && avif && <source media="(max-width: 720px)" type="image/avif" srcSet={`/art/mobile/${art}.avif`} />}
+      {show && <source media="(max-width: 720px)" srcSet={`/art/mobile/${art}.webp`} />}
+      <img ref={ref} src={show ? `/art/${art}.webp` : undefined} {...props} />
     </picture>
   )
 }

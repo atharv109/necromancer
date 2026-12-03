@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
-import Graveyard from './pages/Graveyard'
 import Home25D from './home25d/Home25D'
 import FogWipe from './world/FogWipe'
 import { NOT_FOUND, pageMeta } from './pageMeta'
 
+const Graveyard = lazy(() => import('./pages/Graveyard'))
 const PackagePage = lazy(() => import('./pages/PackagePage'))
 const Kiro = lazy(() => import('./pages/Kiro'))
 const Versioneer = lazy(() => import('./pages/Versioneer'))

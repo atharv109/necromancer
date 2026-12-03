@@ -10,6 +10,39 @@ own original test suite passes on **Python 3.13** — without ever editing the t
 - `engine/` — the revive loop (fix source, rerun the package's own tests, repeat).
 - `dashboard/` — live view of revive runs.
 
+## Who built it
+
+Atharv Mittal, solo, for the Kiroween 2026 hackathon. Kiro (specs, steering and
+hooks in `.kiro/`) was used throughout; the commit history shows which rules it built.
+
+## Stack
+
+- **Engine:** Python 3.12+, managed with `uv`; `pytest`, `hypothesis` and `jsonschema` for tests and the run-event contract (`CONTRACT.md`, `contract/`).
+- **Sandbox:** Docker. Every package's tests run in throwaway containers, never on the host.
+- **Kiro:** spec-driven rules (`.kiro/specs`), steering (`.kiro/steering`) and hooks that block writes to test files (`.kiro/hooks`).
+- **Site:** React 19, TypeScript, Vite, GSAP and Lenis, deployed on Cloudflare Pages with Pages Functions; the "Ask the ghost" box uses Workers AI.
+
+## Run it
+
+Engine (needs Docker running and [uv](https://docs.astral.sh/uv/)):
+
+```sh
+uv sync
+uv run necro revive <package>     # one revive attempt; prints verdict, rules applied, tests before -> after
+uv run pytest                     # the engine's own tests
+```
+
+Site:
+
+```sh
+cd dashboard
+npm install
+npm run dev                       # local dev server
+npm run build && npm run preview  # production build
+```
+
+Live: https://necromancer-dashboard.pages.dev
+
 ## Ground rules
 
 See `.kiro/steering/migration-policy.md` — the one policy that governs everything:
