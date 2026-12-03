@@ -203,21 +203,17 @@ export default function Home25D() {
       window.clearTimeout(timer)
       timer = window.setTimeout(refresh, 250)
     }
-    // child-first mount: chapter triggers compute their starts before this
-    // component's hero pin-spacer lands, so recompute everything once layout
-    // has settled — one double-rAF tick, then fonts, full load, and resizes
-    requestAnimationFrame(() => requestAnimationFrame(refresh))
-    document.fonts?.ready?.then(refresh)
-    window.addEventListener('load', refresh)
+    // The initial hero pin is measured synchronously. Recheck its layout
+    // after the gate paints, before the deferred chapters mount.
+    if (later) refresh()
     window.addEventListener('resize', debounced)
     return () => {
       cancelled = true
       window.clearTimeout(timer)
-      window.removeEventListener('load', refresh)
       window.removeEventListener('resize', debounced)
       if (touch) ScrollTrigger.config({ ignoreMobileResize: false })
     }
-  }, [])
+  }, [later])
 
   // Rising registers its pin after the import lands. Wait for it and the
   // hero and How pins before recomputing chapter positions.
