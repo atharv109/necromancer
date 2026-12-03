@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useData, packageKey, packageShard } from '../../catalog'
 import { refreshAll } from '../Home25D'
 import { addHold, sectionHold } from '../snap'
+import LayerImage from '../../world/LayerImage'
+import { useNear } from '../../world/defer'
 import './ch3.css'
 
 type EzPkg = {
@@ -25,7 +27,8 @@ export default function Ch3Ezodf() {
   const [raised, setRaised] = useState(false)
 
   const key = packageKey('ezodf')
-  const record = useData<Record<string, EzPkg>>(`packages/${packageShard(key)}.json`)?.data?.[key]
+  const near = useNear(section)
+  const record = useData<Record<string, EzPkg>>(near ? `packages/${packageShard(key)}.json` : null)?.data?.[key]
   const baseline = record?.preFunnel?.baseline
   const before = baseline?.passed
   const after = record?.preFunnel?.after?.passed
@@ -107,14 +110,14 @@ export default function Ch3Ezodf() {
     <section className={`ch ch-demo${raised ? ' raised' : ''}`} id="ch-demo" ref={section}>
       <div className="demo-stage">
         <div className="demo-scene">
-          <img className="demo-ring" src="/art/rune-ring.webp" alt="" loading="lazy" />
+          <LayerImage className="demo-ring" art="rune-ring" alt="" loading="lazy" />
           <div className="demo-stone">
-            <img className="demo-stone-bg" src="/art/stone-gothic.webp" alt="" loading="lazy" />
+            <LayerImage className="demo-stone-bg" art="stone-gothic" alt="" loading="lazy" />
             <div className="demo-face">
               <p className="demo-label">ezodf · a Python package for OpenDocument files</p>
               <p className="demo-tally"><span className="demo-tally-num" aria-hidden="true" ref={tally}>{before ?? '…'}</span></p>
-              <img className="demo-crack" src="/art/crack.webp" alt="" loading="lazy" />
-              <img className="demo-seal" src="/art/wax-seal.webp" alt="" loading="lazy" />
+              <LayerImage className="demo-crack" art="crack" alt="" loading="lazy" />
+              <LayerImage className="demo-seal" art="wax-seal" alt="" loading="lazy" />
               <button className="raise-btn" type="button" disabled={raised || after == null} onClick={() => {
                 setRaisedByTap(true)
                 raise.current?.()
