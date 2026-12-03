@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { packageKey, packageShard, useData } from '../catalog'
+import LayerImage from '../world/LayerImage'
 import { getActiveChapter, subscribeActiveChapter } from '../world/activeChapter'
 import { POSE, QUESTIONS, SPEECH, resolveTemplate, type ChapterKey, type NarratorData } from './narrator-text'
 import './narrator.css'
@@ -94,7 +95,7 @@ export default function Narrator() {
         aria-label="Ask the narrator"
         onClick={() => setOpen((v) => !v)}
       >
-        <img src={`/art/ghost-${POSE[chapter]}.webp`} alt="" width="72" height="80" />
+        <LayerImage art={`ghost-${POSE[chapter]}`} alt="" width="72" height="80" />
       </button>
       {open && (
         <div ref={panelRef} tabIndex={-1} className="narrator-panel" role="dialog" aria-label="Ask the narrator">

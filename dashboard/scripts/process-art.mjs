@@ -73,10 +73,15 @@ function encodeWebP(input, filter, out, { lossy = false, q = 90 } = {}) {
 if (process.argv[2] === '--mobile') {
   const output = resolve(OUT, 'mobile')
   mkdirSync(output, { recursive: true })
+  const widthCaps = {
+    'ghost-wave': 220, 'ghost-point': 220, 'ghost-sit': 220,
+    'rune-ring': 540, 'wax-seal': 540, crack: 720,
+  }
   for (const name of ['sky-hero', 'sky-dawn', 'silhouettes', 'gate-frame',
     'gate-door-left', 'gate-door-right', 'graves-dark-1', 'graves-risen',
-    'stone-gothic', 'rune-ring', 'plaque-crypt', 'wax-seal', 'crack']) {
-    encodeWebP(join(OUT, `${name}.webp`), "scale='min(1080,iw)':-1:flags=lanczos",
+    'stone-gothic', 'rune-ring', 'plaque-crypt', 'wax-seal', 'crack',
+    'ghost-wave', 'ghost-point', 'ghost-sit']) {
+    encodeWebP(join(OUT, `${name}.webp`), `scale='min(${widthCaps[name] ?? 1080},iw)':-1:flags=lanczos`,
       join(output, `${name}.webp`), { lossy: true, q: 84 })
   }
   process.exit(0)

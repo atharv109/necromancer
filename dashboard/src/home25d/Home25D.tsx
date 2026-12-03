@@ -253,7 +253,7 @@ export default function Home25D() {
         <div className="hero-pin">
           <div className="hero-stage">
             <div className="layer hero-reveal" aria-hidden="true">
-              <img src="/art/silhouettes.webp" alt="" />
+              <LayerImage art="silhouettes" alt="" />
             </div>
             {/* sky + hills live on the fixed world stage now; the gate is this
                 chapter's content inside the world */}
