@@ -293,3 +293,12 @@ These runs used the deployed preview. LCP is in seconds. Lighthouse reported inc
 - **PASS for local phone tap targets** — After enlarging the home brand and footer links, the smallest visible target measured 44 × 44 px on both profiles. The document and viewport widths were 390/390 px on iPhone 13 WebKit and 412/412 px on Pixel 7 Chromium. Both recorded zero console errors. [iPhone 13](screenshots/final/home/local-final-iphone13.png) and [Pixel 7](screenshots/final/home/local-final-pixel7.png).
 - **FAIL for local HTTP status** — Vite preview showed the branch's stone-panel 404 with HTTP 200. The deployed middleware correctly returns HTTP 404, and its deployed visual variant lacks the panel.
 - **FAIL for full swipe acceptance** — The local QA reached the intended chapters, with a spellbook transition still reported running during the iPhone profile check. The device-profile run cannot establish native iPhone behavior.
+
+## Merged branch recheck
+
+Merged upstream `4b2e3107` at `df750dd6` and rebuilt. The Register uses the Gothic grave, its 1800:1200 aspect ratio, and the upstream sizing. The Crypt uses the painted headstone set without the old card stone.
+
+- **PASS — Register CLS probe.** With the index response delayed by 1.2 seconds, the Pixel 7 profile recorded 0.0033 total layout shift and no Register heading movement. The finished heading was at y277.64. [Settled Gothic grave](screenshots/final/ledger/merged-gothic-hero.png).
+- **PASS — Merged local QA.** Numbers, rendered banned text, narrator, search, links, reduced motion, video placeholder, and sub-page checks passed. Both phone profiles reported 44 × 44 px minimum home targets. Lighthouse recorded 56/100, 3.5 seconds LCP, 0.002 CLS, and 1,880 ms total blocking time. The 3-second LCP target remains open.
+- **FAIL — Merged local QA.** Vite preview returned HTTP 200 for the themed 404. Native iPhone swipe remains unverified. Automated contrast still requires manual assessment with the new artwork.
+- **ezodf evidence 404.** The ID appears in `ezodf.preFunnel.run_id` and `ezodf.eventRuns` in `public/data/packages/28.json` from `b596fa4e`. The URL is built in `src/pages/PackagePage.tsx` at line 104, introduced by `14fa4114`. The matching directory is absent from `public/data/runs`, which is ignored by Git. Regenerate package shards and genuine evidence from the same import snapshot, publish both, and validate every `eventRuns` reference. If the evidence cannot be recovered, remove the missing ID from `eventRuns` and retain the package summary and provenance.
