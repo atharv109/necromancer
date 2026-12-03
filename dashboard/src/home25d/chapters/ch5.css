@@ -48,6 +48,17 @@
   width: min(100%, 56vh); aspect-ratio: 1;
 }
 .home25d .ch-spellbook .sb-ring { position: absolute; inset: 0; }
+/* desktop: the wheel cell is a size container and the ring fits BOTH its
+   width and height, so on short screens it never rides up into the intro */
+@media (min-width: 721px) {
+  .home25d .ch-spellbook .sb-wheel {
+    align-self: stretch; width: 100%; aspect-ratio: auto; container-type: size;
+  }
+  .home25d .ch-spellbook .sb-ring {
+    inset: auto; left: 50%; top: 50%; translate: -50% -50%;
+    width: min(100cqw, 100cqh, 56vh); aspect-ratio: 1;
+  }
+}
 /* the ring art, re-inked in place: neon green -> lantern gold, softened, with
    a warm glow so it reads as painted lantern light, not neon on black */
 .home25d .ch-spellbook .sb-ring-art {
