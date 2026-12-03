@@ -56,13 +56,13 @@ export default function Ch4Rising() {
       // instant states: all risen and glowing, counter already shows the total
       gsap.set(rowEls, { yPercent: 0, opacity: 1 })
       gsap.set(glowEls, { opacity: 1 })
-      rowEls.forEach((row) => row.classList.add('risen'))
+      rowEls.forEach((row) => row.classList.add('risen', 'shown'))
       if (countEl) countEl.textContent = String(total)
       return
     }
 
     const ctx = gsap.context(() => {
-      rowEls.forEach((row) => row.classList.remove('risen'))
+      rowEls.forEach((row) => row.classList.remove('risen', 'shown'))
       gsap.set(rowEls, { yPercent: 72, opacity: 0 })
       gsap.set(glowEls, { opacity: 0 })
       gsap.set('.rising-chip', { opacity: 0, y: 14 })
@@ -86,8 +86,13 @@ export default function Ch4Rising() {
       rowEls.forEach((row, i) => {
         const glowEl = glowEls[i]
         const at = i * 0.95
-        tl.to(row, { yPercent: 0, opacity: 1, ease: 'power2.out', duration: 1.1 }, at)
-               if (glowEl) {
+        // `.shown` gates the hover hotspots: no tooltip over ground that hasn't
+        // risen yet (t76 follow-up); `.risen` routes the hover to the risen art
+        tl.to(row, {
+          yPercent: 0, opacity: 1, ease: 'power2.out', duration: 1.1,
+          onUpdate: () => row.classList.toggle('shown', Number(gsap.getProperty(row, 'opacity')) > 0.15),
+        }, at)
+        if (glowEl) {
           tl.to(
             glowEl,
             {
@@ -188,7 +193,8 @@ export default function Ch4Rising() {
           </ul>
         </header>
 
-        <img className="mascot rising-mascot" src="/art/ghost-wave.webp" alt="" width="96" />
+        {/* per review F the narrator is the ONLY ghost on the page: the gravestone
+            sprite (ghost-wave) is gone from this chapter */}
 
         {tip && (
           <div className="grave-tip" style={{ left: tip.x, top: tip.y }} role="status">

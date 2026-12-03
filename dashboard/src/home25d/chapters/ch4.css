@@ -12,7 +12,16 @@
   position: absolute; left: 50%; translate: -50% 0; z-index: 2;
   will-change: transform, opacity;
 }
-.home25d .ch-rising .grave-row img { width: 100%; height: auto; display: block; }
+.home25d .ch-rising .grave-row img {
+  width: 100%; height: auto; display: block;
+  /* feather EVERY edge of the strip (t76: the grass bands read as hard
+     rectangles): sides and bottom dissolve into the world's ground behind,
+     so the only straight line left is the landscape horizon itself */
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 3%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
 .home25d .ch-rising .grave-row .glow {
   position: absolute; left: 0; top: 0;
   /* the risen art must READ as a change: brighter stone plus a warm lantern
@@ -55,11 +64,14 @@
   opacity: 1; transform: translateY(-4px); filter: brightness(1.5);
 }
 
-/* hover targets live inside the un-flipped front row so they track its transform */
+/* hover targets live inside the un-flipped front row so they track its transform,
+   but they stay inert until the row has stones on screen (`shown`, set by the
+   scrubbed rise tween, or `risen`) -- never a tooltip over empty ground */
 .home25d .ch-rising .grave-spot {
-  position: absolute; width: 5.5%; height: 55%; pointer-events: auto; z-index: 5;
+  position: absolute; width: 5.5%; height: 55%; pointer-events: none; z-index: 5;
   display: block; background: none; border: 0; padding: 0; cursor: pointer;
 }
+.home25d .ch-rising .grave-row:where(.risen, .shown) .grave-spot { pointer-events: auto; }
 .home25d .ch-rising .grave-spot:focus-visible {
   outline: 1px dashed color-mix(in srgb, var(--bone) 60%, transparent);
 }
@@ -106,7 +118,14 @@
   font-size: clamp(3.6rem, 1rem + 8vw, 9.5rem); line-height: 1; color: var(--n-text);
 }
 .home25d .ch-rising .rising-sub {
-  margin: .4rem auto 0; max-width: 30ch; font-size: var(--n-body-size); color: var(--n-text-dim);
+  margin: .4rem auto 0; max-width: 30ch; font-size: var(--n-body-size);
+  color: var(--n-text-dim); text-shadow: var(--n-text-shadow);
+  padding: .5rem 1.1rem; border-radius: 4px;
+  /* the subline straddles the graves mid-scrub: its own soft scrim under the
+     text (t76) so it holds >=4.5:1 against the stones at every quarter */
+  background:
+    var(--n-scrim),
+    color-mix(in srgb, var(--h-night) 72%, transparent);
 }
 /* breakdown chips: carved-stone labels with plain words */
 .home25d .ch-rising .rising-chips {
@@ -121,11 +140,9 @@
 }
 .home25d .ch-rising .rising-chip strong { color: var(--n-text); font-weight: 600; margin-right: .2em; }
 
-/* the site mascot waves over the field (ghost in every section) */
-.home25d .ch-rising .rising-mascot { right: 7vw; bottom: 42%; width: 96px; }
+/* no in-chapter ghost sprite here (review F): the narrator is the only ghost */
 
 @media (max-width: 720px) {
-  .home25d .ch-rising .rising-mascot { width: 64px; right: 4vw; bottom: 46%; }
   .home25d .ch-rising .grave-spot { height: 40%; }
   /* phone spot height changes the strip-crop factors (see hover note above) */
   .home25d .ch-rising .grave-spot::before,
@@ -133,8 +150,4 @@
     background-size: 1818.2% 250%;
     background-position: calc(var(--gsx, 0) * 1.0582%) calc(var(--gsy, 0) * 1.6667%);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home25d .ch-rising .rising-mascot { animation: none; }
 }
