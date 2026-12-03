@@ -2,6 +2,7 @@ import LayerImage from '../../world/LayerImage'
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 
+import { addHold, pinHold } from '../snap'
 import './ch2.css'
 
 // 2 · THE RITE — why packages break and what the fix is.
@@ -13,47 +14,56 @@ export default function Ch2How() {
     const sec = section.current
     if (!sec) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const removers: (() => void)[] = []
     const ctx = gsap.context(() => {
       if (reduced) {
         sec.classList.add('reduced')
         return
       }
+      // timeline units are viewport heights of scroll: 0.4 in, then three
+      // 0.5 holds (nothing tweens) joined by 0.5 transitions, then 0.4 out
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sec,
           start: 'top top',
-          end: '+=240%',
+          end: '+=330%',
           pin: true,
           scrub: 0.6,
           invalidateOnRefresh: true,
         },
       })
       tl
-        .fromTo('.how-beat-1', { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' }, 0.01)
+        .fromTo('.how-stage', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, 0)
+        .fromTo('.how-fog', { xPercent: -16 }, { xPercent: -7, duration: 0.4, ease: 'none' }, 0)
+        .fromTo('.how-beat-1', { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }, 0.05)
         // the stones crack as the first sentence lands
-        .fromTo('.how-crack', { opacity: 0, scale: 0.8 }, { opacity: 0.85, scale: 1, duration: 0.08, ease: 'power1.in' }, 0.12)
-        .to('.how-beat-1', { opacity: 0, y: -30, duration: 0.06, ease: 'power2.in' }, 0.3)
-        .to('.how-crack', { opacity: 0, duration: 0.06 }, 0.3)
+        .fromTo('.how-crack', { opacity: 0, scale: 0.8 }, { opacity: 0.85, scale: 1, duration: 0.25, ease: 'power1.in' }, 0.15)
         // beat 2: the lantern beam finds exactly what broke; the rune ring turns
-        .fromTo('.how-beat-2', { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' }, 0.38)
-        .fromTo('.how-medium', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.08, ease: 'power2.out' }, 0.38)
-        .fromTo('.how-beam', { opacity: 0 }, { opacity: 0.75, duration: 0.08 }, 0.42)
-        .fromTo('.how-rune', { opacity: 0 }, { opacity: 0.8, duration: 0.06 }, 0.4)
-        .to('.how-rune', { rotation: 210, transformOrigin: '50% 50%', duration: 0.24, ease: 'none' }, 0.42)
-        .to('.how-beat-2', { opacity: 0, y: -30, duration: 0.06, ease: 'power2.in' }, 0.64)
-        .to('.how-medium', { opacity: 0, x: 40, duration: 0.06 }, 0.64)
-        .to('.how-beam', { opacity: 0, duration: 0.06 }, 0.64)
-        .to('.how-rune', { opacity: 0, duration: 0.06 }, 0.64)
+        .to('.how-beat-1', { opacity: 0, y: -30, duration: 0.2, ease: 'power2.in' }, 0.9)
+        .to('.how-crack', { opacity: 0, duration: 0.2 }, 0.9)
+        .to('.how-fog', { xPercent: 2, duration: 0.5, ease: 'none' }, 0.9)
+        .to('.how-rune', { rotation: 210, transformOrigin: '50% 50%', duration: 0.5, ease: 'none' }, 0.9)
+        .fromTo('.how-beat-2', { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }, 1.1)
+        .fromTo('.how-medium', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power2.out' }, 1.1)
+        .fromTo('.how-beam', { opacity: 0 }, { opacity: 0.75, duration: 0.25 }, 1.15)
+        .fromTo('.how-rune', { opacity: 0 }, { opacity: 0.8, duration: 0.25 }, 1.1)
         // beat 3: only the package's own original tests count — the wax seal stamps
-        .fromTo('.how-beat-3', { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' }, 0.72)
-        .fromTo('.how-seal', { opacity: 0, scale: 2.3, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.08, ease: 'back.out(2.2)' }, 0.78)
-        .to({}, { duration: 0.05 }) // hold the last beat before the pin releases
-      // fog drifts across the whole rite
-      tl.fromTo('.how-fog', { xPercent: -16 }, { xPercent: 10, duration: 1, ease: 'none' }, 0)
-      tl.fromTo('.how-stage', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, 0)
-      tl.to('.how-stage', { autoAlpha: 0, duration: 0.09 }, 0.91)
+        .to('.how-beat-2', { opacity: 0, y: -30, duration: 0.2, ease: 'power2.in' }, 1.9)
+        .to('.how-medium', { opacity: 0, x: 40, duration: 0.2 }, 1.9)
+        .to(['.how-beam', '.how-rune'], { opacity: 0, duration: 0.2 }, 1.9)
+        .to('.how-fog', { xPercent: 10, duration: 0.5, ease: 'none' }, 1.9)
+        .fromTo('.how-beat-3', { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }, 2.1)
+        .fromTo('.how-seal', { opacity: 0, scale: 2.3, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.25, ease: 'back.out(2.2)' }, 2.15)
+        .to('.how-stage', { autoAlpha: 0, duration: 0.4 }, 2.9)
+      ;[0.4, 1.4, 2.4].forEach((at, i) => {
+        removers.push(addHold(`how-${i}`, pinHold(() => tl.scrollTrigger, at / 3.3, (at + 0.5) / 3.3)))
+      })
+      removers.push(addHold('how', pinHold(() => tl.scrollTrigger, 0.4 / 3.3, 0.9 / 3.3)))
     }, sec)
-    return () => ctx.revert()
+    return () => {
+      removers.forEach((remove) => remove())
+      ctx.revert()
+    }
   }, [])
 
   return (

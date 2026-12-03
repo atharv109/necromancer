@@ -2,6 +2,7 @@ import LayerImage from '../../world/LayerImage'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useData, packageKey, packageUrl } from '../../catalog'
+import { addHold, sectionHold } from '../snap'
 import './ch7.css'
 
 type SearchRow = [name: string, version: string, verdict: string]
@@ -73,6 +74,11 @@ export default function Ch7Explore() {
   const reason = pool?.data && Object.hasOwn(pool.data.unshipped, key)
     ? pool.data.reasons[pool.data.unshipped[key]] : undefined
   const showFeatured = !exact
+
+  // the last beat: still all the way to the bottom of the page, footer included
+  useLayoutEffect(() => addHold('explore', () => [
+    sectionHold(rootRef.current!)()![0], document.documentElement.scrollHeight - window.innerHeight,
+  ]), [])
 
   useLayoutEffect(() => {
     const root = rootRef.current

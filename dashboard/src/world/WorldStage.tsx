@@ -2,6 +2,7 @@ import LayerImage from './LayerImage'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import './world.css'
+import { hold } from '../home25d/snap'
 
 /*
  * ONE CONTINUOUS WORLD (review round 2, item A): a single fixed painted stage
@@ -44,10 +45,19 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
       raf = 0
       const scrollY = window.scrollY
       const p = range > 0 ? scrollY / range : 1
-      if (dawnRef.current) dawnRef.current.style.opacity = band(p, DAWN_BAND).toFixed(3)
-      if (risenRef.current) risenRef.current.style.opacity = band(p, RISEN_BAND).toFixed(3)
+      // on the journey the crossfades run only BETWEEN chapter holds, so a
+      // resting page never shows a half-risen dawn
+      const between = (from: string, to: string, fallback: number) => {
+        const a = journey ? hold(from) : null
+        const b = journey ? hold(to) : null
+        return a && b ? band(scrollY, [a[1], Math.max(a[1] + 1, b[0])]) : fallback
+      }
+      if (dawnRef.current)
+        dawnRef.current.style.opacity = between('kiro', 'explore', band(p, DAWN_BAND)).toFixed(3)
+      if (risenRef.current)
+        risenRef.current.style.opacity = between('demo', 'rising', band(p, RISEN_BAND)).toFixed(3)
       if (journey && gravesRef.current) {
-        gravesRef.current.style.opacity = (1 - band(p, [0.72, 0.83])).toFixed(3)
+        gravesRef.current.style.opacity = (1 - between('spellbook', 'kiro', band(p, [0.72, 0.83]))).toFixed(3)
       }
       st.drift = Math.min(0, -scrollY * 0.018)
       if (!reduced && moonRef.current)

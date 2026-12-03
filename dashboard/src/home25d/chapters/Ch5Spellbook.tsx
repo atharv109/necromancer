@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useData } from '../../catalog'
+import { addHold, sectionHold } from '../snap'
+import { refreshAll } from '../Home25D'
 import './ch5.css'
 
 type Spell = {
@@ -38,6 +40,22 @@ type Versioneer = {
 
 export default function Ch5Spellbook() {
   const section = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => addHold('spellbook', sectionHold(section.current!)), [])
+
+  // picking a rune can change the card's height (phone), which moves every
+  // trigger below: re-measure, or the later fades come to rest half done
+  useLayoutEffect(() => {
+    const el = section.current!
+    let height = el.offsetHeight
+    const observer = new ResizeObserver(() => {
+      if (el.offsetHeight === height) return
+      height = el.offsetHeight
+      refreshAll()
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   useLayoutEffect(() => {
     const root = section.current

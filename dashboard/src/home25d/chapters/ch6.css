@@ -143,3 +143,9 @@
   .home25d .ch-kiro .grimoire-row { display: grid; grid-template-columns: minmax(0, 1fr); }
   .home25d .ch-kiro .grimoire-page { max-width: 100%; }
 }
+
+/* rest-and-snap hold: the three pages sit for half a viewport */
+@media (min-width: 1001px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .home25d .ch-kiro { min-height: 150vh; }
+  .home25d .ch-kiro .kiro-stage { position: sticky; top: 0; }
+}

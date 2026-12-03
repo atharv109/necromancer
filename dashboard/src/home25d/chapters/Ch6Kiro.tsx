@@ -2,6 +2,7 @@ import LayerImage from '../../world/LayerImage'
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useData } from '../../catalog'
+import { addHold, sectionHold } from '../snap'
 import './ch6.css'
 
 type KiroData = {
@@ -30,6 +31,8 @@ export default function Ch6Kiro() {
   const steeringPolicy = kiro?.steering?.find((s) => s.name === 'migration-policy.md')?.url
   const hookBlock = kiro?.hooks?.find((h) => h.name === 'block-test-writes.json')?.url
   const hookScript = kiro?.hooks?.find((h) => h.name === 'block-test-writes.py')?.url
+
+  useLayoutEffect(() => addHold('kiro', sectionHold(rootRef.current!)), [])
 
   useLayoutEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches

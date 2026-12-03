@@ -1,5 +1,5 @@
 /* The clearing keeps its tablet in view as the five beats advance. */
-.home25d .ch-demo { min-height: 240svh; }
+.home25d .ch-demo { min-height: 350svh; } /* five beats, half a viewport each */
 .home25d .demo-stage {
   position: sticky; top: 0; min-height: 100svh;
   display: grid; place-items: center; padding: 3.5rem 1rem 0;

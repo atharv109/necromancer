@@ -48,3 +48,8 @@
   .home25d .ch-how.reduced .how-rune, .home25d .ch-how.reduced .how-medium,
   .home25d .ch-how.reduced .how-seal { display: none; }
 }
+
+/* the rite pins as the gate pass ends: no empty screen between the two */
+@media (prefers-reduced-motion: no-preference) {
+  .home25d .ch-how { margin-top: -100svh; }
+}
