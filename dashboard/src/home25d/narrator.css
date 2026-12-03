@@ -1,0 +1,54 @@
+/* Narrator ghost — fixed bottom-right, small, never over content; tokens come from styles.css. */
+
+.narrator { position: fixed; inset: auto 18px 14px auto; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+
+.narrator-speech {
+  max-width: min(19rem, 62vw); padding: .55rem .8rem;
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--soot) 92%, transparent);
+  color: var(--bone);
+  border-radius: .6rem .6rem .15rem .6rem;
+  font-style: italic;
+}
+.narrator-speech::after {
+  content: ''; position: absolute; right: 34px; bottom: 96px;
+  border: 7px solid transparent; border-top-color: var(--line); border-bottom: 0;
+}
+
+.narrator-ghost { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+.narrator-ghost img { display: block; width: 72px; height: auto; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .45)); }
+.narrator-ghost:hover img, .narrator-ghost:focus-visible img { transform: translateY(-2px); }
+.narrator-ghost:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+
+.narrator-panel {
+  position: fixed; right: 18px; bottom: 118px;
+  width: min(26rem, calc(100vw - 24px)); max-height: min(30rem, calc(100vh - 160px)); overflow: auto;
+  border: 1px solid var(--line); background: var(--soot);
+  padding: .8rem .9rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+}
+.narrator-panel h2 { font-family: var(--fraktur); font-weight: 400; font-size: 1.15rem; color: var(--bone); margin: 0 0 .5rem; }
+.narrator-close { position: absolute; top: .35rem; right: .5rem; }
+
+.narrator-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.narrator-chip {
+  padding: .25rem .55rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--stone) 60%, var(--soot));
+  color: var(--bone); font-size: .85rem; cursor: pointer;
+}
+.narrator-chip:hover { border-color: var(--brass); color: var(--brass); }
+.narrator-chip[aria-expanded="true"] { border-color: var(--verdigris); color: var(--life-text); }
+.narrator-answer { margin: .6rem 0 0; padding: .6rem .7rem; border-left: 3px solid var(--verdigris); background: var(--stone); color: var(--ash); font-size: .9rem; line-height: 1.5; }
+.narrator-answer a { color: var(--brass); }
+
+.narrator-dismiss { margin-top: .7rem; color: var(--ash); background: none; border: 1px solid var(--line); padding: .25rem .55rem; cursor: pointer; font-size: .8rem; }
+.narrator-dismiss:hover { color: var(--bone); border-color: var(--brass); }
+
+@media (max-width: 640px) {
+  .narrator { inset: auto 10px 10px auto; }
+  .narrator-speech { max-width: min(15rem, 68vw); font-size: .9rem; }
+  .narrator-ghost img { width: 56px; }
+  .narrator-panel { right: 10px; left: 10px; bottom: 86px; width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .narrator-ghost img { transition: none; }
+}

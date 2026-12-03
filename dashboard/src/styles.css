@@ -84,7 +84,11 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--ink); }
+/* The ink color lives on the CANVAS (html), body stays transparent: an opaque body box
+   would paint OVER the fixed .world-slot (z -3) backdrop on the sub-pages. Same color
+   everywhere, but the shared painted world stays visible behind content. */
+html { background: var(--ink); }
+body { margin: 0; background: transparent; }
 ::selection { background: var(--brass); color: var(--ink); }
 a { color: var(--brass); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { color: var(--bone); }
@@ -106,7 +110,6 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .ledger-table { border-collapse: collapse; text-align: left; width: 100%; align-self: start; }
 .ledger-table td, .ledger-table th { padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .ledger-table th { font-weight: 600; }
-.ledger-table thead { position: sticky; top: 0; background: var(--ink); }
 .site-nav, .ledger { max-width: 1920px; margin-inline: auto; padding-inline: var(--safe); }
 .site-nav {
   min-height: 108px; display: flex; align-items: center; flex-wrap: wrap;
@@ -231,6 +234,57 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .tier-list { list-style: none; padding: 0; }
 .tier-list div { display: flex; justify-content: space-between; gap: var(--sp-1); border-bottom: 1px solid var(--line); padding: .2rem 0; }
 
+/*═════════════ package pages ═════════════*/
+/* The verdict banner leads every /pkg page: seal, tier, what it means, before → after, integrity. */
+.pkg-verdict { display: flex; gap: var(--sp-3); align-items: flex-start; border: 1px solid var(--line); background: var(--soot); padding: var(--sp-3) var(--sp-4); margin-block: var(--sp-3); }
+.pkg-verdict .wax-seal { width: 64px; flex: none; }
+.pkg-tier { color: var(--brass); letter-spacing: .06em; text-transform: uppercase; font-size: var(--fs-s, .8rem); }
+.pkg-story { color: var(--bone); max-width: 60ch; }
+.pkg-result { margin-top: var(--sp-1); }
+.pkg-result strong { font-size: clamp(1.6rem, .6rem + 2.2vw, 2.6rem); letter-spacing: .02em; }
+.pkg-result span { color: var(--ash); }
+.pkg-integrity { color: var(--life-text); }
+.pkg-rules { border: 1px solid var(--line); background: var(--soot); padding: var(--sp-3) var(--sp-4); margin-block: var(--sp-3); }
+.pkg-rules h2 { font-family: var(--fraktur); font-weight: 400; font-size: var(--fs-lg, 1.3rem); color: var(--bone); margin-bottom: var(--sp-2); }
+.pkg-rules ul { list-style: none; padding: 0; display: grid; gap: .35rem; }
+
+/*═════════════ world slot + shared plaque cards (sub-pages) ═════════════*/
+/* Single mounting wrapper for t7k's shared world components (backdrop/grain/light):
+   every sub-page renders this as <main>'s first child; t7k's components drop into it. */
+.world-slot { position: fixed; inset: 0; z-index: -3; pointer-events: none; }
+/* Dimmer over the shared painted stage (mounted by WorldBackdrop): keeps every page's
+   text and cards >= 4.5:1 over the sky. WorldBackdrop ramps --world-dim from 0.62
+   (night) to 0.87 (dawn) with scroll progress. The dimmer sits above the stage (z 0)
+   but below the shared grain (z 85) inside the slot's stacking context. */
+.world-slot::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(0 0 0 / var(--world-dim, 0.62)); }
+
+/* Parchment plaque — the shared card for sub-page content, replacing bare tables. */
+.plaques { list-style: none; margin-block: var(--sp-3); padding: 0; display: grid; gap: var(--sp-3); }
+.plaque, .crypt-card {
+  border: 1px solid var(--line);
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bone) 6%, var(--soot)), var(--soot) 60%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--bone) 8%, transparent), 0 10px 30px rgba(0, 0, 0, .35);
+  padding: var(--sp-3) var(--sp-4);
+}
+.plaque > h2, .plaque > h3 { font-family: var(--fraktur); font-weight: 400; color: var(--bone); margin: 0 0 var(--sp-2); }
+.plaque .file-links { margin-top: var(--sp-2); }
+.plaque .plaque-tally { font-family: var(--mono); color: var(--life-text); }
+.crypt-grid { list-style: none; margin-block: var(--sp-3); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--sp-3); }
+/* Tombstone-shaped crypt cards ("The Crypt") use the same arch-top shape the catalog uses. */
+.crypt-card {
+  border-radius: 45% 45% 6px 6px / 30% 30% 6px 6px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bone) 5%, var(--stone)), var(--soot) 75%);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  gap: .25rem; padding: var(--sp-4) var(--sp-2) var(--sp-3);
+}
+.crypt-card:hover { border-color: var(--brass); }
+.crypt-card a { text-decoration: none; }
+.crypt-card .crypt-name { font-weight: 600; color: var(--bone); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crypt-card .crypt-tally { font-family: var(--mono); color: var(--life-text); }
+.crypt-card .crypt-note { color: var(--ash); }
+.crypt-card:hover .crypt-name { color: var(--brass); }
+
 /*═════════════ misc pages ═════════════*/
 .kiro-layout { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
 .kiro-layout section + section { margin-top: var(--sp-4); }
@@ -243,9 +297,6 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .package-story { max-width: 80ch; }
 .chip { display: inline-block; padding: 0 .35em; color: var(--brass); }
 .chip:hover { color: var(--bone); }
-.versioneer-list { list-style: none; padding: 0; }
-.versioneer-list li { display: grid; grid-template-columns: 1fr .5fr 1.3fr; gap: var(--sp-1) var(--sp-3); border-top: 1px solid var(--line); padding: .6rem .3rem; }
-.versioneer-list strong { color: var(--life-text); font-weight: 600; }
 .catalog-scroll { overflow-anchor: none; }
 .catalog-search { display: grid; gap: .3rem; max-width: 32rem; margin-bottom: var(--sp-2); }
 .catalog-search input { background: var(--stone); border: 1px solid var(--line); border-radius: 0; padding: var(--sp-1) var(--sp-2); width: 100%; }
@@ -342,19 +393,11 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
   .site-nav { gap: var(--sp-1) var(--sp-3); }
   .brand { flex-basis: 100%; }
   .necro-hero { gap: var(--sp-4); }
-  .catalog-stones, .spell-grid, .test-columns, .versioneer-list li { grid-template-columns: 1fr; }
+  .catalog-stones, .spell-grid, .test-columns { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: var(--sp-1); }
   .killers .bar-row { min-height: 3.4em; }
-  .ledger-table td, .ledger-table th { padding: .35rem .2rem; }
   .machine-heading { flex-wrap: wrap; }
   .station-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.table-frame { container-type: inline-size; min-width: 0; }
-@container (width < 560px) {
-  .ledger-table, .ledger-table tbody, .ledger-table tr, .ledger-table td, .ledger-table th { display: block; }
-  .ledger-table thead { display: none; }
-  .ledger-table tr { border: 1px solid var(--line); padding: .4rem; margin-bottom: .45rem; }
-  .ledger-table td, .ledger-table th { border: 0; padding: .2rem; }
 }
 @media (min-width: 1001px) {
   .site-nav { min-height: 126px; padding-top: var(--sp-4); }
