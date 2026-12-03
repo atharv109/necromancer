@@ -45,6 +45,11 @@ const probe = () => {
   if (seal > 0.01 && seal < 0.99) bad.push(`seal ${seal}`)
   const tally = document.querySelector('.demo-tally-num').textContent
   if (document.querySelector('.ch-demo.raised') && (tally === '0' || Number(tally) < 730)) bad.push(`tally ${tally}`)
+  // CSS animations and transitions; the narrator's speech bubble is time-based chrome
+  for (const a of document.getAnimations()) {
+    const el = a.effect?.target
+    if (a.playState === 'running' && !el?.closest?.('.narrator, [class*="narrator"]')) bad.push(`css ${a.animationName ?? a.transitionProperty} on ${el?.className}`)
+  }
   const y = window.scrollY
   const holds = window.__holds().filter(([, h]) => h)
   const max = document.documentElement.scrollHeight - innerHeight
@@ -92,6 +97,31 @@ try {
       if (Math.abs(now - y) > 2) moved.push([y, now])
     }
     console.log(JSON.stringify({ which, ...info, moved, errors }))
+  } else if (which === 'ticks') {
+    // from rest in each hold, ONE wheel tick each way must end in the same or the adjacent hold
+    const order = ['hero', 'how-0', 'how-1', 'how-2', 'demo', 'rising', 'spellbook', 'kiro', 'explore']
+    const wrong = []
+    let longest = { vh: 0 }
+    await page.mouse.move(vw / 2, vh / 2)
+    for (const [i, id] of order.entries()) {
+      for (const dir of [1, -1]) {
+        // start at the hold's exit edge, so a single tick really leaves it
+        const from = await page.evaluate(([id, dir]) => {
+          const [a, b] = window.__holds().find(([n]) => n === id)[1]
+          return Math.round(dir > 0 ? Math.min(b, document.documentElement.scrollHeight - innerHeight) - 2 : a + 2)
+        }, [id, dir])
+        await jump(from)
+        await page.waitForTimeout(1500)
+        await page.mouse.wheel(0, dir * 120)
+        await page.waitForTimeout(1800)
+        const r = await page.evaluate(probe)
+        const expected = order[Math.min(order.length - 1, Math.max(0, i + dir))]
+        if (r.at !== expected || r.bad.length) wrong.push({ from: id, dir, landed: r.at, expected, bad: r.bad.slice(0, 2) })
+        const moved = +(Math.abs(r.y - from) / vh).toFixed(2)
+        if (moved > longest.vh) longest = { vh: moved, from: id, dir }
+      }
+    }
+    console.log(JSON.stringify({ which, pass: `${order.length * 2 - wrong.length}/${order.length * 2}`, longest, wrong, errors }))
   } else if (which === 'walk') {
     // one mouse-wheel tick at a time from the top: holds must be visited in order
     await page.mouse.move(vw / 2, vh / 2)

@@ -129,17 +129,18 @@ export default function Home25D() {
       // ---------- HERO: pinned camera pass through the gate ----------
       // first the closed gate rests (the hero hold), then the pass
       const HOLD = 0.36 // of the pass's length 1
+      const EDGE = 0.12
       const heroTl = gsap.timeline({
         scrollTrigger: {
           trigger: '.ch-hero',
           start: 'top top',
-          end: '+=170%',
+          end: '+=185%',
           pin: true,
           scrub: 0.6,
           invalidateOnRefresh: true,
         },
       })
-      const gate = pinHold(() => heroTl.scrollTrigger, 0, HOLD / (1 + HOLD))
+      const gate = pinHold(() => heroTl.scrollTrigger, 0, HOLD / (HOLD + 1 + EDGE))
       // from the very top: the pin starts below the site nav, and nothing moves up there either
       removeHold = addHold('hero', () => {
         const h = gate()
@@ -159,6 +160,8 @@ export default function Home25D() {
         .to('.hero-reveal', { autoAlpha: 1, duration: 0.24, ease: 'none' }, 0.12)
         .to('.hero-reveal, .gate-wrap', { autoAlpha: 0, duration: 0.2, ease: 'none' }, 0.8)
       heroTl.add(pass, HOLD)
+      // still margin: the scrub catch-up leaves the last tween before the pin edge
+      heroTl.set({}, {}, HOLD + 1 + EDGE)
     }, rootRef)
     // refresh once all chapter components have mounted their ScrollTriggers
     ScrollTrigger.refresh()

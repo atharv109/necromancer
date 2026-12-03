@@ -54,7 +54,7 @@ export default function Ch4Rising() {
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: '+=204%',
+          end: '+=227%',
           pin: true,
           scrub: 0.6,
           invalidateOnRefresh: true,
@@ -107,7 +107,10 @@ export default function Ch4Rising() {
       tl.to('.rising-chip', { opacity: 1, y: 0, stagger: 0.18, ease: 'power2.out', duration: 0.6 }, 3.2)
       // hold the finished field from 4.2 to 5.9, then leave
       tl.to('.rising-field', { autoAlpha: 0, duration: 1.2, ease: 'none' }, 5.9)
-      removeHold = addHold('rising', pinHold(() => tl.scrollTrigger, 4.2 / 7.1, 5.9 / 7.1))
+      // still margins at both pin edges, so the scrub catch-up never rests on a tween
+      tl.shiftChildren(0.4)
+      tl.set({}, {}, 7.9)
+      removeHold = addHold('rising', pinHold(() => tl.scrollTrigger, 4.6 / 7.9, 6.3 / 7.9))
       // the pin start is recomputed by Home25D's deferred refresh (sort + refresh)
     }, section)
     return () => {

@@ -26,7 +26,7 @@ export default function Ch2How() {
         scrollTrigger: {
           trigger: sec,
           start: 'top top',
-          end: '+=330%',
+          end: '+=354%',
           pin: true,
           scrub: 0.6,
           invalidateOnRefresh: true,
@@ -55,10 +55,12 @@ export default function Ch2How() {
         .fromTo('.how-beat-3', { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }, 2.1)
         .fromTo('.how-seal', { opacity: 0, scale: 2.3, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.25, ease: 'back.out(2.2)' }, 2.15)
         .to('.how-stage', { autoAlpha: 0, duration: 0.4 }, 2.9)
-      ;[0.4, 1.4, 2.4].forEach((at, i) => {
-        removers.push(addHold(`how-${i}`, pinHold(() => tl.scrollTrigger, at / 3.3, (at + 0.5) / 3.3)))
-      })
-      removers.push(addHold('how', pinHold(() => tl.scrollTrigger, 0.4 / 3.3, 0.9 / 3.3)))
+      // still margins at both pin edges, so the scrub catch-up never rests on a tween
+      tl.shiftChildren(0.12)
+      tl.set({}, {}, 3.54)
+      const beat = (at: number) => pinHold(() => tl.scrollTrigger, (at + 0.12) / 3.54, (at + 0.62) / 3.54)
+      ;[0.4, 1.4, 2.4].forEach((at, i) => removers.push(addHold(`how-${i}`, beat(at))))
+      removers.push(addHold('how', beat(0.4)))
     }, sec)
     return () => {
       removers.forEach((remove) => remove())

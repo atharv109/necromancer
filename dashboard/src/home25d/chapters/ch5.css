@@ -190,5 +190,7 @@
 @media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
   .home25d .ch-spellbook { min-height: 150vh; }
   .home25d .ch-spellbook .sb-stage { position: sticky; top: 0; }
-  .home25d .ch-spellbook .sb-ring-art { animation: none; }
 }
+
+/* a resting beat has nothing moving, on any screen */
+.home25d .ch-spellbook .sb-ring-art { animation: none; }

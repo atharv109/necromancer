@@ -59,6 +59,9 @@ const typing = () => document.activeElement?.matches('input, textarea') ?? false
 const DELAY = 0.18
 const MIN = 0.4
 const MAX = 0.6
+// touch has no Lenis head start on the scrub, so it moves a little sooner
+const TOUCH_DELAY = 0.15
+const TOUCH_MAX = 0.5
 
 export function initSnap(lenis?: Lenis) {
   // debug hook for scripts/snap-check.mjs (harmless in prod)
@@ -85,7 +88,7 @@ export function initSnap(lenis?: Lenis) {
     const from = lenis ? lenis.targetScroll : window.scrollY
     const to = restTarget(from, dir)
     if (to == null) return
-    const duration = gsap.utils.clamp(MIN, MAX, (Math.abs(to - from) / window.innerHeight) * 0.5)
+    const duration = gsap.utils.clamp(MIN, lenis ? MAX : TOUCH_MAX, (Math.abs(to - from) / window.innerHeight) * 0.5)
     if (lenis) {
       lenis.scrollTo(to, { duration, easing: ease })
       return
@@ -103,7 +106,7 @@ export function initSnap(lenis?: Lenis) {
   }
   const arm = () => {
     window.clearTimeout(timer)
-    timer = window.setTimeout(decide, DELAY * 1000)
+    timer = window.setTimeout(decide, (lenis ? DELAY : TOUCH_DELAY) * 1000)
   }
   const onWheel = (event: WheelEvent) => {
     if (!event.deltaY || event.ctrlKey) return

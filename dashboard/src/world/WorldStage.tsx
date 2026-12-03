@@ -1,6 +1,7 @@
 import LayerImage from './LayerImage'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './world.css'
 import { hold } from '../home25d/snap'
 
@@ -41,23 +42,32 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
     const st = { mx: 0, my: 0, tx: 0, ty: 0, drift: 0 }
     if (reduced) dawnRef.current?.closest('.world-stage')?.classList.add('reduced')
 
+    // crossfade endpoints, read from layout only when it changes: a touch scroll
+    // must not read layout every frame
+    const bands: Record<string, [number, number] | null> = {}
+    const measure = () => {
+      for (const [name, from, to] of [['dawn', 'kiro', 'explore'], ['risen', 'demo', 'rising'], ['graves', 'spellbook', 'kiro']]) {
+        const a = journey ? hold(from) : null
+        const b = journey ? hold(to) : null
+        bands[name] = a && b ? [a[1], Math.max(a[1] + 1, b[0])] : null
+      }
+    }
     const apply = () => {
       raf = 0
       const scrollY = window.scrollY
       const p = range > 0 ? scrollY / range : 1
       // on the journey the crossfades run only BETWEEN chapter holds, so a
       // resting page never shows a half-risen dawn
-      const between = (from: string, to: string, fallback: number) => {
-        const a = journey ? hold(from) : null
-        const b = journey ? hold(to) : null
-        return a && b ? band(scrollY, [a[1], Math.max(a[1] + 1, b[0])]) : fallback
+      const between = (name: string, fallback: number) => {
+        const edges = bands[name]
+        return edges ? band(scrollY, edges) : fallback
       }
       if (dawnRef.current)
-        dawnRef.current.style.opacity = between('kiro', 'explore', band(p, DAWN_BAND)).toFixed(3)
+        dawnRef.current.style.opacity = between('dawn', band(p, DAWN_BAND)).toFixed(3)
       if (risenRef.current)
-        risenRef.current.style.opacity = between('demo', 'rising', band(p, RISEN_BAND)).toFixed(3)
+        risenRef.current.style.opacity = between('risen', band(p, RISEN_BAND)).toFixed(3)
       if (journey && gravesRef.current) {
-        gravesRef.current.style.opacity = (1 - between('spellbook', 'kiro', band(p, [0.72, 0.83]))).toFixed(3)
+        gravesRef.current.style.opacity = (1 - between('graves', band(p, [0.72, 0.83]))).toFixed(3)
       }
       st.drift = Math.min(0, -scrollY * 0.018)
       if (!reduced && moonRef.current)
@@ -81,8 +91,11 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
     let raf = 0
     const onResize = () => {
       range = scrollRange()
+      measure()
       onScroll()
     }
+    // pins move holds without resizing anything
+    ScrollTrigger.addEventListener('refresh', onResize)
     // Pin spacers and chapter content can change the journey length without a viewport resize.
     const observer = new ResizeObserver(onResize)
     observer.observe(document.body)
@@ -118,6 +131,7 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      ScrollTrigger.removeEventListener('refresh', onResize)
       observer.disconnect()
       window.removeEventListener('pointermove', onMove)
       if (tick) gsap.ticker.remove(tick)
