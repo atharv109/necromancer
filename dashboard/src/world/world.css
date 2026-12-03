@@ -43,6 +43,11 @@
 .world-ground img, .world-ground-risen img { object-position: center bottom; }
 .world-ground-risen { opacity: 0; }
 
+@media (max-width: 720px) and (max-aspect-ratio: 1/1) {
+  /* The portrait assets carry this fade in their alpha channel already. */
+  .home25d :is(.world-ground, .world-ground-risen) { mask-image: none; }
+}
+
 /* ---------- review B: light + vignette ---------- */
 /* the cursor light lives INSIDE the fixed stage (z 0, under every .ch content
    layer at z 1), so it can never cover text — review round 3 E's constraint.
