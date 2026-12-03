@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useData, packageKey, packageShard } from '../../catalog'
 import { refreshAll } from '../Home25D'
+import { addHold, sectionHold } from '../snap'
 import './ch3.css'
 
 type EzPkg = {
@@ -38,6 +39,9 @@ export default function Ch3Ezodf() {
     `${after ?? '…'} pass. Tests untouched.`,
   ]
 
+  // the sticky stretch is the rest zone: captions switch instantly inside it
+  useLayoutEffect(() => addHold('demo', sectionHold(section.current!)), [])
+
   useLayoutEffect(() => {
     if (!section.current || !tally.current || before == null || after == null) return
     const sec = section.current
@@ -67,13 +71,13 @@ export default function Ch3Ezodf() {
 
         const counter = { value: before }
         gsap.timeline()
-          .to('.demo-ring', { rotation: 360, duration: 1.4, ease: 'power2.inOut' }, 0)
-          .to('.demo-crack', { opacity: 0, scale: 1.12, duration: 0.8 }, 0.15)
+          .to('.demo-ring', { rotation: 360, duration: 0.8, ease: 'power2.inOut' }, 0)
+          .to('.demo-crack', { opacity: 0, scale: 1.12, duration: 0.5 }, 0.1)
           .to(counter, {
-            value: after, duration: 1, ease: 'power1.inOut',
+            value: after, duration: 0.65, ease: 'power1.inOut',
             onUpdate: () => { counterText.textContent = String(Math.round(counter.value)) },
-          }, 0.2)
-          .fromTo('.demo-seal', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4 }, 0.9)
+          }, 0.1)
+          .fromTo('.demo-seal', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3 }, 0.5)
       })
     }, sec)
     raise.current = () => ctx.raise()
