@@ -130,6 +130,9 @@ html:has(.home25d) { overflow-x: clip; }
 .home25d .rail button span { opacity: 0; transition: opacity .25s; }
 .home25d .rail button.active span, .home25d .rail button:hover span { opacity: 1; }
 @media (max-width: 720px) { .home25d .rail button span { display: none; } }
+/* phone: the diamonds sit on top of chapter text (they overlap ch5's intro
+   sentence at 390px) — hide the rail entirely on narrow screens */
+@media (max-width: 720px) { .home25d .rail { display: none; } }
 
 /* ---------- footer note ---------- */
 /* home-route footer: keeps its links but continues the dawn scene — transparent

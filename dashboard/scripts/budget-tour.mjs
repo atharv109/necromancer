@@ -46,6 +46,11 @@ try {
       await page.screenshot({ path: path.join(out, `${tag}-${name}.png`) })
     }
     await page.screenshot({ path: path.join(out, `${tag}-final.png`) })
+    const sw = await page.evaluate(() => {
+      window.scrollTo(0, 0)
+      return document.documentElement.scrollWidth
+    })
+    console.log(`${tag}: scrollWidth=${sw} (viewport ${vp.width})`)
     await page.close()
     console.log(`${tag}: pass complete`)
   }

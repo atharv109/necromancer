@@ -8,7 +8,11 @@ import './ch3.css'
 type Counts = { passed?: number; failed?: number; errors?: number }
 type EzPkg = {
   name: string
-  preFunnel?: { baseline?: { passed?: number }; after?: Counts }
+  preFunnel?: {
+    baseline?: { passed?: number; errors?: number; first_error?: string }
+    after?: Counts
+  }
+  ruleChips?: { id: string; title: string; url: string }[]
 }
 
 gsap.registerPlugin(ScrollTrigger)
@@ -25,6 +29,11 @@ export default function Ch3Ezodf() {
   const record = data?.data && Object.hasOwn(data.data, ezKey) ? data.data[ezKey] : undefined
   const before = record?.preFunnel?.baseline?.passed ?? 0
   const after = record?.preFunnel?.after?.passed ?? 0
+  // WHY beats (review item 5): every value from the record — the crashing test
+  // file count, the missing module name derived from first_error, the rule id.
+  const errCount = record?.preFunnel?.baseline?.errors
+  const whyModule = record?.preFunnel?.baseline?.first_error?.match(/No module named '([^']+)'/)?.[1]
+  const rule = record?.ruleChips?.[0]?.id
 
   const reveal = () => {
     const sec = section.current
@@ -44,6 +53,7 @@ export default function Ch3Ezodf() {
       const crack = sec.querySelector('.demo-crack')
       if (crack) gsap.set(crack, { opacity: 0 })
       if (tally) tally.textContent = String(after)
+      sec.querySelectorAll('.demo-why-beat').forEach((b) => b.classList.add('shown'))
       const btn = sec.querySelector('.raise-btn') as HTMLButtonElement | null
       if (btn) btn.disabled = true
       return
@@ -79,6 +89,15 @@ export default function Ch3Ezodf() {
     if (!sec) return
     const ctx = gsap.context(() => {
       ScrollTrigger.create({ trigger: sec, start: 'top 65%', once: true, onEnter: () => reveal() })
+      // the WHY is staged as scroll beats, one per threshold (review item 5)
+      sec.querySelectorAll<HTMLElement>('.demo-why-beat').forEach((beat, i) => {
+        ScrollTrigger.create({
+          trigger: sec,
+          start: `top ${62 - i * 9}%`,
+          once: true,
+          onEnter: () => beat.classList.add('shown'),
+        })
+      })
     }, sec)
     return () => ctx.revert()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -104,6 +123,18 @@ export default function Ch3Ezodf() {
         <p className="demo-caption">
           The fix: ezodf used lxml but never declared it. One rule declared it. Its {after} tests, untouched, now pass.
         </p>
+        {/* the WHY, in plain words, staged as scroll beats (review item 5);
+            every number comes from the ezodf record in the import */}
+        <div className="demo-why">
+          {whyModule && <p className="demo-why-beat">{whyModule} was never declared.</p>}
+          <p className="demo-why-beat">
+            All {errCount != null ? errCount : '…'} test files crash before a single test runs.
+          </p>
+          <p className="demo-why-beat">
+            One rule declares it{rule ? <> — <span className="demo-rule-chip">{rule}</span></> : '.'}
+          </p>
+          <p className="demo-why-beat">{after} pass. Tests untouched.</p>
+        </div>
       </div>
     </section>
   )

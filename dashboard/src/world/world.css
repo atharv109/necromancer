@@ -13,13 +13,24 @@
 /* dawn crossfades in on total scroll progress; starts under the night plate */
 .world-dawn { opacity: 0; }
 .world-dawn > img { height: 112%; object-position: center 72%; }
-/* the ground line: dark graves until the rising chapter's region, then risen */
-.world-ground, .world-ground-risen { inset: auto 0 0 0; height: 34vh; }
+/* the ground line: dark graves until the rising chapter's region, then risen.
+   The strip carries its own painted horizon, so feather its top edge into the
+   sky/hills behind it — a hard line here reads as a scene cut */
+.world-ground, .world-ground-risen {
+  inset: auto 0 0 0; height: 34vh;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+}
 .world-ground > img, .world-ground-risen > img { object-position: center bottom; }
 .world-ground-risen { opacity: 0; }
 
 /* ---------- shared grain ---------- */
+/* explicit width/height REQUIRED: an svg is a replaced element with an
+   intrinsic 300x150 size, so inset:-100px alone leaves it at 300x150 and the
+   grain paints only a 200x50 patch at the viewport's top-left corner on every
+   screen (the user review's mystery rectangle) */
 .world-grain {
-  position: fixed; inset: -100px; z-index: 85; pointer-events: none;
+  position: fixed; inset: -100px; width: calc(100% + 200px); height: calc(100% + 200px);
+  z-index: 85; pointer-events: none;
   opacity: .5; mix-blend-mode: overlay;
 }

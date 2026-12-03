@@ -4,7 +4,10 @@ import { readdirSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 // node_modules is a junction to the main checkout on this machine; without this
-// allowance the dev server 403s @fontsource woff2 files served through it
+// allowance the dev server 403s @fontsource woff2 files served through it.
+// The project root stays first: fs.allow REPLACES vite's default allow list,
+// and without the root the server 403s index.html in every worktree.
+const projectRoot = fileURLToPath(new URL('./', import.meta.url))
 const nodeModules = fileURLToPath(new URL('./node_modules/', import.meta.url))
 let realNodeModules = nodeModules
 try {
@@ -16,7 +19,7 @@ try {
 export default defineConfig({
   server: {
     fs: {
-      allow: [nodeModules, realNodeModules],
+      allow: [projectRoot, nodeModules, realNodeModules],
     },
   },
   plugins: [

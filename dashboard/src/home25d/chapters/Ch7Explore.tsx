@@ -4,6 +4,7 @@ import { useData, packageUrl } from '../../catalog'
 import './ch7.css'
 
 type SearchRow = [name: string, version: string, verdict: string]
+type IndexData = { stages: { label: string; count: number }[] }
 
 const REPO = 'https://github.com/atharv109/necromancer'
 const MAX_RESULTS = 8
@@ -19,9 +20,11 @@ export default function Ch7Explore() {
   const rootRef = useRef<HTMLElement>(null)
   const [searchOn, setSearchOn] = useState(false)
   const [query, setQuery] = useState('')
+  const idx = useData<IndexData>('index.json')
   // search.json is ~4.8 MB; only fetch it once the chapter is actually entered
   const searchResult = useData<SearchRow[]>(searchOn ? 'search.json' : null)
   const rows = searchResult?.data
+  const checked = idx?.data?.stages?.find((s) => s.label === 'Checked')?.count
 
   useLayoutEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -61,7 +64,6 @@ export default function Ch7Explore() {
         .from('.explore-head', { opacity: 0, y: 36, ease: 'power2.out', stagger: 0.1 }, 0.08)
         .from('.explore-plaque', { opacity: 0, y: 48, ease: 'power2.out' }, 0.3)
         .from('.explore-links a', { opacity: 0, y: 30, ease: 'power2.out', stagger: 0.08 }, 0.46)
-        .from('.explore-ghost', { opacity: 0, x: 60, ease: 'power2.out' }, 0.4)
     }, rootRef)
     return () => ctx.revert()
   }, [])
@@ -133,7 +135,11 @@ export default function Ch7Explore() {
             </a>
             <a className="explore-door" href="/ledger">
               <span className="door-title">The full ledger</span>
-              <span className="door-sub">All {rows ? rows.length.toLocaleString() : '…'} packages, one by one</span>
+              <span className="door-sub">
+                {rows && checked != null
+                  ? `${rows.length.toLocaleString()} packages: the ${checked.toLocaleString()} the funnel checked, plus ${(rows.length - checked).toLocaleString()} revived before it`
+                  : 'Every package, one by one'}
+              </span>
             </a>
             <a className="explore-door" href="https://example.org/necromancer-video-placeholder" data-placeholder="true" onClick={(e) => e.preventDefault()}>
               <span className="door-title">The video</span>
