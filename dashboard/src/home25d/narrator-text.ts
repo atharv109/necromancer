@@ -12,12 +12,12 @@ export type ChapterKey = 'hero' | 'how' | 'demo' | 'rising' | 'spellbook' | 'kir
 
 /** One plain-words line per chapter, shown while that chapter is in view. */
 export const SPEECH: Record<ChapterKey, string> = {
-  hero: 'Welcome. {stages.brokeOn313} packages broke when Python grew up. I bring them back.',
+  hero: 'Welcome. {stages.brokeOn313} packages broke when Python grew up. I bring back the ones I can prove.',
   how: 'Find what broke. One spell. Then the package’s own tests judge the result.',
   demo: 'Watch: ezodf died of a dependency it never declared. {ezodf.before} tests passing… the spell… {ezodf.after}.',
-  rising: '{broughtBack.total} graves glow tonight. Each one’s own tests pass again on Python 3.13.',
+  rising: '{broughtBack.total} graves glow tonight. Each one works on Python 3.13 the way it did in its era.',
   spellbook: 'Every spell mends exactly one kind of break. {spells.count} runes — pick one.',
-  kiro: 'Kiro wrote my rules before I cast them, and guards the tests while I work.',
+  kiro: 'Kiro holds my rules as specs, and guards the tests while I work.',
   explore: 'Sunrise. Search any package — every verdict is on the record.',
 }
 
@@ -48,6 +48,7 @@ export type NarratorData = {
   causes?: { total: number; unknown: number }
   refusals?: { total: number; reasons: { text: string; count: number }[] }
   versioneer?: { rows: unknown[] }
+  kiro?: { totals?: { specs?: number } }
   ezodf?: { before?: { passed?: number }; after?: { passed?: number } }
 }
 
@@ -112,6 +113,8 @@ export function resolveTemplate(text: string, data: NarratorData): string {
     'versioneer.rows': data.versioneer?.rows?.length,
     'versioneer.otherFiles': data.versioneer?.rows?.length !== undefined && spell('r012')
       ? spell('r012')!.souls - data.versioneer.rows.length : undefined,
+    // spec count (12 rule specs + c001 behavior-match), same figure /kiro shows
+    'specs': data.kiro?.totals?.specs,
     // ezodf
     'ezodf.before': data.ezodf?.before?.passed,
     'ezodf.after': data.ezodf?.after?.passed,
@@ -129,19 +132,20 @@ export const QUESTIONS: { q: string; a: string }[] = [
   {
     q: 'What does Necromancer do?',
     a: 'It finds Python packages that worked in an older Python era and still carry their own '
-      + 'test suite, then fixes their source — never their tests — until that same original test '
-      + 'suite passes on Python 3.13. For {broughtBack.total} packages, their own tests pass again.',
+      + 'test suite, then fixes their source (only a fixed list of old-idiom rewrites ever '
+      + 'touches a test) until that same original test suite behaves on Python 3.13 the way it '
+      + 'did in its era. {broughtBack.total} packages came back.',
   },
   {
     q: 'What does “revived” mean?',
     a: 'Its original tests failed on Python 3.13, spells fixed the package’s source only, and '
-      + 'the same untouched tests pass again on Python 3.13. {broughtBack.revived} packages are '
+      + 'the same tests pass again on Python 3.13. {broughtBack.revived} packages are '
       + 'plain revived.',
   },
   {
     q: 'What does “tests modernized” mean?',
     a: 'Its tests failed only because they were written in old Python idiom (for example '
-      + 'assertEquals). A short, fixed list of renames — the Modernizing Quill — rewrote the '
+      + 'assertEquals). A short, fixed list of old-idiom rewrites — the Modernizing Quill — rewrote the '
       + 'tests’ wording, never an expected value, never a removed or loosened assertion, and a '
       + 'verifier re-applied the same transforms to the pristine tests and got byte-identical '
       + 'files with the same test and assertion counts. {broughtBack.testsModernized} packages '
@@ -149,21 +153,21 @@ export const QUESTIONS: { q: string; a: string }[] = [
   },
   {
     q: 'What does “restored to era” mean?',
-    a: 'The fix was to give the package the runtime of its own era (the dependency set it was '
-      + 'written against). Its original tests then pass on Python 3.13 in that restored era. '
-      + '{broughtBack.restoredToEra} packages were restored this way.',
+    a: 'Some packages had a few failing tests even back in their own era. After the fix, they '
+      + 'fail exactly the same tests on Python 3.13 that they failed then, matched test by '
+      + 'test: no new failures, and nothing that passed then fails now. '
+      + '{broughtBack.restoredToEra} packages came back this way.',
   },
   {
     q: 'Are the tests changed?',
     a: 'Here is exactly what the run records show — no more. Of {integrity.modernized.total} '
       + 'modernized packages, {integrity.modernized.verifierByteIdentical} carry the verifier '
       + 'clause: “a verifier re-applied the same transforms to the pristine tests and got '
-      + 'byte-identical files with the same test and assertion counts”. Of '
-      + '{integrity.revived.total} plain revivals, {integrity.revived.checksumVerified} records '
-      + 'carry “test files checksum-verified unchanged”; the remaining '
-      + '{integrity.revived.noClaim} do not state an integrity claim in the import. The '
-      + '{integrity.era.total} restored-to-era records carry no integrity evidence either. The '
-      + 'rule behind it all — “Never modify a package’s tests… frozen byte-for-byte” — is '
+      + 'byte-identical files with the same test and assertion counts”. The '
+      + '{integrity.revived.total} plain revivals — all {integrity.revived.checksumVerified} of '
+      + 'them — carry “test files checksum-verified unchanged” in their run records. The '
+      + '{integrity.era.total} restored-to-era records carry no integrity evidence. The rule '
+      + 'behind it all — “Never modify a package’s tests… frozen byte-for-byte” — is '
       + '.kiro/steering/migration-policy.md, and the hook .kiro/hooks/block-test-writes.py '
       + 'blocks test-file writes at edit time.',
   },
@@ -171,8 +175,8 @@ export const QUESTIONS: { q: string; a: string }[] = [
     q: 'Why only {broughtBack.total}? Isn’t that ~8%?',
     a: 'The funnel: {stages.pool} packages pooled → {stages.checked} checked → {stages.withTests} '
       + 'ship tests at all → {stages.workedOn38} worked on Python 3.8 → {stages.brokeOn313} of '
-      + 'those break on Python 3.13 → {broughtBack.total} brought back, their own tests passing again. That is {broughtBack.total} of {stages.brokeOn313} — the only packages that '
-      + 'were ever sick. Another {verdicts.alreadyWorks} never died at all. Every verdict is on '
+      + 'those break on Python 3.13 → {broughtBack.total} brought back. That is {broughtBack.total} of '
+      + '{stages.brokeOn313}. Another {verdicts.alreadyWorks} never died at all. Every verdict is on '
       + 'GitHub: https://github.com/atharv109/necromancer',
   },
   {
@@ -185,7 +189,7 @@ export const QUESTIONS: { q: string; a: string }[] = [
   },
   {
     q: 'What are the twelve spells?',
-    a: '{spells.count} closed rules, each spec’d before it was cast. The heavy lifters: the '
+    a: '{spells.count} closed rules, each rule has a written spec in .kiro/specs. The heavy lifters: the '
       + 'versioneer spell — one stale versioneer.py file broke {versioneer.rows} packages; the '
       + 'spell raised {spells.versioneerSouls} in all ({versioneer.otherFiles} of them fixed in '
       + 'files other than versioneer.py) — plus the pkg_resources rite, the forgotten-dependency '
@@ -206,9 +210,9 @@ export const QUESTIONS: { q: string; a: string }[] = [
   {
     q: 'What did Kiro do?',
     a: 'Kiro steered the build: one binding migration policy that refuses to edit a test, a '
-      + 'written spec for every spell before casting ({spells.count} rule specs plus the '
-      + 'behavior-match study), and hooks that block test-file writes. /kiro shows the real '
-      + 'files.',
+      + 'written spec in .kiro/specs for each of the {spells.count} rules, the test modernizer '
+      + 'and the behavior-match study ({specs} in all), and hooks that block test-file writes. '
+      + '/kiro shows the real files.',
   },
   {
     q: 'How do I run it?',
@@ -220,8 +224,8 @@ export const QUESTIONS: { q: string; a: string }[] = [
     q: 'What do the funnel numbers mean?',
     a: 'Each stage narrows the pool: of {stages.pool} packages, {stages.checked} were checked, '
       + '{stages.withTests} ship tests at all (most don’t), {stages.workedOn38} ran in the 3.8 '
-      + 'era, {stages.brokeOn313} of those break on 3.13 — the only ones that can ever be '
-      + 'revived — and for {broughtBack.total}, their own tests pass again. Hover any stage on /score for its '
+      + 'era, {stages.brokeOn313} of those break on 3.13 — the ones that needed reviving — and '
+      + '{broughtBack.total} brought back. Hover any stage on /score for its '
       + 'exact source and definition.',
   },
   {

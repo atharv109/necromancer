@@ -36,6 +36,7 @@ export default function Narrator() {
   const causes = useData<NarratorData['causes']>('causes.json')
   const refusals = useData<NarratorData['refusals']>('refusals.json')
   const versioneer = useData<NarratorData['versioneer']>('versioneer.json')
+  const kiro = useData<NarratorData['kiro']>('kiro.json')
 
   // The ezodf shard (~1 MB) loads on first need: entering the demo chapter or opening the panel.
   const [ezodfPath, setEzodfPath] = useState<string | null>(null)
@@ -46,7 +47,7 @@ export default function Narrator() {
 
   const data: NarratorData = {
     index: index?.data, spells: spells?.data, causes: causes?.data,
-    refusals: refusals?.data, versioneer: versioneer?.data,
+    refusals: refusals?.data, versioneer: versioneer?.data, kiro: kiro?.data,
     ezodf: ezodfShard?.data?.[packageKey('ezodf')],
   }
 
@@ -110,7 +111,7 @@ export default function Narrator() {
                   className="narrator-chip"
                   aria-expanded={selected === i}
                   onClick={() => setSelected((sel) => (sel === i ? null : i))}
-                >{q}</button>
+                >{resolveTemplate(q, data)}</button>
                 {selected === i && <p className="narrator-answer">{linkify(resolveTemplate(a, data))}</p>}
               </li>
             ))}

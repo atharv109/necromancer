@@ -393,6 +393,11 @@ const versioneerSpec = [...eventsByRun.values()].flatMap((run) => run.rules)
   .find((event) => event.rule_id === configParser)
 write('versioneer.json', { rule: versioneerSpec?.title ?? versioneerTitle, url: ruleLinks[configParser], rows: versioneer })
 
+// Claim phrases the run records can prove. VERIFIER_CLAUSE is the exact wording the
+// Modernizing Quill records carry.
+const VERIFIER_CLAUSE =
+  'a verifier re-applied the same transforms to the pristine tests and got byte-identical files with the same test and assertion counts'
+
 const featured = []
 const shards = Array.from({ length: 64 }, () => Object.create(null))
 const search = []
@@ -416,6 +421,14 @@ for (const [key, record] of [...packages].sort(([a], [b]) => a < b ? -1 : a > b 
   }
   record.firstError = original?.baseline?.first_error || original?.error || record.revive?.error
   record.ruleChips = ruleChips(run)
+  // Integrity claim: the saved-first reason strings, PLUS the recorded verdict of every run
+  // of this package — some revives only state the claim in the verdict event of a re-run.
+  const claims = [record.revive?.reason, record.rerun?.reason, record.preFunnel?.reason,
+    ...[record.revive?.run_id, record.rerun?.run_id, record.final?.run_id, ...(record.preRuns ?? [])]
+      .map((id) => eventsByRun.get(id)?.verdict?.reason)].filter(Boolean)
+  record.integrityClaim = claims.some((reason) => reason.includes('checksum-verified unchanged'))
+    ? 'checksum-verified unchanged'
+    : claims.some((reason) => reason.includes(VERIFIER_CLAUSE)) ? VERIFIER_CLAUSE : undefined
   if (runTier === 'revived (tests modernized)') {
     const spec = specs.find(({ shortId }) => shortId === 't001')
     record.ruleChips.push({ id: 't001', title: 'Test modernizer', url: spec?.url })
@@ -428,9 +441,8 @@ for (const [key, record] of [...packages].sort(([a], [b]) => a < b ? -1 : a > b 
 for (const [shard, records] of shards.entries()) write(`packages/${shard}.json`, records)
 
 // Test-integrity coverage over the brought-back packages, computed from the run records:
-// what each tier's own reason string actually proves, so the site never overclaims.
-const VERIFIER_CLAUSE =
-  'a verifier re-applied the same transforms to the pristine tests and got byte-identical files with the same test and assertion counts'
+// what each tier's own records actually prove, so the site never overclaims. The claim is
+// the revive/rerun/preFunnel reason strings PLUS each run's recorded verdict (see above).
 const integrity = {
   revived: { total: 0, checksumVerified: 0 },
   modernized: { total: 0, verifierByteIdentical: 0 },
@@ -438,16 +450,16 @@ const integrity = {
 }
 for (const record of packages.values()) {
   if (!broughtTiers.includes(record.runTier)) continue
-  const reason = record.revive?.reason ?? record.rerun?.reason ?? record.preFunnel?.reason ?? ''
+  const claim = record.integrityClaim
   if (record.runTier === 'revived') {
     integrity.revived.total++
-    if (reason.includes('checksum-verified unchanged')) integrity.revived.checksumVerified++
+    if (claim === 'checksum-verified unchanged') integrity.revived.checksumVerified++
   } else if (record.runTier === 'revived (tests modernized)') {
     integrity.modernized.total++
-    if (reason.includes(VERIFIER_CLAUSE)) integrity.modernized.verifierByteIdentical++
+    if (claim === VERIFIER_CLAUSE) integrity.modernized.verifierByteIdentical++
   } else if (record.runTier === 'restored to era') {
     integrity.era.total++
-    if (reason.includes('checksum-verified unchanged') || reason.includes('byte-identical files')) integrity.era.anyEvidence++
+    if (claim) integrity.era.anyEvidence++
   }
 }
 write('index.json', { ...indexData, integrity })

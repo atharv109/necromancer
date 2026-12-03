@@ -22,6 +22,8 @@ type PkgRecord = {
   killer?: string
   refusal?: string
   runTier?: string
+  /** Integrity claim the import proved (revive/rerun reason OR a run verdict), if any. */
+  integrityClaim?: string
   firstError?: string
   before?: Counts
   after?: Counts
@@ -79,7 +81,7 @@ export function VerdictHead({ pkg }: { pkg: PkgRecord }) {
             </span>
           </p>
         )}
-        <IntegrityLine reason={reason} />
+        <IntegrityLine reason={pkg.integrityClaim ?? reason} />
       </div>
     </section>
   )
