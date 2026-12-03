@@ -298,8 +298,16 @@ const stages = [
   ['Broke on 3.13', broke, 'revive.jsonl + rerun.jsonl + final-rerun.jsonl + pre-funnel events', 'run_id, status', 'latest_results overlays reruns; funnel_rows counts run IDs with status other than already_works'],
   ['Brought back', Object.values(broughtBack).reduce((sum, count) => sum + count, 0), 'revive.jsonl + rerun.jsonl + final-rerun.jsonl + runs events', 'run_id, tier', 'Brought back by tier counts latest results with a run ID and a BROUGHT_BACK tier'],
 ].map(([label, count, source, field, definition]) => ({ label, count, source, field, definition }))
-const funnelCommit = execFileSync('git', ['rev-parse', ref], { encoding: 'utf8' }).trim()
-const indexData = { stages, broughtBack, alive, verdicts, ran, funnelRef: ref, funnelCommit }
+const funnelCommit = execFileSync('git', ['rev-parse', ref], options).trim()
+// Provenance (user review 2, item 3): computed from git at import time, never typed in.
+// engineTree is the engine/ subtree of the same ref the funnel rows are read from;
+// report.py is its blob id at that ref; this importer is its blob id at the committed
+// version (HEAD) that run of the import itself.
+const engineTree = execFileSync('git', ['rev-parse', `${ref}:engine`], options).trim()
+const reportPy = execFileSync('git', ['rev-parse', `${ref}:probe/funnel/report.py`], options).trim()
+const importDataMjs = execFileSync('git', ['rev-parse', 'HEAD:dashboard/scripts/import-data.mjs'], options).trim()
+const provenance = { engineTree, reportPy, importDataMjs }
+const indexData = { stages, broughtBack, alive, verdicts, ran, funnelRef: ref, funnelCommit, provenance }
 write('index.json', indexData)
 
 const repo = 'https://github.com/atharv109/necromancer'
@@ -531,7 +539,9 @@ function prune(directory, prefix = '') {
 let bytes = 0
 for (const [path, value] of output) {
   const file = join(destination, path)
-  if (!existsSync(file) || readFileSync(file, 'utf8') !== value) {
+  // Compare line-ending-insensitively so a run whose content is unchanged leaves the
+  // working-tree bytes exactly as they are (the review requires byte-identical files).
+  if (!existsSync(file) || readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== value) {
     mkdirSync(join(file, '..'), { recursive: true })
     writeFileSync(file, value)
   }

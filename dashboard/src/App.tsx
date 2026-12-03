@@ -1,9 +1,8 @@
 import { lazy, Suspense, useLayoutEffect } from 'react'
-import { BrowserRouter, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
+import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import Graveyard from './pages/Graveyard'
 import Home25D from './home25d/Home25D'
 
-const Scoreboard = lazy(() => import('./pages/Scoreboard'))
 const PackagePage = lazy(() => import('./pages/PackagePage'))
 const Kiro = lazy(() => import('./pages/Kiro'))
 const Versioneer = lazy(() => import('./pages/Versioneer'))
@@ -39,7 +38,7 @@ export default function App() {
       <a className="skip-link" href="#content">Skip to content</a>
       <nav className="site-nav" aria-label="Necropolis">
         <NavLink className="brand" to="/" end>Necromancer</NavLink>
-        <NavLink to="/score">The Register</NavLink>
+        <NavLink to="/ledger">The Register</NavLink>
         <NavLink to="/versioneer">The Crypt</NavLink>
         <NavLink to="/kiro">The Grimoire</NavLink>
         <a href={`${REPO}/blob/main/DEVLOG.md`}>Devlog</a>
@@ -48,7 +47,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home25D />} />
           <Route path="/ledger" element={<Graveyard />} />
-          <Route path="/score" element={<Scoreboard />} />
+          <Route path="/score" element={<Navigate to="/ledger" replace />} />
           <Route path="/pkg/:name" element={<PackagePage />} />
           <Route path="/versioneer" element={<Versioneer />} />
           <Route path="/kiro" element={<Kiro />} />

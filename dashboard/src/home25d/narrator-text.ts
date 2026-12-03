@@ -194,7 +194,7 @@ export const QUESTIONS: { q: string; a: string }[] = [
       + 'spell raised {spells.versioneerSouls} in all ({versioneer.otherFiles} of them fixed in '
       + 'files other than versioneer.py) — plus the pkg_resources rite, the forgotten-dependency '
       + 'summoning and the collections.abc translocation. Each spell mends exactly one kind of '
-      + 'break. The full book is at /score and on GitHub.',
+      + 'break. The full book is at /ledger and on GitHub.',
   },
   {
     q: 'Can’t you save the rest?',
@@ -225,7 +225,7 @@ export const QUESTIONS: { q: string; a: string }[] = [
     a: 'Each stage narrows the pool: of {stages.pool} packages, {stages.checked} were checked, '
       + '{stages.withTests} ship tests at all (most don’t), {stages.workedOn38} ran in the 3.8 '
       + 'era, {stages.brokeOn313} of those break on 3.13 — the ones that needed reviving — and '
-      + '{broughtBack.total} brought back. Hover any stage on /score for its '
+      + '{broughtBack.total} brought back. Hover or tap any stage on /ledger for its '
       + 'exact source and definition.',
   },
   {
