@@ -15,7 +15,7 @@ export const SPEECH: Record<ChapterKey, string> = {
   hero: 'Welcome. {stages.brokeOn313} packages broke when Python grew up. I bring them back.',
   how: 'Find what broke. One spell. Then the package’s own tests judge the result.',
   demo: 'Watch: ezodf died of a dependency it never declared. {ezodf.before} tests passing… the spell… {ezodf.after}.',
-  rising: '{broughtBack.total} graves glow tonight. Each one proven by its own tests, untouched.',
+  rising: '{broughtBack.total} graves glow tonight. Each one’s own tests pass again on Python 3.13.',
   spellbook: 'Every spell mends exactly one kind of break. {spells.count} runes — pick one.',
   kiro: 'Kiro wrote my rules before I cast them, and guards the tests while I work.',
   explore: 'Sunrise. Search any package — every verdict is on the record.',
@@ -78,6 +78,10 @@ export function resolveTemplate(text: string, data: NarratorData): string {
     'broughtBack.testsModernized': broughtBack['revived (tests modernized)'],
     'broughtBack.restoredToEra': broughtBack['restored to era'],
     'verdicts.alreadyWorks': data.index?.verdicts?.already_works,
+    'verdicts.aliveMatchesEra': data.index?.verdicts?.['alive (matches era)'],
+    'verdicts.failed': data.index?.verdicts?.failed,
+    'verdicts.blocked': data.index?.verdicts?.blocked,
+    'verdicts.partial': data.index?.verdicts?.partial,
     // spells
     'spells.count': data.spells?.length,
     'spells.versioneerSouls': spell('r012')?.souls,
@@ -126,7 +130,7 @@ export const QUESTIONS: { q: string; a: string }[] = [
     q: 'What does Necromancer do?',
     a: 'It finds Python packages that worked in an older Python era and still carry their own '
       + 'test suite, then fixes their source — never their tests — until that same original test '
-      + 'suite passes on Python 3.13. {broughtBack.total} packages are proven brought back so far.',
+      + 'suite passes on Python 3.13. For {broughtBack.total} packages, their own tests pass again.',
   },
   {
     q: 'What does “revived” mean?',
@@ -151,7 +155,7 @@ export const QUESTIONS: { q: string; a: string }[] = [
   },
   {
     q: 'Are the tests changed?',
-    a: 'Here is exactly what the run records prove — no more. Of {integrity.modernized.total} '
+    a: 'Here is exactly what the run records show — no more. Of {integrity.modernized.total} '
       + 'modernized packages, {integrity.modernized.verifierByteIdentical} carry the verifier '
       + 'clause: “a verifier re-applied the same transforms to the pristine tests and got '
       + 'byte-identical files with the same test and assertion counts”. Of '
@@ -167,8 +171,7 @@ export const QUESTIONS: { q: string; a: string }[] = [
     q: 'Why only {broughtBack.total}? Isn’t that ~8%?',
     a: 'The funnel: {stages.pool} packages pooled → {stages.checked} checked → {stages.withTests} '
       + 'ship tests at all → {stages.workedOn38} worked on Python 3.8 → {stages.brokeOn313} of '
-      + 'those break on Python 3.13 → {broughtBack.total} brought back, proven by each package’s '
-      + 'own tests. That is {broughtBack.total} of {stages.brokeOn313} — the only packages that '
+      + 'those break on Python 3.13 → {broughtBack.total} brought back, their own tests passing again. That is {broughtBack.total} of {stages.brokeOn313} — the only packages that '
       + 'were ever sick. Another {verdicts.alreadyWorks} never died at all. Every verdict is on '
       + 'GitHub: https://github.com/atharv109/necromancer',
   },
@@ -191,14 +194,14 @@ export const QUESTIONS: { q: string; a: string }[] = [
   },
   {
     q: 'Can’t you save the rest?',
-    a: 'The register keeps the honest ledger: {refusals.total} of the {causes.total} packages '
-      + 'that break with their tests remain below ground. The refusal reasons, itemised from '
-      + 'the record: {refusals.noSpell} — no spell in the book matches the break it still '
-      + 'suffers on Python 3.13; {refusals.testFile} — its break lives inside a test file, and '
-      + 'we never rewrite tests; {refusals.outsideSource} — its fix would reach outside the '
-      + 'package’s own source, so we stood down. {refusals.other} fall into smaller refusal '
-      + 'categories. Separately: {causes.unknown} of those deaths have no cause named on '
-      + 'record — a different ledger again, not a part of the refusal counts.',
+    a: 'The verdicts partition the {stages.brokeOn313} packages that broke on Python 3.13. '
+      + '{broughtBack.total} were brought back — {broughtBack.revived} plainly revived, '
+      + '{broughtBack.testsModernized} with their tests modernized, {broughtBack.restoredToEra} '
+      + 'restored to their era. {verdicts.aliveMatchesEra} already behave exactly as they did '
+      + 'in their era — they fail on Python 3.13 the same way they failed then, so there was '
+      + 'nothing new to fix. Of the rest, {verdicts.failed} failed, {verdicts.blocked} were '
+      + 'blocked, and {verdicts.partial} was partly fixed. Every refusal reason is itemised on '
+      + '/ledger.',
   },
   {
     q: 'What did Kiro do?',
@@ -218,7 +221,13 @@ export const QUESTIONS: { q: string; a: string }[] = [
     a: 'Each stage narrows the pool: of {stages.pool} packages, {stages.checked} were checked, '
       + '{stages.withTests} ship tests at all (most don’t), {stages.workedOn38} ran in the 3.8 '
       + 'era, {stages.brokeOn313} of those break on 3.13 — the only ones that can ever be '
-      + 'revived — and {broughtBack.total} are proven back. Hover any stage on /score for its '
+      + 'revived — and for {broughtBack.total}, their own tests pass again. Hover any stage on /score for its '
       + 'exact source and definition.',
+  },
+  {
+    q: 'What’s next?',
+    a: 'Next: a one-line install so anyone can run necro revive, fixes sent back to the '
+      + 'original projects as pull requests with their proof attached, new rules mined from '
+      + 'the failures, and a fresh run every time Python releases a new version.',
   },
 ]

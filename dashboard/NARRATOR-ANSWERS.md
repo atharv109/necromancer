@@ -44,9 +44,9 @@ on 2026-12-02 produced exactly the values in the last column. Nothing above is t
 
 **Template:** It finds Python packages that worked in an older Python era and still carry
 their own test suite, then fixes their source — never their tests — until that same original
-test suite passes on Python 3.13. {broughtBack.total} packages are proven brought back so far.
+test suite passes on Python 3.13. For {broughtBack.total} packages, their own tests pass again.
 
-**Resolved:** … 280 packages are proven brought back so far.
+**Resolved:** … For 280 packages, their own tests pass again.
 
 ## 2. What does "revived" mean?
 
@@ -98,8 +98,8 @@ integrity claim; the 21 restored-to-era records carry no integrity evidence eith
 
 **Template:** The funnel: {stages.pool} packages pooled → {stages.checked} checked →
 {stages.withTests} ship tests at all → {stages.workedOn38} worked on Python 3.8 →
-{stages.brokeOn313} of those break on Python 3.13 → {broughtBack.total} brought back, proven
-by each package's own tests. That is {broughtBack.total} of {stages.brokeOn313} — the only
+{stages.brokeOn313} of those break on Python 3.13 → {broughtBack.total} brought back, their
+own tests pass again. That is {broughtBack.total} of {stages.brokeOn313} — the only
 packages that were ever sick. Another {verdicts.alreadyWorks} never died at all. Every
 verdict is on GitHub.
 
@@ -129,19 +129,25 @@ in all (2 of them fixed in files other than versioneer.py).
 
 ## 9. Can't you save the rest?
 
-**Template:** The register keeps the honest ledger: {refusals.total} of the {causes.total}
-packages that break with their tests remain below ground. The refusal reasons, itemised from
-the record: {refusals.noSpell} — no spell in the book matches the break it still suffers on
-Python 3.13; {refusals.testFile} — its break lives inside a test file, and we never rewrite
-tests; {refusals.outsideSource} — its fix would reach outside the package's own source, so we
-stood down. {refusals.other} fall into smaller refusal categories. Separately:
-{causes.unknown} of those deaths have no cause named on record — a different ledger again,
-not a part of the refusal counts.
+**Template:** The verdicts partition the {stages.brokeOn313} packages that broke on Python
+3.13. {broughtBack.total} were brought back — {broughtBack.revived} plainly revived,
+{broughtBack.testsModernized} with their tests modernized, {broughtBack.restoredToEra}
+restored to their era. {verdicts.aliveMatchesEra} already behave exactly as they did in their
+era — they fail on Python 3.13 the same way they failed then, so there was nothing new to
+fix. Of the rest, {verdicts.failed} failed, {verdicts.blocked} were blocked, and
+{verdicts.partial} was partly fixed. Every refusal reason is itemised on /ledger.
 
-**Resolved:** 3,158 of the 3,438 packages that break with their tests remain below ground:
-no matching spell 2,450, break inside a test file 327, fix outside source 176, 205 in smaller
-refusal categories; 1,106 deaths have no cause named on record (a different dimension of the
-ledger, not a part of the refusal counts — the numbers above do not add to it).
+**Resolved:** The verdicts partition the 3,438 packages that broke on Python 3.13. 280 were
+brought back — 181 plainly revived, 78 with their tests modernized, 21 restored to their era.
+355 already behave exactly as they did in their era — they fail on Python 3.13 the same way
+they failed then, so there was nothing new to fix. Of the rest, 2,474 failed, 328 were
+blocked, and 1 was partly fixed. Every refusal reason is itemised on /ledger.
+
+*(Per the user's decision, the {causes.unsaved} framing is dropped and the 355 are not
+unsaved. A requested sub-claim — "unknown causes are part of the failed count" — did NOT
+verify: computing across the package shards, records with `killer === 'unknown'` split
+1,003 failed / 97 alive (matches era) / 5 brought back / 1 partial. Reported to t76; the
+clause is omitted rather than written.)*
 
 ## 10. What did Kiro do?
 
@@ -164,10 +170,18 @@ and dashboard live on GitHub (link above).
 **Template:** Each stage narrows the pool: of {stages.pool} packages, {stages.checked} were
 checked, {stages.withTests} ship tests at all (most don't), {stages.workedOn38} ran in the
 3.8 era, {stages.brokeOn313} of those break on 3.13 — the only ones that can ever be revived —
-and {broughtBack.total} are proven back. Hover any stage on /score for its exact source and
+and for {broughtBack.total}, their own tests pass again. Hover any stage on /score for its exact source and
 definition.
 
 **Resolved:** same numbers as Q6.
+
+## 13. What's next?
+
+**Template (verbatim per the user):** Next: a one-line install so anyone can run necro
+revive, fixes sent back to the original projects as pull requests with their proof attached,
+new rules mined from the failures, and a fresh run every time Python releases a new version.
+
+**Resolved:** same (no numbers).
 
 ---
 
@@ -177,11 +191,10 @@ bottom-right and never over content):**
 - **Hero:** "Welcome. {stages.brokeOn313} packages broke when Python grew up. I bring them back."
 - **HOW:** "Find what broke. One spell. Then the package's own tests judge the result."
 - **ezodf demo:** "Watch: ezodf died of a dependency it never declared. {ezodf.before} tests passing… the spell… {ezodf.after}."
-- **THE RISING:** "{broughtBack.total} graves glow tonight. Each one proven by its own tests, untouched."
+- **THE RISING:** "{broughtBack.total} graves glow tonight. Each one's own tests pass again on Python 3.13."
 - **SPELLBOOK:** "Every spell mends exactly one kind of break. {spells.count} runes — pick one."
 - **BUILT WITH KIRO:** "Kiro wrote my rules before I cast them, and guards the tests while I work."
 - **EXPLORE / DAWN:** "Sunrise. Search any package — every verdict is on the record."
 
-**Open question for the user (not for the panel):** a "what's next" chip was suggested for the
-panel, but its content (video link due Dec 3; era-restored candidates pending processing) is
-not in the import. Left out of the draft; happy to add it once it has a data source.
+*(The earlier "open question" about a what's-next chip is resolved: the user supplied
+verbatim text; it ships as chip 13.)*
