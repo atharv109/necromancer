@@ -202,13 +202,8 @@ export default function Home25D() {
     }
   }, [])
 
-  // when an import lands (ch4's pin is created then), recompute — but only
-  // once the chapters are mounted (index.json can resolve during the mount-gate
-  // window), AND gate on the REGISTERED pin set, not just timing: t7r saw a
-  // cold reload with only 4 ScrollTriggers where the explore pin overlapped the
-  // rising pin. Four pins exist when everything is live (hero, how, rising,
-  // explore); poll the registry until they're all there, then heal once.
-  // Caps at 20 tries (~3s) so a missing import can't leave starts stale.
+  // Rising registers its pin after the import lands. Wait for it and the
+  // hero and How pins before recomputing chapter positions.
   useEffect(() => {
     if (total == null || !chaptersIn) return
     let tries = 0
@@ -216,8 +211,7 @@ export default function Home25D() {
     const check = () => {
       tries += 1
       const pins = ScrollTrigger.getAll().filter((t) => t.vars.pin).length
-      const mobile = window.matchMedia('(max-width: 720px)').matches
-      if (pins >= (mobile ? 3 : 4) || tries >= 20) refreshAll()
+      if (pins >= 3 || tries >= 20) refreshAll()
       else timer = window.setTimeout(check, 150)
     }
     check()

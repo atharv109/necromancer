@@ -1,11 +1,11 @@
 /* Chapter 7 · EXPLORE + LINKS — the DAWN ending.
    Built ONLY on the shared chapter tokens (--n-*), the shell primitives
-   (.layer, .pin-wrap, .ch-heading.on-dawn) and base tokens. Text scrims use
+   (.layer, .ch-heading.on-dawn) and base tokens. Text scrims use
    var(--n-scrim); no new label/colour values. The dawn plate carries the
    chapter: warm light, but type stays on the same ink system. */
 
 .home25d .ch-explore .explore-stage {
-  position: relative; min-height: 100vh; padding-bottom: 2rem;
+  position: relative; display: flow-root; min-height: 100svh; padding-bottom: 5rem;
   /* dawn sky + risen graves come from the world stage's progress crossfades */
 }
 
@@ -136,9 +136,9 @@
 }
 .home25d .ch-explore .explore-door {
   display: flex; flex-direction: column; align-items: center; gap: .18rem;
-  flex: 1 1 12rem; max-width: 17rem;
+  flex: 1 1 12rem; min-width: 0; max-width: 17rem;
   padding: .95rem 1.2rem;
-  text-decoration: none; text-align: center;
+  text-decoration: none; text-align: center; overflow-wrap: anywhere;
   background: color-mix(in srgb, var(--h-night) 62%, transparent);
   border: 1px solid color-mix(in srgb, var(--bone) 34%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--h-night) 45%, transparent);
@@ -164,15 +164,7 @@
 
 /* phones: plaque full-width */
 @media (max-width: 720px) {
-  .home25d .ch-explore .explore-pin { height: auto; min-height: 100svh; }
-  .home25d .ch-explore .explore-stage { height: auto; min-height: 100svh; padding-bottom: 5rem; }
   .home25d .ch-explore .explore-plaque { width: min(96vw, 44rem); }
   .home25d .ch-explore .plaque-inside { padding: 1.9rem 1.1rem 1.2rem; }
   .home25d .ch-explore .explore-links { padding: 0 2.4rem; }
-}
-
-/* reduced motion: no pin means the stage is a normal 100vh scroll stop */
-@media (prefers-reduced-motion: reduce) {
-  .home25d .ch-explore .pin-wrap { height: auto; min-height: 100vh; }
-  .home25d .ch-explore .explore-stage { height: auto; min-height: 100vh; padding-bottom: 4vh; }
 }
