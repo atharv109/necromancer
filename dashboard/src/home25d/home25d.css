@@ -100,7 +100,7 @@ html:has(.home25d) { overflow-x: clip; }
   width: max-content; margin-inline: auto; padding: .65rem 2rem;
   text-align: center; font-size: .78rem; letter-spacing: .28em;
   text-transform: uppercase; color: var(--h-lantern);
-  background: radial-gradient(ellipse, #0e0c0b 30%, rgb(14 12 11 / 85%) 50%, transparent 75%);
+  background: radial-gradient(ellipse closest-side, #0e0c0b 42%, rgb(14 12 11 / 85%) 68%, transparent);
   text-shadow: 0 1px 4px #0e0c0b;
 }
 /* The cover-cropped arch moves into the upper-left sky on narrow viewports. */
@@ -112,6 +112,9 @@ html:has(.home25d) { overflow-x: clip; }
 }
 @media (min-width: 1001px) {
   .home25d .scroll-cue { bottom: calc(2.2vh + 126px); }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .home25d .scroll-cue { bottom: max(.5rem, env(safe-area-inset-bottom)); }
 }
 
 /* ---------- chapter heading ---------- */
