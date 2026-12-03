@@ -55,8 +55,7 @@ export default function Ch7Explore() {
         },
       })
       tl
-        // the sun climbs: the plate drifts into place until the horizon sits
-        .fromTo('.explore-sky', { yPercent: 6, scale: 1.08 }, { yPercent: 0, scale: 1, ease: 'none' }, 0)
+        // the dawn light pools on the world's sun position as the sky opens
         .fromTo('.explore-glow', { opacity: 0.25, scale: 0.9 }, { opacity: 0.6, scale: 1, ease: 'power1.in' }, 0)
         // the end cards arrive with the light
         .from('.explore-head', { opacity: 0, y: 36, ease: 'power2.out', stagger: 0.1 }, 0.08)
@@ -78,15 +77,9 @@ export default function Ch7Explore() {
     <section className="ch ch-explore" id="ch-explore" data-chapter="explore" ref={rootRef}>
       <div className="pin-wrap explore-pin">
         <div className="explore-stage">
-          {/* the dawn plate: sun rising on the left horizon, chapel on the hill */}
-          <div className="layer explore-sky">
-            <img src="/art/sky-dawn.webp" alt="" fetchPriority="high" />
-          </div>
+          {/* dawn sky + risen ground graves come from the world stage's
+              progress crossfades; only the chapter's light remains here */}
           <div className="explore-glow" aria-hidden="true" />
-          {/* the risen graves, already standing in the light */}
-          <div className="layer explore-graves">
-            <img src="/art/graves-risen.webp" alt="" loading="lazy" />
-          </div>
           {/* warm scrim so the type stays readable at dawn */}
           <div className="explore-scrim" aria-hidden="true" />
 
@@ -147,11 +140,6 @@ export default function Ch7Explore() {
               <span className="door-sub">Placeholder — the real link arrives Dec 3</span>
             </a>
           </nav>
-
-          {/* the ghost waves goodbye at dawn */}
-          <div className="mascot explore-ghost" aria-hidden="true">
-            <img src="/art/ghost-wave.webp" alt="" width="168" height="192" loading="lazy" />
-          </div>
         </div>
       </div>
     </section>

@@ -1,9 +1,7 @@
 /* Chapter 4 — THE RISING. Tokens only: --n-* on .home25d, shell primitives
    (.pin-wrap, .layer, .ch-heading, .mascot) and styles.css root tokens. */
 
-/* scene: the same clean night-sky plate as the hero, dimmed for the field
-   (sky-a.webp has baked-in seam lines that show at this dim level) */
-.home25d .ch-rising .rising-sky img { filter: brightness(.45) saturate(.85); }
+/* scene: the night sky comes from the fixed world stage (review round 2 A);
 
 /* four parallax terrace rows of graves; all rows use the dark-1/risen pair so
    the glow swap is real art, alternating a horizontal mirror for variety */

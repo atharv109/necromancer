@@ -1,9 +1,6 @@
 /* 2 · THE RITE — chapter styles. Tokens come from .home25d (home25d.css); invent none. */
 .home25d .ch-how { height: 100vh; }
 .home25d .how-stage { position: absolute; inset: 0; overflow: hidden; }
-.home25d .how-sky img { filter: brightness(.82); }
-.home25d .how-ground { position: absolute; top: auto; left: 0; right: 0; bottom: -2%; height: 40%; }
-.home25d .how-ground img { width: 100%; height: 100%; object-fit: cover; object-position: bottom; filter: brightness(.85); }
 .home25d .how-fog {
   position: absolute; left: -20%; right: -20%; top: 42%; height: 34%;
   background:

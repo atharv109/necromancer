@@ -133,10 +133,6 @@ export default function Ch6Kiro() {
           ))}
         </div>
 
-        {/* the ghost sits at the edge of the alcove, reading the open spec */}
-        <div className="mascot kiro-ghost" aria-hidden="true">
-          <img src="/art/ghost-sit.webp" alt="" width="168" height="192" loading="lazy" />
-        </div>
       </div>
     </section>
   )

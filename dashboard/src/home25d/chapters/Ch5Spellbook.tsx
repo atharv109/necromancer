@@ -51,7 +51,7 @@ export default function Ch5Spellbook() {
   return (
     <section className="ch ch-spellbook" id="ch-spellbook" data-chapter="spellbook">
       <div className="pin-wrap sb-stage">
-        <div className="layer sb-sky"><img src="/art/stone-gothic.webp" alt="" /></div>
+        {/* the world stage is the backdrop; the wheel + stone cards are content */}
 
         <header className="sb-head">
           <h2 className="ch-heading">The Spellbook</h2>
@@ -59,7 +59,7 @@ export default function Ch5Spellbook() {
           <p className="sb-a">{spells.length ? numWord(spells.length) : '…'} spells — each one fixes exactly one kind of break, proven by the packages' own tests.</p>
         </header>
 
-        {/* the rune wheel: like the TreeHacks tracks wheel, ghost at the centre */}
+        {/* the rune wheel: like the TreeHacks tracks wheel */}
         <div className="sb-wheel">
           <div className="sb-ring">
             <img className="sb-ring-art" src="/art/rune-ring.webp" alt="" aria-hidden="true" />
@@ -82,7 +82,6 @@ export default function Ch5Spellbook() {
               </button>
             ))}
           </div>
-          <img className="mascot sb-mascot" src="/art/ghost-sit.webp" alt="" width="96" />
         </div>
 
         {/* the spell card: what broke -> the fix -> packages raised */}

@@ -60,6 +60,19 @@ try {
   }
   result.final = await state()
   result.seq = seq.filter((v, i, a) => a[i - 1] !== v)
+  result.starts = await page.evaluate(() => {
+    const ST = window.__ST
+    if (!ST) return null
+    return ST.getAll().map((t) => {
+      const el = t.trigger
+      return {
+        t: el ? (el.className || '').toString().slice(0, 18) : '?',
+        s: Math.round(typeof t.start === 'number' ? t.start : -1),
+        e: Math.round(typeof t.end === 'number' ? t.end : -1),
+        p: !!t.vars.pin,
+      }
+    })
+  })
   await page.screenshot({ path: path.join(out, 'final.png') })
 
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 } })
