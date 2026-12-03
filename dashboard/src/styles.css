@@ -3,42 +3,42 @@
   font-family: "UnifrakturMaguntia";
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url("@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "EB Garamond";
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url("@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "EB Garamond";
   font-style: italic;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url("@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2") format("woff2");
 }
 @font-face {
   font-family: "EB Garamond";
   font-style: normal;
   font-weight: 600;
-  font-display: optional;
+  font-display: swap;
   src: url("@fontsource/eb-garamond/files/eb-garamond-latin-600-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url("@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 700;
-  font-display: optional;
+  font-display: swap;
   src: url("@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2") format("woff2");
 }
 
