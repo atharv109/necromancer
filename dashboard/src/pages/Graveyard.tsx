@@ -5,6 +5,7 @@
 import { lazy, Suspense, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { packageKey, packageShard, useData } from '../catalog'
+import { WorldBackdrop } from '../components/WorldBackdrop'
 import { ActHeader } from '../components/ActHeader'
 import { StatNumber } from '../components/StatNumber'
 import { SpellCard } from '../components/SpellCard'
@@ -117,7 +118,7 @@ export default function Graveyard() {
 
   return (
     <main className="ledger" id="content">
-      <div className="world-slot" aria-hidden="true" />
+      <WorldBackdrop grainId="pg-ledger" />
       <section ref={heroRef} className="necro-hero grain" aria-label="Necromancer's tally">
         <div className="hero-copy">
           <h1>

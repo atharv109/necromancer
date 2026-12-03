@@ -1,5 +1,6 @@
 /** The Grimoire — every Kiro spec, hook and steering file, with its spell from the import. */
 import { useData } from '../catalog'
+import { WorldBackdrop } from '../components/WorldBackdrop'
 import { CausesSection } from '../components/CausesSection'
 
 type FileLink = { name: string; url: string }
@@ -25,7 +26,7 @@ export default function Kiro() {
   const spellFor = (shortId: string) => (spells?.data ?? []).find((spell) => spell.ruleId === shortId)
   return (
     <main className="ledger" id="content">
-      <div className="world-slot" aria-hidden="true" />
+      <WorldBackdrop grainId="pg-grimoire" />
       <h1 className="ledger-title">The Grimoire</h1>
       <p className="saved-note">Every ward the necromancer works with, sealed to its spell.</p>
       {result?.error && <p role="alert">Could not load the grimoire. {result.error}</p>}

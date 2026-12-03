@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { packageUrl, useData } from '../catalog'
+import { WorldBackdrop } from '../components/WorldBackdrop'
 
 type Rule = { id: string; title: string; url?: string }
 type Result = { name: string; before?: number; after?: number; rules: Rule[] }
@@ -12,7 +13,7 @@ export default function Versioneer() {
     .sort((a, b) => ((b.after ?? 0) - (b.before ?? 0)) - ((a.after ?? 0) - (a.before ?? 0)))
   return (
     <main className="ledger" id="content">
-      <div className="world-slot" aria-hidden="true" />
+      <WorldBackdrop grainId="pg-crypt" />
       <h1 className="ledger-title">The Crypt</h1>
       <p className="saved-note">What one stale versioneer.py buried — and what we brought back.</p>
       {result?.error && <p role="alert">Could not load the crypt. {result.error}</p>}

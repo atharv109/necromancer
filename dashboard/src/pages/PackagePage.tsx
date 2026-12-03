@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { packageKey, packageShard, useData } from '../catalog'
+import { WorldBackdrop } from '../components/WorldBackdrop'
 import { DiffView } from '../components/DiffView'
 import { DeathCertificate } from '../components/DeathCertificate'
 import { ResurrectionRecord } from '../components/ResurrectionRecord'
@@ -161,7 +162,7 @@ export default function PackagePage() {
   const release = (pkg?.killer && causes?.data?.killers.find((row) => row.killer === pkg.killer)?.release) ?? null
   return (
     <main className="ledger pkg-page" id="content">
-      <div className="world-slot" aria-hidden="true" />
+      <WorldBackdrop grainId="pg-pkg" />
       <h1 className="ledger-title">
         {pkg?.name ?? name}
         {(pkg?.revive?.version ?? pkg?.checked?.version ?? pkg?.preFunnel?.version) &&
