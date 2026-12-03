@@ -1,5 +1,5 @@
 {
-  "readme": "# Necromancer\r\n\r\nKiroween 2026 hackathon project: **revives abandoned Python packages** until their\r\nown original test suite passes on **Python 3.13** — without ever editing the tests.\r\n\r\n## How it works\r\n\r\n- `probe/` — measures each candidate package's current 3.13 status inside a throwaway\r\n  Docker container (`python:3.13-slim`), never on the host. Writes `probe/results.jsonl`.\r\n- `engine/` — the revive loop (fix source, rerun the package's own tests, repeat).\r\n- `dashboard/` — live view of revive runs.",
+  "readme": "# Necromancer\r\n\r\nKiroween 2026 hackathon project: **revives abandoned Python packages** until their\r\nown original test suite passes on **Python 3.13** — without ever editing the tests.\r\n\r\n## How it works\r\n\r\n- `probe/` — measures each candidate package's current 3.13 status inside a throwaway\r\n  Docker container (`python:3.13-slim`), never on the host. Writes `probe/results.jsonl`.\r\n- `engine/` — the revive loop (fix source, rerun the package's own tests, repeat).\r\n- `dashboard/` — live view of revive runs.\r\n\r\n## Who built it\r\n\r\nAtharv Mittal, solo, for the Kiroween 2026 hackathon. Kiro (specs, steering and\r\nhooks in `.kiro/`) was used throughout; the commit history shows which rules it built.\r\n\r\n## Stack\r\n\r\n- **Engine:** Python 3.12+, managed with `uv`; `pytest`, `hypothesis` and `jsonschema` for tests and the run-event contract (`CONTRACT.md`, `contract/`).\r\n- **Sandbox:** Docker. Every package's tests run in throwaway containers, never on the host.\r\n- **Kiro:** spec-driven rules (`.kiro/specs`), steering (`.kiro/steering`) and hooks that block writes to test files (`.kiro/hooks`).\r\n- **Site:** React 19, TypeScript, Vite, GSAP and Lenis, deployed on Cloudflare Pages with Pages Functions; the \"Ask the ghost\" box uses Workers AI.\r\n\r\n## Run it\r\n\r\nEngine (needs Docker running and [uv](https://docs.astral.sh/uv/)):\r\n\r\n```sh\r\nuv sync\r\nuv run necro revive <package>     # one revive attempt; prints verdict, rules applied, tests before -> after\r\nuv run pytest                     # the engine's own tests\r\n```\r\n\r\nSite:\r\n\r\n```sh\r\ncd dashboard\r\nnpm install\r\nnpm run dev                       # local dev server\r\nnpm run build && npm run preview  # production build\r\n```\r\n\r\nLive: https://necromancer-dashboard.pages.dev",
   "import": {
     "stages": [
       {
@@ -131,7 +131,7 @@
     },
     {
       "question": "What’s next?",
-      "answer": "Next: a one-line install so anyone can run necro revive, fixes sent back to the original projects as pull requests with their proof attached, new rules mined from the failures, and a fresh run every time Python releases a new version."
+      "answer": "Next: a one-line install so anyone can run necro revive, fixes sent back to the original projects as pull requests with their evidence attached, new rules mined from the failures, and a fresh run every time Python releases a new version."
     }
   ]
 }
