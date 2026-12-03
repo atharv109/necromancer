@@ -122,6 +122,9 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 .site-nav a:hover::after, .site-nav a[aria-current]::after { transform: scaleX(1); }
 .brand { font-family: var(--fraktur); font-size: 2rem; color: var(--bone) !important; margin-right: auto; letter-spacing: .01em; }
 .brand:hover { color: var(--brass) !important; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; line-height: 1; }
+.brand::after { position: absolute; inset: auto 0 -4px; }
+.brand-icon { width: 36px; height: 36px; flex: none; }
 .ledger { padding-block: var(--sp-5); overflow-wrap: anywhere; }
 .ledger-title { font-family: var(--fraktur); font-weight: 400; font-size: clamp(2.4rem, 1rem + 2.6vw, 4rem); line-height: 1.1; }
 .pkg-version { font-size: .72em; margin-left: .45rem; }
@@ -392,6 +395,7 @@ summary { width: fit-content; margin-block: var(--sp-2); color: var(--brass); }
 @media (max-width: 600px) {
   .site-nav { gap: var(--sp-1) var(--sp-3); }
   .brand { flex-basis: 100%; }
+  .brand-icon { width: 28px; height: 28px; }
   .necro-hero { gap: var(--sp-4); }
   .catalog-stones, .spell-grid, .test-columns { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: var(--sp-1); }

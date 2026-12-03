@@ -39,7 +39,7 @@ export default function App() {
       <FogWipe />
       <a className="skip-link" href="#content">Skip to content</a>
       <nav className="site-nav" aria-label="Necropolis">
-        <NavLink className="brand" to="/" end>Necromancer</NavLink>
+        <NavLink className="brand" to="/" end><img className="brand-icon" src="/brand/logo-128.png" alt="" width="36" height="36" /><span>Necromancer</span></NavLink>
         <NavLink to="/ledger">The Register</NavLink>
         <NavLink to="/versioneer">The Crypt</NavLink>
         <NavLink to="/kiro">The Grimoire</NavLink>
