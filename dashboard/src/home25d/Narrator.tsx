@@ -3,8 +3,9 @@
  * Pose + one speech line per chapter; clicking him opens a panel of question chips whose
  * answers resolve every number from the data import (narrator-text.ts holds ALL wording).
  */
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { packageKey, packageShard, useData } from '../catalog'
+import AskGhost from '../ghost/AskGhost'
 import LayerImage from '../world/LayerImage'
 import { getActiveChapter, subscribeActiveChapter } from '../world/activeChapter'
 import { POSE, QUESTIONS, resolveTemplate, type ChapterKey, type NarratorData } from './narrator-text'
@@ -26,59 +27,6 @@ function linkify(text: string): ReactNode[] {
   }
   if (last < text.length) parts.push(text.slice(last))
   return parts
-}
-
-function AskGhost() {
-  const [question, setQuestion] = useState('')
-  const [answer, setAnswer] = useState('')
-  const [pending, setPending] = useState(false)
-  const requestRef = useRef<AbortController | null>(null)
-
-  useEffect(() => () => requestRef.current?.abort(), [])
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (requestRef.current || !question.trim()) return
-    const controller = new AbortController()
-    requestRef.current = controller
-    setPending(true)
-    setAnswer('Thinking…')
-    try {
-      const response = await fetch('/api/ask', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: question.trim() }),
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(25_000)]),
-      })
-      if (response.status === 429) {
-        setAnswer('The ghost needs a rest — try the questions above.')
-        return
-      }
-      if (!response.ok) throw new Error('Answer unavailable')
-      const result: { answer?: unknown } = await response.json()
-      if (typeof result.answer !== 'string' || !result.answer.trim()) throw new Error('Empty answer')
-      setAnswer(result.answer)
-    } catch {
-      if (!controller.signal.aborted) setAnswer('The ghost is quiet — try the questions above.')
-    } finally {
-      requestRef.current = null
-      if (!controller.signal.aborted) setPending(false)
-    }
-  }
-
-  const record = 'https://github.com/atharv109/necromancer'
-  return (
-    <form className="narrator-ask" onSubmit={submit}>
-      <div className="narrator-ask-row">
-        <input aria-label="Ask the ghost" placeholder="Ask the ghost…" maxLength={300}
-          enterKeyHint="send" value={question} onChange={(event) => setQuestion(event.target.value)} />
-        <button className="narrator-chip" type="submit" disabled={pending || !question.trim()}>Ask</button>
-      </div>
-      <div className={answer ? 'narrator-answer' : undefined} aria-live="polite">
-        {answer.endsWith(record) ? <>{answer.slice(0, -record.length)}<a href={record}>{record}</a></> : answer}
-      </div>
-    </form>
-  )
 }
 
 export default function Narrator() {
