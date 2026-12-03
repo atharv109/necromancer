@@ -59,7 +59,7 @@ test('restored-to-era packages are never said to pass again', () => {
 
 test('falls back without a model: package record, not-in-pool line, or the honest unknown', async (t) => {
   t.mock.method(console, 'error', () => {})
-  assert.match((await ask('How was ezodf fixed?', {})).answer, /^ezodf: .*\/pkg\/ezodf$/)
+  assert.match((await ask('What brought ezodf back?', {})).answer, /^ezodf: .*\/pkg\/ezodf$/)
   assert.match((await ask('What happened to requests?', {})).answer, /requests isn't in the pool/)
   assert.equal((await ask('Zzz qqq?', {})).answer, unknown)
   const broken = { run: async () => { throw new Error('quota') } }
