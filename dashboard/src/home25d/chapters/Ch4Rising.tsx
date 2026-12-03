@@ -1,36 +1,18 @@
-import LayerImage from '../../world/LayerImage'
-import { useLayoutEffect, useRef, useState } from 'react'
+﻿import LayerImage from '../../world/LayerImage'
+import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { useData, packageUrl } from '../../catalog'
+import { useData } from '../../catalog'
 import './ch4.css'
 
 type IndexData = {
   stages: { label: string; count: number }[]
   broughtBack?: Record<string, number>
 }
-type GraveRow = [name: string, version: string, verdict: string]
-
-const RAISED = new Set(['revived', 'revived (tests modernized)', 'restored to era'])
-
-// grave x/top positions measured on graves-dark-1.webp (2880x840): 6 stones
-// [left%, top%] of the strip; the strip's own grass line is the bottom ~24%.
-// Spots below left 27% sit under the fixed chapter rail (which swallows their
-// events) and above right 88% the 124%-wide strip leaves the viewport, so only
-// the four on-screen stones carry hotspots.
-const SPOTS = [
-  { l: 27, t: 10 },
-  { l: 44.5, t: 8 },
-  { l: 60.5, t: 24 },
-  { l: 74.5, t: 14 },
-]
-
 export default function Ch4Rising() {
   const sectionRef = useRef<HTMLElement>(null)
   const countRef = useRef<HTMLParagraphElement>(null)
-  const [tip, setTip] = useState<{ name: string; verdict: string; x: number; y: number } | null>(null)
 
   const idx = useData<IndexData>('index.json')
-  const graves = useData<GraveRow[]>('graveyard.json')
   const data = idx?.data
   // the one number this chapter climbs to; never hardcoded, always the import
   const total = data?.stages?.find((s) => s.label === 'Brought back')?.count
@@ -40,9 +22,6 @@ export default function Ch4Rising() {
     { label: 'revived with tests modernized', count: bb?.['revived (tests modernized)'] },
     { label: 'restored to how they ran in their era', count: bb?.['restored to era'] },
   ]
-  // hover targets: real names from the graveyard import, raised tiers only
-  const raised = (graves?.data ?? []).filter((r) => RAISED.has(r[2]))
-  const spots = raised.filter((_, i) => i % 17 === 0).slice(0, SPOTS.length)
 
   useLayoutEffect(() => {
     const section = sectionRef.current
@@ -130,17 +109,6 @@ export default function Ch4Rising() {
     return () => ctx.revert()
   }, [total])
 
-  // section-local coords: the section is transformed while pinned, so a fixed
-  // tooltip would be positioned against the section, not the viewport — anchor
-  // it absolutely inside the section instead, clamped to stay on screen
-  const showTip = (r: GraveRow, el: HTMLElement) => {
-    const sec = sectionRef.current?.getBoundingClientRect()
-    const b = el.getBoundingClientRect()
-    if (!sec) return
-    const x = Math.min(Math.max(b.left - sec.left, 110), sec.width - 110)
-    setTip({ name: r[0], verdict: r[2], x, y: b.top - sec.top })
-  }
-
   return (
     <section className="ch ch-rising" id="ch-rising" data-chapter="rising" ref={sectionRef}>
       <div className="pin-wrap rising-stage">
@@ -163,38 +131,18 @@ export default function Ch4Rising() {
           <div className="grave-row row-1">
             <LayerImage art="graves-dark-1" alt="" loading="lazy" />
             <LayerImage className="glow" art="graves-risen" alt="" loading="lazy" />
-            {spots.map((r, i) => (
-              <a
-                key={r[0]}
-                className="grave-spot"
-                style={{
-                  left: `${SPOTS[i].l}%`,
-                  top: `${SPOTS[i].t}%`,
-                  // strip-crop origin for the hover brighten (ch4.css computes
-                  // the crop % from these; see graves-dark-1/risen 2880x840)
-                  ['--gsx' as string]: SPOTS[i].l,
-                  ['--gsy' as string]: SPOTS[i].t,
-                }}
-                href={packageUrl(r[0])}
-                aria-label={`${r[0]} — ${r[2]}`}
-                onMouseEnter={(e) => showTip(r, e.currentTarget as HTMLElement)}
-                onMouseLeave={() => setTip(null)}
-                onFocus={(e) => showTip(r, e.currentTarget as HTMLElement)}
-                onBlur={() => setTip(null)}
-              />
-            ))}
           </div>
         </div>
 
         <header className="rising-head">
           <h2 className="ch-heading">The Rising</h2>
           <p className="rising-q">How many came back?</p>
-          <p className="rising-count"><span ref={countRef}>{total ?? '…'}</span></p>
+          <p className="rising-count"><span ref={countRef}>{total ?? 'â€¦'}</span></p>
           <p className="rising-sub">packages rose. Each one works on Python 3.13 the way it did in its era.</p>
           <ul className="rising-chips">
             {chips.map((c) => (
               <li key={c.label} className="rising-chip">
-                <strong>{c.count ?? '…'}</strong> {c.label}
+                <strong>{c.count ?? 'â€¦'}</strong> {c.label}
               </li>
             ))}
           </ul>
@@ -203,14 +151,8 @@ export default function Ch4Rising() {
         {/* per review F the narrator is the ONLY ghost on the page: the gravestone
             sprite (ghost-wave) is gone from this chapter */}
 
-        {tip && (
-          <div className="grave-tip" style={{ left: tip.x, top: tip.y }} role="status">
-            <span className="grave-tip-name">{tip.name}</span>
-            <span className="grave-tip-verdict">{tip.verdict}</span>
-            <span className="grave-tip-hint">click to open its page</span>
-          </div>
-        )}
       </div>
     </section>
   )
 }
+
