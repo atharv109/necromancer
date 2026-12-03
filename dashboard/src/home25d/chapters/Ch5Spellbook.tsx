@@ -96,7 +96,6 @@ export default function Ch5Spellbook() {
                   {tagRune.souls} raised
                 </span>
               )}
-              )}
             </div>
           </div>
 
