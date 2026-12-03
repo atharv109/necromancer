@@ -12,8 +12,10 @@ try {
   await page.waitForTimeout(2500)
   await page.evaluate((selArg) => {
     const sec = document.querySelector('.ch-demo')
-    const cap = sec?.querySelector(selArg)
-    if (cap) { const r = cap.getBoundingClientRect(); window.scrollBy(0, r.top - 300) }
+    // the beat pills only exist once the box's own progress trigger has run:
+    // jump the first beat into view first, then re-centre on the shown one
+    const anchor = sec?.querySelector('.demo-why-beat') ?? sec?.querySelector(selArg)
+    if (anchor) { const r = anchor.getBoundingClientRect(); window.scrollBy(0, r.top - 300) }
   }, sel)
   await page.waitForTimeout(900)
   const y = await page.evaluate((selArg) => {

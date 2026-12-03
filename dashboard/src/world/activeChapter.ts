@@ -23,5 +23,7 @@ export function getActiveChapter() {
 
 export function subscribeActiveChapter(fn: Sub) {
   subs.add(fn)
-  return () => subs.delete(fn)
+  return () => {
+    subs.delete(fn)
+  }
 }

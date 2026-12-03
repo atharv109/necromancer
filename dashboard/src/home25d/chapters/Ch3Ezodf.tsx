@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useData, packageKey, packageShard } from '../../catalog'
+import { refreshAll } from '../Home25D'
 
 import './ch3.css'
 
@@ -53,7 +54,11 @@ export default function Ch3Ezodf() {
       const crack = sec.querySelector('.demo-crack')
       if (crack) gsap.set(crack, { opacity: 0 })
       if (tally) tally.textContent = String(after)
-      sec.querySelectorAll('.demo-why-beat').forEach((b) => b.classList.add('shown'))
+      // beats share one slot now (one at a time): reduced mode shows the last
+      const beats = Array.from(sec.querySelectorAll('.demo-why-beat'))
+      beats.forEach((b) => b.classList.remove('shown'))
+      const last = beats[beats.length - 1]
+      if (last) last.classList.add('shown')
       const btn = sec.querySelector('.raise-btn') as HTMLButtonElement | null
       if (btn) btn.disabled = true
       return
@@ -87,19 +92,46 @@ export default function Ch3Ezodf() {
   useLayoutEffect(() => {
     const sec = section.current
     if (!sec) return
+    const beats = Array.from(sec.querySelectorAll<HTMLElement>('.demo-why-beat'))
+    let shownIdx = -1
+    // ONE beat at a time, in order 1->4 (t76 desktop frame review c): beat i's
+    // enter lights it and retires the previous one
+    const box = sec.querySelector('.demo-why')
     const ctx = gsap.context(() => {
       ScrollTrigger.create({ trigger: sec, start: 'top 65%', once: true, onEnter: () => reveal() })
-      // the WHY is staged as scroll beats, one per threshold (review item 5)
-      sec.querySelectorAll<HTMLElement>('.demo-why-beat').forEach((beat, i) => {
-        ScrollTrigger.create({
-          trigger: sec,
-          start: `top ${62 - i * 9}%`,
-          once: true,
-          onEnter: () => beat.classList.add('shown'),
-        })
+      // the beats share ONE slot, so the sequence is driven LIVE off the box's
+      // own travel through the viewport (start 'top 110%' -> end 'top 40%'):
+      // one beat per quarter of that travel, in order, reversible — no cached
+      // thresholds to go stale when lazy images shift the layout
+      ScrollTrigger.create({
+        trigger: box,
+        start: 'top 110%',
+        end: 'top 40%',
+        onUpdate: (self) => {
+          const idx = Math.min(beats.length - 1, Math.floor(self.progress * beats.length))
+          if (idx !== shownIdx) {
+            if (shownIdx > -1) beats[shownIdx].classList.remove('shown')
+            beats[idx].classList.add('shown')
+            shownIdx = idx
+          }
+        },
       })
     }, sec)
-    return () => ctx.revert()
+    // the stone/ring/dem art is lazy: once it lands the section shifts and
+    // every cached start above/below is stale — re-heal through the shared
+    // sort+refresh path (self-heal, one shot)
+    let dead = false
+    Promise.all(
+      Array.from(sec.querySelectorAll('img')).map((img) =>
+        img.complete ? null : new Promise((res) => img.addEventListener('load', res, { once: true })),
+      ),
+    ).then(() => {
+      if (!dead) refreshAll()
+    })
+    return () => {
+      dead = true
+      ctx.revert()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

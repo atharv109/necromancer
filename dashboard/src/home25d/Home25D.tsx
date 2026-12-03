@@ -25,8 +25,11 @@ gsap.registerPlugin(ScrollTrigger)
 
 // sort must precede refresh: the triggers' cached order predates the
 // pin-spacers, and refresh() only accumulates spacer heights in sort
-// order — an unsorted pass leaves later starts short by the surpluses
-const refreshAll = () => {
+// order — an unsorted pass leaves later starts short by the surpluses.
+// Exported: late-loading chapter art (ch3's lazy stone/ring) shifts the
+// section's interior triggers after the last global refresh, and the
+// chapter re-heals itself through this same tested path.
+export const refreshAll = () => {
   ScrollTrigger.sort()
   ScrollTrigger.refresh()
 }

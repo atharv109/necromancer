@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { packageKey, packageShard, useData } from '../catalog'
+import { getActiveChapter, subscribeActiveChapter } from '../world/activeChapter'
 import { POSE, QUESTIONS, SPEECH, resolveTemplate, type ChapterKey, type NarratorData } from './narrator-text'
 import './narrator.css'
 
@@ -51,18 +52,13 @@ export default function Narrator() {
     ezodf: ezodfShard?.data?.[packageKey('ezodf')],
   }
 
-  // Which chapter is active: the page's rail already computes this pin-aware from the gsap
-  // ticker (section under screen centre) — read its state instead of re-deriving it.
+  // Which chapter is active: Home25D's rail ticker publishes the section under
+  // screen centre to the shared activeChapter store — subscribe instead of
+  // polling the rail DOM (the rail is display:none on phone <=720px).
   useEffect(() => {
-    let raf = 0
-    let last = ''
-    const tick = () => {
-      const dataCh = document.querySelector('.home25d .rail button.active')?.getAttribute('data-ch')
-      if (dataCh && dataCh !== last) { last = dataCh; setChapter(dataCh as ChapterKey) }
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    const init = getActiveChapter()
+    if (init) setChapter(init as ChapterKey)
+    return subscribeActiveChapter((id) => { if (id) setChapter(id as ChapterKey) })
   }, [])
 
   const panelRef = useRef<HTMLDivElement>(null)

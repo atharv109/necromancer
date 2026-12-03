@@ -8,9 +8,13 @@
   width: 135%; opacity: .16; will-change: transform, opacity;
 }
 .home25d .ch-demo.raised .demo-ring { opacity: .5; }
-/* the ring joins the painted world: the rune art is emerald; sepia+hue-rotate
-   turns it gold over the night scenery (shared --n-gold tokens) */
-.home25d .demo-ring { filter: sepia(.62) saturate(2.1) hue-rotate(-14deg) brightness(.94); }
+/* the ring joins the painted world, re-inked in place with t7r's ch5 recipe:
+   neon green -> lantern gold, softened, warm drop-shadow so it reads as
+   painted lantern light, not neon on black (t76 review c-a) */
+.home25d .demo-ring {
+  filter: hue-rotate(-110deg) saturate(.72) brightness(.96)
+    drop-shadow(0 0 26px color-mix(in srgb, var(--h-lantern) 24%, transparent));
+}
 .home25d .demo-stone { position: relative; z-index: 2; }
 /* review B: the tablet reacts on hover — a slow lean toward the visitor's hand
    (raised or not; it stays subtle) */
@@ -21,9 +25,12 @@
 .home25d .demo-face { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; padding: 8% 6%; }
 .home25d .demo-label {
   margin: 0; font-size: var(--n-body-size); letter-spacing: .04em; text-align: center;
-  /* the label sits on the painted stone (light) — dark ink, not pale text */
-  color: color-mix(in srgb, var(--h-night) 88%, var(--h-ember) 12%);
-  text-shadow: 0 1px 0 rgba(243, 236, 220, .35);
+  /* the title sat on the tablet's tracery and vanished (t76 review c-b): a
+     night scrim pill lifts it clear of any carving; bone ink on it */
+  align-self: center; padding: .45rem 1.2rem; border-radius: 4px;
+  background: color-mix(in srgb, var(--h-night) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--n-bone) 22%, transparent);
+  color: var(--n-bone); text-shadow: 0 1px 2px rgba(10, 8, 6, .8);
 }
 .home25d .demo-tally { margin: 1rem 0 0; text-align: center; line-height: 1; }
 .home25d .demo-tally-num {
@@ -37,23 +44,48 @@
 /* the wax seal stamps the tablet's foot, away from the title (review item 5) */
 .home25d .demo-seal { position: absolute; z-index: 4; right: 9%; bottom: 3%; top: auto; width: clamp(86px, 11vw, 150px); opacity: 0; will-change: transform, opacity; }
 .home25d .ch-demo.raised .demo-seal { opacity: 1; }
-/* RAISE IT as a carved stone tablet edge, not a flat web button:
-   inset shadows cut the letters in, the gold border is the engraved line */
+/* RAISE IT as a well chiselled INTO the tablet, not a flat web button
+   (t76 review c-d): recessed cavity (deep top shadow, light bevel ledge at the
+   bottom), a fine inner chisel hairline, engraved letters (dark crest + gold
+   under-light reads pressed-in), a pick texture across the surface, and a
+   faint gold heat that rises inside the well on hover */
 .home25d .raise-btn {
-  margin-top: 1.6rem; padding: .8rem 2rem; font: inherit; font-size: var(--n-body-size); letter-spacing: .12em;
-  text-transform: uppercase; color: var(--n-gold);
-  background: color-mix(in srgb, var(--h-night) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--n-gold) 60%, transparent);
-  border-radius: 3px; cursor: pointer;
+  margin-top: 1.6rem; padding: .8rem 2.2rem; font: inherit; font-size: var(--n-body-size); letter-spacing: .14em;
+  text-transform: uppercase; cursor: pointer;
+  color: var(--n-gold);
+  text-shadow: 0 -1px 0 rgba(10, 8, 6, .9), 0 1px 0 rgba(232, 178, 90, .35);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .5), transparent 26%),
+    repeating-linear-gradient(115deg, rgba(240, 230, 208, .06) 0 2px, transparent 2px 5px),
+    color-mix(in srgb, var(--h-night) 90%, var(--n-bone) 10%);
+  border: 0; border-radius: 6px;
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, .65),
-    inset 0 -2px 4px color-mix(in srgb, var(--n-gold) 22%, transparent),
-    0 4px 18px rgba(10, 8, 6, .5);
+    inset 0 3px 7px rgba(0, 0, 0, .8),
+    inset 0 -2px 3px color-mix(in srgb, var(--n-bone) 32%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--n-bone) 16%, transparent),
+    0 1px 0 color-mix(in srgb, var(--n-bone) 26%, transparent);
   transition: transform .2s, box-shadow .2s;
 }
 .home25d .raise-btn::before { content: '\16A0\A0'; text-shadow: 0 0 10px color-mix(in srgb, var(--n-gold) 60%, transparent); }
-.home25d .raise-btn:hover { transform: translateY(-2px); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .65), inset 0 -2px 4px color-mix(in srgb, var(--n-gold) 22%, transparent), 0 6px 24px rgba(232, 178, 90, .3); }
-.home25d .raise-btn:disabled { opacity: .55; cursor: default; transform: none; }
+.home25d .raise-btn:hover, .home25d .raise-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, .8),
+    inset 0 -2px 3px color-mix(in srgb, var(--n-bone) 32%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--n-gold) 35%, transparent),
+    inset 0 -12px 22px -12px color-mix(in srgb, var(--n-gold) 45%, transparent),
+    0 6px 24px rgba(232, 178, 90, .22);
+}
+.home25d .raise-btn:disabled {
+  cursor: default; transform: none; opacity: 1;
+  /* spent, not vanished: the well keeps its carve, the letters dull */
+  color: color-mix(in srgb, var(--n-gold) 52%, transparent);
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, .8),
+    inset 0 -2px 3px color-mix(in srgb, var(--n-bone) 24%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--n-bone) 12%, transparent),
+    0 1px 0 color-mix(in srgb, var(--n-bone) 26%, transparent);
+}
 .home25d .demo-caption {
   margin: 3rem auto 0; max-width: 46ch; text-align: center; opacity: 0;
   font-size: var(--n-body-size); line-height: 1.55; color: var(--n-text-dim);
@@ -61,11 +93,19 @@
 .home25d .demo-caption.shown { opacity: 1; }
 .home25d .ch-demo.raised .demo-caption { opacity: 1; }
 
-/* the WHY beats (review item 5): staged scroll reveals, readable body type */
-.home25d .demo-why { margin: 2.2rem auto 0; max-width: 52ch; text-align: center; }
+/* the WHY (t76 review c-c): ONE beat at a time, in order. The beats stack in
+   ONE grid cell (same slot), so each replaces the last; a night scrim pill
+   lifts each line clear of the ring/graves behind it. Bone ink on it. */
+.home25d .demo-why { margin: 2.2rem auto 0; max-width: 52ch; display: grid; text-align: center; }
 .home25d .demo-why-beat {
+  grid-area: 1 / 1;
   opacity: 0; translate: 0 10px; transition: opacity .6s, translate .6s;
-  margin: .55rem 0; font-size: var(--n-body-size); line-height: 1.5; color: var(--n-text-dim);
+  padding: .55rem 1.1rem; border-radius: 4px;
+  background: color-mix(in srgb, var(--h-night) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--n-bone) 20%, transparent);
+  font-size: var(--n-body-size); line-height: 1.5; color: var(--n-bone);
+  text-shadow: 0 1px 2px rgba(10, 8, 6, .8);
+  pointer-events: none;
 }
 .home25d .demo-why-beat.shown { opacity: 1; translate: 0 0; }
 .home25d .demo-rule-chip {
@@ -73,7 +113,6 @@
   border-radius: 3px; font-size: var(--n-label-size); letter-spacing: .06em; color: var(--n-gold);
 }
 
-/* reduced motion: end state readable immediately */
 @media (prefers-reduced-motion: reduce) {
-  .home25d .demo-why-beat { opacity: 1; translate: 0 0; transition: none; }
+  .home25d .demo-why-beat { transition: none; translate: 0 0; }
 }
