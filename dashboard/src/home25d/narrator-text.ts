@@ -224,7 +224,7 @@ export const QUESTIONS: { q: string; a: string }[] = [
   {
     q: 'What’s next?',
     a: 'Next: a one-line install so anyone can run necro revive, fixes sent back to the '
-      + 'original projects as pull requests with their proof attached, new rules mined from '
+      + 'original projects as pull requests with their evidence attached, new rules mined from '
       + 'the failures, and a fresh run every time Python releases a new version.',
   },
 ]
