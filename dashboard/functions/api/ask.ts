@@ -71,11 +71,33 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 type Tally = { minute: number; inMinute: number; day: number; inDay: number }
 const memory = new Map<string, Tally>()
 
+// A random secret per day, kept in KV for 2 days and then gone: without it the
+// IPv4 space (2^32) could be hashed in minutes to reverse a key.
+// The promise is cached synchronously so simultaneous requests share one salt.
+const salts = new Map<number, Promise<string>>()
+function daySalt(env: Env, day: number) {
+  let salt = salts.get(day)
+  if (!salt) {
+    salt = (async () => {
+      let value: string | null = null
+      try { value = await env.GHOST_KV?.get(`salt:${day}`) ?? null } catch { /* memory only */ }
+      if (value) return value
+      value = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('')
+      try { await env.GHOST_KV?.put(`salt:${day}`, value, { expirationTtl: 2 * 86_400 }) } catch { /* memory only */ }
+      return value
+    })()
+    salts.clear()
+    salts.set(day, salt)
+  }
+  return salt
+}
+
 async function rateLimited(env: Env, ip: string, now: number) {
   const minute = Math.floor(now / 60_000)
   const day = Math.floor(now / 86_400_000)
-  // The key is a daily-salted hash, so KV never holds an address.
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${day}:${ip}`))
+  // The key is a hash under a random daily salt, so KV never holds an address.
+  const salt = await daySalt(env, day)
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt}:${day}:${ip}`))
   const key = `rl:${[...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('')}`
   let shared: Tally | undefined
   try { shared = await env.GHOST_KV?.get(key, 'json') } catch { /* fall back to memory */ }
