@@ -1,5 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -301,11 +302,10 @@ const stages = [
 const funnelCommit = execFileSync('git', ['rev-parse', ref], options).trim()
 // Provenance (user review 2, item 3): computed from git at import time, never typed in.
 // engineTree is the engine/ subtree of the same ref the funnel rows are read from;
-// report.py is its blob id at that ref; this importer is its blob id at the committed
-// version (HEAD) that run of the import itself.
+// report.py is its blob id at that ref; the importer hash identifies the script actually run.
 const engineTree = execFileSync('git', ['rev-parse', `${ref}:engine`], options).trim()
 const reportPy = execFileSync('git', ['rev-parse', `${ref}:probe/funnel/report.py`], options).trim()
-const importDataMjs = execFileSync('git', ['rev-parse', 'HEAD:dashboard/scripts/import-data.mjs'], options).trim()
+const importDataMjs = execFileSync('git', ['hash-object', fileURLToPath(import.meta.url)], options).trim()
 const provenance = { engineTree, reportPy, importDataMjs }
 const indexData = { stages, broughtBack, alive, verdicts, ran, funnelRef: ref, funnelCommit, provenance }
 write('index.json', indexData)
@@ -518,6 +518,29 @@ for (const record of packages.values()) {
 }
 for (const district of districts) district.saved = district.dead + district.risen
 write('districts.json', { total: graves, districts, plain, tiers: verdicts })
+
+const poolBlob = execFileSync('git', ['show', `${ref}:probe/funnel/pool.jsonl.gz`], { ...options, encoding: 'buffer' })
+const poolNames = jsonl(gunzipSync(poolBlob).toString('utf8')).map(({ name }) => normalize(name)).sort()
+if (poolNames.length !== pool || new Set(poolNames).size !== pool) {
+  throw new Error('Pool name index does not match pool-stats.json')
+}
+const published = new Set(search.map(([name]) => normalize(name)))
+const discoveryErrors = new Map(jsonl(optional('probe/funnel/has-tests-transient.jsonl') ?? '')
+  .map(({ name, error }) => [normalize(name), String(error)]))
+const reasons = ['no completed check recorded', 'invalid download URL', 'download timed out', 'download failed']
+const unshipped = Object.fromEntries(poolNames.filter((name) => !published.has(name)).map((name) => {
+  const error = discoveryErrors.get(name)
+  const reason = !error ? 0 : /InvalidURL/i.test(error) ? 1 : /timed.?out|timeout/i.test(error) ? 2 : 3
+  return [name, reason]
+}))
+write('name-index.json', { reasons, unshipped })
+
+const exploreNames = ['ezodf', 'phonetics', 'flask-seeder', 'pandevice']
+const picks = exploreNames.flatMap((name) => featured.filter((item) => normalize(item.name) === name))
+const biggest = featured.filter(({ name, before, after }) =>
+  !exploreNames.includes(normalize(name)) && Number.isFinite(before) && Number.isFinite(after))
+  .sort((a, b) => (b.after - b.before) - (a.after - a.before))[0]
+write('explore-featured.json', biggest ? [...picks, biggest] : picks)
 
 write('search.json', search)
 const chosen = ['ezodf', 'Flask-Seeder', 'phonetics', 'jinjalint', 'atdict', 'yail']
