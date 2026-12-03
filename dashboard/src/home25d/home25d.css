@@ -111,7 +111,10 @@ html:has(.home25d) { overflow-x: clip; }
   .home25d .gate-wrap { top: 70%; }
 }
 @media (max-width: 720px) and (orientation: portrait) {
-  .home25d .scroll-cue { bottom: max(.2rem, env(safe-area-inset-bottom)); }
+  .home25d .scroll-cue {
+    top: calc(100svh - max(.2rem, env(safe-area-inset-bottom)));
+    bottom: auto; translate: 0 -100%;
+  }
 }
 
 /* ---------- chapter heading ---------- */
