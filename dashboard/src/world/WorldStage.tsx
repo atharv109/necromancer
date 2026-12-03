@@ -1,4 +1,4 @@
-import LayerImage from './LayerImage'
+﻿import LayerImage from './LayerImage'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import './world.css'
@@ -11,7 +11,7 @@ import './world.css'
  * feel. Nothing here is per-section: there is no point where the backdrop cuts.
  *
  * Review B: a soft warm cursor light INSIDE the stage (it can never cover
- * text), eased mouse parallax on the hills, and — on touch — the light follows
+ * text), eased mouse parallax on the hills, and â€” on touch â€” the light follows
  * scroll instead. Reduced motion: no parallax, no moving light, static vignette.
  */
 const DAWN_BAND: [number, number] = [0.6, 0.88]
@@ -22,6 +22,7 @@ const band = (p: number, [a, b]: [number, number]) =>
 
 export default function WorldStage({ journey = false }: { journey?: boolean }) {
   const skyRef = useRef<HTMLDivElement>(null)
+  const moonRef = useRef<HTMLDivElement>(null)
   const dawnRef = useRef<HTMLDivElement>(null)
   const risenRef = useRef<HTMLDivElement>(null)
   const gravesRef = useRef<HTMLDivElement>(null)
@@ -48,7 +49,13 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
       if (journey && gravesRef.current) {
         gravesRef.current.style.opacity = (1 - band(p, [0.72, 0.83])).toFixed(3)
       }
+<<<<<<< HEAD
       st.drift = Math.min(0, -scrollY * 0.018)
+=======
+      st.drift = Math.min(0, -window.scrollY * 0.018)
+      if (!reduced && moonRef.current)
+        moonRef.current.style.transform = `translateY(${Math.max(-36, st.drift)}px)`
+>>>>>>> 5d88b0a5
       // the composed hills transform has two writers (parallax ticker + this);
       // on reduced devices the ticker is off, so this one composes the final
       if (reduced && hillsRef.current)
@@ -56,7 +63,7 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
       if (!reduced && !hoverFine && hillsRef.current)
         hillsRef.current.style.transform = `translate3d(0, ${st.drift.toFixed(1)}px, 0)`
       // touch devices: the light follows the scroll position instead of the
-      // pointer — it drifts along the horizon as the story moves
+      // pointer â€” it drifts along the horizon as the story moves
       if (!journey && !reduced && !hoverFine && lightRef.current) {
         lightRef.current.style.setProperty('--lx', `${(20 + 60 * p).toFixed(1)}%`)
         lightRef.current.style.setProperty('--ly', `${(62 + 6 * Math.sin(p * Math.PI * 2)).toFixed(1)}%`)
@@ -115,6 +122,7 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
   return (
     <div className="world-stage" aria-hidden="true">
       <div className="world-layer world-sky" ref={skyRef}><LayerImage art="sky-hero" alt="" fetchPriority="high" /></div>
+      <div className="world-moon" ref={moonRef}><LayerImage art="moon-hero" alt="" /></div>
       <div className="world-layer world-dawn" ref={dawnRef}><LayerImage art="sky-dawn" alt="" /></div>
       {!journey && <div className="world-layer world-hills" ref={hillsRef}><LayerImage art="silhouettes" alt="" /></div>}
       <div className="world-graves" ref={gravesRef}>
@@ -127,3 +135,4 @@ export default function WorldStage({ journey = false }: { journey?: boolean }) {
     </div>
   )
 }
+

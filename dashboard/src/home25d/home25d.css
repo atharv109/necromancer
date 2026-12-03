@@ -99,9 +99,51 @@ html:has(.home25d) { overflow-x: clip; }
   margin-top: 1rem; font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
   color: var(--n-label); font-weight: 500;
 }
-.home25d .scroll-cue { position: absolute; left: 0; right: 0; bottom: calc(2.2vh + 108px); z-index: 10; text-align: center; font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--h-lantern); }
-@media (min-width: 1001px) {
-  .home25d .scroll-cue { bottom: calc(2.2vh + 126px); }
+.home25d .scroll-cue {
+  position: fixed; left: 0; right: 0; bottom: 2.2svh; z-index: 10;
+  width: max-content; margin: 0 auto; padding: .65rem 2rem; pointer-events: none;
+  text-align: center; font-size: .78rem; letter-spacing: .28em;
+  text-transform: uppercase; color: var(--h-lantern);
+  background: radial-gradient(ellipse closest-side, #0e0c0b 42%, rgb(14 12 11 / 85%) 68%, transparent);
+  text-shadow: 0 1px 4px #0e0c0b;
+}
+/* The cover-cropped arch moves into the upper-left sky on narrow viewports. */
+@media (aspect-ratio < 3/2) {
+  .home25d .gate-wrap { top: 65%; }
+}
+@media (max-aspect-ratio: 1/3) {
+  .home25d .gate-wrap { top: 70%; }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .home25d .hero-stage {
+    width: 100svw;
+    display: flex; flex-direction: column; align-items: center; gap: .65rem;
+  }
+  .home25d .hero-text {
+    position: relative; inset: auto; order: -1;
+    width: calc(100% - 2rem);
+  }
+  .home25d .hero-text::before { content: none; }
+  .home25d .hero-title { font-size: 2rem; }
+  .home25d .hero-tag { font-size: 1.05rem; line-height: 1.25; }
+  .home25d .hero-meta {
+    max-width: none; margin-block: .45rem 0; font-size: .65rem; line-height: 1.3;
+  }
+  /* The painted gate occupies about 58% of its transparent 8:5 canvas. */
+  .home25d .gate-wrap {
+    position: relative; inset: auto; translate: none; flex: none;
+    width: min(160svw, 65svh); height: auto; aspect-ratio: 8 / 5;
+  }
+  .home25d .gate-frame img { object-fit: contain; }
+  .home25d :is(.gate-frame, .door img) { mask-image: none; }
+  .home25d .narrator[data-chapter="hero"] {
+    top: max(.5rem, env(safe-area-inset-top));
+    right: calc(100% - 100svw + .5rem); bottom: auto;
+  }
+  .home25d .scroll-cue {
+    top: calc(100svh - max(.2rem, env(safe-area-inset-bottom)));
+    bottom: auto; translate: 0 -100%;
+  }
 }
 
 /* ---------- chapter heading ---------- */

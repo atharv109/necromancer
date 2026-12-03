@@ -1,57 +1,51 @@
-"""Build public/art/sky-hero.webp for the 2.5D hero from the clean plate sky.png.
-
-sky.webp (untouched, still has the WebGL wall's mirrored headroom stack) shows a
-lighter box top-left and a hard horizontal seam ~1/3 down in the DOM hero. The
-hero only needs ONE 16:9 viewport, so:
-- canvas = plate width x plate width * 9/16 (2172x1222): the plate fills the
-  frame with no cover-crop at 16:9 (the moon and church both stay visible);
-- the headroom is built from a CLEAN cloud band of the plate (x 760..1460 —
-  moon halo and church both avoided), star-filtered, blurred, stretched to full
-  width and per-row darkened toward near-black at the top; no mirrored content
-  can ghost-repeat the moon or the church;
-- the plate is alpha-pasted over the headroom with a 60px linear ramp, so the
-  join is a feathered cross-fade: no straight line anywhere.
-
-Run from dashboard/: python scripts/sky-hero.py
-"""
-import subprocess
+"""Build the hero sky and transparent moon from the painted sky plate."""
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
-PLATE = ROOT / 'public' / 'art' / 'sky.png'
-OUT = ROOT / 'public' / 'art' / 'sky-hero.webp'
+ART = Path(__file__).resolve().parents[1] / 'public' / 'art'
+MOON_X, MOON_Y = 290, 152
 
-plate = Image.open(PLATE).convert('RGB')
-W, H = plate.size
-HEAD = round(W * 9 / 16) - H          # 2172x1222 -> 498 headroom
-FADE = 60
 
-# clean source band: plain cloud arcs between the moon halo (x<750) and the church (x>1550)
-band = plate.crop((760, 0, 1460, 300)).filter(ImageFilter.MedianFilter(9))
-band = band.filter(ImageFilter.GaussianBlur(4))
-head = band.resize((W, HEAD + FADE), Image.LANCZOS).filter(ImageFilter.GaussianBlur(10))
+def smoothstep(start, end, value):
+    t = np.clip((value - start) / (end - start), 0, 1)
+    return t * t * (3 - 2 * t)
 
-# per-row darken: smooth 0.30 at the canvas top -> 1.0 at the join (no banding)
-t = np.linspace(0.0, 1.0, HEAD + FADE)[:, None, None]           # 0 top, 1 join
-gain = 0.30 + (1.0 - 0.30) * (t ** 1.35)
-head_img = Image.fromarray((np.asarray(head, dtype=np.float32) * gain).clip(0, 255).astype(np.uint8), 'RGB')
 
-canvas = Image.new('RGB', (W, H + HEAD))
-canvas.paste(head_img, (0, 0))
+def mask_image(mask):
+    return Image.fromarray(np.round(255 * mask).astype(np.uint8))
 
-# alpha-paste the plate over the headroom: first FADE rows of the plate ramp in
-mask = Image.new('L', (W, H))
-ramp = [round(255 * (y / (FADE - 1)) ** 1.2) for y in range(FADE)]
-# row-major: every pixel of row y carries ramp[y]
-mask.putdata([v for v in ramp for _ in range(W)] + [255] * (H - FADE) * W)
-canvas.paste(plate, (0, HEAD), mask)
 
-canvas.save(OUT, 'WEBP', quality=84, method=6)
-print(f'sky-hero.webp: {canvas.size[0]}x{canvas.size[1]} headroom {HEAD}')
-shot = Path(__file__).resolve().parents[1] / 'screenshots' / 'ch1-fixes' / 'after-sky-hero-full.png'
-r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(OUT),
-                    '-vf', 'scale=720:-1', str(shot)], check=False)
-print('preview crop written' if r.returncode == 0 else f'preview crop failed rc={r.returncode}')
+def save(image, name):
+    image.save(ART / f'{name}.webp', quality=87, method=6)
+
+
+plate = Image.open(ART / 'sky.png').convert('RGB')
+width, height = plate.size
+rows, cols = np.ogrid[:height, :width]
+distance = np.hypot(cols - MOON_X, rows - MOON_Y)
+
+# Feather the painted rim and some of its glow into the surrounding sky.
+moon = plate.copy()
+moon.putalpha(mask_image(1 - smoothstep(105, 148, distance)))
+moon = moon.crop(moon.getbbox())
+save(moon, 'moon-hero')
+save(moon.resize((160, 160), Image.Resampling.LANCZOS), 'mobile/moon-hero')
+
+# Continue the diagonal cloud strokes with clean paint from the same rows.
+clean_paint = plate.crop((650, 0, 1300, height))
+plate.paste(clean_paint, (0, 0), mask_image(1 - smoothstep(180, 325, distance[:, :650])))
+
+canvas_height = round(width * 9 / 16)
+headroom = canvas_height - height
+fade = (canvas_height + 3) // 4
+clouds = plate.crop((530, 0, 1620, 360))
+clouds = clouds.resize((width, headroom + fade), Image.Resampling.LANCZOS)
+
+sky = Image.new('RGB', (width, canvas_height))
+sky.paste(clouds, (0, 0))
+ramp = mask_image(smoothstep(0, fade, np.arange(height)[:, None])).resize((width, height))
+sky.paste(plate, (0, headroom), ramp)
+save(sky, 'sky-hero')
+save(sky.resize((1080, round(canvas_height * 1080 / width)), Image.Resampling.LANCZOS), 'mobile/sky-hero')
