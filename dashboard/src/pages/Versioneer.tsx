@@ -7,7 +7,7 @@ import './crypt.css'
 type Result = { name: string; before?: number; after?: number }
 type RuleTotal = { shortId: string; souls: number }
 
-const STONES = ['card', 'arched', 'slab', 'scallop', 'arched-wide', 'risen-arched', 'risen-slab', 'risen-scallop']
+const STONES = ['arched', 'slab', 'scallop', 'arched-wide', 'risen-arched', 'risen-slab', 'risen-scallop']
 // A stone per package from a hash of its name: looks random, never changes between visits,
 // and never repeats the stone right before it.
 function pickStones(names: string[]) {
