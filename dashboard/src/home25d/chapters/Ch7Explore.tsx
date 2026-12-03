@@ -15,9 +15,9 @@ const TIERS: Record<string, string> = {
   'restored to era': 'restored to era',
 }
 type Featured = { name: string; tier: string; before?: number; after?: number }
-type NameIndex = { names: string[]; reasons: string[]; unshipped: Record<string, number> }
+type NameIndex = { reasons: string[]; unshipped: Record<string, number> }
 
-const poolCriteria = 'Latest final PyPI release (or latest release if there was no final) first uploaded from 2016 through 2021, with a source distribution, no platform-specific wheels, and a Python 3 classifier or Requires-Python admitting a sampled Python 3.0–3.13 version (patch 0 or 99). Previously run packages were excluded.'
+const OUTSIDE_POOL_COPY = "{name} isn't in the necropolis. We only searched packages whose latest release came out between 2016 and 2021, pure-Python with a source archive, and {name} doesn't match that."
 
 function oneEdit(query: string, prefix: string) {
   let i = 0
@@ -66,13 +66,12 @@ export default function Ch7Explore() {
   const rows = useMemo(() => (searchResult?.data ?? [])
     .map((row) => ({ key: packageKey(row[0]), row }))
     .sort((a, b) => Number(Object.hasOwn(TIERS, b.row[2])) - Number(Object.hasOwn(TIERS, a.row[2]))), [searchResult?.data])
-  const names = useMemo(() => new Set(pool?.data?.names), [pool?.data])
   const name = query.trim()
   const key = packageKey(name)
   const { exact, suggestions } = useMemo(() => key && rows.length
     ? matchRows(rows, key) : { exact: undefined, suggestions: [] }, [rows, key])
   const reason = pool?.data && Object.hasOwn(pool.data.unshipped, key)
-    ? pool.data.reasons[pool.data.unshipped[key]] : 'no completed check recorded'
+    ? pool.data.reasons[pool.data.unshipped[key]] : undefined
   const showFeatured = !exact
 
   useLayoutEffect(() => {
@@ -146,23 +145,9 @@ export default function Ch7Explore() {
                 <p className="explore-message" role="status">
                   {searchResult?.error || pool?.error ? 'The package index could not load.'
                     : !searchResult?.data || !pool?.data ? 'Loading package index…'
-                    : names.has(key) ? <>{name} was in our pool but couldn’t be checked ({reason}).</>
-                    : <>{name} isn’t in the necropolis. {poolCriteria}</>}
+                    : reason !== undefined ? <>{name} was in our pool but couldn’t be checked ({reason}).</>
+                    : OUTSIDE_POOL_COPY.replaceAll('{name}', () => name)}
                 </p>
-              )}
-              {(exact || suggestions.length > 0) && (
-                <ul className="explore-results" aria-label="Matching packages">
-                  {[...(exact ? [exact] : []), ...suggestions].map(([resultName, , verdict]) => (
-                    <li key={resultName}>
-                      <a className="explore-hit" href={packageUrl(resultName)}>
-                        <span className="hit-name">{resultName}</span>
-                        <span className="hit-meta" data-revived={Object.hasOwn(TIERS, verdict)}>
-                          {TIERS[verdict] ?? verdict.replaceAll('_', ' ')}
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
               )}
               {showFeatured && featured?.data && (
                 <div className="explore-featured">
@@ -177,6 +162,20 @@ export default function Ch7Explore() {
                     ))}
                   </ul>
                 </div>
+              )}
+              {(exact || suggestions.length > 0) && (
+                <ul className="explore-results" aria-label="Matching packages">
+                  {[...(exact ? [exact] : []), ...suggestions].map(([resultName, , verdict]) => (
+                    <li key={resultName}>
+                      <a className="explore-hit" href={packageUrl(resultName)}>
+                        <span className="hit-name">{resultName}</span>
+                        <span className="hit-meta" data-revived={Object.hasOwn(TIERS, verdict)}>
+                          {TIERS[verdict] ?? verdict.replaceAll('_', ' ')}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               )}
               <a className="explore-command" href={REPO}>
                 Run it yourself: <code>uv run necro revive {/^[a-z0-9][a-z0-9-]*$/i.test(key) ? key : '<package>'}</code>

@@ -533,7 +533,7 @@ const unshipped = Object.fromEntries(poolNames.filter((name) => !published.has(n
   const reason = !error ? 0 : /InvalidURL/i.test(error) ? 1 : /timed.?out|timeout/i.test(error) ? 2 : 3
   return [name, reason]
 }))
-write('name-index.json', { names: poolNames, reasons, unshipped })
+write('name-index.json', { reasons, unshipped })
 
 const exploreNames = ['ezodf', 'phonetics', 'flask-seeder', 'pandevice']
 const picks = exploreNames.flatMap((name) => featured.filter((item) => normalize(item.name) === name))
