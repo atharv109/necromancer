@@ -62,10 +62,10 @@ export default function Ch6Kiro() {
   const pages = [
     {
       seal: 'S',
-      title: 'Every rule began as a spec',
+      title: 'Every rule has a written spec',
       big: specCount != null ? String(specCount) : '…',
       bigSub: taskCount != null ? `specs · ${taskCount} tasks` : 'specs',
-      body: 'Kiro wrote each rule as requirements, design and tasks — checked off one by one — before it touched any code.',
+      body: 'Every rule has a written spec. Kiro wrote and built r009, r010, r011, the test modernizer and behavior matching from its own specs.',
       links: [
         { label: 'Open the grimoire', href: '/kiro', internal: true },
         { label: '.kiro/specs', href: `${REPO}/tree/main/.kiro/specs`, internal: false },
@@ -116,7 +116,7 @@ export default function Ch6Kiro() {
         <header className="kiro-head kiro-kicker">Chapter six · Built with Kiro</header>
         <h2 className="kiro-head ch-heading kiro-answer-title">Built with Kiro</h2>
         <p className="kiro-head kiro-answer">
-          Kiro actually wrote it — every rule, every fix — and also wrote the rules that stopped itself from cheating.
+          Kiro held the rules of the craft, and cast several of the spells itself.
         </p>
 
         <div className="grimoire-row">
