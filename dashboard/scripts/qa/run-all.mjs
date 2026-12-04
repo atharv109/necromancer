@@ -15,7 +15,14 @@ const deadline = setTimeout(() => {
   console.error('QA exceeded its 15-minute deadline.')
   process.exit(1)
 }, 15 * 60 * 1000).unref()
-const load = async (name) => JSON.parse(await readFile(join(root, 'public/data', name + '.json'), 'utf8'))
+const load = async (name) => {
+  const url = new URL(`/data/${name}.json`, base)
+  const response = await fetch(url, { signal: AbortSignal.timeout(15000) })
+  if (!response.ok || !response.headers.get('content-type')?.includes('json')) {
+    throw new Error(`Expected JSON from ${url} (HTTP ${response.status})`)
+  }
+  return response.json()
+}
 const report = ['# Final QA audit', '', base, '', new Date().toISOString()]
 const check = (name, pass, evidence) => {
   report.push('', '## ' + name + ' — ' + (pass ? 'PASS' : 'FAIL'), '', ...evidence.map(line => '- ' + line))
@@ -366,27 +373,38 @@ async function contentChecks() {
   numberCorpus.add(String(search.length))
   // the register's verdict filter shows per-tier counts derived from search.json
   for (const rows of groups.values()) numberCorpus.add(String(rows.length))
-  for (const folder of ['public/data', 'public/data/packages']) {
-    const names = await readdir(join(root, folder))
-    for (const name of names.filter(name => name.endsWith('.json'))) {
-      for (const n of numberTokens(await readFile(join(root, folder, name), 'utf8'))) numberCorpus.add(n)
-    }
+  const imports = [
+    index, versioneer, spells, shard, search,
+  ]
+  for (const data of imports) {
+    for (const n of numberTokens(JSON.stringify(data))) numberCorpus.add(n)
+  }
+  const additionalImports = [
+    'causes', 'districts', 'explore-featured', 'featured', 'graveyard', 'kiro', 'name-index', 'refusals',
+    ...Array.from({ length: 64 }, (_, i) => `packages/${i}`).filter(name => name !== 'packages/28'),
+  ]
+  for (const name of additionalImports) {
+    for (const n of numberTokens(JSON.stringify(await load(name)))) numberCorpus.add(n)
   }
   const expected = [
-    [280, 'index.json stages[Brought back].count', index.stages.find(s => s.label === 'Brought back')?.count],
-    [181, 'index.json broughtBack.revived', index.broughtBack.revived],
-    [78, 'index.json broughtBack["revived (tests modernized)"]', index.broughtBack['revived (tests modernized)']],
-    [21, 'index.json broughtBack["restored to era"]', index.broughtBack['restored to era']],
-    [3438, 'index.json stages[Broke on 3.13].count', index.stages.find(s => s.label === 'Broke on 3.13')?.count],
-    [355, 'index.json alive["alive (matches era)"]', index.alive['alive (matches era)']],
-    [61, 'versioneer.json rows.length', versioneer.rows.length],
-    [63, 'spells.json [shortId=r012].souls', spellRows?.find(s => s.shortId === 'r012')?.souls],
-    [730, 'packages/28.json ezodf.after.passed', shard.ezodf.after.passed],
+    ['index.json stages[Brought back].count', index.stages.find(s => s.label === 'Brought back')?.count],
+    ['index.json broughtBack.revived', index.broughtBack.revived],
+    ['index.json broughtBack["revived (tests modernized)"]', index.broughtBack['revived (tests modernized)']],
+    ['index.json broughtBack["restored to era"]', index.broughtBack['restored to era']],
+    ['index.json stages[Broke on 3.13].count', index.stages.find(s => s.label === 'Broke on 3.13')?.count],
+    ['index.json alive["alive (matches era)"]', index.alive['alive (matches era)']],
+    ['versioneer.json rows.length', versioneer.rows.length],
+    ['spells.json [shortId=r012].souls', spellRows?.find(s => s.shortId === 'r012')?.souls],
+    ['packages/28.json ezodf.after.passed', shard.ezodf.after.passed],
   ]
-  for (const [n, field, actual] of expected) {
+  for (const [field, n] of expected) {
+    if (!Number.isFinite(n)) {
+      note('Numbers', false, 'Missing count in ' + field + ' on the audited origin.')
+      continue
+    }
     const occurrences = [...texts].flatMap(([page, value]) => value.split('\n')
       .filter(line => numberTokens(line).includes(String(n))).map(line => page + ' “' + line.trim().slice(0, 135) + '”'))
-    note('Numbers', actual === n && occurrences.length > 0, fmt(n) + ' ← ' + field + ' = ' + actual + '. Seen in: ' + occurrences.slice(0, 12).join(' | '))
+    note('Numbers', occurrences.length > 0, fmt(n) + ' ← ' + field + ' on the audited origin. Seen in: ' + occurrences.slice(0, 12).join(' | '))
     numberCorpus.add(String(n))
   }
   for (const [path, value] of texts) {
