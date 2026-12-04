@@ -3,7 +3,7 @@
  * Pose + one speech line per chapter; clicking him opens a panel of question chips whose
  * answers resolve every number from the data import (narrator-text.ts holds ALL wording).
  */
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode, type Ref } from 'react'
 import { packageKey, packageShard, useData } from '../catalog'
 import LayerImage from '../world/LayerImage'
 import { getActiveChapter, subscribeActiveChapter } from '../world/activeChapter'
@@ -11,6 +11,11 @@ import { POSE, QUESTIONS, resolveTemplate, type ChapterKey, type NarratorData } 
 import './narrator.css'
 
 type Shard = Record<string, NarratorData['ezodf']>
+const HIDDEN_KEY = 'narrator-hidden'
+
+function readHidden() {
+  try { return window.localStorage.getItem(HIDDEN_KEY) === '1' } catch { return false }
+}
 
 /** Turn /pkg/ and https:// references inside an answer into real links. */
 function linkify(text: string): ReactNode[] {
@@ -28,7 +33,7 @@ function linkify(text: string): ReactNode[] {
   return parts
 }
 
-function AskGhost() {
+function AskGhost({ inputRef }: { inputRef: Ref<HTMLInputElement> }) {
   const [question, setQuestion] = useState('')
   const [answer, setAnswer] = useState('')
   const [pending, setPending] = useState(false)
@@ -70,7 +75,7 @@ function AskGhost() {
   return (
     <form className="narrator-ask" onSubmit={submit}>
       <div className="narrator-ask-row">
-        <input aria-label="Ask the ghost" placeholder="Ask the ghost…" maxLength={300}
+        <input ref={inputRef} aria-label="Ask the ghost" placeholder="Ask the ghost…" maxLength={300}
           enterKeyHint="send" value={question} onChange={(event) => setQuestion(event.target.value)} />
         <button className="narrator-chip" type="submit" disabled={pending || !question.trim()}>Ask</button>
       </div>
@@ -86,6 +91,7 @@ export default function Narrator() {
   const [open, setOpen] = useState(false)
   const [selected, setSelected] = useState<number | null>(null)
   const [speechVisible, setSpeechVisible] = useState(true)
+  const [dismissed, setDismissed] = useState(readHidden)
 
   const index = useData<NarratorData['index']>('index.json')
   const spells = useData<NarratorData['spells']>('spells.json')
@@ -130,12 +136,25 @@ export default function Narrator() {
 
   const panelRef = useRef<HTMLDivElement>(null)
   const ghostRef = useRef<HTMLButtonElement>(null)
+  const restoreRef = useRef<HTMLButtonElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const focusAfterToggle = useRef(false)
+
+  function setHidden(hidden: boolean) {
+    focusAfterToggle.current = true
+    setDismissed(hidden)
+    setOpen(!hidden)
+    try { window.localStorage.setItem(HIDDEN_KEY, hidden ? '1' : '0') } catch { /* storage unavailable */ }
+  }
 
   // Esc closes the panel; focus returns to the ghost so keyboard users are not stranded.
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (dismissed && focusAfterToggle.current) {
+      focusAfterToggle.current = false
+      restoreRef.current?.focus({ preventScroll: true })
+    }
     if (!open) return
     const panel = panelRef.current
-    panel?.focus({ preventScroll: true })
     const viewport = window.visualViewport
     const fitViewport = () => {
       if (!viewport || viewport.scale !== 1) {
@@ -147,6 +166,12 @@ export default function Narrator() {
       panel?.style.setProperty('--narrator-viewport-top', `${viewport.offsetTop}px`)
     }
     fitViewport()
+    if (focusAfterToggle.current) {
+      focusAfterToggle.current = false
+      inputRef.current?.focus()
+    } else {
+      panel?.focus({ preventScroll: true })
+    }
     viewport?.addEventListener('resize', fitViewport)
     viewport?.addEventListener('scroll', fitViewport)
     const onKey = (event: KeyboardEvent) => {
@@ -161,15 +186,19 @@ export default function Narrator() {
       viewport?.removeEventListener('scroll', fitViewport)
       window.removeEventListener('keydown', onKey)
     }
-  }, [open])
+  }, [dismissed, open])
 
-  // A dismissed ghost stays hidden for the browser view (session), best effort.
-  const [dismissed, setDismissed] = useState(false)
-  useEffect(() => {
-    try { setDismissed(sessionStorage.getItem('narrator-hidden') === '1') } catch { /* private mode: show him */ }
-  }, [])
-
-  if (dismissed) return null
+  if (dismissed) {
+    return (
+      <div className="narrator">
+        <button ref={restoreRef} className="narrator-restore" type="button" aria-label="Ask the ghost"
+          onClick={() => setHidden(false)}>
+          <LayerImage art="ghost-wave" alt="" width="18" height="20" />
+          Ask the ghost
+        </button>
+      </div>
+    )
+  }
 
   return (
     <div className="narrator" data-chapter={chapter}>
@@ -199,12 +228,8 @@ export default function Narrator() {
               </li>
             ))}
           </ul>
-          <AskGhost />
-          <button className="narrator-dismiss" onClick={() => {
-            setOpen(false)
-            try { sessionStorage.setItem('narrator-hidden', '1') } catch { /* private mode */ }
-            setDismissed(true)
-          }}>Hide the ghost</button>
+          <AskGhost inputRef={inputRef} />
+          <button className="narrator-dismiss" type="button" onClick={() => setHidden(true)}>Hide the ghost</button>
         </div>
       )}
     </div>

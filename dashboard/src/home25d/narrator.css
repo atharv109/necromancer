@@ -24,6 +24,21 @@
 .narrator-ghost:hover img, .narrator-ghost:focus-visible img { transform: translateY(-2px); }
 .narrator-ghost:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
 
+.narrator-restore {
+  display: inline-flex; align-items: center; gap: .35rem;
+  min-width: 44px; min-height: 44px; padding: .25rem .55rem;
+  border: 1px solid var(--line); border-radius: .6rem;
+  background: var(--soot); color: var(--bone); font-size: .875rem; cursor: pointer;
+}
+.narrator-restore:hover { border-color: var(--brass); }
+.narrator-restore:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* Keep the footer links clear of the fixed restore button at the end of the page. */
+.home25d:has(.narrator-restore) + .main-foot,
+.narrator:has(> .narrator-restore) + .main-foot {
+  padding-bottom: max(var(--sp-5), calc(60px + env(safe-area-inset-bottom)));
+}
+
 .narrator-panel {
   position: fixed; right: 18px; bottom: 118px;
   width: min(26rem, calc(100vw - 24px)); max-height: min(30rem, calc(100vh - 160px)); overflow: auto;
@@ -76,7 +91,9 @@
   .narrator-ask .narrator-answer { max-height: min(7rem, calc(var(--narrator-viewport-height, 100dvh) / 4)); }
   .narrator-panel .narrator-dismiss { align-self: flex-start; }
   .narrator-answer { overflow-wrap: anywhere; }
-  .home25d:has(.explore-search:focus) .narrator { visibility: hidden; }
+  .home25d:has(.explore-search:focus) .narrator[data-chapter] { visibility: hidden; }
+  /* Keep the restore button in the Tab order while search has focus. */
+  .home25d:has(.explore-search:focus) .narrator-restore { opacity: 0; pointer-events: none; }
   /* below the gate every chapter runs full width on a phone: no room for the bubble */
   .home25d .narrator:not([data-chapter="hero"]) .narrator-speech { display: none; }
 }
