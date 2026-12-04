@@ -178,7 +178,7 @@ export default function Ch7Explore() {
           </a>
           <a className="explore-door" href="https://youtu.be/UU-1Hm796Kk" target="_blank" rel="noopener">
             <span className="door-title">The video</span>
-            <span className="door-sub">Placeholder — the real link arrives Dec 3</span>
+            <span className="door-sub">Watch the demo on YouTube</span>
           </a>
         </nav>
       </div>
