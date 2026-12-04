@@ -13,7 +13,7 @@ interface.
 
 ## Background
 
-PEP 594 removed the ABC aliases from the `collections` root in Python 3.10; they
+Python 3.10 removed the ABC aliases from the `collections` root (bpo-37324); they
 now live only in `collections.abc`. Code using `collections.MutableMapping` (etc.)
 raises `AttributeError`, and `from collections import Mapping` raises
 `ImportError`.
