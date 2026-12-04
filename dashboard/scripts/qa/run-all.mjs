@@ -37,6 +37,28 @@ const [index, versioneer, spells, shard, search] = await Promise.all(
   ['index', 'versioneer', 'spells', 'packages/28', 'search'].map(load),
 )
 const spellRows = Array.isArray(spells) ? spells : spells.spells
+const stageCount = label => index.stages?.find(stage => stage.label === label)?.count
+const fixedCounts = [
+  ['Brought back', 280, stageCount('Brought back')],
+  ['revived', 181, index.broughtBack?.revived],
+  ['revived (tests modernized)', 78, index.broughtBack?.['revived (tests modernized)']],
+  ['restored to era', 21, index.broughtBack?.['restored to era']],
+  ['alive (matches era)', 355, index.alive?.['alive (matches era)']],
+  ['Broke on 3.13', 3438, stageCount('Broke on 3.13')],
+  ['Worked on 3.8', 8888, stageCount('Worked on 3.8')],
+  ['With tests', 38631, stageCount('With tests')],
+  ['Checked', 129874, stageCount('Checked')],
+  ['Pool', 131160, stageCount('Pool')],
+  ['r012 souls', 63, spellRows?.find(spell => spell.shortId === 'r012')?.souls],
+  ['versioneer rows', 61, versioneer.rows?.length],
+]
+const countMismatches = fixedCounts.filter(([, expected, actual]) => actual !== expected)
+if (countMismatches.length) {
+  for (const [label, expected, actual] of countMismatches) {
+    console.error(`FAIL deployed /data ${label}: expected ${fmt(expected)}, actual ${actual === undefined ? 'missing' : JSON.stringify(actual)}`)
+  }
+  process.exit(1)
+}
 const samples = new Set()
 const groups = Map.groupBy(search, row => row[2])
 for (let i = 0; samples.size < 20; i++) {
@@ -55,7 +77,7 @@ const snapSource = await readFile(join(root, 'scripts/snap-check.mjs'), 'utf8')
 const snapProbe = new Function(snapSource.slice(snapSource.indexOf('const probe ='), snapSource.indexOf('const server =')) + '\nreturn probe')()
 const numberPattern = /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)*/g
 const numberTokens = (s) => (s.match(numberPattern) ?? []).map(n => n.replaceAll(',', ''))
-const checks = Object.fromEntries(['Numbers', 'Banned text', 'Narrator', 'Search', 'Links', 'Themed 404', 'Viewports', 'Reduced motion', 'Performance', 'Accessibility', 'Video placeholder', 'Sub-pages'].map(key => [key, { failures: [], evidence: [] }]))
+const checks = Object.fromEntries(['Numbers', 'Banned text', 'Narrator', 'Search', 'Links', 'Themed 404', 'Viewports', 'Reduced motion', 'Performance', 'Accessibility', 'Video link', 'Sub-pages'].map(key => [key, { failures: [], evidence: [] }]))
 function note(key, pass, evidence) {
   checks[key][pass ? 'evidence' : 'failures'].push(evidence.trimEnd())
 }
@@ -99,7 +121,7 @@ async function goto(page, path) {
 }
 function collect(page, path) {
   return page.locator('a[href]').evaluateAll(anchors => anchors.map(a => ({
-    href: a.href, intentional: a.dataset.placeholder === 'true', label: a.textContent.trim(),
+    href: a.href, label: a.textContent.trim(),
     fragmentExists: !a.hash || !!document.getElementById(decodeURIComponent(a.hash.slice(1))),
   }))).then(rows => {
     for (const row of rows) {
@@ -270,8 +292,8 @@ async function desktop() {
           : errors
         note('Viewports', unexpected.length === 0, path + ' desktop reduced-motion console: ' + (unexpected.join(' | ') || '0 unexpected errors'))
         if (path === '/') {
-          const placeholder = await page.locator('[data-placeholder=true]').allTextContents()
-          note('Video placeholder', placeholder.some(s => /arrives Dec 3/i.test(s)), placeholder.join(' | ') || 'Card missing')
+          const video = page.locator('.explore-door[href="https://youtu.be/UU-1Hm796Kk"][target="_blank"][rel~="noopener"]:visible')
+          note('Video link', await video.count() === 1, 'Expected one visible YouTube link opening in a new tab with noopener.')
           await interactions(page)
         }
       } catch (error) { note('Links', false, path + ' could not audit: ' + error.message.split('\n')[0]) }
@@ -387,11 +409,11 @@ async function contentChecks() {
     for (const n of numberTokens(JSON.stringify(await load(name)))) numberCorpus.add(n)
   }
   const expected = [
-    ['index.json stages[Brought back].count', index.stages.find(s => s.label === 'Brought back')?.count],
+    ['index.json stages[Brought back].count', stageCount('Brought back')],
     ['index.json broughtBack.revived', index.broughtBack.revived],
     ['index.json broughtBack["revived (tests modernized)"]', index.broughtBack['revived (tests modernized)']],
     ['index.json broughtBack["restored to era"]', index.broughtBack['restored to era']],
-    ['index.json stages[Broke on 3.13].count', index.stages.find(s => s.label === 'Broke on 3.13')?.count],
+    ['index.json stages[Broke on 3.13].count', stageCount('Broke on 3.13')],
     ['index.json alive["alive (matches era)"]', index.alive['alive (matches era)']],
     ['versioneer.json rows.length', versioneer.rows.length],
     ['spells.json [shortId=r012].souls', spellRows?.find(s => s.shortId === 'r012')?.souls],
@@ -442,7 +464,7 @@ async function auditLinks() {
   async function worker() {
     for (let row; (row = pending.pop());) {
       const url = new URL(row.href)
-      if (row.intentional || !['http:', 'https:'].includes(url.protocol)) continue
+      if (!['http:', 'https:'].includes(url.protocol)) continue
       if (url.hash && url.origin === base && [...row.paths].some(path => path === url.pathname)) {
         if (!row.fragmentExists) note('Links', false, 'Missing fragment: ' + row.href + ' on ' + [...row.paths].join(', '))
       }
@@ -469,7 +491,7 @@ async function auditLinks() {
     }
   }
   await Promise.all(Array.from({ length: 12 }, worker))
-  note('Links', statuses.size > 0, statuses.size + ' distinct HTTP URLs checked from mounted links, including narrator answers and search results. Intentional video placeholder excluded.')
+  note('Links', statuses.size > 0, statuses.size + ' distinct HTTP URLs checked from mounted links, including narrator answers and search results.')
 }
 
 async function performance() {
