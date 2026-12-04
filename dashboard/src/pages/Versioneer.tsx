@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { packageUrl, useData } from '../catalog'
 import { SubPage } from './SubPage'
-import configparserDesign from '../../../.kiro/specs/r012-configparser/design.md?url'
 import './crypt.css'
+
+const configparserDesign = 'https://github.com/atharv109/necromancer/blob/main/.kiro/specs/r012-configparser/design.md'
 
 type Result = { name: string; before?: number; after?: number }
 type RuleTotal = { shortId: string; souls: number }
