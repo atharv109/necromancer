@@ -33,6 +33,7 @@ type PkgRecord = {
 const format = new Intl.NumberFormat()
 const repo = 'https://github.com/atharv109/necromancer'
 const recordRoot = `${repo}/blob/site-25d/dashboard/public/data`
+const runEventsUrl = (id: string) => `/data/runs/${encodeURIComponent(id)}/events.jsonl`
 const tierLabels: Record<string, string> = {
   revived: 'Revived',
   'revived (tests modernized)': 'Revived with tests modernized',
@@ -101,7 +102,7 @@ function useRunEvidence(pkg?: PkgRecord, preferred?: string) {
         ids.unshift(preferred)
       }
       for (const id of ids) {
-        const text = await readText(`/data/runs/${id}/events.jsonl`, controller.signal)
+        const text = await readText(runEventsUrl(id), controller.signal)
         if (!text?.trim()) continue
         let events: RunEvent[]
         try {
@@ -155,7 +156,6 @@ export default function PackagePage() {
   const version = attempt?.version ?? pkg?.checked?.version
   const cause = pkg && breakage(pkg, error)
   const spec = rules.find((rule) => rule.url)?.url
-  const recordPath = run ? `runs/${run.id}/events.jsonl` : shard
 
   return (
     <SubPage grainId="pg-pkg" className="pkg-page">
@@ -207,7 +207,10 @@ export default function PackagePage() {
         <ul className="record-links">
           <li><Link to="/ledger">Back to the Register</Link></li>
           <li>{spec ? <a href={spec}>Read the rule spec</a> : <Link to="/kiro">Rule specs</Link>}</li>
-          {pkg && <li><a href={`${recordRoot}/${encodeURI(recordPath)}`}>GitHub record</a></li>}
+          {pkg && <li>{run
+            ? <a href={runEventsUrl(run.id)}>Run evidence</a>
+            : <a href={`${recordRoot}/${encodeURI(shard)}`}>GitHub record</a>}
+          </li>}
         </ul>
         {error && (
           <div className="coroners-notes">

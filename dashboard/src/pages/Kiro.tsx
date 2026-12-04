@@ -13,17 +13,6 @@ type KiroData = {
 }
 type Spell = { shortId: string; name: string; souls: number }
 
-const documentUrls = import.meta.glob<string>([
-  '../../../.kiro/specs/*/{requirements,design,tasks}.md',
-  '../../../.kiro/hooks/{block-test-writes.json,block-test-writes.py,rules-tests-on-save.json}',
-  '../../../.kiro/steering/migration-policy.md',
-], { eager: true, import: 'default', query: '?url&no-inline' })
-
-function documentUrl(file: FileLink) {
-  const path = new URL(file.url).pathname.split('/.kiro/')[1]
-  return documentUrls[`../../../.kiro/${path}`]
-}
-
 const names: Record<string, string> = {
   r008: 'The Unittest Alias Rule',
   c001: 'Behavior Match',
@@ -66,7 +55,7 @@ export default function Kiro() {
                     {/^r00[1-5]$/.test(spec.shortId) && <p className="spec-note">Written after</p>}
                     {spec.shortId === 'r008' && <p className="spec-note">Superseded by The Modernizing Quill</p>}
                     {spec.shortId === 'c001' && <p className="spec-note">Study: not a published tier</p>}
-                    <div className="file-links">{spec.files.map((file) => <a className="tap" href={documentUrl(file)} key={file.name}>{file.name}</a>)}</div>
+                    <div className="file-links">{spec.files.map((file) => <a className="tap" href={file.url} key={file.name}>{file.name}</a>)}</div>
                   </li>
                 )
               })}
@@ -82,7 +71,7 @@ export default function Kiro() {
                     <p>{text}</p>
                     <div className="file-links">{files.map((name) => {
                       const file = documents.find((entry) => entry.name === name)
-                      return file && <a className="tap" href={documentUrl(file)} key={name}>{name}</a>
+                      return file && <a className="tap" href={file.url} key={name}>{name}</a>
                     })}</div>
                   </div>
                 </li>
