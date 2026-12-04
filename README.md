@@ -1,6 +1,6 @@
 # Necromancer
 
-![The Necromancer gate, from the demo video](docs/hero.jpg)
+![The Necromancer gate, from the demo video](necromancer-10.jpg)
 
 **Brings abandoned Python packages back to life on Python 3.13, judged only by their own original tests.**
 
