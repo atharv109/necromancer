@@ -52,8 +52,7 @@ function matchRows(rows: { key: string; row: SearchRow }[], query: string) {
  * Chapter 7 · EXPLORE + LINKS — DAWN ending.
  * One question on the first screen: "Where can you chase this yourself?"
  * Search box over every package (lazy-loaded /data/search.json, links to
- * /pkg/<name>), buttons for the GitHub repo, the full ledger, and the video
- * (clearly marked placeholder — no video URL exists in the repo yet).
+ * /pkg/<name>), buttons for the GitHub repo, the full ledger, and the video.
  */
 export default function Ch7Explore() {
   const rootRef = useRef<HTMLElement>(null)
@@ -177,7 +176,7 @@ export default function Ch7Explore() {
               {checked != null ? `${checked.toLocaleString()} packages, one by one` : 'Packages, one by one'}
             </span>
           </a>
-          <a className="explore-door" href="https://example.org/necromancer-video-placeholder" data-placeholder="true" onClick={(e) => e.preventDefault()}>
+          <a className="explore-door" href="https://youtu.be/UU-1Hm796Kk" target="_blank" rel="noopener">
             <span className="door-title">The video</span>
             <span className="door-sub">Placeholder — the real link arrives Dec 3</span>
           </a>

@@ -155,12 +155,6 @@
   font-size: var(--n-label-size); letter-spacing: var(--n-label-track); text-transform: uppercase;
   color: var(--n-text-dim);
 }
-/* the video door is an until-Dec-3 placeholder: keep it visibly not-a-link */
-.home25d .ch-explore .explore-door[data-placeholder="true"] {
-  border-style: dashed;
-  opacity: .78;
-  cursor: default;
-}
 
 /* phones: plaque full-width */
 @media (max-width: 720px) {

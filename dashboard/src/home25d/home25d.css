@@ -231,7 +231,6 @@ main.home25d .ch-how .beat-line, main.home25d .ch-explore .explore-answer, main.
 }
 main.home25d .ch-kiro .page-big { color: color-mix(in srgb, var(--h-ember) 60%, var(--ink)); }
 main.home25d .ch-kiro .page-link { color: color-mix(in srgb, var(--h-ember) 65%, var(--ink)); }
-main.home25d .ch-explore .explore-door[data-placeholder="true"] { opacity: 1; }
 main.home25d .rail button span { padding: .15rem .4rem; background: rgba(10, 8, 6, .82); border-radius: 3px; }
 main.home25d .ch-explore .explore-featured a { color: var(--bone); text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 12px #000; }
 main.home25d .ch-how .beat-line, main.home25d .ch-explore .explore-answer {
