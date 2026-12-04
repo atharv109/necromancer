@@ -5,7 +5,7 @@
 
 ## Introduction
 
-PEP 594 removed the ABC aliases from the `collections` root in Python 3.10; they
+Python 3.10 removed the ABC aliases from the `collections` root (bpo-37324); they
 are available only under `collections.abc`. Code using `collections.MutableMapping`
 or `from collections import Mapping` fails on Python 3.13. This rule rewrites the
 moved names to their `collections.abc` location in the package's own source,
