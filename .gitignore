@@ -17,3 +17,10 @@ runs/**/logs/
 probe/funnel/pool.jsonl
 probe/funnel/*.log
 art-src/
+.env*
+!.env.example
+*.pem
+*.key
+*.log
+logs/
+.playwright-mcp/
