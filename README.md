@@ -1,6 +1,6 @@
 # Necromancer
 
-[![Watch the Necromancer demo](necromancer-10.jpg)](https://youtu.be/UU-1Hm796Kk)
+[![Watch the Necromancer demo](https://img.youtube.com/vi/UU-1Hm796Kk/maxresdefault.jpg)](https://youtu.be/UU-1Hm796Kk)
 
 **Brings abandoned Python packages back to life on Python 3.13, judged only by their own original tests.**
 
